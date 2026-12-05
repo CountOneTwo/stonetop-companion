@@ -3,7 +3,7 @@
 > **Status:** Agreed v0.2 (2026-12-05). Updated with the interface decisions (`INTERFACE.md`). The order in which v1 gets built. Each step ends with something you can **see and check** before the next step starts (guideline G9), and with one git commit, pushed to GitHub.
 > **⛔ Gate** = a checkpoint where we decide whether to continue as planned.
 
-> **Where we stopped (2026-12-06):** step 1.2a built (57 automated tests pass). All spots to check walked through with the user: 30 → 0 (`ACCURACY.md` 3). That also covered much of step 1.3 (load, starting moves, cross-playbook requirements, tall tales as a repeat block).
+> **Where we stopped (2026-12-06):** step 1.2b in progress (64 automated tests pass). Done: special, expedition, homefront and follower moves (26), and the Invocations, Ghost, Revenant and Thrall inserts. Next: the follower forms (Followers, Crew, Animal Companion, Initiates of Danu); the Inventory insert moves to 1.2c (gear).
 > **Gate 1 passed (2026-12-05):** convert automatically, with self-checks and a "Report a problem" function (`ACCURACY.md`).
 > **Next:** step 1.2b (special moves, inserts).
 
@@ -34,6 +34,9 @@
 
 > **1.2a status (2026-12-05):** built. All nine Book I playbooks convert (`src/content/book1/the-*.json`, 22–28 moves each). Self-checks (`tools/converter/selfCheck.ts`) run on every conversion: result texts word for word in the move, "roll +STAT" read as a roll, requirements and lists point to existing entries, enough options to pick from, unique ids. They caught real gaps that are now fixed: stat swaps that aren't rolls ("roll +DEX to Clash instead of +STR"), lines glued together by the extraction, the back-page lists ("choose 2-3", "choose 1, maybe 2", "answer at least 3", "choose 1 on each line"), unnamed sub-boxes (Potential for Greatness), "replaces X" and "X or Y" requirements, CX2 starting moves. The preview page shows totals per playbook. 30 spots to check remain: appearance and sacred-pouch lines grouped by meaning (9+1, check against the book), starting-move choices (8), write-in lines in backgrounds (6), the Fox's tall tales pattern (2), ◇ on weapons (2), and three single items.
 | 1.2b | Special moves, inserts | Preview |
+
+> **1.2b status (2026-12-06):** in progress. Built: the 4 special moves, 10 expedition, 10 homefront (incl. Level Up) and 2 follower moves, from four more chapters (`tools/converter/corrections.ts` → `chapterMoves`: where each move ends before the GM advice); rolls with a steading stat (+Fortunes, +Prosperity, +Population, +Defenses). Inserts as entries (`kind: insert`) with their own moves, through the playbook converter (`tools/converter/insert.ts`): Invocations, Ghost, Revenant, Thrall. Still to do: the follower forms (Followers, Crew, Animal Companion, Initiates of Danu). The Inventory insert is done with the gear (1.2c).
+
 | 1.2c | Gear and arcana | Preview |
 | 1.2d | Monsters, GM moves and principles | Preview |
 | 1.2e | German for everything (same ids as English) | Preview in German |
