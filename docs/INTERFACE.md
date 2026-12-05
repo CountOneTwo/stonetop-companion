@@ -30,7 +30,7 @@ On a phone, a character is split into **tabs** along the bottom of the screen (l
 | Tab | What's on it |
 |---|---|
 | **Playbook** (decided 2026-12-05) | The playbook **as it's designed in the book**: the whole sheet in its original order, with its inserts in their original form below it. Fully clickable; it's the same data as the other tabs, just laid out like the paper version. |
-| **Sheet** | Name and playbook at the top; **stats** (tap to roll); **HP, armor, XP, level**; **debilities**; **damage die** (tap to roll); **equipped weapons with tags**; load level. Everything you look at during play. |
+| **Sheet** | Name and playbook at the top; **stats in pairs with their debilities** (tap a stat to roll); "Next roll" switch; **HP, armor, XP, level**; **damage die** (tap to roll); **equipped weapons with tags**; load level. Everything you look at during play. |
 | **Moves** | **Every move a player can make** (decided 2026-12-05): basic, special, your playbook's, your inserts'. A row of **checkboxes on top** shows/hides each category (remembered per character). Taken playbook moves first, untaken greyed out. Roll buttons. |
 | **Gear** | Inventory with use boxes and the load total; **+ Add** opens the gear picker (`GEAR.md`). Arcana appear here too. |
 | **Story** | What doesn't change often: background, origin, look, drive, the playbook's other fill-ins. Inserts' non-move parts (e.g. an animal companion's details) appear here as their own sections. Plus the player's **session notes** (A2c). |
@@ -58,7 +58,7 @@ Inserts are entries like everything else (`DATA_MODEL.md`), attached to a charac
 
 ### A3. Rolling *(proposal)*
 - Tapping a stat, a damage die or a move's Roll button opens a **result panel** sliding up from the bottom: dice, total, band, and (for a move) that band's text.
-- **Advantage/disadvantage** (decided 2026-12-05): a three-way switch **normal / advantage / disadvantage** above the stats. It applies to the next roll and then resets to normal. A marked debility preselects disadvantage for the affected stats.
+- **Advantage/disadvantage** (decided 2026-12-05, see `DICE.md` 2): the stats are shown in their three **pairs** (STR/DEX, INT/WIS, CON/CHA) with the matching **debility checkbox under each pair**; a ticked debility gives that pair's rolls disadvantage. Below, a **"Next roll"** switch (disadvantage / normal / advantage) for situational advantage; it resets after the roll. Both cancel out when combined.
 - The panel stays until you close it or roll again, so the table can read it.
 - On a miss, the panel has a **Mark XP** button.
 

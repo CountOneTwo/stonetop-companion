@@ -72,8 +72,16 @@
   .stat { border: 1px solid var(--line); border-radius: 10px; background: var(--card); text-align: center; padding: 6px 0; }
   .stat b { display: block; font-size: 20px; }
   .stat span { font-size: 11px; color: var(--muted); }
-  .stat.dis { border-color: var(--warn); }
-  .stat.dis span { color: var(--warn); }
+  .pairs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .pair { border: 1px solid var(--line); border-radius: 10px; background: var(--card); padding: 5px; }
+  .pair .two { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; }
+  .pair .stat { border: none; padding: 3px 0; }
+  .pair .deb { font-size: 11px; text-align: center; margin-top: 3px; padding-top: 4px; border-top: 1px dashed var(--line); }
+  .pair.on { border-color: var(--warn); background: #fdf3ea; }
+  .pair.on .stat { background: transparent; }
+  .pair.on .stat span, .pair.on .deb { color: var(--warn); }
+  .nextroll { display: flex; align-items: center; gap: 8px; font-size: 11px; color: var(--muted); }
+  .nextroll .advswitch { flex: 1; }
   .tracks { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; text-align: center; }
   .tracks .box { padding: 6px 2px; }
   .tracks b { display: block; font-size: 17px; }
@@ -180,22 +188,18 @@
       <div class="phone">
         <div class="topbar"><div class="iconbtn">‹</div><div class="title">Brannoc <span class="sub">The Heavy · Lvl 3</span></div></div>
         <div class="content">
-          <div class="advswitch"><div>Disadv.</div><div class="on">Normal</div><div>Advantage</div></div>
-          <div class="stats">
-            <div class="stat"><b>+2</b><span>STR</span></div>
-            <div class="stat"><b>+1</b><span>DEX</span></div>
-            <div class="stat"><b>+1</b><span>CON</span></div>
-            <div class="stat dis"><b>0</b><span>INT · dazed</span></div>
-            <div class="stat dis"><b>-1</b><span>WIS · dazed</span></div>
-            <div class="stat"><b>0</b><span>CHA</span></div>
+          <div class="pairs">
+            <div class="pair"><div class="two"><div class="stat"><b>+2</b><span>STR</span></div><div class="stat"><b>+1</b><span>DEX</span></div></div><div class="deb"><span class="cb"></span>weakened</div></div>
+            <div class="pair on"><div class="two"><div class="stat"><b>0</b><span>INT</span></div><div class="stat"><b>-1</b><span>WIS</span></div></div><div class="deb"><span class="cb x"></span>dazed</div></div>
+            <div class="pair"><div class="two"><div class="stat"><b>+1</b><span>CON</span></div><div class="stat"><b>0</b><span>CHA</span></div></div><div class="deb"><span class="cb"></span>miserable</div></div>
           </div>
+          <div class="nextroll"><span>Next roll</span><div class="advswitch"><div>Disadv.</div><div class="on">Normal</div><div>Advantage</div></div></div>
           <div class="tracks">
             <div class="box"><b>14<span style="font-size:11px">/20</span></b><span>HP</span></div>
             <div class="box"><b>1</b><span>Armor</span></div>
             <div class="box"><b>4</b><span>XP</span></div>
             <div class="box"><b>3</b><span>Level</span></div>
           </div>
-          <div class="box"><h4>Debilities</h4><span class="cb"></span>weakened &nbsp;<span class="cb x"></span>dazed &nbsp;<span class="cb"></span>miserable</div>
           <div class="box"><h4>Damage &amp; weapons</h4>
             <span class="btn">🎲 d10 damage</span>
             <div style="margin-top:6px; font-size:12px;"><b>Great axe</b> <span class="tag">close</span><span class="tag">forceful</span> <span class="note-icon">✎ Grandpa's axe</span></div>
@@ -206,7 +210,7 @@
         <div class="tabs"><div><b>📖</b>Playbook</div><div class="on"><b>◉</b>Sheet</div><div><b>⚔</b>Moves</div><div><b>🎒</b>Gear</div><div><b>✎</b>Story</div></div>
       </div>
       <div class="label">Sheet tab</div>
-      <div class="notes"><div class="annot">Three-way switch: applies to the next roll, then back to Normal</div><div class="annot">Dazed is ticked → INT/WIS preselect disadvantage</div></div>
+      <div class="notes"><div class="annot">Each debility sits under the two stats it affects (weakened → STR/DEX, dazed → INT/WIS, miserable → CON/CHA). Dazed is ticked, so INT and WIS rolls get disadvantage automatically.</div><div class="annot">"Next roll" switch: for situational advantage/disadvantage the GM calls (Aid, Interfere, …). Applies to whatever you roll next, then resets. If both apply, they cancel out, as in the rules.</div></div>
     </div>
 
     <!-- Roll result -->
@@ -312,8 +316,12 @@
     </div>
     <div class="cols">
       <div class="col"><h3>Sheet</h3>
-        <div class="advswitch"><div>Disadv.</div><div class="on">Normal</div><div>Advantage</div></div>
-        <div class="stats"><div class="stat"><b>+2</b><span>STR</span></div><div class="stat"><b>+1</b><span>DEX</span></div><div class="stat"><b>+1</b><span>CON</span></div><div class="stat dis"><b>0</b><span>INT</span></div><div class="stat dis"><b>-1</b><span>WIS</span></div><div class="stat"><b>0</b><span>CHA</span></div></div>
+        <div class="pairs">
+          <div class="pair"><div class="two"><div class="stat"><b>+2</b><span>STR</span></div><div class="stat"><b>+1</b><span>DEX</span></div></div><div class="deb"><span class="cb"></span>weakened</div></div>
+          <div class="pair on"><div class="two"><div class="stat"><b>0</b><span>INT</span></div><div class="stat"><b>-1</b><span>WIS</span></div></div><div class="deb"><span class="cb x"></span>dazed</div></div>
+          <div class="pair"><div class="two"><div class="stat"><b>+1</b><span>CON</span></div><div class="stat"><b>0</b><span>CHA</span></div></div><div class="deb"><span class="cb"></span>miserable</div></div>
+        </div>
+        <div class="nextroll"><span>Next roll</span><div class="advswitch"><div>Disadv.</div><div class="on">Normal</div><div>Advantage</div></div></div>
         <div class="tracks"><div class="box"><b>14</b><span>HP /20</span></div><div class="box"><b>1</b><span>Armor</span></div><div class="box"><b>4</b><span>XP</span></div><div class="box"><b>3</b><span>Lvl</span></div></div>
         <div class="box" style="font-size:12px;"><h4>Weapons</h4><b>Great axe</b> <span class="tag">close</span><span class="tag">forceful</span> · <span class="btn">🎲 d10</span></div>
       </div>

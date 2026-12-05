@@ -13,9 +13,16 @@
 - *(proposed)* On a miss, a "Mark XP" button right in the result, since a miss earns XP.
 
 ## 2. Advantage and disadvantage
-- A toggle next to the roll: **normal / advantage / disadvantage**.
-- Advantage: roll 3d6, keep the best two. Disadvantage: roll 3d6, keep the worst two. The result shows all three dice with the dropped one greyed out.
-- *(proposed)* If a debility affecting that stat is marked on the sheet, disadvantage is preselected (the player can still change it).
+Rules (Book I, player moves): advantage = roll an extra die and drop the lowest (3d6, keep the best two); disadvantage = extra die, drop the highest. If a roll has both, they **cancel out**. The result shows all three dice with the dropped one greyed out.
+
+Two sources, handled separately (decided 2026-12-05):
+| Source | Applies to | In the app |
+|---|---|---|
+| **Debilities** | Specific stats: *weakened* → STR, DEX; *dazed* → INT, WIS; *miserable* → CON, CHA (from the playbook's stat block) | Each debility checkbox sits **under the two stats it affects**; a ticked one colors that pair and gives those rolls disadvantage automatically |
+| **Situational** (Aid, Interfere, a move, the GM's call) | One roll, whatever is rolled next | The **"Next roll" switch** (disadvantage / normal / advantage); resets to normal after the roll |
+
+- Both combine by the rules: debility disadvantage + switch advantage → they cancel, and the result says why ("advantage and disadvantage cancel out").
+- Moves that suspend debilities (e.g. Battle Joy) aren't tracked automatically; the player can set the switch to compensate. *(open: a "debilities ignored" toggle?)*
 
 ## 3. Damage dice
 - The playbook's damage die is shown on the sheet; tapping it rolls it.
