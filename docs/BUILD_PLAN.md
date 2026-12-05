@@ -1,11 +1,75 @@
 # Build Plan
 
-> **Status:** Not started. Filled in once the spec is agreed. Each step will end with something you can **see and check**, and one git commit.
+> **Status:** Draft v0.1 (2026-12-05), to be agreed. The order in which v1 gets built. Each step ends with something you can **see and check** before the next step starts (guideline G9), and with one git commit, pushed to GitHub.
+> **⛔ Gate** = a checkpoint where we decide whether to continue as planned.
 
-> **Where we stopped (2026-12-05):** spec phase. Docs skeleton written; dice and GM-mode basics agreed; guided creation, rule checks (warnings only) and languages (English + German, one app-wide setting) decided.
-> Move reference agreed (categories, roll from move, GM moves only in GM mode).
-> Gear agreed in principle (load + warning, custom entries of any kind, arcana in v1). GM screen requested; data model and GM screen written as proposals.
-> Data model, GM screen (free board, lines, opponents panel), templates, creation flows (characters + monsters) and hidden parts agreed in principle. Campaign sync raised (SYNC.md).
-> Sync moved to Later; v1 is fully offline but local-first and campaign-aware.
-> Technology agreed: TypeScript only, Svelte, public GitHub repository `CountOneTwo/stonetop-companion` with GitHub Pages. git history started.
-> **Next:** remaining open details (CHARACTER_SHEET 4, DICE 4, GM_MODE 2), then write the build plan.
+> **Where we stopped (2026-12-05):** spec agreed except small details; repository created (`CountOneTwo/stonetop-companion`), MIT license added. Build plan drafted.
+> **Next:** agree this build plan, then step 0.1.
+
+---
+
+## Phase 0: Foundation
+| # | Step | You can check |
+|---|---|---|
+| 0.1 | Project skeleton: Vite + Svelte + TypeScript, folders and READMEs from `GUIDELINES.md`, installable/offline setup, automatic publishing to GitHub Pages | An empty app opens at its web address on your phone and PC, and can be added to the home screen |
+| 0.2 | Data model in code: entries, blocks, characters (`DATA_MODEL.md`); saving on the device | Automated tests: a test character is saved, reloaded and unchanged |
+
+## Phase 1: Content
+| # | Step | You can check |
+|---|---|---|
+| 1.1 | Converter for **one playbook (The Heavy) + the basic moves**, English | The generated content file, shown as a readable preview page |
+
+**⛔ Gate 1:** is the source data good enough to convert automatically, or does it need more hand work than expected? Decide before converting everything.
+
+| # | Step | You can check |
+|---|---|---|
+| 1.2 | All playbooks, inserts, special moves, gear, arcana, monsters, GM moves; English + German | Preview pages for every kind; a list of spots the converter flagged as uncertain |
+| 1.3 | Hand corrections and rule data (pick N, requires, load, …) added where the source text doesn't say it in a structured way | The list of flagged spots is worked through |
+
+## Phase 2: Character sheet
+| # | Step | You can check |
+|---|---|---|
+| 2.1 | Drawing the blocks (text, checkbox, choice, track, fill-in, stats): a playbook shown read-only | Each playbook looks right on phone and PC |
+| 2.2 | A real character: ticking, filling in, tracks; saved automatically; list of characters (new, duplicate, delete) | Close the browser, reopen: everything is still there |
+| 2.3 | Export / import a character; backup reminder | Move a character from PC to phone by file |
+| 2.4 | Language switch (English / German) and "show English original" | Switch language: text changes, ticks stay |
+
+## Phase 3: Dice and moves
+| # | Step | You can check |
+|---|---|---|
+| 3.1 | Dice: stat rolls, result bands, advantage/disadvantage, debility preselection, roll history, damage die | Tap stats and see correct results; tests for the dice rules |
+| 3.2 | Move reference: categories, search, greyed-out untaken moves | Find any move in a few taps |
+| 3.3 | Rolling from a move, with the result text for the band | Roll Defy Danger and read the 7–9 text in the result |
+
+## Phase 4: Rule checks and creation flows
+| # | Step | You can check |
+|---|---|---|
+| 4.1 | Rule checks as warnings (pick N, requires move/level, stats, derived HP) | Break a rule on purpose: a warning with the reason appears, nothing is blocked |
+| 4.2 | Creation flow engine + **character creation** with "pick for me" | Create a full character step by step; leave halfway and continue later |
+| 4.3 | Levelling up with the level-up checks | Level a character up; warnings when going beyond the rules |
+
+**⛔ Gate 2:** a player can create and play a character at the table with dice and moves. Test it in a real session before building the gear and GM parts.
+
+## Phase 5: Gear and the library
+| # | Step | You can check |
+|---|---|---|
+| 5.1 | Gear picker and inventory with use boxes | Pick special possessions and outfit items |
+| 5.2 | Load level and load warning | Go over the chosen load: warning |
+| 5.3 | Arcana, including hidden parts | Give a character an arcanum with a hidden secret |
+| 5.4 | Your library: custom entries from templates, "Copy and change", export/import | Create your own arcanum and give it to another character by file |
+
+## Phase 6: GM mode
+| # | Step | You can check |
+|---|---|---|
+| 6.1 | GM mode switch; import characters, flip through, edit; overview of everyone's key numbers | Import three characters and flip through them |
+| 6.2 | GM moves and principles in the reference (GM mode only) | They appear in GM mode, not otherwise |
+| 6.3 | GM board: pin entries as cards, free board, lines between cards, several named boards | Build a "fight" board with a monster and some moves |
+| 6.4 | Opponents panel: compact rows with HP and notes | Run a fight with three opponents |
+| 6.5 | Monster creation flow | Build a monster step by step |
+| 6.6 | Campaign export/import (characters, boards, library in one file) | Move a whole campaign to another device |
+
+## Phase 7: Finish v1
+| # | Step | You can check |
+|---|---|---|
+| 7.1 | Phone usability pass (tap targets, one-handed use), attribution page | A full session played on a phone |
+| 7.2 | v1 release | — |

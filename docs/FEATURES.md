@@ -1,4 +1,4 @@
-# Stonetop Companion – Feature Overview
+﻿# Stonetop Companion â€“ Feature Overview
 
 > **Status:** Draft v0.1 (2026-12-05). This is the **entry point** to the specification: what the app is, the rules everything follows, and where each topic is described in detail. Nothing is built until the spec is agreed.
 
@@ -48,7 +48,7 @@ A companion app for the tabletop RPG **Stonetop**. It replaces the paper playboo
 | Scenario prep (monsters, maps, linked notes) | [`SCENARIOS.md`](SCENARIOS.md) | **Later** (not v1) |
 | How the code is built | [`GUIDELINES.md`](GUIDELINES.md) | draft, technology proposed |
 | Technical concept in plain language (stack, hosting, data on the device) | [`TECHNICAL.md`](TECHNICAL.md) | explanation |
-| Build order and progress | [`BUILD_PLAN.md`](BUILD_PLAN.md) | not started |
+| Build order and progress | [`BUILD_PLAN.md`](BUILD_PLAN.md) | draft |
 
 ---
 

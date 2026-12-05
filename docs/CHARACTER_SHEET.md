@@ -26,4 +26,4 @@
 - **v1 scope** (proposed): the nine playbooks, inserts, gear, move reference and dice. The Steading playbook and other extra sheets come later.
 - Rule checks: decided 2026-12-05, yes, see `RULE_CHECKS.md`.
 - Languages: decided 2026-12-05, translations included, see `CONTENT.md` 4.
-- Guided flow: a "pick for me" / random option on steps (names, looks, …)?
+- Guided flow: a **"pick for me"** button on steps with a list to choose from (names, looks, …): decided 2026-12-05, yes.

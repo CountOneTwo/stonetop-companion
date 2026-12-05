@@ -8,8 +8,8 @@
 
 ## 2. Flipping through characters
 - The GM sees a list of the imported characters and can flip between them quickly.
-- *(open)* Read-only, or may the GM edit an imported character?
-- *(open)* An overview showing everyone's key numbers (HP, armor, debilities) side by side?
+- **Imported characters are fully editable** (decided 2026-12-05), like any other data. This keeps the model simple, and later sync will merge changes from both sides anyway (`SYNC.md`).
+- *(proposed)* An **overview** showing everyone's key numbers (HP, armor, debilities, load) side by side, each tappable to open that character.
 
 ## 3. GM tools
 - GM moves and principles in the move reference (`MOVES.md`).
