@@ -95,6 +95,8 @@ export type ChoiceOption = {
   startsChecked?: boolean
   /** How much load (inventory space) the item takes: the ◇ printed in front of it (GEAR.md). */
   load?: number
+  /** The label has a blank (written ___) the player fills in, e.g. "running for your life from ___". */
+  blank?: boolean
   /** What comes with the option: its text, and maybe its own move or a nested choice. */
   details?: Block[]
 }
@@ -162,6 +164,18 @@ export type EntryListBlock = BlockBase & {
   entryIds: string[]
 }
 
+/**
+ * A set of blocks the player fills in as many times as they like, e.g. the Fox's tall tales:
+ * each tale is its own copy of the blocks (DATA_MODEL.md 2).
+ */
+export type RepeatBlock = BlockBase & {
+  type: 'repeat'
+  label: LocalizedText
+  /** What one copy is called, e.g. "Tall tale". */
+  itemLabel: LocalizedText
+  blocks: Block[]
+}
+
 /** Any block. */
 export type Block =
   | TextBlock
@@ -175,5 +189,6 @@ export type Block =
   | StatsBlock
   | HoldBlock
   | EntryListBlock
+  | RepeatBlock
 
 export type BlockType = Block['type']

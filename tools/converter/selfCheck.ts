@@ -21,6 +21,7 @@ function normalize(html: string): string {
 function scopes(blocks: Block[], where: string): { where: string; blocks: Block[] }[] {
   const result = [{ where, blocks }]
   for (const block of blocks) {
+    if (block.type === 'repeat') result.push(...scopes(block.blocks, `${where} → ${block.itemLabel.en}`))
     if (block.type !== 'choice') continue
     for (const option of block.options) {
       if (option.details) result.push(...scopes(option.details, `${where} → ${option.label.en}`))
@@ -30,7 +31,7 @@ function scopes(blocks: Block[], where: string): { where: string; blocks: Block[
 }
 
 function allBlockIds(blocks: Block[]): string[] {
-  return blocks.flatMap((b) => [b.id, ...(b.type === 'choice' ? b.options.flatMap((o) => allBlockIds(o.details ?? [])) : [])])
+  return blocks.flatMap((b) => [b.id, ...(b.type === 'choice' ? b.options.flatMap((o) => allBlockIds(o.details ?? [])) : []), ...(b.type === 'repeat' ? allBlockIds(b.blocks) : [])])
 }
 
 export function selfCheck(entries: Entry[]): Flag[] {

@@ -2,7 +2,7 @@
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
-import type { Block, ChoiceBlock, Entry, TrackBlock } from '../../src/core/model'
+import type { Block, ChoiceBlock, Entry, RepeatBlock, TrackBlock } from '../../src/core/model'
 import { convertBasicMoves } from '../../tools/converter/basicMoves'
 import { convertAll, readSourceFile } from '../../tools/converter/convert'
 import { basicMoveBoundaries, playbookCorrections } from '../../tools/converter/corrections'
@@ -253,6 +253,22 @@ describe('all playbooks', () => {
     expect(JSON.stringify(entries('the-heavy'))).toMatch(/"id":"sword","label":\{"en":"Sword"\},"load":1/)
     const upWithPeople = entry(hero, 'move/the-would-be-hero/up-with-people').blocks.filter((b): b is TrackBlock => b.type === 'track')
     expect(upWithPeople.map((b) => [b.id, b.maximum])).toEqual([['marks-1', 2], ['marks-2', 1]])
+  })
+
+  it('makes the Fox\'s tall tales a repeat block', () => {
+    const fox = entry(entries('the-fox'), 'playbook/the-fox')
+    const tales = fox.blocks.find((b): b is RepeatBlock => b.type === 'repeat')
+    expect(tales?.label.en).toBe('Tall tales')
+    const parts = tales!.blocks.filter((b): b is ChoiceBlock => b.type === 'choice')
+    expect(parts.map((c) => [c.options.length, c.minimumPick ?? c.pick, c.pick])).toEqual([[7, 1, 1], [9, 1, 2], [5, 0, 5]])
+    expect(parts[0].options[0]).toMatchObject({ id: 'got-lost-in', label: { en: '… got lost in' } })
+    expect((parts[0].options[0].details?.[0] as ChoiceBlock).options).toHaveLength(6)
+    expect(parts[1].options.filter((o) => o.blank).map((o) => o.label.en)).toEqual([
+      '… running for your life from ___',
+      '… getting ___ to fight them for you',
+    ])
+    expect(parts[2].label.en).toBe("But all you've got left to show for it is…")
+    expect(tales!.blocks.at(-1)?.type).toBe('fill-in')
   })
 })
 

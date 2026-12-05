@@ -108,6 +108,8 @@ function renderBlock(block: Block, entries: Map<string, Entry>): string {
       ].filter((row): row is string[] => Boolean(row))
       return `<table class="stats">${rows.map(([k, v]) => `<tr><th>${k}</th><td>${plain(v)}</td></tr>`).join('')}</table>`
     }
+    case 'repeat':
+      return `<fieldset class="repeat"><legend>${html(block.label.en)} <span class="note">(as many as the player likes; each one is a “${html(block.itemLabel.en)}”)</span> <code>${plain(block.id)}</code></legend>${renderBlocks(block.blocks, entries)}</fieldset>`
     case 'entry-list':
       return `<p class="entry-list"><b>${html(block.label.en)}:</b> ${block.entryIds
         .map((id) => `<a href="#${plain(id)}">${plain(entries.get(id)?.name.en ?? id)}</a>`)

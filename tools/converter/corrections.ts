@@ -31,6 +31,37 @@ export type PlaybookCorrections = {
   splitLinesBefore?: string[]
   /** Lines the extraction broke in two: a line ending with this text gets the next line joined on. */
   joinLinesEndingWith?: string[]
+  /** Lists printed as a pattern the player fills in again and again ("choose 1 per tale"). */
+  repeats?: RepeatCorrection[]
+}
+
+/**
+ * Turns some choice blocks into one repeat block. Their options are pooled in order, then cut
+ * into the parts below (the extraction glued the lists together).
+ */
+export type RepeatCorrection = {
+  /** Id of the new repeat block; it takes the place of the first choice block. */
+  id: string
+  /** The choice blocks (by id) whose options are pooled. */
+  from: string[]
+  /** What one copy is called. */
+  itemLabel: string
+  parts: RepeatPart[]
+  /** A text field at the end of each copy. */
+  fillIn?: string
+}
+
+export type RepeatPart = {
+  /** The part's label; by default the label of the choice block its first option came from. */
+  label?: string
+  /** How many options it takes from the pool. */
+  options: number
+  pick: number
+  minimumPick?: number
+  /** An option followed by its own short list (pick 1): option id → how many of the next options belong to it. */
+  nested?: Record<string, number>
+  /** Labels as printed, where the extraction lost them: option id → label. ___ marks a blank the player fills in. */
+  labels?: Record<string, string>
 }
 
 /**
@@ -42,7 +73,35 @@ export type PlaybookCorrections = {
 export const playbookCorrections: Record<string, PlaybookCorrections> = {
   // Sacred pouch: origin / material / decoration.
   'the-blessed': { optionGroups: { appearance: [3, 3, 5, 3], 'sacred-pouch': [3, 5, 4] }, optionGroupsChecked: ['appearance', 'sacred-pouch'] },
-  'the-fox': { optionGroups: { appearance: [3, 3, 4, 3] }, optionGroupsChecked: ['appearance'] },
+  'the-fox': {
+    optionGroups: { appearance: [3, 3, 4, 3] },
+    optionGroupsChecked: ['appearance'],
+    // Tall tales, checked against the book by the user (2026-12-05): as many tales as the player likes;
+    // the divider lines in the source are blanks for the player's own text.
+    repeats: [
+      {
+        id: 'tall-tales',
+        from: ['tall-tales-1', 'tall-tales-2'],
+        itemLabel: 'Tall tale',
+        parts: [
+          { options: 13, pick: 1, nested: { 'got-lost-in-choose-1': 6 } },
+          {
+            options: 9,
+            pick: 2,
+            minimumPick: 1,
+            labels: {
+              'running-for-your-life-from': '… running for your life from ___',
+              'getting-to-fight-them-for-you': '… getting ___ to fight them for you',
+              'getting-to-know-that-fine-looking-fellow-lady-person-couple-but-all-youve-got-left-to-show-for-it-is':
+                '… getting to know that fine-looking fellow/lady/person/couple',
+            },
+          },
+          { label: "But all you've got left to show for it is…", options: 5, pick: 5, minimumPick: 0 },
+        ],
+        fillIn: 'The tale',
+      },
+    ],
+  },
   'the-heavy': { optionGroups: { appearance: [3, 3, 4, 3] }, optionGroupsChecked: ['appearance'] },
   'the-judge': {
     optionGroups: { appearance: [3, 3, 4, 3] },

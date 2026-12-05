@@ -11,7 +11,7 @@ import type {
   StatsBlock,
   TextStyle,
 } from '../../src/core/model'
-import { sectionIds, type PlaybookCorrections } from './corrections'
+import { sectionIds, type PlaybookCorrections, type RepeatCorrection } from './corrections'
 import { FlagList, type Flag } from './flags'
 import { cleanInline, english, plainText, slug, titleCase, trimLeadingSeparator } from './inline'
 import { parseSource, type Marker } from './markers'
@@ -510,7 +510,7 @@ export function convertPlaybook(text: string, file: string, corrections: Playboo
                 groupLabel = previous.text.en
               } else groupLabel = label
             }
-            if (pick.perTale) flags.add(`"${plainText(groupLabel)}" (choose … per tale) is a pattern to combine; kept as a simple list.`, unit.item.line, playbookId)
+            if (pick.perTale && !corrections.repeats?.length) flags.add(`"${plainText(groupLabel)}" (choose … per tale) is a pattern to combine; kept as a simple list.`, unit.item.line, playbookId)
             openChoice(groupLabel, pick)
           } else if (pick) {
             // "Choose 1 on each line, or make something up:" / "Answer at least 3 of the following questions": the text stays.
@@ -553,6 +553,7 @@ export function convertPlaybook(text: string, file: string, corrections: Playboo
     closeChoice()
   }
 
+  for (const repeat of corrections.repeats ?? []) applyRepeat(blocks, repeat, flags, playbookId)
   resolveRequirements(pendingRequirements, moveEntries, playbookSlug, playbookId, flags)
 
   const playbook: Entry = {
@@ -651,4 +652,66 @@ function convertStats(json: string, line: number, flags: FlagList, entryId: stri
     }
   }
   return blocks
+}
+
+/**
+ * Turns the choice blocks named in a hand correction into one repeat block (e.g. the Fox's tall
+ * tales): the options are pooled and cut into the correction's parts (corrections.ts).
+ */
+function applyRepeat(blocks: Block[], repeat: RepeatCorrection, flags: FlagList, playbookId: string): void {
+  const sources = repeat.from.map((id) => blocks.find((b): b is ChoiceBlock => b.type === 'choice' && b.id === id))
+  if (sources.some((b) => !b)) {
+    flags.add(`Hand correction "${repeat.id}": choice blocks ${repeat.from.join(', ')} not all found; left as they are.`, undefined, playbookId)
+    return
+  }
+  const choices = sources as ChoiceBlock[]
+  const pool = choices.flatMap((choice) => choice.options.map((option) => ({ option, from: choice })))
+  const wanted = repeat.parts.reduce((sum, part) => sum + part.options, 0)
+  if (pool.length !== wanted) {
+    flags.add(`Hand correction "${repeat.id}": expected ${wanted} options, found ${pool.length}; left as they are.`, undefined, playbookId)
+    return
+  }
+
+  const inner: Block[] = []
+  let at = 0
+  repeat.parts.forEach((part, index) => {
+    const taken = pool.slice(at, at + part.options)
+    at += part.options
+    const options: ChoiceOption[] = []
+    for (let i = 0; i < taken.length; i++) {
+      const option: ChoiceOption = { ...taken[i].option }
+      const label = part.labels?.[option.id]
+      if (label) {
+        option.label = english(label)
+        option.id = slug(label)
+        if (label.includes('___')) option.blank = true
+      }
+      const nestedCount = part.nested?.[taken[i].option.id]
+      if (nestedCount) {
+        const nestedLabel = option.label.en.replace(/\s*\((?:pick|choose) [^)]*\)\s*/i, '').trim()
+        option.label = english(nestedLabel)
+        option.id = slug(nestedLabel)
+        const nestedOptions = taken.slice(i + 1, i + 1 + nestedCount).map((t) => t.option)
+        option.details = [{ id: option.id, type: 'choice', label: english(nestedLabel), pick: 1, options: nestedOptions }]
+        i += nestedCount
+      }
+      options.push(option)
+    }
+    const choice: ChoiceBlock = {
+      id: `${repeat.id}-${index + 1}`,
+      type: 'choice',
+      label: english(part.label ?? taken[0].from.label.en),
+      pick: part.pick,
+      options,
+    }
+    if (part.minimumPick !== undefined) choice.minimumPick = part.minimumPick
+    inner.push(choice)
+  })
+  if (repeat.fillIn) inner.push({ id: slug(repeat.fillIn), type: 'fill-in', label: english(repeat.fillIn), multiline: true })
+
+  const first = blocks.indexOf(choices[0])
+  const heading = blocks.slice(0, first).reverse().find((b) => b.type === 'text' && b.style === 'heading')
+  const label = heading?.type === 'text' ? heading.text.en : repeat.itemLabel
+  for (const choice of choices.slice(1)) blocks.splice(blocks.indexOf(choice), 1)
+  blocks.splice(first, 1, { id: repeat.id, type: 'repeat', label: english(label), itemLabel: english(repeat.itemLabel), blocks: inner })
 }

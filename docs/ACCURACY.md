@@ -30,6 +30,7 @@ Run on every conversion; anything that fails becomes a **spot to check** on the 
 |---|---|---|---|
 | The Heavy, basic moves | (converter step 1.1, by eye) | 2026-12-05 | 4 spots, 1 resolved (XP) |
 | All nine playbooks | (converter step 1.2a, self-checks + spot checks by eye) | 2026-12-05 | 0 failed self-checks; 30 spots to check, mostly appearance lines and write-in lines |
+| Spots walked through with the user (book open) | the user | 2026-12-05 | Appearance and sacred-pouch groupings confirmed; ◇ = load vs. boxes confirmed; Up With People marks split; Fox tall tales rebuilt as a repeat block. 11 spots left (starting-move OR choices, two text-only requirements) |
 
 ## 4. Report a problem (in the app)
 *(Built in step 3.4, before the first real session at Gate 2.)*

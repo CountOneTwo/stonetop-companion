@@ -877,187 +877,232 @@
           }
         },
         {
-          "id": "tall-tales-1",
-          "type": "choice",
+          "id": "tall-tales",
+          "type": "repeat",
           "label": {
-            "en": "There was that time that you…"
+            "en": "Tall tales"
           },
-          "pick": 1,
-          "options": [
+          "itemLabel": {
+            "en": "Tall tale"
+          },
+          "blocks": [
             {
-              "id": "got-lost-in-choose-1",
+              "id": "tall-tales-1",
+              "type": "choice",
               "label": {
-                "en": "… got lost in (choose 1)"
-              }
+                "en": "There was that time that you…"
+              },
+              "pick": 1,
+              "options": [
+                {
+                  "id": "got-lost-in",
+                  "label": {
+                    "en": "… got lost in"
+                  },
+                  "details": [
+                    {
+                      "id": "got-lost-in",
+                      "type": "choice",
+                      "label": {
+                        "en": "… got lost in"
+                      },
+                      "pick": 1,
+                      "options": [
+                        {
+                          "id": "the-great-wood",
+                          "label": {
+                            "en": "the Great Wood"
+                          }
+                        },
+                        {
+                          "id": "the-flats",
+                          "label": {
+                            "en": "the Flats"
+                          }
+                        },
+                        {
+                          "id": "the-steplands",
+                          "label": {
+                            "en": "the Steplands"
+                          }
+                        },
+                        {
+                          "id": "ferriers-fen",
+                          "label": {
+                            "en": "Ferrier's Fen"
+                          }
+                        },
+                        {
+                          "id": "the-foothills",
+                          "label": {
+                            "en": "the Foothills"
+                          }
+                        },
+                        {
+                          "id": "the-huffel-peaks",
+                          "label": {
+                            "en": "the Huffel Peaks"
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "were-on-watch-when-the-crinwin-raided",
+                  "label": {
+                    "en": "… were on watch when the crinwin raided"
+                  }
+                },
+                {
+                  "id": "dared-each-other-to-explore-the-ruined-tower",
+                  "label": {
+                    "en": "… dared each other to explore the Ruined Tower"
+                  }
+                },
+                {
+                  "id": "managed-to-rile-up-a-small-band-of-hillfolk",
+                  "label": {
+                    "en": "… managed to rile up a small band of Hillfolk"
+                  }
+                },
+                {
+                  "id": "braved-the-labyrinth-just-a-little",
+                  "label": {
+                    "en": "… braved the Labyrinth, just a little"
+                  }
+                },
+                {
+                  "id": "stole-that-crazy-old-mans-book",
+                  "label": {
+                    "en": "… stole that crazy old man's book"
+                  }
+                },
+                {
+                  "id": "went-poking-about-the-old-barrow-mounds",
+                  "label": {
+                    "en": "… went poking about the old Barrow Mounds"
+                  }
+                }
+              ]
             },
             {
-              "id": "the-great-wood",
+              "id": "tall-tales-2",
+              "type": "choice",
               "label": {
-                "en": "the Great Wood"
-              }
+                "en": "And you ended up…"
+              },
+              "pick": 2,
+              "options": [
+                {
+                  "id": "running-for-your-life-from",
+                  "label": {
+                    "en": "… running for your life from ___"
+                  },
+                  "blank": true
+                },
+                {
+                  "id": "landing-a-well-placed-blow",
+                  "label": {
+                    "en": "… landing a well-placed blow"
+                  }
+                },
+                {
+                  "id": "interrupting-a-strange-creepy-gathering",
+                  "label": {
+                    "en": "… interrupting a strange, creepy gathering"
+                  }
+                },
+                {
+                  "id": "stumbling-on-a-beast-biggern-anything",
+                  "label": {
+                    "en": "… stumbling on a beast, bigger'n anything"
+                  }
+                },
+                {
+                  "id": "with-a-sack-full-of-treasure",
+                  "label": {
+                    "en": "… with a sack full of treasure"
+                  }
+                },
+                {
+                  "id": "getting-to-fight-them-for-you",
+                  "label": {
+                    "en": "… getting ___ to fight them for you"
+                  },
+                  "blank": true
+                },
+                {
+                  "id": "face-to-face-with-a-ghost-fae-demon",
+                  "label": {
+                    "en": "… face to face with a ghost/Fae/demon"
+                  }
+                },
+                {
+                  "id": "finding-those-strange-old-runes",
+                  "label": {
+                    "en": "… finding those strange old runes"
+                  }
+                },
+                {
+                  "id": "getting-to-know-that-fine-looking-fellow-lady-person-couple",
+                  "label": {
+                    "en": "… getting to know that fine-looking fellow/lady/person/couple"
+                  }
+                }
+              ],
+              "minimumPick": 1
             },
             {
-              "id": "the-flats",
+              "id": "tall-tales-3",
+              "type": "choice",
               "label": {
-                "en": "the Flats"
-              }
+                "en": "But all you've got left to show for it is…"
+              },
+              "pick": 5,
+              "options": [
+                {
+                  "id": "a-story-no-one-believes",
+                  "label": {
+                    "en": "… a story no one believes."
+                  }
+                },
+                {
+                  "id": "a-nasty-scar-wanna-see",
+                  "label": {
+                    "en": "… a nasty scar; wanna see?"
+                  }
+                },
+                {
+                  "id": "the-occasional-nightmare",
+                  "label": {
+                    "en": "… the occasional nightmare."
+                  }
+                },
+                {
+                  "id": "this-map-with-runes-no-one-can-read",
+                  "label": {
+                    "en": "… this map with runes no one can read."
+                  }
+                },
+                {
+                  "id": "this-key-that-opens-who-knows-what",
+                  "label": {
+                    "en": "… this key that opens who-knows-what."
+                  }
+                }
+              ],
+              "minimumPick": 0
             },
             {
-              "id": "the-steplands",
+              "id": "the-tale",
+              "type": "fill-in",
               "label": {
-                "en": "the Steplands"
-              }
-            },
-            {
-              "id": "ferriers-fen",
-              "label": {
-                "en": "Ferrier's Fen"
-              }
-            },
-            {
-              "id": "the-foothills",
-              "label": {
-                "en": "the Foothills"
-              }
-            },
-            {
-              "id": "the-huffel-peaks",
-              "label": {
-                "en": "the Huffel Peaks"
-              }
-            },
-            {
-              "id": "were-on-watch-when-the-crinwin-raided",
-              "label": {
-                "en": "… were on watch when the crinwin raided"
-              }
-            },
-            {
-              "id": "dared-each-other-to-explore-the-ruined-tower",
-              "label": {
-                "en": "… dared each other to explore the Ruined Tower"
-              }
-            },
-            {
-              "id": "managed-to-rile-up-a-small-band-of-hillfolk",
-              "label": {
-                "en": "… managed to rile up a small band of Hillfolk"
-              }
-            },
-            {
-              "id": "braved-the-labyrinth-just-a-little",
-              "label": {
-                "en": "… braved the Labyrinth, just a little"
-              }
-            },
-            {
-              "id": "stole-that-crazy-old-mans-book",
-              "label": {
-                "en": "… stole that crazy old man's book"
-              }
-            },
-            {
-              "id": "went-poking-about-the-old-barrow-mounds",
-              "label": {
-                "en": "… went poking about the old Barrow Mounds"
-              }
+                "en": "The tale"
+              },
+              "multiline": true
             }
           ]
-        },
-        {
-          "id": "tall-tales-2",
-          "type": "choice",
-          "label": {
-            "en": "And you ended up…"
-          },
-          "pick": 2,
-          "options": [
-            {
-              "id": "running-for-your-life-from",
-              "label": {
-                "en": "… running for your life from"
-              }
-            },
-            {
-              "id": "landing-a-well-placed-blow",
-              "label": {
-                "en": "… landing a well-placed blow"
-              }
-            },
-            {
-              "id": "interrupting-a-strange-creepy-gathering",
-              "label": {
-                "en": "… interrupting a strange, creepy gathering"
-              }
-            },
-            {
-              "id": "stumbling-on-a-beast-biggern-anything",
-              "label": {
-                "en": "… stumbling on a beast, bigger'n anything"
-              }
-            },
-            {
-              "id": "with-a-sack-full-of-treasure",
-              "label": {
-                "en": "… with a sack full of treasure"
-              }
-            },
-            {
-              "id": "getting-to-fight-them-for-you",
-              "label": {
-                "en": "… getting to fight them for you"
-              }
-            },
-            {
-              "id": "face-to-face-with-a-ghost-fae-demon",
-              "label": {
-                "en": "… face to face with a ghost/Fae/demon"
-              }
-            },
-            {
-              "id": "finding-those-strange-old-runes",
-              "label": {
-                "en": "… finding those strange old runes"
-              }
-            },
-            {
-              "id": "getting-to-know-that-fine-looking-fellow-lady-person-couple-but-all-youve-got-left-to-show-for-it-is",
-              "label": {
-                "en": "… getting to know that fine-looking fellow/ lady/person/couple But all you've got left to show for it is…"
-              }
-            },
-            {
-              "id": "a-story-no-one-believes",
-              "label": {
-                "en": "… a story no one believes."
-              }
-            },
-            {
-              "id": "a-nasty-scar-wanna-see",
-              "label": {
-                "en": "… a nasty scar; wanna see?"
-              }
-            },
-            {
-              "id": "the-occasional-nightmare",
-              "label": {
-                "en": "… the occasional nightmare."
-              }
-            },
-            {
-              "id": "this-map-with-runes-no-one-can-read",
-              "label": {
-                "en": "… this map with runes no one can read."
-              }
-            },
-            {
-              "id": "this-key-that-opens-who-knows-what",
-              "label": {
-                "en": "… this key that opens who-knows-what."
-              }
-            }
-          ],
-          "minimumPick": 1
         },
         {
           "id": "heading/introductions",
