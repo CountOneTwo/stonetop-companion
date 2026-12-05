@@ -96,7 +96,7 @@ export const playbookCorrections: Record<string, PlaybookCorrections> = {
                 '… getting to know that fine-looking fellow/lady/person/couple',
             },
           },
-          { label: "But all you've got left to show for it is…", options: 5, pick: 5, minimumPick: 0 },
+          { label: "But all you've got left to show for it is…", options: 5, pick: 5, minimumPick: 1 },
         ],
         fillIn: 'The tale',
       },

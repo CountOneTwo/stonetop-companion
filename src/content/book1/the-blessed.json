@@ -827,6 +827,33 @@
           }
         },
         {
+          "type": "starting-moves",
+          "moves": [
+            "move/the-blessed/spirit-tongue",
+            "move/the-blessed/call-the-spirits"
+          ],
+          "ofChoice": 1,
+          "backgroundCount": 1,
+          "fromBackground": {
+            "initiate": {
+              "moves": [
+                "move/the-blessed/rites-of-the-land"
+              ]
+            },
+            "raised-by-wolves": {
+              "moves": [
+                "move/the-blessed/trackless-step"
+              ]
+            },
+            "vessel": {
+              "moves": [
+                "move/the-blessed/danus-grasp"
+              ]
+            }
+          },
+          "id": "starting-moves"
+        },
+        {
           "id": "moves",
           "type": "entry-list",
           "label": {

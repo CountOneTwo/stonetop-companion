@@ -60,6 +60,14 @@ export function selfCheck(entries: Entry[]): Flag[] {
       if (saysRoll && !roll) add(entry, `${scope.where}: the text says "roll +…" but no roll was read.`)
       if (roll && !results) add(entry, `${scope.where}: a roll without results.`)
 
+      // A move that says it can be taken again ("Each time you take this move", "a different playbook
+      // each time") must say how often (the boxes printed next to it).
+      const taken = scope.blocks.find((b) => b.type === 'checkbox' && b.id === 'taken')
+      const saysAgain = /each (?:additional )?time you take this move|different playbook each time/.test(allText)
+      if (entry.kind === 'move' && taken?.type === 'checkbox' && saysAgain && !taken.timesTakeable) {
+        add(entry, `${scope.where}: the text says it can be taken more than once, but no number of times was read.`)
+      }
+
       // Every result text must appear word for word in the move's text.
       if (results) {
         const bands = [results.strongHit, results.weakHit, results.miss, results.eitherWay, ...(results.list ?? [])]
@@ -76,11 +84,20 @@ export function selfCheck(entries: Entry[]): Flag[] {
           add(entry, `${scope.where}: "${block.label.en}" asks to pick ${block.pick} but has ${block.options.length} options.`)
         }
         if (block.type === 'checkbox') {
-          for (const id of block.rule?.requires ?? []) if (!ids.has(id)) add(entry, `Requires "${id}", which doesn't exist.`)
+          const named = [...(block.rule?.requires ?? []), ...(block.rule?.requiresOneOf ?? []), block.rule?.replaces, block.rule?.requiresAllMarks]
+          for (const id of named) if (id && !ids.has(id)) add(entry, `Requires "${id}", which doesn't exist.`)
           if (block.rule?.requiresPlaybook && !ids.has(block.rule.requiresPlaybook)) add(entry, `Requires the playbook "${block.rule.requiresPlaybook}", which doesn't exist.`)
         }
         if (block.type === 'entry-list') {
           for (const id of block.entryIds) if (!ids.has(id)) add(entry, `Lists "${id}", which doesn't exist.`)
+        }
+        if (block.type === 'starting-moves') {
+          const named = [
+            ...block.moves,
+            ...(block.oneOf ?? []).flat(),
+            ...Object.values(block.fromBackground ?? {}).flatMap((b) => [...b.moves, ...(b.oneOf ?? []).flat()]),
+          ]
+          for (const id of named) if (!ids.has(id)) add(entry, `Starting moves name "${id}", which doesn't exist.`)
         }
       }
     }

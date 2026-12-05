@@ -776,6 +776,15 @@
           }
         },
         {
+          "type": "starting-moves",
+          "moves": [
+            "move/the-lightbearer/consecrated-flame",
+            "move/the-lightbearer/invoke-the-sun-god"
+          ],
+          "ofChoice": 1,
+          "id": "starting-moves"
+        },
+        {
           "id": "moves",
           "type": "entry-list",
           "label": {

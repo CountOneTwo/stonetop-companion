@@ -75,6 +75,9 @@ function renderBlock(block: Block, entries: Map<string, Entry>): string {
         rule?.requiresPlaybook && `playbook ${rule.requiresPlaybook}`,
         rule?.requiresStat && `${rule.requiresStat.stat} +${rule.requiresStat.minimum}`,
         ...(rule?.requires ?? []).map((id) => `<a href="#${plain(id)}">${plain(entries.get(id)?.name.en ?? id)}</a>`),
+        rule?.requiresOneOf && `one of ${rule.requiresOneOf.map((id) => `<a href="#${plain(id)}">${plain(entries.get(id)?.name.en ?? id)}</a>`).join(' / ')}`,
+        rule?.requiresAllMarks && `all marks of <a href="#${plain(rule.requiresAllMarks)}">${plain(entries.get(rule.requiresAllMarks)?.name.en ?? rule.requiresAllMarks)}</a>`,
+        rule?.replaces && `replaces <a href="#${plain(rule.replaces)}">${plain(entries.get(rule.replaces)?.name.en ?? rule.replaces)}</a>`,
       ].filter(Boolean)
       return `<p class="checkbox">${block.startsChecked ? '☑' : '☐'} ${html(block.label.en)}${
         parts.length ? ` ${ruleData('rule', parts.join(' · '))}` : ''
@@ -107,6 +110,20 @@ function renderBlock(block: Block, entries: Map<string, Entry>): string {
         block.debilities && ['Debilities', block.debilities.map((d) => `${d.label.en} (${d.stats.join('/')})`).join(', ')],
       ].filter((row): row is string[] => Boolean(row))
       return `<table class="stats">${rows.map(([k, v]) => `<tr><th>${k}</th><td>${plain(v)}</td></tr>`).join('')}</table>`
+    }
+    case 'starting-moves': {
+      const link = (id: string) => `<a href="#${plain(id)}">${plain(entries.get(id)?.name.en ?? id)}</a>`
+      const backgrounds = Object.entries(block.fromBackground ?? {}).map(
+        ([option, given]) => `${plain(option)}: ${[...given.moves.map(link), ...(given.oneOf ?? []).map((g) => g.map(link).join(' or '))].join(', ')}`,
+      )
+      const parts = [
+        block.moves.length && `start with ${block.moves.map(link).join(', ')}`,
+        ...(block.oneOf ?? []).map((group) => `1 of ${group.map(link).join(' / ')}`),
+        block.backgroundCount !== undefined && `${block.backgroundCount === 'all' ? 'all' : block.backgroundCount} from the background`,
+        block.ofChoice && `${block.ofChoice} of the player's choice`,
+        backgrounds.length && `background moves: ${backgrounds.join('; ')}`,
+      ].filter(Boolean)
+      return ruleData('starting moves', parts.join(' · '))
     }
     case 'repeat':
       return `<fieldset class="repeat"><legend>${html(block.label.en)} <span class="note">(as many as the player likes; each one is a “${html(block.itemLabel.en)}”)</span> <code>${plain(block.id)}</code></legend>${renderBlocks(block.blocks, entries)}</fieldset>`

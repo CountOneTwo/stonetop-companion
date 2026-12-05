@@ -10,6 +10,7 @@ import { cleanInline, slug, titleCase } from '../../tools/converter/inline'
 import { unescapeText } from '../../tools/converter/markers'
 import { convertMoveBody, findOwnRoll, splitBands, triggerPhrase, type BodyItem } from '../../tools/converter/moveBody'
 import { convertPlaybook, readPick } from '../../tools/converter/playbook'
+import { selfCheck } from '../../tools/converter/selfCheck'
 import { playbookFiles } from '../../tools/converter/sourceFiles'
 
 const basic = convertBasicMoves(readSourceFile('book1/player-moves.txt'), 'book1/player-moves.txt', basicMoveBoundaries)
@@ -255,12 +256,66 @@ describe('all playbooks', () => {
     expect(upWithPeople.map((b) => [b.id, b.maximum])).toEqual([['marks-1', 2], ['marks-2', 1]])
   })
 
+  it('reads the starting moves, with "either … or" choices and background moves', () => {
+    const starting = (name: string) => block(entry(entries(name), `playbook/${name}`), 'starting-moves')
+    expect(starting('the-heavy')).toMatchObject({
+      moves: ['move/the-heavy/dangerous', 'move/the-heavy/hard-to-kill'],
+      oneOf: [['move/the-heavy/armored', 'move/the-heavy/uncanny-reflexes']],
+      ofChoice: 0,
+    })
+    // "if you take the Formidable move" is not a background move.
+    expect(starting('the-heavy').fromBackground).toBeUndefined()
+    expect(starting('the-fox')).toMatchObject({
+      moves: [],
+      oneOf: [['move/the-fox/ambush', 'move/the-fox/skill-at-arms'], ['move/the-fox/danger-sense', 'move/the-fox/perceptive']],
+      ofChoice: 1,
+      fromBackground: { 'a-life-of-crime': { oneOf: [['move/the-fox/burgle', 'move/the-fox/light-fingers']] } },
+    })
+    expect(starting('the-marshal')).toMatchObject({ backgroundCount: 'all', ofChoice: 1 })
+    expect(starting('the-blessed').backgroundCount).toBe(1)
+    expect(Object.keys(starting('the-seeker').fromBackground ?? {})).toEqual(['patriot', 'antiquarian', 'witch-hunter'])
+  })
+
+  it('keeps a background together when its text has a pick in the middle of a sentence', () => {
+    const seeker = entry(entries('the-seeker'), 'playbook/the-seeker')
+    expect(seeker.blocks.some((b) => b.id.startsWith('background-'))).toBe(false)
+    const witchHunter = block(seeker, 'choice', 'background').options.find((o) => o.id === 'witch-hunter')
+    const arcana = witchHunter?.details?.find((b): b is ChoiceBlock => b.type === 'choice')
+    expect(arcana?.options.map((o) => [o.label.en, o.load])).toEqual([
+      ['The Demonhide Cloak', 1],
+      ['The Redwood Effigy', undefined],
+      ['The Twisted Spear', 2],
+    ])
+    // …while an indented sub-list still ends before the next top-level line.
+    const judge = entry(entries('the-judge'), 'playbook/the-judge')
+    expect(block(judge, 'choice', 'special-possessions').options.map((o) => o.id)).toContain('scribes-tools')
+  })
+
+  it('reads requirements on another playbook\'s move and on all marks of a move', () => {
+    expect(block(entry(entries('the-ranger'), 'move/the-ranger/alpha'), 'checkbox').rule?.requiresOneOf).toEqual([
+      'move/the-ranger/wild-speech',
+      'move/the-blessed/spirit-tongue',
+    ])
+    expect(block(entry(entries('the-would-be-hero'), 'move/the-would-be-hero/superior-stat'), 'checkbox').rule?.requiresAllMarks).toBe(
+      'move/the-would-be-hero/potential-for-greatness',
+    )
+  })
+
+  it('reads how often a move can be taken, and checks it against the text', () => {
+    const marshal = entries('the-marshal')
+    expect(block(entry(marshal, 'move/the-marshal/veteran-crew'), 'checkbox').timesTakeable).toBe(2)
+    expect(block(entry(entries('the-would-be-hero'), 'move/the-would-be-hero/versatile'), 'checkbox').timesTakeable).toBe(3)
+    const broken = structuredClone(entry(marshal, 'move/the-marshal/arts-of-war'))
+    delete block(broken, 'checkbox').timesTakeable
+    expect(selfCheck([broken]).map((f) => f.message)).toContainEqual(expect.stringContaining('more than once'))
+  })
+
   it('makes the Fox\'s tall tales a repeat block', () => {
     const fox = entry(entries('the-fox'), 'playbook/the-fox')
     const tales = fox.blocks.find((b): b is RepeatBlock => b.type === 'repeat')
     expect(tales?.label.en).toBe('Tall tales')
     const parts = tales!.blocks.filter((b): b is ChoiceBlock => b.type === 'choice')
-    expect(parts.map((c) => [c.options.length, c.minimumPick ?? c.pick, c.pick])).toEqual([[7, 1, 1], [9, 1, 2], [5, 0, 5]])
+    expect(parts.map((c) => [c.options.length, c.minimumPick ?? c.pick, c.pick])).toEqual([[7, 1, 1], [9, 1, 2], [5, 1, 5]])
     expect(parts[0].options[0]).toMatchObject({ id: 'got-lost-in', label: { en: '… got lost in' } })
     expect((parts[0].options[0].details?.[0] as ChoiceBlock).options).toHaveLength(6)
     expect(parts[1].options.filter((o) => o.blank).map((o) => o.label.en)).toEqual([

@@ -883,6 +883,21 @@
           }
         },
         {
+          "type": "starting-moves",
+          "moves": [
+            "move/the-heavy/dangerous",
+            "move/the-heavy/hard-to-kill"
+          ],
+          "ofChoice": 0,
+          "oneOf": [
+            [
+              "move/the-heavy/armored",
+              "move/the-heavy/uncanny-reflexes"
+            ]
+          ],
+          "id": "starting-moves"
+        },
+        {
           "id": "moves",
           "type": "entry-list",
           "label": {

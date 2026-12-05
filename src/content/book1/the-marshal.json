@@ -763,6 +763,28 @@
           }
         },
         {
+          "type": "starting-moves",
+          "moves": [
+            "move/the-marshal/crew",
+            "move/the-marshal/logistics"
+          ],
+          "ofChoice": 1,
+          "backgroundCount": "all",
+          "fromBackground": {
+            "scion": {
+              "moves": [
+                "move/the-marshal/veteran-crew"
+              ]
+            },
+            "luminary": {
+              "moves": [
+                "move/the-marshal/we-happy-few"
+              ]
+            }
+          },
+          "id": "starting-moves"
+        },
+        {
           "id": "moves",
           "type": "entry-list",
           "label": {

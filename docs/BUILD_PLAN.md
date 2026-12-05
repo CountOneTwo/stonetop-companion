@@ -3,7 +3,7 @@
 > **Status:** Agreed v0.2 (2026-12-05). Updated with the interface decisions (`INTERFACE.md`). The order in which v1 gets built. Each step ends with something you can **see and check** before the next step starts (guideline G9), and with one git commit, pushed to GitHub.
 > **⛔ Gate** = a checkpoint where we decide whether to continue as planned.
 
-> **Where we stopped (2026-12-05):** step 1.2a built (53 automated tests pass). Walking through the spots to check with the user: 30 → 11. Left: starting-move "either … or" choices (8, solvable from the text), "Wild Speech or Spirit Tongue" (needs cross-playbook links), Superior Stat "all 6 marks" (text only).
+> **Where we stopped (2026-12-06):** step 1.2a built (57 automated tests pass). All spots to check walked through with the user: 30 → 0 (`ACCURACY.md` 3). That also covered much of step 1.3 (load, starting moves, cross-playbook requirements, tall tales as a repeat block).
 > **Gate 1 passed (2026-12-05):** convert automatically, with self-checks and a "Report a problem" function (`ACCURACY.md`).
 > **Next:** step 1.2b (special moves, inserts).
 

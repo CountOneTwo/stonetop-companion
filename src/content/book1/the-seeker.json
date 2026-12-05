@@ -176,36 +176,46 @@
                   "text": {
                     "en": "You've dedicated your life to rooting out and destroying horrors and their servants. What set you down this path? What did you sacrifice to walk it? What led you to call Stonetop home?"
                   }
+                },
+                {
+                  "id": "background/witch-hunter/text-2",
+                  "type": "text",
+                  "style": "paragraph",
+                  "text": {
+                    "en": "Regardless, you start with the Everything Bleeds move and are Well Versed in (pick 1) the Fae, the Things Below, or the Last Door and what lies beyond (go mark them now). You've also acquired 1 major arcanum:"
+                  }
+                },
+                {
+                  "id": "background/witch-hunter",
+                  "type": "choice",
+                  "label": {
+                    "en": "Witch Hunter"
+                  },
+                  "pick": 1,
+                  "options": [
+                    {
+                      "id": "the-demonhide-cloak",
+                      "label": {
+                        "en": "The Demonhide Cloak"
+                      },
+                      "load": 1
+                    },
+                    {
+                      "id": "the-redwood-effigy",
+                      "label": {
+                        "en": "The Redwood Effigy"
+                      }
+                    },
+                    {
+                      "id": "the-twisted-spear",
+                      "label": {
+                        "en": "The Twisted Spear"
+                      },
+                      "load": 2
+                    }
+                  ]
                 }
               ]
-            }
-          ]
-        },
-        {
-          "id": "background-2",
-          "type": "choice",
-          "label": {
-            "en": "Regardless, you start with the Everything Bleeds move and are Well Versed in the Fae, the Things Below, or the Last Door and what lies beyond (go mark them now). You've also acquired 1 major arcanum:"
-          },
-          "pick": 1,
-          "options": [
-            {
-              "id": "the-demonhide-cloak",
-              "label": {
-                "en": "◇ The Demonhide Cloak"
-              }
-            },
-            {
-              "id": "the-redwood-effigy",
-              "label": {
-                "en": "The Redwood Effigy"
-              }
-            },
-            {
-              "id": "the-twisted-spear",
-              "label": {
-                "en": "◇◇ The Twisted Spear"
-              }
             }
           ]
         },
@@ -818,6 +828,33 @@
           "text": {
             "en": "You start with Well Versed, Work With What You've Got, plus 1 from your Background."
           }
+        },
+        {
+          "type": "starting-moves",
+          "moves": [
+            "move/the-seeker/well-versed",
+            "move/the-seeker/work-with-what-youve-got"
+          ],
+          "ofChoice": 0,
+          "backgroundCount": 1,
+          "fromBackground": {
+            "patriot": {
+              "moves": [
+                "move/the-seeker/lets-make-a-deal"
+              ]
+            },
+            "antiquarian": {
+              "moves": [
+                "move/the-seeker/polyglot"
+              ]
+            },
+            "witch-hunter": {
+              "moves": [
+                "move/the-seeker/everything-bleeds"
+              ]
+            }
+          },
+          "id": "starting-moves"
         },
         {
           "id": "text-5",

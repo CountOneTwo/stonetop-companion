@@ -28,10 +28,11 @@ Why this matters:
 | `trigger` | "When you …" (the short form, for the compact view) | Defy Danger's trigger |
 | `roll` | A roll with a stat (or a choice of stats) | "+DEX or +CON" |
 | `results` | The 10+ / 7–9 / 6- / "either way" outcomes, plus a list they refer to | Defy Danger's results |
-| `checkbox` | One box that can be ticked (with optional rule: requires a move, one of several moves, a level, playbook or stat; replaces another move; can be taken N times) | A playbook move |
+| `checkbox` | One box that can be ticked (with optional rule: requires a move, one of several moves (also another playbook's, e.g. Alpha: Wild Speech or the Blessed's Spirit Tongue), a level, playbook or stat, all boxes of another move ticked (Superior Stat: all 6 marks in Potential for Greatness); replaces another move; can be taken N times, the boxes printed next to it) | A playbook move |
 | `choice` | Pick N from a list (or "pick 1 or 2", "up to 3"); each option can carry its own blocks (text, a move, a nested choice); an option can have a load (◇ in front of an item) and a blank the player writes into ("running for your life from ___") | "Special possessions (pick 2)" |
 | `entry-list` | A list of other entries | The Heavy's moves |
 | `repeat` | A set of blocks the player fills in as many times as they like; each copy is stored on the character on its own | The Fox's tall tales (each tale: 3 choices and a text field) |
+| `starting-moves` | Which moves a new character starts with: fixed moves, "either X OR Y" groups (pick 1 each), the moves each background gives (also "either X or Y"), how many of those count ("1 from your Background", "any"), and how many more of the player's choice | The Fox: Ambush OR Skill at Arms; Danger Sense OR Perceptive; 1 of your choice; A Life of Crime adds Burgle or Light Fingers |
 | `track` | A number or a row of boxes | HP, XP, uses ◇◇◇, an arcanum's charge, a move's own marks (Unstoppable ◇◇◇◇◇) |
 | `hold` | A counter a move gives you to spend later: its name, how much each result gives, what it can be spent on, when it's lost | Defend: 10+ hold 3 Readiness (4 with a shield), 7–9 hold 1; spend 1-for-1; lost when you go on the offense |
 | `fill-in` | A text field | Name, look, notes |

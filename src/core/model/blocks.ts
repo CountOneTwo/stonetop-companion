@@ -72,6 +72,8 @@ export type CheckboxRule = {
   requiresStat?: { stat: StatKey; minimum: number }
   /** At least one of these entries must be ticked ("Wild Speech or Spirit Tongue"). */
   requiresOneOf?: string[]
+  /** Every box of that entry must be ticked ("all 6 marks in Potential for Greatness"). */
+  requiresAllMarks?: string
   /** Taking this move replaces that one (e.g. a level 6+ move that "replaces Bulwark"). */
   replaces?: string
 }
@@ -176,6 +178,30 @@ export type RepeatBlock = BlockBase & {
   blocks: Block[]
 }
 
+/** Moves a background gives: fixed ones, and "either X or Y (your choice)" groups. */
+export type BackgroundMoves = {
+  moves: string[]
+  oneOf?: string[][]
+}
+
+/**
+ * Which moves a new character starts with ("You start with Ambush OR Skill at Arms; Danger Sense
+ * OR Perceptive; and 1 of your choice."). Move ids; used by character creation and rule checks.
+ */
+export type StartingMovesBlock = BlockBase & {
+  type: 'starting-moves'
+  /** Moves every character of this playbook starts with. */
+  moves: string[]
+  /** Pick 1 move from each group. */
+  oneOf?: string[][]
+  /** The moves each background gives, by the background option's id. */
+  fromBackground?: Record<string, BackgroundMoves>
+  /** How many of the background's moves count: a number ("1 from your Background") or 'all' ("any moves from your Background"). */
+  backgroundCount?: number | 'all'
+  /** How many more moves of the player's own choice. */
+  ofChoice: number
+}
+
 /** Any block. */
 export type Block =
   | TextBlock
@@ -190,5 +216,6 @@ export type Block =
   | HoldBlock
   | EntryListBlock
   | RepeatBlock
+  | StartingMovesBlock
 
 export type BlockType = Block['type']

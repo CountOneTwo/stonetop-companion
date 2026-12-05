@@ -11,6 +11,9 @@ Most of Stonetop's character-building rules follow a few repeating patterns, and
 | Pick N | "Special possessions (pick 2)" | Count of ticks vs. N |
 | Requires a move | "Requires: Battle Joy" | Is that move ticked? |
 | Requires a level | "Requires level 6+" | Character level |
+| Requires all marks | "Requires all 6 marks in Potential for Greatness" | Are all boxes of that move ticked? |
+| Taken more than once | Improved Stat (3 boxes), "Each time you take this move" | Not ticked more often than its boxes |
+| Starting moves | "You start with Ambush OR Skill at Arms; …; and 1 of your choice" | At creation: the fixed moves, 1 of each OR group, the background's moves, and the right number of free picks |
 | Stat assignment | The playbook's set of stat values | Stats use exactly that set |
 | Level up | Level Up move (Homefront): needs a quiet stretch at home and XP ≥ 6 + 2 × level; then XP − (6 + 2 × level), level +1, **one new move** from your playbook or an unlocked insert; on even levels the Blessed (or a sacred pouch) gets +1 max Stock and the Lightbearer (or Invoke the Sun God) a new invocation; finally review Instinct and Appearance | XP threshold, one new move per level, the even-level extras |
 | Derived numbers | Max HP from the playbook's base + CON | Shown as calculated, editable |

@@ -828,6 +828,33 @@
           }
         },
         {
+          "type": "starting-moves",
+          "moves": [],
+          "ofChoice": 1,
+          "oneOf": [
+            [
+              "move/the-fox/ambush",
+              "move/the-fox/skill-at-arms"
+            ],
+            [
+              "move/the-fox/danger-sense",
+              "move/the-fox/perceptive"
+            ]
+          ],
+          "fromBackground": {
+            "a-life-of-crime": {
+              "moves": [],
+              "oneOf": [
+                [
+                  "move/the-fox/burgle",
+                  "move/the-fox/light-fingers"
+                ]
+              ]
+            }
+          },
+          "id": "starting-moves"
+        },
+        {
           "id": "moves",
           "type": "entry-list",
           "label": {
@@ -1092,7 +1119,7 @@
                   }
                 }
               ],
-              "minimumPick": 0
+              "minimumPick": 1
             },
             {
               "id": "the-tale",

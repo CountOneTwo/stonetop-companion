@@ -7,6 +7,8 @@ import type {
   ChoiceBlock,
   ChoiceOption,
   Entry,
+  StartingMovesBlock,
+  BackgroundMoves,
   StatKey,
   StatsBlock,
   TextStyle,
@@ -61,6 +63,19 @@ type Pick = {
   inBrackets: boolean
 }
 
+/**
+ * Whether a line starts a new list: it says how many to pick, and a bracketed pick ends the line
+ * ("But folks are less keen to discuss… (pick 1 or 2)"). A pick in the middle of a sentence is a
+ * choice inside the text ("Well Versed in (pick 1) the Fae, the Things Below, or …").
+ */
+function startsGroup(plain: string): boolean {
+  const pick = readPick(plain)
+  if (!pick) return false
+  if (!pick.inBrackets) return true
+  const after = plain.slice(plain.search(/\((?:pick|choose) \d/i)).replace(/^\([^)]*\)/, '').trim()
+  return after === '' || after.startsWith(':')
+}
+
 /** Reads "(pick 2)", "(choose 2-3)", "(choose 1 or 2)", "(choose 1, maybe 2)", "Choose 1 on each line", "answer at least 3". */
 export function readPick(plain: string): Pick | undefined {
   const bracket = /\((?:pick|choose) (\d+)(?:\s*(?:-|–| or |, maybe )\s*(\d+))?( on each line| per tale)?\)/i.exec(plain)
@@ -89,11 +104,13 @@ function endsWithColon(option: OptionUnit): boolean {
 }
 
 /**
- * A sub-list goes on only with lines of the same form as its first line (◇ in front or not, bold name or not),
- * so the next move after "pick 1:" and three plain boxes isn't swallowed.
+ * A sub-list goes on only with lines of the same form as its first line: the same indent (C2 or C)
+ * and bold name or not. So the next move after "pick 1:" and three plain boxes isn't swallowed, nor
+ * the Judge's Scribe's tools after the indented symbols of authority. The ◇ (load) doesn't count:
+ * the Redwood Effigy has none, unlike the arcana around it.
  */
-function sameForm(first: string, next: string): boolean {
-  const form = (html: string) => `${html.startsWith('◇')}/${isNamed(html.replace(/^◇+\s*/, ''))}`
+function sameForm(first: { html: string; tag: string }, next: { html: string; tag: string }): boolean {
+  const form = (line: { html: string; tag: string }) => `${line.tag.endsWith('2')}/${isNamed(line.html.replace(/^◇+\s*/, ''))}`
   return form(first) === form(next)
 }
 
@@ -175,7 +192,7 @@ function readSections(markers: Marker[]): { intro: BodyItem[]; sections: Section
         } else if (
           option &&
           isNamed(option.html) &&
-          ((option.subMode === 'colon' && sameForm(option.subOptions[0].html, html)) || (!option.subMode && endsWithColon(option)))
+          ((option.subMode === 'colon' && sameForm(option.subOptions[0], { html, tag: m.tag })) || (!option.subMode && endsWithColon(option)))
         ) {
           // "Choose 2 or 3:", "acquired 1 major arcanum:", "Weapons of war: choose up to 3 (now or later):"
           option.subMode = 'colon'
@@ -197,7 +214,7 @@ function readSections(markers: Marker[]): { intro: BodyItem[]; sections: Section
         const item: BodyItem = { kind: itemKinds[m.tag], html, line: m.line }
         // A line that starts a new group ("… (pick 1 or 2)") doesn't belong to the option before,
         // and neither does text after unnamed options (lists like the history or appearance).
-        if (readPick(plainText(html)) || (option && !isNamed(option.html))) option = undefined
+        if (startsGroup(plainText(html)) || (option && !isNamed(option.html))) option = undefined
         if (!section) intro.push(item)
         else if (step) step.questions.push(item)
         else if (option && option.subOptions.length === 0) option.followers.push(item)
@@ -277,7 +294,13 @@ const textStyles: Record<BodyItem['kind'], TextStyle> = {
 
 export type PlaybookResult = { entries: Entry[]; flags: Flag[] }
 
-export function convertPlaybook(text: string, file: string, corrections: PlaybookCorrections = {}): PlaybookResult {
+export function convertPlaybook(
+  text: string,
+  file: string,
+  corrections: PlaybookCorrections = {},
+  /** Move ids of the other playbooks by name, for requirements that name another playbook's move. */
+  otherMoves: Map<string, string> = new Map(),
+): PlaybookResult {
   const source = parseSource(text)
   const flags = new FlagList(file)
   const playbookSlug = slug(source.title)
@@ -285,6 +308,7 @@ export function convertPlaybook(text: string, file: string, corrections: Playboo
   const { intro, sections, firstPage } = readSections(splitGluedLines(source.markers, corrections.splitLinesBefore ?? [], corrections.joinLinesEndingWith ?? []))
 
   const blocks: Block[] = []
+  let startingText: { block: Block; line: number } | undefined
   const usedIds = new Set<string>()
   let textCount = 0
   /** Block ids must be unique within the entry. */
@@ -376,12 +400,12 @@ export function convertPlaybook(text: string, file: string, corrections: Playboo
 
     // ---- Moves: each option becomes its own entry ----
     if (sectionSlug === 'moves') {
-      let flagged = false
       for (const unit of section.units) {
         if (unit.kind === 'item') {
-          blocks.push(textBlock(unit.item))
-          if (!flagged) flags.add('Starting moves: check that the ticked moves and any "either … or" choice match this text (only ticks are structured).', unit.item.line, playbookId)
-          flagged = true
+          const text = textBlock(unit.item)
+          blocks.push(text)
+          // "You start with …": read once all moves are known.
+          if (!startingText && /^You start with/.test(plainText(unit.item.html))) startingText = { block: text, line: unit.item.line }
         } else if (unit.kind !== 'option') {
           flags.add(`Unexpected ${unit.kind} in the moves section.`, unit.line, playbookId)
         }
@@ -554,7 +578,11 @@ export function convertPlaybook(text: string, file: string, corrections: Playboo
   }
 
   for (const repeat of corrections.repeats ?? []) applyRepeat(blocks, repeat, flags, playbookId)
-  resolveRequirements(pendingRequirements, moveEntries, playbookSlug, playbookId, flags)
+  if (startingText) {
+    const starting = readStartingMoves(startingText.block, startingText.line, blocks, moveEntries, flags, playbookId)
+    blocks.splice(blocks.indexOf(startingText.block) + 1, 0, { ...starting, id: uniqueId('starting-moves') })
+  } else flags.add('No "You start with …" line found in the moves section.', undefined, playbookId)
+  resolveRequirements(pendingRequirements, moveEntries, playbookSlug, playbookId, flags, otherMoves)
 
   const playbook: Entry = {
     id: playbookId,
@@ -586,8 +614,11 @@ function resolveRequirements(
   playbookSlug: string,
   playbookId: string,
   flags: FlagList,
+  otherMoves: Map<string, string>,
 ): void {
-  const moveIdsByName = new Map(moves.map((e) => [slug(e.name.en), e.id]))
+  const ownMoves = new Map(moves.map((e) => [slug(e.name.en), e.id]))
+  // A move of another playbook counts too ("Wild Speech or Spirit Tongue": Spirit Tongue is the Blessed's).
+  const moveIdsByName = new Map([...otherMoves, ...ownMoves])
   for (const { entry, checkbox, text, line } of pending) {
     const rule: CheckboxRule = {}
     const link = (id: string) => {
@@ -598,6 +629,7 @@ function resolveRequirements(
       const stat = /^(\w+) \+(\d+) or higher$/i.exec(part)
       const replaces = /^replaces (.+)$/i.exec(part)
       const alternatives = part.split(/\s+or\s+/)
+      const allMarks = /^all (\d+) marks in (.+)$/i.exec(part)
       if (level) rule.minimumLevel = Number(level[1])
       else if (slug(part) === playbookSlug) rule.requiresPlaybook = playbookId
       else if (stat && statNames[stat[1].toLowerCase()]) rule.requiresStat = { stat: statNames[stat[1].toLowerCase()], minimum: Number(stat[2]) }
@@ -611,6 +643,9 @@ function resolveRequirements(
       } else if (alternatives.length > 1 && alternatives.every((a) => moveIdsByName.has(slug(a)))) {
         rule.requiresOneOf = alternatives.map((a) => moveIdsByName.get(slug(a))!)
         rule.requiresOneOf.forEach(link)
+      } else if (allMarks && ownMoves.has(slug(allMarks[2]))) {
+        rule.requiresAllMarks = ownMoves.get(slug(allMarks[2]))!
+        link(rule.requiresAllMarks)
       } else flags.add(`The requirement "${part}" is kept as text only (not checked).`, line, entry.id)
     }
     checkbox.rule = rule
@@ -714,4 +749,77 @@ function applyRepeat(blocks: Block[], repeat: RepeatCorrection, flags: FlagList,
   const label = heading?.type === 'text' ? heading.text.en : repeat.itemLabel
   for (const choice of choices.slice(1)) blocks.splice(blocks.indexOf(choice), 1)
   blocks.splice(first, 1, { id: repeat.id, type: 'repeat', label: english(label), itemLabel: english(repeat.itemLabel), blocks: inner })
+}
+
+/** All text of some blocks, with choice labels ("… Well Versed in (pick 1) …"); options left out. */
+function textOf(blocks: Block[]): string {
+  return blocks.map((b) => (b.type === 'text' ? plainText(b.text.en) : b.type === 'choice' ? plainText(b.label.en) : '')).join(' ')
+}
+
+/**
+ * Reads "You start with Dangerous, Hard to Kill, and either Armored OR Uncanny Reflexes." and the
+ * moves the backgrounds give ("You gain the Rites of the Land move", "either Burgle or Light Fingers
+ * (your choice) as an extra move").
+ */
+function readStartingMoves(
+  text: Block,
+  line: number,
+  blocks: Block[],
+  moves: Entry[],
+  flags: FlagList,
+  playbookId: string,
+): Omit<StartingMovesBlock, 'id'> {
+  const byName = new Map(moves.map((e) => [slug(e.name.en), e.id]))
+  const find = (name: string): string | undefined => byName.get(slug(name.replace(/^(?:the|either)\s+/i, '')))
+  const result: Omit<StartingMovesBlock, 'id'> = { type: 'starting-moves', moves: [], ofChoice: 0 }
+
+  const sentence = plainText(text.type === 'text' ? text.text.en : '').replace(/^You start with\s+/, '').replace(/\.$/, '')
+  for (const raw of sentence.split(/\s*[;,]\s*|\s+(?:and|plus)\s+/)) {
+    const piece = raw.replace(/^(?:and|plus|either)\s+/i, '').trim()
+    if (!piece) continue
+    const background = /^(\d+|any) (?:moves? )?from your Background$/i.exec(piece)
+    const ofChoice = /^(\d+) (?:more |other moves |moves? )?of your choice$/i.exec(piece)
+    if (background) result.backgroundCount = background[1] === 'any' ? 'all' : Number(background[1])
+    else if (ofChoice) result.ofChoice = Number(ofChoice[1])
+    else if (/\sOR\s/.test(piece)) {
+      const group = piece.split(/\s+OR\s+/).map(find)
+      if (group.every(Boolean)) (result.oneOf ??= []).push(group as string[])
+      else flags.add(`Starting moves: "${piece}" names a move that wasn't found.`, line, playbookId)
+    } else {
+      const id = find(piece)
+      if (id) result.moves.push(id)
+      else flags.add(`Starting moves: "${piece}" was not understood.`, line, playbookId)
+    }
+  }
+
+  // The moves each background gives.
+  const background = blocks.find((b): b is ChoiceBlock => b.type === 'choice' && b.id === 'background')
+  for (const option of background?.options ?? []) {
+    const plain = textOf(option.details ?? [])
+    const given: BackgroundMoves = { moves: [] }
+    const either = /either ([^()]+?) or ([^()]+?) \(your choice\) as an extra move/i.exec(plain)
+    if (either) {
+      const group = [find(either[1]), find(either[2])]
+      if (group.every(Boolean)) given.oneOf = [group as string[]]
+      else flags.add(`Background "${option.label.en}": "${either[0]}" names a move that wasn't found.`, line, playbookId)
+    }
+    // "You gain the Rites of the Land move", "start with both the X move and the Y move", "Take the Danu's Grasp move";
+    // not "if you take the Formidable move", nor "the Earth Mother as foul things begin to move" (names are title case).
+    for (const match of plain.matchAll(/\b(?:gain|get|with|both|Take|and) the ([A-Z][\w'’]*(?: (?:[A-Z][\w'’]*|of|the|a|an|with|on|in|to|and|is))*) move\b/g)) {
+      const id = find(match[1])
+      if (id && !given.moves.includes(id)) given.moves.push(id)
+      else if (!id) flags.add(`Background "${option.label.en}": "${match[0]}" names a move that wasn't found.`, line, playbookId)
+    }
+    if (given.moves.length || given.oneOf) (result.fromBackground ??= {})[option.id] = given.oneOf ? given : { moves: given.moves }
+  }
+  if (result.backgroundCount !== undefined && !result.fromBackground) {
+    flags.add('Starting moves: "from your Background", but no background names a move.', line, playbookId)
+  }
+
+  // The moves printed already ticked should be the fixed ones.
+  const ticked = moves.filter((e) => e.blocks.some((b) => b.type === 'checkbox' && b.id === 'taken' && b.startsChecked)).map((e) => e.id)
+  if (ticked.join() !== result.moves.join()) {
+    flags.add(`Starting moves: the text names ${result.moves.join(', ') || 'none'}, but ticked in the book are ${ticked.join(', ') || 'none'}.`, line, playbookId)
+  }
+  return result
 }

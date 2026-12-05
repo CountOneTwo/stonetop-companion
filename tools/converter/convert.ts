@@ -7,6 +7,7 @@ import type { Entry } from '../../src/core/model'
 import { convertBasicMoves } from './basicMoves'
 import { basicMoveBoundaries, playbookCorrections } from './corrections'
 import type { Flag } from './flags'
+import { slug } from './inline'
 import { convertPlaybook } from './playbook'
 import { renderPreview } from './preview'
 import { selfCheck } from './selfCheck'
@@ -29,9 +30,15 @@ function contentFile(entries: Entry[]): string {
 /** Runs the whole conversion. Returns the files to write (path → content) and the spots to check, so tests can check them too. */
 export function convertAll(readSource: (path: string) => string): { outputs: Map<string, string>; flags: Flag[] } {
   const basic = convertBasicMoves(readSource('book1/player-moves.txt'), 'book1/player-moves.txt', basicMoveBoundaries)
+  const convert = (name: string, otherMoves?: Map<string, string>) =>
+    convertPlaybook(readSource(`book1/${name}.txt`), `book1/${name}.txt`, playbookCorrections[name], otherMoves)
+  // A first pass finds every playbook's moves, so a requirement can name another playbook's move.
+  const movesOf = new Map(
+    playbookFiles.map((name) => [name, convert(name).entries.filter((e) => e.kind === 'move').map((e) => [slug(e.name.en), e.id] as const)]),
+  )
   const playbooks = playbookFiles.map((name) => ({
     name,
-    ...convertPlaybook(readSource(`book1/${name}.txt`), `book1/${name}.txt`, playbookCorrections[name]),
+    ...convert(name, new Map(playbookFiles.filter((other) => other !== name).flatMap((other) => movesOf.get(other)!))),
   }))
   const groups = [
     { title: 'Basic moves', entries: basic.entries },

@@ -845,6 +845,15 @@
           }
         },
         {
+          "type": "starting-moves",
+          "moves": [
+            "move/the-judge/censure",
+            "move/the-judge/chronicler-of-stonetop"
+          ],
+          "ofChoice": 2,
+          "id": "starting-moves"
+        },
+        {
           "id": "moves",
           "type": "entry-list",
           "label": {
