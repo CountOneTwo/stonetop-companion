@@ -1,0 +1,188 @@
+// Builds a readable HTML page from the converted entries, to check the converter's work by eye.
+// The page is plain HTML (no app code), published with the app at /content-preview.html.
+import type { Block, Entry } from '../../src/core/model'
+import type { Flag } from './flags'
+
+/** Escapes text but keeps the book's <b> and <i> markup; line breaks become <br>. */
+function html(text: string): string {
+  return text
+    .replace(/&(?!lt;)/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/&lt;(\/?)(b|i)&gt;/g, '<$1$2>')
+    .replace(/\n/g, '<br>')
+}
+
+function plain(text: string): string {
+  return text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
+}
+
+function renderBlocks(blocks: Block[], entries: Map<string, Entry>): string {
+  return blocks.map((block) => renderBlock(block, entries)).join('\n')
+}
+
+function ruleData(label: string, body: string): string {
+  return `<div class="rule"><span class="rule-label">${label}</span>${body}</div>`
+}
+
+function renderBlock(block: Block, entries: Map<string, Entry>): string {
+  switch (block.type) {
+    case 'text':
+      switch (block.style) {
+        case 'heading':
+          return `<h3>${html(block.text.en)}</h3>`
+        case 'bullet':
+          return `<p class="bullet">${html(block.text.en)}</p>`
+        case 'question':
+          return `<p class="question">${html(block.text.en)}</p>`
+        case 'step':
+          return `<p class="step"><span class="step-number">${block.number}</span>${html(block.text.en)}</p>`
+        case 'requirement':
+          return `<p class="requirement">${html(block.text.en)}</p>`
+        default:
+          return `<p>${html(block.text.en)}</p>`
+      }
+    case 'trigger':
+      return ruleData('trigger', html(block.text.en))
+    case 'roll':
+      return ruleData('roll', block.stats.map((s) => `+${s}`).join(' or ') + (block.allowNoStat ? ' or +nothing' : ''))
+    case 'results': {
+      const rows = [
+        ['10+', block.strongHit],
+        ['7–9', block.weakHit],
+        ['6-', block.miss],
+        ['either way', block.eitherWay],
+      ]
+        .filter(([, text]) => text)
+        .map(([band, text]) => `<tr><th>${band}</th><td>${html((text as { en: string }).en)}</td></tr>`)
+        .join('')
+      const list = block.list ? `<ul>${block.list.map((item) => `<li>${html(item.en)}</li>`).join('')}</ul>` : ''
+      return ruleData('results', `<table>${rows}</table>${list}`)
+    }
+    case 'hold':
+      return ruleData(
+        'hold',
+        `<b>${html(block.name.en)}</b>: 10+ → ${block.gain.strongHit}, 7–9 → ${block.gain.weakHit}` +
+          (block.gainNote ? ` <span class="note">(${html(block.gainNote.en)})</span>` : '') +
+          (block.spendOptions.length ? `<br>spend on: ${block.spendOptions.map((o) => html(o.en)).join(' · ')}` : '') +
+          (block.lostWhen ? `<br>lost: ${html(block.lostWhen.en)}` : ''),
+      )
+    case 'checkbox': {
+      const rule = block.rule
+      const parts = [
+        block.timesTakeable && `can be taken ${block.timesTakeable}×`,
+        rule?.minimumLevel && `level ${rule.minimumLevel}+`,
+        rule?.requiresPlaybook && `playbook ${rule.requiresPlaybook}`,
+        rule?.requiresStat && `${rule.requiresStat.stat} +${rule.requiresStat.minimum}`,
+        ...(rule?.requires ?? []).map((id) => `<a href="#${plain(id)}">${plain(entries.get(id)?.name.en ?? id)}</a>`),
+      ].filter(Boolean)
+      return `<p class="checkbox">${block.startsChecked ? '☑' : '☐'} ${html(block.label.en)}${
+        parts.length ? ` ${ruleData('rule', parts.join(' · '))}` : ''
+      }</p>`
+    }
+    case 'choice': {
+      const range = block.minimumPick !== undefined ? `pick ${block.minimumPick}–${block.pick}` : `pick ${block.pick}`
+      const options = block.options
+        .map(
+          (option) =>
+            `<div class="option"><div class="option-label">☐ ${html(option.label.en)} <code>${plain(option.id)}</code></div>${
+              option.details ? `<div class="details">${renderBlocks(option.details, entries)}</div>` : ''
+            }</div>`,
+        )
+        .join('')
+      return `<fieldset><legend>${html(block.label.en)} <span class="note">(${range})</span> <code>${plain(block.id)}</code></legend>${options}</fieldset>`
+    }
+    case 'track':
+      return `<p class="track">${html(block.label.en)}: ${
+        block.style === 'boxes' ? (block.maximum ? '◇'.repeat(block.maximum) : '◇ ◇ ◇ … <span class="note">(how many?)</span>') : `___${block.maximum ? ` / ${block.maximum}` : ''}`
+      }</p>`
+    case 'fill-in':
+      return `<p class="fill-in">${html(block.label.en)} ________________</p>`
+    case 'stats': {
+      const rows = [
+        block.valuesToAssign && ['Values to assign', block.valuesToAssign.map((v) => (v >= 0 ? `+${v}` : `${v}`)).join(', ')],
+        block.damageDie && ['Damage', block.damageDie],
+        block.baseHp && ['Base HP', String(block.baseHp)],
+        block.armor !== undefined && ['Armor', String(block.armor)],
+        block.debilities && ['Debilities', block.debilities.map((d) => `${d.label.en} (${d.stats.join('/')})`).join(', ')],
+      ].filter((row): row is string[] => Boolean(row))
+      return `<table class="stats">${rows.map(([k, v]) => `<tr><th>${k}</th><td>${plain(v)}</td></tr>`).join('')}</table>`
+    }
+    case 'entry-list':
+      return `<p class="entry-list"><b>${html(block.label.en)}:</b> ${block.entryIds
+        .map((id) => `<a href="#${plain(id)}">${plain(entries.get(id)?.name.en ?? id)}</a>`)
+        .join(', ')}</p>`
+  }
+}
+
+function renderEntry(entry: Entry, entries: Map<string, Entry>): string {
+  const page = entry.source.type === 'book' ? `Book ${entry.source.book}${entry.source.page ? `, p. ${entry.source.page}` : ''}` : 'custom'
+  return `<section class="entry" id="${plain(entry.id)}">
+<h2>${html(entry.name.en)}</h2>
+<p class="meta"><code>${plain(entry.id)}</code> · ${entry.kind} · ${page} · ${entry.tags.map(plain).join(', ')}</p>
+${renderBlocks(entry.blocks, entries)}
+</section>`
+}
+
+export type PreviewGroup = { title: string; entries: Entry[] }
+
+export function renderPreview(groups: PreviewGroup[], flags: Flag[], sourceNote: string): string {
+  const all = new Map(groups.flatMap((g) => g.entries).map((e) => [e.id, e]))
+  const flagList = flags.length
+    ? `<ol>${flags
+        .map(
+          (f) =>
+            `<li>${f.entryId ? `<a href="#${plain(f.entryId)}">${plain(all.get(f.entryId)?.name.en ?? f.entryId)}</a>: ` : ''}${plain(
+              f.message,
+            )} <span class="note">${plain(f.file)}${f.line ? `:${f.line}` : ''}</span></li>`,
+        )
+        .join('')}</ol>`
+    : '<p>None.</p>'
+  const contents = groups
+    .map((g) => `<p><b>${plain(g.title)}:</b> ${g.entries.map((e) => `<a href="#${plain(e.id)}">${plain(e.name.en)}</a>`).join(', ')}</p>`)
+    .join('')
+  return `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Content preview · Stonetop Companion</title>
+<style>
+  body { font-family: Georgia, serif; background: #faf8f3; color: #2b2520; max-width: 52rem; margin: 0 auto; padding: 1rem; line-height: 1.45; }
+  header, .flags, .contents { font-family: system-ui, sans-serif; font-size: 0.9rem; }
+  .flags { background: #fff6d6; border: 1px solid #e0c96b; border-radius: 6px; padding: 0.5rem 1rem; }
+  .entry { background: #fff; border: 1px solid #ddd3c4; border-radius: 8px; padding: 0.5rem 1rem 1rem; margin: 1rem 0; }
+  h2 { color: #7a5c3e; margin-bottom: 0; }
+  h3 { color: #7a5c3e; border-bottom: 1px solid #ddd3c4; margin: 1.2rem 0 0.4rem; }
+  .meta, .note { color: #8a7d6e; font-family: system-ui, sans-serif; font-size: 0.8rem; }
+  code { font-size: 0.75rem; color: #8a7d6e; }
+  .bullet { margin: 0.1rem 0 0.1rem 1.2rem; } .bullet::before { content: "• "; }
+  .question { margin: 0.1rem 0 0.1rem 1.2rem; } .question::before { content: "? "; color: #7a5c3e; font-weight: bold; }
+  .requirement { font-style: italic; color: #6b5a48; }
+  .step-number { display: inline-block; background: #7a5c3e; color: #fff; border-radius: 50%; width: 1.4rem; text-align: center; margin-right: 0.4rem; font-family: system-ui; font-size: 0.8rem; }
+  fieldset { border: 1px solid #ddd3c4; border-radius: 6px; margin: 0.5rem 0; }
+  legend { font-weight: bold; color: #7a5c3e; }
+  .option { margin: 0.3rem 0; } .option-label { font-weight: bold; }
+  .details { margin-left: 1.4rem; font-size: 0.95rem; }
+  .rule { font-family: system-ui, sans-serif; font-size: 0.8rem; border: 1px dashed #6a8caf; background: #f1f6fb; border-radius: 4px; padding: 0.2rem 0.5rem; margin: 0.3rem 0; }
+  .rule-label { color: #fff; background: #6a8caf; border-radius: 3px; padding: 0 0.3rem; margin-right: 0.4rem; text-transform: uppercase; font-size: 0.7rem; }
+  .rule table { border-collapse: collapse; margin-top: 0.2rem; } .rule th { text-align: left; vertical-align: top; padding-right: 0.5rem; white-space: nowrap; }
+  p.checkbox .rule { display: inline-block; }
+  table.stats th { text-align: left; padding-right: 1rem; }
+  body.hide-rules .rule { display: none; }
+</style>
+</head>
+<body>
+<header>
+<h1>Content preview</h1>
+<p>What the converter made from the book text (build step 1.1). Book text as printed; <span class="rule"><span class="rule-label">rule data</span>blue boxes</span> are what the converter read out of it for dice and rule checks.
+<label><input type="checkbox" checked onchange="document.body.classList.toggle('hide-rules', !this.checked)"> show rule data</label></p>
+<p>Text from <i>Stonetop</i> by Jeremy Strandberg, licensed <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. ${plain(sourceNote)}</p>
+</header>
+<div class="flags"><h2>Spots to check (${flags.length})</h2>${flagList}</div>
+<div class="contents">${contents}</div>
+${groups.map((g) => g.entries.map((e) => renderEntry(e, all)).join('\n')).join('\n')}
+</body>
+</html>
+`
+}

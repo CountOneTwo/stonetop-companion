@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Content preview · Stonetop Companion</title>
+<style>
+  body { font-family: Georgia, serif; background: #faf8f3; color: #2b2520; max-width: 52rem; margin: 0 auto; padding: 1rem; line-height: 1.45; }
+  header, .flags, .contents { font-family: system-ui, sans-serif; font-size: 0.9rem; }
+  .flags { background: #fff6d6; border: 1px solid #e0c96b; border-radius: 6px; padding: 0.5rem 1rem; }
+  .entry { background: #fff; border: 1px solid #ddd3c4; border-radius: 8px; padding: 0.5rem 1rem 1rem; margin: 1rem 0; }
+  h2 { color: #7a5c3e; margin-bottom: 0; }
+  h3 { color: #7a5c3e; border-bottom: 1px solid #ddd3c4; margin: 1.2rem 0 0.4rem; }
+  .meta, .note { color: #8a7d6e; font-family: system-ui, sans-serif; font-size: 0.8rem; }
+  code { font-size: 0.75rem; color: #8a7d6e; }
+  .bullet { margin: 0.1rem 0 0.1rem 1.2rem; } .bullet::before { content: "• "; }
+  .question { margin: 0.1rem 0 0.1rem 1.2rem; } .question::before { content: "? "; color: #7a5c3e; font-weight: bold; }
+  .requirement { font-style: italic; color: #6b5a48; }
+  .step-number { display: inline-block; background: #7a5c3e; color: #fff; border-radius: 50%; width: 1.4rem; text-align: center; margin-right: 0.4rem; font-family: system-ui; font-size: 0.8rem; }
+  fieldset { border: 1px solid #ddd3c4; border-radius: 6px; margin: 0.5rem 0; }
+  legend { font-weight: bold; color: #7a5c3e; }
+  .option { margin: 0.3rem 0; } .option-label { font-weight: bold; }
+  .details { margin-left: 1.4rem; font-size: 0.95rem; }
+  .rule { font-family: system-ui, sans-serif; font-size: 0.8rem; border: 1px dashed #6a8caf; background: #f1f6fb; border-radius: 4px; padding: 0.2rem 0.5rem; margin: 0.3rem 0; }
+  .rule-label { color: #fff; background: #6a8caf; border-radius: 3px; padding: 0 0.3rem; margin-right: 0.4rem; text-transform: uppercase; font-size: 0.7rem; }
+  .rule table { border-collapse: collapse; margin-top: 0.2rem; } .rule th { text-align: left; vertical-align: top; padding-right: 0.5rem; white-space: nowrap; }
+  p.checkbox .rule { display: inline-block; }
+  table.stats th { text-align: left; padding-right: 1rem; }
+  body.hide-rules .rule { display: none; }
+</style>
+</head>
+<body>
+<header>
+<h1>Content preview</h1>
+<p>What the converter made from the book text (build step 1.1). Book text as printed; <span class="rule"><span class="rule-label">rule data</span>blue boxes</span> are what the converter read out of it for dice and rule checks.
+<label><input type="checkbox" checked onchange="document.body.classList.toggle('hide-rules', !this.checked)"> show rule data</label></p>
+<p>Text from <i>Stonetop</i> by Jeremy Strandberg, licensed <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Converted from https://github.com/Bryan-Legend/stonetop-generator, version e89510ba112b452ff2b1b972e833b90891e92918.</p>
+</header>
+<div class="flags"><h2>Spots to check (4)</h2><ol><li><a href="#playbook/the-heavy">The Heavy</a>: &quot;Storm-marked&quot; ends with &quot;:&quot; but nothing follows; probably a line to write on (add a fill-in?). <span class="note">book1/the-heavy.txt:21</span></li><li><a href="#playbook/the-heavy">The Heavy</a>: XP track: how many boxes (XP needed per level) is not in the source; to be added by hand. <span class="note">book1/the-heavy.txt:58</span></li><li><a href="#playbook/the-heavy">The Heavy</a>: &quot;Weapons of war&quot;: the ◇ in front of each option is kept out of the label; what it means for gear (uses or load) is decided in phase 5. <span class="note">book1/the-heavy.txt:67</span></li><li><a href="#playbook/the-heavy">The Heavy</a>: Starting moves: check that the ticked moves and the &quot;either … or&quot; choice match this text (only ticks are structured). <span class="note">book1/the-heavy.txt:75</span></li></ol></div>
+<div class="contents"><p><b>Basic moves:</b> <a href="#move/defy-danger">Defy Danger</a>, <a href="#move/aid">Aid</a>, <a href="#move/clash">Clash</a>, <a href="#move/defend">Defend</a>, <a href="#move/interfere">Interfere</a>, <a href="#move/know-things">Know Things</a>, <a href="#move/let-fly">Let Fly</a>, <a href="#move/persuade-vs-npcs">Persuade (vs. NPCs)</a>, <a href="#move/persuade-vs-pcs">Persuade (vs. PCs)</a>, <a href="#move/seek-insight">Seek Insight</a></p><p><b>The Heavy:</b> <a href="#playbook/the-heavy">The Heavy</a>, <a href="#move/the-heavy/armored">Armored</a>, <a href="#move/the-heavy/battle-joy">Battle Joy</a>, <a href="#move/the-heavy/berserker">Berserker</a>, <a href="#move/the-heavy/carved-out-of-wood">Carved Out of Wood</a>, <a href="#move/the-heavy/dangerous">Dangerous</a>, <a href="#move/the-heavy/formidable">Formidable</a>, <a href="#move/the-heavy/frosty">Frosty</a>, <a href="#move/the-heavy/guardian">Guardian</a>, <a href="#move/the-heavy/improved-stat">Improved Stat</a>, <a href="#move/the-heavy/intimidating">Intimidating</a>, <a href="#move/the-heavy/hard-to-kill">Hard to Kill</a>, <a href="#move/the-heavy/unstoppable">Unstoppable</a>, <a href="#move/the-heavy/musclebound">Musclebound</a>, <a href="#move/the-heavy/payback">Payback</a>, <a href="#move/the-heavy/relentless">Relentless</a>, <a href="#move/the-heavy/seasoned-warrior">Seasoned Warrior</a>, <a href="#move/the-heavy/situational-awareness">Situational Awareness</a>, <a href="#move/the-heavy/uncanny-reflexes">Uncanny Reflexes</a>, <a href="#move/the-heavy/unfettered">Unfettered</a>, <a href="#move/the-heavy/terror-on-the-field">Terror on the Field</a>, <a href="#move/the-heavy/bringer-of-ruin">Bringer of Ruin</a>, <a href="#move/the-heavy/cut-from-granite">Cut From Granite</a>, <a href="#move/the-heavy/mighty-thews">Mighty Thews</a>, <a href="#move/the-heavy/nemesis">Nemesis</a>, <a href="#move/the-heavy/steadfast-guardian">Steadfast Guardian</a>, <a href="#move/the-heavy/stone-cold">Stone Cold</a>, <a href="#move/the-heavy/superior-stat">Superior Stat</a></p></div>
+<section class="entry" id="move/defy-danger">
+<h2>Defy Danger</h2>
+<p class="meta"><code>move/defy-danger</code> · move · Book I, p. 210 · basic-move</p>
+<div class="rule"><span class="rule-label">trigger</span>When <b><i>danger looms, the stakes are high, and you do something chancy</i></b></div>
+<p>When <b><i>danger looms, the stakes are high, and you do something chancy</i></b>, check if another move applies. If not, roll...</p>
+<p class="bullet">+STR to power through or test your might</p>
+<p class="bullet">+DEX to employ speed, agility, or finesse</p>
+<p class="bullet">+CON to endure or hold steady</p>
+<p class="bullet">+INT to apply expertise or enact a clever plan</p>
+<p class="bullet">+WIS to exert willpower or rely on your senses</p>
+<p class="bullet">+CHA to charm, bluff, impress, or fit in</p>
+<p><b>On a 10+</b>, you pull it off as well as one could hope; <b>on a 7-9</b>, you can do it, but the GM will present a lesser success, a cost, or a consequence (and maybe a choice between them, or a chance to back down).</p>
+<div class="rule"><span class="rule-label">roll</span>+STR or +DEX or +CON or +INT or +WIS or +CHA</div>
+<div class="rule"><span class="rule-label">results</span><table><tr><th>10+</th><td>You pull it off as well as one could hope</td></tr><tr><th>7–9</th><td>You can do it, but the GM will present a lesser success, a cost, or a consequence (and maybe a choice between them, or a chance to back down).</td></tr></table></div>
+</section>
+<section class="entry" id="move/aid">
+<h2>Aid</h2>
+<p class="meta"><code>move/aid</code> · move · Book I, p. 212 · basic-move</p>
+<div class="rule"><span class="rule-label">trigger</span>When you <b><i>help someone who has not yet rolled</i></b></div>
+<p>When you <b><i>help someone who has not yet rolled</i></b>, the GM picks 1:</p>
+<p class="bullet">They can accomplish more than they could alone</p>
+<p class="bullet">They gain advantage on their roll.</p>
+<p>Either way, you are exposed to any risk, cost, or consequence associated with their roll.</p>
+</section>
+<section class="entry" id="move/clash">
+<h2>Clash</h2>
+<p class="meta"><code>move/clash</code> · move · Book I, p. 214 · basic-move</p>
+<div class="rule"><span class="rule-label">trigger</span>When you <b><i>fight in melee or close quarters</i></b></div>
+<p>When you <b><i>fight in melee or close quarters</i></b>, roll +STR: <b>on a 10+</b>, your maneuver works as expected (deal your damage) and pick 1:</p>
+<p class="bullet">Avoid, prevent, or counter your enemy's attack</p>
+<p class="bullet">Strike hard and fast, for 1d6 extra damage, but suffer your enemy's attack</p>
+<p><b>On a 7-9</b>, your maneuver works, mostly (deal your damage), but you suffer your enemy's attack.</p>
+<div class="rule"><span class="rule-label">roll</span>+STR</div>
+<div class="rule"><span class="rule-label">results</span><table><tr><th>10+</th><td>Your maneuver works as expected (deal your damage) and pick 1:<br>• Avoid, prevent, or counter your enemy's attack<br>• Strike hard and fast, for 1d6 extra damage, but suffer your enemy's attack</td></tr><tr><th>7–9</th><td>Your maneuver works, mostly (deal your damage), but you suffer your enemy's attack.</td></tr></table></div>
+</section>
+<section class="entry" id="move/defend">
+<h2>Defend</h2>
+<p class="meta"><code>move/defend</code> · move · Book I, p. 216 · basic-move</p>
+<div class="rule"><span class="rule-label">trigger</span>When you <b><i>take up a defensive stance</i></b> or <b><i>jump in to protect others</i></b></div>
+<p>When you <b><i>take up a defensive stance</i></b> or <b><i>jump in to protect others</i></b>, roll</p>
+<p>+CON: <b>on a 10+</b>, hold 3 Readiness (or 4 if you bear a shield); <b>on a 7-9</b>, hold 1 Readiness (or 2 with a shield).</p>
+<p>You can spend Readiness 1-for-1 to:</p>
+<p class="bullet">Suffer an attack's damage/effects instead of your ward</p>
+<p class="bullet">Halve an attack's effect or damage</p>
+<p class="bullet">Draw all attention from your ward to yourself</p>
+<p class="bullet">Strike back at an attacker (deal your damage, with disadvantage)</p>
+<p>When you <b><i>go on the offense, cease to focus on defense, or the threat passes</i></b>, lose any Readiness that you hold.</p>
+<div class="rule"><span class="rule-label">roll</span>+CON</div>
+<div class="rule"><span class="rule-label">results</span><table><tr><th>10+</th><td>Hold 3 Readiness (or 4 if you bear a shield)</td></tr><tr><th>7–9</th><td>Hold 1 Readiness (or 2 with a shield).</td></tr></table></div>
+<div class="rule"><span class="rule-label">hold</span><b>Readiness</b>: 10+ → 3, 7–9 → 1 <span class="note">(10+: or 4 if you bear a shield; 7–9: or 2 with a shield)</span><br>spend on: Suffer an attack's damage/effects instead of your ward · Halve an attack's effect or damage · Draw all attention from your ward to yourself · Strike back at an attacker (deal your damage, with disadvantage)<br>lost: When you <b><i>go on the offense, cease to focus on defense, or the threat passes</i></b>, lose any Readiness that you hold.</div>
+</section>
+<section class="entry" id="move/interfere">
+<h2>Interfere</h2>
+<p class="meta"><code>move/interfere</code> · move · Book I, p. 218 · basic-move</p>
+<div class="rule"><span class="rule-label">trigger</span>When you try to foil another PC's action and neither of you back down</div>
+<p>When you try to foil another PC's action and neither of you back down, roll...</p>
+<p class="bullet">+STR to power through or test your might</p>
+<p class="bullet">+DEX to employ speed, agility, or finesse</p>
+<p class="bullet">+CON to endure or hold steady</p>
+<p class="bullet">+INT to apply expertise or enact a clever plan</p>
+<p class="bullet">+WIS to exert willpower or rely on your senses</p>
+<p class="bullet">+CHA to charm, bluff, impress, or fit in</p>
+<p><b>On a 10+</b>, they pick 1 from the list below; <b>on a 7-9</b>, they pick 1 from the list below but you are left off-balance, exposed, or otherwise vulnerable.</p>
+<p class="bullet">Do it anyway, but with disadvantage on their (next) roll</p>
+<p class="bullet">Relent, change course, or otherwise allow their move to be foiled</p>
+<div class="rule"><span class="rule-label">roll</span>+STR or +DEX or +CON or +INT or +WIS or +CHA</div>
+<div class="rule"><span class="rule-label">results</span><table><tr><th>10+</th><td>They pick 1 from the list below</td></tr><tr><th>7–9</th><td>They pick 1 from the list below but you are left off-balance, exposed, or otherwise vulnerable.</td></tr></table><ul><li>Do it anyway, but with disadvantage on their (next) roll</li><li>Relent, change course, or otherwise allow their move to be foiled</li></ul></div>
+</section>
+<section class="entry" id="move/know-things">
+<h2>Know Things</h2>
+<p class="meta"><code>move/know-things</code> · move · Book I, p. 220 · basic-move</p>
+<div class="rule"><span class="rule-label">trigger</span>When you <b><i>consult your accumulated knowledge</i></b></div>
+<p>When you <b><i>consult your accumulated knowledge</i></b>, roll +INT: <b>on a 10+</b>, the GM will tell you something interesting and useful about the topic at hand; <b>on a 7-9</b>, the GM will tell you something interesting—it's on you to make it useful; <b>either way</b>, the GM might ask "how do you know this?"</p>
+<div class="rule"><span class="rule-label">roll</span>+INT</div>
+<div class="rule"><span class="rule-label">results</span><table><tr><th>10+</th><td>The GM will tell you something interesting and useful about the topic at hand</td></tr><tr><th>7–9</th><td>The GM will tell you something interesting—it's on you to make it useful</td></tr><tr><th>either way</th><td>The GM might ask "how do you know this?"</td></tr></table></div>
+</section>
+<section class="entry" id="move/let-fly">
+<h2>Let Fly</h2>
+<p class="meta"><code>move/let-fly</code> · move · Book I, p. 222 · basic-move</p>
+<div class="rule"><span class="rule-label">trigger</span>When you <b><i>take an easy shot with a ranged weapon</i></b></div>
+<p>When you <b><i>take an easy shot with a ranged weapon</i></b>, deal your damage.</p>
+<p>If <b><i>the shot is tricky or you're under pressure</i></b>, first roll +DEX: <b>on a 10+</b>, you have a clear shot, deal your damage; <b>on a 7-9</b>, pick 1:</p>
+<p class="bullet">Deal your damage, but deplete your ammo (mark the next status by your weapon; don't pick this if your weapon lacks such statuses)</p>
+<p class="bullet">Hold steady and wait for a clear shot; when the moment arrives (GM's call), deal your damage</p>
+<p class="bullet">Move to get a clear shot—exposing yourself to danger or giving up some advantage (GM says how)—then deal your damage</p>
+<p class="bullet">Rush the shot and deal your damage, leading to a cost or complication of the GM's choice</p>
+<div class="rule"><span class="rule-label">roll</span>+DEX</div>
+<div class="rule"><span class="rule-label">results</span><table><tr><th>10+</th><td>You have a clear shot, deal your damage</td></tr><tr><th>7–9</th><td>Pick 1:<br>• Deal your damage, but deplete your ammo (mark the next status by your weapon; don't pick this if your weapon lacks such statuses)<br>• Hold steady and wait for a clear shot; when the moment arrives (GM's call), deal your damage<br>• Move to get a clear shot—exposing yourself to danger or giving up some advantage (GM says how)—then deal your damage<br>• Rush the shot and deal your damage, leading to a cost or complication of the GM's choice</td></tr></table></div>
+</section>
+<section class="entry" id="move/persuade-vs-npcs">
+<h2>Persuade (vs. NPCs)</h2>
+<p class="meta"><code>move/persuade-vs-npcs</code> · move · Book I, p. 224 · basic-move</p>
+<div class="rule"><span class="rule-label">trigger</span>When you <b><i>press or entice an NPC</i></b></div>
+<p>When you <b><i>press or entice an NPC</i></b>, say what you want them to do (or not do). If they <b><i>have reason to resist</i></b>, roll +CHA: <b>on a 10+</b>, they either do as you want or reveal the easiest way to convince them; <b>on a 7-9</b>, they reveal something you can do to convince them, though it'll likely be costly, tricky, or distasteful.</p>
+<div class="rule"><span class="rule-label">roll</span>+CHA</div>
+<div class="rule"><span class="rule-label">results</span><table><tr><th>10+</th><td>They either do as you want or reveal the easiest way to convince them</td></tr><tr><th>7–9</th><td>They reveal something you can do to convince them, though it'll likely be costly, tricky, or distasteful.</td></tr></table></div>
+</section>
+<section class="entry" id="move/persuade-vs-pcs">
+<h2>Persuade (vs. PCs)</h2>
+<p class="meta"><code>move/persuade-vs-pcs</code> · move · Book I, p. 226 · basic-move</p>
+<div class="rule"><span class="rule-label">trigger</span>When you <b><i>press or entice a PC and they resist</i></b></div>
+<p>When you <b><i>press or entice a PC and they resist</i></b>, ask their player: "Could I possibly get you to do this, yes or no?"</p>
+<p>If they say "no," let it drop.</p>
+<p>If they say "yes," you can roll +CHA:</p>
+<p><b>on a 10+</b>, they mark XP if they do what you want, and if they don't, they must say how you could convince them; <b>on a 7-9</b>, they mark XP if they do what you want (but can refuse or make a counter-offer if they like).</p>
+<div class="rule"><span class="rule-label">roll</span>+CHA</div>
+<div class="rule"><span class="rule-label">results</span><table><tr><th>10+</th><td>They mark XP if they do what you want, and if they don't, they must say how you could convince them</td></tr><tr><th>7–9</th><td>They mark XP if they do what you want (but can refuse or make a counter-offer if they like).</td></tr></table></div>
+</section>
+<section class="entry" id="move/seek-insight">
+<h2>Seek Insight</h2>
+<p class="meta"><code>move/seek-insight</code> · move · Book I, p. 228 · basic-move</p>
+<div class="rule"><span class="rule-label">trigger</span>When you <b><i>study a situation or person</i></b></div>
+<p>When you <b><i>study a situation or person</i></b>, looking to the GM for insight, roll</p>
+<p>+WIS: <b>on a 10+</b>, ask the GM 3 questions from the list below; <b>on a 7-9</b>, ask 1; <b>either way</b>, take advantage on your next move to act on the answers.</p>
+<p class="question">What happened here recently?</p>
+<p class="question">What is about to happen?</p>
+<p class="question">What should I be on the lookout for?</p>
+<p class="question">What here is useful or valuable to me?</p>
+<p class="question">Who or what is really in control here?</p>
+<p class="question">What here is not what it appears to be?</p>
+<div class="rule"><span class="rule-label">roll</span>+WIS</div>
+<div class="rule"><span class="rule-label">results</span><table><tr><th>10+</th><td>Ask the GM 3 questions from the list below</td></tr><tr><th>7–9</th><td>Ask 1</td></tr><tr><th>either way</th><td>Take advantage on your next move to act on the answers.</td></tr></table><ul><li>What happened here recently?</li><li>What is about to happen?</li><li>What should I be on the lookout for?</li><li>What here is useful or valuable to me?</li><li>Who or what is really in control here?</li><li>What here is not what it appears to be?</li></ul></div>
+</section>
+<section class="entry" id="playbook/the-heavy">
+<h2>The Heavy</h2>
+<p class="meta"><code>playbook/the-heavy</code> · playbook · Book I, p. 113 · playbook</p>
+<p><i>These are good people. Hard-working, honest. They look out for each other. But sometimes, looking out for each other ain't enough. Sometimes, good people need someone to stick up for them. Someone who's not afraid to get a little bloody. To get heavy. Yeah, someone like you.</i></p>
+<h3>Background (Choose 1)</h3>
+<fieldset><legend>Background <span class="note">(pick 1)</span> <code>background</code></legend><div class="option"><div class="option-label">☐ Sheriff <code>sheriff</code></div><div class="details"><p>You keep order in Stonetop and protect it from outside threats. It might not be anything official, but everyone knows you've got a cool head and the weight to back up your words.</p>
+<p>When you <b><i>bark an order or warning</i></b>, roll +CHA:</p>
+<p><b>on a 7+</b>, they must choose 1:</p>
+<p class="bullet">Do what you say</p>
+<p class="bullet">Dig in/take cover/flee</p>
+<p class="bullet">Attack you</p>
+<p><b>On a 10+</b>, you can sense which one they're about to do and act first if you like; gain advantage if you do.</p>
+<div class="rule"><span class="rule-label">roll</span>+CHA</div>
+<div class="rule"><span class="rule-label">results</span><table><tr><th>10+</th><td>They must choose 1:<br>• Do what you say<br>• Dig in/take cover/flee<br>• Attack you<br>You can sense which one they're about to do and act first if you like; gain advantage if you do.</td></tr><tr><th>7–9</th><td>They must choose 1:<br>• Do what you say<br>• Dig in/take cover/flee<br>• Attack you</td></tr></table></div></div></div><div class="option"><div class="option-label">☐ Blood-soaked Past <code>blood-soaked-past</code></div><div class="details"><p>You left behind a life of violence and a name mothers used to scare their children. For whatever reason, the people of Stonetop took you (back?) in and treat you like one of their own.</p>
+<p>When you <b><i>Persuade using violence or threats against someone who knows your black reputation</i></b>, you can roll +STR instead of +CHA. Also, if you take the Formidable move, you can choose to roll +CON instead of +CHA.</p>
+<p>When you <b><i>fight to kill without mercy or hesitation</i></b>, you deal +1d4 damage.</p></div></div><div class="option"><div class="option-label">☐ Storm-marked <code>storm-marked</code></div><div class="details"><p>You've been touched by Tor (Rain-maker, Thunderhead, Slayer-of-Beasts!) and bear runic markings similar to those etched into the Stone. When did the marks manifest? Are they a symbol of your strength, speed, and courage? Or their source?</p>
+<p>You start with the Storm Markings major arcanum.</p>
+<p>Mark one of the boxes on the front of the Storm Markings sheet, and describe here the time you were struck by lightning and walked away unharmed:</p></div></div></fieldset>
+<h3>Instinct (Choose 1)</h3>
+<fieldset><legend>Instinct <span class="note">(pick 1)</span> <code>instinct</code></legend><div class="option"><div class="option-label">☐ Peace <code>peace</code></div><div class="details"><p>To avoid (further) bloodshed or violence.</p></div></div><div class="option"><div class="option-label">☐ Pride <code>pride</code></div><div class="details"><p>To maintain your dignity, to demand respect.</p></div></div><div class="option"><div class="option-label">☐ Recklessness <code>recklessness</code></div><div class="details"><p>To act without thought to the consequences.</p></div></div><div class="option"><div class="option-label">☐ Trouble <code>trouble</code></div><div class="details"><p>To stick your nose in where it's unwelcome.</p></div></div><div class="option"><div class="option-label">☐ Violence <code>violence</code></div><div class="details"><p>To solve problems by force.</p></div></div></fieldset>
+<h3>Appearance</h3>
+<p>Choose 1 on each line, or make something up:</p>
+<fieldset><legend>Appearance <span class="note">(pick 1)</span> <code>appearance-1</code></legend><div class="option"><div class="option-label">☐ young &amp; brash <code>young-and-brash</code></div></div><div class="option"><div class="option-label">☐ in my prime <code>in-my-prime</code></div></div><div class="option"><div class="option-label">☐ old &amp; leathery <code>old-and-leathery</code></div></div></fieldset>
+<fieldset><legend>Appearance <span class="note">(pick 1)</span> <code>appearance-2</code></legend><div class="option"><div class="option-label">☐ gravelly voice <code>gravelly-voice</code></div></div><div class="option"><div class="option-label">☐ hearty voice <code>hearty-voice</code></div></div><div class="option"><div class="option-label">☐ soft-spoken <code>soft-spoken</code></div></div></fieldset>
+<fieldset><legend>Appearance <span class="note">(pick 1)</span> <code>appearance-3</code></legend><div class="option"><div class="option-label">☐ giant frame <code>giant-frame</code></div></div><div class="option"><div class="option-label">☐ just ripped <code>just-ripped</code></div></div><div class="option"><div class="option-label">☐ stocky <code>stocky</code></div></div><div class="option"><div class="option-label">☐ wiry <code>wiry</code></div></div></fieldset>
+<fieldset><legend>Appearance <span class="note">(pick 1)</span> <code>appearance-4</code></legend><div class="option"><div class="option-label">☐ distinctive scars <code>distinctive-scars</code></div></div><div class="option"><div class="option-label">☐ oft-broken nose <code>oft-broken-nose</code></div></div><div class="option"><div class="option-label">☐ missing bits <code>missing-bits</code></div></div></fieldset>
+<h3>Place of origin and name</h3>
+<p>Stonetop is your home, or close enough, but where are you (or your family) from originally? Pick 1 and a name to match (or make up something similar).</p>
+<fieldset><legend>Place of origin and name <span class="note">(pick 1)</span> <code>origin</code></legend><div class="option"><div class="option-label">☐ Stonetop <code>stonetop</code></div><div class="details"><p>Aerona, Arthfael, Cadmor, Esyllt, Pedr, Rhonwen, Terrwen, or Trystan</p></div></div><div class="option"><div class="option-label">☐ Gordin's Delve <code>gordins-delve</code></div><div class="details"><p>Pick a name from any list</p></div></div><div class="option"><div class="option-label">☐ Marshedge <code>marshedge</code></div><div class="details"><p>Aengus, Bairbre, Bronach, Flann, Laughn, Muirdoc, Quinn, or Treasa</p></div></div><div class="option"><div class="option-label">☐ The Steplands (Hillfolk) <code>the-steplands-hillfolk</code></div><div class="details"><p>Andr, Gabrl, Kaetl, Mael, Maela, Par, Ral, or Umbert</p></div></div><div class="option"><div class="option-label">☐ The Manmarch <code>the-manmarch</code></div><div class="details"><p>Bathhilde, Clothar, Ganter, Hiltrude, Ludig, Luise, Modd, or Wiland</p></div></div><div class="option"><div class="option-label">☐ Lygos or some other point south <code>lygos-or-some-other-point-south</code></div><div class="details"><p>Arihl, Akios, Bhadur, Seble, Shahnaz, Shay, Tisi, or Zubin</p></div></div></fieldset>
+<p class="fill-in">I am called... ________________</p>
+<h3>Stats</h3>
+<p>Assign these scores: +2, +1, +1, +0, +0, -1. When a debility is marked, you roll with disadvantage.</p>
+<table class="stats"><tr><th>Values to assign</th><td>+2, +1, +1, +0, +0, -1</td></tr><tr><th>Damage</th><td>d10</td></tr><tr><th>Base HP</th><td>20</td></tr><tr><th>Debilities</th><td>weakened (STR/DEX), dazed (INT/WIS), miserable (CON/CHA)</td></tr></table>
+<p class="track">HP: ___ / 20</p>
+<p class="track">Armor: ___</p>
+<p class="track">XP: ◇ ◇ ◇ … <span class="note">(how many?)</span></p>
+<p class="track">Level: ___</p>
+<h3>Special possessions (Pick 2)</h3>
+<fieldset><legend>Special possessions <span class="note">(pick 2)</span> <code>special-possessions</code></legend><div class="option"><div class="option-label">☐ Distillery <code>distillery</code></div><div class="details"><p>skins of fine whisky (◇◇ uses, grants advantage to Persuade), copper tubes, malt, ◇◇ firkins, stills, barrels, etc.</p></div></div><div class="option"><div class="option-label">☐ Chirurgeon's tools <code>chirurgeons-tools</code></div><div class="details"><p>catgut, straps, bandages, tubes, poultices, willow bark, ◇ bonesaws, etc.</p></div></div><div class="option"><div class="option-label">☐ Husbandry tools <code>husbandry-tools</code></div><div class="details"><p>brushes, muzzles, collars, feed, ◇ whips, ◇ bridles, etc. Gain advantage to Persuade domestic beasts (livestock, dogs, etc.).</p></div></div><div class="option"><div class="option-label">☐ Smithy (or access to it) <code>smithy-or-access-to-it</code></div><div class="details"><p>iron goods, ingots, thick gloves, ◇ tongs, ◇ bellows, an anvil, etc.</p></div></div><div class="option"><div class="option-label">☐ Stoneworker's tools <code>stoneworkers-tools</code></div><div class="details"><p>chisels, drills, ◇ prybars, ◇ spikes, ◇ block &amp; tackles, wheelbarrow, etc.</p></div></div><div class="option"><div class="option-label">☐ Weapons of war <code>weapons-of-war</code></div><div class="details"><p>choose up to 3 (now or later):</p>
+<fieldset><legend>Weapons of war <span class="note">(pick 0–3)</span> <code>special-possessions/weapons-of-war</code></legend><div class="option"><div class="option-label">☐ Sword <code>sword</code></div><div class="details"><p>iron (<i>close</i>, +1 damage)</p></div></div><div class="option"><div class="option-label">☐ Battleaxe <code>battleaxe</code></div><div class="details"><p>iron (<i>close</i>, <i>messy</i>)</p></div></div><div class="option"><div class="option-label">☐ Warhammer <code>warhammer</code></div><div class="details"><p>iron (<i>close</i>, 2 piercing)</p></div></div><div class="option"><div class="option-label">☐ Mace or flail <code>mace-or-flail</code></div><div class="details"><p>iron (<i>close</i>, <i>forceful</i>)</p></div></div><div class="option"><div class="option-label">☐ Crossbow <code>crossbow</code></div><div class="details"><p>(<i>far</i>, +1 damage, <i>reload</i>, <i>x</i> piercing, low ammo, all out)◇◇ (discuss with GM)</p></div></div></fieldset></div></div></fieldset>
+<h3>Moves</h3>
+<p>You start with Dangerous, Hard to Kill, and either Armored OR Uncanny Reflexes.</p>
+<p class="entry-list"><b>Moves:</b> <a href="#move/the-heavy/armored">Armored</a>, <a href="#move/the-heavy/battle-joy">Battle Joy</a>, <a href="#move/the-heavy/berserker">Berserker</a>, <a href="#move/the-heavy/carved-out-of-wood">Carved Out of Wood</a>, <a href="#move/the-heavy/dangerous">Dangerous</a>, <a href="#move/the-heavy/formidable">Formidable</a>, <a href="#move/the-heavy/frosty">Frosty</a>, <a href="#move/the-heavy/guardian">Guardian</a>, <a href="#move/the-heavy/improved-stat">Improved Stat</a>, <a href="#move/the-heavy/intimidating">Intimidating</a>, <a href="#move/the-heavy/hard-to-kill">Hard to Kill</a>, <a href="#move/the-heavy/unstoppable">Unstoppable</a>, <a href="#move/the-heavy/musclebound">Musclebound</a>, <a href="#move/the-heavy/payback">Payback</a>, <a href="#move/the-heavy/relentless">Relentless</a>, <a href="#move/the-heavy/seasoned-warrior">Seasoned Warrior</a>, <a href="#move/the-heavy/situational-awareness">Situational Awareness</a>, <a href="#move/the-heavy/uncanny-reflexes">Uncanny Reflexes</a>, <a href="#move/the-heavy/unfettered">Unfettered</a>, <a href="#move/the-heavy/terror-on-the-field">Terror on the Field</a>, <a href="#move/the-heavy/bringer-of-ruin">Bringer of Ruin</a>, <a href="#move/the-heavy/cut-from-granite">Cut From Granite</a>, <a href="#move/the-heavy/mighty-thews">Mighty Thews</a>, <a href="#move/the-heavy/nemesis">Nemesis</a>, <a href="#move/the-heavy/steadfast-guardian">Steadfast Guardian</a>, <a href="#move/the-heavy/stone-cold">Stone Cold</a>, <a href="#move/the-heavy/superior-stat">Superior Stat</a></p>
+<h3>A history of violence</h3>
+<fieldset><legend>Just about everyone here talks about the time you… <span class="note">(pick 1–2)</span> <code>history-1</code></legend><div class="option"><div class="option-label">☐ … drove off a thunder drake that got too close to town. <code>drove-off-a-thunder-drake-that-got-too-close-to-town</code></div></div><div class="option"><div class="option-label">☐ … killed that hagr in the Foothills. <code>killed-that-hagr-in-the-foothills</code></div></div><div class="option"><div class="option-label">☐ … slew a dozen crinwin in one battle. <code>slew-a-dozen-crinwin-in-one-battle</code></div></div><div class="option"><div class="option-label">☐ … tossed those adventurers out of town. <code>tossed-those-adventurers-out-of-town</code></div></div><div class="option"><div class="option-label">☐ … bested Ivan, the scariest bandit in Brennan's gang, the Claws. <code>bested-ivan-the-scariest-bandit-in-brennans-gang-the-claws</code></div></div><div class="option"><div class="option-label">☐ … dragged yourself (and another?) into town, bleeding from a dozen wounds. <code>dragged-yourself-and-another-into-town-bleeding-from-a-dozen-wounds</code></div></div><div class="option"><div class="option-label">☐ … were struck by lightning and woke up covered in these marks. <code>were-struck-by-lightning-and-woke-up-covered-in-these-marks</code></div></div></fieldset>
+<fieldset><legend>But folks are less keen to discuss… <span class="note">(pick 1–2)</span> <code>history-2</code></legend><div class="option"><div class="option-label">☐ … the look in your eye when you spilled all that blood. <code>the-look-in-your-eye-when-you-spilled-all-that-blood</code></div></div><div class="option"><div class="option-label">☐ … those hard cases who showed up looking for you. <code>those-hard-cases-who-showed-up-looking-for-you</code></div></div><div class="option"><div class="option-label">☐ … the shouting matches between you and your love. <code>the-shouting-matches-between-you-and-your-love</code></div></div><div class="option"><div class="option-label">☐ … the time you spent as one of Brennan's Claws. <code>the-time-you-spent-as-one-of-brennans-claws</code></div></div><div class="option"><div class="option-label">☐ … what happened to Urbgen, even if he did have it coming. <code>what-happened-to-urbgen-even-if-he-did-have-it-coming</code></div></div><div class="option"><div class="option-label">☐ … your uncontrollable seizures, where you claw those weird marks in the dirt. <code>your-uncontrollable-seizures-where-you-claw-those-weird-marks-in-the-dirt</code></div></div></fieldset>
+<fieldset><legend>What keeps you up at night? <span class="note">(pick 1–2)</span> <code>history-3</code></legend><div class="option"><div class="option-label">☐ That thrice-damned temper of yours. <code>that-thrice-damned-temper-of-yours</code></div></div><div class="option"><div class="option-label">☐ The worry that someone's coming after you. <code>the-worry-that-someones-coming-after-you</code></div></div><div class="option"><div class="option-label">☐ The feeling that the crinwin are getting bolder. <code>the-feeling-that-the-crinwin-are-getting-bolder</code></div></div><div class="option"><div class="option-label">☐ Wondering what Brennan's up to, now that he's the marshal of Marshedge. <code>wondering-what-brennans-up-to-now-that-hes-the-marshal-of-marshedge</code></div></div><div class="option"><div class="option-label">☐ Dark visions of things moving in the earth, restless, whispering, and hungry. <code>dark-visions-of-things-moving-in-the-earth-restless-whispering-and-hungry</code></div></div><div class="option"><div class="option-label">☐ The question of who'll look after your family when you get yourself killed. <code>the-question-of-wholl-look-after-your-family-when-you-get-yourself-killed</code></div></div><div class="option"><div class="option-label">☐ The worry that they'll all learn the truth about you, sooner or later. <code>the-worry-that-theyll-all-learn-the-truth-about-you-sooner-or-later</code></div></div></fieldset>
+<h3>Introductions</h3>
+<p>Wait here for everyone else. When everyone's ready, take turns introducing your characters. When <b><i>someone reveals something and you want to know more</i></b>, ask them about it. When <b><i>someone asks you a question</i></b>, answer it truthfully.</p>
+<p class="step"><span class="step-number">1</span>On your first turn, <b>introduce yourself</b> by name, pronouns, background, origin, and appearance.</p>
+<p class="step"><span class="step-number">2</span>On your second turn, <b>describe your special possessions</b> and how you contribute to the village (beyond working the fields).</p>
+<p class="step"><span class="step-number">3</span>On your third turn, <b>tell us about your history of violence</b>, and what keeps you up at night.</p>
+<p class="step"><span class="step-number">4</span>On your next turn, <b>answer one of the following</b>, naming one or more NPCs who live in Stonetop.</p>
+<p class="question">Who is your closest kin?</p>
+<p class="question">Who is your lover/spouse/betrothed?</p>
+<p class="question">Who most needs/deserves your protection?</p>
+<p class="question">Whose forgiveness do you strive to earn?</p>
+<p class="step"><span class="step-number">5</span>Go around again. Answer another question from 4, or pass. When everyone has passed, go on.</p>
+<p class="step"><span class="step-number">6</span>On your next turn, <b>ask your fellow PCs one of these</b>. When others ask you, answer as you like.</p>
+<p class="question">Which one of you once dragged me home, bleeding and unconscious?</p>
+<p class="question">Which one of you can I trust to always have my back?</p>
+<p class="question">Which one of you has stayed my hand?</p>
+<p class="question">Which one of you has traded blows with me?</p>
+<p class="step"><span class="step-number">7</span>Go around again. Ask another question from 6, or pass. When everyone has passed, go on.</p>
+<p class="step"><span class="step-number">8</span>Add your home to the steading playbook. When everyone is done, let spring burst forth!</p>
+</section>
+<section class="entry" id="move/the-heavy/armored">
+<h2>Armored</h2>
+<p class="meta"><code>move/the-heavy/armored</code> · move · Book I, p. 114 · playbook-move, the-heavy</p>
+<p class="checkbox">☐ Armored</p>
+<div class="rule"><span class="rule-label">trigger</span>When you <b><i>carry a shield</i></b></div>
+<p>When you <b><i>carry a shield</i></b>, mark only ◇ (instead of ◇◇). Also, you can ignore the <i>cumbersome</i> tag on any armor you wear.</p>
+<p>If you take this move at the start of play, add an ◇◇ iron hauberk, ◇◇ bronze cuirass, or ◇◇ scale coat to your inventory (all are 2 armor, <i>warm</i>, <i>cumbersome</i>).</p>
+</section>
+<section class="entry" id="move/the-heavy/battle-joy">
+<h2>Battle Joy</h2>
+<p class="meta"><code>move/the-heavy/battle-joy</code> · move · Book I, p. 114 · playbook-move, the-heavy</p>
+<p class="checkbox">☐ Battle Joy</p>
+<div class="rule"><span class="rule-label">trigger</span>When you <b><i>spill blood—yours or another's—and lose yourself in battle</i></b></div>
+<p>When you <b><i>spill blood—yours or another's—and lose yourself in battle</i></b>, you ignore fear, pain, mindcontrol, and the effects of debilities as long as you keep fighting.</p>
+<p>When <b><i>the action stops</i></b>, roll +CON: <b>on a 10+</b>, that was a rush, regain 1d4 HP; <b>on a 7-9</b>, you're winded and out of it, but you'll be fine with a few minutes' rest; <b>on a 6-</b>, mark a debility but don't mark XP.</p>
+<div class="rule"><span class="rule-label">roll</span>+CON</div>
+<div class="rule"><span class="rule-label">results</span><table><tr><th>10+</th><td>That was a rush, regain 1d4 HP</td></tr><tr><th>7–9</th><td>You're winded and out of it, but you'll be fine with a few minutes' rest</td></tr><tr><th>6-</th><td>Mark a debility but don't mark XP.</td></tr></table></div>
+</section>
+<section class="entry" id="move/the-heavy/berserker">
+<h2>Berserker</h2>
+<p class="meta"><code>move/the-heavy/berserker</code> · move · Book I, p. 114 · playbook-move, the-heavy</p>
+<p class="checkbox">☐ Berserker <div class="rule"><span class="rule-label">rule</span><a href="#move/the-heavy/battle-joy">Battle Joy</a></div></p>
+<p class="requirement">(Requires Battle Joy)</p>
+<div class="rule"><span class="rule-label">trigger</span>While <b><i>in your Battle Joy</i></b></div>
+<p>While <b><i>in your Battle Joy</i></b>, add the <i>area</i> tag to your melee attacks, lashing out at anyone nearby (friend and foe alike). Roll damage separately for each target.</p>
+</section>
+<section class="entry" id="move/the-heavy/carved-out-of-wood">
+<h2>Carved Out of Wood</h2>
+<p class="meta"><code>move/the-heavy/carved-out-of-wood</code> · move · Book I, p. 114 · playbook-move, the-heavy</p>
+<p class="checkbox">☐ Carved Out of Wood</p>
+<p>Increase your max HP by 4.</p>
+</section>
+<section class="entry" id="move/the-heavy/dangerous">
+<h2>Dangerous</h2>
+<p class="meta"><code>move/the-heavy/dangerous</code> · move · Book I, p. 114 · playbook-move, the-heavy</p>
+<p class="checkbox">☑ Dangerous <div class="rule"><span class="rule-label">rule</span>playbook playbook/the-heavy</div></p>
+<p class="requirement">(Requires the Heavy)</p>
+<div class="rule"><span class="rule-label">trigger</span>When you <b><i>deal your damage</i></b></div>
+<p>When you <b><i>deal your damage</i></b>, you have advantage.</p>
+</section>
+<section class="entry" id="move/the-heavy/formidable">
+<h2>Formidable</h2>
+<p class="meta"><code>move/the-heavy/formidable</code> · move · Book I, p. 114 · playbook-move, the-heavy</p>
+<p class="checkbox">☐ Formidable</p>
+<div class="rule"><span class="rule-label">trigger</span>When you <b><i>wade into battle</i></b></div>
+<p>When you <b><i>wade into battle</i></b>, you can choose to roll +CHA: <b>on a 10+</b>, both; <b>on a 7-9</b>, pick 1:</p>
+<p class="bullet">Lesser foes will quail, hesitate, or flee before you.</p>
+<p class="bullet">Doughty foes will focus on you, seeing you as the greatest threat.</p>
+<p><b>On a 6-</b>, pick 1 but ask the GM what you've missed.</p>
+<div class="rule"><span class="rule-label">roll</span>+CHA</div>
+<div class="rule"><span class="rule-label">results</span><table><tr><th>10+</th><td>Both</td></tr><tr><th>7–9</th><td>Pick 1:<br>• Lesser foes will quail, hesitate, or flee before you.<br>• Doughty foes will focus on you, seeing you as the greatest threat.</td></tr><tr><th>6-</th><td>Pick 1 but ask the GM what you've missed.</td></tr></table></div>
+</section>
+<section class="entry" id="move/the-heavy/frosty">
+<h2>Frosty</h2>
+<p class="meta"><code>move/the-heavy/frosty</code> · move · Book I, p. 114 · playbook-move, the-heavy</p>
+<p class="checkbox">☐ Frosty</p>
+<div class="rule"><span class="rule-label">trigger</span>When you <b><i>Defy Danger by keeping calm and carrying on</i></b></div>
+<p>When you <b><i>Defy Danger by keeping calm and carrying on</i></b>, <b>on a 10+</b> you can also ask the GM a question that you could ask when Seeking Insight. You have advantage on your next move to act on the answer.</p>
+</section>
+<section class="entry" id="move/the-heavy/guardian">
+<h2>Guardian</h2>
+<p class="meta"><code>move/the-heavy/guardian</code> · move · Book I, p. 114 · playbook-move, the-heavy</p>
+<p class="checkbox">☐ Guardian</p>
+<div class="rule"><span class="rule-label">trigger</span>When you <b><i>Defend</i></b></div>
+<p>When you <b><i>Defend</i></b>, hold 1 extra Readiness. Even on a 6-, hold 1 Readiness (plus whatever the GM says).</p>
+</section>
+<section class="entry" id="move/the-heavy/improved-stat">
+<h2>Improved Stat</h2>
+<p class="meta"><code>move/the-heavy/improved-stat</code> · move · Book I, p. 114 · playbook-move, the-heavy</p>
+<p class="checkbox">☐ Improved Stat <div class="rule"><span class="rule-label">rule</span>can be taken 3×</div></p>
+<p>Each time you take this move, increase one of your stats by 1 (to a max of +2).</p>
+</section>
+<section class="entry" id="move/the-heavy/intimidating">
+<h2>Intimidating</h2>
+<p class="meta"><code>move/the-heavy/intimidating</code> · move · Book I, p. 114 · playbook-move, the-heavy</p>
+<p class="checkbox">☐ Intimidating</p>
+<div class="rule"><span class="rule-label">trigger</span>When you <b><i>Persuade using violence or threats</i></b></div>
+<p>When you <b><i>Persuade using violence or threats</i></b>, you have advantage.</p>
+</section>
+<section class="entry" id="move/the-heavy/hard-to-kill">
+<h2>Hard to Kill</h2>
+<p class="meta"><code>move/the-heavy/hard-to-kill</code> · move · Book I, p. 114 · playbook-move, the-heavy</p>
+<p class="checkbox">☑ Hard to Kill</p>
+<div class="rule"><span class="rule-label">trigger</span>When you <b><i>are at Death's Door,</i></b></div>
+<p>When you <b><i>are at Death's Door,</i></b> you can roll +CON or +nothing (your choice). <b>On a 7-9</b>, you can mark a debility of your choice to regain 1 HP.</p>
+<div class="rule"><span class="rule-label">roll</span>+CON or +nothing</div>
+<div class="rule"><span class="rule-label">results</span><table><tr><th>7–9</th><td>You can mark a debility of your choice to regain 1 HP.</td></tr></table></div>
+</section>
+<section class="entry" id="move/the-heavy/unstoppable">
+<h2>Unstoppable</h2>
+<p class="meta"><code>move/the-heavy/unstoppable</code> · move · Book I, p. 114 · playbook-move, the-heavy</p>
+<p class="checkbox">☐ Unstoppable <div class="rule"><span class="rule-label">rule</span><a href="#move/the-heavy/hard-to-kill">Hard to Kill</a></div></p>
+<p class="requirement">(Requires Hard to Kill)</p>
+<div class="rule"><span class="rule-label">trigger</span>When you <b><i>are reduced to 0 HP in battle</i></b></div>
+<p>When you <b><i>are reduced to 0 HP in battle</i></b>, you can keep fighting. Each time you take damage while at 0 HP, mark 1. If you would regain HP while fighting, clear one mark instead.</p>
+<p>When you <b><i>stop fighting</i></b>, roll for Death's Door with a -1 penalty for each circle marked. If you survive, clear all your circles.</p>
+<p class="track">Unstoppable: ◇◇◇◇◇</p>
+</section>
+<section class="entry" id="move/the-heavy/musclebound">
+<h2>Musclebound</h2>
+<p class="meta"><code>move/the-heavy/musclebound</code> · move · Book I, p. 114 · playbook-move, the-heavy</p>
+<p class="checkbox">☐ Musclebound <div class="rule"><span class="rule-label">rule</span>STR +2</div></p>
+<p class="requirement">(Requires Strength +2 or higher)</p>
+<div class="rule"><span class="rule-label">trigger</span>When you <b><i>make a hand-to-hand or thrown attack</i></b></div>
+<p>When you <b><i>make a hand-to-hand or thrown attack</i></b>, it's <i>forceful</i> and <i>messy</i>. If it would already be <i>forceful</i> and/or <i>messy</i>, it's even more so.</p>
+</section>
+<section class="entry" id="move/the-heavy/payback">
+<h2>Payback</h2>
+<p class="meta"><code>move/the-heavy/payback</code> · move · Book I, p. 115 · playbook-move, the-heavy</p>
+<p class="checkbox">☐ Payback</p>
+<div class="rule"><span class="rule-label">trigger</span>When you <b><i>deal damage to a foe that has harmed you or one of your allies</i></b></div>
+<p>When you <b><i>deal damage to a foe that has harmed you or one of your allies</i></b>, deal +1d4 damage.</p>
+</section>
+<section class="entry" id="move/the-heavy/relentless">
+<h2>Relentless</h2>
+<p class="meta"><code>move/the-heavy/relentless</code> · move · Book I, p. 115 · playbook-move, the-heavy</p>
+<p class="checkbox">☐ Relentless</p>
+<div class="rule"><span class="rule-label">trigger</span>When you <b><i>Clash and your foe survives</i></b></div>
+<p>When you <b><i>Clash and your foe survives</i></b>, you gain advantage the next time you Clash with them.</p>
+</section>
+<section class="entry" id="move/the-heavy/seasoned-warrior">
+<h2>Seasoned Warrior</h2>
+<p class="meta"><code>move/the-heavy/seasoned-warrior</code> · move · Book I, p. 115 · playbook-move, the-heavy</p>
+<p class="checkbox">☐ Seasoned Warrior <div class="rule"><span class="rule-label">rule</span>can be taken 3× · level 2+ · playbook playbook/the-heavy</div></p>
+<p class="requirement">(Requires level 2+ and the Heavy)</p>
+<p>Take a move from the Fox, Marshal, Ranger, or Seeker playbooks, for which you otherwise qualify. You can pick from a different playbook each time. (You can't pick Improved Stat or Superior Stat.)</p>
+</section>
+<section class="entry" id="move/the-heavy/situational-awareness">
+<h2>Situational Awareness</h2>
+<p class="meta"><code>move/the-heavy/situational-awareness</code> · move · Book I, p. 115 · playbook-move, the-heavy</p>
+<p class="checkbox">☐ Situational Awareness</p>
+<div class="rule"><span class="rule-label">trigger</span>When you <b><i>Seek Insight</i></b></div>
+<p>When you <b><i>Seek Insight</i></b>, add the following to the list of questions you can ask:</p>
+<p class="question">Who or what here is the biggest threat?</p>
+<p class="question">What is my enemy's true position?</p>
+<p class="question">What here can I use as a weapon?</p>
+<p>When <b><i>a fight breaks out</i></b>, ask the GM 1 question that you could ask when Seeking Insight.</p>
+</section>
+<section class="entry" id="move/the-heavy/uncanny-reflexes">
+<h2>Uncanny Reflexes</h2>
+<p class="meta"><code>move/the-heavy/uncanny-reflexes</code> · move · Book I, p. 115 · playbook-move, the-heavy</p>
+<p class="checkbox">☐ Uncanny Reflexes</p>
+<div class="rule"><span class="rule-label">trigger</span>When you <b><i>are unarmored and carrying a normal or light load</i></b></div>
+<p>When you <b><i>are unarmored and carrying a normal or light load</i></b>, you impose disadvantage on any damage you take that you could dodge or roll with.</p>
+</section>
+<section class="entry" id="move/the-heavy/unfettered">
+<h2>Unfettered</h2>
+<p class="meta"><code>move/the-heavy/unfettered</code> · move · Book I, p. 115 · playbook-move, the-heavy</p>
+<p class="checkbox">☐ Unfettered</p>
+<div class="rule"><span class="rule-label">trigger</span>When you <b><i>are subject to physical or mental restraint</i></b></div>
+<p>When you <b><i>are subject to physical or mental restraint</i></b>, you may mark a debility to immediately break free of that restraint.</p>
+</section>
+<section class="entry" id="move/the-heavy/terror-on-the-field">
+<h2>Terror on the Field</h2>
+<p class="meta"><code>move/the-heavy/terror-on-the-field</code> · move · Book I, p. 115 · playbook-move, the-heavy</p>
+<p class="checkbox">☐ Terror on the Field</p>
+<div class="rule"><span class="rule-label">trigger</span>When you <b><i>reduce a foe to 0 HP</i></b></div>
+<p>When you <b><i>reduce a foe to 0 HP</i></b>, describe how you take them out. If you fell them in a particularly brutal or impressive manner, their allies are impressed, dismayed, or frightened and respond accordingly.</p>
+</section>
+<section class="entry" id="move/the-heavy/bringer-of-ruin">
+<h2>Bringer of Ruin</h2>
+<p class="meta"><code>move/the-heavy/bringer-of-ruin</code> · move · Book I, p. 115 · playbook-move, the-heavy</p>
+<p class="checkbox">☐ Bringer of Ruin <div class="rule"><span class="rule-label">rule</span>level 6+</div></p>
+<p class="requirement">(Requires level 6+)</p>
+<div class="rule"><span class="rule-label">trigger</span>When you <b><i>roll a 12+ to Clash and your foe survives</i></b></div>
+<p>When you <b><i>roll a 12+ to Clash and your foe survives</i></b>, name something they possess (like their sword, their position, a limb, their dignity, etc.), but nothing that would kill them outright. Whatever you name, it is broken, shattered, lost. Tell us how.</p>
+</section>
+<section class="entry" id="move/the-heavy/cut-from-granite">
+<h2>Cut From Granite</h2>
+<p class="meta"><code>move/the-heavy/cut-from-granite</code> · move · Book I, p. 115 · playbook-move, the-heavy</p>
+<p class="checkbox">☐ Cut From Granite <div class="rule"><span class="rule-label">rule</span>level 6+ · <a href="#move/the-heavy/carved-out-of-wood">Carved Out of Wood</a></div></p>
+<p class="requirement">(Requires level 6+ and Carved Out of Wood)</p>
+<p>Gain +1 armor (stacks with other sources) and increase your max HP by another 2 (+6 HP total).</p>
+</section>
+<section class="entry" id="move/the-heavy/mighty-thews">
+<h2>Mighty Thews</h2>
+<p class="meta"><code>move/the-heavy/mighty-thews</code> · move · Book I, p. 115 · playbook-move, the-heavy</p>
+<p class="checkbox">☐ Mighty Thews <div class="rule"><span class="rule-label">rule</span>level 6+ · <a href="#move/the-heavy/musclebound">Musclebound</a></div></p>
+<p class="requirement">(Requires level 6+ and Musclebound)</p>
+<div class="rule"><span class="rule-label">trigger</span>When you <b><i>perform a feat of extraordinary strength</i></b></div>
+<p>When you <b><i>perform a feat of extraordinary strength</i></b> (bursting chains, smashing through a wall, heaving a boulder, etc.), you do it (OH YEAH!) but pick 1:</p>
+<p class="bullet">It takes a while</p>
+<p class="bullet">You cause unwanted damage or harm</p>
+<p class="bullet">It takes a toll (mark a debility)</p>
+</section>
+<section class="entry" id="move/the-heavy/nemesis">
+<h2>Nemesis</h2>
+<p class="meta"><code>move/the-heavy/nemesis</code> · move · Book I, p. 115 · playbook-move, the-heavy</p>
+<p class="checkbox">☐ Nemesis <div class="rule"><span class="rule-label">rule</span>level 6+ · <a href="#move/the-heavy/relentless">Relentless</a></div></p>
+<p class="requirement">(Requires level 6+ and Relentless)</p>
+<div class="rule"><span class="rule-label">trigger</span>When you <b><i>Clash and your foe survives</i></b></div>
+<p>When you <b><i>Clash and your foe survives</i></b>, all of your future attacks against them do +1d6 damage.</p>
+</section>
+<section class="entry" id="move/the-heavy/steadfast-guardian">
+<h2>Steadfast Guardian</h2>
+<p class="meta"><code>move/the-heavy/steadfast-guardian</code> · move · Book I, p. 115 · playbook-move, the-heavy</p>
+<p class="checkbox">☐ Steadfast Guardian <div class="rule"><span class="rule-label">rule</span>level 6+ · <a href="#move/the-heavy/guardian">Guardian</a></div></p>
+<p class="requirement">(Requires level 6+ and Guardian)</p>
+<div class="rule"><span class="rule-label">trigger</span>While you <b><i>hold Readiness (from Defend)</i></b></div>
+<p>While you <b><i>hold Readiness (from Defend)</i></b>, you can always suffer the damage/effects of an attack instead of your ward; no need to spend Readiness, you can just do it.</p>
+</section>
+<section class="entry" id="move/the-heavy/stone-cold">
+<h2>Stone Cold</h2>
+<p class="meta"><code>move/the-heavy/stone-cold</code> · move · Book I, p. 115 · playbook-move, the-heavy</p>
+<p class="checkbox">☐ Stone Cold <div class="rule"><span class="rule-label">rule</span>level 6+ · <a href="#move/the-heavy/frosty">Frosty</a></div></p>
+<p class="requirement">(Requires level 6+ and Frosty)</p>
+<div class="rule"><span class="rule-label">trigger</span>When you <b><i>Defy Danger (or Struggle as One) by keeping calm and carrying on</i></b></div>
+<p>When you <b><i>Defy Danger (or Struggle as One) by keeping calm and carrying on</i></b>, treat a 6- as a 7-9.</p>
+</section>
+<section class="entry" id="move/the-heavy/superior-stat">
+<h2>Superior Stat</h2>
+<p class="meta"><code>move/the-heavy/superior-stat</code> · move · Book I, p. 115 · playbook-move, the-heavy</p>
+<p class="checkbox">☐ Superior Stat <div class="rule"><span class="rule-label">rule</span>level 6+</div></p>
+<p class="requirement">(Requires level 6+)</p>
+<p>Increase one of your stats by +1 (to a max of +3).</p>
+</section>
+</body>
+</html>

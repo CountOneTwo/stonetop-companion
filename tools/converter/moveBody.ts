@@ -1,0 +1,231 @@
+// Turns the lines of a move (or a background option, which works like a move) into blocks.
+//
+// Text blocks keep the book text as printed: that's what the full view shows.
+// On top of that, the converter adds rule data where it can read it cleanly:
+//   trigger  the "When you …" part, for the compact view
+//   roll     which stat(s) to roll
+//   results  the text of each result band, for showing after a roll
+//   hold     what a move lets you hold and spend (e.g. Readiness)
+//   track    a move's own marks (◇◇◇◇◇)
+import type { Block, HoldBlock, LocalizedText, ResultsBlock, RollBlock, StatKey, TextStyle } from '../../src/core/model'
+import { english, plainText } from './inline'
+
+/** One line of a move's text. "stat-line" is a "+STR to …" line under "roll...". */
+export type BodyItem = {
+  kind: 'paragraph' | 'bullet' | 'question' | 'stat-line'
+  html: string
+  line: number
+}
+
+const statKeys: StatKey[] = ['STR', 'DEX', 'INT', 'WIS', 'CON', 'CHA']
+const statPattern = 'STR|DEX|INT|WIS|CON|CHA|nothing'
+const rollPattern = new RegExp(
+  `\\broll\\s+(\\+(?:${statPattern})(?:\\s*(?:,|or)\\s*\\+(?:${statPattern}))*)(?!\\s+instead)`,
+  'i',
+)
+const bandPattern = /(?:<b>\s*)?(on a 10\+|on a 7-9|on a 7–9|on a 7\+|on a 6-|either way)(?:\s*<\/b>)?/gi
+
+type BandKey = 'strongHit' | 'weakHit' | 'both' | 'miss' | 'eitherWay'
+
+function bandKey(marker: string): BandKey {
+  const m = marker.toLowerCase()
+  if (m.includes('10+')) return 'strongHit'
+  if (m.includes('7+')) return 'both'
+  if (m.includes('7')) return 'weakHit'
+  if (m.includes('6-')) return 'miss'
+  return 'eitherWay'
+}
+
+/** Splits text at the result markers: the part before the first marker, then one piece per marker. */
+export function splitBands(html: string): { before: string; bands: { key: BandKey; html: string }[] } {
+  const matches = [...html.matchAll(bandPattern)]
+  if (matches.length === 0) return { before: html, bands: [] }
+  const bands = matches.map((match, i) => {
+    const start = match.index + match[0].length
+    const end = i + 1 < matches.length ? matches[i + 1].index : html.length
+    return { key: bandKey(match[1]), html: tidyBand(html.slice(start, end)) }
+  })
+  return { before: html.slice(0, matches[0].index), bands }
+}
+
+/** "</b>, you pull it off;" → "You pull it off". */
+function tidyBand(html: string): string {
+  const text = html
+    .replace(/^(\s|<\/b>|[,:])+/, '')
+    .replace(/[;\s]+$/, '')
+    .trim()
+  return text.replace(/^(<[bi]>)*([a-z])/, (all, _tags: string, letter: string) => all.slice(0, -1) + letter.toUpperCase())
+}
+
+type FoundRoll = { index: number; consumed: number; block: RollBlock; html: string }
+
+/** Finds the first roll in the move. Handles "roll" at the end of one line and "+CON:" at the start of the next. */
+export function findRoll(items: BodyItem[], idPrefix: string): FoundRoll | undefined {
+  for (let i = 0; i < items.length; i++) {
+    const item = items[i]
+    if (item.kind !== 'paragraph') continue
+    const plain = plainText(item.html)
+    let combinedPlain = plain
+    let combinedHtml = item.html
+    let consumed = 1
+    if (/\broll(\.\.\.|…)?$/i.test(plain)) {
+      const next = items[i + 1]
+      if (next?.kind === 'paragraph' && plainText(next.html).startsWith('+')) {
+        combinedPlain = `${plain} ${plainText(next.html)}`
+        combinedHtml = `${item.html} ${next.html}`
+        consumed = 2
+      } else if (next?.kind === 'stat-line') {
+        // "roll..." followed by a list of "+STR to …" lines: any of them.
+        const stats: StatKey[] = []
+        let j = i + 1
+        while (items[j]?.kind === 'stat-line') {
+          const stat = /^\+(\w+)/.exec(plainText(items[j].html))?.[1] as StatKey | undefined
+          if (stat && statKeys.includes(stat)) stats.push(stat)
+          j++
+        }
+        return { index: i, consumed: j - i, html: item.html, block: { id: `${idPrefix}roll`, type: 'roll', stats } }
+      }
+    }
+    const match = rollPattern.exec(combinedPlain)
+    if (!match) continue
+    const named = [...match[1].matchAll(new RegExp(`\\+(${statPattern})`, 'gi'))].map((m) => m[1])
+    const stats = named.map((s) => s.toUpperCase()).filter((s): s is StatKey => statKeys.includes(s as StatKey))
+    const block: RollBlock = { id: `${idPrefix}roll`, type: 'roll', stats }
+    if (named.some((s) => s.toLowerCase() === 'nothing')) block.allowNoStat = true
+    // Only the part after the roll can hold results.
+    const rollAt = combinedHtml.toLowerCase().indexOf('roll')
+    return { index: i, consumed, block, html: rollAt >= 0 ? combinedHtml.slice(rollAt) : combinedHtml }
+  }
+  return undefined
+}
+
+/** Reads the result bands after a roll, with the lists that belong to them. */
+export function readResults(items: BodyItem[], roll: FoundRoll, idPrefix: string): ResultsBlock | undefined {
+  const texts: Partial<Record<Exclude<BandKey, 'both'>, string>> = {}
+  const list: string[] = []
+  let current: BandKey | undefined
+  let listOpen = false
+
+  const append = (key: Exclude<BandKey, 'both'>, html: string) => {
+    texts[key] = texts[key] ? `${texts[key]}\n${html}` : html
+  }
+  const addBands = (bands: { key: BandKey; html: string }[]) => {
+    for (const band of bands) {
+      if (band.key === 'both') {
+        append('strongHit', band.html)
+        append('weakHit', band.html)
+      } else append(band.key, band.html)
+      current = band.key
+      listOpen = band.html.endsWith(':')
+    }
+  }
+
+  addBands(splitBands(roll.html).bands)
+  for (let j = roll.index + roll.consumed; j < items.length; j++) {
+    const item = items[j]
+    if (item.kind === 'stat-line') continue
+    if (item.kind === 'paragraph') {
+      const split = splitBands(item.html)
+      if (split.bands.length === 0 || plainText(split.before) !== '') break
+      addBands(split.bands)
+      continue
+    }
+    // A bullet or question.
+    if (current && listOpen) {
+      const line = `• ${item.html}`
+      if (current === 'both') {
+        append('strongHit', line)
+        append('weakHit', line)
+      } else append(current, line)
+    } else if (current) list.push(item.html)
+    else break
+  }
+
+  if (!current) return undefined
+  const block: ResultsBlock = { id: `${idPrefix}results`, type: 'results' }
+  for (const key of ['strongHit', 'weakHit', 'miss', 'eitherWay'] as const) {
+    const text = texts[key]
+    if (text) block[key] = english(text)
+  }
+  if (list.length > 0) block.list = list.map(english)
+  return block
+}
+
+/** "hold 3 Readiness (or 4 if you bear a shield)": what each band gives, spent on the list after "spend … to:". */
+export function readHold(items: BodyItem[], results: ResultsBlock, idPrefix: string): HoldBlock | undefined {
+  const pattern = /\b[Hh]old (\d+) ([A-Z][a-z]+)(?: \(([^)]*)\))?/
+  const strong = pattern.exec(plainText(results.strongHit?.en ?? ''))
+  const weak = pattern.exec(plainText(results.weakHit?.en ?? ''))
+  if (!strong || !weak || strong[2] !== weak[2]) return undefined
+  const name = strong[2]
+  const spendAt = items.findIndex((item) => item.kind === 'paragraph' && new RegExp(`spend ${name}.*to:$`, 'i').test(plainText(item.html)))
+  const spendOptions: LocalizedText[] = []
+  for (let j = spendAt + 1; spendAt >= 0 && j < items.length && items[j].kind === 'bullet'; j++) {
+    spendOptions.push(english(items[j].html))
+  }
+  const hold: HoldBlock = {
+    id: `${idPrefix}hold`,
+    type: 'hold',
+    name: english(name),
+    gain: { strongHit: Number(strong[1]), weakHit: Number(weak[1]) },
+    spendOptions,
+  }
+  const notes = [strong[3] && `10+: ${strong[3]}`, weak[3] && `7–9: ${weak[3]}`].filter(Boolean)
+  if (notes.length > 0) hold.gainNote = english(notes.join('; '))
+  const lost = items.find((item) => item.kind === 'paragraph' && new RegExp(`lose any ${name}`, 'i').test(plainText(item.html)))
+  if (lost) hold.lostWhen = english(lost.html)
+  return hold
+}
+
+/**
+ * The trigger for the compact view: up to the end of the bold-italic phrase the book uses for triggers
+ * ("When you <b><i>fight in melee or close quarters</i></b>"), or up to the first comma if there is none.
+ */
+export function triggerPhrase(html: string): string {
+  const close = '</i></b>'
+  const first = html.indexOf(close)
+  if (first >= 0) {
+    // "When you <b><i>take up a defensive stance</i></b> or <b><i>jump in to protect others</i></b>, roll": both parts.
+    const limit = html.slice(first).search(/[,:]/)
+    const last = html.lastIndexOf(close, limit >= 0 ? first + limit : html.length)
+    return html.slice(0, last + close.length)
+  }
+  const comma = html.indexOf(',')
+  return (comma >= 0 ? html.slice(0, comma) : html).replace(/[\s:;.]+$/, '')
+}
+
+const styleOf: Record<BodyItem['kind'], TextStyle> = {
+  paragraph: 'paragraph',
+  bullet: 'bullet',
+  question: 'question',
+  'stat-line': 'bullet',
+}
+
+/**
+ * All blocks for a move's lines. idPrefix keeps block ids unique when the move sits inside
+ * another entry (e.g. a background option of a playbook).
+ */
+export function convertMoveBody(items: BodyItem[], idPrefix = ''): Block[] {
+  const blocks: Block[] = []
+
+  const first = items.find((item) => item.kind === 'paragraph')
+  if (first && /^(When|If|While)\b/.test(plainText(first.html))) {
+    blocks.push({ id: `${idPrefix}trigger`, type: 'trigger', text: english(triggerPhrase(first.html)) })
+  }
+
+  items.forEach((item, index) => {
+    blocks.push({ id: `${idPrefix}text-${index + 1}`, type: 'text', style: styleOf[item.kind], text: english(item.html) })
+  })
+
+  const roll = findRoll(items, idPrefix)
+  if (roll) {
+    blocks.push(roll.block)
+    const results = readResults(items, roll, idPrefix)
+    if (results) {
+      blocks.push(results)
+      const hold = readHold(items, results, idPrefix)
+      if (hold) blocks.push(hold)
+    }
+  }
+  return blocks
+}

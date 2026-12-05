@@ -1,0 +1,202 @@
+// Tests for the content converter (tools/converter), using the real source files.
+import { readFileSync } from 'node:fs'
+import { join } from 'node:path'
+import { describe, expect, it } from 'vitest'
+import type { Block, ChoiceBlock, Entry } from '../../src/core/model'
+import { convertBasicMoves } from '../../tools/converter/basicMoves'
+import { convertAll, readSourceFile } from '../../tools/converter/convert'
+import { basicMoveBoundaries, playbookCorrections } from '../../tools/converter/corrections'
+import { cleanInline, slug, titleCase } from '../../tools/converter/inline'
+import { unescapeText } from '../../tools/converter/markers'
+import { convertMoveBody, splitBands, triggerPhrase, type BodyItem } from '../../tools/converter/moveBody'
+import { convertPlaybook } from '../../tools/converter/playbook'
+
+const basic = convertBasicMoves(readSourceFile('book1/player-moves.txt'), 'book1/player-moves.txt', basicMoveBoundaries)
+const heavy = convertPlaybook(readSourceFile('book1/the-heavy.txt'), 'book1/the-heavy.txt', playbookCorrections['the-heavy'])
+
+function entry(entries: Entry[], id: string): Entry {
+  const found = entries.find((e) => e.id === id)
+  if (!found) throw new Error(`no entry ${id}`)
+  return found
+}
+function block<T extends Block['type']>(e: Entry, type: T, id?: string): Extract<Block, { type: T }> {
+  const found = e.blocks.find((b) => b.type === type && (id === undefined || b.id === id))
+  if (!found) throw new Error(`no ${type} block in ${e.id}`)
+  return found as Extract<Block, { type: T }>
+}
+function allBlockIds(blocks: Block[]): string[] {
+  return blocks.flatMap((b) => [b.id, ...(b.type === 'choice' ? b.options.flatMap((o) => allBlockIds(o.details ?? [])) : [])])
+}
+
+describe('inline text helpers', () => {
+  it('resolves the source escapes', () => {
+    expect(unescapeText('a\\\\b\\tc\\nd\\<e')).toBe('a\\b\tc\nd&lt;e')
+  })
+  it('joins bold-italic runs split at printed line breaks', () => {
+    expect(cleanInline('When you <b><i>spill blood</i></b> <b><i>and more</i></b>, roll')).toBe('When you <b><i>spill blood and more</i></b>, roll')
+  })
+  it('makes stable ids and readable names', () => {
+    expect(slug('PERSUADE (vs. NPCs)')).toBe('persuade-vs-npcs')
+    expect(slug("Chirurgeon's tools")).toBe('chirurgeons-tools')
+    expect(titleCase('CARVED OUT OF WOOD')).toBe('Carved Out of Wood')
+    expect(titleCase('PERSUADE (VS. NPCS)')).toBe('Persuade (vs. NPCs)')
+  })
+})
+
+describe('move text', () => {
+  const items = (...lines: [BodyItem['kind'], string][]): BodyItem[] => lines.map(([kind, html], i) => ({ kind, html, line: i + 1 }))
+
+  it('splits text at the result bands', () => {
+    const { before, bands } = splitBands('roll +CON: <b>on a 10+</b>, rush; <b>on a 7-9</b>, winded; <b>on a 6-</b>, debility.')
+    expect(before).toBe('roll +CON: ')
+    expect(bands.map((b) => [b.key, b.html])).toEqual([
+      ['strongHit', 'Rush'],
+      ['weakHit', 'Winded'],
+      ['miss', 'Debility.'],
+    ])
+  })
+
+  it('takes the whole trigger phrase', () => {
+    expect(triggerPhrase('When you <b><i>take up a stance</i></b> or <b><i>jump in</i></b>, roll')).toBe(
+      'When you <b><i>take up a stance</i></b> or <b><i>jump in</i></b>',
+    )
+    expect(triggerPhrase('When you try to foil an action, roll...')).toBe('When you try to foil an action')
+  })
+
+  it('reads a roll split over two lines, and the hold it gives', () => {
+    const blocks = convertMoveBody(
+      items(
+        ['paragraph', 'When you <b><i>defend</i></b>, roll'],
+        ['paragraph', '+CON: <b>on a 10+</b>, hold 3 Readiness (or 4 with a shield); <b>on a 7-9</b>, hold 1 Readiness.'],
+        ['paragraph', 'You can spend Readiness 1-for-1 to:'],
+        ['bullet', 'Halve the damage'],
+        ['paragraph', 'When you <b><i>attack</i></b>, lose any Readiness that you hold.'],
+      ),
+    )
+    const roll = blocks.find((b) => b.type === 'roll')
+    const hold = blocks.find((b) => b.type === 'hold')
+    expect(roll).toMatchObject({ stats: ['CON'] })
+    expect(hold).toMatchObject({ name: { en: 'Readiness' }, gain: { strongHit: 3, weakHit: 1 }, spendOptions: [{ en: 'Halve the damage' }] })
+  })
+
+  it('attaches a list to the band that ends with ":"', () => {
+    const blocks = convertMoveBody(
+      items(
+        ['paragraph', 'When you <b><i>fight</i></b>, roll +STR: <b>on a 10+</b>, it works and pick 1:'],
+        ['bullet', 'Avoid the attack'],
+        ['bullet', 'Strike hard'],
+        ['paragraph', '<b>On a 7-9</b>, it mostly works.'],
+      ),
+    )
+    const results = blocks.find((b) => b.type === 'results')
+    expect(results).toMatchObject({
+      strongHit: { en: 'It works and pick 1:\n• Avoid the attack\n• Strike hard' },
+      weakHit: { en: 'It mostly works.' },
+    })
+  })
+
+  it('does not take "roll +STR instead of +CHA" for a roll', () => {
+    const blocks = convertMoveBody(items(['paragraph', 'When you <b><i>threaten</i></b>, you can roll +STR instead of +CHA.']))
+    expect(blocks.some((b) => b.type === 'roll')).toBe(false)
+  })
+})
+
+describe('basic moves', () => {
+  it('finds all ten, with no flags', () => {
+    expect(basic.entries.map((e) => e.id)).toEqual([
+      'move/defy-danger', 'move/aid', 'move/clash', 'move/defend', 'move/interfere',
+      'move/know-things', 'move/let-fly', 'move/persuade-vs-npcs', 'move/persuade-vs-pcs', 'move/seek-insight',
+    ])
+    expect(basic.flags).toEqual([])
+  })
+
+  it('leaves out the advice for the GM', () => {
+    const texts = basic.entries.flatMap((e) => e.blocks.flatMap((b) => (b.type === 'text' ? [b.text.en] : [])))
+    for (const { endsBefore } of basicMoveBoundaries) expect(texts.some((t) => t.includes(endsBefore))).toBe(false)
+    // Interfere's last option had GM text glued on; it is cut off.
+    const interfere = entry(basic.entries, 'move/interfere')
+    expect(interfere.blocks.filter((b) => b.type === 'text').at(-1)).toMatchObject({
+      text: { en: 'Relent, change course, or otherwise allow their move to be foiled' },
+    })
+  })
+
+  it('reads rolls and results', () => {
+    expect(block(entry(basic.entries, 'move/defy-danger'), 'roll').stats).toEqual(['STR', 'DEX', 'CON', 'INT', 'WIS', 'CHA'])
+    expect(block(entry(basic.entries, 'move/seek-insight'), 'results').list).toHaveLength(6)
+    expect(block(entry(basic.entries, 'move/know-things'), 'results').eitherWay?.en).toContain('how do you know this')
+    expect(block(entry(basic.entries, 'move/defend'), 'hold').gain).toEqual({ strongHit: 3, weakHit: 1 })
+    expect(entry(basic.entries, 'move/aid').blocks.some((b) => b.type === 'roll')).toBe(false)
+  })
+})
+
+describe('The Heavy', () => {
+  const playbook = entry(heavy.entries, 'playbook/the-heavy')
+
+  it('makes the playbook plus 27 moves', () => {
+    expect(heavy.entries).toHaveLength(28)
+    expect(block(playbook, 'entry-list').entryIds).toHaveLength(27)
+  })
+
+  it('has unique block ids in every entry', () => {
+    for (const e of heavy.entries) {
+      const ids = allBlockIds(e.blocks)
+      expect(new Set(ids).size, e.id).toBe(ids.length)
+    }
+  })
+
+  it('reads the choices', () => {
+    const choices = playbook.blocks.filter((b): b is ChoiceBlock => b.type === 'choice')
+    expect(choices.map((c) => [c.id, c.pick, c.minimumPick, c.options.length])).toEqual([
+      ['background', 1, undefined, 3],
+      ['instinct', 1, undefined, 5],
+      ['appearance-1', 1, undefined, 3],
+      ['appearance-2', 1, undefined, 3],
+      ['appearance-3', 1, undefined, 4],
+      ['appearance-4', 1, undefined, 3],
+      ['origin', 1, undefined, 6],
+      ['special-possessions', 2, undefined, 6],
+      ['history-1', 2, 1, 7],
+      ['history-2', 2, 1, 6],
+      ['history-3', 2, 1, 7],
+    ])
+    const weapons = block(playbook, 'choice', 'special-possessions').options.find((o) => o.id === 'weapons-of-war')
+    const nested = weapons?.details?.find((b) => b.type === 'choice')
+    expect(nested).toMatchObject({ pick: 3, minimumPick: 0 })
+    expect((nested as ChoiceBlock).options.map((o) => o.label.en)).toEqual(['Sword', 'Battleaxe', 'Warhammer', 'Mace or flail', 'Crossbow'])
+  })
+
+  it('reads the background moves', () => {
+    const sheriff = block(playbook, 'choice', 'background').options[0]
+    expect(sheriff.label.en).toBe('Sheriff')
+    expect(sheriff.details?.find((b) => b.type === 'roll')).toMatchObject({ stats: ['CHA'] })
+  })
+
+  it('reads the stats', () => {
+    expect(block(playbook, 'stats')).toMatchObject({ valuesToAssign: [2, 1, 1, 0, 0, -1], damageDie: 'd10', baseHp: 20 })
+    expect(block(playbook, 'stats').debilities?.map((d) => d.stats)).toEqual([['STR', 'DEX'], ['INT', 'WIS'], ['CON', 'CHA']])
+  })
+
+  it('reads the move rules', () => {
+    const checkbox = (id: string) => block(entry(heavy.entries, `move/the-heavy/${id}`), 'checkbox')
+    expect(heavy.entries.filter((e) => e.kind === 'move' && block(e, 'checkbox').startsChecked).map((e) => e.id)).toEqual([
+      'move/the-heavy/dangerous',
+      'move/the-heavy/hard-to-kill',
+    ])
+    expect(checkbox('cut-from-granite').rule).toEqual({ minimumLevel: 6, requires: ['move/the-heavy/carved-out-of-wood'] })
+    expect(checkbox('musclebound').rule).toEqual({ requiresStat: { stat: 'STR', minimum: 2 } })
+    expect(checkbox('seasoned-warrior').rule).toEqual({ minimumLevel: 2, requiresPlaybook: 'playbook/the-heavy' })
+    expect(checkbox('improved-stat').timesTakeable).toBe(3)
+    expect(block(entry(heavy.entries, 'move/the-heavy/unstoppable'), 'track').maximum).toBe(5)
+    expect(block(entry(heavy.entries, 'move/the-heavy/battle-joy'), 'results').miss?.en).toBe("Mark a debility but don't mark XP.")
+    expect(block(entry(heavy.entries, 'move/the-heavy/hard-to-kill'), 'roll')).toMatchObject({ stats: ['CON'], allowNoStat: true })
+  })
+})
+
+describe('generated files', () => {
+  it('are up to date with the converter (run "npm run content:convert" if this fails)', () => {
+    for (const [path, content] of convertAll(readSourceFile)) {
+      // Line endings may differ when git converts them on checkout.
+      expect(readFileSync(join(process.cwd(), path), 'utf8').replace(/\r\n/g, '\n'), path).toBe(content)
+    }
+  })
+})

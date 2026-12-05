@@ -1,5 +1,6 @@
 // The building pieces every entry is made of (docs/DATA_MODEL.md 2).
 // The app knows how to show and use each block type; an entry is just a list of blocks.
+// Texts from the books may contain <b> and <i> markup, nothing else.
 import type { LocalizedText } from './text'
 
 /** The six stats, by their short names. */
@@ -12,14 +13,29 @@ type BlockBase = {
   hidden?: boolean
 }
 
-/** A heading or paragraph of plain text. */
+/** How a piece of text is shown. */
+export type TextStyle =
+  | 'heading'
+  | 'paragraph'
+  /** One point of a list. */
+  | 'bullet'
+  /** A question from a list (e.g. Seek Insight). */
+  | 'question'
+  /** A numbered step (e.g. the introductions). */
+  | 'step'
+  /** "(Requires …)" in front of a move. */
+  | 'requirement'
+
+/** Text as printed in the book. Text blocks are what the full view of an entry shows. */
 export type TextBlock = BlockBase & {
   type: 'text'
-  style: 'heading' | 'paragraph'
+  style: TextStyle
   text: LocalizedText
+  /** The number of a step. */
+  number?: number
 }
 
-/** The "When you …" part of a move. */
+/** The "When you …" part of a move, for the compact view. */
 export type TriggerBlock = BlockBase & {
   type: 'trigger'
   text: LocalizedText
@@ -32,12 +48,16 @@ export type RollBlock = BlockBase & {
   allowNoStat?: boolean
 }
 
-/** The outcomes of a roll: 10+, 7–9 and (if the move says so) 6-. */
+/** The outcomes of a roll, as rule data for the dice. Any band the move doesn't mention is missing. */
 export type ResultsBlock = BlockBase & {
   type: 'results'
-  strongHit: LocalizedText
-  weakHit: LocalizedText
+  strongHit?: LocalizedText
+  weakHit?: LocalizedText
   miss?: LocalizedText
+  /** "Either way" (on any hit). */
+  eitherWay?: LocalizedText
+  /** A list the bands refer to ("pick 1 from the list below", Seek Insight's questions). */
+  list?: LocalizedText[]
 }
 
 /** Rule data a checkbox can carry, checked as warnings (RULE_CHECKS.md). */
@@ -46,28 +66,39 @@ export type CheckboxRule = {
   requires?: string[]
   /** Lowest character level allowed. */
   minimumLevel?: number
+  /** Only for this playbook (matters when another playbook borrows the move). */
+  requiresPlaybook?: string
+  /** A stat must be at least this high. */
+  requiresStat?: { stat: StatKey; minimum: number }
 }
 
-/** One box that can be ticked, e.g. a playbook move or a background option. */
+/** One box that can be ticked, e.g. a playbook move. */
 export type CheckboxBlock = BlockBase & {
   type: 'checkbox'
   label: LocalizedText
   /** Printed already ticked in the book (e.g. starting moves). */
   startsChecked?: boolean
   rule?: CheckboxRule
+  /** How often it can be taken, if more than once (e.g. Improved Stat: 3). */
+  timesTakeable?: number
 }
 
 /** One option of a choice block. */
 export type ChoiceOption = {
   id: string
   label: LocalizedText
+  /** What comes with the option: its text, and maybe its own move or a nested choice. */
+  details?: Block[]
 }
 
 /** "Pick N from this list". */
 export type ChoiceBlock = BlockBase & {
   type: 'choice'
   label: LocalizedText
+  /** How many to pick at most. */
   pick: number
+  /** How many to pick at least, if not the same as pick (e.g. "pick 1 or 2", "up to 3"). */
+  minimumPick?: number
   options: ChoiceOption[]
 }
 
@@ -110,8 +141,17 @@ export type HoldBlock = BlockBase & {
   name: LocalizedText
   /** How much hold each result gives. */
   gain: { strongHit: number; weakHit: number; miss?: number }
+  /** A variant of the gain, as text (e.g. "or 4 if you bear a shield"). */
+  gainNote?: LocalizedText
   spendOptions: LocalizedText[]
   lostWhen?: LocalizedText
+}
+
+/** A list of other entries, e.g. the moves of a playbook. */
+export type EntryListBlock = BlockBase & {
+  type: 'entry-list'
+  label: LocalizedText
+  entryIds: string[]
 }
 
 /** Any block. */
@@ -126,5 +166,6 @@ export type Block =
   | FillInBlock
   | StatsBlock
   | HoldBlock
+  | EntryListBlock
 
 export type BlockType = Block['type']

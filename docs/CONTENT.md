@@ -14,11 +14,14 @@
 - That project extracts the text from the PDFs into plain-text files (`extracted/book1/`, `extracted/book2/`, one file per article plus `articles.json`). Each line is a tagged marker: headings, paragraphs, checkboxes (`C`, `CX`), value tables (`VT`/`VR`, used for gear), a stat block (`STATS`, JSON), and more. The format is documented in its `extracted/README.md`.
 - Note: stonetop.cc already offers clickable sheets with saved checkboxes. This app adds what the site doesn't focus on: rolling from stats and moves with outcome text, a gear picker, GM mode, and later scenario prep.
 
-## 3. How content gets into the app (proposed)
-1. A **converter script** reads the extracted files and writes our own **content files** (structured JSON: playbooks, inserts, moves, gear lists), each piece with a stable ID (FEATURES N8).
-2. The converter's output is **checked by hand** and corrected where the automatic extraction is wrong.
-3. The app only reads our content files; it never reads the source format directly. So a different source could replace it later.
-4. The content files carry the attribution and license in their header.
+## 3. How content gets into the app (built in step 1.1)
+1. A **converter script** (`tools/converter/`) reads the extracted files and writes our own **content files** (`src/content/`, structured JSON), each piece with a stable ID (FEATURES N8).
+2. The source files are copied into the project at one **fixed version** of the source project, so the converter always gets the same input; updating is a deliberate step.
+3. The converter's output is **checked by hand** on a preview page (`content-preview.html`, published with the app). Where the converter isn't sure, it lists a **spot to check** there instead of guessing.
+4. Facts the source doesn't state in a structured way go into one short list of **hand corrections** (`tools/converter/corrections.ts`). Examples so far: where each basic move ends (the chapter mixes the move with GM advice), and how The Heavy's appearance options are grouped into lines.
+5. Each move keeps its **book text as printed** (what the full view shows) plus the **rule data** read from it: trigger, roll, results per band, hold, own marks, and for playbook moves the "(Requires …)" rules and how often a move can be taken.
+6. The app only reads our content files; it never reads the source format directly. So a different source could replace it later.
+7. The content files carry the attribution and license in their header.
 
 ## 4. Languages
 - **Decided 2026-12-05: English and German**, both for the game text and the app's own interface. More languages go to the Later list.

@@ -3,8 +3,8 @@
 > **Status:** Agreed v0.2 (2026-12-05). Updated with the interface decisions (`INTERFACE.md`). The order in which v1 gets built. Each step ends with something you can **see and check** before the next step starts (guideline G9), and with one git commit, pushed to GitHub.
 > **⛔ Gate** = a checkpoint where we decide whether to continue as planned.
 
-> **Where we stopped (2026-12-05):** step 0.2 built (30 automated tests pass). Step 0.1 still waits for your check on phone and PC.
-> **Next:** step 1.1 (converter for The Heavy + basic moves), then Gate 1.
+> **Where we stopped (2026-12-05):** step 1.1 built (48 automated tests pass). Steps 0.1 and 0.2 checked.
+> **Next:** ⛔ Gate 1, your look at the content preview: convert everything automatically (step 1.2), or more hand work first?
 
 ---
 
@@ -22,6 +22,8 @@
 | # | Step | You can check |
 |---|---|---|
 | 1.1 | Converter for **one playbook (The Heavy) + the basic moves**, English | The generated content file, shown as a readable preview page |
+
+> **1.1 status (2026-12-05):** built. Converter in `tools/converter/` (TypeScript, run with `npm run content:convert`) reads the source files, copied in at a fixed version (`tools/converter/source/`). Output: `src/content/book1/basic-moves.json` (10 moves) and `the-heavy.json` (playbook + 27 moves), and the preview page https://countonetwo.github.io/stonetop-companion/content-preview.html. Read automatically: background/instinct/origin/possessions/history choices (incl. "pick 1 or 2", "Weapons of war: up to 3"), stats and debilities, introductions steps, every move's text, trigger, roll, results per band, Defend's hold, own marks (Unstoppable ◇◇◇◇◇), starting moves, "(Requires …)" (moves, level, playbook, stat) and "can be taken 3×". Hand corrections needed: where each basic move ends (that chapter mixes the move with GM advice) and the four appearance lines. Four spots to check are listed on the preview page (XP boxes, Storm-marked write-in line, ◇ on weapons, the "Armored OR Uncanny Reflexes" starting choice). Data model got small additions (text styles, results "either way" and list, choice "pick at least", options with their own blocks, entry lists, more rule fields).
 
 **⛔ Gate 1:** is the source data good enough to convert automatically, or does it need more hand work than expected? Decide before converting everything.
 

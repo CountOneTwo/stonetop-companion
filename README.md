@@ -20,6 +20,10 @@ Needs [Node.js](https://nodejs.org/) (LTS). In this folder:
 | `npm run build` | Builds the finished app into `dist/` |
 | `npm run preview` | Shows the built app locally, as it will be online |
 | `npm run icons` | Recreates the app icons from `public/icon.svg` |
+| `npm run content:convert` | Converts the book text into the content files (`tools/converter/`) |
+| `npm run content:fetch` | Downloads the book text files the converter reads |
+
+**Content preview:** https://countonetwo.github.io/stonetop-companion/content-preview.html
 
 Every push to `main` is checked, tested and published automatically (`.github/workflows/deploy.yml`).
 
