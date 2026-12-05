@@ -93,6 +93,16 @@
   .holdrow .btn { padding: 2px 6px; font-size: 11px; }
   .toast { margin: 8px auto 0; background: #333; color: #fff; border-radius: 8px; padding: 8px 12px; font-size: 12px; width: 92%; }
   .toast u { color: #f3d9a4; float: right; }
+  .toggles { display: flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; font-size: 12px; }
+  .toggles div { padding: 5px 9px; background: var(--card); border-right: 1px solid var(--line); color: var(--muted); }
+  .toggles div:last-child { border-right: none; }
+  .toggles .on { background: #efe6d9; color: var(--ink); font-weight: 600; }
+  .spread { display: grid; grid-template-columns: 1fr 1fr; background: #fffdf8; border: 1px solid var(--line); border-radius: 6px; box-shadow: 0 2px 6px rgba(0,0,0,.08); }
+  .page { padding: 12px 14px; font-size: 11.5px; display: flex; flex-direction: column; gap: 5px; }
+  .page + .page { border-left: 1px dashed var(--line); }
+  .pg-title { font-size: 18px; font-weight: 700; letter-spacing: .08em; color: var(--accent); }
+  .pg-h { font-weight: 700; font-size: 11px; text-transform: uppercase; letter-spacing: .04em; margin-top: 4px; border-bottom: 1px solid var(--line); }
+  .pg-line { border-bottom: 1px dotted var(--line); }
   .nextroll { display: flex; align-items: center; gap: 8px; font-size: 11px; color: var(--muted); }
   .nextroll .advswitch { flex: 1; }
   .tracks { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; text-align: center; }
@@ -404,14 +414,14 @@
 <!-- ============ CHARACTER ON A PC ============ -->
 <section>
   <h2>3. A character on a PC or tablet</h2>
-  <p class="caption">The aspect tabs sit side by side as columns. The switch at the top changes to the Playbook view: the whole sheet as designed in the book, with its inserts below.</p>
+  <p class="caption">The six parts are toggle buttons in the top bar: switch on the ones you want, and they share the width as columns. The choice is remembered on that device. Playbook is one of the toggles; it takes more room because it's laid out like the paper sheet.</p>
   <div class="desktop">
     <div class="topbar">
       <div class="iconbtn">‹</div><div class="title">Brannoc <span class="sub">The Heavy · Lvl 3 · Winter in Stonetop</span></div>
-      <div class="viewswitch"><div>📖 Playbook view</div><div class="on">Columns</div></div>
-      <div class="iconbtn">🎲</div><div class="iconbtn">⋯</div>
+      <div class="toggles"><div>📖 Playbook</div><div class="on">◉ Sheet</div><div class="on">⚔ Moves</div><div class="on">🎒 Gear</div><div>🧩 Inserts</div><div>✎ Story</div></div>
+      <div class="iconbtn">🔍</div><div class="iconbtn">🎲</div>
     </div>
-    <div class="cols">
+    <div class="cols" style="grid-template-columns: 1fr 1.2fr 1fr;">
       <div class="col"><h3>Sheet</h3>
         <div class="pairs">
           <div class="pair"><div class="two"><div class="stat"><b>+2</b><span>STR</span></div><div class="stat"><b>+1</b><span>DEX</span></div></div><div class="deb"><span class="cb"></span>weakened</div></div>
@@ -419,33 +429,76 @@
           <div class="pair"><div class="two"><div class="stat"><b>+1</b><span>CON</span></div><div class="stat"><b>0</b><span>CHA</span></div></div><div class="deb"><span class="cb"></span>miserable</div></div>
         </div>
         <div class="nextroll"><span>Next roll</span><div class="advswitch"><div>Disadv.</div><div class="on">Normal</div><div>Advantage</div></div></div>
-        <div class="tracks"><div class="box"><b>14</b><span>HP /20</span></div><div class="box"><b>1</b><span>Armor</span></div><div class="box"><b>4</b><span>XP</span></div><div class="box"><b>3</b><span>Lvl</span></div></div>
+        <div class="tracks" style="grid-template-columns: repeat(3, 1fr);"><div class="box"><b>14</b><span>HP /20</span></div><div class="box"><b>1</b><span>Armor</span></div><div class="box"><b>3</b><span>Level</span></div></div>
+        <div class="box xp"><div class="xphead"><b>XP</b><span class="muted">4 of 10 to level 4</span><span class="btn">−</span><span class="btn">+</span></div><div class="xpboxes"><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+        <div class="box holding"><h4>Holding</h4><div class="holdrow"><b>Readiness</b> <span class="muted">from Defend</span><span class="pips"><i class="x"></i><i class="x"></i><i></i></span><span class="btn">−</span><span class="btn">+</span><span class="btn">✕</span></div></div>
         <div class="box" style="font-size:12px;"><h4>Weapons</h4><b>Great axe</b> <span class="tag">close</span><span class="tag">forceful</span> · <span class="btn">🎲 d10</span></div>
       </div>
       <div class="col"><h3>Moves</h3>
-        <div class="filters"><span><span class="cb x"></span>Basic</span><span><span class="cb"></span>Special</span><span><span class="cb x"></span>Heavy</span><span><span class="cb x"></span>Companion</span></div>
+        <div class="filters"><span><span class="cb x"></span>Basic</span><span><span class="cb"></span>Special</span><span><span class="cb x"></span>The Heavy</span><span><span class="cb x"></span>Companion</span></div>
+        <div class="box mv"><div class="name">Armored ✓</div><p>When you <b><i>carry a shield</i></b>, mark only ◇ (instead of ◇◇). Also, you can ignore the <i>cumbersome</i> tag on any armor you wear.</p></div>
         <div class="box mv"><div class="mvhead"><div class="name">Battle Joy ✓</div><span class="btn">🎲 CON</span></div><p>When you <b><i>spill blood—yours or another's—and lose yourself in battle</i></b>, you ignore fear, pain, mind control, and the effects of debilities as long as you keep fighting.</p><p>When <b><i>the action stops</i></b>, roll +CON:</p><div class="res"><b>10+</b> that was a rush, regain 1d4 HP</div><div class="res"><b>7–9</b> you're winded and out of it, but you'll be fine with a few minutes' rest</div><div class="res"><b>6-</b> mark a debility but don't mark XP</div></div>
-        <div class="box move"><div><div class="name">Defy Danger</div><div class="trig">When you act despite…</div></div><span class="btn">🎲</span></div>
-        <div class="box move"><div><div class="name">Clash</div><div class="trig">When you …</div></div><span class="btn">🎲</span></div>
+        <div class="box mv untaken"><div class="name">Berserker</div><div class="req">Requires Battle Joy</div><p>While <b><i>in your Battle Joy</i></b>, add the <i>area</i> tag to your melee attacks, lashing out at anyone nearby (friend and foe alike). Roll damage separately for each target.</p></div>
       </div>
       <div class="col"><h3>Gear</h3>
-        <div class="box" style="font-size:12px;"><b>Load 7</b> · Normal ▾<div class="loadbar" style="margin-top:6px;"><i style="width:78%"></i><u style="left:66%"></u></div><div class="warn">⚠ Over the limit</div></div>
-        <div class="box item" style="font-size:12px;"><div><b>Great axe</b> <span class="badge-book">Book I</span></div><span class="muted">⚔</span></div>
-        <div class="box item" style="font-size:12px;"><div><b>Firkins</b> <span class="dia x"></span><span class="dia"></span></div></div>
-        <div class="box item" style="font-size:12px;"><div><b>Lantern of the Ford</b> <span class="badge-custom">Custom</span></div></div>
-      </div>
-      <div class="col"><h3>Inserts</h3>
-        <div class="box" style="font-size:12px;"><b>Companion: Ash</b> <span class="badge-book">Book I</span><br>Wolf · HP 6 / 8<br><span class="muted">… (insert's choices and tracks)</span></div>
-        <div class="box" style="font-size:12px;"><b>Inventory</b> <span class="badge-book">Book I</span><br><span class="muted">→ shown in Gear</span></div>
-        <span class="btn" style="align-self:flex-start;">+ Add insert</span>
-      </div>
-      <div class="col"><h3>Story</h3>
-        <div class="box" style="font-size:12px;"><h4>Background</h4>…</div>
-        <div class="box" style="font-size:12px;"><h4>Session 4</h4>Crossed the old bridge… <span class="note-icon">↳ Defy Danger</span></div>
+        <div class="box" style="font-size:12px;"><b>Load 7</b> · Normal ▾<div class="loadbar" style="margin-top:6px;"><i style="width:78%"></i><u style="left:66%"></u></div><div class="warn">⚠ Over the Normal limit (6)</div></div>
+        <div class="box item" style="font-size:12px;"><div><b>Great axe</b> <span class="badge-custom">Custom</span><br><span class="tag">close</span><span class="tag">forceful</span></div><span class="muted">⚔ on</span></div>
+        <div class="box item" style="font-size:12px;"><div><b>Firkins</b> <span class="badge-book">Book I</span><br><span class="dia x"></span><span class="dia"></span> uses</div><span class="muted">1</span></div>
+        <div class="box item" style="font-size:12px;"><div><b>Lantern of the Ford</b> <span class="badge-custom">Custom</span><br><span class="muted">🔒 1 hidden part</span></div><span class="muted">1</span></div>
+        <span class="btn solid" style="align-self:flex-start;">+ Add gear</span>
       </div>
     </div>
   </div>
-  <div class="label">Character, column layout</div>
+  <div class="label">Columns: Sheet, Moves and Gear switched on</div>
+
+  <div class="desktop" style="margin-top:28px;">
+    <div class="topbar">
+      <div class="iconbtn">‹</div><div class="title">Brannoc <span class="sub">The Heavy · Lvl 3 · Winter in Stonetop</span></div>
+      <div class="toggles"><div class="on">📖 Playbook</div><div>◉ Sheet</div><div class="on">⚔ Moves</div><div>🎒 Gear</div><div>🧩 Inserts</div><div>✎ Story</div></div>
+      <div class="iconbtn">🔍</div><div class="iconbtn">🎲</div>
+    </div>
+    <div class="cols" style="grid-template-columns: 2.4fr 1fr;">
+      <div class="col">
+        <div style="display:flex; justify-content:space-between; align-items:center;"><h3>Playbook</h3><div class="viewswitch"><div class="on">The Heavy</div><div>Companion</div><div>Inventory</div></div></div>
+        <div class="spread">
+          <div class="page">
+            <div class="pg-title">THE HEAVY</div>
+            <div class="pg-h">Name · Look</div><div class="pg-line">Brannoc · broad, scarred hands, …</div>
+            <div class="pg-h">Background</div><div><span class="cb x"></span>… <span class="cb"></span>… <span class="cb"></span>…</div>
+            <div class="pg-h">Stats</div>
+            <div class="pairs" style="margin-top:2px;">
+              <div class="pair"><div class="two"><div class="stat"><b>+2</b><span>STR</span></div><div class="stat"><b>+1</b><span>DEX</span></div></div><div class="deb"><span class="cb"></span>weakened</div></div>
+              <div class="pair on"><div class="two"><div class="stat"><b>0</b><span>INT</span></div><div class="stat"><b>-1</b><span>WIS</span></div></div><div class="deb"><span class="cb x"></span>dazed</div></div>
+              <div class="pair"><div class="two"><div class="stat"><b>+1</b><span>CON</span></div><div class="stat"><b>0</b><span>CHA</span></div></div><div class="deb"><span class="cb"></span>miserable</div></div>
+            </div>
+            <div class="pg-h">Damage d10 · HP 14 / 20 · Armor 1 · XP 4 · Level 3</div>
+            <div class="pg-h">Special possessions (pick 2)</div>
+            <div><span class="cb"></span><b>Distillery</b>: skins of fine whisky (◇◇ uses, …), …</div>
+            <div><span class="cb x"></span><b>Smithy</b> (or access to it): iron goods, ingots, …</div>
+            <div><span class="cb x"></span><b>Weapons of war</b>: choose up to 3 …</div>
+          </div>
+          <div class="page">
+            <div class="pg-h">Moves</div>
+            <div class="muted" style="font-size:11px;">You start with Dangerous, Hard to Kill, and either Armored OR Uncanny Reflexes.</div>
+            <div><span class="cb x"></span><b>ARMORED</b> When you <b><i>carry a shield</i></b>, mark only ◇ (instead of ◇◇). …</div>
+            <div><span class="cb x"></span><b>BATTLE JOY</b> When you <b><i>spill blood…</i></b> …</div>
+            <div style="opacity:.5"><span class="cb"></span><b>BERSERKER</b> (Requires Battle Joy) …</div>
+            <div><span class="cb"></span><b>CARVED OUT OF WOOD</b> Increase your max HP by 4.</div>
+            <div><span class="cb x"></span><b>DANGEROUS</b> When you <b><i>deal your damage</i></b>, you have advantage.</div>
+            <div><span class="cb"></span><b>FORMIDABLE</b> When you <b><i>wade into battle</i></b>, …</div>
+            <div class="muted">…</div>
+          </div>
+        </div>
+      </div>
+      <div class="col"><h3>Moves</h3>
+        <div class="filters"><span><span class="cb x"></span>Basic</span><span><span class="cb"></span>Special</span></div>
+        <div class="box mv"><div class="mvhead"><div class="name">Defy Danger</div><span class="btn">🎲</span></div><p>When you act despite an imminent threat … (full text)</p></div>
+        <div class="box mv"><div class="mvhead"><div class="name">Clash</div><span class="btn">🎲 STR</span></div><p>When you <b><i>fight in melee or close quarters</i></b>, roll +STR … (full text)</p></div>
+      </div>
+    </div>
+  </div>
+  <div class="label">Playbook view (laid out like the paper sheet) with the basic moves next to it</div>
+  <div class="notes"><div class="annot">Any combination works: e.g. Playbook alone (full width, like the paper sheet), Playbook + Moves, or Sheet + Moves + Gear for play. Wider screens fit more columns comfortably; each column scrolls on its own.</div></div>
 </section>
 
 <!-- ============ GM: PLAYERS OVERVIEW ============ -->

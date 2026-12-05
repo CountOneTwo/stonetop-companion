@@ -31,7 +31,7 @@
 |---|---|---|
 | 2.1 | Drawing the blocks (text, checkbox, choice, track, fill-in, stats): a playbook shown read-only | Each playbook looks right on phone and PC |
 | 2.2 | Campaigns and the start screen (role per campaign: play / run); a real character: ticking, filling in, tracks; saved automatically; new, duplicate, delete | Close the browser, reopen: everything is still there |
-| 2.2b | The tabs: **Playbook** (as in the book, with a sub-tab per insert), Sheet, Moves, Gear, **Inserts**, Story; inserts also spread over the tabs; last open tab remembered; columns on PC/tablet | Same tick shows in the Playbook tab and the aspect tab |
+| 2.2b | The tabs: **Playbook** (as in the book, with a sub-tab per insert), Sheet, Moves, Gear, **Inserts**, Story; inserts also spread over the tabs; last open tab remembered; on PC/tablet selectable columns (toggles, remembered per device), Playbook as a two-page spread | Same tick shows in the Playbook tab and the aspect tab |
 | 2.3 | Export / import a character; backup reminder | Move a character from PC to phone by file |
 | 2.4 | Language switch (English / German) and "show English original" | Switch language: text changes, ticks stay |
 
