@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stonetop Companion – Interface sketches</title>
+<style>
+  /* Wireframe sketches: deliberately plain. Colors, fonts and icons are placeholders, not the final design. */
+  :root {
+    --ink: #2b2b2b; --muted: #8a8a8a; --line: #c9c4ba; --paper: #faf8f3; --card: #ffffff;
+    --accent: #7a5c3e; --warn: #b5651d; --good: #4f7a4a; --bad: #9b3b3b; --custom: #5b5b9b;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 32px; background: #ece8df; color: var(--ink);
+         font: 14px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  h1 { margin: 0 0 4px; font-size: 24px; }
+  .intro { color: var(--muted); margin: 0 0 32px; max-width: 760px; }
+  section { margin-bottom: 56px; }
+  section > h2 { font-size: 18px; margin: 0 0 4px; }
+  section > p.caption { color: var(--muted); margin: 0 0 16px; max-width: 760px; }
+  .row { display: flex; gap: 32px; flex-wrap: wrap; align-items: flex-start; }
+
+  /* Device frames */
+  .phone { width: 320px; height: 640px; border: 10px solid #333; border-radius: 32px; background: var(--paper);
+           display: flex; flex-direction: column; overflow: hidden; position: relative; }
+  .desktop { width: 1100px; max-width: 100%; height: 620px; border: 10px solid #333; border-top-width: 28px;
+             border-radius: 10px; background: var(--paper); display: flex; flex-direction: column; overflow: hidden; position: relative; }
+  .label { font-size: 12px; color: var(--muted); margin-top: 8px; text-align: center; }
+
+  /* Common pieces */
+  .topbar { display: flex; align-items: center; gap: 8px; padding: 10px 14px; border-bottom: 1px solid var(--line); background: var(--card); }
+  .topbar .title { font-weight: 600; flex: 1; }
+  .topbar .sub { color: var(--muted); font-size: 12px; font-weight: 400; }
+  .iconbtn { width: 30px; height: 30px; border: 1px solid var(--line); border-radius: 8px; display: grid; place-items: center; font-size: 15px; background: var(--card); }
+  .content { flex: 1; overflow: hidden; padding: 12px 14px; display: flex; flex-direction: column; gap: 10px; }
+  .tabs { display: flex; border-top: 1px solid var(--line); background: var(--card); }
+  .tabs div { flex: 1; text-align: center; padding: 8px 0 10px; font-size: 11px; color: var(--muted); }
+  .tabs div b { display: block; font-size: 16px; font-weight: 400; }
+  .tabs .on { color: var(--accent); font-weight: 600; border-top: 2px solid var(--accent); margin-top: -1px; }
+  .box { border: 1px solid var(--line); border-radius: 10px; background: var(--card); padding: 10px; }
+  .box h4 { margin: 0 0 6px; font-size: 11px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
+  .btn { display: inline-block; border: 1px solid var(--accent); color: var(--accent); border-radius: 8px; padding: 6px 10px; font-size: 12px; background: var(--card); }
+  .btn.solid { background: var(--accent); color: #fff; }
+  .muted { color: var(--muted); }
+  .tag { display: inline-block; border: 1px solid var(--line); border-radius: 999px; padding: 0 7px; font-size: 11px; color: var(--muted); margin: 1px 2px 1px 0; }
+  .badge-book { font-size: 10px; color: var(--muted); border: 1px solid var(--line); border-radius: 4px; padding: 0 4px; }
+  .badge-custom { font-size: 10px; color: #fff; background: var(--custom); border-radius: 4px; padding: 0 4px; }
+  .note-icon { font-size: 10px; color: var(--accent); border: 1px dashed var(--accent); border-radius: 4px; padding: 0 4px; white-space: nowrap; }
+  .cb { display: inline-block; width: 13px; height: 13px; border: 1.5px solid var(--ink); border-radius: 3px; vertical-align: -2px; margin-right: 5px; background: var(--card); }
+  .cb.x { background: var(--ink); box-shadow: inset 0 0 0 2px var(--card); }
+  .dia { display: inline-block; width: 10px; height: 10px; border: 1.5px solid var(--ink); transform: rotate(45deg); margin: 0 3px; }
+  .dia.x { background: var(--ink); }
+  .warn { color: var(--warn); font-size: 12px; }
+  .notes { display: flex; flex-direction: column; gap: 4px; margin-top: 6px; max-width: 320px; }
+  section > .notes { max-width: 1100px; }
+  .annot { background: #fff7c2; border: 1px solid #e0cf6a; border-radius: 6px; font-size: 11px; padding: 4px 7px; }
+
+  /* Start screen */
+  .campaign { display: flex; flex-direction: column; gap: 6px; }
+  .campaign h3 { margin: 4px 0 0; font-size: 14px; display: flex; justify-content: space-between; }
+  .role { font-size: 11px; font-weight: 400; color: var(--muted); }
+  .charcard { display: flex; gap: 10px; align-items: center; }
+  .avatar { width: 38px; height: 38px; border-radius: 50%; background: #ddd5c6; display: grid; place-items: center; font-weight: 600; color: #6b5a44; }
+  .hpbar { height: 6px; background: #eee; border-radius: 3px; overflow: hidden; margin-top: 4px; }
+  .hpbar i { display: block; height: 100%; background: var(--good); }
+
+  /* Sheet */
+  .advswitch { display: flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; font-size: 12px; }
+  .advswitch div { flex: 1; text-align: center; padding: 5px 0; background: var(--card); }
+  .advswitch .on { background: var(--accent); color: #fff; }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .stat { border: 1px solid var(--line); border-radius: 10px; background: var(--card); text-align: center; padding: 6px 0; }
+  .stat b { display: block; font-size: 20px; }
+  .stat span { font-size: 11px; color: var(--muted); }
+  .stat.dis { border-color: var(--warn); }
+  .stat.dis span { color: var(--warn); }
+  .tracks { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; text-align: center; }
+  .tracks .box { padding: 6px 2px; }
+  .tracks b { display: block; font-size: 17px; }
+  .tracks span { font-size: 10px; color: var(--muted); }
+  .dicefab { position: absolute; right: 14px; bottom: 64px; width: 44px; height: 44px; border-radius: 50%; background: var(--accent); color: #fff; display: grid; place-items: center; font-size: 20px; box-shadow: 0 2px 6px rgba(0,0,0,.25); }
+
+  /* Roll panel */
+  .dim { position: absolute; inset: 0; background: rgba(0,0,0,.35); }
+  .sheetpanel { position: absolute; left: 0; right: 0; bottom: 0; background: var(--card); border-radius: 18px 18px 0 0; padding: 14px 16px 18px; display: flex; flex-direction: column; gap: 8px; }
+  .grab { width: 40px; height: 4px; border-radius: 2px; background: #ccc; margin: 0 auto 4px; }
+  .dice { display: flex; gap: 8px; align-items: center; }
+  .die { width: 38px; height: 38px; border: 2px solid var(--ink); border-radius: 8px; display: grid; place-items: center; font-weight: 700; font-size: 18px; }
+  .die.drop { opacity: .3; }
+  .band { font-size: 20px; font-weight: 700; color: var(--accent); }
+  .resulttext { border-left: 3px solid var(--accent); padding-left: 8px; font-size: 12px; }
+
+  /* Moves */
+  .filters { display: flex; flex-wrap: wrap; gap: 4px 10px; font-size: 12px; }
+  .search { border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; color: var(--muted); background: var(--card); font-size: 12px; }
+  .move { display: flex; justify-content: space-between; gap: 8px; align-items: flex-start; }
+  .move .name { font-weight: 600; font-size: 13px; }
+  .move .trig { font-size: 11px; color: var(--muted); }
+  .move.untaken { opacity: .45; }
+  .cat { font-size: 11px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); margin-top: 4px; }
+
+  /* Gear */
+  .loadbar { height: 10px; border-radius: 5px; background: #eee; position: relative; overflow: hidden; }
+  .loadbar i { position: absolute; left: 0; top: 0; bottom: 0; background: var(--warn); }
+  .loadbar u { position: absolute; top: -2px; bottom: -2px; width: 2px; background: var(--ink); }
+  .item { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+
+  /* Desktop: character columns */
+  .cols { flex: 1; display: grid; grid-template-columns: 1.1fr 1fr 1fr 1fr; gap: 12px; padding: 12px; overflow: hidden; }
+  .col { display: flex; flex-direction: column; gap: 8px; overflow: hidden; }
+  .col > h3 { margin: 0; font-size: 12px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
+  .viewswitch { display: flex; gap: 0; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; font-size: 12px; }
+  .viewswitch div { padding: 4px 10px; background: var(--card); }
+  .viewswitch .on { background: var(--accent); color: #fff; }
+
+  /* Desktop: GM */
+  .gmlayout { flex: 1; display: grid; grid-template-columns: 170px 1fr; overflow: hidden; }
+  .gmnav { border-right: 1px solid var(--line); background: var(--card); padding: 12px 10px; display: flex; flex-direction: column; gap: 4px; font-size: 13px; }
+  .gmnav div { padding: 6px 8px; border-radius: 6px; }
+  .gmnav .on { background: #efe6d9; font-weight: 600; }
+  .gmnav .sub { padding-left: 20px; font-size: 12px; color: var(--muted); }
+  table { border-collapse: collapse; width: 100%; font-size: 12px; background: var(--card); }
+  th, td { border-bottom: 1px solid var(--line); padding: 8px; text-align: left; vertical-align: top; }
+  th { font-size: 11px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); font-weight: 600; }
+
+  .boardwrap { display: grid; grid-template-columns: 1fr 270px; overflow: hidden; height: 100%; }
+  .board { position: relative; background-color: #f4f1ea;
+           background-image: radial-gradient(#d6d0c4 1px, transparent 1px); background-size: 18px 18px; overflow: hidden; }
+  .bcard { position: absolute; width: 190px; background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; font-size: 12px; box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+  .bcard .h { display: flex; justify-content: space-between; font-weight: 600; margin-bottom: 4px; }
+  .bcard .k { font-size: 10px; text-transform: uppercase; color: var(--muted); }
+  .opponents { border-left: 1px solid var(--line); background: var(--card); padding: 10px; display: flex; flex-direction: column; gap: 8px; overflow: hidden; }
+  .opp { border: 1px solid var(--line); border-radius: 8px; padding: 7px 8px; font-size: 12px; }
+  .opp .top { display: flex; justify-content: space-between; align-items: center; font-weight: 600; }
+  .hpctl { display: flex; align-items: center; gap: 4px; font-weight: 400; }
+  .hpctl span { border: 1px solid var(--line); border-radius: 5px; width: 20px; text-align: center; }
+  .popup { position: absolute; width: 220px; background: #fffdf6; border: 1px solid var(--accent); border-radius: 8px; padding: 8px 10px; font-size: 12px; box-shadow: 0 4px 12px rgba(0,0,0,.18); z-index: 4; }
+  .popup b { display: block; margin-bottom: 2px; }
+</style>
+</head>
+<body>
+
+<h1>Stonetop Companion: interface sketches</h1>
+<p class="intro">Wireframes to show layout and flow, based on <code>docs/INTERFACE.md</code>. Colors, fonts, icons and the numbers shown are placeholders. Game names are from <em>Stonetop</em> by Jeremy Strandberg (CC BY-SA 4.0); the "…" stand for the real book text. Yellow notes below each sketch explain it.</p>
+
+<!-- ============ PLAYER ON A PHONE ============ -->
+<section>
+  <h2>1. The player on a phone</h2>
+  <p class="caption">Start screen with campaigns → a character opens on the tab used last time → tapping a stat rolls, and the result slides up from below.</p>
+  <div class="row">
+
+    <!-- Start screen -->
+    <div>
+      <div class="phone">
+        <div class="topbar"><div class="title">Stonetop Companion</div><div class="iconbtn">⚙</div></div>
+        <div class="content">
+          <div class="box" style="background:#fff7e6; border-color:#e8d3a8; font-size:12px;">💾 No backup for 3 weeks. <u>Export now</u></div>
+          <div class="campaign">
+            <h3>Winter in Stonetop <span class="role">I play</span></h3>
+            <div class="box charcard">
+              <div class="avatar">B</div>
+              <div style="flex:1"><b>Brannoc</b> <span class="muted">· The Heavy · Lvl 3</span>
+                <div class="hpbar"><i style="width:70%"></i></div><span class="muted" style="font-size:11px">HP 14 / 20</span></div>
+            </div>
+          </div>
+          <div class="campaign">
+            <h3>Tuesday group <span class="role">I run (GM)</span></h3>
+            <div class="box" style="font-size:12px;">4 players · 6 boards · <span class="muted">opens the GM side</span></div>
+          </div>
+          <div style="display:flex; gap:8px; margin-top:auto;">
+            <span class="btn solid">+ New character</span><span class="btn">+ Campaign</span><span class="btn">Import</span>
+          </div>
+        </div>
+      </div>
+      <div class="label">Start screen</div>
+    </div>
+
+    <!-- Sheet tab -->
+    <div>
+      <div class="phone">
+        <div class="topbar"><div class="iconbtn">‹</div><div class="title">Brannoc <span class="sub">The Heavy · Lvl 3</span></div></div>
+        <div class="content">
+          <div class="advswitch"><div>Disadv.</div><div class="on">Normal</div><div>Advantage</div></div>
+          <div class="stats">
+            <div class="stat"><b>+2</b><span>STR</span></div>
+            <div class="stat"><b>+1</b><span>DEX</span></div>
+            <div class="stat"><b>+1</b><span>CON</span></div>
+            <div class="stat dis"><b>0</b><span>INT · dazed</span></div>
+            <div class="stat dis"><b>-1</b><span>WIS · dazed</span></div>
+            <div class="stat"><b>0</b><span>CHA</span></div>
+          </div>
+          <div class="tracks">
+            <div class="box"><b>14<span style="font-size:11px">/20</span></b><span>HP</span></div>
+            <div class="box"><b>1</b><span>Armor</span></div>
+            <div class="box"><b>4</b><span>XP</span></div>
+            <div class="box"><b>3</b><span>Level</span></div>
+          </div>
+          <div class="box"><h4>Debilities</h4><span class="cb"></span>weakened &nbsp;<span class="cb x"></span>dazed &nbsp;<span class="cb"></span>miserable</div>
+          <div class="box"><h4>Damage &amp; weapons</h4>
+            <span class="btn">🎲 d10 damage</span>
+            <div style="margin-top:6px; font-size:12px;"><b>Great axe</b> <span class="tag">close</span><span class="tag">forceful</span> <span class="note-icon">✎ Grandpa's axe</span></div>
+          </div>
+          <div class="box" style="font-size:12px;"><h4>Companion insert</h4>▸ Wolf "Ash" · HP 6 / 8</div>
+        </div>
+        <div class="dicefab">🎲</div>
+        <div class="tabs"><div><b>📖</b>Playbook</div><div class="on"><b>◉</b>Sheet</div><div><b>⚔</b>Moves</div><div><b>🎒</b>Gear</div><div><b>✎</b>Story</div></div>
+      </div>
+      <div class="label">Sheet tab</div>
+      <div class="notes"><div class="annot">Three-way switch: applies to the next roll, then back to Normal</div><div class="annot">Dazed is ticked → INT/WIS preselect disadvantage</div></div>
+    </div>
+
+    <!-- Roll result -->
+    <div>
+      <div class="phone">
+        <div class="topbar"><div class="iconbtn">‹</div><div class="title">Brannoc <span class="sub">The Heavy · Lvl 3</span></div></div>
+        <div class="content" style="opacity:.5">
+          <div class="advswitch"><div>Disadv.</div><div class="on">Normal</div><div>Advantage</div></div>
+          <div class="stats"><div class="stat"><b>+2</b><span>STR</span></div><div class="stat"><b>+1</b><span>DEX</span></div><div class="stat"><b>+1</b><span>CON</span></div></div>
+        </div>
+        <div class="dim"></div>
+        <div class="sheetpanel">
+          <div class="grab"></div>
+          <div style="display:flex; justify-content:space-between;"><b>Defy Danger</b><span class="muted">+DEX</span></div>
+          <div class="dice"><div class="die">4</div><div class="die">5</div><div class="die drop">2</div><span style="font-size:18px;">+1 = <b>10</b></span></div>
+          <div class="muted" style="font-size:11px;">Advantage: 3 dice, best two kept</div>
+          <div class="band">10+ Strong hit</div>
+          <div class="resulttext">On a 10+, … (the move's 10+ text from the book)</div>
+          <div style="display:flex; gap:8px; margin-top:4px;"><span class="btn">Roll again</span><span class="btn solid" style="margin-left:auto;">Close</span></div>
+        </div>
+      </div>
+      <div class="label">Rolling a move (with advantage)</div>
+      <div class="notes"><div class="annot">Stays open so the table can read it. On a miss: a "Mark XP" button</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MOVES + GEAR ON A PHONE ============ -->
+<section>
+  <h2>2. Moves, gear and story on a phone</h2>
+  <p class="caption">Moves: every player move, with checkboxes on top to show/hide categories. Gear: load against the chosen level, equipped weapons, use boxes, book/custom marks. Story: fill-ins and session notes linked to entries.</p>
+  <div class="row">
+
+    <div>
+      <div class="phone">
+        <div class="topbar"><div class="iconbtn">‹</div><div class="title">Brannoc <span class="sub">Moves</span></div></div>
+        <div class="content">
+          <div class="filters"><span><span class="cb x"></span>Basic</span><span><span class="cb"></span>Special</span><span><span class="cb x"></span>The Heavy</span><span><span class="cb x"></span>Companion</span></div>
+          <div class="search">🔍 Search moves…</div>
+          <div class="cat">The Heavy</div>
+          <div class="box move"><div><div class="name">Armored ✓</div><div class="trig">When you … (trigger)</div></div></div>
+          <div class="box move"><div><div class="name">Battle Joy ✓</div><div class="trig">When you … (trigger)</div></div><span class="btn">🎲 STR</span></div>
+          <div class="box move untaken"><div><div class="name">(an untaken move)</div><div class="trig">Requires … · available from level 2</div></div></div>
+          <div class="cat">Basic moves</div>
+          <div class="box move"><div><div class="name">Defy Danger</div><div class="trig">When you act despite a threat… <span class="note-icon">✎ Bridge</span></div></div><span class="btn">🎲</span></div>
+          <div class="box move"><div><div class="name">Clash</div><div class="trig">When you … (trigger)</div></div><span class="btn">🎲 STR</span></div>
+        </div>
+        <div class="tabs"><div><b>📖</b>Playbook</div><div><b>◉</b>Sheet</div><div class="on"><b>⚔</b>Moves</div><div><b>🎒</b>Gear</div><div><b>✎</b>Story</div></div>
+      </div>
+      <div class="label">Moves tab</div>
+      <div class="notes"><div class="annot">Untaken playbook moves: greyed out</div></div>
+    </div>
+
+    <div>
+      <div class="phone">
+        <div class="topbar"><div class="iconbtn">‹</div><div class="title">Brannoc <span class="sub">Gear</span></div></div>
+        <div class="content">
+          <div class="box">
+            <div style="display:flex; justify-content:space-between; font-size:12px;"><b>Load: 7</b><span>Going out: <b>Normal ▾</b></span></div>
+            <div class="loadbar" style="margin-top:6px;"><i style="width:78%"></i><u style="left:66%"></u></div>
+            <div class="warn" style="margin-top:4px;">⚠ Over the Normal limit (6). Allowed, just so you know.</div>
+          </div>
+          <div class="cat">Equipped</div>
+          <div class="box item"><div><b>Great axe</b> <span class="badge-book">Book I</span><br><span class="tag">close</span><span class="tag">forceful</span><span class="tag">2 load</span></div><span class="muted">⚔ on</span></div>
+          <div class="cat">Carried</div>
+          <div class="box item"><div><b>Firkins</b> <span class="badge-book">Book I</span><br><span class="dia x"></span><span class="dia"></span> uses</div><span class="muted">1 load</span></div>
+          <div class="box item"><div><b>Lantern of the Ford</b> <span class="badge-custom">Custom</span><br><span class="tag">arcanum</span> <span class="muted" style="font-size:11px">🔒 1 hidden part</span></div><span class="muted">1 load</span></div>
+          <span class="btn solid" style="align-self:flex-start;">+ Add gear</span>
+        </div>
+        <div class="tabs"><div><b>📖</b>Playbook</div><div><b>◉</b>Sheet</div><div><b>⚔</b>Moves</div><div class="on"><b>🎒</b>Gear</div><div><b>✎</b>Story</div></div>
+      </div>
+      <div class="label">Gear tab</div>
+    </div>
+
+    <div>
+      <div class="phone">
+        <div class="topbar"><div class="iconbtn">‹</div><div class="title">Brannoc <span class="sub">Story</span></div></div>
+        <div class="content">
+          <div class="box"><h4>Background</h4>… (chosen background)</div>
+          <div class="box"><h4>Look · Drive</h4>… · …</div>
+          <div class="box"><h4>Companion: Ash</h4>Wolf, grey muzzle, …</div>
+          <div class="cat" style="display:flex; justify-content:space-between;">Session notes <span class="btn" style="text-transform:none;">+ New</span></div>
+          <div class="box" style="font-size:12px;"><b>Session 4 · 2026-11-28</b><br>Crossed the old bridge, the wolf found tracks… <br><span class="note-icon">↳ Defy Danger</span> <span class="note-icon">↳ Great axe</span></div>
+          <div class="box" style="font-size:12px;"><b>Session 3 · 2026-11-21</b><br>…</div>
+        </div>
+        <div class="tabs"><div><b>📖</b>Playbook</div><div><b>◉</b>Sheet</div><div><b>⚔</b>Moves</div><div><b>🎒</b>Gear</div><div class="on"><b>✎</b>Story</div></div>
+      </div>
+      <div class="label">Story tab with session notes</div>
+      <div class="notes"><div class="annot">A note links to entries; those entries then show this note's icon</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CHARACTER ON A PC ============ -->
+<section>
+  <h2>3. A character on a PC or tablet</h2>
+  <p class="caption">The aspect tabs sit side by side as columns. The switch at the top changes to the Playbook view: the whole sheet as designed in the book, with its inserts below.</p>
+  <div class="desktop">
+    <div class="topbar">
+      <div class="iconbtn">‹</div><div class="title">Brannoc <span class="sub">The Heavy · Lvl 3 · Winter in Stonetop</span></div>
+      <div class="viewswitch"><div>📖 Playbook view</div><div class="on">Columns</div></div>
+      <div class="iconbtn">🎲</div><div class="iconbtn">⋯</div>
+    </div>
+    <div class="cols">
+      <div class="col"><h3>Sheet</h3>
+        <div class="advswitch"><div>Disadv.</div><div class="on">Normal</div><div>Advantage</div></div>
+        <div class="stats"><div class="stat"><b>+2</b><span>STR</span></div><div class="stat"><b>+1</b><span>DEX</span></div><div class="stat"><b>+1</b><span>CON</span></div><div class="stat dis"><b>0</b><span>INT</span></div><div class="stat dis"><b>-1</b><span>WIS</span></div><div class="stat"><b>0</b><span>CHA</span></div></div>
+        <div class="tracks"><div class="box"><b>14</b><span>HP /20</span></div><div class="box"><b>1</b><span>Armor</span></div><div class="box"><b>4</b><span>XP</span></div><div class="box"><b>3</b><span>Lvl</span></div></div>
+        <div class="box" style="font-size:12px;"><h4>Weapons</h4><b>Great axe</b> <span class="tag">close</span><span class="tag">forceful</span> · <span class="btn">🎲 d10</span></div>
+      </div>
+      <div class="col"><h3>Moves</h3>
+        <div class="filters"><span><span class="cb x"></span>Basic</span><span><span class="cb"></span>Special</span><span><span class="cb x"></span>Heavy</span><span><span class="cb x"></span>Companion</span></div>
+        <div class="box move"><div><div class="name">Battle Joy ✓</div><div class="trig">When you …</div></div><span class="btn">🎲</span></div>
+        <div class="box move"><div><div class="name">Defy Danger</div><div class="trig">When you act despite…</div></div><span class="btn">🎲</span></div>
+        <div class="box move"><div><div class="name">Clash</div><div class="trig">When you …</div></div><span class="btn">🎲</span></div>
+      </div>
+      <div class="col"><h3>Gear</h3>
+        <div class="box" style="font-size:12px;"><b>Load 7</b> · Normal ▾<div class="loadbar" style="margin-top:6px;"><i style="width:78%"></i><u style="left:66%"></u></div><div class="warn">⚠ Over the limit</div></div>
+        <div class="box item" style="font-size:12px;"><div><b>Great axe</b> <span class="badge-book">Book I</span></div><span class="muted">⚔</span></div>
+        <div class="box item" style="font-size:12px;"><div><b>Firkins</b> <span class="dia x"></span><span class="dia"></span></div></div>
+        <div class="box item" style="font-size:12px;"><div><b>Lantern of the Ford</b> <span class="badge-custom">Custom</span></div></div>
+      </div>
+      <div class="col"><h3>Story</h3>
+        <div class="box" style="font-size:12px;"><h4>Background</h4>…</div>
+        <div class="box" style="font-size:12px;"><h4>Session 4</h4>Crossed the old bridge… <span class="note-icon">↳ Defy Danger</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="label">Character, column layout</div>
+</section>
+
+<!-- ============ GM: PLAYERS OVERVIEW ============ -->
+<section>
+  <h2>4. The GM: players overview</h2>
+  <p class="caption">The first screen of a campaign you run. Everyone's key numbers and equipped weapons at a glance; click a row to open the full, editable character.</p>
+  <div class="desktop" style="height:440px;">
+    <div class="topbar"><div class="title">Tuesday group <span class="sub">You run this campaign</span></div><span class="btn">Import character</span><div class="iconbtn">⚙</div></div>
+    <div class="gmlayout">
+      <div class="gmnav">
+        <div class="on">👥 Players</div><div>🗺 Boards</div><div class="sub">Session 4</div><div class="sub">The Ford</div><div>📚 Reference</div><div>🧰 Library</div><div>✎ Notes</div>
+      </div>
+      <div style="padding:14px; overflow:hidden;">
+        <table>
+          <tr><th>Character</th><th>HP</th><th>Armor</th><th>Debilities</th><th>Load</th><th>XP</th><th>Equipped weapons</th></tr>
+          <tr><td><b>Brannoc</b><br><span class="muted">The Heavy · 3</span></td><td>14 / 20</td><td>1</td><td><span class="warn">dazed</span></td><td><span class="warn">7 / 6</span></td><td>4</td><td>Great axe <span class="tag">close</span><span class="tag">forceful</span></td></tr>
+          <tr><td><b>Ilse</b><br><span class="muted">The Ranger · 2</span></td><td>9 / 16</td><td>0</td><td>—</td><td>5 / 6</td><td>2</td><td>Bow <span class="tag">near</span><span class="tag">far</span> · Knife <span class="tag">hand</span></td></tr>
+          <tr><td><b>Teodor</b><br><span class="muted">The Lightbearer · 3</span></td><td>12 / 14</td><td>0</td><td>—</td><td>3 / 6</td><td>6</td><td>Staff <span class="tag">close</span></td></tr>
+          <tr><td><b>Mira</b><br><span class="muted">The Fox · 2</span></td><td>4 / 14</td><td>1</td><td><span class="warn">weakened</span></td><td>4 / 6</td><td>1</td><td>Short sword <span class="tag">close</span> · Sling <span class="tag">near</span></td></tr>
+        </table>
+        <p class="muted" style="font-size:11px;">(Names, numbers and tags are made up for the sketch.)</p>
+      </div>
+    </div>
+  </div>
+  <div class="label">GM: players overview</div>
+</section>
+
+<!-- ============ GM: BOARD ============ -->
+<section>
+  <h2>5. The GM: a board with the opponents panel</h2>
+  <p class="caption">Pinned cards on a free board, connected by lines; a hovered note icon shows its note. On the right, the current opponents as compact rows with HP, attacks and a status note.</p>
+  <div class="desktop">
+    <div class="topbar"><div class="iconbtn">‹</div><div class="title">The Ford <span class="sub">Board · Tuesday group</span></div><span class="btn">+ Pin from reference</span><span class="btn">+ Note</span><div class="iconbtn">⋯</div></div>
+    <div class="boardwrap">
+      <div class="board">
+        <svg width="100%" height="100%" style="position:absolute; inset:0;">
+          <line x1="215" y1="90" x2="330" y2="230" stroke="#9c8b73" stroke-width="2"/>
+          <line x1="520" y1="250" x2="610" y2="120" stroke="#9c8b73" stroke-width="2" stroke-dasharray="5 4"/>
+          <line x1="430" y1="330" x2="430" y2="420" stroke="#9c8b73" stroke-width="2"/>
+        </svg>
+        <div class="bcard" style="left:24px; top:30px;"><div class="h">The old bridge <span class="badge-custom">Note</span></div>Rotten planks, the river is high. If they cross in a hurry, Defy Danger…</div>
+        <div class="bcard" style="left:330px; top:190px;"><div class="h">Almtaker <span class="badge-book">Book II</span></div><div class="k">HP · Armor · Damage</div>… · … · …<div class="k" style="margin-top:4px;">Moves</div>• … • …<div style="margin-top:4px;"><span class="note-icon">✎ Lair</span></div></div>
+        <div class="bcard" style="left:610px; top:40px;"><div class="h">Clash <span class="badge-book">Book I</span></div><span class="muted">When you …</span><br>10+ … / 7–9 …</div>
+        <div class="bcard" style="left:330px; top:420px; width:200px;"><div class="h">Under the bridge <span class="badge-custom">Note</span></div>The lair: bones, a lost firkin…</div>
+        <div class="popup" style="left:450px; top:330px;"><b>✎ Lair</b>The Almtaker hides under the bridge by day; it fears fire. → Under the bridge</div>
+      </div>
+      <div class="opponents">
+        <div style="display:flex; justify-content:space-between; align-items:center;"><b>Opponents</b><span class="btn">+ Add</span></div>
+        <div class="opp"><div class="top">Almtaker 1 <span class="hpctl"><span>−</span>9 / 12<span>+</span></span></div><div class="muted">Claws d8 <span class="tag">close</span> · Bite <span class="tag">hand</span></div><div style="font-size:11px; margin-top:3px;">📝 bleeding, cornered</div></div>
+        <div class="opp"><div class="top">Almtaker 2 <span class="hpctl"><span>−</span>12 / 12<span>+</span></span></div><div class="muted">Claws d8 <span class="tag">close</span> · Bite <span class="tag">hand</span></div><div style="font-size:11px; margin-top:3px;" class="muted">📝 …</div></div>
+        <div class="opp"><div class="top">Bandit <span class="hpctl"><span>−</span>3 / 6<span>+</span></span></div><div class="muted">Spear d6 <span class="tag">close</span><span class="tag">reach</span></div></div>
+        <span class="btn" style="margin-top:auto; align-self:flex-start;">Clear fight</span>
+        <div class="muted" style="font-size:11px;">(HP and attacks are made up for the sketch.)</div>
+      </div>
+    </div>
+  </div>
+  <div class="label">GM: board with opponents panel</div>
+      <div class="notes"><div class="annot">Drag cards anywhere, connect them with lines. Several boards per campaign, grouped by name</div></div>
+</section>
+
+</body>
+</html>

@@ -1,9 +1,9 @@
 # Build Plan
 
-> **Status:** Draft v0.1 (2026-12-05), to be agreed. The order in which v1 gets built. Each step ends with something you can **see and check** before the next step starts (guideline G9), and with one git commit, pushed to GitHub.
+> **Status:** Draft v0.2 (2026-12-05), to be agreed. Updated with the interface decisions (`INTERFACE.md`). The order in which v1 gets built. Each step ends with something you can **see and check** before the next step starts (guideline G9), and with one git commit, pushed to GitHub.
 > **⛔ Gate** = a checkpoint where we decide whether to continue as planned.
 
-> **Where we stopped (2026-12-05):** spec agreed except small details; repository created (`CountOneTwo/stonetop-companion`), MIT license added. Build plan drafted.
+> **Where we stopped (2026-12-05):** spec and interface agreed; sketches in `docs/sketches/interface.html`. Build plan v0.2 drafted.
 > **Next:** agree this build plan, then step 0.1.
 
 ---
@@ -12,7 +12,7 @@
 | # | Step | You can check |
 |---|---|---|
 | 0.1 | Project skeleton: Vite + Svelte + TypeScript, folders and READMEs from `GUIDELINES.md`, installable/offline setup, automatic publishing to GitHub Pages | An empty app opens at its web address on your phone and PC, and can be added to the home screen |
-| 0.2 | Data model in code: entries, blocks, characters (`DATA_MODEL.md`); saving on the device | Automated tests: a test character is saved, reloaded and unchanged |
+| 0.2 | Data model in code: entries, blocks, campaigns, characters, notes (`DATA_MODEL.md`); saving on the device | Automated tests: a test character is saved, reloaded and unchanged |
 
 ## Phase 1: Content
 | # | Step | You can check |
@@ -30,15 +30,16 @@
 | # | Step | You can check |
 |---|---|---|
 | 2.1 | Drawing the blocks (text, checkbox, choice, track, fill-in, stats): a playbook shown read-only | Each playbook looks right on phone and PC |
-| 2.2 | A real character: ticking, filling in, tracks; saved automatically; list of characters (new, duplicate, delete) | Close the browser, reopen: everything is still there |
+| 2.2 | Campaigns and the start screen (role per campaign: play / run); a real character: ticking, filling in, tracks; saved automatically; new, duplicate, delete | Close the browser, reopen: everything is still there |
+| 2.2b | The tabs: **Playbook** (as in the book, with inserts), Sheet, Moves, Gear, Story; inserts spread over the tabs; last open tab remembered; columns on PC/tablet | Same tick shows in the Playbook tab and the aspect tab |
 | 2.3 | Export / import a character; backup reminder | Move a character from PC to phone by file |
 | 2.4 | Language switch (English / German) and "show English original" | Switch language: text changes, ticks stay |
 
 ## Phase 3: Dice and moves
 | # | Step | You can check |
 |---|---|---|
-| 3.1 | Dice: stat rolls, result bands, advantage/disadvantage, debility preselection, roll history, damage die | Tap stats and see correct results; tests for the dice rules |
-| 3.2 | Move reference: categories, search, greyed-out untaken moves | Find any move in a few taps |
+| 3.1 | Dice: stat rolls, result bands, advantage/disadvantage three-way switch, debility preselection, roll history, damage die | Tap stats and see correct results; tests for the dice rules |
+| 3.2 | Move reference: categories with show/hide checkboxes, search, greyed-out untaken moves | Find any move in a few taps |
 | 3.3 | Rolling from a move, with the result text for the band | Roll Defy Danger and read the 7–9 text in the result |
 
 ## Phase 4: Rule checks and creation flows
@@ -53,7 +54,7 @@
 ## Phase 5: Gear and the library
 | # | Step | You can check |
 |---|---|---|
-| 5.1 | Gear picker and inventory with use boxes | Pick special possessions and outfit items |
+| 5.1 | Gear picker and inventory with use boxes; equipped weapons with tags on the Sheet; book/custom marks | Pick special possessions and outfit items; equip a weapon |
 | 5.2 | Load level and load warning | Go over the chosen load: warning |
 | 5.3 | Arcana, including hidden parts | Give a character an arcanum with a hidden secret |
 | 5.4 | Your library: custom entries from templates, "Copy and change", export/import | Create your own arcanum and give it to another character by file |
@@ -61,12 +62,18 @@
 ## Phase 6: GM mode
 | # | Step | You can check |
 |---|---|---|
-| 6.1 | GM mode switch; import characters, flip through, edit; overview of everyone's key numbers | Import three characters and flip through them |
+| 6.1 | Campaigns you run: import characters, flip through, edit; Players overview (key numbers + equipped weapons) as the first screen | Import three characters and flip through them |
 | 6.2 | GM moves and principles in the reference (GM mode only) | They appear in GM mode, not otherwise |
-| 6.3 | GM board: pin entries as cards, free board, lines between cards, several named boards | Build a "fight" board with a monster and some moves |
-| 6.4 | Opponents panel: compact rows with HP and notes | Run a fight with three opponents |
+| 6.3 | GM board: pin entries as cards, free board, lines between cards, several named boards in named groups; simple list view on phones | Build a "fight" board with a monster and some moves |
+| 6.4 | Opponents panel: compact rows with HP, attacks with tags, and notes | Run a fight with three opponents |
 | 6.5 | Monster creation flow | Build a monster step by step |
-| 6.6 | Campaign export/import (characters, boards, library in one file) | Move a whole campaign to another device |
+| 6.6 | Export a single entry for a player; campaign export/import (characters, boards, library in one file) | Move a whole campaign to another device |
+
+## Phase 6b: Notes
+| # | Step | You can check |
+|---|---|---|
+| 6.7 | Session notes for players (Story tab) and GM (campaign); dated entries | Write a note per session |
+| 6.8 | Linking notes to entries; note icons on entries with hover/tap popup; privacy (GM notes never exported to players) | Link a note to a monster and see its icon on the board card |
 
 ## Phase 7: Finish v1
 | # | Step | You can check |

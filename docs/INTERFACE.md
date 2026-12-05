@@ -1,6 +1,6 @@
 # Interface: what you see
 
-> **Status:** In discussion (started 2026-12-05). Walks through the screens step by step: first the player, then the GM. Built from what's already agreed in the other documents.
+> **Status:** Agreed 2026-12-05. Walks through the screens step by step: first the player, then the GM. Built from what's already agreed in the other documents. Sketches: [`sketches/interface.html`](sketches/interface.html).
 
 ---
 
@@ -67,9 +67,10 @@ See the questions in the current discussion round; answers get folded in here.
 
 ---
 
-## Part B: The GM *(proposal 2026-12-05, in discussion)*
+## Part B: The GM (agreed 2026-12-05)
 
 ### B1. Being the GM (decided 2026-12-05)
+- **Devices**: the GM mainly uses a **laptop, tablet or PC**; that's what the GM side is designed for. On a phone, a board is shown as a simple list of its cards plus the opponents panel.
 - Your **role is set per campaign**: "I play in this one" or "I run this one". So you can play in one group and GM another on the same device.
 - In a campaign you run, the sections below appear; the **Players overview** is the first thing you see.
 
@@ -95,4 +96,4 @@ See the questions in the current discussion round; answers get folded in here.
 - Every linked entry shows a **small named note icon** (the note's title) wherever it appears. **Hovering** (PC) or **tapping** (phone, where there's no hover) shows the note's content in a small popup; from there, open the full note.
 - Linking: from the note ("+ Link entry", search) or from the entry ("+ Note").
 - Notes are entries themselves (`DATA_MODEL.md`, kind `note`), so they fit the later scenario graph.
-- *(proposed)* A player's notes are private to that player; the GM's notes are never part of a file sent to players.
+- **Privacy** (decided 2026-12-05): a player's notes are private to that player; the GM's notes are never part of a file sent to players.
