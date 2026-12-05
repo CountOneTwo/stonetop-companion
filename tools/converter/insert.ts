@@ -10,10 +10,13 @@ import { slug } from './inline'
 import { convertPlaybook, type PlaybookResult } from './playbook'
 
 /** The source lines, prepared so that the playbook converter can read them. */
-export function prepareInsert(text: string, title: string, splitOptionLines: Record<string, string[]> = {}): string {
+export function prepareInsert(text: string, title: string, splitOptionLines: Record<string, string[]> = {}, writeInAfter: string[] = []): string {
   const lines = text.split(/\r?\n/).flatMap((line) => {
-    const parts = /^C\t(.*)$/.exec(line) && splitOptionLines[line.slice(2)]
-    return parts ? parts.map((part) => `C\t${part}`) : [line]
+    const option = /^C\t(.*)$/.exec(line)?.[1]
+    const parts = option !== undefined && splitOptionLines[option]
+    const own = parts ? parts.map((part) => `C\t${part}`) : [line]
+    // "Shock/terrify/horrify others" and then a line to write in (shown as a divider in the source).
+    return option !== undefined && writeInAfter.includes(option) ? [...own, 'C\t___'] : own
   })
   // The sheet's title is glued in front of its first line ("Invocations Lightbearer, you start knowing 2 …").
   const first = lines.findIndex((line) => /^P\t/.test(line))
@@ -47,7 +50,7 @@ export function convertInsert(
   otherMoves: Map<string, string> = new Map(),
 ): PlaybookResult {
   const title = /^#\s*([^·\n]+?)\s*·/m.exec(text)?.[1] ?? file
-  const result = convertPlaybook(prepareInsert(text, title, corrections.splitOptionLines), file, corrections, otherMoves, 'insert')
+  const result = convertPlaybook(prepareInsert(text, title, corrections.splitOptionLines, corrections.writeInAfter), file, corrections, otherMoves, 'insert')
   if (corrections.splitOptionLines && !corrections.splitOptionLinesChecked) {
     for (const [line, parts] of Object.entries(corrections.splitOptionLines)) {
       result.flags.push({ file, entryId: `insert/${slug(title)}`, message: `The line "${line}" was split into ${parts.length} options (${parts.join(' / ')}); check against the book.` })

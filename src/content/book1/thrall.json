@@ -117,6 +117,13 @@
               "label": {
                 "en": "Shock/terrify/horrify others"
               }
+            },
+            {
+              "id": "write-in",
+              "label": {
+                "en": "___"
+              },
+              "blank": true
             }
           ]
         },

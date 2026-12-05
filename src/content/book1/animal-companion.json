@@ -774,6 +774,13 @@
               "label": {
                 "en": "To give chase"
               }
+            },
+            {
+              "id": "write-in",
+              "label": {
+                "en": "___"
+              },
+              "blank": true
             }
           ]
         },
@@ -819,6 +826,13 @@
               "label": {
                 "en": "Cozy quarters, comfort, ample food"
               }
+            },
+            {
+              "id": "write-in",
+              "label": {
+                "en": "___"
+              },
+              "blank": true
             }
           ]
         },

@@ -147,6 +147,13 @@
               "label": {
                 "en": "<i>warriors</i>"
               }
+            },
+            {
+              "id": "write-in",
+              "label": {
+                "en": "___"
+              },
+              "blank": true
             }
           ]
         },
@@ -221,6 +228,13 @@
               "label": {
                 "en": "To take things too far"
               }
+            },
+            {
+              "id": "write-in",
+              "label": {
+                "en": "___"
+              },
+              "blank": true
             }
           ]
         },
@@ -278,6 +292,13 @@
               "label": {
                 "en": "Wealth gained for themselves or Stonetop"
               }
+            },
+            {
+              "id": "write-in",
+              "label": {
+                "en": "___"
+              },
+              "blank": true
             }
           ]
         },

@@ -117,6 +117,8 @@ export type PlaybookCorrections = {
   splitOptionLines?: Record<string, string[]>
   /** splitOptionLines checked against the book (no more flag). */
   splitOptionLinesChecked?: boolean
+  /** Option lines followed by a blank option to write in, which the extraction shows as a divider (inserts). */
+  writeInAfter?: string[]
   /**
    * Follower sheets: a follower's "Pick 1 on each line" options, flattened by the extraction, grouped
    * again by meaning (by follower id); a group with a label is printed after that label ("rites of...").
@@ -193,6 +195,8 @@ export const playbookCorrections: Record<string, PlaybookCorrections> = {
       },
     ],
   },
+  // The impulse list ends with a line to write in (checked against the book, 2026-12-06).
+  thrall: { writeInAfter: ['Shock/terrify/horrify others'] },
   // Strange Appetites: three options on the last line (checked against the book, 2026-12-06).
   revenant: { splitOptionLinesChecked: true, splitOptionLines: { 'bone & marrow rotting meat eyes': ['bone & marrow', 'rotting meat', 'eyes'] } },
   // Follower sheets: lines that hold several options (checked against the book, 2026-12-06: "rites of..."

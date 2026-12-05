@@ -180,6 +180,11 @@ function convertOneFollower(markers: Marker[], blocks: Block[], uniqueId: Unique
     if (m.tag === 'HR') {
       // The line after a type's traits is a blank trait to write in (the extraction shows it as a divider).
       if (nested) nested.options.push({ id: 'write-in', label: english('___'), blank: true })
+      // So is the line after the Tags, Instinct and Cost lists (checked against the book, 2026-12-06).
+      // (The Crew also has a divider right under each heading, before any option: not a blank.)
+      else if (choice && /^(Tags|Instinct|Cost)$/.test(choice.label.en) && choice.options.length > 0 && !choice.options.some((o) => o.id === 'write-in')) {
+        choice.options.push({ id: 'write-in', label: english('___'), blank: true })
+      }
       nested = undefined
       continue
     }

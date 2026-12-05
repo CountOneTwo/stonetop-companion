@@ -396,7 +396,7 @@ describe('inserts', () => {
     expect(thrall[0].blocks.some((b) => b.type === 'text' && b.style === 'bullet')).toBe(false)
     expect(entry(thrall, 'move/thrall/speak-truth-whisper-secrets').blocks.filter((b) => b.type === 'text' && b.style === 'bullet')).toHaveLength(4)
     expect(block(thrall[0], 'fill-in').label.en).toBe('Name your master here, along with any titles that you know:')
-    expect(block(thrall[0], 'choice', 'impulse').options).toHaveLength(7)
+    expect(block(thrall[0], 'choice', 'impulse').options).toHaveLength(8)
   })
 
   it('reads the Animal Companion types with their stats and traits', () => {
@@ -448,6 +448,15 @@ describe('inserts', () => {
     const ranger = block(entries('the-ranger')[0], 'choice', 'special-possessions').options.find((o) => o.blank && o.label.en === '___')
     expect(ranger?.id).toBe('write-in')
     expect(block(entries('the-lightbearer')[0], 'choice', 'praise-the-day-4').options.some((o) => o.blank)).toBe(true)
+  })
+
+  it('ends the follower sheets\' Tags, Instinct and Cost lists and the Thrall\'s impulses with a write-in', () => {
+    const writeIn = { id: 'write-in', label: { en: '___' }, blank: true }
+    const [crew] = entries('crew')
+    for (const id of ['tags', 'instinct', 'cost']) expect(block(crew, 'choice', id).options.at(-1), id).toEqual(writeIn)
+    const [companion] = entries('animal-companion')
+    for (const id of ['instinct', 'cost']) expect(block(companion, 'choice', id).options.at(-1), id).toEqual(writeIn)
+    expect(block(entries('thrall')[0], 'choice', 'impulse').options.at(-1)).toEqual(writeIn)
   })
 
   it('makes the Followers sheet a repeatable form', () => {
