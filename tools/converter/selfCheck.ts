@@ -1,0 +1,88 @@
+// Automatic self-checks on the converted entries (docs/ACCURACY.md 2).
+// Anything that fails becomes a "spot to check" on the preview page.
+import type { Block, Entry } from '../../src/core/model'
+import type { Flag } from './flags'
+import { plainText } from './inline'
+import { findOwnRoll } from './moveBody'
+
+/** Text compared loosely: no markup, no case, single spaces, no punctuation at the ends. */
+function normalize(html: string): string {
+  return plainText(html)
+    .toLowerCase()
+    .replace(/[“”]/g, '"')
+    .replace(/\s+/g, ' ')
+    .replace(/^[\s,.;:]+|[\s,.;:]+$/g, '')
+}
+
+/**
+ * One "scope" is a list of blocks that belong together: an entry's own blocks, or the blocks of
+ * one option of a choice (e.g. a background with its own move).
+ */
+function scopes(blocks: Block[], where: string): { where: string; blocks: Block[] }[] {
+  const result = [{ where, blocks }]
+  for (const block of blocks) {
+    if (block.type !== 'choice') continue
+    for (const option of block.options) {
+      if (option.details) result.push(...scopes(option.details, `${where} → ${option.label.en}`))
+    }
+  }
+  return result
+}
+
+function allBlockIds(blocks: Block[]): string[] {
+  return blocks.flatMap((b) => [b.id, ...(b.type === 'choice' ? b.options.flatMap((o) => allBlockIds(o.details ?? [])) : [])])
+}
+
+export function selfCheck(entries: Entry[]): Flag[] {
+  const flags: Flag[] = []
+  const add = (entry: Entry, message: string) => flags.push({ file: 'self-check', entryId: entry.id, message })
+  const ids = new Set<string>()
+
+  for (const entry of entries) {
+    if (ids.has(entry.id)) add(entry, `The id "${entry.id}" is used twice.`)
+    ids.add(entry.id)
+    if (!entry.name.en.trim()) add(entry, 'The entry has no name.')
+    const blockIds = allBlockIds(entry.blocks)
+    const doubles = blockIds.filter((id, i) => blockIds.indexOf(id) !== i)
+    if (doubles.length) add(entry, `Block ids used twice: ${[...new Set(doubles)].join(', ')}.`)
+  }
+
+  for (const entry of entries) {
+    for (const scope of scopes(entry.blocks, entry.name.en)) {
+      const texts = scope.blocks.flatMap((b) => (b.type === 'text' ? [normalize(b.text.en)] : []))
+      const allText = texts.join(' ')
+      const roll = scope.blocks.find((b) => b.type === 'roll')
+      const results = scope.blocks.find((b) => b.type === 'results')
+
+      // A move whose text says "roll +STAT" should have a roll (and a roll should have results).
+      const saysRoll = scope.blocks.some((b) => b.type === 'text' && findOwnRoll(plainText(b.text.en)) !== undefined)
+      if (saysRoll && !roll) add(entry, `${scope.where}: the text says "roll +…" but no roll was read.`)
+      if (roll && !results) add(entry, `${scope.where}: a roll without results.`)
+
+      // Every result text must appear word for word in the move's text.
+      if (results) {
+        const bands = [results.strongHit, results.weakHit, results.miss, results.eitherWay, ...(results.list ?? [])]
+        for (const band of bands) {
+          for (const line of band?.en.split('\n') ?? []) {
+            const piece = normalize(line.replace(/^• /, ''))
+            if (piece && !allText.includes(piece)) add(entry, `${scope.where}: the result text "${plainText(line)}" is not found word for word in the move.`)
+          }
+        }
+      }
+
+      for (const block of scope.blocks) {
+        if (block.type === 'choice' && block.options.length < block.pick) {
+          add(entry, `${scope.where}: "${block.label.en}" asks to pick ${block.pick} but has ${block.options.length} options.`)
+        }
+        if (block.type === 'checkbox') {
+          for (const id of block.rule?.requires ?? []) if (!ids.has(id)) add(entry, `Requires "${id}", which doesn't exist.`)
+          if (block.rule?.requiresPlaybook && !ids.has(block.rule.requiresPlaybook)) add(entry, `Requires the playbook "${block.rule.requiresPlaybook}", which doesn't exist.`)
+        }
+        if (block.type === 'entry-list') {
+          for (const id of block.entryIds) if (!ids.has(id)) add(entry, `Lists "${id}", which doesn't exist.`)
+        }
+      }
+    }
+  }
+  return flags
+}

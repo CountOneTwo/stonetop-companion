@@ -3,8 +3,9 @@
 > **Status:** Agreed v0.2 (2026-12-05). Updated with the interface decisions (`INTERFACE.md`). The order in which v1 gets built. Each step ends with something you can **see and check** before the next step starts (guideline G9), and with one git commit, pushed to GitHub.
 > **⛔ Gate** = a checkpoint where we decide whether to continue as planned.
 
-> **Where we stopped (2026-12-05):** step 1.1 built (48 automated tests pass). Steps 0.1 and 0.2 checked.
-> **Next:** ⛔ Gate 1, your look at the content preview: convert everything automatically (step 1.2), or more hand work first?
+> **Where we stopped (2026-12-05):** step 1.2a built (52 automated tests pass).
+> **Gate 1 passed (2026-12-05):** convert automatically, with self-checks and a "Report a problem" function (`ACCURACY.md`).
+> **Next:** step 1.2b (special moves, inserts).
 
 ---
 
@@ -29,7 +30,13 @@
 
 | # | Step | You can check |
 |---|---|---|
-| 1.2 | All playbooks, inserts, special moves, gear, arcana, monsters, GM moves; English + German | Preview pages for every kind; a list of spots the converter flagged as uncertain |
+| 1.2a | Converter **self-checks** (`ACCURACY.md` 2) + **all playbooks**, English | Preview with totals per playbook and spots to check |
+
+> **1.2a status (2026-12-05):** built. All nine Book I playbooks convert (`src/content/book1/the-*.json`, 22–28 moves each). Self-checks (`tools/converter/selfCheck.ts`) run on every conversion: result texts word for word in the move, "roll +STAT" read as a roll, requirements and lists point to existing entries, enough options to pick from, unique ids. They caught real gaps that are now fixed: stat swaps that aren't rolls ("roll +DEX to Clash instead of +STR"), lines glued together by the extraction, the back-page lists ("choose 2-3", "choose 1, maybe 2", "answer at least 3", "choose 1 on each line"), unnamed sub-boxes (Potential for Greatness), "replaces X" and "X or Y" requirements, CX2 starting moves. The preview page shows totals per playbook. 30 spots to check remain: appearance and sacred-pouch lines grouped by meaning (9+1, check against the book), starting-move choices (8), write-in lines in backgrounds (6), the Fox's tall tales pattern (2), ◇ on weapons (2), and three single items.
+| 1.2b | Special moves, inserts | Preview |
+| 1.2c | Gear and arcana | Preview |
+| 1.2d | Monsters, GM moves and principles | Preview |
+| 1.2e | German for everything (same ids as English) | Preview in German |
 | 1.3 | Hand corrections and rule data (pick N, requires, load, …) added where the source text doesn't say it in a structured way | The list of flagged spots is worked through |
 
 ## Phase 2: Character sheet
@@ -48,6 +55,7 @@
 | 3.2 | Move reference: categories with show/hide checkboxes, search, greyed-out untaken moves | Find any move in a few taps |
 | 3.2b | The finder (`SEARCH.md`): search as you type, typo-tolerant, both languages, filter chips, recently used; 🔍 in the top bar | Find "battel joy" and "almtaker" with typos |
 | 3.3 | Rolling from a move, with the result text for the band | Roll Defy Danger and read the 7–9 text in the result |
+| 3.4 | **Report a problem** (`ACCURACY.md` 4): ⚑ on every book entry and in the roll result; reports saved on the device; open as a pre-filled GitHub issue or copy as text | Report a typo in a move and find it in the reports list |
 
 ## Phase 4: Rule checks and creation flows
 | # | Step | You can check |

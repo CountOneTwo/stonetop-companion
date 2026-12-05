@@ -2364,7 +2364,7 @@
         "page": 115
       },
       "name": {
-        "en": "Cut From Granite"
+        "en": "Cut from Granite"
       },
       "tags": [
         "playbook-move",
@@ -2375,7 +2375,7 @@
           "id": "taken",
           "type": "checkbox",
           "label": {
-            "en": "Cut From Granite"
+            "en": "Cut from Granite"
           },
           "rule": {
             "minimumLevel": 6,

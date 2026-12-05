@@ -10,6 +10,8 @@ export function cleanInline(html: string): string {
     .replace(/<\/i><\/b>\s+<b><i>/g, ' ')
     .replace(/<\/b>\s+<b>/g, ' ')
     .replace(/<\/i>\s+<i>/g, ' ')
+    // "<b>on a 10</b>+" → "<b>on a 10+</b>"
+    .replace(/(\d)<\/b>([+-])/g, '$1$2</b>')
     .replace(/\s+/g, ' ')
     .trim()
 }
@@ -35,12 +37,11 @@ export function slug(text: string): string {
 
 /** "BATTLE JOY" → "Battle Joy"; small words stay small ("Carved Out of Wood"). */
 export function titleCase(text: string): string {
-  const small = new Set(['a', 'an', 'and', 'of', 'the', 'to', 'on', 'in', 'vs.'])
-  return text
-    .toLowerCase()
-    .split(' ')
+  const small = new Set(['a', 'an', 'and', 'as', 'at', 'by', 'for', 'from', 'of', 'or', 'the', 'to', 'on', 'in', 'vs.'])
+  const words = text.toLowerCase().split(' ')
+  return words
     .map((word, index) =>
-      index > 0 && small.has(word.replace(/^\(/, '')) ? word : word.replace(/^(\(?)(\p{L})/u, (_, p: string, l: string) => p + l.toUpperCase()),
+      index > 0 && index < words.length - 1 && small.has(word.replace(/^\(/, '')) ? word : word.replace(/^(\(?)(\p{L})/u, (_, p: string, l: string) => p + l.toUpperCase()),
     )
     .join(' ')
     .replace(/\bNpcs\b/, 'NPCs')

@@ -7,5 +7,5 @@ Run all of them with `npm test`. They also run automatically before every publis
 | `core/characters.test.ts` | Changing a character: values, inserts, inventory, tabs; each change is recorded with before/after |
 | `core/campaignsAndNotes.test.ts` | Creating and changing campaigns and notes, linking entries |
 | `storage/storage.test.ts` | Saving on the device: a character is saved, reloaded and unchanged; change log; deleting; library |
-| `converter/converter.test.ts` | The content converter, on the real book text: basic moves without GM advice, rolls/results/hold, The Heavy's choices, stats and move rules; the content files are up to date |
+| `converter/converter.test.ts` | The content converter, on the real book text: basic moves without GM advice, rolls/results/hold, stat swaps that are not rolls, pick instructions, The Heavy in detail, all nine playbooks without failed self-checks; the content files are up to date |
 | `exampleData.ts` | A small example campaign and character used by the tests (not real book content) |

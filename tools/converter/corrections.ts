@@ -25,13 +25,35 @@ export type PlaybookCorrections = {
    * flattened into one list: how many options each line has.
    */
   optionGroups?: Record<string, number[]>
+  /** Lines the extraction glued together: the line is split right before this text. */
+  splitLinesBefore?: string[]
 }
 
-/** Per playbook, by its id-friendly name. */
+/**
+ * Per playbook, by its id-friendly name.
+ * Appearance lines are grouped by meaning (age / voice / body / clothing or manner): the source lost
+ * the line breaks. Each grouping is flagged on the preview page until checked against the book.
+ */
 export const playbookCorrections: Record<string, PlaybookCorrections> = {
-  'the-heavy': {
-    // Book I p. 113: age / voice / build / marks.
+  // Sacred pouch: origin / material / decoration.
+  'the-blessed': { optionGroups: { appearance: [3, 3, 5, 3], 'sacred-pouch': [3, 5, 4] } },
+  'the-fox': { optionGroups: { appearance: [3, 3, 4, 3] } },
+  'the-heavy': { optionGroups: { appearance: [3, 3, 4, 3] } },
+  'the-judge': {
     optionGroups: { appearance: [3, 3, 4, 3] },
+    splitLinesBefore: ['Of her true disciples'],
+  },
+  'the-lightbearer': { optionGroups: { appearance: [3, 3, 5, 3] } },
+  'the-marshal': { optionGroups: { appearance: [3, 3, 3, 3] } },
+  // Least certain: "shaggy" could belong to the body line or the grooming line.
+  'the-ranger': {
+    optionGroups: { appearance: [3, 3, 3, 3] },
+    splitLinesBefore: ['Then, answer at least 3'],
+  },
+  'the-seeker': { optionGroups: { appearance: [3, 3, 3, 4] } },
+  'the-would-be-hero': {
+    optionGroups: { appearance: [3, 3, 5, 3] },
+    splitLinesBefore: ['What makes you burn'],
   },
 }
 

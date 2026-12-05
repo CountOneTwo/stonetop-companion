@@ -120,11 +120,32 @@ function renderEntry(entry: Entry, entries: Map<string, Entry>): string {
   return `<section class="entry" id="${plain(entry.id)}">
 <h2>${html(entry.name.en)}</h2>
 <p class="meta"><code>${plain(entry.id)}</code> · ${entry.kind} · ${page} · ${entry.tags.map(plain).join(', ')}</p>
+${entry.kind === 'playbook' ? renderTotals(entry, entries) : ''}
 ${renderBlocks(entry.blocks, entries)}
 </section>`
 }
 
-export type PreviewGroup = { title: string; entries: Entry[] }
+/** Totals for a playbook, so a gap stands out when comparing with the book (ACCURACY.md 2). */
+function renderTotals(playbook: Entry, entries: Map<string, Entry>): string {
+  const moves = playbook.blocks.flatMap((b) => (b.type === 'entry-list' ? b.entryIds : [])).map((id) => entries.get(id))
+  const checkboxOf = (e: Entry | undefined) => e?.blocks.find((b) => b.type === 'checkbox')
+  const starting = moves.filter((m) => {
+    const box = checkboxOf(m)
+    return box?.type === 'checkbox' && box.startsChecked
+  })
+  const choices = playbook.blocks.filter((b) => b.type === 'choice')
+  const options = choices.reduce((sum, c) => sum + (c.type === 'choice' ? c.options.length : 0), 0)
+  const withRoll = moves.filter((m) => m?.blocks.some((b) => b.type === 'roll')).length
+  const withRule = moves.filter((m) => {
+    const box = checkboxOf(m)
+    return box?.type === 'checkbox' && box.rule
+  }).length
+  return `<p class="totals"><b>Totals:</b> ${moves.length} moves (${starting.length} starting: ${starting
+    .map((m) => plain(m?.name.en ?? ''))
+    .join(', ')}; ${withRoll} with a roll; ${withRule} with requirements) · ${choices.length} choices with ${options} options</p>`
+}
+
+export type PreviewGroup ={ title: string; entries: Entry[] }
 
 export function renderPreview(groups: PreviewGroup[], flags: Flag[], sourceNote: string): string {
   const all = new Map(groups.flatMap((g) => g.entries).map((e) => [e.id, e]))
@@ -169,13 +190,14 @@ export function renderPreview(groups: PreviewGroup[], flags: Flag[], sourceNote:
   .rule table { border-collapse: collapse; margin-top: 0.2rem; } .rule th { text-align: left; vertical-align: top; padding-right: 0.5rem; white-space: nowrap; }
   p.checkbox .rule { display: inline-block; }
   table.stats th { text-align: left; padding-right: 1rem; }
+  .totals { font-family: system-ui, sans-serif; font-size: 0.85rem; background: #f3efe6; border-radius: 4px; padding: 0.3rem 0.6rem; }
   body.hide-rules .rule { display: none; }
 </style>
 </head>
 <body>
 <header>
 <h1>Content preview</h1>
-<p>What the converter made from the book text (build step 1.1). Book text as printed; <span class="rule"><span class="rule-label">rule data</span>blue boxes</span> are what the converter read out of it for dice and rule checks.
+<p>What the converter made from the book text. Book text as printed; <span class="rule"><span class="rule-label">rule data</span>blue boxes</span> are what the converter read out of it for dice and rule checks.
 <label><input type="checkbox" checked onchange="document.body.classList.toggle('hide-rules', !this.checked)"> show rule data</label></p>
 <p>Text from <i>Stonetop</i> by Jeremy Strandberg, licensed <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. ${plain(sourceNote)}</p>
 </header>

@@ -47,6 +47,7 @@ A companion app for the tabletop RPG **Stonetop**. It replaces the paper playboo
 | Data model: entries, blocks, templates, creation flows, hidden parts | [`DATA_MODEL.md`](DATA_MODEL.md) | agreed in principle |
 | Campaign sync (live updates between players and GM) | [`SYNC.md`](SYNC.md) | **Later** (v1 prepares for it) |
 | Game content: source, license, languages, how it gets into the app | [`CONTENT.md`](CONTENT.md) | draft |
+| Accuracy: checking the app against the book; "Report a problem" | [`ACCURACY.md`](ACCURACY.md) | agreed |
 | Scenario prep (monsters, maps, linked notes) | [`SCENARIOS.md`](SCENARIOS.md) | **Later** (not v1) |
 | How the code is built | [`GUIDELINES.md`](GUIDELINES.md) | draft, technology proposed |
 | Technical concept in plain language (stack, hosting, data on the device) | [`TECHNICAL.md`](TECHNICAL.md) | explanation |

@@ -19,6 +19,7 @@ A test (`tests/converter/`) fails if the content files are older than the conver
 | `playbook.ts` | A playbook file → the playbook entry + one entry per move |
 | `basicMoves.ts` | The basic moves (cut out of the chapter with the GM advice) |
 | `corrections.ts` | Hand corrections the source doesn't say in a structured way |
+| `selfCheck.ts` | Automatic self-checks on the result (`docs/ACCURACY.md` 2) |
 | `flags.ts` | "Spots to check": where the converter isn't sure |
 | `preview.ts` | The preview page |
 | `convert.ts` | Runs everything and writes the files |

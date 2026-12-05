@@ -9,7 +9,8 @@ import { basicMoveBoundaries, playbookCorrections } from './corrections'
 import type { Flag } from './flags'
 import { convertPlaybook } from './playbook'
 import { renderPreview } from './preview'
-import { sourceFolder, sourceRepository, sourceVersion } from './sourceFiles'
+import { selfCheck } from './selfCheck'
+import { playbookFiles, sourceFolder, sourceRepository, sourceVersion } from './sourceFiles'
 
 const projectRoot = join(dirname(fileURLToPath(import.meta.url)), '..', '..')
 
@@ -25,27 +26,25 @@ function contentFile(entries: Entry[]): string {
   return `${JSON.stringify({ attribution, entries }, null, 2)}\n`
 }
 
-/** Runs the whole conversion. Returns the files to write (path → content), so tests can check them too. */
-export function convertAll(readSource: (path: string) => string): Map<string, string> {
-  const heavy = convertPlaybook(readSource('book1/the-heavy.txt'), 'book1/the-heavy.txt', playbookCorrections['the-heavy'])
+/** Runs the whole conversion. Returns the files to write (path → content) and the spots to check, so tests can check them too. */
+export function convertAll(readSource: (path: string) => string): { outputs: Map<string, string>; flags: Flag[] } {
   const basic = convertBasicMoves(readSource('book1/player-moves.txt'), 'book1/player-moves.txt', basicMoveBoundaries)
-  const flags: Flag[] = [...basic.flags, ...heavy.flags]
+  const playbooks = playbookFiles.map((name) => ({
+    name,
+    ...convertPlaybook(readSource(`book1/${name}.txt`), `book1/${name}.txt`, playbookCorrections[name]),
+  }))
+  const groups = [
+    { title: 'Basic moves', entries: basic.entries },
+    ...playbooks.map((p) => ({ title: p.entries[0].name.en, entries: p.entries })),
+  ]
+  const allEntries = groups.flatMap((g) => g.entries)
+  const flags: Flag[] = [...basic.flags, ...playbooks.flatMap((p) => p.flags), ...selfCheck(allEntries)]
 
   const outputs = new Map<string, string>()
   outputs.set('src/content/book1/basic-moves.json', contentFile(basic.entries))
-  outputs.set('src/content/book1/the-heavy.json', contentFile(heavy.entries))
-  outputs.set(
-    'public/content-preview.html',
-    renderPreview(
-      [
-        { title: 'Basic moves', entries: basic.entries },
-        { title: 'The Heavy', entries: heavy.entries },
-      ],
-      flags,
-      `Converted from ${attribution.source}.`,
-    ),
-  )
-  return outputs
+  for (const p of playbooks) outputs.set(`src/content/book1/${p.name}.json`, contentFile(p.entries))
+  outputs.set('public/content-preview.html', renderPreview(groups, flags, `Converted from ${attribution.source}.`))
+  return { outputs, flags }
 }
 
 export function readSourceFile(path: string): string {
@@ -54,10 +53,13 @@ export function readSourceFile(path: string): string {
 
 // Only write files when run as a script, not when a test imports this module.
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
-  for (const [path, content] of convertAll(readSourceFile)) {
+  const { outputs, flags } = convertAll(readSourceFile)
+  for (const [path, content] of outputs) {
     const target = join(projectRoot, path)
     mkdirSync(dirname(target), { recursive: true })
     writeFileSync(target, content, 'utf8')
     console.log(`wrote ${path}`)
   }
+  console.log(`\n${flags.length} spots to check:`)
+  for (const f of flags) console.log(`- ${f.entryId ?? ''} ${f.message} (${f.file}${f.line ? `:${f.line}` : ''})`)
 }

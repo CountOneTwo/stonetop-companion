@@ -19,7 +19,7 @@ export type BodyItem = {
 
 const statKeys: StatKey[] = ['STR', 'DEX', 'INT', 'WIS', 'CON', 'CHA']
 const statPattern = 'STR|DEX|INT|WIS|CON|CHA|nothing'
-const rollPattern = new RegExp(
+export const rollPattern = new RegExp(
   `\\broll\\s+(\\+(?:${statPattern})(?:\\s*(?:,|or)\\s*\\+(?:${statPattern}))*)(?!\\s+instead)`,
   'i',
 )
@@ -86,15 +86,36 @@ export function findRoll(items: BodyItem[], idPrefix: string): FoundRoll | undef
         return { index: i, consumed: j - i, html: item.html, block: { id: `${idPrefix}roll`, type: 'roll', stats } }
       }
     }
-    const match = rollPattern.exec(combinedPlain)
+    const match = findOwnRoll(combinedPlain)
     if (!match) continue
-    const named = [...match[1].matchAll(new RegExp(`\\+(${statPattern})`, 'gi'))].map((m) => m[1])
+    const named = [...match.stats.matchAll(new RegExp(`\\+(${statPattern})`, 'gi'))].map((m) => m[1])
     const stats = named.map((s) => s.toUpperCase()).filter((s): s is StatKey => statKeys.includes(s as StatKey))
     const block: RollBlock = { id: `${idPrefix}roll`, type: 'roll', stats }
     if (named.some((s) => s.toLowerCase() === 'nothing')) block.allowNoStat = true
-    // Only the part after the roll can hold results.
-    const rollAt = combinedHtml.toLowerCase().indexOf('roll')
+    // Only the part after the roll can hold results: find the same "roll" word in the markup.
+    let rollAt = -1
+    for (let n = 0; n <= match.wordsBefore; n++) rollAt = combinedHtml.toLowerCase().indexOf('roll', rollAt + 1)
     return { index: i, consumed, block, html: rollAt >= 0 ? combinedHtml.slice(rollAt) : combinedHtml }
+  }
+  return undefined
+}
+
+/**
+ * The first roll in a text that is the move's own roll. Not a roll of its own:
+ * "you can roll +STR instead of +CHA", "roll +DEX to Clash (instead of +STR)", "when you are about to roll +CON".
+ * Returns the stat part and how many "roll" words come before it (to find it again in the markup).
+ */
+export function findOwnRoll(plain: string): { stats: string; wordsBefore: number } | undefined {
+  const pattern = new RegExp(rollPattern.source, 'gi')
+  for (const match of plain.matchAll(pattern)) {
+    const before = plain.slice(0, match.index)
+    const after = plain.slice(match.index + match[0].length)
+    if (/about to $/i.test(before)) continue
+    if (/^\s*(\(?instead\b|to [A-Z])/.test(after)) continue
+    // A move's own roll is followed by ":" or by its results ("… or +nothing (your choice). On a 7-9, …").
+    if (!/^\s*(\([^)]*\))?\s*:/.test(after) && !/\bon a (10\+|7-9|7–9|7\+|6-)/i.test(after)) continue
+    const wordsBefore = (before.toLowerCase().match(/roll/g) ?? []).length
+    return { stats: match[1], wordsBefore }
   }
   return undefined
 }

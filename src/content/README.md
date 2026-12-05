@@ -5,7 +5,7 @@ The Stonetop playbooks, inserts, moves, gear, arcana and monsters as JSON, writt
 | File | Contents |
 |---|---|
 | `book1/basic-moves.json` | The ten basic moves |
-| `book1/the-heavy.json` | The Heavy playbook and its 27 moves |
+| `book1/the-*.json` | One file per playbook (nine in Book I): the playbook and its moves |
 
 Each file is `{ attribution, entries }`; entries follow `src/core/model` (`docs/DATA_MODEL.md`).
 

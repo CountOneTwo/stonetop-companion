@@ -70,6 +70,10 @@ export type CheckboxRule = {
   requiresPlaybook?: string
   /** A stat must be at least this high. */
   requiresStat?: { stat: StatKey; minimum: number }
+  /** At least one of these entries must be ticked ("Wild Speech or Spirit Tongue"). */
+  requiresOneOf?: string[]
+  /** Taking this move replaces that one (e.g. a level 6+ move that "replaces Bulwark"). */
+  replaces?: string
 }
 
 /** One box that can be ticked, e.g. a playbook move. */

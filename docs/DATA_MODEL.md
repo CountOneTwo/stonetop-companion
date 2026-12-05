@@ -28,7 +28,7 @@ Why this matters:
 | `trigger` | "When you …" (the short form, for the compact view) | Defy Danger's trigger |
 | `roll` | A roll with a stat (or a choice of stats) | "+DEX or +CON" |
 | `results` | The 10+ / 7–9 / 6- / "either way" outcomes, plus a list they refer to | Defy Danger's results |
-| `checkbox` | One box that can be ticked (with optional rule: requires a move, level, playbook or stat; can be taken N times) | A playbook move |
+| `checkbox` | One box that can be ticked (with optional rule: requires a move, one of several moves, a level, playbook or stat; replaces another move; can be taken N times) | A playbook move |
 | `choice` | Pick N from a list (or "pick 1 or 2", "up to 3"); each option can carry its own blocks (text, a move, a nested choice) | "Special possessions (pick 2)" |
 | `entry-list` | A list of other entries | The Heavy's moves |
 | `track` | A number or a row of boxes | HP, XP, uses ◇◇◇, an arcanum's charge, a move's own marks (Unstoppable ◇◇◇◇◇) |

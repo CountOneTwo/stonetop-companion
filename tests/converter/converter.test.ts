@@ -8,8 +8,9 @@ import { convertAll, readSourceFile } from '../../tools/converter/convert'
 import { basicMoveBoundaries, playbookCorrections } from '../../tools/converter/corrections'
 import { cleanInline, slug, titleCase } from '../../tools/converter/inline'
 import { unescapeText } from '../../tools/converter/markers'
-import { convertMoveBody, splitBands, triggerPhrase, type BodyItem } from '../../tools/converter/moveBody'
-import { convertPlaybook } from '../../tools/converter/playbook'
+import { convertMoveBody, findOwnRoll, splitBands, triggerPhrase, type BodyItem } from '../../tools/converter/moveBody'
+import { convertPlaybook, readPick } from '../../tools/converter/playbook'
+import { playbookFiles } from '../../tools/converter/sourceFiles'
 
 const basic = convertBasicMoves(readSourceFile('book1/player-moves.txt'), 'book1/player-moves.txt', basicMoveBoundaries)
 const heavy = convertPlaybook(readSourceFile('book1/the-heavy.txt'), 'book1/the-heavy.txt', playbookCorrections['the-heavy'])
@@ -192,9 +193,59 @@ describe('The Heavy', () => {
   })
 })
 
+describe('pick instructions', () => {
+  it('reads the different ways the book says how many to pick', () => {
+    expect(readPick('… (pick 1 or 2)')).toMatchObject({ low: 1, high: 2, inBrackets: true })
+    expect(readPick('(choose 2-3)')).toMatchObject({ low: 2, high: 3 })
+    expect(readPick('What do you fear most? (choose 1, maybe 2)')).toMatchObject({ low: 1, high: 2 })
+    expect(readPick('Choose 1 on each line, or make something up:')).toMatchObject({ low: 1, eachLine: true, inBrackets: false })
+    expect(readPick('Answer at least 3 of the following questions:')).toMatchObject({ low: 3, atLeast: true })
+    expect(readPick('And you ended up… (choose 1 or 2 per tale)')).toMatchObject({ low: 1, high: 2, perTale: true })
+    expect(readPick('Pick 1 and a name to match')).toBeUndefined()
+  })
+})
+
+describe('own rolls and stat swaps', () => {
+  it('only takes a move\'s own roll', () => {
+    expect(findOwnRoll('When you fight, roll +STR: on a 10+, …')?.stats).toBe('+STR')
+    expect(findOwnRoll('you can roll +CON or +nothing (your choice). On a 7-9, …')?.stats).toBe('+CON or +nothing')
+    expect(findOwnRoll('When you wield a weapon with grace, roll +DEX to Clash (instead of +STR).')).toBeUndefined()
+    expect(findOwnRoll('When you are about to roll +CON and joke, you can roll +CHA instead.')).toBeUndefined()
+    expect(findOwnRoll('When you Persuade a beast, you can choose to roll +WIS.')).toBeUndefined()
+  })
+})
+
+describe('all playbooks', () => {
+  const { outputs, flags } = convertAll(readSourceFile)
+  const entries = (name: string): Entry[] => JSON.parse(outputs.get(`src/content/book1/${name}.json`) ?? '{"entries":[]}').entries
+
+  it('converts all nine, with no failed self-check', () => {
+    expect(playbookFiles).toHaveLength(9)
+    for (const name of playbookFiles) expect(entries(name)[0].kind, name).toBe('playbook')
+    expect(flags.filter((f) => f.file === 'self-check')).toEqual([])
+  })
+
+  it('reads the less common rules', () => {
+    const blessed = entries('the-blessed')
+    expect(block(entry(blessed, 'move/the-blessed/call-the-spirits'), 'checkbox').startsChecked).toBe(true)
+    expect(entry(blessed, 'playbook/the-blessed').blocks.filter((b) => b.type === 'choice' && b.id.startsWith('sacred-pouch-1-'))).toHaveLength(3)
+
+    const hero = entries('the-would-be-hero')
+    const potential = entry(hero, 'move/the-would-be-hero/potential-for-greatness')
+    expect(potential.blocks.filter((b) => b.type === 'checkbox' && b.id.startsWith('box-'))).toHaveLength(6)
+    expect(entry(hero, 'move/the-would-be-hero/undaunted').tags).toContain('asterisk')
+    expect(block(entry(hero, 'move/the-would-be-hero/undaunted'), 'checkbox').rule).toEqual({
+      minimumLevel: 6,
+      replaces: 'move/the-would-be-hero/better-part-of-valor',
+    })
+    expect(block(entry(entries('the-fox'), 'move/the-fox/skill-at-arms'), 'text').text.en).toContain('roll +DEX to Clash')
+    expect(entry(entries('the-fox'), 'move/the-fox/skill-at-arms').blocks.some((b) => b.type === 'roll')).toBe(false)
+  })
+})
+
 describe('generated files', () => {
   it('are up to date with the converter (run "npm run content:convert" if this fails)', () => {
-    for (const [path, content] of convertAll(readSourceFile)) {
+    for (const [path, content] of convertAll(readSourceFile).outputs) {
       // Line endings may differ when git converts them on checkout.
       expect(readFileSync(join(process.cwd(), path), 'utf8').replace(/\r\n/g, '\n'), path).toBe(content)
     }

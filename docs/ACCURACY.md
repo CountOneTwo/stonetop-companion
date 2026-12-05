@@ -1,0 +1,40 @@
+# Accuracy: how we check the app against the book
+
+> **Status:** Agreed 2026-12-05. How we make sure the app follows the *Stonetop* rules, without checking the whole book by hand.
+
+## 1. Four layers, four ways of checking
+| Layer | What it is | Risk | How it's checked |
+|---|---|---|---|
+| **Book text** | Moves, playbooks, gear as printed | Low: copied from the extracted text, never retyped. The risk is a piece missing or cut off | Converter flags ("spots to check"); compare with stonetop.cc or the book |
+| **Rule data** | What the converter reads out of the text: pick N, requires, roll, result bands, hold, marks, times takeable | The real risk, but countable (a few hundred items) | Automatic self-checks (section 2) plus a short manual checklist per playbook (section 3) |
+| **App rules** | The few rules the app itself runs: dice, advantage/disadvantage, debilities, XP and level up, load, the warning checks | Medium, but only ~10–15 rules | Automated tests written from the book's wording (e.g. Level Up: 6 + 2 × level) |
+| **Free-text rules** | Situational effects ("if you have a companion, …") | None for the app | Only shown as text, never enforced, so the app can't get them wrong |
+
+**Safety net:** rule checks only warn and never block (`RULE_CHECKS.md`), and every value can be changed by hand (`INTERFACE.md` C0). A mistake the checks missed never stops play.
+
+## 2. Automatic self-checks in the converter (from step 1.2)
+Run on every conversion; anything that fails becomes a **spot to check** on the preview page.
+- Every result text appears **word for word** in the move's own text.
+- Every move whose text says "roll +STAT" has a roll; every roll has results (unless the move says otherwise).
+- Every "(Requires …)" points to a move that exists.
+- Every choice has at least as many options as it asks you to pick.
+- Every entry has a name, a unique id, and unique block ids.
+- **Totals per playbook** (moves, starting moves, choices, options) are listed on the preview page, so a gap stands out.
+
+## 3. Manual checklist per playbook
+- On the preview page, each playbook gets a short checklist: choices and their pick numbers, starting moves, requirements, rolls and result bands.
+- About 15 minutes per playbook with the book open. The work can be shared: each player checks their own playbook.
+- Done checks are recorded in the table below.
+
+| Playbook / part | Checked by | Date | Result |
+|---|---|---|---|
+| The Heavy, basic moves | (converter step 1.1, by eye) | 2026-12-05 | 4 spots, 1 resolved (XP) |
+| All nine playbooks | (converter step 1.2a, self-checks + spot checks by eye) | 2026-12-05 | 0 failed self-checks; 30 spots to check, mostly appearance lines and write-in lines |
+
+## 4. Report a problem (in the app)
+*(Built in step 3.4, before the first real session at Gate 2.)*
+- **Where:** a **⚑ Report a problem** button on every book entry (in its menu), and in the roll result panel.
+- **What you fill in:** what's wrong (text missing or cut off / wrong rule (pick, requires, roll, results) / translation / other) and a free-text description. Attached automatically: the entry and the part you tapped, the language, the app version and the content version. **No character data.**
+- **Where it goes:** saved on the device in a **Content reports** list (in settings), marked open or sent. Nothing is sent automatically.
+- **Sending:** "Open as GitHub issue" opens a pre-filled issue on the project's public GitHub page, which you check and submit yourself (needs a GitHub account; the issue is public). Or "Copy as text" to send it any other way.
+- **Fixing:** a report is fixed in the converter or `tools/converter/corrections.ts`, never in the content files directly, and gets a test so it stays fixed.

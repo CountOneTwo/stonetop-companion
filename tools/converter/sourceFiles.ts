@@ -7,8 +7,21 @@ export const sourceRepository = 'Bryan-Legend/stonetop-generator'
 /** The source project's version (commit) the files are taken from: 2026-11-24. */
 export const sourceVersion = 'e89510ba112b452ff2b1b972e833b90891e92918'
 
+/** The playbooks of Book I, by file name (without .txt). */
+export const playbookFiles = [
+  'the-blessed',
+  'the-fox',
+  'the-heavy',
+  'the-judge',
+  'the-lightbearer',
+  'the-marshal',
+  'the-ranger',
+  'the-seeker',
+  'the-would-be-hero',
+]
+
 /** Files to fetch, as paths inside the source project's extracted/ folder. */
-export const sourceFiles = ['book1/the-heavy.txt', 'book1/player-moves.txt']
+export const sourceFiles = [...playbookFiles.map((name) => `book1/${name}.txt`), 'book1/player-moves.txt']
 
 /** Where the fetched copies are kept in this project. */
 export const sourceFolder = 'tools/converter/source'

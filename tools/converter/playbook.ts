@@ -17,7 +17,7 @@ import { cleanInline, english, plainText, slug, titleCase, trimLeadingSeparator 
 import { parseSource, type Marker } from './markers'
 import { convertMoveBody, type BodyItem } from './moveBody'
 
-/** A C/CX/C2 line with the lines that belong to it. */
+/** A C/CX/C2/CX2 line with the lines that belong to it. */
 type OptionUnit = {
   kind: 'option'
   tag: string
@@ -26,7 +26,10 @@ type OptionUnit = {
   page: number
   timesTakeable?: number
   followers: BodyItem[]
-  /** "Weapons of war: choose up to 3": the ◇ lines that follow are its own options. */
+  /**
+   * Lines that belong to this option as its own boxes: the ◇ weapons after "Weapons of war: choose up to 3",
+   * or unnamed boxes after a named move (the Would-be Hero's "Potential for Greatness").
+   */
   subOptions: { html: string; line: number }[]
 }
 type Unit =
@@ -39,6 +42,65 @@ type Unit =
 type Section = { heading: string; line: number; units: Unit[] }
 
 const itemKinds: Record<string, BodyItem['kind']> = { P: 'paragraph', B: 'bullet', Q: 'question', E: 'stat-line' }
+
+/** How many to pick, as the text says it. */
+type Pick = {
+  low: number
+  high: number
+  /** "choose 1 on each line": several short lines, flattened by the extraction. */
+  eachLine?: boolean
+  /** "choose 1 per tale": a pattern to combine, kept as a simple list. */
+  perTale?: boolean
+  /** "answer at least 3 of the following": no upper limit. */
+  atLeast?: boolean
+  /** The instruction stands in brackets and can be cut out of the label. */
+  inBrackets: boolean
+}
+
+/** Reads "(pick 2)", "(choose 2-3)", "(choose 1 or 2)", "(choose 1, maybe 2)", "Choose 1 on each line", "answer at least 3". */
+export function readPick(plain: string): Pick | undefined {
+  const bracket = /\((?:pick|choose) (\d+)(?:\s*(?:-|–| or |, maybe )\s*(\d+))?( on each line| per tale)?\)/i.exec(plain)
+  if (bracket) {
+    const low = Number(bracket[1])
+    return {
+      low,
+      high: bracket[2] ? Number(bracket[2]) : low,
+      eachLine: /each line/i.test(bracket[3] ?? '') || undefined,
+      perTale: /per tale/i.test(bracket[3] ?? '') || undefined,
+      inBrackets: true,
+    }
+  }
+  const eachLine = /\bchoose (\d+) on each line\b/i.exec(plain)
+  if (eachLine) return { low: Number(eachLine[1]), high: Number(eachLine[1]), eachLine: true, inBrackets: false }
+  const atLeast = /\banswer at least (\d+)\b/i.exec(plain)
+  if (atLeast) return { low: Number(atLeast[1]), high: Number(atLeast[1]), atLeast: true, inBrackets: false }
+  return undefined
+}
+
+const isNamed = (html: string) => /^(◇\s*)?<b>/.test(html)
+
+/**
+ * Splits lines the extraction glued together:
+ * - a bullet that runs on into the next rule ("… impersonate them When <b><i>your deception …");
+ * - the spots listed in the hand corrections (splitLinesBefore).
+ */
+function splitGluedLines(markers: Marker[], splitBefore: string[]): Marker[] {
+  const result: Marker[] = []
+  for (const m of markers) {
+    const html = m.args[0] ?? ''
+    let at = -1
+    if (m.tag === 'B') at = html.search(/\s(When|If) <b><i>/) + 1 || -1
+    for (const text of splitBefore) {
+      const found = html.indexOf(text)
+      if (found > 0) at = found
+    }
+    if (at > 0) {
+      result.push({ ...m, args: [html.slice(0, at).trim(), ...m.args.slice(1)] })
+      result.push({ tag: 'P', args: [html.slice(at).trim()], line: m.line })
+    } else result.push(m)
+  }
+  return result
+}
 
 /** Groups the markers into sections (by H2 heading) and units (options, text lines, steps, …). */
 function readSections(markers: Marker[]): { intro: BodyItem[]; sections: Section[]; firstPage?: number } {
@@ -69,10 +131,13 @@ function readSections(markers: Marker[]): { intro: BodyItem[]; sections: Section
       case 'C':
       case 'CX':
       case 'C2':
+      case 'CX2':
         if (!section) break
         if (step) {
           step.questions.push({ kind: 'question', html, line: m.line })
         } else if (option && /choose up to \d+/i.test(option.html) && html.startsWith('◇')) {
+          option.subOptions.push({ html, line: m.line })
+        } else if (option && isNamed(option.html) && !isNamed(html) && !html.startsWith('◇')) {
           option.subOptions.push({ html, line: m.line })
         } else {
           option = { kind: 'option', tag: m.tag, html, line: m.line, page, followers: [], subOptions: [] }
@@ -86,12 +151,16 @@ function readSections(markers: Marker[]): { intro: BodyItem[]; sections: Section
       case 'Q':
       case 'E': {
         const item: BodyItem = { kind: itemKinds[m.tag], html, line: m.line }
-        // A line like "But folks are less keen to discuss… (pick 1 or 2)" starts a new group, it doesn't belong to the option before.
-        if (/\(pick \d+/i.test(plainText(html))) option = undefined
+        // A line that starts a new group ("… (pick 1 or 2)") doesn't belong to the option before,
+        // and neither does text after unnamed options (lists like the history or appearance).
+        if (readPick(plainText(html)) || (option && !isNamed(option.html))) option = undefined
         if (!section) intro.push(item)
         else if (step) step.questions.push(item)
-        else if (option) option.followers.push(item)
-        else section.units.push({ kind: 'item', item })
+        else if (option && option.subOptions.length === 0) option.followers.push(item)
+        else {
+          option = undefined
+          section.units.push({ kind: 'item', item })
+        }
         break
       }
       case 'WRITE':
@@ -118,12 +187,14 @@ function readSections(markers: Marker[]): { intro: BodyItem[]; sections: Section
 }
 
 /** "<b>SHERIFF</b> You keep order…" → name "Sheriff" and the rest. Without a bold name, the whole line is the name. */
-function splitName(html: string): { name: string; rest: string; marks: number } {
+function splitName(html: string): { name: string; rest: string; marks: number; marksText: string } {
   const match = /^(◇*\s*)<b>(.*?)<\/b>(.*)$/.exec(html)
-  if (!match) return { name: plainText(html), rest: '', marks: 0 }
+  if (!match) return { name: plainText(html), rest: '', marks: 0, marksText: '' }
   let rest = match[3]
-  const marks = /^\s*(◇+)/.exec(rest)?.[1].length ?? 0
-  if (marks > 0) rest = rest.replace(/^\s*◇+/, '')
+  // Own marks after the name: "◇◇◇◇◇", or "◇◇ | ◇".
+  const marksText = /^\s*([◇|\s]*◇)/.exec(rest)?.[1].trim() ?? ''
+  const marks = (marksText.match(/◇/g) ?? []).length
+  if (marks > 0) rest = rest.replace(/^\s*[◇|\s]*◇/, '')
   const raw = plainText(match[2])
   let name = raw === raw.toUpperCase() ? titleCase(raw) : raw
   // "<b>The Steplands</b> (Hillfolk): …" → the bracket belongs to the name.
@@ -132,7 +203,7 @@ function splitName(html: string): { name: string; rest: string; marks: number } 
     name = `${name} ${plainText(bracket[1])}`
     rest = bracket[2]
   }
-  return { name, rest: trimLeadingSeparator(rest), marks }
+  return { name, rest: trimLeadingSeparator(rest), marks, marksText }
 }
 
 /** A gear line like "<b>Mace</b> or <b>flail</b>, iron (<i>close</i>, …)": the name is everything before the first comma or bracket. */
@@ -144,7 +215,8 @@ function splitGearName(html: string): { name: string; rest: string } {
 
 /** "Background (Choose 1)" → label "Background", pick 1. */
 function readHeading(heading: string): { label: string; pick?: number } {
-  const match = /^(.*?)\s*\((?:choose|pick) (\d+)\)$/i.exec(heading)
+  // Also "Background Choose 1." and "Special possessions (Pick 2, in addition to your sacred pouch)".
+  const match = /^(.*?)\s*\(?(?:choose|pick) (\d+)(?:,[^)]*)?\)?\.?$/i.exec(heading)
   return match ? { label: match[1], pick: Number(match[2]) } : { label: heading }
 }
 
@@ -162,7 +234,7 @@ export function convertPlaybook(text: string, file: string, corrections: Playboo
   const flags = new FlagList(file)
   const playbookSlug = slug(source.title)
   const playbookId = `playbook/${playbookSlug}`
-  const { intro, sections, firstPage } = readSections(source.markers)
+  const { intro, sections, firstPage } = readSections(splitGluedLines(source.markers, corrections.splitLinesBefore ?? []))
 
   const blocks: Block[] = []
   const usedIds = new Set<string>()
@@ -180,6 +252,9 @@ export function convertPlaybook(text: string, file: string, corrections: Playboo
     style: textStyles[item.kind],
     text: english(item.html),
   })
+  /** Unnamed boxes that belong to an option or move, e.g. "Increase your max HP by 4 (at level ___)". */
+  const boxes = (subOptions: OptionUnit['subOptions'], prefix: string): CheckboxBlock[] =>
+    subOptions.map((sub, index) => ({ id: uniqueId(`${prefix}box-${index + 1}`), type: 'checkbox', label: english(sub.html) }))
 
   for (const item of intro) blocks.push(textBlock(item))
 
@@ -224,10 +299,12 @@ export function convertPlaybook(text: string, file: string, corrections: Playboo
       }
       details.push(subChoice)
       flags.add(`"${name}": the ◇ in front of each option is kept out of the label; what it means for gear (uses or load) is decided in phase 5.`, unit.line, playbookId)
+    } else if (unit.subOptions.length > 0) {
+      details.push(...boxes(unit.subOptions, prefix))
     }
 
     const last = items.at(-1)
-    if (last && plainText(last.html).endsWith(':') && !(nested && unit.subOptions.length > 0)) {
+    if (last && plainText(last.html).endsWith(':') && unit.subOptions.length === 0) {
       flags.add(`"${name}" ends with ":" but nothing follows; probably a line to write on (add a fill-in?).`, last.line, playbookId)
     }
     if (details.length > 0) option.details = details
@@ -242,19 +319,24 @@ export function convertPlaybook(text: string, file: string, corrections: Playboo
 
     // ---- Moves: each option becomes its own entry ----
     if (sectionSlug === 'moves') {
+      let flagged = false
       for (const unit of section.units) {
         if (unit.kind === 'item') {
           blocks.push(textBlock(unit.item))
-          flags.add('Starting moves: check that the ticked moves and the "either … or" choice match this text (only ticks are structured).', unit.item.line, playbookId)
+          if (!flagged) flags.add('Starting moves: check that the ticked moves and any "either … or" choice match this text (only ticks are structured).', unit.item.line, playbookId)
+          flagged = true
         } else if (unit.kind !== 'option') {
           flags.add(`Unexpected ${unit.kind} in the moves section.`, unit.line, playbookId)
         }
       }
       for (const unit of section.units) {
         if (unit.kind !== 'option') continue
-        const { name, rest, marks } = splitName(unit.html)
+        const split = splitName(unit.html)
+        // A "*" after the name marks the Would-be Hero's moves that cross off "Would-be".
+        const asterisk = split.name.endsWith('*')
+        const name = split.name.replace(/\*$/, '')
         const id = `move/${playbookSlug}/${slug(name)}`
-        const items: BodyItem[] = [...(rest ? [{ kind: 'paragraph' as const, html: rest, line: unit.line }] : []), ...unit.followers]
+        const items: BodyItem[] = [...(split.rest ? [{ kind: 'paragraph' as const, html: split.rest, line: unit.line }] : []), ...unit.followers]
 
         // "(Requires …)" stands on its own line or in front of the text.
         let requirement: { text: string; line: number } | undefined
@@ -268,59 +350,44 @@ export function convertPlaybook(text: string, file: string, corrections: Playboo
         }
 
         const checkbox: CheckboxBlock = { id: 'taken', type: 'checkbox', label: english(name) }
-        if (unit.tag === 'CX') checkbox.startsChecked = true
+        if (unit.tag.startsWith('CX')) checkbox.startsChecked = true
         if (unit.timesTakeable) checkbox.timesTakeable = unit.timesTakeable
+        usedIds.clear()
         const moveBlocks: Block[] = [checkbox]
         if (requirement) {
           moveBlocks.push({ id: 'requirement', type: 'text', style: 'requirement', text: english(`(Requires ${requirement.text})`) })
         }
         moveBlocks.push(...convertMoveBody(items))
-        if (marks > 0) moveBlocks.push({ id: 'marks', type: 'track', label: english(name), style: 'boxes', maximum: marks })
+        moveBlocks.push(...boxes(unit.subOptions, ''))
+        if (split.marks > 0) {
+          moveBlocks.push({ id: 'marks', type: 'track', label: english(name), style: 'boxes', maximum: split.marks })
+          if (split.marksText.includes('|')) flags.add(`"${name}" has marks printed as "${split.marksText}"; kept as one row of ${split.marks}.`, unit.line, id)
+        }
 
         const entry: Entry = {
           id,
           kind: 'move',
           source: { type: 'book', book: 'I', page: unit.page || undefined },
           name: english(name),
-          tags: ['playbook-move', playbookSlug],
+          tags: ['playbook-move', playbookSlug, ...(asterisk ? ['asterisk'] : [])],
           blocks: moveBlocks,
           links: [playbookId],
         }
         moveEntries.push(entry)
         if (requirement) pendingRequirements.push({ entry, checkbox, text: requirement.text, line: requirement.line })
       }
+      // Move blocks were numbered on their own; restore the playbook's ids.
+      usedIds.clear()
+      allBlockIds(blocks).forEach((id) => usedIds.add(id))
       blocks.push({ id: uniqueId('moves'), type: 'entry-list', label: english('Moves'), entryIds: moveEntries.map((e) => e.id) })
       continue
     }
 
-    // ---- Sections printed as several lines of options ("choose 1 on each line") ----
-    const groups = corrections.optionGroups?.[sectionSlug]
-    if (groups) {
-      const options = section.units.filter((u): u is OptionUnit => u.kind === 'option')
-      for (const unit of section.units) if (unit.kind === 'item') blocks.push(textBlock(unit.item))
-      const total = groups.reduce((a, b) => a + b, 0)
-      if (total !== options.length) {
-        flags.add(`Hand correction expects ${total} options in "${label}", the source has ${options.length}.`, section.line, playbookId)
-      }
-      let start = 0
-      groups.forEach((size, index) => {
-        const choiceId = uniqueId(`${baseId}-${index + 1}`)
-        const taken = new Set<string>()
-        blocks.push({
-          id: choiceId,
-          type: 'choice',
-          label: english(label),
-          pick: 1,
-          options: options.slice(start, start + size).map((unit) => convertOption(unit, choiceId, taken)),
-        })
-        start += size
-      })
-      continue
-    }
-
     // ---- Everything else: choices, text, steps, fill-ins, stats ----
-    let choice: (ChoiceBlock & { taken: Set<string> }) | undefined
+    type OpenChoice = ChoiceBlock & { taken: Set<string>; eachLine?: boolean; atLeast?: boolean; units: OptionUnit[] }
+    let choice: OpenChoice | undefined
     let groupCount = 0
+    const groupTotal = section.units.filter((u) => u.kind === 'item' && readPick(plainText(u.item.html))).length
     const preamblePick = (): number | undefined => {
       for (const unit of section.units) {
         if (unit.kind === 'item') {
@@ -331,28 +398,47 @@ export function convertPlaybook(text: string, file: string, corrections: Playboo
       return undefined
     }
     const closeChoice = () => {
-      if (choice) {
-        const { taken: _taken, ...block } = choice
-        blocks.push(block)
-      }
+      if (!choice) return
+      const { taken: _taken, eachLine, atLeast, units, ...block } = choice
       choice = undefined
+      if (atLeast) block.pick = block.options.length
+      const groups = eachLine ? corrections.optionGroups?.[sectionSlug] : undefined
+      if (eachLine && !groups) {
+        flags.add(`"${block.label.en}" says "on each line" but the line breaks are lost; no hand correction yet, kept as one list.`, section.line, playbookId)
+      }
+      if (groups) {
+        const total = groups.reduce((a, b) => a + b, 0)
+        if (total !== units.length) flags.add(`Hand correction expects ${total} options in "${block.label.en}", the source has ${units.length}.`, section.line, playbookId)
+        flags.add(`"${block.label.en}": lines grouped by meaning as ${groups.join(' / ')} options (the source lost the line breaks); check against the book.`, section.line, playbookId)
+        let start = 0
+        groups.forEach((size, index) => {
+          const id = uniqueId(`${block.id}-${index + 1}`)
+          const taken = new Set<string>()
+          blocks.push({ ...block, id, options: units.slice(start, start + size).map((unit) => convertOption(unit, id, taken)) })
+          start += size
+        })
+        return
+      }
+      blocks.push(block)
     }
-    const openChoice = (choiceLabel: string, pick: number, minimumPick?: number) => {
+    const openChoice = (choiceLabel: string, pick: Pick | { low: number; high: number }) => {
       closeChoice()
       groupCount++
-      const wanted = groupCount === 1 && !hasManyGroups(section) ? baseId : `${baseId}-${groupCount}`
-      choice = { id: uniqueId(wanted), type: 'choice', label: english(choiceLabel), pick, options: [], taken: new Set() }
-      if (minimumPick !== undefined) choice.minimumPick = minimumPick
+      const wanted = groupCount === 1 && groupTotal <= 1 ? baseId : `${baseId}-${groupCount}`
+      choice = { id: uniqueId(wanted), type: 'choice', label: english(choiceLabel), pick: pick.high, options: [], taken: new Set(), units: [] }
+      if (pick.low !== pick.high || ('atLeast' in pick && pick.atLeast)) choice.minimumPick = pick.low
+      if ('eachLine' in pick && pick.eachLine) choice.eachLine = true
+      if ('atLeast' in pick && pick.atLeast) choice.atLeast = true
     }
 
     for (const unit of section.units) {
       switch (unit.kind) {
         case 'item': {
           const plain = plainText(unit.item.html)
-          const pickMatch = /\(pick (\d+)(?: or (\d+))?\)/i.exec(plain)
-          if (pickMatch) {
+          const pick = readPick(plain)
+          if (pick?.inBrackets) {
             // A new group, e.g. "But folks are less keen to discuss… (pick 1 or 2)".
-            let groupLabel = unit.item.html.replace(/\s*\(pick [^)]*\)\s*/i, ' ').trim()
+            let groupLabel = unit.item.html.replace(/\s*\((?:pick|choose) [^)]*\)\s*/i, ' ').trim()
             if (!groupLabel) {
               // The pick stands on its own line: the line before is the group's label.
               closeChoice()
@@ -360,11 +446,15 @@ export function convertPlaybook(text: string, file: string, corrections: Playboo
               if (previous?.type === 'text' && previous.style === 'paragraph') {
                 blocks.pop()
                 groupLabel = previous.text.en
-              }
+              } else groupLabel = label
             }
-            const low = Number(pickMatch[1])
-            const high = pickMatch[2] ? Number(pickMatch[2]) : low
-            openChoice(groupLabel, high, high !== low ? low : undefined)
+            if (pick.perTale) flags.add(`"${plainText(groupLabel)}" (choose … per tale) is a pattern to combine; kept as a simple list.`, unit.item.line, playbookId)
+            openChoice(groupLabel, pick)
+          } else if (pick) {
+            // "Choose 1 on each line, or make something up:" / "Answer at least 3 of the following questions": the text stays.
+            closeChoice()
+            blocks.push(textBlock(unit.item))
+            openChoice(label, pick)
           } else {
             closeChoice()
             blocks.push(textBlock(unit.item))
@@ -375,9 +465,12 @@ export function convertPlaybook(text: string, file: string, corrections: Playboo
           if (!choice) {
             const pick = headingPick ?? preamblePick()
             if (pick === undefined) flags.add(`No "pick N" found for "${label}"; assumed pick 1.`, unit.line, playbookId)
-            openChoice(label, pick ?? 1)
+            openChoice(label, { low: pick ?? 1, high: pick ?? 1 })
           }
-          choice!.options.push(convertOption(unit, choice!.id, choice!.taken))
+          const open = choice!
+          open.units.push(unit)
+          if (!open.eachLine || !corrections.optionGroups?.[sectionSlug]) open.options.push(convertOption(unit, open.id, open.taken))
+          else open.options.push({ id: '', label: english('') }) // converted when the lines are split
           break
         }
         case 'write':
@@ -398,27 +491,7 @@ export function convertPlaybook(text: string, file: string, corrections: Playboo
     closeChoice()
   }
 
-  // Resolve "(Requires …)" now that all moves are known.
-  const moveIdsByName = new Map(moveEntries.map((e) => [slug(e.name.en), e.id]))
-  const statNames: Record<string, StatKey> = {
-    strength: 'STR', dexterity: 'DEX', intelligence: 'INT', wisdom: 'WIS', constitution: 'CON', charisma: 'CHA',
-  }
-  for (const { entry, checkbox, text, line } of pendingRequirements) {
-    const rule: CheckboxRule = {}
-    for (const part of text.split(/,\s*|\s+and\s+/)) {
-      const level = /^level (\d+)\+$/i.exec(part)
-      const stat = /^(\w+) \+(\d+) or higher$/i.exec(part)
-      if (level) rule.minimumLevel = Number(level[1])
-      else if (slug(part) === playbookSlug) rule.requiresPlaybook = playbookId
-      else if (stat && statNames[stat[1].toLowerCase()]) rule.requiresStat = { stat: statNames[stat[1].toLowerCase()], minimum: Number(stat[2]) }
-      else if (moveIdsByName.has(slug(part))) {
-        const id = moveIdsByName.get(slug(part))!
-        ;(rule.requires ??= []).push(id)
-        if (!entry.links.includes(id)) entry.links.push(id)
-      } else flags.add(`Could not read the requirement "${part}".`, line, entry.id)
-    }
-    checkbox.rule = rule
-  }
+  resolveRequirements(pendingRequirements, moveEntries, playbookSlug, playbookId, flags)
 
   const playbook: Entry = {
     id: playbookId,
@@ -432,9 +505,53 @@ export function convertPlaybook(text: string, file: string, corrections: Playboo
   return { entries: [playbook, ...moveEntries], flags: flags.flags }
 }
 
-/** True if a section holds several "(pick …)" groups, so their ids get numbers. */
-function hasManyGroups(section: Section): boolean {
-  return section.units.filter((u) => u.kind === 'item' && /\(pick \d+/i.test(plainText(u.item.html))).length > 1
+function allBlockIds(blocks: Block[]): string[] {
+  return blocks.flatMap((b) => [b.id, ...(b.type === 'choice' ? b.options.flatMap((o) => allBlockIds(o.details ?? [])) : [])])
+}
+
+const statNames: Record<string, StatKey> = {
+  strength: 'STR', dexterity: 'DEX', intelligence: 'INT', wisdom: 'WIS', constitution: 'CON', charisma: 'CHA',
+}
+
+/**
+ * Reads "(Requires …)": "level 6+", "the Heavy" (the playbook), "Strength +2 or higher", a move name,
+ * "Wild Speech or Spirit Tongue" (one of them), "replaces Bulwark". Anything else stays text only (flagged).
+ */
+function resolveRequirements(
+  pending: { entry: Entry; checkbox: CheckboxBlock; text: string; line: number }[],
+  moves: Entry[],
+  playbookSlug: string,
+  playbookId: string,
+  flags: FlagList,
+): void {
+  const moveIdsByName = new Map(moves.map((e) => [slug(e.name.en), e.id]))
+  for (const { entry, checkbox, text, line } of pending) {
+    const rule: CheckboxRule = {}
+    const link = (id: string) => {
+      if (!entry.links.includes(id)) entry.links.push(id)
+    }
+    for (const part of text.split(/;\s*|,\s*(?:and\s+)?|\s+and\s+/)) {
+      const level = /^level (\d+)\+$/i.exec(part)
+      const stat = /^(\w+) \+(\d+) or higher$/i.exec(part)
+      const replaces = /^replaces (.+)$/i.exec(part)
+      const alternatives = part.split(/\s+or\s+/)
+      if (level) rule.minimumLevel = Number(level[1])
+      else if (slug(part) === playbookSlug) rule.requiresPlaybook = playbookId
+      else if (stat && statNames[stat[1].toLowerCase()]) rule.requiresStat = { stat: statNames[stat[1].toLowerCase()], minimum: Number(stat[2]) }
+      else if (replaces && moveIdsByName.has(slug(replaces[1]))) {
+        rule.replaces = moveIdsByName.get(slug(replaces[1]))!
+        link(rule.replaces)
+      } else if (moveIdsByName.has(slug(part))) {
+        const id = moveIdsByName.get(slug(part))!
+        ;(rule.requires ??= []).push(id)
+        link(id)
+      } else if (alternatives.length > 1 && alternatives.every((a) => moveIdsByName.has(slug(a)))) {
+        rule.requiresOneOf = alternatives.map((a) => moveIdsByName.get(slug(a))!)
+        rule.requiresOneOf.forEach(link)
+      } else flags.add(`The requirement "${part}" is kept as text only (not checked).`, line, entry.id)
+    }
+    checkbox.rule = rule
+  }
 }
 
 /** The STATS line: a JSON object with the stat setup, damage die, HP and the tracks printed next to it. */
