@@ -467,7 +467,7 @@ export function convertPlaybook(text: string, file: string, corrections: Playboo
       if (groups) {
         const total = groups.reduce((a, b) => a + b, 0)
         if (total !== units.length) flags.add(`Hand correction expects ${total} options in "${block.label.en}", the source has ${units.length}.`, section.line, playbookId)
-        flags.add(`"${block.label.en}": lines grouped by meaning as ${groups.join(' / ')} options (the source lost the line breaks); check against the book.`, section.line, playbookId)
+        if (!corrections.optionGroupsChecked?.includes(sectionSlug)) flags.add(`"${block.label.en}": lines grouped by meaning as ${groups.join(' / ')} options (the source lost the line breaks); check against the book.`, section.line, playbookId)
         let start = 0
         groups.forEach((size, index) => {
           const id = uniqueId(`${block.id}-${index + 1}`)

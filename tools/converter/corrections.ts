@@ -25,6 +25,8 @@ export type PlaybookCorrections = {
    * flattened into one list: how many options each line has.
    */
   optionGroups?: Record<string, number[]>
+  /** Sections whose option groups were checked against the book (no more flag). */
+  optionGroupsChecked?: string[]
   /** Lines the extraction glued together: the line is split right before this text. */
   splitLinesBefore?: string[]
   /** Lines the extraction broke in two: a line ending with this text gets the next line joined on. */
@@ -34,28 +36,31 @@ export type PlaybookCorrections = {
 /**
  * Per playbook, by its id-friendly name.
  * Appearance lines are grouped by meaning (age / voice / body / clothing or manner): the source lost
- * the line breaks. Each grouping is flagged on the preview page until checked against the book.
+ * the line breaks. Each grouping is flagged on the preview page until checked against the book
+ * (optionGroupsChecked; all nine confirmed by the user against the book on 2026-12-05).
  */
 export const playbookCorrections: Record<string, PlaybookCorrections> = {
   // Sacred pouch: origin / material / decoration.
-  'the-blessed': { optionGroups: { appearance: [3, 3, 5, 3], 'sacred-pouch': [3, 5, 4] } },
-  'the-fox': { optionGroups: { appearance: [3, 3, 4, 3] } },
-  'the-heavy': { optionGroups: { appearance: [3, 3, 4, 3] } },
+  'the-blessed': { optionGroups: { appearance: [3, 3, 5, 3], 'sacred-pouch': [3, 5, 4] }, optionGroupsChecked: ['appearance', 'sacred-pouch'] },
+  'the-fox': { optionGroups: { appearance: [3, 3, 4, 3] }, optionGroupsChecked: ['appearance'] },
+  'the-heavy': { optionGroups: { appearance: [3, 3, 4, 3] }, optionGroupsChecked: ['appearance'] },
   'the-judge': {
     optionGroups: { appearance: [3, 3, 4, 3] },
+    optionGroupsChecked: ['appearance'],
     splitLinesBefore: ['Of her true disciples'],
     joinLinesEndingWith: ['<b>Makerglass shield</b>, etched with'],
   },
-  'the-lightbearer': { optionGroups: { appearance: [3, 3, 5, 3] } },
-  'the-marshal': { optionGroups: { appearance: [3, 3, 3, 3] } },
-  // Least certain: "shaggy" could belong to the body line or the grooming line.
+  'the-lightbearer': { optionGroups: { appearance: [3, 3, 5, 3] }, optionGroupsChecked: ['appearance'] },
+  'the-marshal': { optionGroups: { appearance: [3, 3, 3, 3] }, optionGroupsChecked: ['appearance'] },
   'the-ranger': {
     optionGroups: { appearance: [3, 3, 3, 3] },
+    optionGroupsChecked: ['appearance'],
     splitLinesBefore: ['Then, answer at least 3'],
   },
-  'the-seeker': { optionGroups: { appearance: [3, 3, 3, 4] } },
+  'the-seeker': { optionGroups: { appearance: [3, 3, 3, 4] }, optionGroupsChecked: ['appearance'] },
   'the-would-be-hero': {
     optionGroups: { appearance: [3, 3, 5, 3] },
+    optionGroupsChecked: ['appearance'],
     splitLinesBefore: ['What makes you burn', 'You always have the option of Burning Brightly'],
   },
 }
