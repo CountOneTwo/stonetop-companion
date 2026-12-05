@@ -30,7 +30,7 @@ On a phone, a character is split into **tabs** along the bottom of the screen (l
 | Tab | What's on it |
 |---|---|
 | **Playbook** (decided 2026-12-05) | The playbook **as it's designed in the book**: the whole sheet in its original order, with its inserts in their original form below it. Fully clickable; it's the same data as the other tabs, just laid out like the paper version. |
-| **Sheet** | Name and playbook at the top; **stats in pairs with their debilities** (tap a stat to roll); "Next roll" switch; **HP, armor, XP, level**; **damage die** (tap to roll); **equipped weapons with tags**; load level. Everything you look at during play. |
+| **Sheet** | Name and playbook at the top; **stats in pairs with their debilities** (tap a stat to roll); "Next roll" switch; **HP, armor, level**; **XP as a row of boxes toward the next level** (+1 button; "Mark XP" on a miss ticks it; a Level up button appears when full); a **Holding** box for hold and move counters (`MOVES.md` 4); **damage die** (tap to roll); **equipped weapons with tags**; load level. Everything you look at during play. |
 | **Moves** | **Every move a player can make** (decided 2026-12-05): basic, special, your playbook's, your inserts'. A row of **checkboxes on top** shows/hides each category (remembered per character). Taken playbook moves first, untaken greyed out. Roll buttons. |
 | **Gear** | Inventory with use boxes and the load total; **+ Add** opens the gear picker (`GEAR.md`). Arcana appear here too. |
 | **Story** | What doesn't change often: background, origin, look, drive, the playbook's other fill-ins. Inserts' non-move parts (e.g. an animal companion's details) appear here as their own sections. Plus the player's **session notes** (A2c). |

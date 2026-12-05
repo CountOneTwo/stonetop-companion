@@ -30,7 +30,8 @@ Why this matters:
 | `results` | The 10+ / 7–9 / 6- outcomes | Defy Danger's results |
 | `checkbox` | One box that can be ticked (with optional rule: requires, pick N) | A playbook move, a background option |
 | `choice` | Pick N from a list | "Special possessions (pick 2)" |
-| `track` | A number or a row of boxes | HP, XP, uses ◇◇◇, an arcanum's charge |
+| `track` | A number or a row of boxes | HP, XP, uses ◇◇◇, an arcanum's charge, a move's own marks (Unstoppable ◇◇◇◇◇) |
+| `hold` | A counter a move gives you to spend later: its name, how much each result gives, what it can be spent on, when it's lost | Defend: 10+ hold 3 Readiness (4 with a shield), 7–9 hold 1; spend 1-for-1; lost when you go on the offense |
 | `fill-in` | A text field | Name, look, notes |
 | `stats` | A stat block | Playbook stats, monster HP/armor/damage |
 

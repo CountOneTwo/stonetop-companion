@@ -26,4 +26,10 @@ The reference is grouped into **categories**, so it's clear *why* a move is avai
 - A move that is rolled has a **Roll** button. Tapping it rolls with the move's stat, using the character currently open. If the move allows several stats, the app asks which one.
 - The result shows the dice **and that move's text for the band you got**, so nobody has to look it up.
 - Advantage/disadvantage and debilities work as in `DICE.md` 2.
+
+## 4. Hold and move counters (decided 2026-12-05)
+Some moves give you something to spend later ("hold 3 Readiness") or have their own marks (Unstoppable ◇◇◇◇◇).
+- **Hold**: rolling such a move fills in the hold by the result (e.g. Defend: 10+ → 3, or 4 with a shield; 7–9 → 1). A counter appears **on the move card** and in a **"Holding" box on the Sheet tab**, so it's visible while doing other things. **Spend 1** takes one away (the move's spend options are listed next to it); **✕** drops all of it (e.g. when you go on the offense). The hold can also be set by hand.
+- **Move marks**: a move's own boxes are a normal track on the move card and also show in the Holding box while any are marked.
+- Which moves have hold, how much and what it's spent on is **data** from the content (`DATA_MODEL.md` 2, block `hold`).
 - Rolling a bare stat (`DICE.md` 1) still works too.

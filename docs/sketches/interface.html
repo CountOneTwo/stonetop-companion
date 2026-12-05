@@ -81,6 +81,16 @@
   .pair.on { border-color: var(--warn); background: #fdf3ea; }
   .pair.on .stat { background: transparent; }
   .pair.on .stat span, .pair.on .deb { color: var(--warn); }
+  .xphead, .holdrow { display: flex; align-items: center; gap: 6px; font-size: 12px; }
+  .xphead .muted { flex: 1; font-size: 11px; }
+  .holdrow { margin-top: 4px; }
+  .holdrow .muted { font-size: 11px; flex: 1; }
+  .xpboxes { display: flex; gap: 3px; margin-top: 6px; }
+  .xpboxes i, .pips i { display: inline-block; width: 14px; height: 14px; border: 1.5px solid var(--ink); border-radius: 3px; background: var(--card); }
+  .pips { display: inline-flex; gap: 2px; }
+  .pips i { width: 11px; height: 11px; border-radius: 50%; }
+  .xpboxes i.x, .pips i.x { background: var(--ink); box-shadow: inset 0 0 0 2px var(--card); }
+  .holdrow .btn { padding: 2px 6px; font-size: 11px; }
   .nextroll { display: flex; align-items: center; gap: 8px; font-size: 11px; color: var(--muted); }
   .nextroll .advswitch { flex: 1; }
   .tracks { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; text-align: center; }
@@ -202,11 +212,16 @@
             <div class="pair"><div class="two"><div class="stat"><b>+1</b><span>CON</span></div><div class="stat"><b>0</b><span>CHA</span></div></div><div class="deb"><span class="cb"></span>miserable</div></div>
           </div>
           <div class="nextroll"><span>Next roll</span><div class="advswitch"><div>Disadv.</div><div class="on">Normal</div><div>Advantage</div></div></div>
-          <div class="tracks">
+          <div class="tracks" style="grid-template-columns: repeat(3, 1fr);">
             <div class="box"><b>14<span style="font-size:11px">/20</span></b><span>HP</span></div>
             <div class="box"><b>1</b><span>Armor</span></div>
-            <div class="box"><b>4</b><span>XP</span></div>
             <div class="box"><b>3</b><span>Level</span></div>
+          </div>
+          <div class="box xp"><div class="xphead"><b>XP</b><span class="muted">4 of 10 to level 4</span><span class="btn">+1</span></div>
+            <div class="xpboxes"><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+          <div class="box holding"><h4>Holding</h4>
+            <div class="holdrow"><b>Readiness</b> <span class="muted">from Defend</span><span class="pips"><i class="x"></i><i class="x"></i><i></i></span><span class="btn">Spend 1</span><span class="btn">✕</span></div>
+            <div class="holdrow"><b>Unstoppable</b> <span class="muted">marks</span><span class="pips"><i class="x"></i><i></i><i></i><i></i><i></i></span></div>
           </div>
           <div class="box"><h4>Damage &amp; weapons</h4>
             <span class="btn">🎲 d10 damage</span>
@@ -218,7 +233,7 @@
         <div class="tabs"><div><b>📖</b>Playbook</div><div class="on"><b>◉</b>Sheet</div><div><b>⚔</b>Moves</div><div><b>🎒</b>Gear</div><div><b>✎</b>Story</div></div>
       </div>
       <div class="label">Sheet tab</div>
-      <div class="notes"><div class="annot">Each debility sits under the two stats it affects (weakened → STR/DEX, dazed → INT/WIS, miserable → CON/CHA). Dazed is ticked, so INT and WIS rolls get disadvantage automatically.</div><div class="annot">"Next roll" switch: for situational advantage/disadvantage the GM calls (Aid, Interfere, …). Applies to whatever you roll next, then resets. If both apply, they cancel out, as in the rules.</div></div>
+      <div class="notes"><div class="annot">Each debility sits under the two stats it affects (weakened → STR/DEX, dazed → INT/WIS, miserable → CON/CHA). Dazed is ticked, so INT and WIS rolls get disadvantage automatically.</div><div class="annot">"Next roll" switch: for situational advantage/disadvantage the GM calls (Aid, Interfere, …). Applies to whatever you roll next, then resets. If both apply, they cancel out, as in the rules.</div><div class="annot">XP as a row of boxes toward the next level (the number needed comes from the book's level-up rule; "10" is a placeholder). "Mark XP" on a miss ticks a box here; when it's full, a Level up button appears.</div><div class="annot">"Holding": counters that moves give you (e.g. Defend → Readiness). Rolling the move fills it in by the result; spend 1 at a time; ✕ drops it all. Also shown on the move itself.</div></div>
     </div>
 
     <!-- Roll result -->
