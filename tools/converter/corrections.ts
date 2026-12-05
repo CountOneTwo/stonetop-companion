@@ -113,6 +113,10 @@ export type PlaybookCorrections = {
   joinLinesEndingWith?: string[]
   /** Lists printed as a pattern the player fills in again and again ("choose 1 per tale"). */
   repeats?: RepeatCorrection[]
+  /** Option lines the extraction glued together (inserts): the line as printed → the options it holds. */
+  splitOptionLines?: Record<string, string[]>
+  /** splitOptionLines checked against the book (no more flag). */
+  splitOptionLinesChecked?: boolean
 }
 
 /**
@@ -182,6 +186,8 @@ export const playbookCorrections: Record<string, PlaybookCorrections> = {
       },
     ],
   },
+  // Strange Appetites: three options on the last line (guessed from the words; to check against the book).
+  revenant: { splitOptionLines: { 'bone & marrow rotting meat eyes': ['bone & marrow', 'rotting meat', 'eyes'] } },
   'the-heavy': { optionGroups: { appearance: [3, 3, 4, 3] }, optionGroupsChecked: ['appearance'] },
   'the-judge': {
     optionGroups: { appearance: [3, 3, 4, 3] },

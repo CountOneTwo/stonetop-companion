@@ -337,7 +337,7 @@ describe('special, expedition, homefront and follower moves', () => {
     expect(entries('expedition-moves')).toHaveLength(10)
     expect(entries('homefront-moves')).toHaveLength(10)
     expect(entries('follower-moves')).toHaveLength(2)
-    expect(flags).toEqual([])
+    expect(flags.filter((f) => !f.entryId?.startsWith('insert/'))).toEqual([])
   })
 
   it('reads steading rolls and "+STAT"', () => {
@@ -363,6 +363,40 @@ describe('special, expedition, homefront and follower moves', () => {
     expect(text.at(-1)).toMatch(/^6\) Review your Instinct and Appearance/)
     expect(text.join(' ')).toContain('3) Choose a new move from your class playbook')
     expect(block(entry(all, 'move/return-triumphant'), 'text').text.en).toContain('increase Fortunes by 1.')
+  })
+})
+
+describe('inserts', () => {
+  const { outputs } = convertAll(readSourceFile)
+  const entries = (name: string): Entry[] => JSON.parse(outputs.get(`src/content/book1/${name}.json`) ?? '{"entries":[]}').entries
+
+  it('makes each insert an entry with its own moves', () => {
+    for (const name of ['invocations', 'ghost', 'revenant', 'thrall']) {
+      const [insert, ...moves] = entries(name)
+      expect(insert).toMatchObject({ id: `insert/${name}`, kind: 'insert' })
+      expect(moves.every((m) => m.tags.includes('insert-move') && m.id.startsWith(`move/${name}/`)), name).toBe(true)
+    }
+    expect(entries('invocations')).toHaveLength(11)
+    expect(block(entries('invocations')[0], 'text').text.en).toBe('Lightbearer, you start knowing 2 Invocations.')
+  })
+
+  it('ticks the moves you get, and reads consequences with their requirements', () => {
+    const ghost = entries('ghost')
+    expect(block(entry(ghost, 'move/ghost/unliving'), 'checkbox').startsChecked).toBe(true)
+    expect(block(entry(ghost, 'move/ghost/breakdown'), 'checkbox').startsChecked).toBeUndefined()
+    expect(block(entry(ghost, 'move/ghost/unstable'), 'checkbox').rule?.requires).toEqual(['move/ghost/breakdown'])
+    expect(block(entry(ghost, 'move/ghost/poltergeist'), 'track').maximum).toBe(4)
+    const lists = ghost[0].blocks.filter((b) => b.type === 'entry-list')
+    expect(lists.map((b) => [b.label.en, b.type === 'entry-list' && b.entryIds.length])).toEqual([['Moves', 3], ['Consequences', 8]])
+    expect(block(ghost[0], 'choice', 'terrible-purpose').options.map((o) => o.id)).toEqual(['longing', 'vengeance', 'duty'])
+  })
+
+  it('keeps a move\'s "(pick 1):" list inside the move, and reads write-in lines', () => {
+    const thrall = entries('thrall')
+    expect(thrall[0].blocks.some((b) => b.type === 'text' && b.style === 'bullet')).toBe(false)
+    expect(entry(thrall, 'move/thrall/speak-truth-whisper-secrets').blocks.filter((b) => b.type === 'text' && b.style === 'bullet')).toHaveLength(4)
+    expect(block(thrall[0], 'fill-in').label.en).toBe('Name your master here, along with any titles that you know:')
+    expect(block(thrall[0], 'choice', 'impulse').options).toHaveLength(7)
   })
 })
 

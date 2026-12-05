@@ -8,10 +8,11 @@ import { convertBasicMoves } from './basicMoves'
 import { basicMoveBoundaries, chapterMoves, playbookCorrections } from './corrections'
 import type { Flag } from './flags'
 import { slug } from './inline'
+import { convertInsert } from './insert'
 import { convertPlaybook } from './playbook'
 import { renderPreview } from './preview'
 import { selfCheck } from './selfCheck'
-import { playbookFiles, sourceFolder, sourceRepository, sourceVersion } from './sourceFiles'
+import { insertFiles, playbookFiles, sourceFolder, sourceRepository, sourceVersion } from './sourceFiles'
 
 const projectRoot = join(dirname(fileURLToPath(import.meta.url)), '..', '..')
 
@@ -56,19 +57,22 @@ export function convertAll(readSource: (path: string) => string): { outputs: Map
     name,
     ...convert(name, new Map(playbookFiles.filter((other) => other !== name).flatMap((other) => movesOf.get(other)!))),
   }))
+  const inserts = insertFiles.map((name) => ({ name, ...convertInsert(readSource(`book1/${name}.txt`), `book1/${name}.txt`, playbookCorrections[name]) }))
   const groups = [
     { title: 'Basic moves', entries: basic.entries },
     ...[...chapters].map(([output, group]) => ({ title: chapterTitles[output] ?? output, entries: group.entries })),
     ...playbooks.map((p) => ({ title: p.entries[0].name.en, entries: p.entries })),
+    ...inserts.map((i) => ({ title: `Insert: ${i.entries[0].name.en}`, entries: i.entries })),
   ]
   const allEntries = groups.flatMap((g) => g.entries)
   const rollsAsText = new Set(chapterMoves.flatMap((c) => c.moves.filter((m) => m.rollsAsText).map((m) => `move/${slug(m.name)}`)))
-  const flags: Flag[] = [...basic.flags, ...[...chapters.values()].flatMap((g) => g.flags), ...playbooks.flatMap((p) => p.flags), ...selfCheck(allEntries, rollsAsText)]
+  const flags: Flag[] = [...basic.flags, ...[...chapters.values()].flatMap((g) => g.flags), ...playbooks.flatMap((p) => p.flags), ...inserts.flatMap((i) => i.flags), ...selfCheck(allEntries, rollsAsText)]
 
   const outputs = new Map<string, string>()
   outputs.set('src/content/book1/basic-moves.json', contentFile(basic.entries))
   for (const [output, group] of chapters) outputs.set(`src/content/book1/${output}.json`, contentFile(group.entries))
   for (const p of playbooks) outputs.set(`src/content/book1/${p.name}.json`, contentFile(p.entries))
+  for (const i of inserts) outputs.set(`src/content/book1/${i.name}.json`, contentFile(i.entries))
   outputs.set('public/content-preview.html', renderPreview(groups, flags, `Converted from ${attribution.source}.`))
   return { outputs, flags }
 }

@@ -157,7 +157,11 @@ function splitGluedLines(markers: Marker[], splitBefore: string[], joinAfter: st
 }
 
 /** Groups the markers into sections (by H2 heading) and units (options, text lines, steps, …). */
-function readSections(markers: Marker[]): { intro: BodyItem[]; sections: Section[]; firstPage?: number } {
+function readSections(
+  markers: Marker[],
+  /** Sections (by id-friendly heading) whose options are moves: there a "(pick 1):" line belongs to the move. */
+  moveSections: string[] = ['moves'],
+): { intro: BodyItem[]; sections: Section[]; firstPage?: number } {
   const intro: BodyItem[] = []
   const sections: Section[] = []
   let page = 0
@@ -214,7 +218,8 @@ function readSections(markers: Marker[]): { intro: BodyItem[]; sections: Section
         const item: BodyItem = { kind: itemKinds[m.tag], html, line: m.line }
         // A line that starts a new group ("… (pick 1 or 2)") doesn't belong to the option before,
         // and neither does text after unnamed options (lists like the history or appearance).
-        if (startsGroup(plainText(html)) || (option && !isNamed(option.html))) option = undefined
+        const inMoves = section !== undefined && moveSections.includes(slug(section.heading))
+        if ((startsGroup(plainText(html)) && !inMoves) || (option && !isNamed(option.html))) option = undefined
         if (!section) intro.push(item)
         else if (step) step.questions.push(item)
         else if (option && option.subOptions.length === 0) option.followers.push(item)
@@ -300,12 +305,16 @@ export function convertPlaybook(
   corrections: PlaybookCorrections = {},
   /** Move ids of the other playbooks by name, for requirements that name another playbook's move. */
   otherMoves: Map<string, string> = new Map(),
+  /** An insert works like a playbook: choices, text and moves (convertInsert). */
+  kind: 'playbook' | 'insert' = 'playbook',
 ): PlaybookResult {
   const source = parseSource(text)
   const flags = new FlagList(file)
   const playbookSlug = slug(source.title)
-  const playbookId = `playbook/${playbookSlug}`
-  const { intro, sections, firstPage } = readSections(splitGluedLines(source.markers, corrections.splitLinesBefore ?? [], corrections.joinLinesEndingWith ?? []))
+  const playbookId = `${kind}/${playbookSlug}`
+  // Sections whose options are moves: an insert's consequences and its own list (Invocations) too.
+  const moveSections = kind === 'insert' ? ['moves', 'consequences', playbookSlug] : ['moves']
+  const { intro, sections, firstPage } = readSections(splitGluedLines(source.markers, corrections.splitLinesBefore ?? [], corrections.joinLinesEndingWith ?? []), moveSections)
 
   const blocks: Block[] = []
   let startingText: { block: Block; line: number } | undefined
@@ -399,7 +408,8 @@ export function convertPlaybook(
     blocks.push({ id: uniqueId(`heading/${baseId}`), type: 'text', style: 'heading', text: english(section.heading) })
 
     // ---- Moves: each option becomes its own entry ----
-    if (sectionSlug === 'moves') {
+    if (moveSections.includes(sectionSlug)) {
+      const firstMove = moveEntries.length
       for (const unit of section.units) {
         if (unit.kind === 'item') {
           const text = textBlock(unit.item)
@@ -455,7 +465,7 @@ export function convertPlaybook(
           kind: 'move',
           source: { type: 'book', book: 'I', page: unit.page || undefined },
           name: english(name),
-          tags: ['playbook-move', playbookSlug, ...(asterisk ? ['asterisk'] : [])],
+          tags: [kind === 'insert' ? 'insert-move' : 'playbook-move', playbookSlug, ...(asterisk ? ['asterisk'] : [])],
           blocks: moveBlocks,
           links: [playbookId],
         }
@@ -465,7 +475,7 @@ export function convertPlaybook(
       // Move blocks were numbered on their own; restore the playbook's ids.
       usedIds.clear()
       allBlockIds(blocks).forEach((id) => usedIds.add(id))
-      blocks.push({ id: uniqueId('moves'), type: 'entry-list', label: english('Moves'), entryIds: moveEntries.map((e) => e.id) })
+      blocks.push({ id: uniqueId('moves'), type: 'entry-list', label: english(kind === 'insert' ? label : 'Moves'), entryIds: moveEntries.slice(firstMove).map((e) => e.id) })
       continue
     }
 
@@ -477,8 +487,11 @@ export function convertPlaybook(
     const preamblePick = (): number | undefined => {
       for (const unit of section.units) {
         if (unit.kind === 'item') {
-          const match = /\bpick (\d+)\b/i.exec(plainText(unit.item.html))
+          const plain = plainText(unit.item.html)
+          const match = /\b(?:pick|choose) (\d+)\b/i.exec(plain)
           if (match) return Number(match[1])
+          // "Lose the Instinct from your playbook, and replace it with one of these (your choice)".
+          if (/\bone of these\b/i.test(plain)) return 1
         }
       }
       return undefined
@@ -581,15 +594,15 @@ export function convertPlaybook(
   if (startingText) {
     const starting = readStartingMoves(startingText.block, startingText.line, blocks, moveEntries, flags, playbookId)
     blocks.splice(blocks.indexOf(startingText.block) + 1, 0, { ...starting, id: uniqueId('starting-moves') })
-  } else flags.add('No "You start with …" line found in the moves section.', undefined, playbookId)
+  } else if (kind === 'playbook') flags.add('No "You start with …" line found in the moves section.', undefined, playbookId)
   resolveRequirements(pendingRequirements, moveEntries, playbookSlug, playbookId, flags, otherMoves)
 
   const playbook: Entry = {
     id: playbookId,
-    kind: 'playbook',
+    kind,
     source: { type: 'book', book: 'I', page: firstPage },
     name: english(source.title),
-    tags: ['playbook'],
+    tags: [kind],
     blocks,
     links: moveEntries.map((e) => e.id),
   }

@@ -57,7 +57,8 @@ export function selfCheck(entries: Entry[], rollsAsText: Set<string> = new Set()
       const results = scope.blocks.find((b) => b.type === 'results')
 
       // A move whose text says "roll +STAT" should have a roll (and a roll should have results).
-      const saysRoll = scope.blocks.some((b) => b.type === 'text' && findOwnRoll(plainText(b.text.en)) !== undefined)
+      // A roll in a list item belongs to that option (Poltergeist: "Hurl an object at someone and roll +DEX").
+      const saysRoll = scope.blocks.some((b) => b.type === 'text' && b.style !== 'bullet' && findOwnRoll(plainText(b.text.en)) !== undefined)
       if (saysRoll && !roll && !rollsAsText.has(entry.id)) add(entry, `${scope.where}: the text says "roll +…" but no roll was read.`)
       if (roll && !results) add(entry, `${scope.where}: a roll without results.`)
 
