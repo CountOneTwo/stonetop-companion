@@ -805,7 +805,18 @@
               "id": "they-get-4-hp-and-1-armor",
               "label": {
                 "en": "They get +4 HP and +1 armor"
-              }
+              },
+              "alsoTicks": [
+                "bird-falcon-eagle-owl-buzzard-magpie-traits/4-hp",
+                "bird-falcon-eagle-owl-buzzard-magpie-traits/1-armor-agility",
+                "critter-cat-fox-possum-raccoon-weasel-traits/4-hp",
+                "critter-cat-fox-possum-raccoon-weasel-traits/1-armor-agility",
+                "brute-bear-boar-wolverine-aurochs-drake-traits/1-armor-hide-scales-etc",
+                "predator-hound-wolf-cougar-drake-traits/4-hp",
+                "predator-hound-wolf-cougar-drake-traits/1-armor-hide",
+                "steed-horse-mule-traits/4-hp",
+                "steed-horse-mule-traits/1-armor-hide"
+              ]
             },
             {
               "id": "they-develop-a-unique-ability-or-trait",

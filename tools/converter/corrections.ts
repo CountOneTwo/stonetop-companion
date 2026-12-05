@@ -195,8 +195,11 @@ export const playbookCorrections: Record<string, PlaybookCorrections> = {
   },
   // Strange Appetites: three options on the last line (guessed from the words; to check against the book).
   revenant: { splitOptionLines: { 'bone & marrow rotting meat eyes': ['bone & marrow', 'rotting meat', 'eyes'] } },
-  // Follower sheets: lines that hold several options (guessed from the words; to check against the book).
+  // Follower sheets: lines that hold several options (checked against the book, 2026-12-06: "rites of..."
+  // heads 3 more options, e.g. the rite of ecstasy, intoxication or moonlight; the companion traits are separate).
   'initiates-of-danu': {
+    splitOptionLinesChecked: true,
+    lineGroupsChecked: true,
     splitOptionLines: {
       'unnerving rites of... ecstasy intoxication moonlight': ['unnerving', 'ecstasy', 'intoxication', 'moonlight'],
       'suffers no fools rites of... earth & soil mourning petition': ['suffers no fools', 'earth & soil', 'mourning', 'petition'],
@@ -212,6 +215,7 @@ export const playbookCorrections: Record<string, PlaybookCorrections> = {
     },
   },
   'animal-companion': {
+    splitOptionLinesChecked: true,
     splitOptionLines: {
       '+4 HP +1 armor (agility)': ['+4 HP', '+1 armor (agility)'],
       '+4 HP +1 armor (hide)': ['+4 HP', '+1 armor (hide)'],

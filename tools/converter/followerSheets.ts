@@ -277,8 +277,33 @@ function convertOneFollower(markers: Marker[], blocks: Block[], uniqueId: Unique
     }
   }
   close()
+  linkBeastOfLegend(blocks, flags, insertId)
   // No stats of its own (the Animal Companion's come with its type).
   if (stats.baseHp === undefined && stats.armor === undefined && !stats.damageDie) blocks.splice(blocks.indexOf(stats), 1)
+}
+
+/**
+ * Beast of Legend's "They get +4 HP and +1 armor": picking it ticks the "+4 HP" and "+1 armor" traits
+ * of the companion's type (they come on top of the type's "Pick N more").
+ */
+function linkBeastOfLegend(blocks: Block[], flags: FlagList, insertId: string): void {
+  const types = blocks.find((b): b is ChoiceBlock => b.type === 'choice' && b.id === 'type')
+  const boost = blocks
+    .flatMap((b) => (b.type === 'choice' ? b.options : []))
+    .find((o) => /^They get \+4 HP and \+1 armor$/.test(plainText(o.label.en)))
+  if (!types || !boost) return
+  const ticks: string[] = []
+  for (const type of types.options) {
+    const traits = type.details?.find((b): b is ChoiceBlock => b.type === 'choice')
+    if (!traits) continue
+    const typeName = plainText(type.label.en).split(' ')[0]
+    for (const start of ['+4 HP', '+1 armor']) {
+      const trait = traits.options.find((o) => plainText(o.label.en).startsWith(start))
+      if (trait) ticks.push(`${traits.id}/${trait.id}`)
+      else flags.add(`Beast of Legend's "+4 HP and +1 armor": the ${typeName} has no "${start}" trait to tick.`, undefined, insertId)
+    }
+  }
+  boost.alsoTicks = ticks
 }
 
 /** Initiates of Danu: one ready-made follower per H3 heading. */

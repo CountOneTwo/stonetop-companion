@@ -409,7 +409,10 @@ describe('inserts', () => {
     expect(traits?.pick).toBe(4)
     expect(traits?.options.length).toBeGreaterThan(4)
     expect(bird.blank).toBe(true)
-    expect(block(companion, 'choice', 'each-time-you-take-beast-of-legend-pick-1')).toMatchObject({ pick: 2, minimumPick: 0 })
+    const legend = block(companion, 'choice', 'each-time-you-take-beast-of-legend-pick-1')
+    expect(legend).toMatchObject({ pick: 2, minimumPick: 0 })
+    expect(legend.options[1].alsoTicks).toContain('bird-falcon-eagle-owl-buzzard-magpie-traits/4-hp')
+    expect(legend.options[1].alsoTicks).toContain('steed-horse-mule-traits/1-armor-hide')
     expect(moves.map((m) => m.name.en)).toContain('Loyal to the End')
   })
 

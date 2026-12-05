@@ -104,6 +104,12 @@ export type ChoiceOption = {
   load?: number
   /** The label has a blank (written ___) the player fills in, e.g. "running for your life from ___". */
   blank?: boolean
+  /**
+   * Other options this one ticks too, as "<choice id>/<option id>"; only those inside an option the
+   * character has picked count, and they come on top of that choice's pick (Beast of Legend's
+   * "+4 HP and +1 armor" ticks those traits of the companion's type).
+   */
+  alsoTicks?: string[]
   /** What comes with the option: its text, and maybe its own move or a nested choice. */
   details?: Block[]
 }

@@ -91,7 +91,9 @@ function renderBlock(block: Block, entries: Map<string, Entry>): string {
       const options = block.options
         .map(
           (option) =>
-            `<div class="option"><div class="option-label">${option.startsChecked ? '☑' : '☐'} ${html(option.label.en)} <code>${plain(option.id)}</code></div>${
+            `<div class="option"><div class="option-label">${option.startsChecked ? '☑' : '☐'} ${html(option.label.en)} <code>${plain(option.id)}</code>${
+              option.alsoTicks ? ` <span class="note">(also ticks: ${option.alsoTicks.map(plain).join(', ')})</span>` : ''
+            }</div>${
               option.details ? `<div class="details">${renderBlocks(option.details, entries)}</div>` : ''
             }</div>`,
         )
