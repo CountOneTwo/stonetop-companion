@@ -33,7 +33,14 @@ On a phone, a character is split into **tabs** along the bottom of the screen (l
 | **Sheet** | Name and playbook at the top; **stats** (tap to roll); **HP, armor, XP, level**; **debilities**; **damage die** (tap to roll); load level. Everything you look at during play. |
 | **Moves** | **Every move a player can make** (decided 2026-12-05): basic, special, your playbook's, your inserts'. A row of **checkboxes on top** shows/hides each category (remembered per character). Taken playbook moves first, untaken greyed out. Roll buttons. |
 | **Gear** | Inventory with use boxes and the load total; **+ Add** opens the gear picker (`GEAR.md`). Arcana appear here too. |
-| **Story** | What doesn't change often: background, origin, look, drive, the playbook's other fill-ins, notes. Inserts' non-move parts (e.g. an animal companion's details) appear here as their own sections. |
+| **Story** | What doesn't change often: background, origin, look, drive, the playbook's other fill-ins. Inserts' non-move parts (e.g. an animal companion's details) appear here as their own sections. Plus the player's **session notes** (A2c). |
+
+Opening a character shows **the tab that was open last time** (decided 2026-12-05).
+
+### A2c. Session notes (decided 2026-12-05)
+- The player's own notes, as a list of **dated entries**, one per session, newest first. "+ New session note" starts today's.
+- Free text; belongs to the character (so it travels with the character file).
+- *(proposed)* Placed at the bottom of the Story tab, to keep the number of tabs small on a phone.
 
 A **dice button** is always visible in the corner: it opens the roll history (`DICE.md` 4).
 
@@ -60,5 +67,20 @@ See the questions in the current discussion round; answers get folded in here.
 
 ---
 
-## Part B: The GM
-*Follows after Part A.*
+## Part B: The GM *(proposal 2026-12-05, in discussion)*
+
+### B1. Being the GM
+- In a campaign where you're the GM, the campaign shows extra sections. *(open: GM per campaign or one app-wide switch, see question round)*
+
+### B2. A GM's campaign
+| Section | What's in it |
+|---|---|
+| **Players** | The imported characters. An **overview** shows everyone's key numbers side by side (HP, armor, debilities, load, XP); tap one to open the full character with the same tabs a player has (editable). |
+| **Boards** | The GM screen boards (`GM_SCREEN.md`), grouped under named groups ("Session 4", "The Ford"). Opens the free board with the opponents panel on the right. |
+| **Reference** | Everything to look up: all player moves, **GM moves and principles**, the **bestiary** (Book II monsters), arcana, gear. Each with a pin icon. |
+| **Library** | Custom entries (shared across campaigns); "+ New" with templates and creation flows, e.g. **monster creation**. |
+| **Notes** | The GM's own session notes, like the players' (A2c), but for the campaign. *(open)* |
+
+### B3. Handing things to players
+- The GM can **export a single entry** (e.g. an arcanum with hidden parts, a custom item) as a file for a player to import (`GEAR.md` 3, `DATA_MODEL.md` 6).
+- Revealing a hidden part in v1: the GM reveals it and sends the updated entry/character file again.
