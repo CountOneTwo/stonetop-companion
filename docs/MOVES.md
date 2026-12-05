@@ -18,8 +18,8 @@ The reference is grouped into **categories**, so it's clear *why* a move is avai
 - Playbook moves the character hasn't taken are **shown greyed out** (decided 2026-12-05), so you can see what's coming when levelling up.
 
 ## 2. Look-up at a glance
-- Each move shows **name, trigger and the stat it uses**.
-- Tapping a move expands it: full text with the **10+ / 7–9 / 6-** results clearly separated.
+- **Full text by default** (decided 2026-12-05): every move shows its whole text at once (trigger, effect, and the **10+ / 7–9 / 6-** results as separate lines), so everything can be read at a glance without unfolding anything. The list **scrolls**; on PC/tablet each column scrolls on its own.
+- A **Full text / Compact** switch on top: Compact shows only name, trigger and stat, for a quick overview of many moves.
 - A search field filters by name and text, across all categories.
 
 ## 3. Rolling from a move (agreed 2026-12-05)
