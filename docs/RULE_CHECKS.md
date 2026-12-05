@@ -1,0 +1,24 @@
+# Rule Checks
+
+> **Status:** Agreed in principle 2026-12-05 (warnings only). The exact list of checks is confirmed when the content is imported.
+
+## 1. Feasibility
+Most of Stonetop's character-building rules follow a few repeating patterns, and those patterns can be checked from data. Some rules are free text ("if you have a companion, …", situational effects) and can't be checked automatically. So the plan is: **check the common patterns, show the rest as plain text.** That covers most of what goes wrong when filling in a sheet, without a rule engine that tries to understand all of Stonetop.
+
+## 2. What gets checked (proposed)
+| Pattern | Example | Check |
+|---|---|---|
+| Pick N | "Special possessions (pick 2)" | Count of ticks vs. N |
+| Requires a move | "Requires: Battle Joy" | Is that move ticked? |
+| Requires a level | "Requires level 6+" | Character level |
+| Stat assignment | The playbook's set of stat values | Stats use exactly that set |
+| Level up | One new move and one stat increase per level, with limits | Count per level, stat maximum |
+| Derived numbers | Max HP from the playbook's base + CON | Shown as calculated, editable |
+
+The exact rules are checked against the book when the content is imported (`CONTENT.md`). Each rule is **data in the content files** (e.g. `"requires": ["battle-joy"]`, `"pick": 2`), never written into the code (FEATURES N4).
+
+## 3. How a broken rule shows (proposed)
+- **A warning, not a block**: the item gets a small warning mark with the reason ("Requires: Battle Joy"). The player can still tick it, since GMs and tables bend rules.
+- In the guided creation flow (`CHARACTER_SHEET.md` 3), "Next" shows a reminder if a step is incomplete (e.g. 1 of 2 picked), but doesn't stop you.
+
+**Decided 2026-12-05: warnings only, never blocks.** Stonetop isn't a rigid game. The warning tells you that you're stepping outside the original rules, and a player may still do it after talking to the GM.

@@ -1,0 +1,28 @@
+# Move Reference
+
+> **Status:** Agreed 2026-12-05. Small details marked *(open)*.
+
+## 1. What it covers
+The reference is grouped into **categories**, so it's clear *why* a move is available right now:
+
+| Category | Shown when |
+|---|---|
+| **Basic moves** | Always (any player) |
+| **Special moves** | Always (any player, e.g. making camp, levelling up, …) |
+| **Your playbook** | A character is open: the moves of their playbook, taken ones first |
+| **Your inserts** | A character is open: one group per insert they have |
+| **GM moves and GM principles** | **Only in GM mode** (decided 2026-12-05: not a core feature for players) |
+
+- The text comes from the books (see `CONTENT.md`), in the app's language.
+- *(open)* Playbook moves the character hasn't taken: shown greyed out, or hidden behind a "show all" switch?
+
+## 2. Look-up at a glance
+- Each move shows **name, trigger and the stat it uses**.
+- Tapping a move expands it: full text with the **10+ / 7–9 / 6-** results clearly separated.
+- A search field filters by name and text, across all categories.
+
+## 3. Rolling from a move (agreed 2026-12-05)
+- A move that is rolled has a **Roll** button. Tapping it rolls with the move's stat, using the character currently open. If the move allows several stats, the app asks which one.
+- The result shows the dice **and that move's text for the band you got**, so nobody has to look it up.
+- Advantage/disadvantage and debilities work as in `DICE.md` 2.
+- Rolling a bare stat (`DICE.md` 1) still works too.

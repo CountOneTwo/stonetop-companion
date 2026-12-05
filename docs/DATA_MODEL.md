@@ -1,0 +1,61 @@
+# Data Model
+
+> **Status:** Agreed in principle 2026-12-05. How the different kinds of data are structured, so the character sheet, gear picker, custom entries, GM screen and later scenario prep all work with the same pieces.
+
+## 1. The big idea: everything is an "entry"
+Every piece of game content is an **entry**: a move, a playbook, an insert, a gear item, an arcanum, a monster, and later a scene or a note. All entries share the same frame; only their **body** differs by kind.
+
+```
+entry
+├── id         stable, e.g. "move/defy-danger", "arcanum/the-black-cauldron"
+├── kind       move | playbook | insert | item | arcanum | monster | … (later: scene, note, place)
+├── source     book | custom
+├── name       { en: "...", de: "..." }
+├── tags       e.g. ["weapon", "close", "forceful"]
+├── body       a list of blocks (section 2)
+└── links      ids of other entries (e.g. a monster → its moves; later: a scene → its monsters)
+```
+
+Why this matters:
+- **One way to show things.** The app knows how to draw each *block*, not each *kind*. A custom arcanum looks like a book arcanum because it's made of the same blocks.
+- **One way to pin, link, search and export.** The GM screen pins entries by id; scenarios link entries by id; search goes through all entries.
+- **Custom = same structure.** A custom entry is an entry with `source: custom`, stored in your library instead of the book content.
+
+## 2. Blocks: the building pieces of a body
+| Block | What it is | Example |
+|---|---|---|
+| `text` | A paragraph or heading | Move description |
+| `trigger` | "When you …" | Defy Danger's trigger |
+| `roll` | A roll with a stat (or a choice of stats) | "+DEX or +CON" |
+| `results` | The 10+ / 7–9 / 6- outcomes | Defy Danger's results |
+| `checkbox` | One box that can be ticked (with optional rule: requires, pick N) | A playbook move, a background option |
+| `choice` | Pick N from a list | "Special possessions (pick 2)" |
+| `track` | A number or a row of boxes | HP, XP, uses ◇◇◇, an arcanum's charge |
+| `fill-in` | A text field | Name, look, notes |
+| `stats` | A stat block | Playbook stats, monster HP/armor/damage |
+
+Each block inside an entry also has a small id (e.g. `move/defy-danger#results`), so a single part can be referred to (a single monster move, for instance).
+
+## 3. Book content vs. your data
+| | Book content | Your library | Characters |
+|---|---|---|---|
+| What | Entries from the books | Your custom entries | A character: which entries they have, and what's ticked/filled in |
+| Editable | No (read-only) | Yes | Yes |
+| Stored | Shipped with the app | On the device | On the device |
+| Exported | — | Yes, as a file | Yes, as a file |
+
+A **character** doesn't copy the book text. It stores *references* to entries plus its own state: "has playbook The Heavy, move/battle-joy ticked, HP 14 of 20, item/firkins uses 1 of 2 used". So switching language or fixing a typo in the content changes the text, not the character.
+
+## 4. Templates (decided 2026-12-05)
+- Each kind of entry has a **template**: the blocks that kind normally has (an arcanum: description, effect, tracks, secrets; a monster: stats, moves, instinct, …).
+- Creating a custom entry starts from its kind's template, or from a copy of an existing entry ("Copy and change", `GEAR.md` 3).
+
+## 5. Creation flows for any kind (decided 2026-12-05)
+- The guided step-by-step flow from character creation (`CHARACTER_SHEET.md` 3) is **one general feature**, not something special to characters. A kind can have a **creation flow**: an ordered list of steps, each filling in some blocks, with the same warning-style rule checks (`RULE_CHECKS.md`).
+- Flows are **data**, like everything else: a playbook's creation steps, and the book's procedure for **making a monster** (Book II), become flows.
+- v1: character creation and monster creation. Other kinds simply use their template.
+
+## 6. Hidden parts (decided 2026-12-05)
+- Any block can be marked **hidden** by the GM (e.g. an arcanum's secrets). The player sees that something is hidden, not what. The GM reveals it later; how the reveal reaches the player depends on sync (`SYNC.md`): by file in v1, live with sync.
+
+**Status of this document:** the entry/block model is agreed (2026-12-05).

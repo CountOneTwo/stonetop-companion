@@ -1,0 +1,15 @@
+# Installed packages and build output
+node_modules/
+dist/
+.vite/
+
+# Local settings and secrets
+.env
+.env.*
+.claude/settings.local.json
+
+# Editor and OS clutter
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
