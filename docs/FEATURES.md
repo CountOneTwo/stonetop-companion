@@ -1,4 +1,4 @@
-﻿# Stonetop Companion â€“ Feature Overview
+# Stonetop Companion â€“ Feature Overview
 
 > **Status:** Draft v0.1 (2026-12-05). This is the **entry point** to the specification: what the app is, the rules everything follows, and where each topic is described in detail. Nothing is built until the spec is agreed.
 
