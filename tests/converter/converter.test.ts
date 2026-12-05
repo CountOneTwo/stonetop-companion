@@ -398,6 +398,45 @@ describe('inserts', () => {
     expect(block(thrall[0], 'fill-in').label.en).toBe('Name your master here, along with any titles that you know:')
     expect(block(thrall[0], 'choice', 'impulse').options).toHaveLength(7)
   })
+
+  it('reads the Animal Companion types with their stats and traits', () => {
+    const [companion, ...moves] = entries('animal-companion')
+    const type = block(companion, 'choice', 'type')
+    expect(type.options.map((o) => o.label.en.split(' ')[0])).toEqual(['Bird', 'Critter', 'Brute', 'Predator', 'Steed'])
+    const bird = type.options[0]
+    expect(bird.details?.find((b) => b.type === 'stats')).toMatchObject({ baseHp: 5, armor: 1, damageDie: 'd4' })
+    const traits = bird.details?.find((b): b is ChoiceBlock => b.type === 'choice')
+    expect(traits?.pick).toBe(4)
+    expect(traits?.options.length).toBeGreaterThan(4)
+    expect(bird.blank).toBe(true)
+    expect(block(companion, 'choice', 'each-time-you-take-beast-of-legend-pick-1')).toMatchObject({ pick: 2, minimumPick: 0 })
+    expect(moves.map((m) => m.name.en)).toContain('Loyal to the End')
+  })
+
+  it('reads the Crew: group pre-ticked, exceptional needs Heroes to the Last, inventory with load', () => {
+    const [crew] = entries('crew')
+    const tags = block(crew, 'choice', 'tags')
+    expect(tags.pick).toBe(3)
+    expect(tags.options.find((o) => o.id === 'group')?.startsChecked).toBe(true)
+    expect(block(crew, 'checkbox', 'exceptional').rule?.requires).toEqual(['move/the-marshal/heroes-to-the-last'])
+    expect(block(crew, 'choice', 'inventory').options.map((o) => o.load)).toEqual([1, 1, 1, 2, 2, 1, 1])
+  })
+
+  it('reads each Initiate of Danu with stats, damage, HP and a choice per line', () => {
+    const [initiates] = entries('initiates-of-danu')
+    const afon = initiates.blocks.filter((b) => b.id.startsWith('afon/'))
+    expect(afon.find((b) => b.type === 'stats')).toMatchObject({ baseHp: 8, armor: 2, damageDie: 'd6' })
+    expect(afon.find((b) => b.id === 'afon/damage')).toMatchObject({ text: { en: '<b>Damage</b> bronze hatchet d6 (<i>hand</i>)' } })
+    expect(afon.find((b): b is TrackBlock => b.id === 'afon/hp')?.maximum).toBe(8)
+    expect(afon.filter((b) => b.type === 'choice').map((b) => b.type === 'choice' && b.options.length)).toEqual([3, 3, 3, 3])
+  })
+
+  it('makes the Followers sheet a repeatable form', () => {
+    const [followers] = entries('followers')
+    const repeat = followers.blocks[0] as RepeatBlock
+    expect(repeat.type).toBe('repeat')
+    expect(repeat.blocks.map((b) => b.id)).toEqual(['name', 'hp', 'tags', 'exceptional', 'group', 'max-hp', 'armor', 'damage', 'instinct', 'moves', 'cost', 'loyalty', 'gear', 'notes'])
+  })
 })
 
 describe('generated files', () => {

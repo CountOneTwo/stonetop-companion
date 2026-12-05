@@ -117,6 +117,13 @@ export type PlaybookCorrections = {
   splitOptionLines?: Record<string, string[]>
   /** splitOptionLines checked against the book (no more flag). */
   splitOptionLinesChecked?: boolean
+  /**
+   * Follower sheets: a follower's "Pick 1 on each line" options, flattened by the extraction, grouped
+   * again by meaning (by follower id); a group with a label is printed after that label ("rites of...").
+   */
+  lineGroups?: Record<string, (number | { label: string; count: number })[]>
+  /** lineGroups checked against the book (no more flag). */
+  lineGroupsChecked?: boolean
 }
 
 /**
@@ -188,6 +195,30 @@ export const playbookCorrections: Record<string, PlaybookCorrections> = {
   },
   // Strange Appetites: three options on the last line (guessed from the words; to check against the book).
   revenant: { splitOptionLines: { 'bone & marrow rotting meat eyes': ['bone & marrow', 'rotting meat', 'eyes'] } },
+  // Follower sheets: lines that hold several options (guessed from the words; to check against the book).
+  'initiates-of-danu': {
+    splitOptionLines: {
+      'unnerving rites of... ecstasy intoxication moonlight': ['unnerving', 'ecstasy', 'intoxication', 'moonlight'],
+      'suffers no fools rites of... earth & soil mourning petition': ['suffers no fools', 'earth & soil', 'mourning', 'petition'],
+      'tormented rites of... blood fire sacred union': ['tormented', 'blood', 'fire', 'sacred union'],
+      'imperious rites of... iron secret naming winter': ['imperious', 'iron', 'secret naming', 'winter'],
+    },
+    lineGroups: {
+      enfys: [3, 3, 4],
+      afon: [3, 3, { label: 'rites of...', count: 3 }],
+      gwendyl: [3, 4, { label: 'rites of...', count: 3 }],
+      olwin: [4, 4, { label: 'rites of...', count: 3 }],
+      seren: [4, 3, { label: 'rites of...', count: 3 }],
+    },
+  },
+  'animal-companion': {
+    splitOptionLines: {
+      '+4 HP +1 armor (agility)': ['+4 HP', '+1 armor (agility)'],
+      '+4 HP +1 armor (hide)': ['+4 HP', '+1 armor (hide)'],
+      '<i>large</i> (+4 HP, +1 damage, +<i>close</i>) <i>easy-going</i>': ['<i>large</i> (+4 HP, +1 damage, +<i>close</i>)', '<i>easy-going</i>'],
+      'Damage is <i>messy</i>, 1 piercing <i>agile climber</i>': ['Damage is <i>messy</i>, 1 piercing', '<i>agile</i>', '<i>climber</i>'],
+    },
+  },
   'the-heavy': { optionGroups: { appearance: [3, 3, 4, 3] }, optionGroupsChecked: ['appearance'] },
   'the-judge': {
     optionGroups: { appearance: [3, 3, 4, 3] },
