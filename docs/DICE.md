@@ -22,7 +22,7 @@ Two sources, handled separately (decided 2026-12-05):
 | **Situational** (Aid, Interfere, a move, the GM's call) | One roll, whatever is rolled next | The **"Next roll" switch** (disadvantage / normal / advantage); resets to normal after the roll |
 
 - Both combine by the rules: debility disadvantage + switch advantage → they cancel, and the result says why ("advantage and disadvantage cancel out").
-- Moves that suspend debilities (e.g. Battle Joy) aren't tracked automatically; the player can set the switch to compensate. *(open: a "debilities ignored" toggle?)*
+- Moves that suspend debilities (e.g. Battle Joy) aren't tracked automatically; the player can set the switch to compensate. Decided 2026-12-05: the switch is enough, no extra toggle.
 
 ## 3. Damage dice
 - The playbook's damage die is shown on the sheet; tapping it rolls it.
