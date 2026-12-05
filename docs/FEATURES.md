@@ -42,6 +42,7 @@ A companion app for the tabletop RPG **Stonetop**. It replaces the paper playboo
 | Gear picker, inventory, load, custom items, arcana | [`GEAR.md`](GEAR.md) | agreed in principle |
 | GM mode: import and flip through characters | [`GM_MODE.md`](GM_MODE.md) | agreed (basics) |
 | GM screen: free board, pinned cards, lines, opponents panel | [`GM_SCREEN.md`](GM_SCREEN.md) | agreed in principle |
+| Interface: what player and GM see, screen by screen | [`INTERFACE.md`](INTERFACE.md) | in discussion |
 | Data model: entries, blocks, templates, creation flows, hidden parts | [`DATA_MODEL.md`](DATA_MODEL.md) | agreed in principle |
 | Campaign sync (live updates between players and GM) | [`SYNC.md`](SYNC.md) | **Later** (v1 prepares for it) |
 | Game content: source, license, languages, how it gets into the app | [`CONTENT.md`](CONTENT.md) | draft |

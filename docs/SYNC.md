@@ -14,7 +14,7 @@ A shared **campaign**: every player's character and the GM's material live in on
 
 ## 3. What v1 does to prepare (agreed 2026-12-05)
 - The app is built **local-first**: everything works offline on the device, and data is stored as small changes ("HP set to 14", "move ticked") on entries with stable ids. That's exactly what any of the options above needs, so sync can be added later without rebuilding.
-- A **campaign** exists as a concept from the start: a group of characters, the GM's boards and the custom library. In v1, a campaign is exported/imported as files.
+- A **campaign** exists as a concept from the start: a group of characters, the GM's boards and (later) scenarios (`INTERFACE.md` A0). In v1, a campaign is exported/imported as files.
 
 ## 4. Open when picked up
 - Which option (A, B, C or another).

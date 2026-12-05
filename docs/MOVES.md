@@ -14,6 +14,7 @@ The reference is grouped into **categories**, so it's clear *why* a move is avai
 | **GM moves and GM principles** | **Only in GM mode** (decided 2026-12-05: not a core feature for players) |
 
 - The text comes from the books (see `CONTENT.md`), in the app's language.
+- On a character's Moves tab, all player moves are available; **checkboxes on top** show/hide each category (`INTERFACE.md` A2).
 - Playbook moves the character hasn't taken are **shown greyed out** (decided 2026-12-05), so you can see what's coming when levelling up.
 
 ## 2. Look-up at a glance
