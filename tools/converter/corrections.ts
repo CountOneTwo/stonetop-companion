@@ -193,8 +193,8 @@ export const playbookCorrections: Record<string, PlaybookCorrections> = {
       },
     ],
   },
-  // Strange Appetites: three options on the last line (guessed from the words; to check against the book).
-  revenant: { splitOptionLines: { 'bone & marrow rotting meat eyes': ['bone & marrow', 'rotting meat', 'eyes'] } },
+  // Strange Appetites: three options on the last line (checked against the book, 2026-12-06).
+  revenant: { splitOptionLinesChecked: true, splitOptionLines: { 'bone & marrow rotting meat eyes': ['bone & marrow', 'rotting meat', 'eyes'] } },
   // Follower sheets: lines that hold several options (checked against the book, 2026-12-06: "rites of..."
   // heads 3 more options, e.g. the rite of ecstasy, intoxication or moonlight; the companion traits are separate).
   'initiates-of-danu': {

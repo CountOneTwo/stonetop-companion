@@ -5,6 +5,7 @@ import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import type { Entry } from '../../src/core/model'
 import { convertBasicMoves } from './basicMoves'
+import { markBlanks } from './blanks'
 import { basicMoveBoundaries, chapterMoves, playbookCorrections } from './corrections'
 import type { Flag } from './flags'
 import { slug } from './inline'
@@ -68,6 +69,7 @@ export function convertAll(readSource: (path: string) => string): { outputs: Map
     ...followerSheets.map((i) => ({ title: `Insert: ${i.entries[0].name.en}`, entries: i.entries })),
   ]
   const allEntries = groups.flatMap((g) => g.entries)
+  markBlanks(allEntries)
   const rollsAsText = new Set(chapterMoves.flatMap((c) => c.moves.filter((m) => m.rollsAsText).map((m) => `move/${slug(m.name)}`)))
   const flags: Flag[] = [...basic.flags, ...[...chapters.values()].flatMap((g) => g.flags), ...playbooks.flatMap((p) => p.flags), ...inserts.flatMap((i) => i.flags), ...followerSheets.flatMap((i) => i.flags), ...selfCheck(allEntries, rollsAsText)]
 

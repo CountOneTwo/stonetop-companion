@@ -411,8 +411,11 @@ describe('inserts', () => {
     expect(bird.blank).toBe(true)
     const legend = block(companion, 'choice', 'each-time-you-take-beast-of-legend-pick-1')
     expect(legend).toMatchObject({ pick: 2, minimumPick: 0 })
-    expect(legend.options[1].alsoTicks).toContain('bird-falcon-eagle-owl-buzzard-magpie-traits/4-hp')
-    expect(legend.options[1].alsoTicks).toContain('steed-horse-mule-traits/1-armor-hide')
+    // Beast of Legend's boost goes into each type's write-in trait, so it stacks (and works for the Brute).
+    expect(legend.options[1].alsoTicks?.options).toHaveLength(5)
+    expect(legend.options[1].alsoTicks?.options).toContain('brute-bear-boar-wolverine-aurochs-drake-traits/write-in')
+    expect(legend.options[1].alsoTicks?.writes?.en).toBe('+4 HP, +1 armor')
+    expect(traits?.options.at(-1)).toMatchObject({ id: 'write-in', label: { en: '___' }, blank: true })
     expect(moves.map((m) => m.name.en)).toContain('Loyal to the End')
   })
 
@@ -432,6 +435,19 @@ describe('inserts', () => {
     expect(afon.find((b) => b.id === 'afon/damage')).toMatchObject({ text: { en: '<b>Damage</b> bronze hatchet d6 (<i>hand</i>)' } })
     expect(afon.find((b): b is TrackBlock => b.id === 'afon/hp')?.maximum).toBe(8)
     expect(afon.filter((b) => b.type === 'choice').map((b) => b.type === 'choice' && b.options.length)).toEqual([3, 3, 3, 3])
+  })
+
+  it('makes every printed line (___) in an option or box a blank to write in', () => {
+    const hero = entries('the-would-be-hero')[0]
+    const shield = block(hero, 'choice', 'special-possessions').options.find((o) => o.id === 'a-shield-bearing-s-crest')
+    expect(shield?.blank).toBe(true)
+    const move = entry(entries('the-would-be-hero'), 'move/the-would-be-hero/potential-for-greatness')
+    const greatness = move.blocks.filter((b) => b.type === 'checkbox' && /^box-\d$/.test(b.id))
+    expect(greatness.length).toBe(6)
+    expect(greatness.every((b) => b.type === 'checkbox' && b.blank)).toBe(true)
+    const ranger = block(entries('the-ranger')[0], 'choice', 'special-possessions').options.find((o) => o.blank && o.label.en === '___')
+    expect(ranger?.id).toBe('write-in')
+    expect(block(entries('the-lightbearer')[0], 'choice', 'praise-the-day-4').options.some((o) => o.blank)).toBe(true)
   })
 
   it('makes the Followers sheet a repeatable form', () => {

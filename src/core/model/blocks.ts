@@ -92,6 +92,8 @@ export type CheckboxBlock = BlockBase & {
   rule?: CheckboxRule
   /** How often it can be taken, if more than once (e.g. Improved Stat: 3). */
   timesTakeable?: number
+  /** The label has a blank (written ___) the player fills in, e.g. "(at level ___)". */
+  blank?: boolean
 }
 
 /** One option of a choice block. */
@@ -106,10 +108,11 @@ export type ChoiceOption = {
   blank?: boolean
   /**
    * Other options this one ticks too, as "<choice id>/<option id>"; only those inside an option the
-   * character has picked count, and they come on top of that choice's pick (Beast of Legend's
-   * "+4 HP and +1 armor" ticks those traits of the companion's type).
+   * character has picked count, and they come on top of that choice's pick. When they are blanks,
+   * `writes` is written into them. Beast of Legend's "+4 HP and +1 armor" ticks the write-in trait
+   * of the companion's type and writes "+4 HP, +1 armor" there.
    */
-  alsoTicks?: string[]
+  alsoTicks?: { options: string[]; writes?: LocalizedText }
   /** What comes with the option: its text, and maybe its own move or a nested choice. */
   details?: Block[]
 }

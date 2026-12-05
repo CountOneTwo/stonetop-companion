@@ -178,7 +178,9 @@ function convertOneFollower(markers: Marker[], blocks: Block[], uniqueId: Unique
     const h = html(m)
     const plain = plainText(h)
     if (m.tag === 'HR') {
-      if (nested) nested = undefined
+      // The line after a type's traits is a blank trait to write in (the extraction shows it as a divider).
+      if (nested) nested.options.push({ id: 'write-in', label: english('___'), blank: true })
+      nested = undefined
       continue
     }
     if (m.tag === 'P') {
@@ -283,8 +285,9 @@ function convertOneFollower(markers: Marker[], blocks: Block[], uniqueId: Unique
 }
 
 /**
- * Beast of Legend's "They get +4 HP and +1 armor": picking it ticks the "+4 HP" and "+1 armor" traits
- * of the companion's type (they come on top of the type's "Pick N more").
+ * Beast of Legend's "They get +4 HP and +1 armor": picking it ticks the write-in trait of the companion's
+ * type and writes "+4 HP, +1 armor" there. So it stacks with the "+4 HP" and "+1 armor" traits, and works
+ * for the Brute too, which has no "+4 HP" trait (checked with the user against the book, 2026-12-06).
  */
 function linkBeastOfLegend(blocks: Block[], flags: FlagList, insertId: string): void {
   const types = blocks.find((b): b is ChoiceBlock => b.type === 'choice' && b.id === 'type')
@@ -292,18 +295,13 @@ function linkBeastOfLegend(blocks: Block[], flags: FlagList, insertId: string): 
     .flatMap((b) => (b.type === 'choice' ? b.options : []))
     .find((o) => /^They get \+4 HP and \+1 armor$/.test(plainText(o.label.en)))
   if (!types || !boost) return
-  const ticks: string[] = []
+  const options: string[] = []
   for (const type of types.options) {
     const traits = type.details?.find((b): b is ChoiceBlock => b.type === 'choice')
-    if (!traits) continue
-    const typeName = plainText(type.label.en).split(' ')[0]
-    for (const start of ['+4 HP', '+1 armor']) {
-      const trait = traits.options.find((o) => plainText(o.label.en).startsWith(start))
-      if (trait) ticks.push(`${traits.id}/${trait.id}`)
-      else flags.add(`Beast of Legend's "+4 HP and +1 armor": the ${typeName} has no "${start}" trait to tick.`, undefined, insertId)
-    }
+    if (traits?.options.some((o) => o.id === 'write-in')) options.push(`${traits.id}/write-in`)
+    else flags.add(`Beast of Legend's "+4 HP and +1 armor": ${plainText(type.label.en)} has no write-in trait.`, undefined, insertId)
   }
-  boost.alsoTicks = ticks
+  boost.alsoTicks = { options, writes: english('+4 HP, +1 armor') }
 }
 
 /** Initiates of Danu: one ready-made follower per H3 heading. */

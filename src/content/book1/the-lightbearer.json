@@ -1049,8 +1049,9 @@
             {
               "id": "when-you-first-laid-eyes-upon-the",
               "label": {
-                "en": "… when you first laid eyes upon the _______"
-              }
+                "en": "… when you first laid eyes upon the ___"
+              },
+              "blank": true
             }
           ],
           "minimumPick": 2

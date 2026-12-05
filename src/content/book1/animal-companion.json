@@ -168,6 +168,13 @@
                       "label": {
                         "en": "<i>tireless</i>"
                       }
+                    },
+                    {
+                      "id": "write-in",
+                      "label": {
+                        "en": "___"
+                      },
+                      "blank": true
                     }
                   ],
                   "taken": {}
@@ -311,6 +318,13 @@
                       "label": {
                         "en": "<i>thieving</i>"
                       }
+                    },
+                    {
+                      "id": "write-in",
+                      "label": {
+                        "en": "___"
+                      },
+                      "blank": true
                     }
                   ],
                   "taken": {}
@@ -424,6 +438,13 @@
                       "label": {
                         "en": "<i>tough</i>"
                       }
+                    },
+                    {
+                      "id": "write-in",
+                      "label": {
+                        "en": "___"
+                      },
+                      "blank": true
                     }
                   ],
                   "taken": {}
@@ -561,6 +582,13 @@
                       "label": {
                         "en": "<i>terrifying</i>"
                       }
+                    },
+                    {
+                      "id": "write-in",
+                      "label": {
+                        "en": "___"
+                      },
+                      "blank": true
                     }
                   ],
                   "taken": {}
@@ -674,6 +702,13 @@
                       "label": {
                         "en": "<i>swift</i>"
                       }
+                    },
+                    {
+                      "id": "write-in",
+                      "label": {
+                        "en": "___"
+                      },
+                      "blank": true
                     }
                   ],
                   "taken": {}
@@ -806,17 +841,18 @@
               "label": {
                 "en": "They get +4 HP and +1 armor"
               },
-              "alsoTicks": [
-                "bird-falcon-eagle-owl-buzzard-magpie-traits/4-hp",
-                "bird-falcon-eagle-owl-buzzard-magpie-traits/1-armor-agility",
-                "critter-cat-fox-possum-raccoon-weasel-traits/4-hp",
-                "critter-cat-fox-possum-raccoon-weasel-traits/1-armor-agility",
-                "brute-bear-boar-wolverine-aurochs-drake-traits/1-armor-hide-scales-etc",
-                "predator-hound-wolf-cougar-drake-traits/4-hp",
-                "predator-hound-wolf-cougar-drake-traits/1-armor-hide",
-                "steed-horse-mule-traits/4-hp",
-                "steed-horse-mule-traits/1-armor-hide"
-              ]
+              "alsoTicks": {
+                "options": [
+                  "bird-falcon-eagle-owl-buzzard-magpie-traits/write-in",
+                  "critter-cat-fox-possum-raccoon-weasel-traits/write-in",
+                  "brute-bear-boar-wolverine-aurochs-drake-traits/write-in",
+                  "predator-hound-wolf-cougar-drake-traits/write-in",
+                  "steed-horse-mule-traits/write-in"
+                ],
+                "writes": {
+                  "en": "+4 HP, +1 armor"
+                }
+              }
             },
             {
               "id": "they-develop-a-unique-ability-or-trait",

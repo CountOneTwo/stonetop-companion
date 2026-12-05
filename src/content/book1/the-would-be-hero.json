@@ -938,13 +938,15 @@
               "id": "a-shield-bearing-s-crest",
               "label": {
                 "en": "◇◇ A shield, bearing ___'s crest"
-              }
+              },
+              "blank": true
             },
             {
               "id": "a-wool-cloak-woven-just-for-you-by",
               "label": {
                 "en": "◇ A wool cloak, woven just for you by ___"
-              }
+              },
+              "blank": true
             },
             {
               "id": "a-letter-spattered-with-tears-and-blood",
@@ -1977,42 +1979,48 @@
           "type": "checkbox",
           "label": {
             "en": "Increase the stat you rolled by 1, to a max of +2 (at level ___)"
-          }
+          },
+          "blank": true
         },
         {
           "id": "box-2",
           "type": "checkbox",
           "label": {
             "en": "Increase the stat you rolled by 1, to a max of +2 (at level ___)"
-          }
+          },
+          "blank": true
         },
         {
           "id": "box-3",
           "type": "checkbox",
           "label": {
             "en": "Increase the stat you rolled by 1, to a max of +2 (at level ___)"
-          }
+          },
+          "blank": true
         },
         {
           "id": "box-4",
           "type": "checkbox",
           "label": {
             "en": "Increase the stat you rolled by 1, to a max of +2 (at level ___)"
-          }
+          },
+          "blank": true
         },
         {
           "id": "box-5",
           "type": "checkbox",
           "label": {
             "en": "Increase your max HP by 4 (at level ___)"
-          }
+          },
+          "blank": true
         },
         {
           "id": "box-6",
           "type": "checkbox",
           "label": {
             "en": "Increase your damage die to a d8 (at level ___)"
-          }
+          },
+          "blank": true
         }
       ],
       "links": [
