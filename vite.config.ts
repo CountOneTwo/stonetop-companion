@@ -15,6 +15,12 @@ export default defineConfig({
     VitePWA({
       registerType: 'autoUpdate',
       includeAssets: ['favicon.ico', 'icon.svg', 'apple-touch-icon-180x180.png'],
+      workbox: {
+        // The content preview page (tools/converter) is a separate page, not part of the offline app:
+        // don't answer it with the app, and don't store it for offline use.
+        navigateFallbackDenylist: [/content-preview\.html$/],
+        globIgnores: ['**/content-preview.html'],
+      },
       manifest: {
         name: 'Stonetop Companion',
         short_name: 'Stonetop',
