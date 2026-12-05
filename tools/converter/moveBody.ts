@@ -7,7 +7,7 @@
 //   results  the text of each result band, for showing after a roll
 //   hold     what a move lets you hold and spend (e.g. Readiness)
 //   track    a move's own marks (◇◇◇◇◇)
-import type { Block, HoldBlock, LocalizedText, ResultsBlock, RollBlock, StatKey, TextStyle } from '../../src/core/model'
+import type { Block, HoldBlock, LocalizedText, ResultsBlock, RollBlock, StatKey, SteadingStat, TextStyle } from '../../src/core/model'
 import { english, plainText } from './inline'
 
 /** One line of a move's text. "stat-line" is a "+STR to …" line under "roll...". */
@@ -18,12 +18,15 @@ export type BodyItem = {
 }
 
 const statKeys: StatKey[] = ['STR', 'DEX', 'INT', 'WIS', 'CON', 'CHA']
-const statPattern = 'STR|DEX|INT|WIS|CON|CHA|nothing'
+const steadingStats: SteadingStat[] = ['Fortunes', 'Prosperity', 'Population', 'Defenses']
+// "+STAT" (Struggle as One, "per Defy Danger") means any of the six.
+const statPattern = 'STR|DEX|INT|WIS|CON|CHA|STAT|nothing|Fortunes|Prosperity|Population|Defenses'
 export const rollPattern = new RegExp(
   `\\broll\\s+(\\+(?:${statPattern})(?:\\s*(?:,|or)\\s*\\+(?:${statPattern}))*)(?!\\s+instead)`,
   'i',
 )
-const bandPattern = /(?:<b>\s*)?(on a 10\+|on a 7-9|on a 7–9|on a 7\+|on a 6-|either way)(?:\s*<\/b>)?/gi
+// "On a 6- either way" (Trade & Barter: buying or selling) is one marker, the miss.
+const bandPattern = /(?:<b>\s*)?(on a 10\+|on a 7-9|on a 7–9|on a 7\+|on a 6-(?:\s+either way)?|either way)(?:\s*<\/b>)?/gi
 
 type BandKey = 'strongHit' | 'weakHit' | 'both' | 'miss' | 'eitherWay'
 
@@ -54,7 +57,7 @@ function tidyBand(html: string): string {
     .replace(/^(\s|<\/b>|[,:])+/, '')
     .replace(/[;\s]+$/, '')
     .trim()
-  return text.replace(/^(<[bi]>)*([a-z])/, (all, _tags: string, letter: string) => all.slice(0, -1) + letter.toUpperCase())
+  return balanceTags(text).replace(/^(<[bi]>)*([a-z])/, (all, _tags: string, letter: string) => all.slice(0, -1) + letter.toUpperCase())
 }
 
 type FoundRoll = { index: number; consumed: number; block: RollBlock; html: string }
@@ -89,9 +92,12 @@ export function findRoll(items: BodyItem[], idPrefix: string): FoundRoll | undef
     const match = findOwnRoll(combinedPlain)
     if (!match) continue
     const named = [...match.stats.matchAll(new RegExp(`\\+(${statPattern})`, 'gi'))].map((m) => m[1])
-    const stats = named.map((s) => s.toUpperCase()).filter((s): s is StatKey => statKeys.includes(s as StatKey))
+    const anyStat = named.includes('STAT')
+    const stats = anyStat ? [...statKeys] : named.map((s) => s.toUpperCase()).filter((s): s is StatKey => statKeys.includes(s as StatKey))
     const block: RollBlock = { id: `${idPrefix}roll`, type: 'roll', stats }
     if (named.some((s) => s.toLowerCase() === 'nothing')) block.allowNoStat = true
+    const steading = steadingStats.find((s) => named.some((n) => n.toLowerCase() === s.toLowerCase()))
+    if (steading) block.steadingStat = steading
     // Only the part after the roll can hold results: find the same "roll" word in the markup.
     let rollAt = -1
     for (let n = 0; n <= match.wordsBefore; n++) rollAt = combinedHtml.toLowerCase().indexOf('roll', rollAt + 1)
@@ -249,4 +255,23 @@ export function convertMoveBody(items: BodyItem[], idPrefix = ''): Block[] {
     }
   }
   return blocks
+}
+
+/**
+ * Drops closing tags without an opening one and closes tags left open: a piece cut out of a line
+ * ("<b>On a 7-9 when you're looking to sell</b>" → "when you're looking to sell</b>").
+ */
+export function balanceTags(html: string): string {
+  const open: string[] = []
+  const kept = html.replace(/<(\/?)([bi])>/g, (tag, closing: string, name: string) => {
+    if (!closing) {
+      open.push(name)
+      return tag
+    }
+    const at = open.lastIndexOf(name)
+    if (at < 0) return ''
+    open.splice(at, 1)
+    return tag
+  })
+  return kept + open.reverse().map((name) => `</${name}>`).join('')
 }

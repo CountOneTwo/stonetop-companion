@@ -275,7 +275,7 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "When you <b><i>take up a defensive stance</i></b> or <b><i>jump in to protect others</i></b>, roll"
+            "en": "When you <b><i>take up a defensive stance</i></b> or <b><i>jump in to protect others</i></b>, roll +CON: <b>on a 10+</b>, hold 3 Readiness (or 4 if you bear a shield); <b>on a 7-9</b>, hold 1 Readiness (or 2 with a shield)."
           }
         },
         {
@@ -283,19 +283,11 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "+CON: <b>on a 10+</b>, hold 3 Readiness (or 4 if you bear a shield); <b>on a 7-9</b>, hold 1 Readiness (or 2 with a shield)."
-          }
-        },
-        {
-          "id": "text-3",
-          "type": "text",
-          "style": "paragraph",
-          "text": {
             "en": "You can spend Readiness 1-for-1 to:"
           }
         },
         {
-          "id": "text-4",
+          "id": "text-3",
           "type": "text",
           "style": "bullet",
           "text": {
@@ -303,7 +295,7 @@
           }
         },
         {
-          "id": "text-5",
+          "id": "text-4",
           "type": "text",
           "style": "bullet",
           "text": {
@@ -311,7 +303,7 @@
           }
         },
         {
-          "id": "text-6",
+          "id": "text-5",
           "type": "text",
           "style": "bullet",
           "text": {
@@ -319,7 +311,7 @@
           }
         },
         {
-          "id": "text-7",
+          "id": "text-6",
           "type": "text",
           "style": "bullet",
           "text": {
@@ -327,7 +319,7 @@
           }
         },
         {
-          "id": "text-8",
+          "id": "text-7",
           "type": "text",
           "style": "paragraph",
           "text": {
@@ -814,19 +806,11 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "When you <b><i>study a situation or person</i></b>, looking to the GM for insight, roll"
+            "en": "When you <b><i>study a situation or person</i></b>, looking to the GM for insight, roll +WIS: <b>on a 10+</b>, ask the GM 3 questions from the list below; <b>on a 7-9</b>, ask 1; <b>either way</b>, take advantage on your next move to act on the answers."
           }
         },
         {
           "id": "text-2",
-          "type": "text",
-          "style": "paragraph",
-          "text": {
-            "en": "+WIS: <b>on a 10+</b>, ask the GM 3 questions from the list below; <b>on a 7-9</b>, ask 1; <b>either way</b>, take advantage on your next move to act on the answers."
-          }
-        },
-        {
-          "id": "text-3",
           "type": "text",
           "style": "question",
           "text": {
@@ -834,7 +818,7 @@
           }
         },
         {
-          "id": "text-4",
+          "id": "text-3",
           "type": "text",
           "style": "question",
           "text": {
@@ -842,7 +826,7 @@
           }
         },
         {
-          "id": "text-5",
+          "id": "text-4",
           "type": "text",
           "style": "question",
           "text": {
@@ -850,7 +834,7 @@
           }
         },
         {
-          "id": "text-6",
+          "id": "text-5",
           "type": "text",
           "style": "question",
           "text": {
@@ -858,7 +842,7 @@
           }
         },
         {
-          "id": "text-7",
+          "id": "text-6",
           "type": "text",
           "style": "question",
           "text": {
@@ -866,7 +850,7 @@
           }
         },
         {
-          "id": "text-8",
+          "id": "text-7",
           "type": "text",
           "style": "question",
           "text": {

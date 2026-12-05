@@ -5,7 +5,7 @@ import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import type { Entry } from '../../src/core/model'
 import { convertBasicMoves } from './basicMoves'
-import { basicMoveBoundaries, playbookCorrections } from './corrections'
+import { basicMoveBoundaries, chapterMoves, playbookCorrections } from './corrections'
 import type { Flag } from './flags'
 import { slug } from './inline'
 import { convertPlaybook } from './playbook'
@@ -27,9 +27,25 @@ function contentFile(entries: Entry[]): string {
   return `${JSON.stringify({ attribution, entries }, null, 2)}\n`
 }
 
+const chapterTitles: Record<string, string> = {
+  'special-moves': 'Special moves',
+  'expedition-moves': 'Expedition moves',
+  'homefront-moves': 'Homefront moves',
+  'follower-moves': 'Follower moves',
+}
+
 /** Runs the whole conversion. Returns the files to write (path → content) and the spots to check, so tests can check them too. */
 export function convertAll(readSource: (path: string) => string): { outputs: Map<string, string>; flags: Flag[] } {
   const basic = convertBasicMoves(readSource('book1/player-moves.txt'), 'book1/player-moves.txt', basicMoveBoundaries)
+  // The other player moves, one output file per group (special, expedition, homefront, follower moves).
+  const chapters = new Map<string, { entries: Entry[]; flags: Flag[] }>()
+  for (const chapter of chapterMoves) {
+    const result = convertBasicMoves(readSource(chapter.file), chapter.file, chapter.moves, chapter.tag)
+    const group = chapters.get(chapter.output) ?? { entries: [], flags: [] }
+    group.entries.push(...result.entries)
+    group.flags.push(...result.flags)
+    chapters.set(chapter.output, group)
+  }
   const convert = (name: string, otherMoves?: Map<string, string>) =>
     convertPlaybook(readSource(`book1/${name}.txt`), `book1/${name}.txt`, playbookCorrections[name], otherMoves)
   // A first pass finds every playbook's moves, so a requirement can name another playbook's move.
@@ -42,13 +58,16 @@ export function convertAll(readSource: (path: string) => string): { outputs: Map
   }))
   const groups = [
     { title: 'Basic moves', entries: basic.entries },
+    ...[...chapters].map(([output, group]) => ({ title: chapterTitles[output] ?? output, entries: group.entries })),
     ...playbooks.map((p) => ({ title: p.entries[0].name.en, entries: p.entries })),
   ]
   const allEntries = groups.flatMap((g) => g.entries)
-  const flags: Flag[] = [...basic.flags, ...playbooks.flatMap((p) => p.flags), ...selfCheck(allEntries)]
+  const rollsAsText = new Set(chapterMoves.flatMap((c) => c.moves.filter((m) => m.rollsAsText).map((m) => `move/${slug(m.name)}`)))
+  const flags: Flag[] = [...basic.flags, ...[...chapters.values()].flatMap((g) => g.flags), ...playbooks.flatMap((p) => p.flags), ...selfCheck(allEntries, rollsAsText)]
 
   const outputs = new Map<string, string>()
   outputs.set('src/content/book1/basic-moves.json', contentFile(basic.entries))
+  for (const [output, group] of chapters) outputs.set(`src/content/book1/${output}.json`, contentFile(group.entries))
   for (const p of playbooks) outputs.set(`src/content/book1/${p.name}.json`, contentFile(p.entries))
   outputs.set('public/content-preview.html', renderPreview(groups, flags, `Converted from ${attribution.source}.`))
   return { outputs, flags }

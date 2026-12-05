@@ -45,7 +45,10 @@ function renderBlock(block: Block, entries: Map<string, Entry>): string {
     case 'trigger':
       return ruleData('trigger', html(block.text.en))
     case 'roll':
-      return ruleData('roll', block.stats.map((s) => `+${s}`).join(' or ') + (block.allowNoStat ? ' or +nothing' : ''))
+      return ruleData(
+        'roll',
+        [...block.stats.map((s) => `+${s}`), ...(block.allowNoStat ? ['+nothing'] : []), ...(block.steadingStat ? [`+${block.steadingStat} (steading)`] : [])].join(' or '),
+      )
     case 'results': {
       const rows = [
         ['10+', block.strongHit],

@@ -19,6 +19,86 @@ export const basicMoveBoundaries: { name: string; endsBefore: string }[] = [
   { name: 'SEEK INSIGHT', endsBefore: 'Seek Insight triggers when' },
 ]
 
+/**
+ * The other player moves, by chapter: where each one ends (like basicMoveBoundaries), and the
+ * output file. A move printed in two chapters is taken from the one the book's list of player moves
+ * points to (Recover and Make Camp: Expeditions; Convalesce: Harm & Healing, page 249).
+ */
+export type ChapterMove = {
+  name: string
+  endsBefore: string
+  /** The move has several rolls (Seasons Change: one per season): kept as text only, no trigger, roll or results. */
+  rollsAsText?: boolean
+  /** The miss goes on in the next paragraph, which starts with this text (Trade & Barter). */
+  missContinuesWith?: string
+}
+
+export const chapterMoves: { file: string; tag: string; output: string; moves: ChapterMove[] }[] = [
+  {
+    file: 'book1/player-moves.txt',
+    tag: 'special-move',
+    output: 'special-moves',
+    moves: [
+      { name: 'ADVANTAGE/DISADVANTAGE', endsBefore: 'Advantage usually means' },
+      { name: 'BURN BRIGHTLY', endsBefore: "PCs can't <b>Level Up</b>" },
+      { name: 'END OF SESSION', endsBefore: 'The End of Session move is a ritual' },
+      { name: "DEATH'S DOOR", endsBefore: 'This move is discussed in detail on page 245' },
+    ],
+  },
+  {
+    file: 'book1/expeditions.txt',
+    tag: 'expedition-move',
+    output: 'expedition-moves',
+    moves: [
+      { name: 'CHART A COURSE', endsBefore: 'When the players start talking about leaving town' },
+      { name: 'OUTFIT', endsBefore: 'When a player Outfits' },
+      { name: 'REQUISITION', endsBefore: 'At the start of play, Stonetop owns' },
+      { name: 'HAVE WHAT YOU NEED', endsBefore: 'This move lets the players convert' },
+      { name: 'RECOVER', endsBefore: 'Characters will often need to Recover' },
+      { name: 'STRUGGLE AS ONE', endsBefore: 'This move triggers when the whole party' },
+      { name: 'KEEP COMPANY', endsBefore: 'This move helps to develop characters' },
+      { name: 'MAKE CAMP', endsBefore: 'Make Camp happens when the party' },
+      { name: 'FORAGE', endsBefore: 'This move represents one' },
+      { name: 'RETURN TRIUMPHANT', endsBefore: 'A successful adventure boosts morale' },
+    ],
+  },
+  {
+    file: 'book1/homefront.txt',
+    tag: 'homefront-move',
+    output: 'homefront-moves',
+    moves: [
+      { name: 'SEASONS CHANGE', endsBefore: 'In winter, the village consumes', rollsAsText: true },
+      { name: 'BOLSTER', endsBefore: 'This move happens during downtime' },
+      { name: 'DEPLOY', endsBefore: "Sending a steading's people into danger" },
+      { name: 'LEVEL UP', endsBefore: 'PCs can\'t Level Up "in the field."' },
+      { name: 'MAKE A PLAN', endsBefore: 'Make a Plan is a formal way' },
+      { name: 'MEET WITH DISASTER', endsBefore: 'This move triggers when something clearly' },
+      { name: 'MUSTER', endsBefore: 'When a PC Musters the village' },
+      { name: 'PULL TOGETHER', endsBefore: 'The PCs might have the village Pull Together' },
+      {
+        name: 'TRADE & BARTER',
+        endsBefore: '"Commonly available" items include',
+        missContinuesWith: "If you want to acquire/sell it, you'll need to travel",
+      },
+    ],
+  },
+  {
+    file: 'book1/harm-healing.txt',
+    tag: 'homefront-move',
+    output: 'homefront-moves',
+    moves: [{ name: 'CONVALESCE', endsBefore: 'This move lets the PCs "reset"' }],
+  },
+  {
+    file: 'book1/npcs-followers.txt',
+    tag: 'follower-move',
+    output: 'follower-moves',
+    moves: [
+      { name: 'ORDER FOLLOWERS', endsBefore: 'Followers are NPCs' },
+      { name: 'STRENGTHEN YOUR BOND', endsBefore: 'Each follower has a cost' },
+    ],
+  },
+]
+
 export type PlaybookCorrections = {
   /**
    * Sections printed as several short lines ("choose 1 on each line") that the extraction

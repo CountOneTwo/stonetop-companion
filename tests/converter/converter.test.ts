@@ -327,6 +327,45 @@ describe('all playbooks', () => {
   })
 })
 
+describe('special, expedition, homefront and follower moves', () => {
+  const { outputs, flags } = convertAll(readSourceFile)
+  const entries = (name: string): Entry[] => JSON.parse(outputs.get(`src/content/book1/${name}.json`) ?? '{"entries":[]}').entries
+  const all = ['special-moves', 'expedition-moves', 'homefront-moves', 'follower-moves'].flatMap(entries)
+
+  it('finds all 26, with no spots to check', () => {
+    expect(entries('special-moves').map((e) => e.name.en)).toEqual(['Advantage/disadvantage', 'Burn Brightly', 'End of Session', "Death's Door"])
+    expect(entries('expedition-moves')).toHaveLength(10)
+    expect(entries('homefront-moves')).toHaveLength(10)
+    expect(entries('follower-moves')).toHaveLength(2)
+    expect(flags).toEqual([])
+  })
+
+  it('reads steading rolls and "+STAT"', () => {
+    const roll = (id: string) => block(entry(all, id), 'roll')
+    expect(roll('move/muster')).toMatchObject({ stats: [], steadingStat: 'Population' })
+    expect(roll('move/trade-and-barter').steadingStat).toBe('Prosperity')
+    expect(roll('move/deploy').steadingStat).toBe('Defenses')
+    expect(roll('move/struggle-as-one').stats).toHaveLength(6)
+    // One roll per season: kept as text.
+    expect(entry(all, 'move/seasons-change').blocks.every((b) => b.type === 'text')).toBe(true)
+  })
+
+  it('reads results that go on past a marker', () => {
+    const results = block(entry(all, 'move/trade-and-barter'), 'results')
+    expect(results.eitherWay).toBeUndefined()
+    expect(results.weakHit?.en).not.toContain('</b>')
+    expect(results.miss?.en).toBe("Don't mark XP. If you want to acquire/sell it, you'll need to travel to ___ or wait until next season, and then try again.")
+  })
+
+  it('ends each move before the advice for the GM, and joins broken lines', () => {
+    const levelUp = entry(all, 'move/level-up')
+    const text = levelUp.blocks.flatMap((b) => (b.type === 'text' ? [b.text.en] : []))
+    expect(text.at(-1)).toMatch(/^6\) Review your Instinct and Appearance/)
+    expect(text.join(' ')).toContain('3) Choose a new move from your class playbook')
+    expect(block(entry(all, 'move/return-triumphant'), 'text').text.en).toContain('increase Fortunes by 1.')
+  })
+})
+
 describe('generated files', () => {
   it('are up to date with the converter (run "npm run content:convert" if this fails)', () => {
     for (const [path, content] of convertAll(readSourceFile).outputs) {

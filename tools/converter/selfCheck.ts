@@ -34,7 +34,8 @@ function allBlockIds(blocks: Block[]): string[] {
   return blocks.flatMap((b) => [b.id, ...(b.type === 'choice' ? b.options.flatMap((o) => allBlockIds(o.details ?? [])) : []), ...(b.type === 'repeat' ? allBlockIds(b.blocks) : [])])
 }
 
-export function selfCheck(entries: Entry[]): Flag[] {
+/** rollsAsText: ids of moves whose rolls are kept as text on purpose (corrections.ts → rollsAsText). */
+export function selfCheck(entries: Entry[], rollsAsText: Set<string> = new Set()): Flag[] {
   const flags: Flag[] = []
   const add = (entry: Entry, message: string) => flags.push({ file: 'self-check', entryId: entry.id, message })
   const ids = new Set<string>()
@@ -57,7 +58,7 @@ export function selfCheck(entries: Entry[]): Flag[] {
 
       // A move whose text says "roll +STAT" should have a roll (and a roll should have results).
       const saysRoll = scope.blocks.some((b) => b.type === 'text' && findOwnRoll(plainText(b.text.en)) !== undefined)
-      if (saysRoll && !roll) add(entry, `${scope.where}: the text says "roll +…" but no roll was read.`)
+      if (saysRoll && !roll && !rollsAsText.has(entry.id)) add(entry, `${scope.where}: the text says "roll +…" but no roll was read.`)
       if (roll && !results) add(entry, `${scope.where}: a roll without results.`)
 
       // A move that says it can be taken again ("Each time you take this move", "a different playbook
@@ -72,9 +73,12 @@ export function selfCheck(entries: Entry[]): Flag[] {
       if (results) {
         const bands = [results.strongHit, results.weakHit, results.miss, results.eitherWay, ...(results.list ?? [])]
         for (const band of bands) {
+          // Sentence by sentence: a result can go on in the next paragraph (Trade & Barter's miss).
           for (const line of band?.en.split('\n') ?? []) {
-            const piece = normalize(line.replace(/^• /, ''))
-            if (piece && !allText.includes(piece)) add(entry, `${scope.where}: the result text "${plainText(line)}" is not found word for word in the move.`)
+            for (const sentence of line.replace(/^• /, '').split(/(?<=[.!?])\s+/)) {
+              const piece = normalize(sentence)
+              if (piece && !allText.includes(piece)) add(entry, `${scope.where}: the result text "${plainText(sentence)}" is not found word for word in the move.`)
+            }
           }
         }
       }

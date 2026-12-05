@@ -26,7 +26,7 @@ Why this matters:
 |---|---|---|
 | `text` | Text as printed: heading, paragraph, bullet, question, numbered step, "(Requires …)" | Move description |
 | `trigger` | "When you …" (the short form, for the compact view) | Defy Danger's trigger |
-| `roll` | A roll with a stat (or a choice of stats) | "+DEX or +CON" |
+| `roll` | A roll with a stat (or a choice of stats), or with a steading stat (+Fortunes, +Prosperity, +Population, +Defenses) | "+DEX or +CON" |
 | `results` | The 10+ / 7–9 / 6- / "either way" outcomes, plus a list they refer to | Defy Danger's results |
 | `checkbox` | One box that can be ticked (with optional rule: requires a move, one of several moves (also another playbook's, e.g. Alpha: Wild Speech or the Blessed's Spirit Tongue), a level, playbook or stat, all boxes of another move ticked (Superior Stat: all 6 marks in Potential for Greatness); replaces another move; can be taken N times, the boxes printed next to it) | A playbook move |
 | `choice` | Pick N from a list (or "pick 1 or 2", "up to 3"); each option can carry its own blocks (text, a move, a nested choice); an option can have a load (◇ in front of an item) and a blank the player writes into ("running for your life from ___") | "Special possessions (pick 2)" |

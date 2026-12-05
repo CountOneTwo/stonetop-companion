@@ -41,11 +41,16 @@ export type TriggerBlock = BlockBase & {
   text: LocalizedText
 }
 
-/** A roll: 2d6 plus one of these stats (or plus nothing, if allowed). */
+/** A steading's stats, rolled by homefront moves ("roll +Fortunes"). */
+export type SteadingStat = 'Fortunes' | 'Prosperity' | 'Population' | 'Defenses'
+
+/** A roll: 2d6 plus one of these stats (or plus nothing, if allowed), or plus a steading stat. */
 export type RollBlock = BlockBase & {
   type: 'roll'
   stats: StatKey[]
   allowNoStat?: boolean
+  /** Rolled with the steading's stat instead (e.g. Muster: +Fortunes). */
+  steadingStat?: SteadingStat
 }
 
 /** The outcomes of a roll, as rule data for the dice. Any band the move doesn't mention is missing. */
