@@ -91,6 +91,12 @@ See the questions in the current discussion round; answers get folded in here.
 
 ## Part C: For both
 
+### C0. Mistakes can always be fixed (decided 2026-12-05)
+- **Every number and box can be changed by hand**, in both directions: XP, HP, hold, uses, move marks, level. Counters have **− and +**; boxes untick with a tap. Nothing the app fills in automatically (hold after a roll, XP after a miss) is locked.
+- After an automatic or one-tap change (Mark XP, a roll filling in hold, spending, ✕ dropping hold), a short **"Undo"** message appears at the bottom for a few seconds.
+- Rolls themselves stay in the roll history; they aren't undone (re-rolling a bad result isn't the point), but anything a roll changed can be.
+- Deleting something bigger (a character, a campaign, an insert, a board) asks first.
+
 ### C1. Notes linked to entries (decided 2026-12-05)
 - Any note (a player's session note, the GM's campaign notes) can be **linked to any entries**: a move, an item, a monster, a character, a board card, another note. One note can link to many entries.
 - Every linked entry shows a **small named note icon** (the note's title) wherever it appears. **Hovering** (PC) or **tapping** (phone, where there's no hover) shows the note's content in a small popup; from there, open the full note.
