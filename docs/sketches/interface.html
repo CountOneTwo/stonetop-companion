@@ -134,7 +134,7 @@
   .item { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
 
   /* Desktop: character columns */
-  .cols { flex: 1; display: grid; grid-template-columns: 1.1fr 1fr 1fr 1fr; gap: 12px; padding: 12px; overflow: hidden; }
+  .cols { flex: 1; display: grid; grid-template-columns: 1.1fr 1fr 1fr .9fr .9fr; gap: 12px; padding: 12px; overflow: hidden; }
   .col { display: flex; flex-direction: column; gap: 8px; overflow-y: auto; padding-right: 4px; }
   .col > h3 { margin: 0; font-size: 12px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
   .viewswitch { display: flex; gap: 0; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; font-size: 12px; }
@@ -232,7 +232,7 @@
           <div class="box" style="font-size:12px;"><h4>Companion insert</h4>▸ Wolf "Ash" · HP 6 / 8</div>
         </div>
         <div class="dicefab">🎲</div>
-        <div class="tabs"><div><b>📖</b>Playbook</div><div class="on"><b>◉</b>Sheet</div><div><b>⚔</b>Moves</div><div><b>🎒</b>Gear</div><div><b>✎</b>Story</div></div>
+        <div class="tabs"><div><b>📖</b>Playbook</div><div class="on"><b>◉</b>Sheet</div><div><b>⚔</b>Moves</div><div><b>🎒</b>Gear</div><div><b>🧩</b>Inserts</div><div><b>✎</b>Story</div></div>
       </div>
       <div class="label">Sheet tab</div>
       <div class="phone" style="height:auto; border-width:0; background:transparent; width:320px;"><div class="toast">✓ XP marked (5 of 10) <u>Undo</u></div></div>
@@ -290,7 +290,7 @@
           <div class="box move"><div><div class="name">Defy Danger</div><div class="trig">When you act despite a threat… <span class="note-icon">✎ Bridge</span></div></div><span class="btn">🎲</span></div>
           <div class="box move"><div><div class="name">Clash</div><div class="trig">When you … (trigger)</div></div><span class="btn">🎲 STR</span></div>
         </div>
-        <div class="tabs"><div><b>📖</b>Playbook</div><div><b>◉</b>Sheet</div><div class="on"><b>⚔</b>Moves</div><div><b>🎒</b>Gear</div><div><b>✎</b>Story</div></div>
+        <div class="tabs"><div><b>📖</b>Playbook</div><div><b>◉</b>Sheet</div><div class="on"><b>⚔</b>Moves</div><div><b>🎒</b>Gear</div><div><b>🧩</b>Inserts</div><div><b>✎</b>Story</div></div>
       </div>
       <div class="label">Moves tab</div>
       <div class="notes"><div class="annot">Moves show their full text by default; the tab scrolls (try it in this sketch). "Compact" shows only names and triggers for a quick overview.</div><div class="annot">Untaken playbook moves: greyed out, still fully readable</div><div class="annot">Move text: <em>Stonetop</em> by Jeremy Strandberg, CC BY-SA 4.0</div></div>
@@ -312,7 +312,7 @@
           <div class="box item"><div><b>Lantern of the Ford</b> <span class="badge-custom">Custom</span><br><span class="tag">arcanum</span> <span class="muted" style="font-size:11px">🔒 1 hidden part</span></div><span class="muted">1 load</span></div>
           <span class="btn solid" style="align-self:flex-start;">+ Add gear</span>
         </div>
-        <div class="tabs"><div><b>📖</b>Playbook</div><div><b>◉</b>Sheet</div><div><b>⚔</b>Moves</div><div class="on"><b>🎒</b>Gear</div><div><b>✎</b>Story</div></div>
+        <div class="tabs"><div><b>📖</b>Playbook</div><div><b>◉</b>Sheet</div><div><b>⚔</b>Moves</div><div class="on"><b>🎒</b>Gear</div><div><b>🧩</b>Inserts</div><div><b>✎</b>Story</div></div>
       </div>
       <div class="label">Gear tab</div>
     </div>
@@ -328,7 +328,7 @@
           <div class="box" style="font-size:12px;"><b>Session 4 · 2026-11-28</b><br>Crossed the old bridge, the wolf found tracks… <br><span class="note-icon">↳ Defy Danger</span> <span class="note-icon">↳ Great axe</span></div>
           <div class="box" style="font-size:12px;"><b>Session 3 · 2026-11-21</b><br>…</div>
         </div>
-        <div class="tabs"><div><b>📖</b>Playbook</div><div><b>◉</b>Sheet</div><div><b>⚔</b>Moves</div><div><b>🎒</b>Gear</div><div class="on"><b>✎</b>Story</div></div>
+        <div class="tabs"><div><b>📖</b>Playbook</div><div><b>◉</b>Sheet</div><div><b>⚔</b>Moves</div><div><b>🎒</b>Gear</div><div><b>🧩</b>Inserts</div><div class="on"><b>✎</b>Story</div></div>
       </div>
       <div class="label">Story tab with session notes</div>
       <div class="notes"><div class="annot">A note links to entries; those entries then show this note's icon</div></div>
@@ -349,6 +349,54 @@
       </div>
       <div class="label">The finder (here: + Add gear)</div>
       <div class="notes"><div class="annot">One finder everywhere: adding gear, adding opponents, pinning to a board, linking notes, 🔍 in the top bar. Each place pre-ticks the right filters; you can change them. Typos are forgiven; in German it also matches English names.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PLAYBOOK + INSERTS ON A PHONE ============ -->
+<section>
+  <h2>2b. Playbook and inserts on a phone</h2>
+  <p class="caption">The Playbook tab shows the sheets as designed in the book; a row of sub-tabs switches between the playbook and each insert. The Inserts tab is the working view: all attached inserts, adding and removing them.</p>
+  <div class="row">
+
+    <div>
+      <div class="phone">
+        <div class="topbar"><div class="iconbtn">‹</div><div class="title">Brannoc <span class="sub">Playbook</span></div></div>
+        <div class="content">
+          <div class="viewswitch" style="align-self:flex-start;"><div>The Heavy</div><div class="on">Companion</div><div>Inventory</div></div>
+          <div class="box" style="font-size:12px;"><h4>Animal Companion insert, as in the book</h4>
+            <b>Name</b> Ash &nbsp; <b>Kind</b> wolf<br>
+            <div style="margin:6px 0;"><b>Stats</b> … &nbsp; <b>HP</b> 6 / 8 &nbsp; <b>Damage</b> …</div>
+            <b>Choose its traits</b><br>
+            <span class="cb x"></span>… <br><span class="cb"></span>… <br><span class="cb x"></span>… <br>
+            <div style="margin-top:6px;"><b>Moves</b></div>
+            <div class="res"><b>✓</b> … (an insert move, full text)</div>
+            <div class="res" style="opacity:.45"><b>☐</b> … (an untaken insert move)</div>
+          </div>
+        </div>
+        <div class="tabs"><div class="on"><b>📖</b>Playbook</div><div><b>◉</b>Sheet</div><div><b>⚔</b>Moves</div><div><b>🎒</b>Gear</div><div><b>🧩</b>Inserts</div><div><b>✎</b>Story</div></div>
+      </div>
+      <div class="label">Playbook tab, insert sub-tab</div>
+      <div class="notes"><div class="annot">Sub-tabs: the playbook itself, then one per attached insert, each laid out as in the book. Same data as everywhere else: a tick here is a tick in every tab.</div></div>
+    </div>
+
+    <div>
+      <div class="phone">
+        <div class="topbar"><div class="iconbtn">‹</div><div class="title">Brannoc <span class="sub">Inserts</span></div></div>
+        <div class="content">
+          <div class="box" style="font-size:12px;"><div class="mvhead"><b>Animal Companion: Ash</b><span class="btn">⋯</span></div>
+            Wolf · HP <span class="btn" style="padding:0 5px;">−</span> 6 / 8 <span class="btn" style="padding:0 5px;">+</span><br>
+            <span class="muted">Traits: …, … · Moves: 1 taken</span><br>
+            <span class="muted" style="font-size:11px;">Its moves also appear in Moves under "Companion"</span></div>
+          <div class="box" style="font-size:12px;"><div class="mvhead"><b>Inventory</b><span class="btn">⋯</span></div>
+            <span class="muted">Load 7 · Normal · its items are shown in Gear</span></div>
+          <span class="btn solid" style="align-self:flex-start;">+ Add insert</span>
+          <div class="muted" style="font-size:11px;">⋯ = open in book form · remove (asks first)</div>
+        </div>
+        <div class="tabs"><div><b>📖</b>Playbook</div><div><b>◉</b>Sheet</div><div><b>⚔</b>Moves</div><div><b>🎒</b>Gear</div><div class="on"><b>🧩</b>Inserts</div><div><b>✎</b>Story</div></div>
+      </div>
+      <div class="label">Inserts tab</div>
+      <div class="notes"><div class="annot">The working view of all inserts: their key tracks to change during play, adding (opens the finder) and removing. Six tabs at the bottom, a bit tighter, but everything has its place.</div></div>
     </div>
   </div>
 </section>
@@ -385,6 +433,11 @@
         <div class="box item" style="font-size:12px;"><div><b>Great axe</b> <span class="badge-book">Book I</span></div><span class="muted">⚔</span></div>
         <div class="box item" style="font-size:12px;"><div><b>Firkins</b> <span class="dia x"></span><span class="dia"></span></div></div>
         <div class="box item" style="font-size:12px;"><div><b>Lantern of the Ford</b> <span class="badge-custom">Custom</span></div></div>
+      </div>
+      <div class="col"><h3>Inserts</h3>
+        <div class="box" style="font-size:12px;"><b>Companion: Ash</b> <span class="badge-book">Book I</span><br>Wolf · HP 6 / 8<br><span class="muted">… (insert's choices and tracks)</span></div>
+        <div class="box" style="font-size:12px;"><b>Inventory</b> <span class="badge-book">Book I</span><br><span class="muted">→ shown in Gear</span></div>
+        <span class="btn" style="align-self:flex-start;">+ Add insert</span>
       </div>
       <div class="col"><h3>Story</h3>
         <div class="box" style="font-size:12px;"><h4>Background</h4>…</div>

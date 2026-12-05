@@ -25,14 +25,15 @@ What you see when you open the app:
 - A gentle **backup reminder** if nothing was exported for a while (`TECHNICAL.md` 5).
 
 ### A2. The character: playbook view plus tabs
-On a phone, a character is split into **tabs** along the bottom of the screen (like many phone apps). On a PC or tablet, the aspect tabs can sit **side by side** as columns.
+On a phone, a character is split into **six tabs** along the bottom of the screen (like many phone apps). On a PC or tablet, the aspect tabs (Sheet, Moves, Gear, Inserts, Story) sit **side by side** as columns; the Playbook view is a switch at the top.
 
 | Tab | What's on it |
 |---|---|
-| **Playbook** (decided 2026-12-05) | The playbook **as it's designed in the book**: the whole sheet in its original order, with its inserts in their original form below it. Fully clickable; it's the same data as the other tabs, just laid out like the paper version. |
+| **Playbook** (decided 2026-12-05) | The playbook **as it's designed in the book**, in its original order. A row of **sub-tabs** on top switches between the playbook and **each attached insert**, each also in book form. Fully clickable; it's the same data as the other tabs, just laid out like the paper version. |
 | **Sheet** | Name and playbook at the top; **stats in pairs with their debilities** (tap a stat to roll); "Next roll" switch; **HP, armor, level**; **XP as a row of boxes toward the next level** (+1 button; "Mark XP" on a miss ticks it; a Level up button appears when full); a **Holding** box for hold and move counters (`MOVES.md` 4); **damage die** (tap to roll); **equipped weapons with tags**; load level. Everything you look at during play. |
 | **Moves** | **Every move a player can make** (decided 2026-12-05): basic, special, your playbook's, your inserts'. A row of **checkboxes on top** shows/hides each category (remembered per character). Taken playbook moves first, untaken greyed out. Roll buttons. |
 | **Gear** | Inventory with use boxes and the load total; **+ Add** opens the gear picker (`GEAR.md`). Arcana appear here too. |
+| **Inserts** (decided 2026-12-05) | The working view of all attached inserts: each as a card with its key tracks to change during play (e.g. a companion's HP), **+ Add insert** (opens the finder), and per insert: open in book form, remove (asks first). |
 | **Story** | What doesn't change often: background, origin, look, drive, the playbook's other fill-ins. Inserts' non-move parts (e.g. an animal companion's details) appear here as their own sections. Plus the player's **session notes** (A2c). |
 
 Opening a character shows **the tab that was open last time** (decided 2026-12-05).
@@ -45,7 +46,7 @@ Opening a character shows **the tab that was open last time** (decided 2026-12-0
 A **dice button** is always visible in the corner: it opens the roll history (`DICE.md` 4).
 
 ### A2b. Inserts (agreed 2026-12-05)
-Inserts are entries like everything else (`DATA_MODEL.md`), attached to a character. In the **Playbook** tab they appear whole, as in the book; in the aspect tabs their parts are spread as below.
+Inserts are entries like everything else (`DATA_MODEL.md`), attached to a character. They appear in three ways (decided 2026-12-05): **whole, in book form**, as sub-tabs of the Playbook tab; as **cards in the Inserts tab** (working view, adding/removing); and **spread** over the aspect tabs as below, so their parts are at hand during play. On a phone that makes six tabs; that's accepted.
 - **Getting one**: during creation when the playbook calls for it, or later with **+ Add insert** (e.g. when something in play gives a character a new insert).
 - **Where its parts appear**, so nothing needs a separate place:
   | Part of the insert | Shows up in |
