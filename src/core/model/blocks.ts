@@ -91,6 +91,8 @@ export type CheckboxBlock = BlockBase & {
 export type ChoiceOption = {
   id: string
   label: LocalizedText
+  /** Printed already ticked in the book (e.g. the Missionary's two fellow Judges). */
+  startsChecked?: boolean
   /** What comes with the option: its text, and maybe its own move or a nested choice. */
   details?: Block[]
 }

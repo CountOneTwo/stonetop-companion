@@ -108,38 +108,51 @@
                   }
                 },
                 {
-                  "id": "background/driven/box-1",
-                  "type": "checkbox",
+                  "id": "background/driven",
+                  "type": "choice",
                   "label": {
-                    "en": "A loved one was killed or abducted"
-                  }
+                    "en": "Driven"
+                  },
+                  "pick": 1,
+                  "options": [
+                    {
+                      "id": "a-loved-one-was-killed-or-abducted",
+                      "label": {
+                        "en": "A loved one was killed or abducted"
+                      }
+                    },
+                    {
+                      "id": "someone-gave-their-life-to-save-you",
+                      "label": {
+                        "en": "Someone gave their life to save you"
+                      }
+                    },
+                    {
+                      "id": "your-idol-sacrificed-themselves-to-save-many",
+                      "label": {
+                        "en": "Your idol sacrificed themselves to save many"
+                      }
+                    },
+                    {
+                      "id": "you-stumbled-upon-a-dark-mystery",
+                      "label": {
+                        "en": "You stumbled upon a dark mystery"
+                      }
+                    },
+                    {
+                      "id": "you-must-make-amends-for-a-terrible-mistake",
+                      "label": {
+                        "en": "You must make amends for a terrible mistake"
+                      }
+                    }
+                  ]
                 },
                 {
-                  "id": "background/driven/box-2",
-                  "type": "checkbox",
-                  "label": {
-                    "en": "Someone gave their life to save you"
-                  }
-                },
-                {
-                  "id": "background/driven/box-3",
-                  "type": "checkbox",
-                  "label": {
-                    "en": "Your idol sacrificed themselves to save many"
-                  }
-                },
-                {
-                  "id": "background/driven/box-4",
-                  "type": "checkbox",
-                  "label": {
-                    "en": "You stumbled upon a dark mystery"
-                  }
-                },
-                {
-                  "id": "background/driven/box-5",
-                  "type": "checkbox",
-                  "label": {
-                    "en": "You must make amends for a terrible mistake You always have the option of Burning Brightly; you can spend 2 XP after you roll to add +1, even if you don't have enough XP to level."
+                  "id": "background/driven/after/text-1",
+                  "type": "text",
+                  "style": "paragraph",
+                  "text": {
+                    "en": "You always have the option of Burning Brightly; you can spend 2 XP after you roll to add +1, even if you don't have enough XP to level."
                   }
                 }
               ]
@@ -159,207 +172,193 @@
                   }
                 },
                 {
-                  "id": "background/destined/box-1",
-                  "type": "checkbox",
+                  "id": "background/destined",
+                  "type": "choice",
                   "label": {
-                    "en": "anointed"
+                    "en": "Destined"
+                  },
+                  "pick": 4,
+                  "options": [
+                    {
+                      "id": "anointed",
+                      "label": {
+                        "en": "anointed"
+                      }
+                    },
+                    {
+                      "id": "marked-at-birth",
+                      "label": {
+                        "en": "marked at birth"
+                      }
+                    },
+                    {
+                      "id": "your-coming-foretold",
+                      "label": {
+                        "en": "your coming foretold"
+                      }
+                    },
+                    {
+                      "id": "destroy",
+                      "label": {
+                        "en": "destroy"
+                      }
+                    },
+                    {
+                      "id": "discover",
+                      "label": {
+                        "en": "discover"
+                      }
+                    },
+                    {
+                      "id": "free",
+                      "label": {
+                        "en": "free"
+                      }
+                    },
+                    {
+                      "id": "protect",
+                      "label": {
+                        "en": "protect"
+                      }
+                    },
+                    {
+                      "id": "restore",
+                      "label": {
+                        "en": "restore"
+                      }
+                    },
+                    {
+                      "id": "unify",
+                      "label": {
+                        "en": "unify"
+                      }
+                    },
+                    {
+                      "id": "blood",
+                      "label": {
+                        "en": "blood"
+                      }
+                    },
+                    {
+                      "id": "civilization",
+                      "label": {
+                        "en": "civilization"
+                      }
+                    },
+                    {
+                      "id": "darkness",
+                      "label": {
+                        "en": "darkness"
+                      }
+                    },
+                    {
+                      "id": "earth-and-stone",
+                      "label": {
+                        "en": "earth & stone"
+                      }
+                    },
+                    {
+                      "id": "fire",
+                      "label": {
+                        "en": "fire"
+                      }
+                    },
+                    {
+                      "id": "ice",
+                      "label": {
+                        "en": "ice"
+                      }
+                    },
+                    {
+                      "id": "light",
+                      "label": {
+                        "en": "light"
+                      }
+                    },
+                    {
+                      "id": "life",
+                      "label": {
+                        "en": "life"
+                      }
+                    },
+                    {
+                      "id": "storms",
+                      "label": {
+                        "en": "storms"
+                      }
+                    },
+                    {
+                      "id": "war",
+                      "label": {
+                        "en": "war"
+                      }
+                    },
+                    {
+                      "id": "water",
+                      "label": {
+                        "en": "water"
+                      }
+                    },
+                    {
+                      "id": "the-fae",
+                      "label": {
+                        "en": "the Fae"
+                      }
+                    },
+                    {
+                      "id": "the-gods",
+                      "label": {
+                        "en": "the gods"
+                      }
+                    },
+                    {
+                      "id": "the-makers",
+                      "label": {
+                        "en": "the Makers"
+                      }
+                    },
+                    {
+                      "id": "the-stone",
+                      "label": {
+                        "en": "the Stone"
+                      }
+                    },
+                    {
+                      "id": "the-things-below",
+                      "label": {
+                        "en": "the Things Below"
+                      }
+                    }
+                  ],
+                  "minimumPick": 3
+                },
+                {
+                  "id": "background/destined/after/text-1",
+                  "type": "text",
+                  "style": "paragraph",
+                  "text": {
+                    "en": "At the <b><i>start of a session</i></b>, roll +Omens: <b>on a 7+</b>, lose all Omens and the GM will describe a vision or portent that points toward your fate and/or clarifies your current situation; also, <b>on a 10+</b>, ask the GM a follow-up question and get a clear, helpful answer;"
                   }
                 },
                 {
-                  "id": "background/destined/box-2",
-                  "type": "checkbox",
-                  "label": {
-                    "en": "marked at birth"
+                  "id": "background/destined/after/text-2",
+                  "type": "text",
+                  "style": "paragraph",
+                  "text": {
+                    "en": "<b><i>on a 6-</i></b>, don't mark XP, hold +1 Omen, and tell us of your recent nightmares or a troubling vision, and how your fears play into them."
                   }
                 },
                 {
-                  "id": "background/destined/box-3",
-                  "type": "checkbox",
-                  "label": {
-                    "en": "your coming foretold"
-                  }
-                },
-                {
-                  "id": "background/destined/box-4",
-                  "type": "checkbox",
-                  "label": {
-                    "en": "destroy"
-                  }
-                },
-                {
-                  "id": "background/destined/box-5",
-                  "type": "checkbox",
-                  "label": {
-                    "en": "discover"
-                  }
-                },
-                {
-                  "id": "background/destined/box-6",
-                  "type": "checkbox",
-                  "label": {
-                    "en": "free"
-                  }
-                },
-                {
-                  "id": "background/destined/box-7",
-                  "type": "checkbox",
-                  "label": {
-                    "en": "protect"
-                  }
-                },
-                {
-                  "id": "background/destined/box-8",
-                  "type": "checkbox",
-                  "label": {
-                    "en": "restore"
-                  }
-                },
-                {
-                  "id": "background/destined/box-9",
-                  "type": "checkbox",
-                  "label": {
-                    "en": "unify"
-                  }
-                },
-                {
-                  "id": "background/destined/box-10",
-                  "type": "checkbox",
-                  "label": {
-                    "en": "blood"
-                  }
-                },
-                {
-                  "id": "background/destined/box-11",
-                  "type": "checkbox",
-                  "label": {
-                    "en": "civilization"
-                  }
-                },
-                {
-                  "id": "background/destined/box-12",
-                  "type": "checkbox",
-                  "label": {
-                    "en": "darkness"
-                  }
-                },
-                {
-                  "id": "background/destined/box-13",
-                  "type": "checkbox",
-                  "label": {
-                    "en": "earth & stone"
-                  }
-                },
-                {
-                  "id": "background/destined/box-14",
-                  "type": "checkbox",
-                  "label": {
-                    "en": "fire"
-                  }
-                },
-                {
-                  "id": "background/destined/box-15",
-                  "type": "checkbox",
-                  "label": {
-                    "en": "ice"
-                  }
-                },
-                {
-                  "id": "background/destined/box-16",
-                  "type": "checkbox",
-                  "label": {
-                    "en": "light"
-                  }
-                },
-                {
-                  "id": "background/destined/box-17",
-                  "type": "checkbox",
-                  "label": {
-                    "en": "life"
-                  }
-                },
-                {
-                  "id": "background/destined/box-18",
-                  "type": "checkbox",
-                  "label": {
-                    "en": "storms"
-                  }
-                },
-                {
-                  "id": "background/destined/box-19",
-                  "type": "checkbox",
-                  "label": {
-                    "en": "war"
-                  }
-                },
-                {
-                  "id": "background/destined/box-20",
-                  "type": "checkbox",
-                  "label": {
-                    "en": "water"
-                  }
-                },
-                {
-                  "id": "background/destined/box-21",
-                  "type": "checkbox",
-                  "label": {
-                    "en": "the Fae"
-                  }
-                },
-                {
-                  "id": "background/destined/box-22",
-                  "type": "checkbox",
-                  "label": {
-                    "en": "the gods"
-                  }
-                },
-                {
-                  "id": "background/destined/box-23",
-                  "type": "checkbox",
-                  "label": {
-                    "en": "the Makers"
-                  }
-                },
-                {
-                  "id": "background/destined/box-24",
-                  "type": "checkbox",
-                  "label": {
-                    "en": "the Stone"
-                  }
-                },
-                {
-                  "id": "background/destined/box-25",
-                  "type": "checkbox",
-                  "label": {
-                    "en": "the Things Below"
+                  "id": "background/destined/after/text-3",
+                  "type": "text",
+                  "style": "paragraph",
+                  "text": {
+                    "en": "<b><i>Until your destiny is fulfilled</i></b>, treat a 6- on Death's Door as a 7-9, and a 7-9 as a 10+."
                   }
                 }
               ]
             }
           ]
-        },
-        {
-          "id": "text-2",
-          "type": "text",
-          "style": "paragraph",
-          "text": {
-            "en": "At the <b><i>start of a session</i></b>, roll +Omens: <b>on a 7+</b>, lose all Omens and the GM will describe a vision or portent that points toward your fate and/or clarifies your current situation; also, <b>on a 10+</b>, ask the GM a follow-up question and get a clear, helpful answer;"
-          }
-        },
-        {
-          "id": "text-3",
-          "type": "text",
-          "style": "paragraph",
-          "text": {
-            "en": "<b><i>on a 6-</i></b>, don't mark XP, hold +1 Omen, and tell us of your recent nightmares or a troubling vision, and how your fears play into them."
-          }
-        },
-        {
-          "id": "text-4",
-          "type": "text",
-          "style": "paragraph",
-          "text": {
-            "en": "<b><i>Until your destiny is fulfilled</i></b>, treat a 6- on Death's Door as a 7-9, and a 7-9 as a 10+."
-          }
         },
         {
           "id": "heading/instinct",
@@ -468,7 +467,7 @@
           }
         },
         {
-          "id": "text-5",
+          "id": "text-2",
           "type": "text",
           "style": "paragraph",
           "text": {
@@ -608,7 +607,7 @@
           }
         },
         {
-          "id": "text-6",
+          "id": "text-3",
           "type": "text",
           "style": "paragraph",
           "text": {
@@ -1006,7 +1005,7 @@
           }
         },
         {
-          "id": "text-7",
+          "id": "text-4",
           "type": "text",
           "style": "paragraph",
           "text": {
@@ -1177,7 +1176,7 @@
           "minimumPick": 2
         },
         {
-          "id": "text-9",
+          "id": "text-6",
           "type": "text",
           "style": "paragraph",
           "text": {
@@ -1185,7 +1184,7 @@
           }
         },
         {
-          "id": "text-10",
+          "id": "text-7",
           "type": "text",
           "style": "paragraph",
           "text": {
@@ -1193,7 +1192,7 @@
           }
         },
         {
-          "id": "text-11",
+          "id": "text-8",
           "type": "text",
           "style": "paragraph",
           "text": {
@@ -1209,7 +1208,7 @@
           }
         },
         {
-          "id": "text-12",
+          "id": "text-9",
           "type": "text",
           "style": "paragraph",
           "text": {
@@ -1253,7 +1252,7 @@
           }
         },
         {
-          "id": "text-13",
+          "id": "text-10",
           "type": "text",
           "style": "question",
           "text": {
@@ -1261,7 +1260,7 @@
           }
         },
         {
-          "id": "text-14",
+          "id": "text-11",
           "type": "text",
           "style": "question",
           "text": {
@@ -1269,7 +1268,7 @@
           }
         },
         {
-          "id": "text-15",
+          "id": "text-12",
           "type": "text",
           "style": "question",
           "text": {
@@ -1277,7 +1276,7 @@
           }
         },
         {
-          "id": "text-16",
+          "id": "text-13",
           "type": "text",
           "style": "question",
           "text": {
@@ -1303,7 +1302,7 @@
           }
         },
         {
-          "id": "text-17",
+          "id": "text-14",
           "type": "text",
           "style": "question",
           "text": {
@@ -1311,7 +1310,7 @@
           }
         },
         {
-          "id": "text-18",
+          "id": "text-15",
           "type": "text",
           "style": "question",
           "text": {
@@ -1319,7 +1318,7 @@
           }
         },
         {
-          "id": "text-19",
+          "id": "text-16",
           "type": "text",
           "style": "question",
           "text": {
@@ -1327,7 +1326,7 @@
           }
         },
         {
-          "id": "text-20",
+          "id": "text-17",
           "type": "text",
           "style": "question",
           "text": {

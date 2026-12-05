@@ -74,26 +74,36 @@
                   "text": {
                     "en": "You start with the Let's Make a Deal move and are Well Versed in the Things Below (go mark them now). You've also acquired 1 major arcanum:"
                   }
+                },
+                {
+                  "id": "background/patriot",
+                  "type": "choice",
+                  "label": {
+                    "en": "Patriot"
+                  },
+                  "pick": 1,
+                  "options": [
+                    {
+                      "id": "the-hectumel-codex",
+                      "label": {
+                        "en": "The Hec'tumel Codex"
+                      }
+                    },
+                    {
+                      "id": "the-red-scepter",
+                      "label": {
+                        "en": "The Red Scepter"
+                      }
+                    },
+                    {
+                      "id": "the-staff-of-the-lidless-orb",
+                      "label": {
+                        "en": "The Staff of the Lidless Orb"
+                      }
+                    }
+                  ]
                 }
               ]
-            },
-            {
-              "id": "the-hectumel-codex",
-              "label": {
-                "en": "◇ The Hec'tumel Codex"
-              }
-            },
-            {
-              "id": "the-red-scepter",
-              "label": {
-                "en": "◇ The Red Scepter"
-              }
-            },
-            {
-              "id": "the-staff-of-the-lidless-orb",
-              "label": {
-                "en": "◇ The Staff of the Lidless Orb"
-              }
             },
             {
               "id": "antiquarian",
@@ -116,26 +126,36 @@
                   "text": {
                     "en": "In any case, your travels and studies mean that you start with the Polyglot move and that you are Well Versed in the Makers and their arts (go mark them now). You've also acquired 1 major arcanum:"
                   }
+                },
+                {
+                  "id": "background/antiquarian",
+                  "type": "choice",
+                  "label": {
+                    "en": "Antiquarian"
+                  },
+                  "pick": 1,
+                  "options": [
+                    {
+                      "id": "norubas-ice-sphere",
+                      "label": {
+                        "en": "Noruba's Ice Sphere"
+                      }
+                    },
+                    {
+                      "id": "the-azure-hand",
+                      "label": {
+                        "en": "The Azure Hand"
+                      }
+                    },
+                    {
+                      "id": "the-mindgem",
+                      "label": {
+                        "en": "The Mindgem"
+                      }
+                    }
+                  ]
                 }
               ]
-            },
-            {
-              "id": "norubas-ice-sphere",
-              "label": {
-                "en": "◇ Noruba's Ice Sphere"
-              }
-            },
-            {
-              "id": "the-azure-hand",
-              "label": {
-                "en": "◇ The Azure Hand"
-              }
-            },
-            {
-              "id": "the-mindgem",
-              "label": {
-                "en": "◇◇ The Mindgem"
-              }
             },
             {
               "id": "witch-hunter",

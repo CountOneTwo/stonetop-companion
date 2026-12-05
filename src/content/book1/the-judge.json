@@ -92,83 +92,86 @@
                   }
                 },
                 {
-                  "id": "background/missionary/box-1",
-                  "type": "checkbox",
+                  "id": "background/missionary",
+                  "type": "choice",
                   "label": {
-                    "en": "Devin (from Marshedge)"
+                    "en": "Missionary"
+                  },
+                  "pick": 4,
+                  "options": [
+                    {
+                      "id": "devin-from-marshedge",
+                      "label": {
+                        "en": "Devin (from Marshedge)"
+                      },
+                      "startsChecked": true
+                    },
+                    {
+                      "id": "haeris-from-gordins-delve",
+                      "label": {
+                        "en": "Haeris (from Gordin's Delve)"
+                      },
+                      "startsChecked": true
+                    },
+                    {
+                      "id": "isalde-from-the-manmarch",
+                      "label": {
+                        "en": "Isalde (from the Manmarch)"
+                      }
+                    },
+                    {
+                      "id": "rahat-from-lygos",
+                      "label": {
+                        "en": "Rahat (from Lygos)"
+                      }
+                    },
+                    {
+                      "id": "tejisha-from-barrier-pass",
+                      "label": {
+                        "en": "Tejisha (from Barrier Pass)"
+                      }
+                    },
+                    {
+                      "id": "unz-from-the-hillfolk",
+                      "label": {
+                        "en": "Unz (from the Hillfolk)"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "background/missionary/after/trigger",
+                  "type": "trigger",
+                  "text": {
+                    "en": "When you <b><i>call upon the Judge of another steading for aid or information</i></b>"
                   }
                 },
                 {
-                  "id": "background/missionary/box-2",
-                  "type": "checkbox",
-                  "label": {
-                    "en": "Haeris (from Gordin's Delve)"
+                  "id": "background/missionary/after/text-1",
+                  "type": "text",
+                  "style": "paragraph",
+                  "text": {
+                    "en": "When you <b><i>call upon the Judge of another steading for aid or information</i></b>, they are oathbound to give it."
                   }
                 },
                 {
-                  "id": "background/missionary/box-3",
-                  "type": "checkbox",
-                  "label": {
-                    "en": "Isalde (from the Manmarch)"
+                  "id": "background/missionary/after/text-2",
+                  "type": "text",
+                  "style": "paragraph",
+                  "text": {
+                    "en": "You are likewise oathbound to support them."
                   }
                 },
                 {
-                  "id": "background/missionary/box-4",
-                  "type": "checkbox",
-                  "label": {
-                    "en": "Rahat (from Lygos)"
-                  }
-                },
-                {
-                  "id": "background/missionary/box-5",
-                  "type": "checkbox",
-                  "label": {
-                    "en": "Tejisha (from Barrier Pass)"
-                  }
-                },
-                {
-                  "id": "background/missionary/box-6",
-                  "type": "checkbox",
-                  "label": {
-                    "en": "Unz (from the Hillfolk)"
+                  "id": "background/missionary/after/text-3",
+                  "type": "text",
+                  "style": "paragraph",
+                  "text": {
+                    "en": "You have an aviary in addition to your usual choice of special possessions (go mark it now). When you <b><i>send a message via trained bird</i></b>, as is the way of the Judges of your order, the GM will tell you if and when you receive a response, and what it says."
                   }
                 }
               ]
-            }
-          ]
-        },
-        {
-          "id": "text-2",
-          "type": "text",
-          "style": "paragraph",
-          "text": {
-            "en": "When you <b><i>call upon the Judge of another steading for aid or information</i></b>, they are oathbound to give it."
-          }
-        },
-        {
-          "id": "text-3",
-          "type": "text",
-          "style": "paragraph",
-          "text": {
-            "en": "You are likewise oathbound to support them."
-          }
-        },
-        {
-          "id": "text-4",
-          "type": "text",
-          "style": "paragraph",
-          "text": {
-            "en": "You have an aviary in addition to your usual choice of special possessions (go mark it now). When you <b><i>send a message via trained bird</i></b>, as is the way of the Judges of your order, the GM will tell you if and when you receive a response, and what it says."
-          }
-        },
-        {
-          "id": "background-2",
-          "type": "choice",
-          "label": {
-            "en": "Background"
-          },
-          "pick": 1,
-          "options": [
+            },
             {
               "id": "prophet",
               "label": {
@@ -176,7 +179,7 @@
               },
               "details": [
                 {
-                  "id": "background-2/prophet/text-1",
+                  "id": "background/prophet/text-1",
                   "type": "text",
                   "style": "paragraph",
                   "text": {
@@ -184,7 +187,7 @@
                   }
                 },
                 {
-                  "id": "background-2/prophet/text-2",
+                  "id": "background/prophet/text-2",
                   "type": "text",
                   "style": "paragraph",
                   "text": {
@@ -192,14 +195,14 @@
                   }
                 },
                 {
-                  "id": "background-2/prophet/roll",
+                  "id": "background/prophet/roll",
                   "type": "roll",
                   "stats": [
                     "WIS"
                   ]
                 },
                 {
-                  "id": "background-2/prophet/results",
+                  "id": "background/prophet/results",
                   "type": "results",
                   "strongHit": {
                     "en": "Aratis reveals the course of action she would have you take\nYou also hold 2 Sanction. While <b><i>acting on her orders</i></b>, spend 1 Sanction to add +1 to a roll you just made."
@@ -319,7 +322,7 @@
           }
         },
         {
-          "id": "text-5",
+          "id": "text-2",
           "type": "text",
           "style": "paragraph",
           "text": {
@@ -453,7 +456,7 @@
           }
         },
         {
-          "id": "text-6",
+          "id": "text-3",
           "type": "text",
           "style": "paragraph",
           "text": {
@@ -669,74 +672,66 @@
           "pick": 1,
           "options": [
             {
-              "id": "your-symbol-of-authority-pick-1",
+              "id": "your-symbol-of-authority",
               "label": {
-                "en": "Your symbol of authority (pick 1)"
-              }
-            },
-            {
-              "id": "black-iron-maul",
-              "label": {
-                "en": "Black iron maul"
+                "en": "Your symbol of authority"
               },
               "details": [
                 {
-                  "id": "special-possessions/black-iron-maul/text-1",
+                  "id": "special-possessions/your-symbol-of-authority/text-1",
                   "type": "text",
                   "style": "paragraph",
                   "text": {
-                    "en": "utterly immune to all magic (<i>close</i>, <i>forceful</i>, <i>awkward</i>, +1 damage)"
+                    "en": "(pick 1):"
                   }
-                }
-              ]
-            },
-            {
-              "id": "makerglass-shield",
-              "label": {
-                "en": "Makerglass shield"
-              },
-              "details": [
+                },
                 {
-                  "id": "special-possessions/makerglass-shield/text-1",
-                  "type": "text",
-                  "style": "paragraph",
-                  "text": {
-                    "en": "etched with"
-                  }
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "id": "text-7",
-          "type": "text",
-          "style": "paragraph",
-          "text": {
-            "en": "Aratis's symbol (<i>indestructible</i>, +1 armor, +1 Readiness on a Defend 7+)"
-          }
-        },
-        {
-          "id": "special-possessions-2",
-          "type": "choice",
-          "label": {
-            "en": "Special possessions"
-          },
-          "pick": 1,
-          "options": [
-            {
-              "id": "helm",
-              "label": {
-                "en": "Helm"
-              },
-              "details": [
-                {
-                  "id": "special-possessions-2/helm/text-1",
-                  "type": "text",
-                  "style": "paragraph",
-                  "text": {
-                    "en": "set with a dark ice \"jewel.\" Grants advantage to resist mind-affecting magic."
-                  }
+                  "id": "special-possessions/your-symbol-of-authority",
+                  "type": "choice",
+                  "label": {
+                    "en": "Your symbol of authority"
+                  },
+                  "pick": 1,
+                  "options": [
+                    {
+                      "id": "black-iron-maul",
+                      "label": {
+                        "en": "Black iron maul"
+                      },
+                      "details": [
+                        {
+                          "id": "special-possessions/your-symbol-of-authority/black-iron-maul/text",
+                          "type": "text",
+                          "style": "paragraph",
+                          "text": {
+                            "en": "utterly immune to all magic (<i>close</i>, <i>forceful</i>, <i>awkward</i>, +1 damage)"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "id": "makerglass-shield",
+                      "label": {
+                        "en": "Makerglass shield"
+                      },
+                      "details": [
+                        {
+                          "id": "special-possessions/your-symbol-of-authority/makerglass-shield/text",
+                          "type": "text",
+                          "style": "paragraph",
+                          "text": {
+                            "en": "etched with Aratis's symbol (<i>indestructible</i>, +1 armor, +1 Readiness on a Defend 7+)"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "id": "helm-set-with-a-dark-ice-jewel-grants-advantage-to-resist-mind-affecting-magic",
+                      "label": {
+                        "en": "Helm set with a dark ice \"jewel.\" Grants advantage to resist mind-affecting magic."
+                      }
+                    }
+                  ]
                 }
               ]
             },
@@ -747,7 +742,7 @@
               },
               "details": [
                 {
-                  "id": "special-possessions-2/scribes-tools/text-1",
+                  "id": "special-possessions/scribes-tools/text-1",
                   "type": "text",
                   "style": "paragraph",
                   "text": {
@@ -763,7 +758,7 @@
               },
               "details": [
                 {
-                  "id": "special-possessions-2/aviary/text-1",
+                  "id": "special-possessions/aviary/text-1",
                   "type": "text",
                   "style": "paragraph",
                   "text": {
@@ -779,7 +774,7 @@
               },
               "details": [
                 {
-                  "id": "special-possessions-2/carpenters-tools/text-1",
+                  "id": "special-possessions/carpenters-tools/text-1",
                   "type": "text",
                   "style": "paragraph",
                   "text": {
@@ -795,7 +790,7 @@
               },
               "details": [
                 {
-                  "id": "special-possessions-2/engineers-tools/text-1",
+                  "id": "special-possessions/engineers-tools/text-1",
                   "type": "text",
                   "style": "paragraph",
                   "text": {
@@ -811,7 +806,7 @@
               },
               "details": [
                 {
-                  "id": "special-possessions-2/smithy-or-access-to-it/text-1",
+                  "id": "special-possessions/smithy-or-access-to-it/text-1",
                   "type": "text",
                   "style": "paragraph",
                   "text": {
@@ -819,7 +814,7 @@
                   }
                 },
                 {
-                  "id": "special-possessions-2/smithy-or-access-to-it/text-2",
+                  "id": "special-possessions/smithy-or-access-to-it/text-2",
                   "type": "text",
                   "style": "paragraph",
                   "text": {
@@ -839,7 +834,7 @@
           }
         },
         {
-          "id": "text-8",
+          "id": "text-4",
           "type": "text",
           "style": "paragraph",
           "text": {
@@ -891,7 +886,7 @@
           }
         },
         {
-          "id": "text-9",
+          "id": "text-5",
           "type": "text",
           "style": "paragraph",
           "text": {
@@ -991,7 +986,7 @@
           ]
         },
         {
-          "id": "text-10",
+          "id": "text-6",
           "type": "text",
           "style": "paragraph",
           "text": {
@@ -1007,7 +1002,7 @@
           }
         },
         {
-          "id": "text-11",
+          "id": "text-7",
           "type": "text",
           "style": "paragraph",
           "text": {
@@ -1103,7 +1098,7 @@
           }
         },
         {
-          "id": "text-12",
+          "id": "text-8",
           "type": "text",
           "style": "paragraph",
           "text": {
@@ -1147,7 +1142,7 @@
           }
         },
         {
-          "id": "text-13",
+          "id": "text-9",
           "type": "text",
           "style": "question",
           "text": {
@@ -1155,7 +1150,7 @@
           }
         },
         {
-          "id": "text-14",
+          "id": "text-10",
           "type": "text",
           "style": "question",
           "text": {
@@ -1163,7 +1158,7 @@
           }
         },
         {
-          "id": "text-15",
+          "id": "text-11",
           "type": "text",
           "style": "question",
           "text": {
@@ -1171,7 +1166,7 @@
           }
         },
         {
-          "id": "text-16",
+          "id": "text-12",
           "type": "text",
           "style": "question",
           "text": {
@@ -1197,7 +1192,7 @@
           }
         },
         {
-          "id": "text-17",
+          "id": "text-13",
           "type": "text",
           "style": "question",
           "text": {
@@ -1205,7 +1200,7 @@
           }
         },
         {
-          "id": "text-18",
+          "id": "text-14",
           "type": "text",
           "style": "question",
           "text": {
@@ -1213,7 +1208,7 @@
           }
         },
         {
-          "id": "text-19",
+          "id": "text-15",
           "type": "text",
           "style": "question",
           "text": {
@@ -1221,7 +1216,7 @@
           }
         },
         {
-          "id": "text-20",
+          "id": "text-16",
           "type": "text",
           "style": "question",
           "text": {

@@ -27,6 +27,8 @@ export type PlaybookCorrections = {
   optionGroups?: Record<string, number[]>
   /** Lines the extraction glued together: the line is split right before this text. */
   splitLinesBefore?: string[]
+  /** Lines the extraction broke in two: a line ending with this text gets the next line joined on. */
+  joinLinesEndingWith?: string[]
 }
 
 /**
@@ -42,6 +44,7 @@ export const playbookCorrections: Record<string, PlaybookCorrections> = {
   'the-judge': {
     optionGroups: { appearance: [3, 3, 4, 3] },
     splitLinesBefore: ['Of her true disciples'],
+    joinLinesEndingWith: ['<b>Makerglass shield</b>, etched with'],
   },
   'the-lightbearer': { optionGroups: { appearance: [3, 3, 5, 3] } },
   'the-marshal': { optionGroups: { appearance: [3, 3, 3, 3] } },
@@ -53,7 +56,7 @@ export const playbookCorrections: Record<string, PlaybookCorrections> = {
   'the-seeker': { optionGroups: { appearance: [3, 3, 3, 4] } },
   'the-would-be-hero': {
     optionGroups: { appearance: [3, 3, 5, 3] },
-    splitLinesBefore: ['What makes you burn'],
+    splitLinesBefore: ['What makes you burn', 'You always have the option of Burning Brightly'],
   },
 }
 

@@ -710,73 +710,33 @@
                     "en": "Weapons of war"
                   },
                   "pick": 3,
-                  "minimumPick": 0,
                   "options": [
                     {
-                      "id": "sword",
+                      "id": "sword-iron-close-1-damage",
                       "label": {
-                        "en": "Sword"
-                      },
-                      "details": [
-                        {
-                          "id": "special-possessions/weapons-of-war/sword/text",
-                          "type": "text",
-                          "style": "paragraph",
-                          "text": {
-                            "en": "iron (<i>close</i>, +1 damage)"
-                          }
-                        }
-                      ]
+                        "en": "Sword, iron (close, +1 damage)"
+                      }
                     },
                     {
-                      "id": "long-spear",
+                      "id": "long-spear-fine-steel-reach-2-piercing",
                       "label": {
-                        "en": "◇ Long spear"
-                      },
-                      "details": [
-                        {
-                          "id": "special-possessions/weapons-of-war/long-spear/text",
-                          "type": "text",
-                          "style": "paragraph",
-                          "text": {
-                            "en": "fine steel (<i>reach</i>, 2 piercing)"
-                          }
-                        }
-                      ]
+                        "en": "Long spear, fine steel (reach, 2 piercing)"
+                      }
                     },
                     {
-                      "id": "battleaxe",
+                      "id": "battleaxe-iron-close-messy",
                       "label": {
-                        "en": "Battleaxe"
-                      },
-                      "details": [
-                        {
-                          "id": "special-possessions/weapons-of-war/battleaxe/text",
-                          "type": "text",
-                          "style": "paragraph",
-                          "text": {
-                            "en": "iron (<i>close</i>, <i>messy</i>)"
-                          }
-                        }
-                      ]
+                        "en": "Battleaxe, iron (close, messy)"
+                      }
                     },
                     {
-                      "id": "composite-bow",
+                      "id": "composite-bow-far-1-damage-x-piercing-low-ammo-all-out-discuss-with-gm",
                       "label": {
-                        "en": "Composite bow"
-                      },
-                      "details": [
-                        {
-                          "id": "special-possessions/weapons-of-war/composite-bow/text",
-                          "type": "text",
-                          "style": "paragraph",
-                          "text": {
-                            "en": "(<i>far</i>, +1 damage, <i>x</i> piercing; low ammo, all out)◇◇ (discuss with GM)"
-                          }
-                        }
-                      ]
+                        "en": "Composite bow (far, +1 damage, x piercing; low ammo, all out)◇◇ (discuss with GM)"
+                      }
                     }
-                  ]
+                  ],
+                  "minimumPick": 0
                 }
               ]
             }

@@ -74,86 +74,97 @@
                   "text": {
                     "en": "Choose 2 or 3:"
                   }
-                }
-              ]
-            },
-            {
-              "id": "enfys",
-              "label": {
-                "en": "Enfys"
-              },
-              "details": [
+                },
                 {
-                  "id": "background/enfys/text-1",
-                  "type": "text",
-                  "style": "paragraph",
-                  "text": {
-                    "en": "your acolyte, beloved by birds"
-                  }
-                }
-              ]
-            },
-            {
-              "id": "afon",
-              "label": {
-                "en": "Afon"
-              },
-              "details": [
-                {
-                  "id": "background/afon/text-1",
-                  "type": "text",
-                  "style": "paragraph",
-                  "text": {
-                    "en": "strange and Fae-touched"
-                  }
-                }
-              ]
-            },
-            {
-              "id": "gwendyl",
-              "label": {
-                "en": "Gwendyl"
-              },
-              "details": [
-                {
-                  "id": "background/gwendyl/text-1",
-                  "type": "text",
-                  "style": "paragraph",
-                  "text": {
-                    "en": "your mentor, a talented healer"
-                  }
-                }
-              ]
-            },
-            {
-              "id": "olwin",
-              "label": {
-                "en": "Olwin"
-              },
-              "details": [
-                {
-                  "id": "background/olwin/text-1",
-                  "type": "text",
-                  "style": "paragraph",
-                  "text": {
-                    "en": "your anointed lover, seer of fates"
-                  }
-                }
-              ]
-            },
-            {
-              "id": "seren-the-eldest",
-              "label": {
-                "en": "Seren the Eldest"
-              },
-              "details": [
-                {
-                  "id": "background/seren-the-eldest/text-1",
-                  "type": "text",
-                  "style": "paragraph",
-                  "text": {
-                    "en": "wise and hard as winter"
-                  }
+                  "id": "background/initiate",
+                  "type": "choice",
+                  "label": {
+                    "en": "Initiate"
+                  },
+                  "pick": 3,
+                  "options": [
+                    {
+                      "id": "enfys",
+                      "label": {
+                        "en": "Enfys"
+                      },
+                      "details": [
+                        {
+                          "id": "background/initiate/enfys/text",
+                          "type": "text",
+                          "style": "paragraph",
+                          "text": {
+                            "en": "your acolyte, beloved by birds"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "id": "afon",
+                      "label": {
+                        "en": "Afon"
+                      },
+                      "details": [
+                        {
+                          "id": "background/initiate/afon/text",
+                          "type": "text",
+                          "style": "paragraph",
+                          "text": {
+                            "en": "strange and Fae-touched"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "id": "gwendyl",
+                      "label": {
+                        "en": "Gwendyl"
+                      },
+                      "details": [
+                        {
+                          "id": "background/initiate/gwendyl/text",
+                          "type": "text",
+                          "style": "paragraph",
+                          "text": {
+                            "en": "your mentor, a talented healer"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "id": "olwin",
+                      "label": {
+                        "en": "Olwin"
+                      },
+                      "details": [
+                        {
+                          "id": "background/initiate/olwin/text",
+                          "type": "text",
+                          "style": "paragraph",
+                          "text": {
+                            "en": "your anointed lover, seer of fates"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "id": "seren-the-eldest",
+                      "label": {
+                        "en": "Seren the Eldest"
+                      },
+                      "details": [
+                        {
+                          "id": "background/initiate/seren-the-eldest/text",
+                          "type": "text",
+                          "style": "paragraph",
+                          "text": {
+                            "en": "wise and hard as winter"
+                          }
+                        }
+                      ]
+                    }
+                  ],
+                  "minimumPick": 2
                 }
               ]
             },

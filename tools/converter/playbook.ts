@@ -30,7 +30,11 @@ type OptionUnit = {
    * Lines that belong to this option as its own boxes: the ◇ weapons after "Weapons of war: choose up to 3",
    * or unnamed boxes after a named move (the Would-be Hero's "Potential for Greatness").
    */
-  subOptions: { html: string; line: number }[]
+  subOptions: { html: string; line: number; tag: string }[]
+  /** How the sub-list started: after a line ending with ":" (any lines), or unnamed boxes after a named move. */
+  subMode?: 'colon' | 'unnamed'
+  /** Text that follows the sub-list but still belongs to the option (e.g. "You always have the option of …"). */
+  afterSub: BodyItem[]
 }
 type Unit =
   | OptionUnit
@@ -79,14 +83,47 @@ export function readPick(plain: string): Pick | undefined {
 
 const isNamed = (html: string) => /^(◇\s*)?<b>/.test(html)
 
+/** True if the option's text so far ends with ":", so the lines after it are its own list. */
+function endsWithColon(option: OptionUnit): boolean {
+  return plainText(option.followers.at(-1)?.html ?? option.html).endsWith(':')
+}
+
+/**
+ * A sub-list goes on only with lines of the same form as its first line (◇ in front or not, bold name or not),
+ * so the next move after "pick 1:" and three plain boxes isn't swallowed.
+ */
+function sameForm(first: string, next: string): boolean {
+  const form = (html: string) => `${html.startsWith('◇')}/${isNamed(html.replace(/^◇+\s*/, ''))}`
+  return form(first) === form(next)
+}
+
+/** How many to pick from an option's own list, read from the line before it. */
+function readSubPick(text: string, preticked: number): { low: number; high: number } | undefined {
+  const upTo = /choose up to (\d+)/i.exec(text)
+  if (upTo) return { low: 0, high: Number(upTo[1]) }
+  const more = /\((?:pick|choose) (\d+) more\)/i.exec(text)
+  if (more) return { low: Number(more[1]) + preticked, high: Number(more[1]) + preticked }
+  const range = /\b(?:choose|pick) (\d+)(?:\s*(?:-|–| or )\s*(\d+))?/i.exec(text)
+  if (range) return { low: Number(range[1]), high: Number(range[2] ?? range[1]) }
+  const count = /\b(?:acquired|gain|start with) (\d+)\b/i.exec(text)
+  if (count) return { low: Number(count[1]), high: Number(count[1]) }
+  return undefined
+}
+
 /**
  * Splits lines the extraction glued together:
  * - a bullet that runs on into the next rule ("… impersonate them When <b><i>your deception …");
  * - the spots listed in the hand corrections (splitLinesBefore).
  */
-function splitGluedLines(markers: Marker[], splitBefore: string[]): Marker[] {
+function splitGluedLines(markers: Marker[], splitBefore: string[], joinAfter: string[]): Marker[] {
   const result: Marker[] = []
   for (const m of markers) {
+    const previous = result.at(-1)
+    if (previous && joinAfter.some((text) => (previous.args[0] ?? '').endsWith(text))) {
+      // A line the extraction broke in two: the next line is joined back on.
+      previous.args = [`${previous.args[0]} ${m.args[0] ?? ''}`, ...previous.args.slice(1)]
+      continue
+    }
     const html = m.args[0] ?? ''
     let at = -1
     if (m.tag === 'B') at = html.search(/\s(When|If) <b><i>/) + 1 || -1
@@ -135,12 +172,19 @@ function readSections(markers: Marker[]): { intro: BodyItem[]; sections: Section
         if (!section) break
         if (step) {
           step.questions.push({ kind: 'question', html, line: m.line })
-        } else if (option && /choose up to \d+/i.test(option.html) && html.startsWith('◇')) {
-          option.subOptions.push({ html, line: m.line })
-        } else if (option && isNamed(option.html) && !isNamed(html) && !html.startsWith('◇')) {
-          option.subOptions.push({ html, line: m.line })
+        } else if (
+          option &&
+          isNamed(option.html) &&
+          ((option.subMode === 'colon' && sameForm(option.subOptions[0].html, html)) || (!option.subMode && endsWithColon(option)))
+        ) {
+          // "Choose 2 or 3:", "acquired 1 major arcanum:", "Weapons of war: choose up to 3 (now or later):"
+          option.subMode = 'colon'
+          option.subOptions.push({ html, line: m.line, tag: m.tag })
+        } else if (option && isNamed(option.html) && option.subMode !== 'colon' && !isNamed(html) && !html.startsWith('◇')) {
+          option.subMode = 'unnamed'
+          option.subOptions.push({ html, line: m.line, tag: m.tag })
         } else {
-          option = { kind: 'option', tag: m.tag, html, line: m.line, page, followers: [], subOptions: [] }
+          option = { kind: 'option', tag: m.tag, html, line: m.line, page, followers: [], subOptions: [], afterSub: [] }
           if (pendingTakes) option.timesTakeable = pendingTakes
           pendingTakes = undefined
           section.units.push(option)
@@ -157,6 +201,7 @@ function readSections(markers: Marker[]): { intro: BodyItem[]; sections: Section
         if (!section) intro.push(item)
         else if (step) step.questions.push(item)
         else if (option && option.subOptions.length === 0) option.followers.push(item)
+        else if (option && option.subMode === 'colon') option.afterSub.push(item)
         else {
           option = undefined
           section.units.push({ kind: 'item', item })
@@ -176,6 +221,9 @@ function readSections(markers: Marker[]): { intro: BodyItem[]; sections: Section
         section?.units.push({ kind: 'stats', json: m.args[0] ?? '{}', line: m.line })
         break
       case 'HR':
+        // A separator ends an option's sub-list.
+        if (option?.subOptions.length) option = undefined
+        break
       case 'PB':
         break
       default:
@@ -199,7 +247,7 @@ function splitName(html: string): { name: string; rest: string; marks: number; m
   let name = raw === raw.toUpperCase() ? titleCase(raw) : raw
   // "<b>The Steplands</b> (Hillfolk): …" → the bracket belongs to the name.
   const bracket = /^\s*(\([^)]*\))\s*:\s*(.*)$/.exec(rest)
-  if (bracket) {
+  if (bracket && !readSubPick(bracket[1], 0)) {
     name = `${name} ${plainText(bracket[1])}`
     rest = bracket[2]
   }
@@ -234,7 +282,7 @@ export function convertPlaybook(text: string, file: string, corrections: Playboo
   const flags = new FlagList(file)
   const playbookSlug = slug(source.title)
   const playbookId = `playbook/${playbookSlug}`
-  const { intro, sections, firstPage } = readSections(splitGluedLines(source.markers, corrections.splitLinesBefore ?? []))
+  const { intro, sections, firstPage } = readSections(splitGluedLines(source.markers, corrections.splitLinesBefore ?? [], corrections.joinLinesEndingWith ?? []))
 
   const blocks: Block[] = []
   const usedIds = new Set<string>()
@@ -274,38 +322,48 @@ export function convertPlaybook(text: string, file: string, corrections: Playboo
     const details: Block[] = convertMoveBody(items, prefix)
     details.forEach((block) => usedIds.add(block.id))
 
-    const nested = /choose up to (\d+)/i.exec(rest)
+    const preticked = unit.subOptions.filter((sub) => sub.tag.startsWith('CX')).length
+    const nested = unit.subMode === 'colon' ? readSubPick(plainText(items.at(-1)?.html ?? unit.html), preticked) : undefined
     if (nested && unit.subOptions.length > 0) {
       const subIds = new Set<string>()
       const subChoice: ChoiceBlock = {
         id: uniqueId(`${choiceId}/${optionId}`),
         type: 'choice',
         label: english(name),
-        pick: Number(nested[1]),
-        minimumPick: 0,
+        pick: nested.high,
         options: unit.subOptions.map((sub) => {
-          const parts = splitGearName(sub.html.replace(/^◇\s*/, ''))
+          const bare = sub.html.replace(/^◇+\s*/, '')
+          const parts = isNamed(bare) ? splitGearName(bare) : { name: plainText(bare), rest: '' }
           let id = slug(parts.name)
           for (let n = 2; subIds.has(id); n++) id = `${slug(parts.name)}-${n}`
           subIds.add(id)
-          return {
-            id,
-            label: english(parts.name),
-            details: parts.rest
-              ? [{ id: uniqueId(`${choiceId}/${optionId}/${id}/text`), type: 'text', style: 'paragraph', text: english(parts.rest) }]
-              : undefined,
+          const subOption: ChoiceOption = { id, label: english(parts.name) }
+          if (sub.tag.startsWith('CX')) subOption.startsChecked = true
+          if (parts.rest) {
+            subOption.details = [{ id: uniqueId(`${choiceId}/${optionId}/${id}/text`), type: 'text', style: 'paragraph', text: english(parts.rest) }]
           }
+          return subOption
         }),
       }
+      if (nested.low !== nested.high) subChoice.minimumPick = nested.low
       details.push(subChoice)
-      flags.add(`"${name}": the ◇ in front of each option is kept out of the label; what it means for gear (uses or load) is decided in phase 5.`, unit.line, playbookId)
+      if (unit.subOptions.some((sub) => sub.html.startsWith('◇'))) {
+        flags.add(`"${name}": the ◇ in front of the options is kept out of the labels; what it means (gear uses, load, arcanum marks) is decided in phase 5.`, unit.line, playbookId)
+      }
     } else if (unit.subOptions.length > 0) {
+      if (unit.subMode === 'colon') flags.add(`"${name}" has its own list but no "pick N"; kept as boxes.`, unit.line, playbookId)
       details.push(...boxes(unit.subOptions, prefix))
+    }
+    if (unit.afterSub.length > 0) {
+      const after = convertMoveBody(unit.afterSub, `${prefix}after/`)
+      after.forEach((block) => usedIds.add(block.id))
+      details.push(...after)
     }
 
     const last = items.at(-1)
     if (last && plainText(last.html).endsWith(':') && unit.subOptions.length === 0) {
-      flags.add(`"${name}" ends with ":" but nothing follows; probably a line to write on (add a fill-in?).`, last.line, playbookId)
+      // "… and describe here the time you were struck by lightning:" with nothing after it: a line to write on.
+      details.push({ id: uniqueId(`${prefix}write`), type: 'fill-in', label: english(name), multiline: true })
     }
     if (details.length > 0) option.details = details
     return option

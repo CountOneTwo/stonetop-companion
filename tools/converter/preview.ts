@@ -85,7 +85,7 @@ function renderBlock(block: Block, entries: Map<string, Entry>): string {
       const options = block.options
         .map(
           (option) =>
-            `<div class="option"><div class="option-label">☐ ${html(option.label.en)} <code>${plain(option.id)}</code></div>${
+            `<div class="option"><div class="option-label">${option.startsChecked ? '☑' : '☐'} ${html(option.label.en)} <code>${plain(option.id)}</code></div>${
               option.details ? `<div class="details">${renderBlocks(option.details, entries)}</div>` : ''
             }</div>`,
         )

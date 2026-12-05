@@ -238,6 +238,15 @@ describe('all playbooks', () => {
       minimumLevel: 6,
       replaces: 'move/the-would-be-hero/better-part-of-valor',
     })
+    // A background's own list after a line ending with ":".
+    const initiate = block(entry(blessed, 'playbook/the-blessed'), 'choice', 'background').options.find((o) => o.id === 'initiate')
+    expect(initiate?.details?.find((b) => b.type === 'choice')).toMatchObject({ pick: 3, minimumPick: 2 })
+    const missionary = block(entry(entries('the-judge'), 'playbook/the-judge'), 'choice', 'background').options.find((o) => o.id === 'missionary')
+    const judges = missionary?.details?.find((b): b is ChoiceBlock => b.type === 'choice')
+    expect(judges?.pick).toBe(4)
+    expect(judges?.options.filter((o) => o.startsChecked).map((o) => o.id)).toEqual(['devin-from-marshedge', 'haeris-from-gordins-delve'])
+    // …which must not swallow the moves after "pick 1:" and three plain boxes.
+    expect(block(entry(entries('the-marshal'), 'playbook/the-marshal'), 'entry-list').entryIds).toHaveLength(24)
     expect(block(entry(entries('the-fox'), 'move/the-fox/skill-at-arms'), 'text').text.en).toContain('roll +DEX to Clash')
     expect(entry(entries('the-fox'), 'move/the-fox/skill-at-arms').blocks.some((b) => b.type === 'roll')).toBe(false)
   })
