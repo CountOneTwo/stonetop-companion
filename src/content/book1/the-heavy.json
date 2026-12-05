@@ -638,7 +638,7 @@
           "label": {
             "en": "XP"
           },
-          "style": "boxes"
+          "style": "number"
         },
         {
           "id": "level",

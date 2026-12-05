@@ -6,7 +6,7 @@
 - **One playbook** (The Blessed, Fox, Heavy, Judge, Lightbearer, Marshal, Ranger, Seeker, Would-be Hero).
 - **Inserts** that can be added (e.g. Animal Companion, Crew, Followers, Invocations, …), each showing its own checkboxes and tracks.
 - **Stats** (STR, DEX, INT, WIS, CON, CHA) — tapping one rolls (`DICE.md`).
-- **Tracks**: HP (with max), armor, XP (shown toward the next level; the amount needed comes from the book's level-up rule, checked during content import), level; debilities (weakened, dazed, miserable).
+- **Tracks**: HP (with max), armor, XP, level; debilities (weakened, dazed, miserable). **XP needed to level up: 6 + twice the current level** (level 1 → 8, level 3 → 12; Level Up move, Book I, Homefront). XP can go over that amount; levelling up subtracts it and the rest carries over.
 - **Hold and move counters** from moves (`MOVES.md` 4).
 - **Choices** from character creation (background, origin, look, drive, …) as fill-ins or picks.
 - **Moves** of the playbook, with a checkbox for each one taken.

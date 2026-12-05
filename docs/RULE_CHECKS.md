@@ -12,7 +12,7 @@ Most of Stonetop's character-building rules follow a few repeating patterns, and
 | Requires a move | "Requires: Battle Joy" | Is that move ticked? |
 | Requires a level | "Requires level 6+" | Character level |
 | Stat assignment | The playbook's set of stat values | Stats use exactly that set |
-| Level up | One new move and one stat increase per level, with limits | Count per level, stat maximum |
+| Level up | Level Up move (Homefront): needs a quiet stretch at home and XP ≥ 6 + 2 × level; then XP − (6 + 2 × level), level +1, **one new move** from your playbook or an unlocked insert; on even levels the Blessed (or a sacred pouch) gets +1 max Stock and the Lightbearer (or Invoke the Sun God) a new invocation; finally review Instinct and Appearance | XP threshold, one new move per level, the even-level extras |
 | Derived numbers | Max HP from the playbook's base + CON | Shown as calculated, editable |
 
 The exact rules are checked against the book when the content is imported (`CONTENT.md`). Each rule is **data in the content files** (e.g. `"requires": ["battle-joy"]`, `"pick": 2`), never written into the code (FEATURES N4).

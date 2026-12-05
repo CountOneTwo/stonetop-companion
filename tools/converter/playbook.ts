@@ -462,8 +462,9 @@ function convertStats(json: string, line: number, flags: FlagList, entryId: stri
   for (const track of data.tracks ?? []) {
     if (track === 'Damage') continue // shown with the stats (damage die)
     if (track === 'XP') {
-      blocks.push({ id: uniqueId('xp'), type: 'track', label: english('XP'), style: 'boxes' })
-      flags.add('XP track: how many boxes (XP needed per level) is not in the source; to be added by hand.', line, entryId)
+      // A counter, not a fixed row of boxes: XP needed is 6 + 2 × level (Level Up move), the same for
+      // every playbook, so it's an app rule (step 4.3), and XP can go past it.
+      blocks.push({ id: uniqueId('xp'), type: 'track', label: english('XP'), style: 'number' })
     } else if (track === 'HP') {
       blocks.push({ id: uniqueId('hp'), type: 'track', label: english('HP'), style: 'number', maximum: stats.baseHp })
     } else {
