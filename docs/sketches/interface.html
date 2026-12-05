@@ -107,6 +107,7 @@
   .hd { position: absolute; width: 10px; height: 10px; border-radius: 50%; background: var(--card); border: 2px solid var(--accent); }
   .hd.t { top: -6px; left: 50%; margin-left: -5px; } .hd.b { bottom: -6px; left: 50%; margin-left: -5px; }
   .hd.l { left: -6px; top: 50%; margin-top: -5px; } .hd.r { right: -6px; top: 50%; margin-top: -5px; }
+  .opp.pl { padding: 5px 8px; }
   .linepop { position: absolute; background: #333; color: #fff; font-size: 11px; border-radius: 6px; padding: 4px 8px; z-index: 4; }
   .nextroll { display: flex; align-items: center; gap: 8px; font-size: 11px; color: var(--muted); }
   .nextroll .advswitch { flex: 1; }
@@ -172,7 +173,8 @@
   .bcard { position: absolute; width: 190px; background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; font-size: 12px; box-shadow: 0 1px 3px rgba(0,0,0,.08); }
   .bcard .h { display: flex; justify-content: space-between; font-weight: 600; margin-bottom: 4px; }
   .bcard .k { font-size: 10px; text-transform: uppercase; color: var(--muted); }
-  .opponents { border-left: 1px solid var(--line); background: var(--card); padding: 10px; display: flex; flex-direction: column; gap: 8px; overflow: hidden; }
+  .opponents { border-left: 1px solid var(--line); background: var(--card); padding: 10px; display: flex; flex-direction: column; gap: 8px; overflow-y: auto; }
+  .opponents > * { flex-shrink: 0; }
   .opp { border: 1px solid var(--line); border-radius: 8px; padding: 7px 8px; font-size: 12px; }
   .opp .top { display: flex; justify-content: space-between; align-items: center; font-weight: 600; }
   .hpctl { display: flex; align-items: center; gap: 4px; font-weight: 400; }
@@ -561,13 +563,18 @@
         <div class="opp"><div class="top">Almtaker 1 <span class="hpctl"><span>−</span>9 / 12<span>+</span></span></div><div class="muted">Claws d8 <span class="tag">close</span> · Bite <span class="tag">hand</span></div><div style="font-size:11px; margin-top:3px;">📝 bleeding, cornered</div></div>
         <div class="opp"><div class="top">Almtaker 2 <span class="hpctl"><span>−</span>12 / 12<span>+</span></span></div><div class="muted">Claws d8 <span class="tag">close</span> · Bite <span class="tag">hand</span></div><div style="font-size:11px; margin-top:3px;" class="muted">📝 …</div></div>
         <div class="opp"><div class="top">Bandit <span class="hpctl"><span>−</span>3 / 6<span>+</span></span></div><div class="muted">Spear d6 <span class="tag">close</span><span class="tag">reach</span></div></div>
-        <span class="btn" style="margin-top:auto; align-self:flex-start;">Clear fight</span>
+        <span class="btn" style="align-self:flex-start;">Clear fight</span>
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-top:6px; border-top:1px solid var(--line); padding-top:8px;"><b>Players</b><span class="muted" style="font-size:11px;">tap to open</span></div>
+        <div class="opp pl"><div class="top">Brannoc <span class="hpctl"><span>−</span>14 / 20<span>+</span></span></div><div class="muted">Armor 1 · <span class="warn">dazed</span> · Readiness 2</div></div>
+        <div class="opp pl"><div class="top">Ilse <span class="hpctl"><span>−</span>9 / 16<span>+</span></span></div><div class="muted">Armor 0 · —</div></div>
+        <div class="opp pl"><div class="top">Teodor <span class="hpctl"><span>−</span>12 / 14<span>+</span></span></div><div class="muted">Armor 0 · —</div></div>
+        <div class="opp pl"><div class="top">Mira <span class="hpctl"><span>−</span>4 / 14<span>+</span></span></div><div class="muted">Armor 1 · <span class="warn">weakened</span></div></div>
         <div class="muted" style="font-size:11px;">(HP and attacks are made up for the sketch.)</div>
       </div>
     </div>
   </div>
   <div class="label">GM: board with opponents panel</div>
-      <div class="notes"><div class="annot">Connecting, way 1 (mouse): hover a card and small dots appear on its edges; drag from a dot onto another card to draw a line (shown on the Clash card).</div><div class="annot">Connecting, way 2 (touch, or if you prefer): "⤳ Connect" in the top bar, then tap the first card and the second card.</div><div class="annot">Click a line to give it a label (e.g. "lurks below"), make it dashed, add an arrow, or delete it. Drag cards anywhere; several boards per campaign, grouped by name.</div></div>
+      <div class="notes"><div class="annot">Connecting, way 1 (mouse): hover a card and small dots appear on its edges; drag from a dot onto another card to draw a line (shown on the Clash card).</div><div class="annot">Connecting, way 2 (touch, or if you prefer): "⤳ Connect" in the top bar, then tap the first card and the second card.</div><div class="annot">Right panel: Opponents on top, the campaign's Players below, each with HP (− / +), armor, marked debilities and hold. Changing a player's HP here changes their character.</div><div class="annot">Click a line to give it a label (e.g. "lurks below"), make it dashed, add an arrow, or delete it. Drag cards anywhere; several boards per campaign, grouped by name.</div></div>
 </section>
 
 </body>

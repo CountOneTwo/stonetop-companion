@@ -30,7 +30,8 @@ Examples from the request:
 - Each row: name, **HP** (tap to change), its **attacks/weapons with damage and tags** (decided 2026-12-05), a short **status/note** field.
 - Adding the same monster several times gives separate rows ("Almtaker 1", "Almtaker 2"), each with its own HP. The monster's full card only needs to be on the board once (or can be opened from the row).
 - Rows track the fight only; the monster entry itself never changes.
-- "Clear fight" empties the panel.
+- "Clear fight" empties the opponents.
+- **Players below the opponents** (decided 2026-12-05): under a second headline, the campaign's characters as compact rows: **HP** (− / +), armor, **marked debilities**, and any **hold**. Changing a player's HP here changes their character (imported characters are editable, `GM_MODE.md` 2). Tap a row to open the full character.
 
 ## 5. What v1 needs for this
 - The **monsters** from Book II must be part of the content import (`CONTENT.md`), not only player content.
