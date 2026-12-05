@@ -1,0 +1,36 @@
+// Build setup for the app (Vite). Plain-language overview: docs/TECHNICAL.md.
+import { svelte } from '@sveltejs/vite-plugin-svelte'
+import { defineConfig } from 'vite'
+import { VitePWA } from 'vite-plugin-pwa'
+
+// The app is published at https://countonetwo.github.io/stonetop-companion/,
+// so every file path starts with /stonetop-companion/.
+const basePath = '/stonetop-companion/'
+
+export default defineConfig({
+  base: basePath,
+  plugins: [
+    svelte(),
+    // Makes the app installable ("add to home screen") and usable offline.
+    VitePWA({
+      registerType: 'autoUpdate',
+      includeAssets: ['favicon.ico', 'icon.svg', 'apple-touch-icon-180x180.png'],
+      manifest: {
+        name: 'Stonetop Companion',
+        short_name: 'Stonetop',
+        description: 'Companion app for the Stonetop tabletop RPG',
+        theme_color: '#7a5c3e',
+        background_color: '#faf8f3',
+        display: 'standalone',
+        start_url: basePath,
+        scope: basePath,
+        icons: [
+          { src: 'pwa-64x64.png', sizes: '64x64', type: 'image/png' },
+          { src: 'pwa-192x192.png', sizes: '192x192', type: 'image/png' },
+          { src: 'pwa-512x512.png', sizes: '512x512', type: 'image/png' },
+          { src: 'maskable-icon-512x512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
+        ],
+      },
+    }),
+  ],
+})

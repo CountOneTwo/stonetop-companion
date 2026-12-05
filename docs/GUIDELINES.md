@@ -33,7 +33,29 @@ Alternative considered: React (bigger ecosystem, but more code per screen and ha
 - Each layer only talks to the one directly below it.
 - `core/` contains no interface code, so every rule can be tested on its own.
 
-## 3. Rules for the code (proposed, as in the license tracker)
+### Folder structure (set up in step 0.1)
+```
+StonetopCompanion/
+├── docs/                  the specification (these documents), sketches/
+├── src/                   the app (see src/README.md)
+│   ├── main.ts            starts the app
+│   ├── App.svelte         the outer frame
+│   ├── ui/screens/        one file per screen
+│   ├── ui/blocks/         reusable building blocks
+│   ├── core/              the rules (with tests)
+│   ├── storage/           saving on the device
+│   ├── content/           game text as JSON (from the converter)
+│   ├── texts/             interface texts: en.json, de.json
+│   └── theme/             colors, sizes, spacing
+├── public/                icons and other files served as they are
+├── tools/                 (later) the content converter
+├── .github/workflows/     automatic publishing to GitHub Pages
+└── vite.config.ts         build setup, offline/installable setup
+```
+- **Interface texts** also never sit in code: always `t('key')` from `src/texts/` (extends G5).
+- **Colors and sizes** never sit in components: always the variables from `src/theme/theme.css`.
+
+## 3. Rules for the code (as in the license tracker)
 | # | Rule |
 |---|---|
 | G1 | **One file, one job.** Files stay short (under ~300 lines). |

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- App icon: a standing stone on a hill under a pale sky. Plain shapes so it stays readable when small. -->
+  <rect width="512" height="512" rx="96" fill="#7a5c3e"/>
+  <circle cx="370" cy="150" r="46" fill="#f3e6cf"/>
+  <path d="M0 400 Q 256 300 512 400 V 512 H 0 Z" fill="#5c4430"/>
+  <path d="M206 360 L 220 150 Q 256 112 292 150 L 306 360 Z" fill="#e9dcc6"/>
+  <path d="M232 200 L 280 200 M 228 250 L 284 250" stroke="#7a5c3e" stroke-width="10" stroke-linecap="round"/>
+</svg>

@@ -1,10 +1,10 @@
 # Build Plan
 
-> **Status:** Draft v0.2 (2026-12-05), to be agreed. Updated with the interface decisions (`INTERFACE.md`). The order in which v1 gets built. Each step ends with something you can **see and check** before the next step starts (guideline G9), and with one git commit, pushed to GitHub.
+> **Status:** Agreed v0.2 (2026-12-05). Updated with the interface decisions (`INTERFACE.md`). The order in which v1 gets built. Each step ends with something you can **see and check** before the next step starts (guideline G9), and with one git commit, pushed to GitHub.
 > **⛔ Gate** = a checkpoint where we decide whether to continue as planned.
 
-> **Where we stopped (2026-12-05):** spec and interface agreed; sketches in `docs/sketches/interface.html`. Build plan v0.2 drafted.
-> **Next:** agree this build plan, then step 0.1.
+> **Where we stopped (2026-12-05):** step 0.1 built; waiting for you to check it on phone and PC.
+> **Next:** step 0.2 (data model and saving on the device).
 
 ---
 
@@ -12,6 +12,8 @@
 | # | Step | You can check |
 |---|---|---|
 | 0.1 | Project skeleton: Vite + Svelte + TypeScript, folders and READMEs from `GUIDELINES.md`, installable/offline setup, automatic publishing to GitHub Pages | An empty app opens at its web address on your phone and PC, and can be added to the home screen |
+
+> **0.1 status (2026-12-05):** built. Vite 8 + Svelte 5 + TypeScript; folders with READMEs (`src/ui`, `core`, `storage`, `content`, `texts`, `theme`); interface texts in English/German (language follows the browser until step 2.4); installable and offline (vite-plugin-pwa, placeholder icon); every push to `main` is checked and published by GitHub Actions to https://countonetwo.github.io/stonetop-companion/. Checked locally: opens on a phone-sized screen, offline worker and manifest active, no errors.
 | 0.2 | Data model in code: entries, blocks, campaigns, characters, notes (`DATA_MODEL.md`); saving on the device | Automated tests: a test character is saved, reloaded and unchanged |
 
 ## Phase 1: Content
