@@ -103,6 +103,11 @@
   .pg-title { font-size: 18px; font-weight: 700; letter-spacing: .08em; color: var(--accent); }
   .pg-h { font-weight: 700; font-size: 11px; text-transform: uppercase; letter-spacing: .04em; margin-top: 4px; border-bottom: 1px solid var(--line); }
   .pg-line { border-bottom: 1px dotted var(--line); }
+  .bcard.hovered { outline: 2px solid var(--accent); }
+  .hd { position: absolute; width: 10px; height: 10px; border-radius: 50%; background: var(--card); border: 2px solid var(--accent); }
+  .hd.t { top: -6px; left: 50%; margin-left: -5px; } .hd.b { bottom: -6px; left: 50%; margin-left: -5px; }
+  .hd.l { left: -6px; top: 50%; margin-top: -5px; } .hd.r { right: -6px; top: 50%; margin-top: -5px; }
+  .linepop { position: absolute; background: #333; color: #fff; font-size: 11px; border-radius: 6px; padding: 4px 8px; z-index: 4; }
   .nextroll { display: flex; align-items: center; gap: 8px; font-size: 11px; color: var(--muted); }
   .nextroll .advswitch { flex: 1; }
   .tracks { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; text-align: center; }
@@ -531,17 +536,23 @@
   <h2>5. The GM: a board with the opponents panel</h2>
   <p class="caption">Pinned cards on a free board, connected by lines; a hovered note icon shows its note. On the right, the current opponents as compact rows with HP, attacks and a status note.</p>
   <div class="desktop">
-    <div class="topbar"><div class="iconbtn">‹</div><div class="title">The Ford <span class="sub">Board · Tuesday group</span></div><span class="btn">+ Pin from reference</span><span class="btn">+ Note</span><div class="iconbtn">⋯</div></div>
+    <div class="topbar"><div class="iconbtn">‹</div><div class="title">The Ford <span class="sub">Board · Tuesday group</span></div><span class="btn">+ Pin</span><span class="btn">+ Note</span><span class="btn solid">⤳ Connect</span><div class="iconbtn">⋯</div></div>
     <div class="boardwrap">
       <div class="board">
         <svg width="100%" height="100%" style="position:absolute; inset:0;">
           <line x1="215" y1="90" x2="330" y2="230" stroke="#9c8b73" stroke-width="2"/>
           <line x1="520" y1="250" x2="610" y2="120" stroke="#9c8b73" stroke-width="2" stroke-dasharray="5 4"/>
           <line x1="430" y1="330" x2="430" y2="420" stroke="#9c8b73" stroke-width="2"/>
+          <line x1="705" y1="128" x2="760" y2="300" stroke="#7a5c3e" stroke-width="2" stroke-dasharray="3 3"/>
+          <circle cx="760" cy="300" r="5" fill="#7a5c3e"/>
+          <text x="768" y="304" font-size="16">☝</text>
+          <rect x="228" y="140" width="80" height="18" rx="4" fill="#fffdf6" stroke="#c9c4ba"/>
+          <text x="236" y="153" font-size="11" fill="#2b2b2b">lurks below</text>
         </svg>
+        <div class="linepop" style="left:470px; top:150px;">Line: <u>Label</u> · ─ ┄ · → · 🗑</div>
         <div class="bcard" style="left:24px; top:30px;"><div class="h">The old bridge <span class="badge-custom">Note</span></div>Rotten planks, the river is high. If they cross in a hurry, Defy Danger…</div>
         <div class="bcard" style="left:330px; top:190px;"><div class="h">Almtaker <span class="badge-book">Book II</span></div><div class="k">HP · Armor · Damage</div>… · … · …<div class="k" style="margin-top:4px;">Moves</div>• … • …<div style="margin-top:4px;"><span class="note-icon">✎ Lair</span></div></div>
-        <div class="bcard" style="left:610px; top:40px;"><div class="h">Clash <span class="badge-book">Book I</span></div><span class="muted">When you …</span><br>10+ … / 7–9 …</div>
+        <div class="bcard hovered" style="left:610px; top:40px;"><i class="hd t"></i><i class="hd r"></i><i class="hd b"></i><i class="hd l"></i><div class="h">Clash <span class="badge-book">Book I</span></div><span class="muted">When you …</span><br>10+ … / 7–9 …</div>
         <div class="bcard" style="left:330px; top:420px; width:200px;"><div class="h">Under the bridge <span class="badge-custom">Note</span></div>The lair: bones, a lost firkin…</div>
         <div class="popup" style="left:450px; top:330px;"><b>✎ Lair</b>The Almtaker hides under the bridge by day; it fears fire. → Under the bridge</div>
       </div>
@@ -556,7 +567,7 @@
     </div>
   </div>
   <div class="label">GM: board with opponents panel</div>
-      <div class="notes"><div class="annot">Drag cards anywhere, connect them with lines. Several boards per campaign, grouped by name</div></div>
+      <div class="notes"><div class="annot">Connecting, way 1 (mouse): hover a card and small dots appear on its edges; drag from a dot onto another card to draw a line (shown on the Clash card).</div><div class="annot">Connecting, way 2 (touch, or if you prefer): "⤳ Connect" in the top bar, then tap the first card and the second card.</div><div class="annot">Click a line to give it a label (e.g. "lurks below"), make it dashed, add an arrow, or delete it. Drag cards anywhere; several boards per campaign, grouped by name.</div></div>
 </section>
 
 </body>

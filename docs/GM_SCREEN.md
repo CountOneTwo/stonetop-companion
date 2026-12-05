@@ -18,8 +18,12 @@ Examples from the request:
 ## 3. A free board (decided 2026-12-05)
 - Cards sit on a **free board**: drag them anywhere, resize, collapse.
 - Cards can be **connected with lines** (e.g. to sketch a dungeon layout, or which threat leads to which). The same board is the basis for the scenario graph later (`SCENARIOS.md`).
+- **Making a connection** (proposed 2026-12-05), two ways:
+  - **Mouse**: hovering a card shows small **dots on its edges**; drag from a dot onto another card to draw a line.
+  - **Touch (or by choice)**: **⤳ Connect** in the board's top bar, then tap the first card and the second card.
+- **Editing a line**: click/tap it → give it a **label** ("lurks below"), make it **dashed**, add an **arrow**, or **delete** it.
+- **Pan and zoom** on a large board (scroll/pinch); a "fit all" button brings every card into view.
 - **Several named boards** ("Fight at the ford", "Travel", "In town"), quick to switch. Pinning asks which board (or uses the current one).
-- *(open)* Labels on lines? Pan/zoom on a large board?
 
 ## 4. Opponents panel (decided 2026-12-05)
 - An area on the **right side** of the GM screen lists the **current opponents** as compact rows, not full cards, to save space.
