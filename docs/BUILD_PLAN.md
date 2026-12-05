@@ -40,6 +40,7 @@
 |---|---|---|
 | 3.1 | Dice: stat rolls, result bands, advantage/disadvantage three-way switch, debility preselection, roll history, damage die | Tap stats and see correct results; tests for the dice rules |
 | 3.2 | Move reference: categories with show/hide checkboxes, search, greyed-out untaken moves | Find any move in a few taps |
+| 3.2b | The finder (`SEARCH.md`): search as you type, typo-tolerant, both languages, filter chips, recently used; 🔍 in the top bar | Find "battel joy" and "almtaker" with typos |
 | 3.3 | Rolling from a move, with the result text for the band | Roll Defy Danger and read the 7–9 text in the result |
 
 ## Phase 4: Rule checks and creation flows
