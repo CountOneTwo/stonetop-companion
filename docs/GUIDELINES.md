@@ -32,6 +32,8 @@ Alternative considered: React (bigger ecosystem, but more code per screen and ha
 ```
 - Each layer only talks to the one directly below it.
 - `core/` contains no interface code, so every rule can be tested on its own.
+- The **data shapes** in `core/model/` (entry, character, campaign, note, change) are shared by all layers; `storage/` stores them but decides nothing.
+- Every change to a character goes through a rule in `core/` that returns the new character **and a recorded change** (before/after); `storage/` saves both together. That change log is the basis for undo and later sync.
 
 ### Folder structure (set up in step 0.1)
 ```

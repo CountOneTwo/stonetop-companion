@@ -16,11 +16,12 @@ Needs [Node.js](https://nodejs.org/) (LTS). In this folder:
 | `npm install` | Installs the tools (once, and after they change) |
 | `npm run dev` | Starts the app locally with live reload |
 | `npm run check` | Checks the code for type errors |
+| `npm test` | Runs the automated tests (`tests/`) |
 | `npm run build` | Builds the finished app into `dist/` |
 | `npm run preview` | Shows the built app locally, as it will be online |
 | `npm run icons` | Recreates the app icons from `public/icon.svg` |
 
-Every push to `main` is checked and published automatically (`.github/workflows/deploy.yml`).
+Every push to `main` is checked, tested and published automatically (`.github/workflows/deploy.yml`).
 
 ## License
 - **Code:** MIT (see [`LICENSE`](LICENSE)).

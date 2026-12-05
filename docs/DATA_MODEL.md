@@ -47,6 +47,8 @@ Each block inside an entry also has a small id (e.g. `move/defy-danger#results`)
 
 A **character** doesn't copy the book text. It stores *references* to entries plus its own state: "has playbook The Heavy, move/battle-joy ticked, HP 14 of 20, item/firkins uses 1 of 2 used". So switching language or fixing a typo in the content changes the text, not the character.
 
+**Change log** (built in step 0.2): every change to a character is recorded as a small change ("HP 14 → 12", with the value before and after), saved together with the character. It's the basis for undo (`INTERFACE.md` C0) and for sync later (`SYNC.md` 3).
+
 ## 4. Templates (decided 2026-12-05)
 - Each kind of entry has a **template**: the blocks that kind normally has (an arcanum: description, effect, tracks, secrets; a monster: stats, moves, instinct, …).
 - Creating a custom entry starts from its kind's template, or from a copy of an existing entry ("Copy and change", `GEAR.md` 3).
