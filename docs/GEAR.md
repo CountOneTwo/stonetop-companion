@@ -13,6 +13,7 @@
 
 ## 2. Inventory and load (decided 2026-12-05)
 - Each item shows its name, tags and **use boxes** (◇) that can be ticked off.
+- Weapons can be marked **equipped** (at hand); equipped weapons and their tags show on the Sheet tab and in the GM's overview (`INTERFACE.md` B2).
 - The app **adds up the load** of what the character carries.
 - Before setting out, the player chooses the **load level** they go out with (the book has named levels, e.g. light / normal / heavy; exact names and limits from the Inventory insert). The chosen level is shown on the sheet.
 - Going over the chosen level's limit shows a **warning** (warnings only, as in `RULE_CHECKS.md`).

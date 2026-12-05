@@ -23,7 +23,7 @@ Examples from the request:
 
 ## 4. Opponents panel (decided 2026-12-05)
 - An area on the **right side** of the GM screen lists the **current opponents** as compact rows, not full cards, to save space.
-- Each row: name, **HP** (tap to change), a short **status/note** field.
+- Each row: name, **HP** (tap to change), its **attacks/weapons with damage and tags** (decided 2026-12-05), a short **status/note** field.
 - Adding the same monster several times gives separate rows ("Almtaker 1", "Almtaker 2"), each with its own HP. The monster's full card only needs to be on the board once (or can be opened from the row).
 - Rows track the fight only; the monster entry itself never changes.
 - "Clear fight" empties the panel.

@@ -30,7 +30,7 @@ On a phone, a character is split into **tabs** along the bottom of the screen (l
 | Tab | What's on it |
 |---|---|
 | **Playbook** (decided 2026-12-05) | The playbook **as it's designed in the book**: the whole sheet in its original order, with its inserts in their original form below it. Fully clickable; it's the same data as the other tabs, just laid out like the paper version. |
-| **Sheet** | Name and playbook at the top; **stats** (tap to roll); **HP, armor, XP, level**; **debilities**; **damage die** (tap to roll); load level. Everything you look at during play. |
+| **Sheet** | Name and playbook at the top; **stats** (tap to roll); **HP, armor, XP, level**; **debilities**; **damage die** (tap to roll); **equipped weapons with tags**; load level. Everything you look at during play. |
 | **Moves** | **Every move a player can make** (decided 2026-12-05): basic, special, your playbook's, your inserts'. A row of **checkboxes on top** shows/hides each category (remembered per character). Taken playbook moves first, untaken greyed out. Roll buttons. |
 | **Gear** | Inventory with use boxes and the load total; **+ Add** opens the gear picker (`GEAR.md`). Arcana appear here too. |
 | **Story** | What doesn't change often: background, origin, look, drive, the playbook's other fill-ins. Inserts' non-move parts (e.g. an animal companion's details) appear here as their own sections. Plus the player's **session notes** (A2c). |
@@ -39,7 +39,7 @@ Opening a character shows **the tab that was open last time** (decided 2026-12-0
 
 ### A2c. Session notes (decided 2026-12-05)
 - The player's own notes, as a list of **dated entries**, one per session, newest first. "+ New session note" starts today's.
-- Free text; belongs to the character (so it travels with the character file).
+- Free text; belongs to the character (so it travels with the character file). Can link to entries (C1).
 - *(proposed)* Placed at the bottom of the Story tab, to keep the number of tabs small on a phone.
 
 A **dice button** is always visible in the corner: it opens the roll history (`DICE.md` 4).
@@ -69,18 +69,30 @@ See the questions in the current discussion round; answers get folded in here.
 
 ## Part B: The GM *(proposal 2026-12-05, in discussion)*
 
-### B1. Being the GM
-- In a campaign where you're the GM, the campaign shows extra sections. *(open: GM per campaign or one app-wide switch, see question round)*
+### B1. Being the GM (decided 2026-12-05)
+- Your **role is set per campaign**: "I play in this one" or "I run this one". So you can play in one group and GM another on the same device.
+- In a campaign you run, the sections below appear; the **Players overview** is the first thing you see.
 
 ### B2. A GM's campaign
 | Section | What's in it |
 |---|---|
-| **Players** | The imported characters. An **overview** shows everyone's key numbers side by side (HP, armor, debilities, load, XP); tap one to open the full character with the same tabs a player has (editable). |
+| **Players** | The imported characters. An **overview** shows everyone's key numbers side by side (HP, armor, debilities, load, XP) **plus their equipped weapons with tags** (decided 2026-12-05); tap one to open the full character with the same tabs a player has (editable). |
 | **Boards** | The GM screen boards (`GM_SCREEN.md`), grouped under named groups ("Session 4", "The Ford"). Opens the free board with the opponents panel on the right. |
 | **Reference** | Everything to look up: all player moves, **GM moves and principles**, the **bestiary** (Book II monsters), arcana, gear. Each with a pin icon. |
 | **Library** | Custom entries (shared across campaigns); "+ New" with templates and creation flows, e.g. **monster creation**. |
-| **Notes** | The GM's own session notes, like the players' (A2c), but for the campaign. *(open)* |
+| **Notes** | The GM's own session notes for the campaign, with links to entries (C1). |
 
 ### B3. Handing things to players
 - The GM can **export a single entry** (e.g. an arcanum with hidden parts, a custom item) as a file for a player to import (`GEAR.md` 3, `DATA_MODEL.md` 6).
 - Revealing a hidden part in v1: the GM reveals it and sends the updated entry/character file again.
+
+---
+
+## Part C: For both
+
+### C1. Notes linked to entries (decided 2026-12-05)
+- Any note (a player's session note, the GM's campaign notes) can be **linked to any entries**: a move, an item, a monster, a character, a board card, another note. One note can link to many entries.
+- Every linked entry shows a **small named note icon** (the note's title) wherever it appears. **Hovering** (PC) or **tapping** (phone, where there's no hover) shows the note's content in a small popup; from there, open the full note.
+- Linking: from the note ("+ Link entry", search) or from the entry ("+ Note").
+- Notes are entries themselves (`DATA_MODEL.md`, kind `note`), so they fit the later scenario graph.
+- *(proposed)* A player's notes are private to that player; the GM's notes are never part of a file sent to players.
