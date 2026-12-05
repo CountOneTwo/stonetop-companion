@@ -2254,13 +2254,22 @@
           }
         },
         {
-          "id": "marks",
+          "id": "marks-1",
           "type": "track",
           "label": {
             "en": "Up With People"
           },
           "style": "boxes",
-          "maximum": 3
+          "maximum": 2
+        },
+        {
+          "id": "marks-2",
+          "type": "track",
+          "label": {
+            "en": "Up With People"
+          },
+          "style": "boxes",
+          "maximum": 1
         }
       ],
       "links": [

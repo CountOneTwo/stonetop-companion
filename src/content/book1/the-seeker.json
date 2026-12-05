@@ -87,19 +87,22 @@
                       "id": "the-hectumel-codex",
                       "label": {
                         "en": "The Hec'tumel Codex"
-                      }
+                      },
+                      "load": 1
                     },
                     {
                       "id": "the-red-scepter",
                       "label": {
                         "en": "The Red Scepter"
-                      }
+                      },
+                      "load": 1
                     },
                     {
                       "id": "the-staff-of-the-lidless-orb",
                       "label": {
                         "en": "The Staff of the Lidless Orb"
-                      }
+                      },
+                      "load": 1
                     }
                   ]
                 }
@@ -139,19 +142,22 @@
                       "id": "norubas-ice-sphere",
                       "label": {
                         "en": "Noruba's Ice Sphere"
-                      }
+                      },
+                      "load": 1
                     },
                     {
                       "id": "the-azure-hand",
                       "label": {
                         "en": "The Azure Hand"
-                      }
+                      },
+                      "load": 1
                     },
                     {
                       "id": "the-mindgem",
                       "label": {
                         "en": "The Mindgem"
-                      }
+                      },
+                      "load": 2
                     }
                   ]
                 }

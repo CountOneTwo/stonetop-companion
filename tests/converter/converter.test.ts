@@ -2,7 +2,7 @@
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
-import type { Block, ChoiceBlock, Entry } from '../../src/core/model'
+import type { Block, ChoiceBlock, Entry, TrackBlock } from '../../src/core/model'
 import { convertBasicMoves } from '../../tools/converter/basicMoves'
 import { convertAll, readSourceFile } from '../../tools/converter/convert'
 import { basicMoveBoundaries, playbookCorrections } from '../../tools/converter/corrections'
@@ -249,6 +249,10 @@ describe('all playbooks', () => {
     expect(block(entry(entries('the-marshal'), 'playbook/the-marshal'), 'entry-list').entryIds).toHaveLength(24)
     expect(block(entry(entries('the-fox'), 'move/the-fox/skill-at-arms'), 'text').text.en).toContain('roll +DEX to Clash')
     expect(entry(entries('the-fox'), 'move/the-fox/skill-at-arms').blocks.some((b) => b.type === 'roll')).toBe(false)
+    // ◇ in front of an item is its load; "◇◇ | ◇" marks are separate rows.
+    expect(JSON.stringify(entries('the-heavy'))).toMatch(/"id":"sword","label":\{"en":"Sword"\},"load":1/)
+    const upWithPeople = entry(hero, 'move/the-would-be-hero/up-with-people').blocks.filter((b): b is TrackBlock => b.type === 'track')
+    expect(upWithPeople.map((b) => [b.id, b.maximum])).toEqual([['marks-1', 2], ['marks-2', 1]])
   })
 })
 

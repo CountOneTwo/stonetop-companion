@@ -333,12 +333,14 @@ export function convertPlaybook(text: string, file: string, corrections: Playboo
         pick: nested.high,
         options: unit.subOptions.map((sub) => {
           const bare = sub.html.replace(/^◇+\s*/, '')
+          const load = (/^◇+/.exec(sub.html)?.[0].length ?? 0)
           const parts = isNamed(bare) ? splitGearName(bare) : { name: plainText(bare), rest: '' }
           let id = slug(parts.name)
           for (let n = 2; subIds.has(id); n++) id = `${slug(parts.name)}-${n}`
           subIds.add(id)
           const subOption: ChoiceOption = { id, label: english(parts.name) }
           if (sub.tag.startsWith('CX')) subOption.startsChecked = true
+          if (load > 0) subOption.load = load
           if (parts.rest) {
             subOption.details = [{ id: uniqueId(`${choiceId}/${optionId}/${id}/text`), type: 'text', style: 'paragraph', text: english(parts.rest) }]
           }
@@ -347,9 +349,6 @@ export function convertPlaybook(text: string, file: string, corrections: Playboo
       }
       if (nested.low !== nested.high) subChoice.minimumPick = nested.low
       details.push(subChoice)
-      if (unit.subOptions.some((sub) => sub.html.startsWith('◇'))) {
-        flags.add(`"${name}": the ◇ in front of the options is kept out of the labels; what it means (gear uses, load, arcanum marks) is decided in phase 5.`, unit.line, playbookId)
-      }
     } else if (unit.subOptions.length > 0) {
       if (unit.subMode === 'colon') flags.add(`"${name}" has its own list but no "pick N"; kept as boxes.`, unit.line, playbookId)
       details.push(...boxes(unit.subOptions, prefix))
@@ -418,8 +417,13 @@ export function convertPlaybook(text: string, file: string, corrections: Playboo
         moveBlocks.push(...convertMoveBody(items))
         moveBlocks.push(...boxes(unit.subOptions, ''))
         if (split.marks > 0) {
-          moveBlocks.push({ id: 'marks', type: 'track', label: english(name), style: 'boxes', maximum: split.marks })
-          if (split.marksText.includes('|')) flags.add(`"${name}" has marks printed as "${split.marksText}"; kept as one row of ${split.marks}.`, unit.line, id)
+          // "◇◇ | ◇" is printed as separate rows of boxes (e.g. Up With People: yours and the other person's).
+          const rows = split.marksText.split('|').map((row) => (row.match(/◇/g) ?? []).length).filter((n) => n > 0)
+          if (rows.length > 1) {
+            rows.forEach((maximum, index) => moveBlocks.push({ id: `marks-${index + 1}`, type: 'track', label: english(name), style: 'boxes', maximum }))
+          } else {
+            moveBlocks.push({ id: 'marks', type: 'track', label: english(name), style: 'boxes', maximum: split.marks })
+          }
         }
 
         const entry: Entry = {

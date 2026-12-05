@@ -715,25 +715,29 @@
                       "id": "sword-iron-close-1-damage",
                       "label": {
                         "en": "Sword, iron (close, +1 damage)"
-                      }
+                      },
+                      "load": 1
                     },
                     {
                       "id": "long-spear-fine-steel-reach-2-piercing",
                       "label": {
                         "en": "Long spear, fine steel (reach, 2 piercing)"
-                      }
+                      },
+                      "load": 2
                     },
                     {
                       "id": "battleaxe-iron-close-messy",
                       "label": {
                         "en": "Battleaxe, iron (close, messy)"
-                      }
+                      },
+                      "load": 1
                     },
                     {
                       "id": "composite-bow-far-1-damage-x-piercing-low-ammo-all-out-discuss-with-gm",
                       "label": {
                         "en": "Composite bow (far, +1 damage, x piercing; low ammo, all out)◇◇ (discuss with GM)"
-                      }
+                      },
+                      "load": 1
                     }
                   ],
                   "minimumPick": 0

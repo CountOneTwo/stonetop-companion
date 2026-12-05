@@ -93,6 +93,8 @@ export type ChoiceOption = {
   label: LocalizedText
   /** Printed already ticked in the book (e.g. the Missionary's two fellow Judges). */
   startsChecked?: boolean
+  /** How much load (inventory space) the item takes: the ◇ printed in front of it (GEAR.md). */
+  load?: number
   /** What comes with the option: its text, and maybe its own move or a nested choice. */
   details?: Block[]
 }

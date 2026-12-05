@@ -779,6 +779,7 @@
                       "label": {
                         "en": "Sword"
                       },
+                      "load": 1,
                       "details": [
                         {
                           "id": "special-possessions/weapons-of-war/sword/text",
@@ -795,6 +796,7 @@
                       "label": {
                         "en": "Battleaxe"
                       },
+                      "load": 1,
                       "details": [
                         {
                           "id": "special-possessions/weapons-of-war/battleaxe/text",
@@ -811,6 +813,7 @@
                       "label": {
                         "en": "Warhammer"
                       },
+                      "load": 1,
                       "details": [
                         {
                           "id": "special-possessions/weapons-of-war/warhammer/text",
@@ -827,6 +830,7 @@
                       "label": {
                         "en": "Mace or flail"
                       },
+                      "load": 1,
                       "details": [
                         {
                           "id": "special-possessions/weapons-of-war/mace-or-flail/text",
@@ -843,6 +847,7 @@
                       "label": {
                         "en": "Crossbow"
                       },
+                      "load": 1,
                       "details": [
                         {
                           "id": "special-possessions/weapons-of-war/crossbow/text",

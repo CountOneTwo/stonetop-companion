@@ -698,6 +698,7 @@
                       "label": {
                         "en": "Black iron maul"
                       },
+                      "load": 2,
                       "details": [
                         {
                           "id": "special-possessions/your-symbol-of-authority/black-iron-maul/text",
@@ -714,6 +715,7 @@
                       "label": {
                         "en": "Makerglass shield"
                       },
+                      "load": 2,
                       "details": [
                         {
                           "id": "special-possessions/your-symbol-of-authority/makerglass-shield/text",
@@ -729,7 +731,8 @@
                       "id": "helm-set-with-a-dark-ice-jewel-grants-advantage-to-resist-mind-affecting-magic",
                       "label": {
                         "en": "Helm set with a dark ice \"jewel.\" Grants advantage to resist mind-affecting magic."
-                      }
+                      },
+                      "load": 1
                     }
                   ]
                 }
