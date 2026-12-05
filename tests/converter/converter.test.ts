@@ -467,6 +467,38 @@ describe('inserts', () => {
   })
 })
 
+describe('gear', () => {
+  const { outputs } = convertAll(readSourceFile)
+  const entries = (name: string): Entry[] => JSON.parse(outputs.get(`src/content/book1/${name}.json`) ?? '{"entries":[]}').entries
+
+  it('makes every inventory item its own entry, with load, tags as printed and use boxes', () => {
+    const [insert, ...items] = entries('inventory')
+    expect(insert).toMatchObject({ id: 'insert/inventory', kind: 'insert' })
+    expect(items.every((i) => i.kind === 'item' && i.id.startsWith('item/'))).toBe(true)
+    expect(block(entry(items, 'item/maul'), 'item')).toMatchObject({ load: 2, details: { en: 'iron (<i>close</i>, <i>forceful</i>, <i>awkward</i>)' } })
+    expect(block(entry(items, 'item/oil-lamp'), 'track')).toMatchObject({ label: { en: 'Hours' }, maximum: 3 })
+    // Two items on one line, and a name in two words.
+    expect(items.map((i) => i.id)).toEqual(expect.arrayContaining(['item/rope', 'item/shovel', 'item/blanket', 'item/change-of-clothes']))
+    expect(entry(items, 'item/knife-or-dagger').name.en).toBe('Knife or dagger')
+  })
+
+  it('keeps small items apart (no load) and reads the insert\'s rules', () => {
+    const [insert, ...items] = entries('inventory')
+    const small = items.filter((i) => i.tags.includes('small-item'))
+    expect(small.map((i) => i.name.en)).toEqual(expect.arrayContaining(['Awl', 'Bowstring', 'Sawdust', 'Tallow']))
+    expect(small.every((i) => block(i, 'item').load === 0 && block(i, 'item').small)).toBe(true)
+    expect(block(insert, 'entry-list', 'small-items').entryIds).toHaveLength(small.length)
+    expect(block(insert, 'choice', 'load').options.map((o) => o.id)).toEqual(['light-load', 'normal-load', 'heavy-load'])
+    expect(block(insert, 'track', 'undefined').maximum).toBe(9)
+  })
+
+  it('puts the playbooks\' special possessions into the inventory', () => {
+    for (const name of playbookFiles) {
+      expect(block(entries(name)[0], 'choice', 'special-possessions').addsToInventory, name).toBe(true)
+    }
+  })
+})
+
 describe('generated files', () => {
   it('are up to date with the converter (run "npm run content:convert" if this fails)', () => {
     for (const [path, content] of convertAll(readSourceFile).outputs) {

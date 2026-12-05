@@ -249,6 +249,31 @@ export const playbookCorrections: Record<string, PlaybookCorrections> = {
   },
 }
 
+/**
+ * The Inventory insert (Book I, p. 142): its two columns were glued together by the extraction.
+ * Source line (tag and text, as in the file) → the lines it should be. "…" marks text that is cut off
+ * in the source. Flagged until checked against the book (inventoryLinesChecked).
+ */
+export const inventoryLines: Record<string, string[]> = {
+  // The end of this line landed further down, under "Possessions, items, loot".
+  'B\tFor a <b>heavy load</b> (<i>noisy, slow, hot, quick to tire</i>': ['B\tFor a <b>heavy load</b> (<i>noisy, slow, hot, quick to tire</i>), mark 7-9 ◇'],
+  'P\t), mark 7-9 ◇': [],
+  'P\tWhen you <b><i>Have What You Need</i></b>, move ◇ from here to': ['P\tWhen you <b><i>Have What You Need</i></b>, move ◇ from here to …'],
+  'P\t◇ <b>Even more supplies</b> (4+Prosperity uses ◇◇◇◇◇◇ Use supplies to Recover, Make Camp, or have extra': [
+    'P\t◇ <b>Even more supplies</b> (4+Prosperity uses ◇◇◇◇◇◇ )',
+    'P\tUse supplies to Recover, Make Camp, or have extra …',
+  ],
+  'P\t◇◇ <b>Firewood</b> (enough to last 1 full night, <i>reach</i>, <i>area</i>': ['P\t◇◇ <b>Firewood</b> (enough to last 1 full night, <i>reach</i>, <i>area</i>)'],
+  // As on the Crew sheet; the rest of the line landed in the Sack line.
+  'P\t◇ <b>Bow & iron arrows</b> (<i>near</i>, <i>x</i> piercing, ◇': ['P\t◇ <b>Bow & iron arrows</b> (<i>near</i>, <i>x</i> piercing, ◇ low ammo, all out)'],
+  'P\t◇ below. Fit in a pocket, pouch, or boot.': ['P\t… below. Fit in a pocket, pouch, or boot.'],
+  'P\t◇ )': [],
+  'C\t<b>Tinderbox</b> (<i>slow</i>) )': ['C\t<b>Tinderbox</b> (<i>slow</i>)'],
+  'C\t<b>Awl Bowstring</b>': ['C\t<b>Awl</b>', 'C\t<b>Bowstring</b>'],
+  'C\t<b>Sack</b> (empty) low ammo, all out) <b>Sawdust Tallow</b>': ['C\t<b>Sack</b> (empty)', 'C\t<b>Sawdust</b>', 'C\t<b>Tallow</b>'],
+}
+export const inventoryLinesChecked = false
+
 /** Shorter block ids for long section names (block ids are stored in characters, so they must stay stable). */
 export const sectionIds: Record<string, string> = {
   'place-of-origin-and-name': 'origin',

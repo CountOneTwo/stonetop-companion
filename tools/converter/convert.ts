@@ -11,10 +11,11 @@ import type { Flag } from './flags'
 import { slug } from './inline'
 import { convertFollowerSheet } from './followerSheets'
 import { convertInsert } from './insert'
+import { convertInventory } from './inventory'
 import { convertPlaybook } from './playbook'
 import { renderPreview } from './preview'
 import { selfCheck } from './selfCheck'
-import { followerSheetFiles, insertFiles, playbookFiles, sourceFolder, sourceRepository, sourceVersion } from './sourceFiles'
+import { followerSheetFiles, insertFiles, inventoryFile, playbookFiles, sourceFolder, sourceRepository, sourceVersion } from './sourceFiles'
 
 const projectRoot = join(dirname(fileURLToPath(import.meta.url)), '..', '..')
 
@@ -61,17 +62,23 @@ export function convertAll(readSource: (path: string) => string): { outputs: Map
   }))
   const inserts = insertFiles.map((name) => ({ name, ...convertInsert(readSource(`book1/${name}.txt`), `book1/${name}.txt`, playbookCorrections[name]) }))
   const followerSheets = followerSheetFiles.map((name) => ({ name, ...convertFollowerSheet(readSource(`book1/${name}.txt`), `book1/${name}.txt`, playbookCorrections[name]) }))
+  const inventory = convertInventory(readSource(`book1/${inventoryFile}.txt`), `book1/${inventoryFile}.txt`)
+  // A playbook's special possessions go into the inventory when picked (GEAR.md 1).
+  for (const p of playbooks) {
+    for (const block of p.entries[0].blocks) if (block.type === 'choice' && block.id === 'special-possessions') block.addsToInventory = true
+  }
   const groups = [
     { title: 'Basic moves', entries: basic.entries },
     ...[...chapters].map(([output, group]) => ({ title: chapterTitles[output] ?? output, entries: group.entries })),
     ...playbooks.map((p) => ({ title: p.entries[0].name.en, entries: p.entries })),
     ...inserts.map((i) => ({ title: `Insert: ${i.entries[0].name.en}`, entries: i.entries })),
     ...followerSheets.map((i) => ({ title: `Insert: ${i.entries[0].name.en}`, entries: i.entries })),
+    { title: 'Insert: Inventory', entries: inventory.entries },
   ]
   const allEntries = groups.flatMap((g) => g.entries)
   markBlanks(allEntries)
   const rollsAsText = new Set(chapterMoves.flatMap((c) => c.moves.filter((m) => m.rollsAsText).map((m) => `move/${slug(m.name)}`)))
-  const flags: Flag[] = [...basic.flags, ...[...chapters.values()].flatMap((g) => g.flags), ...playbooks.flatMap((p) => p.flags), ...inserts.flatMap((i) => i.flags), ...followerSheets.flatMap((i) => i.flags), ...selfCheck(allEntries, rollsAsText)]
+  const flags: Flag[] = [...basic.flags, ...[...chapters.values()].flatMap((g) => g.flags), ...playbooks.flatMap((p) => p.flags), ...inserts.flatMap((i) => i.flags), ...followerSheets.flatMap((i) => i.flags), ...inventory.flags, ...selfCheck(allEntries, rollsAsText)]
 
   const outputs = new Map<string, string>()
   outputs.set('src/content/book1/basic-moves.json', contentFile(basic.entries))
@@ -79,6 +86,7 @@ export function convertAll(readSource: (path: string) => string): { outputs: Map
   for (const p of playbooks) outputs.set(`src/content/book1/${p.name}.json`, contentFile(p.entries))
   for (const i of inserts) outputs.set(`src/content/book1/${i.name}.json`, contentFile(i.entries))
   for (const i of followerSheets) outputs.set(`src/content/book1/${i.name}.json`, contentFile(i.entries))
+  outputs.set(`src/content/book1/${inventoryFile}.json`, contentFile(inventory.entries))
   outputs.set('public/content-preview.html', renderPreview(groups, flags, `Converted from ${attribution.source}.`))
   return { outputs, flags }
 }

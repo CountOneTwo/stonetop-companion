@@ -10,6 +10,8 @@
   - **custom items** (section 3)
 - Each item shows its name, tags, load and use boxes; tapping it shows the full text.
 - Picking an item adds it to the character's inventory.
+- **Every item of the general inventory is its own entry** (kind `item`, decided 2026-12-06): name, load, tags and use boxes, so the picker can add it. The Inventory insert's rules (load levels, Undefined, small items, the Prosperity row) stay a page to read.
+- **Special possessions go into the inventory too** (decided 2026-12-06): picking one on the playbook adds it to the gear, with its load. Like any item, it counts toward the load only while the character carries it; possessions without ◇ (a goat herd, an herb garden) stay at home.
 
 ## 2. Inventory and load (decided 2026-12-05)
 - Each item shows its name, tags and **use boxes** (◇) that can be ticked off.
@@ -27,3 +29,4 @@
 ## 4. Arcana
 - An arcanum has a fixed structure: name, minor/major, description, what it does, its own checkboxes and tracks, and (for many) secrets or conditions that unlock as it's used. The exact structure comes from Book II Appendix C/D when the content is imported.
 - **Hidden parts** (decided 2026-12-05): the GM can hand over an arcanum with some parts hidden and reveal them later (`DATA_MODEL.md` 6).
+- **Two sides, the second hidden by default** (decided 2026-12-06). A minor arcanum shows its unknown side (what it looks like, its tags, "to unlock it, you must…" with boxes); its true name and powers are hidden. A major arcanum shows its front (what it looks like, its moves and marks); its mysteries (more moves, Consequences) are hidden. The GM reveals the hidden side once it is unlocked.

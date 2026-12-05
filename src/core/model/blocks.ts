@@ -126,6 +126,11 @@ export type ChoiceBlock = BlockBase & {
   /** How many to pick at least, if not the same as pick (e.g. "pick 1 or 2", "up to 3"). */
   minimumPick?: number
   options: ChoiceOption[]
+  /**
+   * Picked options are items that go into the character's inventory, with their load (a playbook's
+   * special possessions, GEAR.md 1). Also holds for the choices nested inside its options.
+   */
+  addsToInventory?: boolean
 }
 
 /** A number or a row of boxes: HP, XP, uses, a move's own marks. */
@@ -216,6 +221,17 @@ export type StartingMovesBlock = BlockBase & {
   ofChoice: number
 }
 
+/** What an item is (GEAR.md): its load and what is printed after its name. Uses are a track next to it. */
+export type ItemBlock = BlockBase & {
+  type: 'item'
+  /** The ◇ printed in front of it; 0 for none. */
+  load: number
+  /** Tags and notes as printed, e.g. "(<i>hand</i>, <i>thrown</i>, <i>x</i> piercing)". */
+  details?: LocalizedText
+  /** A small item: fits in a pocket, no load; you mark 4+Prosperity of them when you Outfit. */
+  small?: boolean
+}
+
 /** Any block. */
 export type Block =
   | TextBlock
@@ -231,5 +247,6 @@ export type Block =
   | EntryListBlock
   | RepeatBlock
   | StartingMovesBlock
+  | ItemBlock
 
 export type BlockType = Block['type']

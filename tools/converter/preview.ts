@@ -100,7 +100,7 @@ function renderBlock(block: Block, entries: Map<string, Entry>): string {
             }</div>`,
         )
         .join('')
-      return `<fieldset><legend>${html(block.label.en)} <span class="note">(${range})</span> <code>${plain(block.id)}</code></legend>${options}</fieldset>`
+      return `<fieldset><legend>${html(block.label.en)} <span class="note">(${range}${block.addsToInventory ? '; picks go into the inventory' : ''})</span> <code>${plain(block.id)}</code></legend>${options}</fieldset>`
     }
     case 'track':
       return `<p class="track">${html(block.label.en)}: ${
@@ -138,6 +138,8 @@ function renderBlock(block: Block, entries: Map<string, Entry>): string {
       return `<p class="entry-list"><b>${html(block.label.en)}:</b> ${block.entryIds
         .map((id) => `<a href="#${plain(id)}">${plain(entries.get(id)?.name.en ?? id)}</a>`)
         .join(', ')}</p>`
+    case 'item':
+      return `<p class="item">${block.load ? '◇'.repeat(block.load) : ''} ${block.details ? html(block.details.en) : ''} ${ruleData('item', `load ${block.load}${block.small ? ', small item' : ''}`)}</p>`
   }
 }
 

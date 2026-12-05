@@ -23,11 +23,14 @@ export const playbookFiles = [
 /** Chapters with player moves besides the basic and special moves (player-moves.txt). */
 export const moveChapterFiles = ['expeditions', 'homefront', 'npcs-followers', 'harm-healing']
 
-/** Inserts laid out like a playbook (Book I, pp. 141–153). The Inventory insert comes with the gear (BUILD_PLAN 1.2c). */
+/** Inserts laid out like a playbook (Book I, pp. 141–153). The Inventory insert is read by inventory.ts. */
 export const insertFiles = ['invocations', 'ghost', 'revenant', 'thrall']
 
 /** Inserts that are follower sheets (followerSheets.ts). */
 export const followerSheetFiles = ['initiates-of-danu', 'crew', 'animal-companion', 'followers']
+
+/** The Inventory insert (Book I, p. 142): the general gear, one entry per item (inventory.ts). */
+export const inventoryFile = 'inventory'
 
 /** Files to fetch, as paths inside the source project's extracted/ folder. */
 export const sourceFiles = [
@@ -36,6 +39,7 @@ export const sourceFiles = [
   ...moveChapterFiles.map((name) => `book1/${name}.txt`),
   ...insertFiles.map((name) => `book1/${name}.txt`),
   ...followerSheetFiles.map((name) => `book1/${name}.txt`),
+  `book1/${inventoryFile}.txt`,
 ]
 
 /** Where the fetched copies are kept in this project. */

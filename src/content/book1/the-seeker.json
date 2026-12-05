@@ -811,7 +811,8 @@
                 }
               ]
             }
-          ]
+          ],
+          "addsToInventory": true
         },
         {
           "id": "heading/moves",
