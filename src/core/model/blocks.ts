@@ -27,6 +27,8 @@ export type TextStyle =
   | 'step'
   /** "(Requires …)" in front of a move. */
   | 'requirement'
+  /** An explanation the app adds where the book leaves something unsaid (not printed in the book). */
+  | 'hint'
 
 /** Text as printed in the book. Text blocks are what the full view of an entry shows. */
 export type TextBlock = BlockBase & {

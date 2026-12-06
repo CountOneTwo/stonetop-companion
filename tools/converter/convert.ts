@@ -11,7 +11,7 @@ import { basicMoveBoundaries, chapterMoves, monsterCorrections, playbookCorrecti
 import type { Flag } from './flags'
 import { english, slug } from './inline'
 import { convertFollowerSheet } from './followerSheets'
-import { convertInsert } from './insert'
+import { convertInsert, withCostHints } from './insert'
 import { convertGm, convertGmMoves } from './gm'
 import { convertThreatMoves } from './threatMoves'
 import { convertInventory } from './inventory'
@@ -70,6 +70,7 @@ export function convertAll(readSource: (path: string) => string): { outputs: Map
   }))
   const inserts = insertFiles.map((name) => ({ name, ...convertInsert(readSource(`book1/${name}.txt`), `book1/${name}.txt`, playbookCorrections[name]) }))
   const followerSheets = followerSheetFiles.map((name) => ({ name, ...convertFollowerSheet(readSource(`book1/${name}.txt`), `book1/${name}.txt`, playbookCorrections[name]) }))
+  for (const sheet of followerSheets) for (const entry of sheet.entries) if (entry.kind === 'insert') entry.blocks = withCostHints(entry.blocks)
   const inventory = convertInventory(readSource(`book1/${inventoryFile}.txt`), `book1/${inventoryFile}.txt`)
   const arcana = arcanaFiles.map((name) => convertArcanum(readSource(`book2/${name}.txt`), `book2/${name}.txt`))
   const basicGm = convertGm(readSource(`book1/${gmFile}.txt`), `book1/${gmFile}.txt`)

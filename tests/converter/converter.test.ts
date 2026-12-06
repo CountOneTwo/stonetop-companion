@@ -391,6 +391,16 @@ describe('inserts', () => {
   const { outputs } = convertAll(readSourceFile)
   const entries = (name: string): Entry[] => JSON.parse(outputs.get(`src/content/book1/${name}.json`) ?? '{"entries":[]}').entries
 
+  it('explains Cost on the follower sheets with a hint right before it', () => {
+    for (const name of ['animal-companion', 'crew']) {
+      const blocks = entries(name)[0].blocks
+      const at = blocks.findIndex((b) => b.id === 'cost')
+      expect(blocks[at - 1], name).toMatchObject({ type: 'text', style: 'hint' })
+    }
+    const followers = entries('followers')[0].blocks.find((b): b is RepeatBlock => b.type === 'repeat')
+    expect(followers?.blocks.some((b) => b.type === 'text' && b.style === 'hint')).toBe(true)
+  })
+
   it('makes each insert an entry with its own moves', () => {
     for (const name of ['invocations', 'ghost', 'revenant', 'thrall']) {
       const [insert, ...moves] = entries(name)
@@ -530,7 +540,7 @@ describe('inserts', () => {
     const [followers] = entries('followers')
     const repeat = followers.blocks[0] as RepeatBlock
     expect(repeat.type).toBe('repeat')
-    expect(repeat.blocks.map((b) => b.id)).toEqual(['name', 'hp', 'tags', 'exceptional', 'group', 'max-hp', 'armor', 'damage', 'instinct', 'moves', 'cost', 'loyalty', 'gear', 'notes'])
+    expect(repeat.blocks.map((b) => b.id)).toEqual(['name', 'hp', 'tags', 'exceptional', 'group', 'max-hp', 'armor', 'damage', 'instinct', 'moves', 'cost-hint', 'cost', 'loyalty', 'gear', 'notes'])
   })
 })
 

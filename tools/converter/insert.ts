@@ -5,6 +5,7 @@
 //   - the moves you get are "• <b>NAME</b> …" paragraphs, not boxes;
 //   - a line to write on is a paragraph ending with ":" right before the next heading;
 //   - an insert without headings (Invocations) is one list of moves, named after the insert.
+import type { Block, TextBlock } from '../../src/core/model'
 import type { PlaybookCorrections } from './corrections'
 import { slug } from './inline'
 import { convertPlaybook, type PlaybookResult } from './playbook'
@@ -41,6 +42,30 @@ export function prepareInsert(text: string, title: string, splitOptionLines: Rec
     if (first >= 0) out.splice(first, 0, `H2\t${title}`)
   }
   return out.join('\n')
+}
+
+/**
+ * The follower sheets print "Cost" with nothing saying what it is for; the answer is in their move
+ * Strengthen Your Bond. A hint (ours, not the book's) goes right before each Cost that has Loyalty
+ * next to it (asked by the user, 2026-12-06).
+ */
+const costHint: TextBlock = {
+  id: 'cost-hint',
+  type: 'text',
+  style: 'hint',
+  text: {
+    en: 'The cost is what they need from you to stay loyal. When you <b><i>pay their cost</i></b> and haven’t done so recently, they hold +1 Loyalty (max 3); spend it to make them obey against their fear, instinct or will (Strengthen Your Bond).',
+    de: 'Der Preis ist, was sie von dir brauchen, um loyal zu bleiben. Wenn du <b><i>ihren Preis zahlst</i></b> und das nicht kürzlich getan hast, halten sie +1 Loyalität (max. 3); gib sie aus, damit sie gegen ihre Angst, ihren Instinkt oder Willen gehorchen (Die Bindung stärken).',
+  },
+}
+
+export function withCostHints(blocks: Block[]): Block[] {
+  const hasLoyalty = blocks.some((b) => b.type === 'track' && b.id.endsWith('loyalty'))
+  return blocks.flatMap((block): Block[] => {
+    if (block.type === 'repeat') return [{ ...block, blocks: withCostHints(block.blocks) }]
+    if (hasLoyalty && (block.type === 'choice' || block.type === 'fill-in') && block.id === 'cost') return [costHint, block]
+    return [block]
+  })
 }
 
 export function convertInsert(

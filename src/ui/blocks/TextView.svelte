@@ -1,8 +1,10 @@
 <!--
-  Book text: a heading, a paragraph, a list point, a question, a numbered step or a "(Requires …)" line.
+  Book text: a heading, a paragraph, a list point, a question, a numbered step or a "(Requires …)" line;
+  or a hint the app adds (ⓘ, set apart: not the book's words).
 -->
 <script lang="ts">
   import type { TextBlock } from '../../core/model'
+  import { t } from '../../texts/texts'
   import BookText from './BookText.svelte'
 
   let { block }: { block: TextBlock } = $props()
@@ -12,6 +14,8 @@
   <h3><BookText text={block.text} /></h3>
 {:else if block.style === 'step'}
   <p class="step"><span class="number">{block.number}</span><span><BookText text={block.text} /></span></p>
+{:else if block.style === 'hint'}
+  <p class="hint" title={t('sheet.hintTitle')}><span class="i" aria-hidden="true">ⓘ</span><span><BookText text={block.text} /></span></p>
 {:else}
   <p class={block.style}><BookText text={block.text} /></p>
 {/if}
@@ -43,6 +47,18 @@
   .question::before {
     content: '?';
     font-weight: 700;
+  }
+  /* Not the book's words: set apart, quieter. */
+  .hint {
+    display: flex;
+    gap: var(--space-1);
+    font-size: var(--font-size-small);
+    color: var(--color-muted);
+    border-left: 2px solid var(--color-line);
+    padding-left: var(--space-2);
+  }
+  .hint .i {
+    color: var(--color-accent);
   }
   .requirement {
     font-style: italic;

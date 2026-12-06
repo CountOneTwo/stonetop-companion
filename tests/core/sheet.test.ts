@@ -65,13 +65,14 @@ describe('tracks', () => {
     expect(trackValue(7, hp)).toBe(7)
     expect(trackValue(undefined, { ...hp, id: 'afon/hp', maximum: 8 })).toBe(8)
   })
-  it('draws uses, ammo and hours as ○, small items as □, other marks as ◇', () => {
+  it('draws uses, ammo, hours and Loyalty as ○, small items as □, other marks as ◇', () => {
     const boxes = (en: string, id = 'x'): TrackBlock => ({ id, type: 'track', label: { en }, style: 'boxes', maximum: 3 })
     expect(trackShape(boxes('Uses'))).toBe('circle')
     expect(trackShape(boxes('Hours'))).toBe('circle')
     expect(trackShape(boxes('Undefined small items', 'undefined-small'))).toBe('square')
     expect(trackShape(boxes('Undefined', 'undefined'))).toBe('diamond')
-    expect(trackShape(boxes('Loyalty'))).toBe('diamond')
+    expect(trackShape(boxes('Loyalty'))).toBe('circle')
+    expect(trackShape(boxes('Marks'))).toBe('diamond')
   })
 
   it('keeps numbers between 0 and the maximum', () => {

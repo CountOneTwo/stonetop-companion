@@ -919,6 +919,15 @@
           "maximum": 3
         },
         {
+          "id": "cost-hint",
+          "type": "text",
+          "style": "hint",
+          "text": {
+            "en": "The cost is what they need from you to stay loyal. When you <b><i>pay their cost</i></b> and haven’t done so recently, they hold +1 Loyalty (max 3); spend it to make them obey against their fear, instinct or will (Strengthen Your Bond).",
+            "de": "Der Preis ist, was sie von dir brauchen, um loyal zu bleiben. Wenn du <b><i>ihren Preis zahlst</i></b> und das nicht kürzlich getan hast, halten sie +1 Loyalität (max. 3); gib sie aus, damit sie gegen ihre Angst, ihren Instinkt oder Willen gehorchen (Die Bindung stärken)."
+          }
+        },
+        {
           "id": "cost",
           "type": "choice",
           "label": {
