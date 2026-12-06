@@ -172,7 +172,6 @@
   "dice.back": "Back to the roll",
   "dice.close": "Close",
   "dice.panel": "Roll result",
-  "dice.tapHint": "Tap a stat’s number to roll 2d6 + it, or a move’s 🎲 button to roll it with the move’s text in the result. Before each roll you’re asked whether advantage or disadvantage applies. Damage is rolled on its own card below.",
   "dice.rollStat": "Roll 2d6 + {stat}",
   "dice.band.strong": "Strong hit",
   "dice.band.weak": "Weak hit",

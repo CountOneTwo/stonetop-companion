@@ -100,13 +100,9 @@
     {/each}
   </div>
   <RuleWarnings {warnings} />
-  {#if canRoll}
-    <div class="next">
-      <button type="button" class="quiet" onclick={() => dice.openHistory()}>{t('dice.history')}</button>
-    </div>
-    <p class="note">{t('dice.tapHint')}</p>
-  {/if}
-  {#if block.valuesToAssign}
+  <!-- No hint lines on a character (decided 2026-12-06, the user: the buttons say it themselves);
+       the roll history opens from the result card. A book page keeps the scores to assign. -->
+  {#if block.valuesToAssign && sheet.readonly}
     <p class="note">{t('sheet.assign')}: {block.valuesToAssign.map(signed).join(', ')}</p>
   {/if}
 {/if}
@@ -215,24 +211,6 @@
   .roll.hindered {
     border-color: var(--color-bad);
     color: var(--color-bad);
-  }
-  .next {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: var(--space-1);
-    margin: var(--space-2) 0 0;
-    font-size: var(--font-size-small);
-  }
-  .next .quiet {
-    font: inherit;
-    font-size: var(--font-size-small);
-    cursor: pointer;
-    padding: 0;
-    border: none;
-    background: none;
-    color: var(--color-accent);
-    text-decoration: underline;
   }
   .facts dd {
     display: flex;

@@ -172,7 +172,6 @@
   "dice.back": "Zurück zum Wurf",
   "dice.close": "Schließen",
   "dice.panel": "Wurfergebnis",
-  "dice.tapHint": "Tippe auf die Zahl eines Werts, um 2d6 + Wert zu würfeln, oder auf den 🎲-Knopf eines Spielzugs, um ihn mit dem Text des Spielzugs im Ergebnis zu würfeln. Vor jedem Wurf wirst du gefragt, ob Vorteil oder Nachteil gilt. Schaden würfelst du in seiner eigenen Karte weiter unten.",
   "dice.rollStat": "2d6 + {stat} würfeln",
   "dice.band.strong": "Voller Erfolg",
   "dice.band.weak": "Teilerfolg",
