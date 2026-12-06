@@ -33,6 +33,14 @@
 - Quick start: **"Copy and change"** on any book entry creates a custom entry from it.
 - Custom entries live in your own **library** next to the book content, marked as custom, and can be exported/imported (e.g. the GM creates an arcanum and gives it to a player).
 
+### 3a. Item editor for write-in lines *(proposal, 2026-12-06, sketched for the user; not built yet)*
+- **Why:** a write-in line is only text today. It adds its load, but the app can't read tags from it, so a hand-written spear is no weapon: no +damage or piercing on the damage card, no ⚔ on the range guide, no use boxes.
+- **Where it opens:** tapping any write-in line (the Inventory's ◇, ◇◇ and small lines, the "___" lines among a playbook's special possessions, the Crew's lines); ✎ on a filled line opens it again.
+- **Start from the books:** a search over the books' gear (the Inventory's items, every playbook's special possessions, the Crew's gear) fills every field; then anything can be changed ("Copy and change", section 3).
+- **Or fill it in:** name; load (◇ to ◇◇◇, or a small item □); range tags as chips (hand, close, reach, near, far, thrown; picking one makes it a weapon); other tags as chips (+N damage, piercing 1 / 2 / x, forceful, messy, area, reload, …) plus own tags as free text; uses or ammo boxes (○ × n, low ammo / all out, 4+Prosperity). A line at the bottom sums it up ("⚔ Weapon: close, reach, thrown, +1 damage").
+- **Then it counts like a book item:** load and the load card, the weapon list on the damage card, the range guide, boxes to tick.
+- **Defaults proposed:** saved with the character; "Keep in my library" also saves a reusable copy (the start of 5.4, export/import later); the search covers Book I's gear lists, arcana come with 5.3.
+
 ## 4. Arcana
 - An arcanum has a fixed structure: name, minor/major, description, what it does, its own checkboxes and tracks, and (for many) secrets or conditions that unlock as it's used. The exact structure comes from Book II Appendix C/D when the content is imported.
 - **Hidden parts** (decided 2026-12-05): the GM can hand over an arcanum with some parts hidden and reveal them later (`DATA_MODEL.md` 7).
