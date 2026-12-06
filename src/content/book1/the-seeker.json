@@ -813,7 +813,7 @@
             "en": "Special possessions",
             "de": "Besondere Besitztümer"
           },
-          "pick": 2,
+          "pick": 3,
           "options": [
             {
               "id": "scribes-tools",
@@ -821,6 +821,7 @@
                 "en": "Scribe's tools",
                 "de": "Schreiberwerkzeug"
               },
+              "startsChecked": true,
               "details": [
                 {
                   "id": "special-possessions/scribes-tools/text-1",

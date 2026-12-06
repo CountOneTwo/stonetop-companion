@@ -45,6 +45,11 @@
 
 35. **Order of moves**: explained (the book: level-1 moves A–Z with a move that needs another right under it, then level 6+ moves A–Z, no headings; a few spots bent to fit the columns). Wanted: short headings, indentation, the alphabet fixed, and a search box. Done (Playbook tab, inserts, Moves tab).
 
+36. **Followers on the Sheet tab**: only the picked ones. Done: an insert with a box per follower (the Initiates of Danu) shows on the Sheet only the marked followers' HP, Loyalty, damage, each under its name; "No follower picked yet" before. Follower HP now starts full (it started at 0).
+37. **Weapons on the Sheet tab**: done (see `GEAR.md` 2). *Default:* a weapon is anything carried with a range tag or *thrown* that isn't a light. Equipping (at hand) still comes in 5.1.
+38. **Load worked out, not picked**: done (see `GEAR.md` 2). Fixed on the way: three possessions had lost their ◇ (the Ranger's composite bow, the Would-be Hero's shield and cloak); possessions printed ticked (sacred pouch, symbol of authority, scribe's tools, composite bow) are ticked now and added to "pick N"; small items (□) could not be ticked at all.
+    *Open:* (a) a character saved before this keeps its old picks, so on an existing Ranger the bow may need ticking once. (b) "Pick" over such a list now says e.g. "pick 3" (1 + the 2 printed ticked); the heading says "Pick 1, in addition to …". (c) Workshops (Distillery, Smithy…) have ◇ items inside their text (◇ tongs); they're at home and not counted. Taking one along: write it on an Inventory line for now.
+
 ## Still open (my questions from the first round, not yet answered)
 - **Introduction questions: one field each.** A filled-in answer counts as the box ticked, so there is no separate box. *Default as described.*
 - **"Only taken moves"** applies to the Moves tab only; the Playbook tab still shows every move (untaken greyed out, see 28), as the book does (that's where you take new ones). *Default as described.*

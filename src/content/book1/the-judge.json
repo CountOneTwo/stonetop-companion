@@ -791,7 +791,7 @@
             "en": "Special possessions",
             "de": "Besondere Besitztümer"
           },
-          "pick": 1,
+          "pick": 3,
           "options": [
             {
               "id": "your-symbol-of-authority",
@@ -799,6 +799,7 @@
                 "en": "Your symbol of authority",
                 "de": "Dein Zeichen der Amtsgewalt"
               },
+              "startsChecked": true,
               "details": [
                 {
                   "id": "special-possessions/your-symbol-of-authority/text-1",
@@ -874,6 +875,7 @@
                 "en": "Scribe's tools",
                 "de": "Schreiberwerkzeug"
               },
+              "startsChecked": true,
               "details": [
                 {
                   "id": "special-possessions/scribes-tools/text-1",

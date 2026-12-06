@@ -1,5 +1,6 @@
 <!--
-  An item as printed in the Inventory: its ◇ load boxes to mark, and its tags and notes.
+  An item as printed in the Inventory: its ◇ load boxes to mark, and its tags and notes. A small item
+  has one □ to mark instead (it has no load).
 -->
 <script lang="ts">
   import type { ItemBlock } from '../../core/model'
@@ -19,7 +20,9 @@
   {#each { length: block.load } as _, index (index)}
     <Tick checked={marked > index} shape="diamond" disabled={sheet.readonly} label={`${t('sheet.load')} ${index + 1}`} onclick={() => sheet.set(reference, marked === index + 1 ? index : index + 1)} />
   {/each}
-  {#if block.small}<span class="small">{t('sheet.smallItem')}</span>{/if}
+  {#if block.small}
+    <Tick checked={marked > 0} disabled={sheet.readonly} label={t('sheet.smallItem')} onclick={() => sheet.set(reference, marked > 0 ? 0 : 1)} />
+  {/if}
   {#if block.details}<span><BookText text={block.details} /></span>{/if}
 </div>
 
@@ -29,9 +32,5 @@
     align-items: center;
     flex-wrap: wrap;
     gap: 0 var(--space-1);
-  }
-  .small {
-    font-size: var(--font-size-small);
-    color: var(--color-muted);
   }
 </style>

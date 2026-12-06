@@ -62,6 +62,7 @@ describe('tracks', () => {
     expect(trackValue(undefined, level)).toBe(1)
     expect(trackValue(undefined, xp)).toBe(0)
     expect(trackValue(7, hp)).toBe(7)
+    expect(trackValue(undefined, { ...hp, id: 'afon/hp', maximum: 8 })).toBe(8)
   })
 
   it('keeps numbers between 0 and the maximum', () => {

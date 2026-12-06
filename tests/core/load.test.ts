@@ -1,0 +1,73 @@
+// What a character carries, the load level it comes to, the weapons among it; followers on the Sheet.
+import { describe, expect, it } from 'vitest'
+import type { BlockValue, Entry } from '../../src/core/model'
+import { carriedThings, isWeapon, loadLevel, totalLoad } from '../../src/core/load'
+import { blocksFor, sheetParts } from '../../src/core/sheet'
+
+const files = import.meta.glob<{ entries: Entry[] }>('../../src/content/book1/*.json', { eager: true, import: 'default' })
+const all = Object.values(files).flatMap((f) => f.entries)
+const entry = (id: string) => all.find((e) => e.id === id)
+const get = (id: string) => entry(id)!
+
+function carry(playbook: string, values: Record<string, BlockValue>) {
+  return carriedThings([get(playbook), get('insert/inventory')], values, entry)
+}
+
+describe('carried things and load', () => {
+  it('counts a picked special possession with its ◇, also when ticked without the option above it', () => {
+    const picked = { 'playbook/the-heavy#special-possessions': ['weapons-of-war'], 'playbook/the-heavy#special-possessions/weapons-of-war': ['sword', 'crossbow'] }
+    expect(carry('playbook/the-heavy', picked).map((c) => c.name.en)).toEqual(['Sword', 'Crossbow'])
+    expect(carry('playbook/the-heavy', { 'playbook/the-heavy#special-possessions/weapons-of-war': ['sword'] }).map((c) => c.name.en)).toEqual(['Sword'])
+  })
+  it('does not count what the book prints ticked under an option not picked', () => {
+    // The Judge's symbol of authority is printed ticked; its own choice has nothing ticked by default.
+    const unpicked = { 'playbook/the-judge#special-possessions': [] }
+    expect(carry('playbook/the-judge', unpicked)).toEqual([])
+  })
+  it('counts the ◇ marked on Inventory items, the Undefined ◇ and the write-in lines', () => {
+    const values = {
+      'item/rope#item': 1,
+      'item/maul#item': 2,
+      'insert/inventory#undefined': 2,
+      'insert/inventory#possessions': ['line-4'],
+      'insert/inventory#possessions/line-4:text': 'Grandpa’s anvil',
+    }
+    const carried = carry('playbook/the-heavy', values)
+    expect(totalLoad(carried)).toBe(1 + 2 + 2 + 2)
+    expect(carried.find((c) => c.written)?.written).toBe('Grandpa’s anvil')
+  })
+  it('counts a small item as carried but without load', () => {
+    const carried = carry('playbook/the-heavy', { 'item/knife-or-dagger#item': 1 })
+    expect(carried.map((c) => [c.name.en, c.load, c.weapon])).toEqual([['Knife or dagger', 0, true]])
+  })
+  it('counts what the book prints ticked (the Ranger’s composite bow)', () => {
+    expect(carry('playbook/the-ranger', {}).map((c) => [c.name.en, c.load])).toEqual([['Composite bow', 1]])
+  })
+  it('comes to the book’s load levels', () => {
+    expect([0, 3, 4, 6, 7, 9, 10].map(loadLevel)).toEqual([0, 0, 1, 1, 2, 2, 3])
+  })
+})
+
+describe('isWeapon', () => {
+  it('knows weapons by a range tag or thrown in their tags', () => {
+    expect(isWeapon('Sword, iron (close, +1 damage)')).toBe(true)
+    expect(isWeapon('Javelins', 'a few, iron (<i>thrown</i>, <i>x</i> piercing)')).toBe(true)
+  })
+  it('leaves out lights and armor', () => {
+    expect(isWeapon('Torch', '(lasts ~1 hour; <i>reach</i>, <i>area</i>, <i>dangerous</i>)')).toBe(false)
+    expect(isWeapon('Shield', '(+1 armor, +1 Readiness on a 7+ to Defend)')).toBe(false)
+  })
+})
+
+describe('sheetParts (followers on the Sheet tab)', () => {
+  const initiates = get('insert/initiates-of-danu')
+  const blocks = blocksFor(initiates, 'sheet')
+  it('shows only the followers picked, each under its name', () => {
+    const parts = sheetParts(initiates, blocks, { 'insert/initiates-of-danu#afon/picked': true, 'insert/initiates-of-danu#seren/picked': true })
+    expect(parts.map((p) => p.name?.en)).toEqual(['Afon, a fellow initiate', 'Seren the Eldest'])
+    expect(parts[0].blocks.every((b) => b.id.startsWith('afon/'))).toBe(true)
+  })
+  it('shows nothing before any is picked', () => {
+    expect(sheetParts(initiates, blocks, {})).toEqual([])
+  })
+})

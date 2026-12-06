@@ -809,7 +809,7 @@
             "en": "Special possessions",
             "de": "Besondere Besitztümer"
           },
-          "pick": 2,
+          "pick": 3,
           "options": [
             {
               "id": "sacred-pouch-magical",
@@ -817,6 +817,7 @@
                 "en": "Sacred pouch (magical)",
                 "de": "Heiliger Beutel (magisch)"
               },
+              "startsChecked": true,
               "details": [
                 {
                   "id": "special-possessions/sacred-pouch-magical/text-1",

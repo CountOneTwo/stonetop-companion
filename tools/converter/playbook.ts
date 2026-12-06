@@ -345,13 +345,18 @@ export function convertPlaybook(
 
   /** An option of a choice: its label and the blocks that come with it. */
   const convertOption = (unit: OptionUnit, choiceId: string, takenIds: Set<string>): ChoiceOption => {
-    const { name, rest } = splitName(unit.html)
+    // ◇ in front of a possession is its load ("◇ Composite bow", "◇◇ A shield, bearing ___'s crest").
+    const load = /^◇+/.exec(unit.html)?.[0].length ?? 0
+    const { name, rest } = splitName(unit.html.replace(/^◇+\s*/, ''))
     let optionId = slug(name)
     for (let n = 2; takenIds.has(optionId); n++) optionId = `${slug(name)}-${n}`
     takenIds.add(optionId)
     const prefix = `${choiceId}/${optionId}/`
     const items: BodyItem[] = [...(rest ? [{ kind: 'paragraph' as const, html: rest, line: unit.line }] : []), ...unit.followers]
     const option: ChoiceOption = { id: optionId, label: english(name) }
+    if (load > 0) option.load = load
+    // Printed ticked: the Ranger's composite bow, "in addition to" the 2 picked.
+    if (unit.tag.startsWith('CX')) option.startsChecked = true
     const details: Block[] = convertMoveBody(items, prefix)
     details.forEach((block) => usedIds.add(block.id))
 
@@ -517,6 +522,13 @@ export function convertPlaybook(
           start += size
         })
         return
+      }
+      // Options printed ticked come "in addition to" the ones to pick ("Pick 2, in addition to your
+      // composite bow"): the count covers them too, so picking 2 more fills the choice.
+      const preticked = block.options.filter((o) => o.startsChecked).length
+      if (preticked) {
+        block.pick += preticked
+        if (block.minimumPick !== undefined) block.minimumPick += preticked
       }
       blocks.push(block)
     }

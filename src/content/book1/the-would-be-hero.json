@@ -1098,17 +1098,19 @@
             {
               "id": "a-shield-bearing-s-crest",
               "label": {
-                "en": "◇◇ A shield, bearing ___'s crest",
-                "de": "◇◇ Ein Schild mit dem Wappen von ___"
+                "en": "A shield, bearing ___'s crest",
+                "de": "Ein Schild mit dem Wappen von ___"
               },
+              "load": 2,
               "blank": true
             },
             {
               "id": "a-wool-cloak-woven-just-for-you-by",
               "label": {
-                "en": "◇ A wool cloak, woven just for you by ___",
-                "de": "◇ Ein Wollumhang, eigens für dich gewebt von ___"
+                "en": "A wool cloak, woven just for you by ___",
+                "de": "Ein Wollumhang, eigens für dich gewebt von ___"
               },
+              "load": 1,
               "blank": true
             },
             {

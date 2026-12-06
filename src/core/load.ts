@@ -1,0 +1,109 @@
+// What a character carries, the load it adds up to, and the weapons among it (GEAR.md 2; decided
+// 2026-12-06: the load level follows from what is marked instead of being picked by hand).
+// Counted: a picked option with ◇ load anywhere in the playbook or an insert (special possessions,
+// weapons of war, a Seeker's arcanum, the Inventory's write-in lines), each ◇ marked on an Inventory
+// item, and the Undefined ◇. An option under another counts when the player ticked it (see `walk`).
+import type { Block, BlockValue, ChoiceOption, Entry, LocalizedText } from './model'
+import { blankTextReference, pickedOptions, timesTicked, trackValue, valueReference } from './sheet'
+
+export type Carried = {
+  /** Unique within the list. */
+  key: string
+  name: LocalizedText
+  /** What is written on a write-in line, if it is one. */
+  written?: string
+  load: number
+  /** Tags and notes as printed. */
+  details?: LocalizedText
+  /** Has a range tag (hand, close, reach, near, far) or thrown, and isn't a light: something to fight with. */
+  weapon: boolean
+  /** A small item (fits in a pocket): no load. */
+  small?: boolean
+}
+
+const weaponTag = /\b(hand|close|reach|near|far|thrown)\b/i
+/** Lights have range tags too ("Torch (lasts ~1 hour; reach, area)"): they are not weapons. */
+const lightTag = /\b(area|lasts|hours)\b/i
+/** A range tag (or thrown) inside the brackets of its tags: "Sword, iron (close, +1 damage)". */
+export function isWeapon(...texts: (string | undefined)[]): boolean {
+  const plain = texts.filter(Boolean).join(' ').replace(/<[^>]+>/g, '')
+  return [...plain.matchAll(/\(([^)]*)\)/g)].some((m) => weaponTag.test(m[1]) && !lightTag.test(m[1]))
+}
+
+function optionDetails(option: ChoiceOption): LocalizedText | undefined {
+  const first = option.details?.[0]
+  return first?.type === 'text' ? first.text : undefined
+}
+
+/**
+ * `ticked`: the options above are picked. Under an option that isn't, only what the player ticked
+ * counts (a sword ticked under Weapons of war without ticking Weapons of war), not what the book
+ * prints ticked there.
+ */
+function walk(entry: Entry, blocks: Block[], values: Record<string, BlockValue>, entryOf: (id: string) => Entry | undefined, out: Carried[], ticked = true): void {
+  for (const block of blocks) {
+    if (block.type === 'choice') {
+      const reference = valueReference(entry.id, block.id)
+      if (!ticked && values[reference] === undefined) continue
+      const picked = pickedOptions(values[reference], block)
+      for (const option of block.options) {
+        if (!picked.includes(option.id)) {
+          if (option.details) walk(entry, option.details, values, entryOf, out, false)
+          continue
+        }
+        if (option.load) {
+          const writeIn = option.blank && option.label.en.trim() === '___'
+          const written = option.blank ? values[blankTextReference(reference, option.id)] : undefined
+          const details = optionDetails(option)
+          out.push({
+            key: `${reference}/${option.id}`,
+            name: option.label,
+            written: typeof written === 'string' && written.trim() ? written : writeIn ? '' : undefined,
+            load: option.load,
+            details,
+            weapon: isWeapon(option.label.en, details?.en),
+          })
+        }
+        if (option.details) walk(entry, option.details, values, entryOf, out, ticked)
+      }
+    }
+    if (!ticked) continue
+    if (block.type === 'track' && block.id === 'undefined') {
+      const marked = trackValue(values[valueReference(entry.id, block.id)], block)
+      if (marked > 0) out.push({ key: `${entry.id}#undefined`, name: block.label, load: marked, weapon: false })
+    }
+    if (block.type === 'entry-list') {
+      for (const id of block.entryIds) {
+        const item = entryOf(id)
+        const box = item?.blocks.find((b) => b.type === 'item')
+        if (!item || box?.type !== 'item') continue
+        const marked = timesTicked(values[valueReference(item.id, box.id)])
+        if (marked > 0) {
+          out.push({ key: item.id, name: item.name, load: box.small ? 0 : Math.min(marked, box.load), details: box.details, weapon: isWeapon(item.name.en, box.details?.en), small: box.small })
+        }
+      }
+    }
+  }
+}
+
+/** Everything the character carries, from these entries (playbook, inserts, Inventory), in book order. */
+export function carriedThings(entries: Entry[], values: Record<string, BlockValue>, entryOf: (id: string) => Entry | undefined): Carried[] {
+  const out: Carried[] = []
+  for (const entry of entries) walk(entry, entry.blocks, values, entryOf, out)
+  return out
+}
+
+export function totalLoad(carried: Carried[]): number {
+  return carried.reduce((sum, thing) => sum + thing.load, 0)
+}
+
+/**
+ * The load level a total comes to (Inventory insert, Book I p. 142): 0 light (up to 3 ◇), 1 normal
+ * (4–6), 2 heavy (7–9), 3 more than the book allows.
+ */
+export function loadLevel(total: number): 0 | 1 | 2 | 3 {
+  if (total <= 3) return 0
+  if (total <= 6) return 1
+  if (total <= 9) return 2
+  return 3
+}

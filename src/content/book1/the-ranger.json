@@ -805,7 +805,7 @@
             "en": "Special possessions",
             "de": "Besondere Besitztümer"
           },
-          "pick": 2,
+          "pick": 3,
           "options": [
             {
               "id": "composite-bow",
@@ -813,6 +813,8 @@
                 "en": "Composite bow",
                 "de": "Kompositbogen"
               },
+              "load": 1,
+              "startsChecked": true,
               "details": [
                 {
                   "id": "special-possessions/composite-bow/text-1",

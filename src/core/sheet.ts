@@ -1,7 +1,7 @@
 // Rules for reading a character's values off the book blocks (docs/CHARACTER_SHEET.md, INTERFACE.md A2).
 // Where each value is stored, what a block shows before anything is ticked, and which tab a block belongs on.
 // No interface code here, so every rule can be tested on its own.
-import type { Block, BlockValue, ChoiceBlock, Entry, StatKey, TrackBlock } from './model'
+import type { Block, BlockValue, CheckboxBlock, ChoiceBlock, Entry, LocalizedText, StatKey, TrackBlock } from './model'
 
 /** The stats in their three pairs, each pair with its debility (INTERFACE.md A3). */
 export const statPairs: [StatKey, StatKey][] = [
@@ -109,7 +109,8 @@ export function hasShortOptions(choice: ChoiceBlock): boolean {
 /** A track's number before it was ever changed: HP starts full, level starts at 1, everything else at 0. */
 export function trackStartValue(track: TrackBlock): number {
   if (track.id === 'level') return 1
-  if (track.id === 'hp' && track.style === 'number' && track.maximum) return track.maximum
+  // A follower's HP too ("afon/hp", a copy's "followers[0]/hp"): full to start with.
+  if ((track.id === 'hp' || track.id.endsWith('/hp')) && track.style === 'number' && track.maximum) return track.maximum
   return 0
 }
 
@@ -174,6 +175,26 @@ export function choiceLabelsDrawn(blocks: Block[], owner = ''): Set<string> {
     labelBefore = label
   }
   return drawn
+}
+
+/**
+ * An insert's Sheet-tab blocks, split by follower where the insert has a box to pick each one (the
+ * Initiates of Danu: "Enfys, the acolyte", then Enfys's HP and Loyalty): only the picked followers,
+ * each under its name (decided 2026-12-06). Blocks that belong to no follower come first, unnamed.
+ * An insert without such boxes is one unnamed part.
+ */
+export function sheetParts(insert: Entry, blocks: Block[], values: Record<string, BlockValue>): { name?: LocalizedText; blocks: Block[] }[] {
+  const boxes = insert.blocks.filter((b): b is CheckboxBlock => b.type === 'checkbox' && b.id.endsWith('/picked'))
+  if (!boxes.length) return [{ blocks }]
+  const prefixes = boxes.map((box) => box.id.slice(0, -'picked'.length))
+  const shared = blocks.filter((b) => !prefixes.some((p) => b.id.startsWith(p)))
+  const picked = boxes
+    .filter((box) => timesTicked(values[valueReference(insert.id, box.id)], box.startsChecked) > 0)
+    .map((box) => {
+      const prefix = box.id.slice(0, -'picked'.length)
+      return { name: box.label, blocks: blocks.filter((b) => b.id.startsWith(prefix)) }
+    })
+  return [...(shared.length ? [{ blocks: shared }] : []), ...picked]
 }
 
 /** The tab a block of a playbook or insert shows up on, besides the Playbook tab (INTERFACE.md A2, A2b). */
