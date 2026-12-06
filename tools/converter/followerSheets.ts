@@ -159,6 +159,11 @@ function convertOneFollower(markers: Marker[], blocks: Block[], uniqueId: Unique
   let typeOption: ChoiceOption | undefined
   let nested: (ChoiceBlock & { taken: Set<string> }) | undefined
   const close = () => {
+    if (choice?.label.en === 'Inventory' && corrections.inventoryBlankLines) {
+      // The lines to write your own gear on, with the load printed in front.
+      corrections.inventoryBlankLines.forEach((load, n) => choice!.options.push({ id: `line-${n + 1}`, label: english('___'), blank: true, load }))
+      choice.pick = choice.options.length
+    }
     if (choice) {
       const { taken: _taken, ...block } = choice
       if (block.options.length) blocks.push(block)
@@ -183,7 +188,8 @@ function convertOneFollower(markers: Marker[], blocks: Block[], uniqueId: Unique
       // So is the line after the Tags, Instinct and Cost lists (checked against the book, 2026-12-06).
       // (The Crew also has a divider right under each heading, before any option: not a blank.)
       else if (choice && /^(Tags|Instinct|Cost)$/.test(choice.label.en) && choice.options.length > 0 && !choice.options.some((o) => o.id === 'write-in')) {
-        choice.options.push({ id: 'write-in', label: english('___'), blank: true })
+        const count = corrections.writeInCounts?.[choice.label.en] ?? 1
+        for (let n = 1; n <= count; n++) choice.options.push({ id: n === 1 ? 'write-in' : `write-in-${n}`, label: english('___'), blank: true })
       }
       nested = undefined
       continue
@@ -233,9 +239,15 @@ function convertOneFollower(markers: Marker[], blocks: Block[], uniqueId: Unique
         if (section[1] === 'Tags') open('Tags', 2)
         if (section[1] === 'Inventory') open('Inventory', 0, 0)
       } else if (/^◇/.test(plain) && choice?.label.en === 'Inventory') {
-        // The crew's gear: ◇ in front is its load.
+        // The crew's gear: ◇ in front is its load; after the name, ○ are uses or ammo to mark off.
         const load = /^◇+/.exec(plain)![0].length
-        choice.options.push({ ...option(h.replace(/^◇+\s*/, ''), choice.taken), load })
+        const name = plainText(/<b>([^<]+)<\/b>/.exec(h)?.[1] ?? '')
+        const fix = corrections.inventoryFixes?.[name]
+        const label = (fix?.label ?? h.replace(/^◇+\s*/, '')).replace(/◇/g, '○')
+        const uses = fix?.uses ?? (label.match(/○/g) ?? []).length
+        const item: ChoiceOption = { ...option(label, choice.taken), load }
+        if (uses) item.details = [{ id: `${item.id}-uses`, type: 'track', label: english(/all out/.test(label) ? 'Ammo' : 'Uses'), style: 'boxes', maximum: uses }]
+        choice.options.push(item)
         choice.pick = choice.options.length
       } else if (/^•\s*/.test(h) && choice) {
         // "• <i>group hardy …</i>": the box in front of the first tag is printed ticked.

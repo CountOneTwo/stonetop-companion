@@ -119,6 +119,12 @@ export type PlaybookCorrections = {
   splitOptionLinesChecked?: boolean
   /** Option lines followed by a blank option to write in, which the extraction shows as a divider (inserts). */
   writeInAfter?: string[]
+  /** Follower sheets: how many blank lines end a list, by its label, if more than 1 (Crew: 3 under Tags). */
+  writeInCounts?: Record<string, number>
+  /** Follower sheets: inventory items the source got wrong, by name: the label as printed, and its ○ to mark off. */
+  inventoryFixes?: Record<string, { label?: string; uses?: number }>
+  /** Follower sheets: the inventory's lines to write on, missing from the source: the load printed in front of each. */
+  inventoryBlankLines?: number[]
   /**
    * Follower sheets: a follower's "Pick 1 on each line" options, flattened by the extraction, grouped
    * again by meaning (by follower id); a group with a label is printed after that label ("rites of...").
@@ -217,6 +223,17 @@ export const playbookCorrections: Record<string, PlaybookCorrections> = {
       olwin: [4, 4, { label: 'rites of...', count: 3 }],
       seren: [4, 3, { label: 'rites of...', count: 3 }],
     },
+  },
+  // Checked against the book (Book I p. 144, the user's PDF, 2026-12-06): 3 lines under Tags, the
+  // inventory's ○ to mark off, and its lines to write on (3 with ◇, 3 with ◇◇).
+  crew: {
+    writeInCounts: { Tags: 3 },
+    inventoryFixes: {
+      'Bow & iron arrows': { label: '<b>Bow & iron arrows</b> (<i>near</i>, <i>x</i> piercing, ○ low ammo, ○ all out)', uses: 2 },
+      // 2 rows of 3 × 6: 6 uses for each of the crew's half-dozen.
+      Supplies: { uses: 36 },
+    },
+    inventoryBlankLines: [1, 1, 1, 2, 2, 2],
   },
   'animal-companion': {
     splitOptionLinesChecked: true,

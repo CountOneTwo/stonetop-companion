@@ -154,6 +154,20 @@
                 "en": "___"
               },
               "blank": true
+            },
+            {
+              "id": "write-in-2",
+              "label": {
+                "en": "___"
+              },
+              "blank": true
+            },
+            {
+              "id": "write-in-3",
+              "label": {
+                "en": "___"
+              },
+              "blank": true
             }
           ]
         },
@@ -324,7 +338,7 @@
           "label": {
             "en": "Inventory"
           },
-          "pick": 7,
+          "pick": 13,
           "options": [
             {
               "id": "hatchet-iron-hand-thrown-x-piercing",
@@ -343,9 +357,20 @@
             {
               "id": "bow-and-iron-arrows-near-x-piercing-low-ammo-all-out",
               "label": {
-                "en": "<b>Bow & iron arrows</b> (<i>near</i>, <i>x</i> piercing, ◇ low ammo, all out)◇"
+                "en": "<b>Bow & iron arrows</b> (<i>near</i>, <i>x</i> piercing, ○ low ammo, ○ all out)"
               },
-              "load": 1
+              "load": 1,
+              "details": [
+                {
+                  "id": "bow-and-iron-arrows-near-x-piercing-low-ammo-all-out-uses",
+                  "type": "track",
+                  "label": {
+                    "en": "Ammo"
+                  },
+                  "style": "boxes",
+                  "maximum": 2
+                }
+              ]
             },
             {
               "id": "shield-1-armor-1-readiness-on-a-7-to-defend",
@@ -373,7 +398,66 @@
               "label": {
                 "en": "<b>Supplies</b> (4+Prosperity uses per crew member)"
               },
+              "load": 1,
+              "details": [
+                {
+                  "id": "supplies-4-prosperity-uses-per-crew-member-uses",
+                  "type": "track",
+                  "label": {
+                    "en": "Uses"
+                  },
+                  "style": "boxes",
+                  "maximum": 36
+                }
+              ]
+            },
+            {
+              "id": "line-1",
+              "label": {
+                "en": "___"
+              },
+              "blank": true,
               "load": 1
+            },
+            {
+              "id": "line-2",
+              "label": {
+                "en": "___"
+              },
+              "blank": true,
+              "load": 1
+            },
+            {
+              "id": "line-3",
+              "label": {
+                "en": "___"
+              },
+              "blank": true,
+              "load": 1
+            },
+            {
+              "id": "line-4",
+              "label": {
+                "en": "___"
+              },
+              "blank": true,
+              "load": 2
+            },
+            {
+              "id": "line-5",
+              "label": {
+                "en": "___"
+              },
+              "blank": true,
+              "load": 2
+            },
+            {
+              "id": "line-6",
+              "label": {
+                "en": "___"
+              },
+              "blank": true,
+              "load": 2
             }
           ],
           "minimumPick": 0

@@ -425,7 +425,12 @@ describe('inserts', () => {
     expect(tags.pick).toBe(3)
     expect(tags.options.find((o) => o.id === 'group')?.startsChecked).toBe(true)
     expect(block(crew, 'checkbox', 'exceptional').rule?.requires).toEqual(['move/the-marshal/heroes-to-the-last'])
-    expect(block(crew, 'choice', 'inventory').options.map((o) => o.load)).toEqual([1, 1, 1, 2, 2, 1, 1])
+    const inventory = block(crew, 'choice', 'inventory')
+    expect(inventory.options.map((o) => o.load)).toEqual([1, 1, 1, 2, 2, 1, 1, 1, 1, 1, 2, 2, 2])
+    // As printed on p. 144: the bow's 2 ammo circles, 36 uses of supplies (6 for each of the crew).
+    expect(inventory.options[2].label.en).toContain('○ low ammo, ○ all out')
+    expect(inventory.options[2].details?.[0]).toMatchObject({ type: 'track', maximum: 2 })
+    expect(inventory.options[6].details?.[0]).toMatchObject({ type: 'track', maximum: 36 })
   })
 
   it('reads each Initiate of Danu with stats, damage, HP and a choice per line', () => {
@@ -453,7 +458,9 @@ describe('inserts', () => {
   it('ends the follower sheets\' Tags, Instinct and Cost lists and the Thrall\'s impulses with a write-in', () => {
     const writeIn = { id: 'write-in', label: { en: '___' }, blank: true }
     const [crew] = entries('crew')
-    for (const id of ['tags', 'instinct', 'cost']) expect(block(crew, 'choice', id).options.at(-1), id).toEqual(writeIn)
+    for (const id of ['instinct', 'cost']) expect(block(crew, 'choice', id).options.at(-1), id).toEqual(writeIn)
+    // The Crew prints 3 lines under Tags (Book I p. 144).
+    expect(block(crew, 'choice', 'tags').options.filter((o) => o.blank).map((o) => o.id)).toEqual(['write-in', 'write-in-2', 'write-in-3'])
     const [companion] = entries('animal-companion')
     for (const id of ['instinct', 'cost']) expect(block(companion, 'choice', id).options.at(-1), id).toEqual(writeIn)
     expect(block(entries('thrall')[0], 'choice', 'impulse').options.at(-1)).toEqual(writeIn)

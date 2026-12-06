@@ -25,11 +25,14 @@ Run on every conversion; anything that fails becomes a **spot to check** on the 
 - On the preview page, each playbook gets a short checklist: choices and their pick numbers, starting moves, requirements, rolls and result bands.
 - About 15 minutes per playbook with the book open. The work can be shared: each player checks their own playbook.
 - Done checks are recorded in the table below.
+- **The printed books as reference** (decided 2026-12-06): the user's own PDFs of Book I and Book II (2nd printing) are checked first whenever the source text is garbled or a layout question is open (boxes, lines to write on, glued columns). They are used to check text and layout only: no graphics are taken, and the PDFs never go into the project or onto the web.
 
 | Playbook / part | Checked by | Date | Result |
 |---|---|---|---|
 | The Heavy, basic moves | (converter step 1.1, by eye) | 2026-12-05 | 4 spots, 1 resolved (XP) |
 | All nine playbooks | (converter step 1.2a, self-checks + spot checks by eye) | 2026-12-05 | 0 failed self-checks; 30 spots to check, mostly appearance lines and write-in lines |
+| Inventory insert (p. 142) | the user (photo of the page) | 2026-12-06 | Scrambled lines, ○ uses/ammo, □ small items, lines to write on; **0 spots left** |
+| Crew sheet (p. 144) | Claude, from the user's book PDF | 2026-12-06 | 3 lines under Tags, bow ammo ○○, 36 supply uses, 6 lines to write on |
 | Spots walked through with the user (book open) | the user | 2026-12-05 | Appearance and sacred-pouch groupings confirmed; ◇ = load vs. boxes confirmed; Up With People marks split; Fox tall tales rebuilt as a repeat block. Starting moves structured (either/or, background moves), cross-playbook and "all marks" requirements, "can be taken N times" cross-checked against the text (new self-check). A background split by a mid-sentence "(pick 1)" (Seeker, Witch Hunter) found and fixed. **0 spots left** |
 
 ## 4. Report a problem (in the app)
