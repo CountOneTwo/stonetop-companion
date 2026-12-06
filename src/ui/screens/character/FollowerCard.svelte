@@ -1,7 +1,8 @@
 <!--
   One follower on the Sheet tab, the same for the Animal Companion, the Initiates of Danu and the Crew
   (decided 2026-12-06, core/followers.ts): name, HP and Loyalty to change, armor, damage with its
-  weapon and tags, their tags, their instinct; for the Crew also their weapons, their own load and the
+  weapon and tags, their tags, their instinct, their cost (what to do to keep their Loyalty, with a
+  short reminder of Strengthen Your Bond); for the Crew also their weapons, their own load and the
   individuals; for the Initiates their moves and the rites picked.
 -->
 <script lang="ts">
@@ -41,6 +42,13 @@
     </ul>
   {/if}
   {#if card.rites}<p class="tags"><strong>{t('follower.rites')}</strong> {textIn(card.rites, bookLanguage())}</p>{/if}
+  {#if card.loyalty}
+    <p class="tags">
+      <strong>{t('follower.cost')}</strong>
+      {card.cost ? textIn(card.cost, bookLanguage()) : t('follower.noCost')}
+      <span class="why">{t('follower.costWhy')}</span>
+    </p>
+  {/if}
   {#if card.load !== undefined}
     <p class="tags"><strong>{t('follower.weapons')}</strong> {card.weapons.length ? words(card.weapons) : '–'}</p>
     <p class="tags">
@@ -73,6 +81,11 @@
   }
   .tags {
     margin: var(--space-1) 0 0;
+  }
+  .why {
+    display: block;
+    color: var(--color-muted);
+    font-size: var(--font-size-small);
   }
   .moves {
     margin: 0;

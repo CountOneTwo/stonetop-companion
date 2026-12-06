@@ -163,5 +163,8 @@
   "sheet.burnBrightlyButton": "Hell Brennen −2 EP",
   "follower.instinct": "Instinkt",
   "follower.moves": "Spielzüge",
-  "follower.rites": "Riten"
+  "follower.rites": "Riten",
+  "follower.cost": "Preis",
+  "follower.noCost": "noch nicht gewählt (im Beiblatt)",
+  "follower.costWhy": "Zahlst du ihn (und hast es nicht erst kürzlich getan), erhalten sie +1 Loyalität, höchstens 3."
 }

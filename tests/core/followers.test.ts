@@ -42,12 +42,15 @@ describe('follower cards', () => {
     expect(afon.instinct).toEqual({ en: 'to act impulsively', de: expect.any(String) })
     expect(en(afon.moves)).toEqual(['Weave a minor glamor', 'Appear or disappear unexpectedly', 'Speak an uncomfortable truth'])
     expect(afon.rites).toBeUndefined()
+    expect(afon.cost).toEqual({ en: 'wonder, joy', de: 'Staunen, Freude' })
   })
   it('shows the rites picked and the instinct picked', () => {
     const [afon] = followerCards(get('insert/initiates-of-danu'), { 'insert/initiates-of-danu#afon/picked': true, 'insert/initiates-of-danu#afon/line-4': ['moonlight'] }, entryOf)
     expect(afon.rites?.en).toBe('moonlight')
     const [crew] = followerCards(get('insert/crew'), { 'insert/crew#instinct': ['to-hew-to-tradition-and-superstition'] }, entryOf)
     expect(crew.instinct?.en).toBe('To hew to tradition and superstition')
+    const [withCost] = followerCards(get('insert/crew'), { 'insert/crew#cost': ['merry-making-as-a-group'] }, entryOf)
+    expect(withCost.cost?.en).toBe('Merry-making, as a group')
   })
   it('sums up the Crew: tags, armor and weapons from their own gear, their load, the individuals', () => {
     const crew = get('insert/crew')

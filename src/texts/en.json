@@ -163,5 +163,8 @@
   "sheet.burnBrightlyButton": "Burn Brightly −2 XP",
   "follower.instinct": "Instinct",
   "follower.moves": "Moves",
-  "follower.rites": "Rites"
+  "follower.rites": "Rites",
+  "follower.cost": "Cost",
+  "follower.noCost": "not picked yet (on the insert)",
+  "follower.costWhy": "Pay it (if you haven’t recently) and they hold +1 Loyalty, max 3."
 }

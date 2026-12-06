@@ -1,5 +1,5 @@
 // The followers an insert gives, summed up the same way for the Sheet tab (decided 2026-12-06): name,
-// HP, Loyalty, armor, damage (with its weapon and tags), their main tags, their instinct, and for the
+// HP, Loyalty, armor, damage (with its weapon and tags), their main tags, their instinct, their cost (what keeps them loyal), and for the
 // Crew their own load and the individuals named; for the Initiates also their moves and the rites
 // picked (decided 2026-12-06). Three kinds of sheet, read each in its own way:
 //   - a sheet with a type to pick (Animal Companion): numbers worked out by `followerStats`;
@@ -36,6 +36,8 @@ export type FollowerCard = {
   moves: LocalizedText[]
   /** The rites picked (the Initiates: "rites of ecstasy" → "ecstasy"). */
   rites?: LocalizedText
+  /** Their cost, picked or printed: paying it earns Loyalty (Strengthen Your Bond). */
+  cost?: LocalizedText
 }
 
 const plain = (html = '') => html.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim()
@@ -67,6 +69,12 @@ function instinctOf(entry: Entry, values: Record<string, BlockValue>): Localized
   return choice ? pickedLabels(entry, choice, values)[0] : undefined
 }
 
+/** The cost picked on a sheet with a Cost list (Animal Companion, Crew). */
+function costOf(entry: Entry, values: Record<string, BlockValue>): LocalizedText | undefined {
+  const choice = find(entry.blocks, 'cost', 'choice')
+  return choice ? pickedLabels(entry, choice, values)[0] : undefined
+}
+
 /** Animal Companion: name written (or the type), numbers worked out, traits that are tags. */
 function companionCard(entry: Entry, values: Record<string, BlockValue>): FollowerCard | undefined {
   const stats = followerStats(entry, values)
@@ -95,6 +103,7 @@ function companionCard(entry: Entry, values: Record<string, BlockValue>): Follow
     tags,
     individuals: [],
     instinct: instinctOf(entry, values),
+    cost: costOf(entry, values),
     moves: [],
   }
 }
@@ -110,6 +119,7 @@ function readyMadeCards(entry: Entry, values: Record<string, BlockValue>): Follo
       const damage = find(entry.blocks, `${id}/damage`, 'text') as TextBlock | undefined
       const tags = find(entry.blocks, `${id}/tags`, 'text') as TextBlock | undefined
       const instinct = find(entry.blocks, `${id}/instinct`, 'text') as TextBlock | undefined
+      const cost = find(entry.blocks, `${id}/cost`, 'text') as TextBlock | undefined
       const afterLabel = (html = '') => plain(html).replace(/^\S+\s+/, '')
       const moves = entry.blocks.filter((b): b is TextBlock => b.type === 'text' && b.style === 'bullet' && b.id.startsWith(`${id}/move`))
       const rites = entry.blocks.find((b): b is ChoiceBlock => b.type === 'choice' && b.id.startsWith(`${id}/line`) && /rites/i.test(b.label.en))
@@ -131,6 +141,7 @@ function readyMadeCards(entry: Entry, values: Record<string, BlockValue>): Follo
         instinct: instinct ? { en: afterLabel(instinct.text.en), ...(instinct.text.de ? { de: afterLabel(instinct.text.de) } : {}) } : undefined,
         moves: moves.map((m) => ({ en: plain(m.text.en), ...(m.text.de ? { de: plain(m.text.de) } : {}) })),
         rites: rites ? pickedLabels(entry, rites, values)[0] : undefined,
+        cost: cost ? { en: afterLabel(cost.text.en), ...(cost.text.de ? { de: afterLabel(cost.text.de) } : {}) } : undefined,
       }
     })
 }
@@ -181,6 +192,7 @@ function groupCard(entry: Entry, values: Record<string, BlockValue>, entryOf: (i
     load: totalLoad(gear),
     individuals,
     instinct: instinctOf(entry, values),
+    cost: costOf(entry, values),
     moves: [],
   }
 }
