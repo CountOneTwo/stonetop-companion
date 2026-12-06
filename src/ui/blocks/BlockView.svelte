@@ -15,6 +15,7 @@
   import StatsView from './StatsView.svelte'
   import TextView from './TextView.svelte'
   import TrackView from './TrackView.svelte'
+  import XpTrack from './XpTrack.svelte'
   import { useSheet } from './sheetContext'
 
   let { block, entryId, prefix = '' }: { block: Block; entryId: string; prefix?: string } = $props()
@@ -28,6 +29,8 @@
   <CheckboxView {block} {entryId} {prefix} />
 {:else if block.type === 'choice'}
   <ChoiceView {block} {entryId} {prefix} />
+{:else if block.type === 'track' && block.id === 'xp' && !prefix && sheet.entry(entryId)?.kind === 'playbook'}
+  <XpTrack playbook={sheet.entry(entryId)!} />
 {:else if block.type === 'track' && stats}
   <FollowerHpView {block} {entryId} {prefix} {stats} />
 {:else if block.type === 'track'}

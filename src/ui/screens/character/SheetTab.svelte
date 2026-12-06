@@ -22,7 +22,7 @@
   import FollowerCard from './FollowerCard.svelte'
   import LoadCard from './LoadCard.svelte'
   import RangeGuide from './RangeGuide.svelte'
-  import XpTrack from './XpTrack.svelte'
+  import XpTrack from '../../blocks/XpTrack.svelte'
 
   let { character }: { character: Character } = $props()
   const sheet = useSheet()

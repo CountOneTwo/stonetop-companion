@@ -3,14 +3,14 @@
   XP can go past the boxes (Book I p. 81: levelling up subtracts only 6 + 2 × level, the rest stays;
   decided 2026-12-06): a mark at the level-up line, the extra boxes set apart after it, how many are
   extra, and while there is enough, Burn Brightly (p. 231: spend 2 XP after a roll for +1). Levelling
-  up itself comes in step 4.3.
+  up itself comes in step 4.3. The same row on the Sheet and the Playbook tab (decided 2026-12-06).
 -->
 <script lang="ts">
-  import type { Entry, TrackBlock } from '../../../core/model'
-  import { trackValue, valueReference, xpNeeded } from '../../../core/sheet'
-  import { t } from '../../../texts/texts'
-  import { useSheet } from '../../blocks/sheetContext'
-  import Tick from '../../blocks/Tick.svelte'
+  import type { Entry, TrackBlock } from '../../core/model'
+  import { trackValue, valueReference, xpNeeded } from '../../core/sheet'
+  import { t } from '../../texts/texts'
+  import { useSheet } from './sheetContext'
+  import Tick from './Tick.svelte'
 
   let { playbook }: { playbook: Entry } = $props()
   const sheet = useSheet()
