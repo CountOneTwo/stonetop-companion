@@ -12,6 +12,8 @@
   import { copyEntry } from '../../core/libraryEntries'
   import { customLibrary, saveCustom } from '../customLibrary.svelte'
   import { go } from '../router.svelte'
+  import { gmMode } from '../gmMode.svelte'
+  import { isGmEntry } from '../../core/gmReference'
   import { bookLanguage } from '../../texts/language.svelte'
   import { t } from '../../texts/texts'
   import BookText from '../blocks/BookText.svelte'
@@ -32,15 +34,16 @@
   let recent: string[] = $state(loadPref<string[]>('finder-recent', []))
 
   const indexes = new Map<string, FinderIndex>()
-  // Book entries and your library's; built again when the library changes.
-  function indexFor(language: ReturnType<typeof bookLanguage>, version: number) {
-    const key = `${language}:${version}`
+  // Book entries and your library's; built again when the library changes. The GM's material only in
+  // GM mode (a campaign you run is open, step 6.2).
+  function indexFor(language: ReturnType<typeof bookLanguage>, version: number, gm: boolean) {
+    const key = `${language}:${version}:${gm}`
     let index = indexes.get(key)
-    if (!index) indexes.set(key, (index = new FinderIndex(allEntries(), language)))
+    if (!index) indexes.set(key, (index = new FinderIndex(allEntries().filter((e) => gm || !isGmEntry(e)), language)))
     return index
   }
-  const results = $derived(open && query.trim() ? indexFor(bookLanguage(), customLibrary.version).search(query, kinds.length ? kinds : undefined) : [])
-  const recentEntries = $derived(recent.map(getEntry).filter((e): e is Entry => !!e && (!kinds.length || kinds.includes(finderKindOf(e)))))
+  const results = $derived(open && query.trim() ? indexFor(bookLanguage(), customLibrary.version, gmMode.on).search(query, kinds.length ? kinds : undefined) : [])
+  const recentEntries = $derived(recent.map(getEntry).filter((e): e is Entry => !!e && (gmMode.on || !isGmEntry(e)) && (!kinds.length || kinds.includes(finderKindOf(e)))))
 
   $effect(() => {
     if (!dialog) return
@@ -88,7 +91,7 @@
     <button type="button" class="close" aria-label={t('dice.close')} title={t('dice.close')} onclick={() => (open = false)}>×</button>
   </div>
   <div class="chips" role="group" aria-label={t('finder.kinds')}>
-    {#each finderKinds as kind (kind)}
+    {#each finderKinds.filter((k) => k !== 'gm' || gmMode.on) as kind (kind)}
       <button type="button" class="chip" class:on={kinds.includes(kind)} aria-pressed={kinds.includes(kind)} onclick={() => toggleKind(kind)}>{t(`finder.kind.${kind}`)}</button>
     {/each}
   </div>

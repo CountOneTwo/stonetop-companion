@@ -13,6 +13,8 @@
   import { listCharacters, loadCharacter } from '../../storage/characterStore'
   import { loadCampaign } from '../../storage/campaignStore'
   import { goInstead } from '../router.svelte'
+  import { claimGmMode } from '../gmMode.svelte'
+  import { onDestroy } from 'svelte'
   import { t } from '../../texts/texts'
   import { provideSheet } from '../blocks/sheetContext'
   import { CharacterSession } from '../characterSession.svelte'
@@ -53,6 +55,12 @@
   })
 
   let siblings: { id: string; name: string }[] = $state.raw([])
+  let releaseGm = () => {}
+  let closed = false
+  onDestroy(() => {
+    closed = true
+    releaseGm()
+  })
   const place = $derived(siblings.findIndex((s) => s.id === characterId))
   const flip = (by: number) => goInstead({ screen: 'character', characterId: siblings[(place + by + siblings.length) % siblings.length].id })
 
@@ -62,6 +70,8 @@
       session = new CharacterSession(character)
       // In a campaign you run, ‹ › flip through its characters (step 6.1), in the overview's order.
       const campaign = await loadCampaign(database, character.campaignId)
+      if (campaign?.role === 'run') releaseGm = claimGmMode()
+      if (closed) releaseGm()
       if (campaign?.role === 'run') siblings = (await listCharacters(database, campaign.id)).map((c) => ({ id: c.id, name: c.name }))
       dice.open(character.id)
     }

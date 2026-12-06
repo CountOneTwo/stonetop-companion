@@ -504,5 +504,13 @@
   "overview.load.2": "heavy",
   "overview.load.3": "over heavy",
   "character.previous": "Previous character",
-  "character.next": "Next character"
+  "character.next": "Next character",
+  "campaign.reference": "Reference",
+  "finder.kind.gm": "GM",
+  "gmReference.gm-agenda": "Agenda",
+  "gmReference.gm-principle": "Principles",
+  "gmReference.gm-move": "GM moves",
+  "gmReference.exploration-gm-move": "Exploration GM moves",
+  "gmReference.homefront-gm-move": "Homefront GM moves",
+  "gmReference.threat-move": "Threat moves"
 }

@@ -5,7 +5,10 @@
   the campaign's characters). Boards, reference and notes join this screen in later steps.
 -->
 <script lang="ts">
-  import { onMount } from 'svelte'
+  import { onDestroy, onMount } from 'svelte'
+  import { claimGmMode } from '../gmMode.svelte'
+  import { loadPref, savePref } from '../devicePrefs'
+  import GmReference from './campaign/GmReference.svelte'
   import type { Campaign } from '../../core/model'
   import { loadCampaign } from '../../storage/campaignStore'
   import { listCharacters } from '../../storage/characterStore'
@@ -29,6 +32,15 @@
     loaded = true
   }
   onMount(reload)
+  // GM mode while the campaign is open: the finder shows the GM's material (step 6.2).
+  onDestroy(claimGmMode())
+
+  /** Players or Reference; remembered on this device. */
+  let tab: 'players' | 'reference' = $state(loadPref<'players' | 'reference'>('campaign-tab', 'players'))
+  function show(to: typeof tab) {
+    tab = to
+    savePref('campaign-tab', to)
+  }
 
   async function picked(file: File | undefined) {
     if (!file) return
@@ -45,8 +57,15 @@
   {#if loaded && !campaign}
     <p>{t('common.notFound')}</p>
   {:else if campaign}
+    <div class="tabs" role="tablist">
+      <button type="button" role="tab" aria-selected={tab === 'players'} class:on={tab === 'players'} onclick={() => show('players')}>{t('campaign.players')}</button>
+      <button type="button" role="tab" aria-selected={tab === 'reference'} class:on={tab === 'reference'} onclick={() => show('reference')}>{t('campaign.reference')}</button>
+    </div>
+    {#if tab === 'reference'}
+      <GmReference />
+    {:else}
     <header class="head">
-      <h2>{t('campaign.players')}</h2>
+      <span></span>
       <button type="button" class="secondary" onclick={() => fileInput?.click()}>{t('campaign.importPlayer')}</button>
       <input bind:this={fileInput} type="file" accept=".json,application/json" hidden onchange={(event) => picked(event.currentTarget.files?.[0])} />
     </header>
@@ -58,6 +77,7 @@
     {:else}
       <p class="empty">{t('campaign.noPlayers')}</p>
     {/if}
+    {/if}
   {/if}
 </main>
 
@@ -67,16 +87,32 @@
     margin: 0 auto;
     padding: var(--space-3) var(--space-4) var(--space-6);
   }
+  .tabs {
+    display: flex;
+    gap: var(--space-1);
+    border-bottom: 1px solid var(--color-line);
+    margin-bottom: var(--space-3);
+  }
+  .tabs button {
+    font: inherit;
+    padding: var(--space-2) var(--space-4);
+    border: none;
+    border-bottom: 3px solid transparent;
+    background: none;
+    color: var(--color-muted);
+    cursor: pointer;
+  }
+  .tabs button.on {
+    color: var(--color-accent);
+    border-bottom-color: var(--color-accent);
+    font-weight: 700;
+  }
   .head {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
     gap: var(--space-2);
-  }
-  h2 {
-    color: var(--color-accent);
-    margin: 0;
   }
   .grid {
     display: grid;

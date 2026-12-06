@@ -5,12 +5,14 @@
 // Pure functions, so the ranking can be tested.
 import type { Block, Entry, LanguageCode } from './model'
 import { textIn } from './model'
+import { isGmEntry } from './gmReference'
 
-/** The filter chips (SEARCH.md 2); notes and custom entries come later. */
-export type FinderKind = 'moves' | 'gear' | 'arcana' | 'monsters' | 'inserts' | 'other'
-export const finderKinds: FinderKind[] = ['moves', 'gear', 'arcana', 'monsters', 'inserts', 'other']
+/** The filter chips (SEARCH.md 2); "gm" (agenda, principles, GM moves) only in campaigns you run (step 6.2). */
+export type FinderKind = 'moves' | 'gear' | 'arcana' | 'monsters' | 'inserts' | 'gm' | 'other'
+export const finderKinds: FinderKind[] = ['moves', 'gear', 'arcana', 'monsters', 'inserts', 'gm', 'other']
 
 export function finderKindOf(entry: Entry): FinderKind {
+  if (isGmEntry(entry)) return 'gm'
   switch (entry.kind) {
     case 'move':
       return 'moves'

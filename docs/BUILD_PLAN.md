@@ -128,6 +128,7 @@
 | 6.1 | Campaigns you run: import characters, flip through, edit; Players overview (key numbers + equipped weapons) as the first screen | Import three characters and flip through them |
 > **6.1 status (2026-12-06):** built: the campaign screen with the Players overview as cards, quick HP and debilities, import there, ‹ › on the sheet (INTERFACE.md B1).
 | 6.2 | GM moves and principles in the reference (GM mode only) | They appear in GM mode, not otherwise |
+> **6.2 status (2026-12-06):** built: the Reference tab on the campaign screen and the finder's GM chip, both only in campaigns you run (INTERFACE.md B1).
 | 6.3 | GM board: pin entries as cards, free board, lines between cards, several named boards in named groups; simple list view on phones | Build a "fight" board with a monster and some moves |
 | 6.4 | Opponents panel: compact rows with HP, attacks with tags, and notes | Run a fight with three opponents |
 | 6.5 | Monster creation flow | Build a monster step by step |

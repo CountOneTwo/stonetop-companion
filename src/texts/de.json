@@ -504,5 +504,13 @@
   "overview.load.2": "schwer",
   "overview.load.3": "über schwer",
   "character.previous": "Vorheriger Charakter",
-  "character.next": "Nächster Charakter"
+  "character.next": "Nächster Charakter",
+  "campaign.reference": "Nachschlagen",
+  "finder.kind.gm": "SL",
+  "gmReference.gm-agenda": "Agenda",
+  "gmReference.gm-principle": "Prinzipien",
+  "gmReference.gm-move": "SL-Spielzüge",
+  "gmReference.exploration-gm-move": "Erkundungs-SL-Spielzüge",
+  "gmReference.homefront-gm-move": "Heimat-SL-Spielzüge",
+  "gmReference.threat-move": "Bedrohungs-Spielzüge"
 }
