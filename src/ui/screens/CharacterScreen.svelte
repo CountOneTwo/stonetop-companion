@@ -197,7 +197,7 @@
   .toggles button.active {
     background: var(--color-accent);
     border-color: var(--color-accent);
-    color: var(--color-card);
+    color: var(--color-on-accent);
   }
   .bottom-tabs {
     position: fixed;

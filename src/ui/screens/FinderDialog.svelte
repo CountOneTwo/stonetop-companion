@@ -132,7 +132,7 @@
     display: flex;
   }
   .finder::backdrop {
-    background: rgb(0 0 0 / 0.35);
+    background: var(--color-backdrop);
   }
   .head {
     display: flex;
@@ -177,7 +177,7 @@
   .chip.on {
     background: var(--color-accent);
     border-color: var(--color-accent);
-    color: var(--color-card);
+    color: var(--color-on-accent);
   }
   .body {
     overflow-y: auto;

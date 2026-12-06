@@ -139,7 +139,7 @@
   }
   .level {
     font-weight: 700;
-    color: var(--color-card) !important;
+    color: var(--color-on-accent) !important;
     background: var(--color-accent) !important;
     border-color: var(--color-accent) !important;
   }

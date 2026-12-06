@@ -59,7 +59,7 @@
     color: var(--color-ink);
   }
   dialog::backdrop {
-    background: rgb(0 0 0 / 0.35);
+    background: var(--color-backdrop);
   }
   form {
     padding: var(--space-4);
@@ -102,7 +102,7 @@
   }
   .primary {
     background: var(--color-accent);
-    color: var(--color-card);
+    color: var(--color-on-accent);
     border: 1px solid var(--color-accent);
   }
   .primary:disabled {

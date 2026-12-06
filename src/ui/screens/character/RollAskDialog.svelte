@@ -125,7 +125,7 @@
     color: var(--color-ink);
   }
   .ask::backdrop {
-    background: rgb(0 0 0 / 0.35);
+    background: var(--color-backdrop);
   }
   .what {
     margin: 0;
@@ -167,10 +167,10 @@
   .choices .normal {
     background: var(--color-accent);
     border-color: var(--color-accent);
-    color: var(--color-card);
+    color: var(--color-on-accent);
   }
   .choices .normal span {
-    color: var(--color-card);
+    color: var(--color-on-accent);
   }
   .choices .advantage {
     border-color: var(--color-good);

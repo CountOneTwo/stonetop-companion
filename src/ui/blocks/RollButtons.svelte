@@ -74,7 +74,7 @@
   }
   button:hover:not(:disabled) {
     background: var(--color-accent);
-    color: var(--color-card);
+    color: var(--color-on-accent);
   }
   button:disabled {
     border-color: var(--color-line);

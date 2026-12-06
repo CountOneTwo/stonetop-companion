@@ -100,6 +100,9 @@ See the questions in the current discussion round; answers get folded in here.
 - Rolls themselves stay in the roll history; they aren't undone (re-rolling a bad result isn't the point), but anything a roll changed can be.
 - Deleting something bigger (a character, a campaign, an insert, a board) asks first.
 
+### C0b. Light and dark (decided 2026-12-06)
+- The user found the bright sheet tiring over a long session. **Settings → Appearance: Auto / Light / Dark**, Auto by default (follows the device). Remembered on this device only. Dark is a warm dark (dark brown-grey paper, warm off-white ink, a softer brown accent), not pure black, so it keeps the parchment feel. All colours live in theme/theme.css; text on coloured buttons uses its own colour (on-accent) so it stays readable in both.
+
 ### C1. Notes linked to entries (decided 2026-12-05)
 - Any note (a player's session note, the GM's campaign notes) can be **linked to any entries**: a move, an item, a monster, a character, a board card, another note. One note can link to many entries.
 - Every linked entry shows a **small named note icon** (the note's title) wherever it appears. **Hovering** (PC) or **tapping** (phone, where there's no hover) shows the note's content in a small popup; from there, open the full note.

@@ -326,5 +326,10 @@
   "damage.otherShort": "Sonstiges",
   "damage.piercingX": "x durchdringend",
   "damage.piercingNoProsperity": "Sie hat x durchdringend: kreuze den Wohlstand im Inventar an (Reiter Ausrüstung), dann steht x fest.",
-  "damage.piercingNote": "Durchdringend {count}: die Rüstung des Ziels zählt gegen diesen Schaden {count} weniger."
+  "damage.piercingNote": "Durchdringend {count}: die Rüstung des Ziels zählt gegen diesen Schaden {count} weniger.",
+  "settings.appearance": "Darstellung",
+  "settings.theme.auto": "Automatisch",
+  "settings.theme.light": "Hell",
+  "settings.theme.dark": "Dunkel",
+  "settings.theme.autoNote": "Folgt deinem Gerät: dunkel, wenn es auf dunkel eingestellt ist."
 }

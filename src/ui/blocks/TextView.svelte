@@ -74,7 +74,7 @@
     height: 1.5rem;
     border-radius: 50%;
     background: var(--color-accent);
-    color: var(--color-card);
+    color: var(--color-on-accent);
     text-align: center;
     font-size: var(--font-size-small);
     line-height: 1.5rem;

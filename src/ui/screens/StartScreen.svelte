@@ -326,7 +326,7 @@
     padding: var(--space-2) var(--space-4);
     border-radius: var(--radius-small);
     background: var(--color-accent);
-    color: var(--color-card);
+    color: var(--color-on-accent);
     border: 1px solid var(--color-accent);
     cursor: pointer;
   }

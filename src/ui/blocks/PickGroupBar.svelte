@@ -55,7 +55,7 @@
   button.chosen {
     background: var(--color-accent);
     border-color: var(--color-accent);
-    color: var(--color-card);
+    color: var(--color-on-accent);
   }
   .picked {
     margin-left: var(--space-2);

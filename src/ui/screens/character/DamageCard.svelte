@@ -141,7 +141,7 @@
     border: 2px solid var(--color-accent);
     border-radius: var(--radius);
     background: var(--color-accent);
-    color: var(--color-card);
+    color: var(--color-on-accent);
     text-align: center;
   }
   .roll:active {
@@ -226,10 +226,10 @@
   .bonus.chosen {
     background: var(--color-accent);
     border-color: var(--color-accent);
-    color: var(--color-card);
+    color: var(--color-on-accent);
   }
   .bonus.chosen .amount {
-    color: var(--color-card);
+    color: var(--color-on-accent);
   }
   .when {
     margin: var(--space-2) 0 0;

@@ -291,7 +291,7 @@
     font-weight: 700;
     padding: 1px var(--space-2);
     border-radius: var(--radius-small);
-    color: var(--color-card);
+    color: var(--color-on-accent);
   }
   /* Piercing: the armor the hit ignores (decided 2026-12-06, the user). */
   .piercing {

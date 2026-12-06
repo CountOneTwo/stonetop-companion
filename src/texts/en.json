@@ -326,5 +326,10 @@
   "damage.otherShort": "Other",
   "damage.piercingX": "x piercing",
   "damage.piercingNoProsperity": "Its piercing is x: tick the Prosperity on the Inventory (Gear tab) to know x.",
-  "damage.piercingNote": "Piercing {count}: the target’s armor counts {count} less against this damage."
+  "damage.piercingNote": "Piercing {count}: the target’s armor counts {count} less against this damage.",
+  "settings.appearance": "Appearance",
+  "settings.theme.auto": "Auto",
+  "settings.theme.light": "Light",
+  "settings.theme.dark": "Dark",
+  "settings.theme.autoNote": "Follows your device: dark when it is set to dark."
 }

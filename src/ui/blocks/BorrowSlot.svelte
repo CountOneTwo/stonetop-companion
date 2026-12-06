@@ -141,7 +141,7 @@
   .move.chosen {
     border-color: var(--color-accent);
     background: var(--color-accent);
-    color: var(--color-card);
+    color: var(--color-on-accent);
   }
   .none {
     color: var(--color-muted);

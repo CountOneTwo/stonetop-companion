@@ -139,7 +139,7 @@
   .steps button.current {
     background: var(--color-accent);
     border-color: var(--color-accent);
-    color: var(--color-card);
+    color: var(--color-on-accent);
     font-weight: 700;
   }
   h2 {
@@ -196,7 +196,7 @@
     margin-left: auto;
     background: var(--color-accent);
     border-color: var(--color-accent);
-    color: var(--color-card);
+    color: var(--color-on-accent);
     font-weight: 700;
   }
   .leave {

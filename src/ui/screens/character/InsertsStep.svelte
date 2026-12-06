@@ -100,7 +100,7 @@
     border-radius: var(--radius-small);
     border: 1px solid var(--color-accent);
     background: var(--color-accent);
-    color: var(--color-card);
+    color: var(--color-on-accent);
     cursor: pointer;
   }
   button:disabled {

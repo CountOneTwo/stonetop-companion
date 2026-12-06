@@ -122,7 +122,7 @@
     color: var(--color-ink);
   }
   .level-up::backdrop {
-    background: rgb(0 0 0 / 0.35);
+    background: var(--color-backdrop);
   }
   h2 {
     margin: 0 0 var(--space-2);
@@ -181,7 +181,7 @@
   .buttons .main {
     background: var(--color-accent);
     border-color: var(--color-accent);
-    color: var(--color-card);
+    color: var(--color-on-accent);
     font-weight: 700;
   }
   .buttons .main:disabled {
