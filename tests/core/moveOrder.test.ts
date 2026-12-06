@@ -1,11 +1,12 @@
 // The layout of move lists: level groups, A–Z, a move that needs another of its group under it.
 import { describe, expect, it } from 'vitest'
-import { readFileSync } from 'node:fs'
 import type { Entry } from '../../src/core/model'
 import { arrangeMoves, matchesSearch } from '../../src/core/moveOrder'
 
+const files = import.meta.glob<{ entries: Entry[] }>('../../src/content/book1/*.json', { eager: true, import: 'default' })
+
 function movesOf(playbook: string): Entry[] {
-  const entries: Entry[] = JSON.parse(readFileSync(`src/content/book1/${playbook}.json`, 'utf8')).entries
+  const entries = files[`../../src/content/book1/${playbook}.json`].entries
   const list = entries[0].blocks.find((b) => b.type === 'entry-list')
   if (list?.type !== 'entry-list') throw new Error('no move list')
   return list.entryIds.map((id) => entries.find((e) => e.id === id)!)
