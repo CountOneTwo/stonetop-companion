@@ -201,7 +201,11 @@
                       "blank": true
                     }
                   ],
-                  "taken": {}
+                  "taken": {},
+                  "extraPicks": {
+                    "moveId": "move/the-ranger/magnificent-specimen",
+                    "each": 2
+                  }
                 }
               ]
             },
@@ -374,7 +378,11 @@
                       "blank": true
                     }
                   ],
-                  "taken": {}
+                  "taken": {},
+                  "extraPicks": {
+                    "moveId": "move/the-ranger/magnificent-specimen",
+                    "each": 2
+                  }
                 }
               ]
             },
@@ -512,7 +520,11 @@
                       "blank": true
                     }
                   ],
-                  "taken": {}
+                  "taken": {},
+                  "extraPicks": {
+                    "moveId": "move/the-ranger/magnificent-specimen",
+                    "each": 2
+                  }
                 }
               ]
             },
@@ -678,7 +690,11 @@
                       "blank": true
                     }
                   ],
-                  "taken": {}
+                  "taken": {},
+                  "extraPicks": {
+                    "moveId": "move/the-ranger/magnificent-specimen",
+                    "each": 2
+                  }
                 }
               ]
             },
@@ -816,7 +832,11 @@
                       "blank": true
                     }
                   ],
-                  "taken": {}
+                  "taken": {},
+                  "extraPicks": {
+                    "moveId": "move/the-ranger/magnificent-specimen",
+                    "each": 2
+                  }
                 }
               ]
             }

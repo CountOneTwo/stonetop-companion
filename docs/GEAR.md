@@ -25,6 +25,7 @@
 - Small items (□) can be ticked; they are carried without load.
 - **Have What You Need** (2026-12-06): marking an Inventory item while Undefined ◇ (or □ for small items) are left offers to take them from there; "Take it" moves the marks, so the load stays the same.
 - **Boxes look as in the book** (2026-12-06): uses, ammo and hours are ○ (marking them changes no load), small items □, load ◇. The Inventory's items are **compact rows** (◇ first, then name, tags, uses on the same line), in parallel columns where there is room; small items in narrower columns (2 on a phone). **Groups with headings** (2026-12-06, later): the book prints the items in groups by kind, set apart by space, without headings, and A–Z only within some groups. The app gives each group a heading of its own wording: Supplies, Food & sleep, Clothes & travel, Light & fire, Tools & weapons: hand, Tools & weapons: close, Spears, Ranged, Armor & warmth; small items: Weapons, Light & fire, Handy things, Odds & ends.
+- **Followers' gear** (2026-12-06, later): what the Crew carries (their insert's inventory) is theirs: it does not count toward the character's load, but adds up to the Crew's own load, shown on their card on the Sheet tab with its level and their weapons.
 - **Ammo on the possessions** (2026-12-06, later): the Heavy's crossbow and the Marshal's and the Ranger's composite bow have their "○ low ammo, ○ all out" as boxes to tick (the extraction had lost the circles).
 
 ## 3. Custom items (decided 2026-12-05)

@@ -126,6 +126,8 @@ export type PlaybookCorrections = {
   inventoryFixes?: Record<string, { label?: string; uses?: number }>
   /** Follower sheets: the inventory's lines to write on, missing from the source: the load printed in front of each. */
   inventoryBlankLines?: number[]
+  /** Animal Companion: more trait picks for each time a move is taken (Magnificent Specimen: "2 additional options"). */
+  traitExtraPicks?: { moveId: string; each: number }
   /** Animal Companion: the trait printed ticked for each type (by the type's first word), on top of "Pick N more". */
   preTickedTraits?: Record<string, string>
   /**
@@ -241,6 +243,8 @@ export const playbookCorrections: Record<string, PlaybookCorrections> = {
   'animal-companion': {
     // Printed ticked (Book I p. 143, the user's PDF, 2026-12-06).
     preTickedTraits: { Bird: 'tiny', Critter: 'tiny', Brute: 'tough', Predator: 'fierce', Steed: 'large' },
+    // The Ranger's Magnificent Specimen: "your companion gains 2 additional options of your choice", each time.
+    traitExtraPicks: { moveId: 'move/the-ranger/magnificent-specimen', each: 2 },
     splitOptionLinesChecked: true,
     splitOptionLines: {
       '+4 HP +1 armor (agility)': ['+4 HP', '+1 armor (agility)'],

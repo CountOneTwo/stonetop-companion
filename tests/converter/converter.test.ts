@@ -462,6 +462,28 @@ describe('inserts', () => {
     expect(inventory.options[2].label.en).toContain('○ low ammo, ○ all out')
     expect(inventory.options[2].details?.[0]).toMatchObject({ type: 'track', maximum: 2 })
     expect(inventory.options[6].details?.[0]).toMatchObject({ type: 'track', maximum: 36 })
+    // Their gear is theirs, not the Marshal's.
+    expect(inventory.followersOwn).toBe(true)
+  })
+
+  it('makes the Crew’s individuals a form: name, tag and traits to pick, each with a line to write on', () => {
+    const [crew] = entries('crew')
+    const individuals = block(crew, 'repeat', 'individuals')
+    const [name, tag, traits] = individuals.blocks as ChoiceBlock[]
+    expect(name.options.map((o) => o.label.en)).toEqual(['Aled', 'Culhwich', 'Eira', 'Gerat', 'Glaw', 'Harri', 'Lowri', 'Mervyn', 'Nesta', '___'])
+    expect(tag.options).toHaveLength(25)
+    expect(tag.options[0].label.en).toBe('<i>animal-lover</i>')
+    expect(traits).toMatchObject({ pick: 3, minimumPick: 1 })
+    expect(traits.options.find((o) => o.label.en === 'crush on ___')?.blank).toBe(true)
+    expect(traits.options).toHaveLength(24)
+  })
+
+  it('gives the companion’s traits 2 more picks for each Magnificent Specimen', () => {
+    const [companion] = entries('animal-companion')
+    const types = block(companion, 'choice', 'type')
+    for (const type of types.options) {
+      expect(type.details?.find((b) => b.type === 'choice')).toMatchObject({ extraPicks: { moveId: 'move/the-ranger/magnificent-specimen', each: 2 } })
+    }
   })
 
   it('reads each Initiate of Danu with stats, damage, HP and a choice per line', () => {

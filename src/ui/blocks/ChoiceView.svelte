@@ -4,11 +4,12 @@
   options are hidden; untick one and they come back (decided 2026-12-06). Not on a read-only sheet.
   Layout (decided 2026-12-06): the count stands in a narrow column left of the options, not on a line
   of its own; short options stand side by side, as in the book. A "pick 2–3" choice lets you tap the
-  number you want, and the rest fold away after that many.
+  number you want, and the rest fold away after that many. A move can add picks (Magnificent
+  Specimen: +2 companion traits each time it's taken).
 -->
 <script lang="ts">
   import { textIn, type ChoiceBlock } from '../../core/model'
-  import { blankTextReference, hasShortOptions, pickCount, pickCountReference, pickCounts, pickedOptions, toggleOption, valueReference } from '../../core/sheet'
+  import { blankTextReference, hasShortOptions, pickCount, pickCountReference, pickCounts, pickedOptions, toggleOption, valueReference, withExtraPicks } from '../../core/sheet'
   import { bookLanguage } from '../../texts/language.svelte'
   import { t } from '../../texts/texts'
   import BlankLine from './BlankLine.svelte'
@@ -17,8 +18,9 @@
   import { useSheet } from './sheetContext'
   import Tick from './Tick.svelte'
 
-  let { block, entryId, prefix = '' }: { block: ChoiceBlock; entryId: string; prefix?: string } = $props()
+  let { block: given, entryId, prefix = '' }: { block: ChoiceBlock; entryId: string; prefix?: string } = $props()
   const sheet = useSheet()
+  const block = $derived(withExtraPicks(given, sheet.values, sheet.entry))
   const reference = $derived(valueReference(entryId, block.id, prefix))
   const countReference = $derived(pickCountReference(reference))
   const picked = $derived(pickedOptions(sheet.values[reference], block))

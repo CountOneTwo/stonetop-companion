@@ -135,6 +135,13 @@ export type ChoiceBlock = BlockBase & {
    * special possessions, GEAR.md 1). Also holds for the choices nested inside its options.
    */
   addsToInventory?: boolean
+  /**
+   * More picks for each time the character took a move: the Ranger's Magnificent Specimen gives the
+   * companion "2 additional options of your choice" each time (decided 2026-12-06).
+   */
+  extraPicks?: { moveId: string; each: number }
+  /** What followers carry, not the character: counts toward their load, not the character's (the Crew's inventory). */
+  followersOwn?: boolean
 }
 
 /** A number or a row of boxes: HP, XP, uses, a move's own marks. */

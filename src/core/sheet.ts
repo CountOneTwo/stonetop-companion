@@ -91,6 +91,19 @@ export function pickCounts(choice: ChoiceBlock): number[] {
   return from < choice.pick ? Array.from({ length: choice.pick - from + 1 }, (_, i) => from + i) : []
 }
 
+/**
+ * The choice with the picks a move adds (Magnificent Specimen: +2 companion traits each time taken).
+ * Unchanged if it has none or the move isn't taken.
+ */
+export function withExtraPicks(choice: ChoiceBlock, values: Record<string, BlockValue>, entryOf: (id: string) => Entry | undefined): ChoiceBlock {
+  if (!choice.extraPicks) return choice
+  const move = entryOf(choice.extraPicks.moveId)
+  const box = move?.blocks.find((b): b is CheckboxBlock => b.type === 'checkbox')
+  if (!move || !box) return choice
+  const times = timesTicked(values[valueReference(move.id, box.id)], box.startsChecked)
+  return times > 0 ? { ...choice, pick: choice.pick + choice.extraPicks.each * times } : choice
+}
+
 /** The number of picks after which the other options fold away: the one settled on, or else the most. */
 export function pickCount(value: BlockValue | undefined, choice: ChoiceBlock): number {
   return typeof value === 'number' && pickCounts(choice).includes(value) ? value : choice.pick

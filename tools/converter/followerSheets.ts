@@ -7,7 +7,7 @@
 //   - the moves printed at the bottom (Order Followers, …) → the insert's own moves.
 // Lines that hold several options are split: tag-only lines by word, others by a hand correction
 // (corrections.ts → splitOptionLines), flagged until checked against the book.
-import type { Block, CheckboxBlock, ChoiceBlock, ChoiceOption, Entry, StatsBlock } from '../../src/core/model'
+import type { Block, CheckboxBlock, ChoiceBlock, ChoiceOption, Entry, RepeatBlock, StatsBlock } from '../../src/core/model'
 import type { PlaybookCorrections } from './corrections'
 import { FlagList, type Flag } from './flags'
 import { cleanInline, english, plainText, slug, titleCase } from './inline'
@@ -42,6 +42,40 @@ function option(labelHtml: string, taken: Set<string>): ChoiceOption {
   for (let n = 2; taken.has(id); n++) id = `${slug(label)}-${n}`
   taken.add(id)
   return { id, label: english(label), ...(blank ? { blank: true } : {}) }
+}
+
+/**
+ * The Crew's individuals (decided 2026-12-06): "When one stands out, give them a name, a tag, and one
+ * or more traits." The book's lists of names, tags and traits become picks, each with a line to write
+ * your own; as many individuals as you like. "One or more" traits: up to 3, the count can be settled.
+ */
+function individualsForm(all: string, flags: FlagList, insertId: string, line: number): RepeatBlock {
+  const m = /<b>Names:<\/b>(.*)<b>Tags:<\/b>(.*)<b>Traits:<\/b>(.*)$/.exec(all)
+  if (!m) flags.add('The Crew’s names, tags and traits could not be read.', line, insertId)
+  const list = (part = '') =>
+    plainText(part)
+      .split(',')
+      .map((word) => word.trim().replace(/_{2,}/g, '___'))
+      .filter(Boolean)
+  const pickFrom = (id: string, label: string, words: string[], pick: number, minimumPick?: number): ChoiceBlock => {
+    const taken = new Set<string>()
+    const options = words.map((word) => ({ ...option(word, taken), ...(word.includes('___') ? { blank: true } : {}) }))
+    options.push({ id: 'write-in', label: english('___'), blank: true })
+    return { id, type: 'choice', label: english(label), pick, ...(minimumPick !== undefined ? { minimumPick } : {}), options }
+  }
+  return {
+    id: 'individuals',
+    type: 'repeat',
+    label: english('Individuals'),
+    itemLabel: english('Individual'),
+    blocks: [
+      // Names are the same in German.
+      { ...pickFrom('name', 'Name', list(m?.[1]), 1), options: pickFrom('name', 'Name', list(m?.[1]), 1).options.map((o) => (o.blank ? o : { ...o, label: { en: o.label.en, de: o.label.en } })) },
+      // Tags are printed in italics, as everywhere.
+      pickFrom('tag', 'Tag', list(m?.[2]).map((word) => `<i>${word}</i>`), 1),
+      pickFrom('traits', 'Traits', list(m?.[3]), 3, 1),
+    ],
+  }
 }
 
 /** "HP 5; Armor 1 (size); Damage d4 (hand)" / "HP 6; Armor 0 HP" / "Damage bronze knife d4 (hand)". */
@@ -164,6 +198,8 @@ function convertOneFollower(markers: Marker[], blocks: Block[], uniqueId: Unique
       corrections.inventoryBlankLines.forEach((load, n) => choice!.options.push({ id: `line-${n + 1}`, label: english('___'), blank: true, load }))
       choice.pick = choice.options.length
     }
+    // The Crew's gear is theirs: it counts toward their load, not the Marshal's (decided 2026-12-06).
+    if (choice?.label.en === 'Inventory') choice.followersOwn = true
     if (choice) {
       const { taken: _taken, ...block } = choice
       if (block.options.length) blocks.push(block)
@@ -231,6 +267,7 @@ function convertOneFollower(markers: Marker[], blocks: Block[], uniqueId: Unique
       } else if (more && typeOption) {
         // A type's "Pick 4 more: Improved damage die (d6)": the first options stand after the colon.
         nested = { id: `${typeOption.id}-traits`, type: 'choice', label: english(`Pick ${more[1]} more`), pick: Number(more[1]), options: [], taken: new Set() }
+        if (corrections.traitExtraPicks) nested.extraPicks = corrections.traitExtraPicks
         for (const part of more[2] ? splitLine(more[2], corrections) : []) nested.options.push(option(part, nested.taken))
         typeOption.details = [...(typeOption.details ?? []), nested]
       } else if (typeOption && /^<b>HP<\/b>/.test(h)) {
@@ -268,6 +305,12 @@ function convertOneFollower(markers: Marker[], blocks: Block[], uniqueId: Unique
           }
           choice!.options.push(o)
         })
+      } else if (/^<b>Names:<\/b>/.test(h)) {
+        // The Crew's "Names: … Tags: … Traits: …", over several lines: a form to fill in per individual.
+        close()
+        let all = h
+        while (markers[i + 1]?.tag === 'P' && !/^<b>[A-Z ]+<\/b>$/.test(html(markers[i + 1]))) all = `${all} ${html(markers[++i])}`
+        blocks.push(individualsForm(all, flags, insertId, m.line))
       } else if (/, pick (\d+):$/.test(plain)) {
         // "Each time you take Beast of Legend, pick 1:": that move can be taken twice, so up to 2.
         open(h.replace(/:$/, ''), 2, 0)

@@ -529,7 +529,8 @@
               "load": 2
             }
           ],
-          "minimumPick": 0
+          "minimumPick": 0,
+          "followersOwn": true
         },
         {
           "id": "heading/individuals",
@@ -550,22 +551,474 @@
           }
         },
         {
-          "id": "text-6",
-          "type": "text",
-          "style": "paragraph",
-          "text": {
-            "en": "<b>Names:</b> Aled, Culhwich, Eira, Gerat, Glaw, Harri, Lowri, Mervyn, Nesta <b>Tags:</b> <i>animal-lover, big</i>, <i>bully</i>, <i>cynical</i>, <i>drunkard</i>,",
-            "de": "<b>Namen:</b> Aled, Culhwich, Eira, Gerat, Glaw, Harri, Lowri, Mervyn, Nesta <b>Merkmale:</b> <i>Tierfreund, groß</i>, <i>Tyrann</i>, <i>zynisch</i>, <i>Trinker</i>,"
-          }
-        },
-        {
-          "id": "text-7",
-          "type": "text",
-          "style": "paragraph",
-          "text": {
-            "en": "<i>eager</i>, <i>gambler</i>, <i>greedy</i>, <i>grumpy</i>, <i>gullible</i>, <i>heartthrob</i>, <i>honest</i>, <i>kind</i>, <i>lewd</i>, <i>little</i>, <i>naive</i>, <i>old</i>, <i>popular</i>, <i>proud</i>, <i>rookie</i>, <i>reckless</i>, <i>shameless</i>, <i>sharp-eyed</i>, <i>short-tempered</i> <b>Traits:</b> __'s kid/sibling/parent/cousin/__, bald, crush on __, grudge against __, hates __, idolizes __, jokes, messy, missing eye/finger/hand/__, misses their kids, nightmares, recently married, religious, scars, skinny, sharp-tongued, sings, snores, tells tall tales, too serious, troubles at home, whistles, whittler",
-            "de": "<i>eifrig</i>, <i>Glücksspieler</i>, <i>gierig</i>, <i>griesgrämig</i>, <i>leichtgläubig</i>, <i>Herzensbrecher</i>, <i>ehrlich</i>, <i>freundlich</i>, <i>anzüglich</i>, <i>klein</i>, <i>naiv</i>, <i>alt</i>, <i>beliebt</i>, <i>stolz</i>, <i>Neuling</i>, <i>waghalsig</i>, <i>schamlos</i>, <i>scharfäugig</i>, <i>aufbrausend</i> <b>Eigenheiten:</b> Kind/Geschwister/Elternteil/Cousin/__ von __, kahl, verknallt in __, Groll gegen __, hasst __, vergöttert __, reißt Witze, unordentlich, fehlendes Auge/Finger/Hand/__, vermisst die eigenen Kinder, Albträume, frisch verheiratet, fromm, Narben, dürr, scharfzüngig, singt, schnarcht, erzählt Räuberpistolen, zu ernst, Ärger daheim, pfeift, schnitzt"
-          }
+          "id": "individuals",
+          "type": "repeat",
+          "label": {
+            "en": "Individuals",
+            "de": "Einzelne"
+          },
+          "itemLabel": {
+            "en": "Individual",
+            "de": "Einzelne Person"
+          },
+          "blocks": [
+            {
+              "id": "name",
+              "type": "choice",
+              "label": {
+                "en": "Name",
+                "de": "Name"
+              },
+              "pick": 1,
+              "options": [
+                {
+                  "id": "aled",
+                  "label": {
+                    "en": "Aled",
+                    "de": "Aled"
+                  }
+                },
+                {
+                  "id": "culhwich",
+                  "label": {
+                    "en": "Culhwich",
+                    "de": "Culhwich"
+                  }
+                },
+                {
+                  "id": "eira",
+                  "label": {
+                    "en": "Eira",
+                    "de": "Eira"
+                  }
+                },
+                {
+                  "id": "gerat",
+                  "label": {
+                    "en": "Gerat",
+                    "de": "Gerat"
+                  }
+                },
+                {
+                  "id": "glaw",
+                  "label": {
+                    "en": "Glaw",
+                    "de": "Glaw"
+                  }
+                },
+                {
+                  "id": "harri",
+                  "label": {
+                    "en": "Harri",
+                    "de": "Harri"
+                  }
+                },
+                {
+                  "id": "lowri",
+                  "label": {
+                    "en": "Lowri",
+                    "de": "Lowri"
+                  }
+                },
+                {
+                  "id": "mervyn",
+                  "label": {
+                    "en": "Mervyn",
+                    "de": "Mervyn"
+                  }
+                },
+                {
+                  "id": "nesta",
+                  "label": {
+                    "en": "Nesta",
+                    "de": "Nesta"
+                  }
+                },
+                {
+                  "id": "write-in",
+                  "label": {
+                    "en": "___",
+                    "de": "___"
+                  },
+                  "blank": true
+                }
+              ]
+            },
+            {
+              "id": "tag",
+              "type": "choice",
+              "label": {
+                "en": "Tag",
+                "de": "Merkmal"
+              },
+              "pick": 1,
+              "options": [
+                {
+                  "id": "animal-lover",
+                  "label": {
+                    "en": "<i>animal-lover</i>",
+                    "de": "<i>Tierfreund</i>"
+                  }
+                },
+                {
+                  "id": "big",
+                  "label": {
+                    "en": "<i>big</i>",
+                    "de": "<i>groß</i>"
+                  }
+                },
+                {
+                  "id": "bully",
+                  "label": {
+                    "en": "<i>bully</i>",
+                    "de": "<i>Tyrann</i>"
+                  }
+                },
+                {
+                  "id": "cynical",
+                  "label": {
+                    "en": "<i>cynical</i>",
+                    "de": "<i>zynisch</i>"
+                  }
+                },
+                {
+                  "id": "drunkard",
+                  "label": {
+                    "en": "<i>drunkard</i>",
+                    "de": "<i>Trinker</i>"
+                  }
+                },
+                {
+                  "id": "eager",
+                  "label": {
+                    "en": "<i>eager</i>",
+                    "de": "<i>eifrig</i>"
+                  }
+                },
+                {
+                  "id": "gambler",
+                  "label": {
+                    "en": "<i>gambler</i>",
+                    "de": "<i>Glücksspieler</i>"
+                  }
+                },
+                {
+                  "id": "greedy",
+                  "label": {
+                    "en": "<i>greedy</i>",
+                    "de": "<i>gierig</i>"
+                  }
+                },
+                {
+                  "id": "grumpy",
+                  "label": {
+                    "en": "<i>grumpy</i>",
+                    "de": "<i>griesgrämig</i>"
+                  }
+                },
+                {
+                  "id": "gullible",
+                  "label": {
+                    "en": "<i>gullible</i>",
+                    "de": "<i>leichtgläubig</i>"
+                  }
+                },
+                {
+                  "id": "heartthrob",
+                  "label": {
+                    "en": "<i>heartthrob</i>",
+                    "de": "<i>Herzensbrecher</i>"
+                  }
+                },
+                {
+                  "id": "honest",
+                  "label": {
+                    "en": "<i>honest</i>",
+                    "de": "<i>ehrlich</i>"
+                  }
+                },
+                {
+                  "id": "kind",
+                  "label": {
+                    "en": "<i>kind</i>",
+                    "de": "<i>freundlich</i>"
+                  }
+                },
+                {
+                  "id": "lewd",
+                  "label": {
+                    "en": "<i>lewd</i>",
+                    "de": "<i>anzüglich</i>"
+                  }
+                },
+                {
+                  "id": "little",
+                  "label": {
+                    "en": "<i>little</i>",
+                    "de": "<i>klein</i>"
+                  }
+                },
+                {
+                  "id": "naive",
+                  "label": {
+                    "en": "<i>naive</i>",
+                    "de": "<i>naiv</i>"
+                  }
+                },
+                {
+                  "id": "old",
+                  "label": {
+                    "en": "<i>old</i>",
+                    "de": "<i>alt</i>"
+                  }
+                },
+                {
+                  "id": "popular",
+                  "label": {
+                    "en": "<i>popular</i>",
+                    "de": "<i>beliebt</i>"
+                  }
+                },
+                {
+                  "id": "proud",
+                  "label": {
+                    "en": "<i>proud</i>",
+                    "de": "<i>stolz</i>"
+                  }
+                },
+                {
+                  "id": "rookie",
+                  "label": {
+                    "en": "<i>rookie</i>",
+                    "de": "<i>Neuling</i>"
+                  }
+                },
+                {
+                  "id": "reckless",
+                  "label": {
+                    "en": "<i>reckless</i>",
+                    "de": "<i>waghalsig</i>"
+                  }
+                },
+                {
+                  "id": "shameless",
+                  "label": {
+                    "en": "<i>shameless</i>",
+                    "de": "<i>schamlos</i>"
+                  }
+                },
+                {
+                  "id": "sharp-eyed",
+                  "label": {
+                    "en": "<i>sharp-eyed</i>",
+                    "de": "<i>scharfäugig</i>"
+                  }
+                },
+                {
+                  "id": "short-tempered",
+                  "label": {
+                    "en": "<i>short-tempered</i>",
+                    "de": "<i>aufbrausend</i>"
+                  }
+                },
+                {
+                  "id": "write-in",
+                  "label": {
+                    "en": "___",
+                    "de": "___"
+                  },
+                  "blank": true
+                }
+              ]
+            },
+            {
+              "id": "traits",
+              "type": "choice",
+              "label": {
+                "en": "Traits",
+                "de": "Eigenheiten"
+              },
+              "pick": 3,
+              "minimumPick": 1,
+              "options": [
+                {
+                  "id": "s-kid-sibling-parent-cousin",
+                  "label": {
+                    "en": "___'s kid/sibling/parent/cousin/___",
+                    "de": "Kind/Geschwister/Elternteil/Cousin/___ von ___"
+                  },
+                  "blank": true
+                },
+                {
+                  "id": "bald",
+                  "label": {
+                    "en": "bald",
+                    "de": "kahl"
+                  }
+                },
+                {
+                  "id": "crush-on",
+                  "label": {
+                    "en": "crush on ___",
+                    "de": "verknallt in ___"
+                  },
+                  "blank": true
+                },
+                {
+                  "id": "grudge-against",
+                  "label": {
+                    "en": "grudge against ___",
+                    "de": "Groll gegen ___"
+                  },
+                  "blank": true
+                },
+                {
+                  "id": "hates",
+                  "label": {
+                    "en": "hates ___",
+                    "de": "hasst ___"
+                  },
+                  "blank": true
+                },
+                {
+                  "id": "idolizes",
+                  "label": {
+                    "en": "idolizes ___",
+                    "de": "vergöttert ___"
+                  },
+                  "blank": true
+                },
+                {
+                  "id": "jokes",
+                  "label": {
+                    "en": "jokes",
+                    "de": "reißt Witze"
+                  }
+                },
+                {
+                  "id": "messy",
+                  "label": {
+                    "en": "messy",
+                    "de": "unordentlich"
+                  }
+                },
+                {
+                  "id": "missing-eye-finger-hand",
+                  "label": {
+                    "en": "missing eye/finger/hand/___",
+                    "de": "fehlendes Auge/Finger/Hand/___"
+                  },
+                  "blank": true
+                },
+                {
+                  "id": "misses-their-kids",
+                  "label": {
+                    "en": "misses their kids",
+                    "de": "vermisst die eigenen Kinder"
+                  }
+                },
+                {
+                  "id": "nightmares",
+                  "label": {
+                    "en": "nightmares",
+                    "de": "Albträume"
+                  }
+                },
+                {
+                  "id": "recently-married",
+                  "label": {
+                    "en": "recently married",
+                    "de": "frisch verheiratet"
+                  }
+                },
+                {
+                  "id": "religious",
+                  "label": {
+                    "en": "religious",
+                    "de": "fromm"
+                  }
+                },
+                {
+                  "id": "scars",
+                  "label": {
+                    "en": "scars",
+                    "de": "Narben"
+                  }
+                },
+                {
+                  "id": "skinny",
+                  "label": {
+                    "en": "skinny",
+                    "de": "dürr"
+                  }
+                },
+                {
+                  "id": "sharp-tongued",
+                  "label": {
+                    "en": "sharp-tongued",
+                    "de": "scharfzüngig"
+                  }
+                },
+                {
+                  "id": "sings",
+                  "label": {
+                    "en": "sings",
+                    "de": "singt"
+                  }
+                },
+                {
+                  "id": "snores",
+                  "label": {
+                    "en": "snores",
+                    "de": "schnarcht"
+                  }
+                },
+                {
+                  "id": "tells-tall-tales",
+                  "label": {
+                    "en": "tells tall tales",
+                    "de": "erzählt Räuberpistolen"
+                  }
+                },
+                {
+                  "id": "too-serious",
+                  "label": {
+                    "en": "too serious",
+                    "de": "zu ernst"
+                  }
+                },
+                {
+                  "id": "troubles-at-home",
+                  "label": {
+                    "en": "troubles at home",
+                    "de": "Ärger daheim"
+                  }
+                },
+                {
+                  "id": "whistles",
+                  "label": {
+                    "en": "whistles",
+                    "de": "pfeift"
+                  }
+                },
+                {
+                  "id": "whittler",
+                  "label": {
+                    "en": "whittler",
+                    "de": "schnitzt"
+                  }
+                },
+                {
+                  "id": "write-in",
+                  "label": {
+                    "en": "___",
+                    "de": "___"
+                  },
+                  "blank": true
+                }
+              ]
+            }
+          ]
         },
         {
           "id": "moves",

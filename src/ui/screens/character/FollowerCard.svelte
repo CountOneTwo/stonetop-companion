@@ -1,0 +1,68 @@
+<!--
+  One follower on the Sheet tab, the same for the Animal Companion, the Initiates of Danu and the Crew
+  (decided 2026-12-06, core/followers.ts): name, HP and Loyalty to change, armor, damage with its
+  weapon and tags, their tags; for the Crew also their weapons, their own load and the individuals.
+-->
+<script lang="ts">
+  import { loadLevel } from '../../../core/load'
+  import { textIn } from '../../../core/model'
+  import type { FollowerCard } from '../../../core/followers'
+  import { bookLanguage } from '../../../texts/language.svelte'
+  import { t } from '../../../texts/texts'
+  import TrackView from '../../blocks/TrackView.svelte'
+
+  let { card }: { card: FollowerCard } = $props()
+  const words = (list: { en: string; de?: string }[]) => list.map((text) => textIn(text, bookLanguage())).join(', ')
+</script>
+
+<div class="follower">
+  <h5>{textIn(card.name, bookLanguage())}</h5>
+  <div class="tracks">
+    {#if card.hp}<TrackView block={card.hp} entryId={card.entryId} />{/if}
+    {#if card.loyalty}<TrackView block={card.loyalty} entryId={card.entryId} />{/if}
+  </div>
+  <p class="numbers">
+    {#if card.armor !== undefined}<span><strong>{t('follower.armor')}</strong> {card.armor}</span>{/if}
+    {#if card.damage}
+      <span>
+        <strong>{t('follower.damage')}</strong>
+        {card.damage}{#if card.weapons.length && card.load === undefined}, {words(card.weapons)}{/if}
+        {#if card.damageTags.length}<em>({words(card.damageTags)})</em>{/if}
+      </span>
+    {/if}
+  </p>
+  {#if card.tags.length}<p class="tags"><strong>{t('follower.tags')}</strong> <em>{words(card.tags)}</em></p>{/if}
+  {#if card.load !== undefined}
+    <p class="tags"><strong>{t('follower.weapons')}</strong> {card.weapons.length ? words(card.weapons) : '–'}</p>
+    <p class="tags">
+      <strong>{t('follower.load')}</strong>
+      {card.load} ◇ · {t(`follower.loadLevel.${loadLevel(card.load)}`)}
+    </p>
+  {/if}
+  {#if card.individuals.length}<p class="tags"><strong>{t('follower.individuals')}</strong> {words(card.individuals)}</p>{/if}
+</div>
+
+<style>
+  .follower + :global(.follower) {
+    margin-top: var(--space-3);
+  }
+  h5 {
+    margin: var(--space-2) 0 0;
+    font-size: 1rem;
+    border-bottom: 1px solid var(--color-line);
+  }
+  .tracks {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--space-4);
+  }
+  .numbers {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--space-4);
+    margin: 0;
+  }
+  .tags {
+    margin: var(--space-1) 0 0;
+  }
+</style>

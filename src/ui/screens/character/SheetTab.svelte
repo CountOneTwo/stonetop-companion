@@ -3,12 +3,14 @@
   HP, armor, level, XP toward the next level, damage die; the load card with what the character
   carries, weapons marked and uses to tick off (decided 2026-12-06, LoadCard), with the range tags
   explained above it (RangeGuide); each insert's
-  tracked things as a collapsible card below (A2b), only for the followers picked (decided
-  2026-12-06: the Initiates of Danu show the HP and Loyalty of the ones marked). Rolling (3.1) and
+  tracked things as a collapsible card below (A2b). Follower sheets (Animal Companion, Initiates of
+  Danu, Crew) show each follower the same way: name, HP, Loyalty, armor, damage, tags (decided
+  2026-12-06, FollowerCard); the Initiates only the ones marked. Rolling (3.1) and
   hold (3.3) come later.
 -->
 <script lang="ts">
   import { textIn, type Character, type TrackBlock } from '../../../core/model'
+  import { followerCards, isFollowerSheet } from '../../../core/followers'
   import { blocksFor, sheetParts } from '../../../core/sheet'
   import { getEntry } from '../../../content/library'
   import { bookLanguage } from '../../../texts/language.svelte'
@@ -17,6 +19,7 @@
   import BookText from '../../blocks/BookText.svelte'
   import LabelledBlocks from '../../blocks/LabelledBlocks.svelte'
   import { useSheet } from '../../blocks/sheetContext'
+  import FollowerCard from './FollowerCard.svelte'
   import LoadCard from './LoadCard.svelte'
   import RangeGuide from './RangeGuide.svelte'
   import XpTrack from './XpTrack.svelte'
@@ -46,7 +49,17 @@
 
 {#each inserts as insert (insert.id)}
   {@const insertBlocks = blocksFor(insert, 'sheet')}
-  {#if insertBlocks.length}
+  {#if isFollowerSheet(insert)}
+    <!-- Followers all summed up the same way (decided 2026-12-06, FollowerCard). -->
+    <details class="insert" open>
+      <summary><BookText text={insert.name} /></summary>
+      {#each followerCards(insert, sheet.values, getEntry) as card (card.key)}
+        <FollowerCard {card} />
+      {:else}
+        <p class="muted">{insert.blocks.some((b) => b.id === 'type') ? t('follower.noType') : t('sheet.noFollowersPicked')}</p>
+      {/each}
+    </details>
+  {:else if insertBlocks.length}
     {@const parts = sheetParts(insert, insertBlocks, sheet.values)}
     <details class="insert" open>
       <summary><BookText text={insert.name} /></summary>

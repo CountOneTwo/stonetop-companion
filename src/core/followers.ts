@@ -1,0 +1,176 @@
+// The followers an insert gives, summed up the same way for the Sheet tab (decided 2026-12-06): name,
+// HP, Loyalty, armor, damage (with its weapon and tags), their main tags, and for the Crew their own
+// load and the individuals named. Three kinds of sheet, read each in its own way:
+//   - a sheet with a type to pick (Animal Companion): numbers worked out by `followerStats`;
+//   - ready-made followers with a box each (Initiates of Danu): only the ones marked;
+//   - one group with its own numbers (Crew).
+import { followerStats } from './companion'
+import { followersCarry, totalLoad } from './load'
+import type { Block, BlockValue, CheckboxBlock, ChoiceBlock, Entry, LocalizedText, StatsBlock, TextBlock, TrackBlock } from './model'
+import { blankTextReference, pickedOptions, repeatCopyPrefix, timesTicked, valueReference } from './sheet'
+
+export type FollowerCard = {
+  key: string
+  name: LocalizedText
+  /** The HP track to change, with its maximum (worked out where the sheet leaves it open). */
+  hp?: TrackBlock
+  loyalty?: TrackBlock
+  /** Where the tracks' values are stored. */
+  entryId: string
+  armor?: number
+  /** "d6+2" */
+  damage?: string
+  /** What they fight with: "bronze knife"; the Crew's weapons from their gear. */
+  weapons: LocalizedText[]
+  damageTags: LocalizedText[]
+  /** Their tags (traits picked, tags printed, exceptional). */
+  tags: LocalizedText[]
+  /** The Crew's own load (◇). */
+  load?: number
+  /** The Crew's individuals: name and tag. */
+  individuals: LocalizedText[]
+}
+
+const plain = (html = '') => html.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim()
+const same = (text: string): LocalizedText => ({ en: text, de: text })
+const italics = (html = '') => [...html.matchAll(/<i>([^<]+)<\/i>/g)].flatMap((m) => m[1].split(',').map((w) => w.trim()).filter(Boolean))
+function pairUp(en: string[], de: string[]): LocalizedText[] {
+  return en.map((word, i) => (de.length === en.length ? { en: word, de: de[i] } : { en: word }))
+}
+const find = <T extends Block['type']>(blocks: Block[], id: string, type: T) => blocks.find((b) => b.id === id && b.type === type) as Extract<Block, { type: T }> | undefined
+
+/** What is picked in a choice, as text: a write-in line gives what is written on it. */
+function pickedLabels(entry: Entry, choice: ChoiceBlock, values: Record<string, BlockValue>, prefix = ''): LocalizedText[] {
+  const reference = valueReference(entry.id, choice.id, prefix)
+  return pickedOptions(values[reference], choice).flatMap((id) => {
+    const option = choice.options.find((o) => o.id === id)
+    if (!option) return []
+    if (option.blank) {
+      const written = values[blankTextReference(reference, option.id)]
+      if (typeof written !== 'string' || !written.trim()) return []
+      return [option.label.en.trim() === '___' ? same(written.trim()) : { en: option.label.en.replace('___', written.trim()), ...(option.label.de ? { de: option.label.de.replace('___', written.trim()) } : {}) }]
+    }
+    return [{ en: plain(option.label.en), ...(option.label.de ? { de: plain(option.label.de) } : {}) }]
+  })
+}
+
+/** Animal Companion: name written (or the type), numbers worked out, traits that are tags. */
+function companionCard(entry: Entry, values: Record<string, BlockValue>): FollowerCard | undefined {
+  const stats = followerStats(entry, values)
+  const typeChoice = find(entry.blocks, 'type', 'choice')
+  if (!stats || !typeChoice) return undefined
+  const typeId = pickedOptions(values[valueReference(entry.id, typeChoice.id)], typeChoice)[0]
+  const type = typeChoice.options.find((o) => o.id === typeId)
+  const written = values[valueReference(entry.id, 'name')]
+  const typeName = (text = '') => plain(text).replace(/\s*\(.*$/, '')
+  const traits = type?.details?.find((b): b is ChoiceBlock => b.type === 'choice')
+  // Only the traits that are tags (printed in italics), not "+4 HP" and the like: those are in the numbers.
+  const tags = traits ? pickedLabels(entry, { ...traits, options: traits.options.filter((o) => o.blank || /^<i>/.test(o.label.en)) }, values) : []
+  const legend = entry.blocks.find((b): b is ChoiceBlock => b.type === 'choice' && /beast-of-legend/.test(b.id))
+  if (legend && pickedOptions(values[valueReference(entry.id, legend.id)], legend).some((id) => /exceptional/.test(id))) tags.push({ en: 'exceptional', de: 'außergewöhnlich' })
+  const hp = find(entry.blocks, 'hp', 'track')
+  return {
+    key: entry.id,
+    entryId: entry.id,
+    name: typeof written === 'string' && written.trim() ? same(written.trim()) : { en: typeName(type?.label.en), ...(type?.label.de ? { de: typeName(type.label.de) } : {}) },
+    hp: hp && { ...hp, maximum: stats.hp },
+    loyalty: find(entry.blocks, 'loyalty', 'track'),
+    armor: stats.armor,
+    damage: stats.damage,
+    weapons: [],
+    damageTags: stats.tags,
+    tags,
+    individuals: [],
+  }
+}
+
+/** Initiates of Danu: each follower marked, as printed. */
+function readyMadeCards(entry: Entry, values: Record<string, BlockValue>): FollowerCard[] {
+  return entry.blocks
+    .filter((b): b is CheckboxBlock => b.type === 'checkbox' && b.id.endsWith('/picked'))
+    .filter((box) => timesTicked(values[valueReference(entry.id, box.id)], box.startsChecked) > 0)
+    .map((box) => {
+      const id = box.id.replace(/\/picked$/, '')
+      const stats = find(entry.blocks, `${id}/stats`, 'stats') as StatsBlock | undefined
+      const damage = find(entry.blocks, `${id}/damage`, 'text') as TextBlock | undefined
+      const tags = find(entry.blocks, `${id}/tags`, 'text') as TextBlock | undefined
+      // "<b>Damage</b> bronze knife d4 (<i>hand</i>)": the weapon is what stands before the die.
+      const weapon = (html = '') => plain(html).replace(/^\S+\s+/, '').replace(/\s*d\d+.*$/, '')
+      const bracket = (html = '') => italics(/\(([^)]*)\)/.exec(html)?.[1] ?? '')
+      return {
+        key: box.id,
+        entryId: entry.id,
+        name: box.label,
+        hp: find(entry.blocks, `${id}/hp`, 'track'),
+        loyalty: find(entry.blocks, `${id}/loyalty`, 'track'),
+        armor: stats?.armor,
+        damage: stats?.damageDie,
+        weapons: damage ? [{ en: weapon(damage.text.en), ...(damage.text.de ? { de: weapon(damage.text.de) } : {}) }] : [],
+        damageTags: damage ? pairUp(bracket(damage.text.en), bracket(damage.text.de)) : [],
+        tags: tags ? pairUp(italics(tags.text.en), italics(tags.text.de)) : [],
+        individuals: [],
+      }
+    })
+}
+
+/** Crew: one group, its tags picked, its own gear and load, the individuals named. */
+function groupCard(entry: Entry, values: Record<string, BlockValue>, entryOf: (id: string) => Entry | undefined): FollowerCard | undefined {
+  const stats = find(entry.blocks, 'stats', 'stats') as StatsBlock | undefined
+  if (!stats?.baseHp) return undefined
+  const gear = followersCarry(entry, values, entryOf)
+  // Armor from their gear: "Shield (+1 armor …)", "Thick hides (1 armor, warm)".
+  const armorFromGear = gear.reduce((sum, thing) => sum + Number(/\+?(\d+) armor/.exec(plain(thing.name.en))?.[1] ?? 0), 0)
+  const tagsChoice = find(entry.blocks, 'tags', 'choice')
+  const tags = tagsChoice ? pickedLabels(entry, tagsChoice, values) : []
+  const exceptional = find(entry.blocks, 'exceptional', 'checkbox')
+  if (exceptional && timesTicked(values[valueReference(entry.id, exceptional.id)]) > 0) tags.push({ en: 'exceptional', de: 'außergewöhnlich' })
+  const weaponName = (text: LocalizedText): LocalizedText => {
+    const name = (s = '') => plain(s).replace(/\s*[,(].*$/, '')
+    return { en: name(text.en), ...(text.de ? { de: name(text.de) } : {}) }
+  }
+  const repeat = entry.blocks.find((b) => b.type === 'repeat' && b.id === 'individuals')
+  const individuals: LocalizedText[] = []
+  if (repeat?.type === 'repeat') {
+    const copies = values[valueReference(entry.id, repeat.id)]
+    for (let n = 0; n < (typeof copies === 'number' ? copies : 0); n++) {
+      const prefix = repeatCopyPrefix(repeat.id, n)
+      const label = (id: string) => {
+        const choice = repeat.blocks.find((b): b is ChoiceBlock => b.type === 'choice' && b.id === id)
+        return choice ? pickedLabels(entry, choice, values, prefix)[0] : undefined
+      }
+      const name = label('name')
+      const tag = label('tag')
+      if (!name && !tag) continue
+      const join = (lang: 'en' | 'de') => [name?.[lang] ?? name?.en ?? '?', tag ? `(${tag[lang] ?? tag.en})` : ''].join(' ').trim()
+      individuals.push({ en: join('en'), de: join('de') })
+    }
+  }
+  return {
+    key: entry.id,
+    entryId: entry.id,
+    name: entry.name,
+    hp: find(entry.blocks, 'hp', 'track') && { ...find(entry.blocks, 'hp', 'track')!, maximum: stats.baseHp },
+    loyalty: find(entry.blocks, 'loyalty', 'track'),
+    armor: (stats.armor ?? 0) + armorFromGear,
+    damage: stats.damageDie,
+    weapons: gear.filter((thing) => thing.weapon).map((thing) => weaponName(thing.name)),
+    damageTags: [],
+    tags,
+    load: totalLoad(gear),
+    individuals,
+  }
+}
+
+/** The follower cards an insert gives, for the Sheet tab; none if it has no followers (or none picked yet). */
+export function followerCards(entry: Entry, values: Record<string, BlockValue>, entryOf: (id: string) => Entry | undefined): FollowerCard[] {
+  if (entry.blocks.some((b) => b.type === 'checkbox' && b.id.endsWith('/picked'))) return readyMadeCards(entry, values)
+  const companion = companionCard(entry, values)
+  if (companion) return [companion]
+  const group = groupCard(entry, values, entryOf)
+  return group ? [group] : []
+}
+
+/** Whether an insert is a follower sheet (has HP to track): its Sheet card shows follower cards. */
+export function isFollowerSheet(entry: Entry): boolean {
+  return entry.blocks.some((b) => b.type === 'track' && (b.id === 'hp' || b.id.endsWith('/hp'))) && entry.blocks.some((b) => b.type === 'track' && /loyalty$/.test(b.id))
+}

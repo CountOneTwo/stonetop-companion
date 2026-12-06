@@ -67,6 +67,8 @@ function tracksOf(entryId: string, blocks: Block[] | undefined): Pick<Carried, '
 function walk(entry: Entry, blocks: Block[], values: Record<string, BlockValue>, entryOf: (id: string) => Entry | undefined, out: Carried[], ticked = true): void {
   for (const block of blocks) {
     if (block.type === 'choice') {
+      // The Crew's gear is theirs, not the character's (decided 2026-12-06): see `followersCarry`.
+      if (block.followersOwn) continue
       const reference = valueReference(entry.id, block.id)
       if (!ticked && values[reference] === undefined) continue
       const picked = pickedOptions(values[reference], block)
@@ -115,6 +117,14 @@ function walk(entry: Entry, blocks: Block[], values: Record<string, BlockValue>,
 export function carriedThings(entries: Entry[], values: Record<string, BlockValue>, entryOf: (id: string) => Entry | undefined): Carried[] {
   const out: Carried[] = []
   for (const entry of entries) walk(entry, entry.blocks, values, entryOf, out)
+  return out
+}
+
+/** What a follower sheet's followers carry themselves (the Crew's inventory), with its own load. */
+export function followersCarry(entry: Entry, values: Record<string, BlockValue>, entryOf: (id: string) => Entry | undefined): Carried[] {
+  const own = entry.blocks.filter((b) => b.type === 'choice' && b.followersOwn).map((b) => ({ ...b, followersOwn: false }) as Block)
+  const out: Carried[] = []
+  walk(entry, own, values, entryOf, out)
   return out
 }
 
