@@ -292,5 +292,16 @@
   "creation.finish": "Finish: to the sheet",
   "creation.pickForMe": "Pick for me",
   "creation.later": "Saved as you go: you can leave and continue later.",
-  "creation.leave": "Leave the guide and show the full sheet"
+  "creation.leave": "Leave the guide and show the full sheet",
+  "levelUp.button": "Level up to {level}…",
+  "levelUp.title": "Level up to level {level}",
+  "levelUp.home": "Only during a quiet stretch of time at home (the Level Up move):",
+  "levelUp.what": "This takes {needed} of your {xp} XP ({rest} stay) and makes you level {level}. Then you choose a new move.",
+  "levelUp.now": "Level up now",
+  "levelUp.chooseTitle": "Level {level}: choose a new move",
+  "levelUp.chooseOne": "Tick one new move: from your playbook, or from an insert you’ve unlocked. Only moves you qualify for are listed.",
+  "levelUp.taken": "Taken: {names}",
+  "levelUp.review": "Also review your Instinct and Appearance (Story and Playbook tabs), and see steps 4 and 5 of the move for the Blessed and the Lightbearer on even levels.",
+  "levelUp.undo": "Undo level up",
+  "rules.tooManyMoves": "{count} playbook moves taken; level {level} allows {maximum} (the starting moves plus 1 per level after the first)."
 }

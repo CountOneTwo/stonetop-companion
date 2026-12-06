@@ -83,7 +83,7 @@ function backgroundOf(playbook: Entry, values: Values): string | undefined {
 }
 
 /** What the starting moves ask for, with the background's part. */
-function startingRules(block: StartingMovesBlock, playbook: Entry, values: Values) {
+export function startingRules(block: StartingMovesBlock, playbook: Entry, values: Values) {
   const background = block.fromBackground?.[backgroundOf(playbook, values) ?? '']
   const backgroundMoves = background?.moves ?? []
   const backgroundCount = block.backgroundCount === 'all' || block.backgroundCount === undefined ? backgroundMoves.length : Math.min(block.backgroundCount, backgroundMoves.length)

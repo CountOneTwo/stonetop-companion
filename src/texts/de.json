@@ -292,5 +292,16 @@
   "creation.finish": "Fertig: zum Bogen",
   "creation.pickForMe": "Für mich wählen",
   "creation.later": "Wird laufend gespeichert: Du kannst aufhören und später weitermachen.",
-  "creation.leave": "Führung verlassen und den ganzen Bogen zeigen"
+  "creation.leave": "Führung verlassen und den ganzen Bogen zeigen",
+  "levelUp.button": "Aufstieg auf Stufe {level}…",
+  "levelUp.title": "Aufstieg auf Stufe {level}",
+  "levelUp.home": "Nur während einer ruhigen Zeit zu Hause (der Spielzug Stufenaufstieg):",
+  "levelUp.what": "Das kostet {needed} deiner {xp} EP ({rest} bleiben) und macht dich zu Stufe {level}. Dann wählst du einen neuen Spielzug.",
+  "levelUp.now": "Jetzt aufsteigen",
+  "levelUp.chooseTitle": "Stufe {level}: Wähle einen neuen Spielzug",
+  "levelUp.chooseOne": "Kreuze einen neuen Spielzug an: aus deinem Spielbuch oder aus einem Beiblatt, das du freigeschaltet hast. Aufgeführt sind nur Spielzüge, deren Voraussetzungen du erfüllst.",
+  "levelUp.taken": "Genommen: {names}",
+  "levelUp.review": "Prüfe auch Instinkt und Erscheinung (Reiter Geschichte und Spielbuch), und sieh dir die Schritte 4 und 5 des Spielzugs an, für den Gesegneten und den Lichtträger auf geraden Stufen.",
+  "levelUp.undo": "Aufstieg rückgängig machen",
+  "rules.tooManyMoves": "{count} Spielzüge aus dem Spielbuch genommen; Stufe {level} erlaubt {maximum} (die Startspielzüge plus 1 je Stufe nach der ersten)."
 }

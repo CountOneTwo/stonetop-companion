@@ -1,0 +1,47 @@
+// Levelling up (the Level Up move): XP and level, the moves to choose, the move count check.
+import { describe, expect, it } from 'vitest'
+import type { BlockValue, CheckboxBlock, Entry } from '../../src/core/model'
+import { levelUpChanges, moveCountWarnings, newMoveChoices, playbookMoveCount } from '../../src/core/levelUp'
+import { valueReference } from '../../src/core/sheet'
+
+const files = import.meta.glob<{ entries: Entry[] }>('../../src/content/book1/*.json', { eager: true, import: 'default' })
+const all = Object.values(files).flatMap((f) => f.entries)
+const entryOf = (id: string) => all.find((e) => e.id === id)
+const heavy = entryOf('playbook/the-heavy')!
+const tick = (id: string, times: BlockValue = true) => ({ [valueReference(id, (entryOf(id)!.blocks[0] as CheckboxBlock).id)]: times })
+const at = (xp: number, level: number) => ({ [valueReference(heavy.id, 'xp')]: xp, [valueReference(heavy.id, 'level')]: level })
+
+describe('levelling up', () => {
+  it('subtracts 6 + twice the level and keeps the rest', () => {
+    expect(levelUpChanges(heavy, at(9, 1))).toEqual([
+      ['playbook/the-heavy#xp', 1],
+      ['playbook/the-heavy#level', 2],
+    ])
+    expect(levelUpChanges(heavy, at(7, 1))).toEqual([])
+    expect(levelUpChanges(heavy, at(10, 2))).toEqual([
+      ['playbook/the-heavy#xp', 0],
+      ['playbook/the-heavy#level', 3],
+    ])
+  })
+  it('offers moves not taken that the new level allows', () => {
+    const choices = newMoveChoices(heavy, [], at(0, 2), entryOf).playbook.map((m) => m.id)
+    expect(choices).toContain('move/the-heavy/seasoned-warrior') // level 2+
+    expect(choices).not.toContain('move/the-heavy/cut-from-granite') // level 6+
+    expect(choices).not.toContain('move/the-heavy/dangerous') // printed ticked: taken
+    expect(choices).not.toContain('move/the-heavy/berserker') // needs Battle Joy
+    expect(newMoveChoices(heavy, [], { ...at(0, 2), ...tick('move/the-heavy/battle-joy') }, entryOf).playbook.map((m) => m.id)).toContain('move/the-heavy/berserker')
+  })
+  it('offers Improved Stat until taken three times', () => {
+    expect(newMoveChoices(heavy, [], { ...at(0, 3), ...tick('move/the-heavy/improved-stat', 2) }, entryOf).playbook.map((m) => m.id)).toContain('move/the-heavy/improved-stat')
+    expect(newMoveChoices(heavy, [], { ...at(0, 3), ...tick('move/the-heavy/improved-stat', 3) }, entryOf).playbook.map((m) => m.id)).not.toContain('move/the-heavy/improved-stat')
+  })
+  it('allows the starting moves plus one per level after the first', () => {
+    // The Heavy: Dangerous, Hard to Kill, Armored OR Uncanny: 3 at level 1.
+    const start = { ...tick('move/the-heavy/armored') }
+    expect(playbookMoveCount(heavy, { ...start, ...at(0, 1) }, entryOf)).toEqual({ taken: 3, allowed: 3 })
+    expect(moveCountWarnings(heavy, { ...start, ...at(0, 1) }, entryOf)).toEqual([])
+    const extra = { ...start, ...tick('move/the-heavy/battle-joy'), ...at(0, 1) }
+    expect(moveCountWarnings(heavy, extra, entryOf)).toEqual([{ key: 'rules.tooManyMoves', count: 4, maximum: 3, level: 1 }])
+    expect(moveCountWarnings(heavy, { ...extra, ...at(0, 2) }, entryOf)).toEqual([])
+  })
+})

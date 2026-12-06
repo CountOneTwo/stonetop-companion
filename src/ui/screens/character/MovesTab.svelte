@@ -23,6 +23,8 @@
   import { useSheet } from '../../blocks/sheetContext'
   import { loadPref, savePref } from '../../devicePrefs'
   import { moveCategories, type MoveCategory } from './moveCategories'
+  import RuleWarnings from '../../blocks/RuleWarnings.svelte'
+  import { moveCountWarnings } from '../../../core/levelUp'
 
   let { character }: { character: Character } = $props()
   const sheet = useSheet()
@@ -53,6 +55,11 @@
     return box ? timesTicked(sheet.values[valueReference(entry.id, box.id)], box.startsChecked) > 0 : false
   }
   let search = $state('')
+  /** More of the playbook's moves than the level allows (step 4.3). */
+  const countWarnings = $derived.by(() => {
+    const playbook = getEntry(character.playbookId)
+    return playbook && character.creationStep === undefined ? moveCountWarnings(playbook, sheet.values, sheet.entry) : []
+  })
   /** The categories listed: the ones shown, and while searching every one (hidden ones marked). */
   const listed = $derived(categories.filter((c) => !hidden.includes(c.id) || search.trim() !== ''))
   /** A category's moves that match the search; the character's own: taken, then (unless taken only) untaken. */
@@ -77,6 +84,7 @@
 </div>
 
 <SearchBox bind:value={search} label={t('moves.search')} />
+<RuleWarnings warnings={countWarnings} />
 
 {#each listed as category (category.id)}
   {@const { taken, rest } = split(category)}

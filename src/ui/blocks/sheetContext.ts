@@ -14,6 +14,8 @@ export type SheetContext = {
   entry(id: string): Entry | undefined
   /** The character's playbook, if a character is open (moves taken from other playbooks need it). */
   readonly playbookId?: string
+  /** The character's attached inserts (levelling up offers their moves too). */
+  readonly insertIds?: string[]
 }
 
 const key = Symbol('sheet')

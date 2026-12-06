@@ -44,6 +44,9 @@
     get playbookId() {
       return session?.character.playbookId
     },
+    get insertIds() {
+      return session?.character.insertIds
+    },
   })
 
   onMount(async () => {

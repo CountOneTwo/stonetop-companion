@@ -3,7 +3,7 @@
   XP can go past the boxes (Book I p. 81: levelling up subtracts only 6 + 2 × level, the rest stays;
   decided 2026-12-06): a mark at the level-up line, the extra boxes set apart after it, how many are
   extra, and while there is enough, Burn Brightly (p. 231: spend 2 XP after a roll for +1). Levelling
-  up itself comes in step 4.3. The same row on the Sheet and the Playbook tab (decided 2026-12-06).
+  up (step 4.3): a Level up button opens LevelUpDialog. The same row on the Sheet and the Playbook tab (decided 2026-12-06).
 -->
 <script lang="ts">
   import type { Entry, TrackBlock } from '../../core/model'
@@ -11,6 +11,7 @@
   import { t } from '../../texts/texts'
   import { useSheet } from './sheetContext'
   import Tick from './Tick.svelte'
+  import LevelUpDialog from './LevelUpDialog.svelte'
 
   let { playbook }: { playbook: Entry } = $props()
   const sheet = useSheet()
@@ -22,6 +23,8 @@
   const level = $derived(levelBlock ? trackValue(sheet.values[valueReference(playbook.id, 'level')], levelBlock) : 1)
   const needed = $derived(xpNeeded(level))
   const extra = $derived(Math.max(0, xp - needed))
+  const canLevel = $derived(!sheet.readonly && sheet.playbookId === playbook.id)
+  let levelUpOpen = $state(false)
   const tick = (index: number) => sheet.set(xpAt, xp === index + 1 ? index : index + 1)
 </script>
 
@@ -48,6 +51,7 @@
   {#if xp >= needed}
     <div class="level-up">
       <p>{t('sheet.levelUpReady', { needed, rest: extra })}</p>
+      {#if canLevel}<p><button type="button" class="level" onclick={() => (levelUpOpen = true)}>⬆ {t('levelUp.button', { level: level + 1 })}</button></p>{/if}
       <p>
         {t('sheet.burnBrightly')}
         <button type="button" disabled={sheet.readonly || xp < 2} onclick={() => sheet.set(xpAt, xp - 2)}>{t('sheet.burnBrightlyButton')}</button>
@@ -55,6 +59,7 @@
     </div>
   {/if}
 {/if}
+{#if canLevel}<LevelUpDialog {playbook} bind:open={levelUpOpen} />{/if}
 
 <style>
   .xp {
@@ -113,5 +118,11 @@
   .level-up button {
     padding: 0 var(--space-2);
     margin-left: var(--space-1);
+  }
+  .level {
+    font-weight: 700;
+    color: var(--color-card) !important;
+    background: var(--color-accent) !important;
+    border-color: var(--color-accent) !important;
   }
 </style>
