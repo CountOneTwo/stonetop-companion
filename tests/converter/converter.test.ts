@@ -748,6 +748,12 @@ describe('German (step 1.2e)', () => {
     expect(JSON.stringify(file('src/content/book1/the-blessed.json'))).not.toContain('"type":"fill-in","label":{"en":"Name an additional')
   })
 
+  it('gives every Inventory item a German name (the same word only where German says it so)', () => {
+    const items = file('src/content/book1/inventory.json')
+    const same = items.filter((e) => e.name.de === e.name.en).map((e) => e.name.en)
+    expect(same).toEqual(['Whisky', 'Sack'])
+  })
+
   it('splits the German of two offerings the source glued together (the Blessed)', () => {
     const labels = JSON.stringify(file('src/content/book1/the-blessed.json'))
     expect(labels).toContain('{"en":"pure rain water","de":"reines Regenwasser"}')

@@ -114,6 +114,16 @@ export function trackStartValue(track: TrackBlock): number {
   return 0
 }
 
+/**
+ * The box a row of marks is drawn with, as the book prints it (GEAR.md 2): ○ for uses, ammo and
+ * hours (marking them off changes no load), □ for small items, ◇ for everything else (load, marks).
+ */
+export function trackShape(track: TrackBlock): 'diamond' | 'circle' | 'square' {
+  if (/^(uses|ammo|hours)$/i.test(track.label.en)) return 'circle'
+  if (track.id === 'undefined-small') return 'square'
+  return 'diamond'
+}
+
 /** A track's current number. */
 export function trackValue(value: BlockValue | undefined, track: TrackBlock): number {
   return typeof value === 'number' ? value : trackStartValue(track)

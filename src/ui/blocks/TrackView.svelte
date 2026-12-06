@@ -4,7 +4,7 @@
 -->
 <script lang="ts">
   import { textIn, type TrackBlock } from '../../core/model'
-  import { clampTrack, trackValue, valueReference } from '../../core/sheet'
+  import { clampTrack, trackShape, trackValue, valueReference } from '../../core/sheet'
   import { bookLanguage } from '../../texts/language.svelte'
   import { t } from '../../texts/texts'
   import BookText from './BookText.svelte'
@@ -44,7 +44,7 @@
     <span class="label"><BookText text={block.label} /></span>
     <span class="row">
       {#each { length: block.maximum ?? 5 } as _, index (index)}
-        <Tick checked={value > index} shape="diamond" disabled={sheet.readonly} label={`${name} ${index + 1}`} onclick={() => change(value === index + 1 ? index : index + 1)} />
+        <Tick checked={value > index} shape={trackShape(block)} disabled={sheet.readonly} label={`${name} ${index + 1}`} onclick={() => change(value === index + 1 ? index : index + 1)} />
       {/each}
     </span>
   </div>

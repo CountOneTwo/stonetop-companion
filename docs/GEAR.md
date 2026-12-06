@@ -22,6 +22,7 @@
 - ~~Before setting out, the player chooses the load level.~~ **Changed 2026-12-06: the load level follows from what is marked**, so nothing marked elsewhere is forgotten. Counted: every picked option with ◇ load in the playbook or an insert (special possessions, weapons of war, a Seeker's arcanum; a nested one counts when the player ticked it, even without its parent), each ◇ marked on an Inventory item, the Inventory's write-in lines, and Undefined ◇. Levels from the Inventory insert: light up to 3 ◇, normal 4–6, heavy 7–9; over 9 is shown as a warning. The Gear tab shows the total, the level (in the book's words) and the list "What you carry" on top; the Inventory's hand-picked "Load" row is not drawn.
 - Options the book prints ticked ("Pick 2, in addition to your composite bow") count as carried and are added to the pick count.
 - Small items (□) can be ticked; they are carried without load.
+- **Boxes look as in the book** (2026-12-06): uses, ammo and hours are ○ (marking them changes no load), small items □, load ◇. The Inventory's items are **compact rows** (◇ first, then name, tags, uses on the same line), in parallel columns where there is room; small items in narrower columns (2 on a phone).
 
 ## 3. Custom items (decided 2026-12-05)
 - You can add your own entries **of any existing kind**: a plain item, a special possession, an arcanum, … A custom entry has exactly the same structure as a book entry of that kind (see `DATA_MODEL.md`), so the app shows and handles it the same way.

@@ -50,6 +50,9 @@
 38. **Load worked out, not picked**: done (see `GEAR.md` 2). Fixed on the way: three possessions had lost their ◇ (the Ranger's composite bow, the Would-be Hero's shield and cloak); possessions printed ticked (sacred pouch, symbol of authority, scribe's tools, composite bow) are ticked now and added to "pick N"; small items (□) could not be ticked at all.
     *Open:* (a) a character saved before this keeps its old picks, so on an existing Ranger the bow may need ticking once. (b) "Pick" over such a list now says e.g. "pick 3" (1 + the 2 printed ticked); the heading says "Pick 1, in addition to …". (c) Workshops (Distillery, Smithy…) have ◇ items inside their text (◇ tongs); they're at home and not counted. Taking one along: write it on an Inventory line for now.
 
+39. **"Ticking an item doesn't change the load"**: the item's load ◇ did count, but the supplies' uses were drawn as ◇ too (the book prints ○), so it was easy to tick the wrong row. Fixed: uses, ammo and hours are ○, small items □. The Inventory items and small items are compact rows in columns now. 14 small items had no German name (Kreide, Holzkohle, …): added.
+40. **Undefined ◇**: kept, as the book's rule needs it: when you Outfit you may mark ◇ as Undefined (packed, decided later); with Have What You Need you move one to a real item. Marking an item directly counts directly, without going through Undefined. *Open:* should marking an item while Undefined ◇ are left offer to take it from there (Have What You Need)?
+
 ## Still open (my questions from the first round, not yet answered)
 - **Introduction questions: one field each.** A filled-in answer counts as the box ticked, so there is no separate box. *Default as described.*
 - **"Only taken moves"** applies to the Moves tab only; the Playbook tab still shows every move (untaken greyed out, see 28), as the book does (that's where you take new ones). *Default as described.*

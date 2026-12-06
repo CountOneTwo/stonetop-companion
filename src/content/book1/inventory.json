@@ -1703,7 +1703,7 @@
       },
       "name": {
         "en": "Chalk",
-        "de": "Chalk"
+        "de": "Kreide"
       },
       "tags": [
         "small-item"
@@ -1730,7 +1730,7 @@
       },
       "name": {
         "en": "Charcoal",
-        "de": "Charcoal"
+        "de": "Holzkohle"
       },
       "tags": [
         "small-item"
@@ -1757,7 +1757,7 @@
       },
       "name": {
         "en": "Clay jar",
-        "de": "Clay jar"
+        "de": "Tonkrug"
       },
       "tags": [
         "small-item"
@@ -1784,7 +1784,7 @@
       },
       "name": {
         "en": "Cloth/rag",
-        "de": "Cloth/rag"
+        "de": "Tuch/Lappen"
       },
       "tags": [
         "small-item"
@@ -1811,7 +1811,7 @@
       },
       "name": {
         "en": "Comb",
-        "de": "Comb"
+        "de": "Kamm"
       },
       "tags": [
         "small-item"
@@ -1838,7 +1838,7 @@
       },
       "name": {
         "en": "Cup",
-        "de": "Cup"
+        "de": "Becher"
       },
       "tags": [
         "small-item"
@@ -1865,7 +1865,7 @@
       },
       "name": {
         "en": "Extra socks",
-        "de": "Extra socks"
+        "de": "Ersatzsocken"
       },
       "tags": [
         "small-item"
@@ -1892,7 +1892,7 @@
       },
       "name": {
         "en": "Gloves",
-        "de": "Gloves"
+        "de": "Handschuhe"
       },
       "tags": [
         "small-item"
@@ -1919,7 +1919,7 @@
       },
       "name": {
         "en": "Little box",
-        "de": "Little box"
+        "de": "Kästchen"
       },
       "tags": [
         "small-item"
@@ -2031,7 +2031,7 @@
       },
       "name": {
         "en": "Twine/cord",
-        "de": "Twine/cord"
+        "de": "Bindfaden/Schnur"
       },
       "tags": [
         "small-item"
@@ -2058,7 +2058,7 @@
       },
       "name": {
         "en": "Waterskin",
-        "de": "Waterskin"
+        "de": "Wasserschlauch"
       },
       "tags": [
         "small-item"
@@ -2085,7 +2085,7 @@
       },
       "name": {
         "en": "Whetstone",
-        "de": "Whetstone"
+        "de": "Wetzstein"
       },
       "tags": [
         "small-item"
@@ -2112,7 +2112,7 @@
       },
       "name": {
         "en": "Whistle",
-        "de": "Whistle"
+        "de": "Pfeife"
       },
       "tags": [
         "small-item"
