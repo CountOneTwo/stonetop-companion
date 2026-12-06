@@ -126,7 +126,7 @@
   "inserts.add": "Add insert",
   "inserts.choose": "Choose an insert…",
   "inserts.hint": "Every character has the Inventory insert: it is on the Gear tab.",
-  "sheet.levelUpReady": "Enough XP to level up. Levelling up happens in a quiet stretch at home (Level Up move).",
+  "sheet.levelUpReady": "Enough XP to level up, in a quiet stretch at home (Level Up move). It uses {needed} XP; the rest ({rest}) stays marked.",
   "import.button": "Import file",
   "import.title": "Import characters",
   "import.into": "Into which campaign?",
@@ -156,5 +156,9 @@
   "borrow.title": "Take a move from another playbook",
   "borrow.take": "Take this move",
   "borrow.none": "No move you qualify for (or none that matches the search).",
-  "borrow.from": "from {playbook}"
+  "borrow.from": "from {playbook}",
+  "sheet.xpLine": "Enough to level up from here",
+  "sheet.xpExtra": "{count} extra",
+  "sheet.burnBrightly": "While you have this much, you can Burn Brightly: after any roll you make, spend 2 XP for +1 (max +1 per roll).",
+  "sheet.burnBrightlyButton": "Burn Brightly −2 XP"
 }

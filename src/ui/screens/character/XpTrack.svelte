@@ -1,6 +1,9 @@
 <!--
   XP as a row of boxes toward the next level (INTERFACE.md A2, Sheet): 6 + 2 × level boxes, a +1 button.
-  XP can go past the boxes; once it reaches them, a note says levelling up is possible (step 4.3 does it).
+  XP can go past the boxes (Book I p. 81: levelling up subtracts only 6 + 2 × level, the rest stays;
+  decided 2026-12-06): a mark at the level-up line, the extra boxes set apart after it, how many are
+  extra, and while there is enough, Burn Brightly (p. 231: spend 2 XP after a roll for +1). Levelling
+  up itself comes in step 4.3.
 -->
 <script lang="ts">
   import type { Entry, TrackBlock } from '../../../core/model'
@@ -18,21 +21,39 @@
   const xp = $derived(xpBlock ? trackValue(sheet.values[xpAt], xpBlock) : 0)
   const level = $derived(levelBlock ? trackValue(sheet.values[valueReference(playbook.id, 'level')], levelBlock) : 1)
   const needed = $derived(xpNeeded(level))
+  const extra = $derived(Math.max(0, xp - needed))
+  const tick = (index: number) => sheet.set(xpAt, xp === index + 1 ? index : index + 1)
 </script>
 
 {#if xpBlock}
   <div class="xp">
     <span class="label">XP</span>
     <span class="boxes">
-      {#each { length: Math.max(needed, xp) } as _, index (index)}
-        <Tick checked={xp > index} disabled={sheet.readonly} label={`XP ${index + 1}`} onclick={() => sheet.set(xpAt, xp === index + 1 ? index : index + 1)} />
+      {#each { length: needed } as _, index (index)}
+        <Tick checked={xp > index} disabled={sheet.readonly} label={`XP ${index + 1}`} onclick={() => tick(index)} />
       {/each}
+      {#if extra}
+        <span class="line" title={t('sheet.xpLine')} aria-hidden="true"></span>
+        <span class="extra">
+          {#each { length: extra } as _, n (n)}
+            <Tick checked disabled={sheet.readonly} label={`XP ${needed + n + 1}`} onclick={() => tick(needed + n)} />
+          {/each}
+        </span>
+      {/if}
     </span>
-    <span class="count">{xp}/{needed}</span>
+    <span class="count">{xp}/{needed}{#if extra}{` · `}{t('sheet.xpExtra', { count: extra })}{/if}</span>
     <button type="button" disabled={sheet.readonly} onclick={() => sheet.set(xpAt, xp + 1)}>+1 XP</button>
     <button type="button" class="quiet" disabled={sheet.readonly || xp === 0} aria-label={t('sheet.less', { name: 'XP' })} onclick={() => sheet.set(xpAt, xp - 1)}>−1</button>
   </div>
-  {#if xp >= needed}<p class="level-up">{t('sheet.levelUpReady')}</p>{/if}
+  {#if xp >= needed}
+    <div class="level-up">
+      <p>{t('sheet.levelUpReady', { needed, rest: extra })}</p>
+      <p>
+        {t('sheet.burnBrightly')}
+        <button type="button" disabled={sheet.readonly || xp < 2} onclick={() => sheet.set(xpAt, xp - 2)}>{t('sheet.burnBrightlyButton')}</button>
+      </p>
+    </div>
+  {/if}
 {/if}
 
 <style>
@@ -67,11 +88,30 @@
     border-color: var(--color-line);
     color: var(--color-muted);
   }
+  .line {
+    align-self: stretch;
+    width: 2px;
+    margin: 0 var(--space-1);
+    background: var(--color-good);
+  }
+  .extra {
+    display: inline-flex;
+    flex-wrap: wrap;
+    background: var(--color-paper);
+    border-radius: var(--radius-small);
+  }
   .level-up {
     background: var(--color-paper);
     border-left: 3px solid var(--color-good);
     padding: var(--space-1) var(--space-2);
     margin: 0;
     font-size: var(--font-size-small);
+  }
+  .level-up p {
+    margin: var(--space-1) 0;
+  }
+  .level-up button {
+    padding: 0 var(--space-2);
+    margin-left: var(--space-1);
   }
 </style>
