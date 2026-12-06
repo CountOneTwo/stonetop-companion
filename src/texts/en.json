@@ -36,6 +36,8 @@
   "gear.loadNote": "Worked out from what you carry: the special possessions you picked, the ◇ marked on items and lines, and Undefined ◇.",
   "gear.overLoad": "more than 9 ◇: more than a heavy load (7–9)",
   "gear.blankLine": "(empty line)",
+  "gear.prosperity": "Prosperity",
+  "gear.noProsperity": "not ticked yet (Inventory, at the bottom of the Gear tab)",
   "gear.fromUndefined": "Take {count} ◇ from Undefined (Have What You Need)?",
   "gear.fromUndefinedSmall": "Take it from the undefined small items (Have What You Need)?",
   "gear.take": "Take it",

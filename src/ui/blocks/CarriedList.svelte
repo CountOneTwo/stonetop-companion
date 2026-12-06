@@ -1,15 +1,15 @@
 <!--
   A list of things the character carries (core/load.ts): name (or what is written on a write-in
   line), its ◇ load, its tags as printed, and its uses, ammo or hours as a row of ○ to tick off
-  right here (decided 2026-12-06). Weapons are marked. Used by the load card on the Sheet tab.
+  right here (decided 2026-12-06). Weapons are marked; "x piercing" shows the Prosperity's x. Used by the load card on the Sheet tab.
 -->
 <script lang="ts">
-  import { withoutCircles, type Carried } from '../../core/load'
+  import { withPiercing, withoutCircles, type Carried } from '../../core/load'
   import { t } from '../../texts/texts'
   import BookText from './BookText.svelte'
   import TrackView from './TrackView.svelte'
 
-  let { things }: { things: Carried[] } = $props()
+  let { things, prosperity }: { things: Carried[]; prosperity?: number } = $props()
 </script>
 
 <ul class="carried">
@@ -20,7 +20,7 @@
         {#if thing.written !== undefined}{thing.written || t('gear.blankLine')}{:else}<BookText text={thing.name} />{/if}
       </span>
       {#if thing.weapon}<span class="weapon" title={t('sheet.weapon')} aria-label={t('sheet.weapon')}>⚔</span>{/if}
-      {#if thing.details}<span class="details"><BookText text={thing.tracks ? withoutCircles(thing.details) : thing.details} /></span>{/if}
+      {#if thing.details}<span class="details"><BookText text={withPiercing(thing.tracks ? withoutCircles(thing.details) : thing.details, prosperity)} /></span>{/if}
       {#each thing.tracks ?? [] as track (track.block.id)}
         <span class="uses"><TrackView block={track.block} entryId={track.entryId} /></span>
       {/each}

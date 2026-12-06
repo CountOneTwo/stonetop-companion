@@ -1,7 +1,7 @@
 // What a character carries, the load level it comes to, the weapons among it; followers on the Sheet.
 import { describe, expect, it } from 'vitest'
 import type { BlockValue, Entry } from '../../src/core/model'
-import { carriedThings, isWeapon, loadLevel, takeableFromUndefined, totalLoad, withoutCircles } from '../../src/core/load'
+import { carriedThings, isWeapon, loadLevel, prosperityOf, takeableFromUndefined, totalLoad, withPiercing, withoutCircles } from '../../src/core/load'
 import { blocksFor, sheetParts } from '../../src/core/sheet'
 
 const files = import.meta.glob<{ entries: Entry[] }>('../../src/content/book1/*.json', { eager: true, import: 'default' })
@@ -108,5 +108,20 @@ describe('Inventory item groups', () => {
       expect(block.groups?.[0].firstEntryId).toBe(block.entryIds[0])
       for (const group of block.groups ?? []) expect(block.entryIds).toContain(group.firstEntryId)
     }
+  })
+})
+
+describe('Prosperity on the load card', () => {
+  it('reads the Prosperity ticked on the Inventory', () => {
+    expect(prosperityOf({})).toBeUndefined()
+    expect(prosperityOf({ 'insert/inventory#prosperity': ['minus-1'] })).toBe(-1)
+    expect(prosperityOf({ 'insert/inventory#prosperity': ['plus-2'] })).toBe(2)
+  })
+  it('puts the Prosperity in for x in "x piercing", at least 0', () => {
+    const javelins = { en: 'a few, iron (<i>thrown</i>, <i>x</i> piercing, +1 damage)', de: 'Eisen (<i>Wurfwaffe</i>, <i>x</i> durchdringend)' }
+    expect(withPiercing(javelins, 2)).toEqual({ en: 'a few, iron (<i>thrown</i>, 2 piercing, +1 damage)', de: 'Eisen (<i>Wurfwaffe</i>, 2 durchdringend)' })
+    expect(withPiercing(javelins, -1).en).toContain('0 piercing')
+    expect(withPiercing(javelins, undefined)).toBe(javelins)
+    expect(withPiercing({ en: 'Composite bow (far, +1 damage, x piercing; low ammo)' }, 1).en).toBe('Composite bow (far, +1 damage, 1 piercing; low ammo)')
   })
 })

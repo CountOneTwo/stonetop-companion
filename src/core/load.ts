@@ -107,6 +107,26 @@ export function carriedThings(entries: Entry[], values: Record<string, BlockValu
   return out
 }
 
+/** Where the Inventory's Prosperity row is stored (-1 gear is crude … +3 x=3 piercing). */
+export const prosperityReference = 'insert/inventory#prosperity'
+
+/** The Prosperity ticked on the Inventory, -1 to +3, or undefined if none is (decided 2026-12-06). */
+export function prosperityOf(values: Record<string, BlockValue>): number | undefined {
+  const picked = values[prosperityReference]
+  const id = Array.isArray(picked) ? picked[0] : undefined
+  const m = typeof id === 'string' ? /^(minus|plus)-(\d)$/.exec(id) : null
+  if (!m) return undefined
+  return m[1] === 'minus' ? -Number(m[2]) : Number(m[2])
+}
+
+/** "x piercing" with the Prosperity's x put in: x is the Prosperity, at least 0 ("+2 x=2 piercing"). */
+export function withPiercing(text: LocalizedText, prosperity: number | undefined): LocalizedText {
+  if (prosperity === undefined) return text
+  const x = String(Math.max(0, prosperity))
+  const put = (line: string) => line.replace(/<i>x<\/i>(?=\s)|\bx(?=\s+(piercing|durchdringend))/g, x)
+  return { en: put(text.en), ...(text.de ? { de: put(text.de) } : {}) }
+}
+
 /** Where the Inventory's Undefined ◇ and Undefined small items □ are stored. */
 export const undefinedReference = { load: 'insert/inventory#undefined', small: 'insert/inventory#undefined-small' } as const
 

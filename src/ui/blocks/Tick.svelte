@@ -18,7 +18,7 @@
   class:checked
   role="checkbox"
   aria-checked={checked}
-  aria-label={label}
+  aria-label={label.replace(/<[^>]+>/g, '')}
   {disabled}
   onclick={onclick}
 ><span class="mark"></span></button>

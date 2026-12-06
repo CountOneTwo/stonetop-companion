@@ -59,6 +59,8 @@
 43. **Fixed on the way**: every playbook's special possessions end with a line to write your own on, "☐ ____ (discuss with GM)". In 8 of 9 playbooks the extraction had glued it onto the line above: on the Heavy's crossbow and the Marshal's bow it showed as "…all out)◇◇ (discuss with GM)", elsewhere as a stray note under the last option. Now it's its own write-in line everywhere, as it was on the Ranger. The three bows/crossbow got their ammo ○ back. The Marshal's weapons now have names like the other playbooks ("Sword", then "iron (close, +1 damage)"). *Open:* a Marshal saved before this loses the weapons of war ticked (their ids changed); tick them again.
     *Still open, noticed:* other possessions have uses in their text too ("Lay of the land (◇◇◇ uses)", "skins of fine whisky (◇◇ uses)"); they aren't tickable yet.
 
+44. **Prosperity on the load card**: done. The card shows the Prosperity ticked on the Inventory ("-1 Gear is crude" in red, "+1 x=1 piercing"), and the weapons' "x piercing" shows the number. *Default:* at -1 and +0, x is 0 ("0 piercing"). At -1 the card says "Gear is crude" once instead of adding *crude* to each thing's tags, as the book prints it so. The Prosperity is ticked per character on the Inventory, as on the paper insert; taking it from the steading comes with the campaign (6.x).
+
 ## Still open (my questions from the first round, not yet answered)
 - **Introduction questions: one field each.** A filled-in answer counts as the box ticked, so there is no separate box. *Default as described.*
 - **"Only taken moves"** applies to the Moves tab only; the Playbook tab still shows every move (untaken greyed out, see 28), as the book does (that's where you take new ones). *Default as described.*

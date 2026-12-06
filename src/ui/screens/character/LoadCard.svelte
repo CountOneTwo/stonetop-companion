@@ -1,11 +1,12 @@
 <!--
   The load card (GEAR.md 2): what the character carries and the load it adds up to, worked out from
-  what is marked, with uses, ammo and hours to tick off. The same card on the Sheet tab (what you
+  what is marked, with uses, ammo and hours to tick off, and what the Prosperity ticked on the
+  Inventory does to the gear (crude, or x in "x piercing"; decided 2026-12-06). The same card on the Sheet tab (what you
   have during play) and on top of the Gear tab (where things are picked), decided 2026-12-06.
 -->
 <script lang="ts">
   import type { Character } from '../../../core/model'
-  import { carriedThings, loadLevel, totalLoad } from '../../../core/load'
+  import { carriedThings, loadLevel, prosperityOf, totalLoad } from '../../../core/load'
   import { getEntry, inventoryInsertId } from '../../../content/library'
   import { t } from '../../../texts/texts'
   import BookText from '../../blocks/BookText.svelte'
@@ -18,10 +19,15 @@
   const inserts = $derived(character.insertIds.map(getEntry).filter((e) => e !== undefined))
   const inventory = getEntry(inventoryInsertId)
   const loadChoice = inventory?.blocks.find((b) => b.type === 'choice' && b.id === 'load')
+  const prosperityChoice = inventory?.blocks.find((b) => b.type === 'choice' && b.id === 'prosperity')
 
   const carried = $derived(carriedThings([playbook, ...inserts, inventory].filter((e) => e !== undefined), sheet.values, getEntry))
   const total = $derived(totalLoad(carried))
   const level = $derived(loadLevel(total))
+  const prosperity = $derived(prosperityOf(sheet.values))
+  const prosperityLabel = $derived(
+    prosperityChoice?.type === 'choice' && prosperity !== undefined ? prosperityChoice.options.find((o) => o.id === (prosperity < 0 ? 'minus-1' : `plus-${prosperity}`))?.label : undefined,
+  )
   const levelLabel = $derived(loadChoice?.type === 'choice' ? loadChoice.options[level]?.label : undefined)
 </script>
 
@@ -32,8 +38,12 @@
   <p class="level">
     {#if level < 3 && levelLabel}<BookText text={levelLabel} />{:else}{t('gear.overLoad')}{/if}
   </p>
+  <p class="prosperity" class:bad={prosperity !== undefined && prosperity < 0}>
+    {t('gear.prosperity')}:
+    {#if prosperityLabel}<BookText text={prosperityLabel} />{:else}<span class="muted">{t('gear.noProsperity')}</span>{/if}
+  </p>
   <h4>{t('gear.carried')}</h4>
-  {#if carried.length}<CarriedList things={carried} />{:else}<p class="muted">{t('gear.nothingCarried')}</p>{/if}
+  {#if carried.length}<CarriedList things={carried} {prosperity} />{:else}<p class="muted">{t('gear.nothingCarried')}</p>{/if}
   <p class="note">{t('gear.loadNote')}</p>
 </section>
 
@@ -60,6 +70,12 @@
     font-weight: 600;
   }
   .over .level {
+    color: var(--color-bad, #b3261e);
+  }
+  .prosperity {
+    margin: 0 0 var(--space-2);
+  }
+  .prosperity.bad {
     color: var(--color-bad, #b3261e);
   }
   h4 {
