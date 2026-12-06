@@ -21,6 +21,7 @@
   import MovesTab from './character/MovesTab.svelte'
   import PlaybookTab from './character/PlaybookTab.svelte'
   import RollPanel from './character/RollPanel.svelte'
+  import RollAskDialog from './character/RollAskDialog.svelte'
   import { dice } from '../dice.svelte'
   import SheetTab from './character/SheetTab.svelte'
   import StoryTab from './character/StoryTab.svelte'
@@ -130,6 +131,7 @@
     </div>
 
     <RollPanel character={session.character} {wide} />
+    <RollAskDialog />
 
     {#if !wide}
       <nav class="bottom-tabs" aria-label={t('tabs.label')}>

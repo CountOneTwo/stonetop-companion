@@ -1,7 +1,8 @@
-// The dice on screen (DICE.md, step 3.1): the advantage switches (one for stat/move rolls, one for
-// damage rolls: the book grants them separately, p. 230), the extra damage picked, both kept after a
-// roll until changed (decided 2026-12-06), the result shown in the panel, and each character's last 50 rolls, kept on this device
-// only (decided 2026-12-06: not in the exported character file).
+// The dice on screen (DICE.md, step 3.1): a tap on a roll asks first whether advantage or
+// disadvantage applies (decided 2026-12-06, replacing the two switches: each roll is asked on its
+// own, so a move's advantage never carries into its damage, p. 230); the extra damage picked, kept
+// until untapped; the result shown in the panel; and each character's last 50 rolls, kept on this
+// device only (decided 2026-12-06: not in the exported character file).
 import type { DamageBonus } from '../core/damage'
 import { addToHistory, fairRandom, rollDamage, rollStat, type Edge, type RollResult } from '../core/dice'
 import { nowText } from '../core/ids'
@@ -9,11 +10,14 @@ import { loadPref, savePref } from './devicePrefs'
 
 const historyKey = (characterId: string) => `rolls/${characterId}`
 
+/** A roll tapped, waiting for the answer: advantage, normal or disadvantage. */
+export type RollRequest =
+  | { kind: 'stat'; stat: string; modifier: number; debility: boolean; move?: { entryId: string; rollId: string } }
+  | { kind: 'damage'; die: string }
+
 class Dice {
-  /** Advantage/disadvantage for stat and move rolls: stays until changed. */
-  next: Edge = $state(0)
-  /** Advantage/disadvantage for damage rolls ("advantage on your damage roll"): stays until changed. */
-  damageEdge: Edge = $state(0)
+  /** The roll asked about (the dialog is open while set). */
+  asking: RollRequest | undefined = $state()
   /** Extra damage picked (Payback +1d4, a sword's +1): stays until untapped. */
   bonuses: DamageBonus[] = $state([])
   /** The roll shown in the panel. */
@@ -32,8 +36,7 @@ class Dice {
     this.history = loadPref<RollResult[]>(historyKey(characterId), [])
     this.result = undefined
     this.showHistory = false
-    this.next = 0
-    this.damageEdge = 0
+    this.asking = undefined
     this.bonuses = []
   }
 
@@ -45,18 +48,36 @@ class Dice {
     savePref(historyKey(this.characterId), this.history)
   }
 
-  /** A stat roll; from a move, `move` says which (its band text is shown, step 3.3). */
+  /** A stat roll, asked about first; from a move, `move` says which (its band text is shown, step 3.3). */
   stat(stat: string, modifier: number, debility: boolean, move?: { entryId: string; rollId: string }): void {
-    this.keep({ ...rollStat(stat, modifier, debility, this.next, fairRandom), ...(move ? { move } : {}), at: nowText() })
+    this.asking = { kind: 'stat', stat, modifier, debility, ...(move ? { move } : {}) }
   }
 
+  /** A damage roll, asked about first. */
   damage(die: string): void {
+    this.asking = { kind: 'damage', die }
+  }
+
+  /** Rolls what was asked about, with the edge chosen (a debility is added on top: they can cancel). */
+  roll(edge: Edge): void {
+    const request = this.asking
+    this.asking = undefined
+    if (!request) return
+    if (request.kind === 'stat') {
+      const { stat, modifier, debility, move } = request
+      this.keep({ ...rollStat(stat, modifier, debility, edge, fairRandom), ...(move ? { move } : {}), at: nowText() })
+      return
+    }
     const sides = this.bonuses.flatMap((b) => (b.sides ? [b.sides] : []))
     const flat = this.bonuses.reduce((sum, b) => sum + (b.flat ?? 0), 0)
-    const roll = rollDamage(die, this.damageEdge, sides, fairRandom, flat)
+    const roll = rollDamage(request.die, edge, sides, fairRandom, flat)
     if (!roll) return
     const sources = this.bonuses.map((b) => b.name)
     this.keep({ ...roll, ...(sources.length ? { sources } : {}), at: nowText() })
+  }
+
+  cancel(): void {
+    this.asking = undefined
   }
 
   isPicked(bonus: DamageBonus): boolean {

@@ -3,17 +3,39 @@
 // means. The result panel shows the band's text, the "either way" text on a hit, and the list a band
 // refers to ("ask 1 question from the list below").
 import type { Band } from './dice'
-import type { Entry, LocalizedText, ResultsBlock, RollBlock, StatKey, StatsBlock, BlockValue } from './model'
+import type { Block, Entry, LocalizedText, ResultsBlock, RollBlock, StatKey, StatsBlock, BlockValue } from './model'
 import { debilityReference, statReference, timesTicked, valueReference } from './sheet'
 
 /** Which roll of which move was rolled; kept in the history so the text can be shown again. */
 export type MoveRollSource = { entryId: string; rollId: string }
 
-/** The results block that goes with a roll block: the first one after it. */
+/**
+ * Where a roll block sits: the list of blocks it is in (the entry's own, or the details of a choice's
+ * option, like a background's move: the Heavy's Sheriff), and that option's name.
+ */
+function rollPlace(blocks: Block[], rollId: string, owner?: LocalizedText): { blocks: Block[]; owner?: LocalizedText } | undefined {
+  if (blocks.some((b) => b.type === 'roll' && b.id === rollId)) return { blocks, owner }
+  for (const block of blocks) {
+    if (block.type !== 'choice') continue
+    for (const option of block.options) {
+      const found = option.details?.length ? rollPlace(option.details, rollId, option.label) : undefined
+      if (found) return found
+    }
+  }
+  return undefined
+}
+
+/** The results block that goes with a roll block: the first one after it, in the same list. */
 export function resultsFor(entry: Entry, rollId: string): ResultsBlock | undefined {
-  const at = entry.blocks.findIndex((b) => b.type === 'roll' && b.id === rollId)
-  if (at < 0) return undefined
-  return entry.blocks.slice(at + 1).find((b): b is ResultsBlock => b.type === 'results')
+  const place = rollPlace(entry.blocks, rollId)
+  if (!place) return undefined
+  const at = place.blocks.findIndex((b) => b.type === 'roll' && b.id === rollId)
+  return place.blocks.slice(at + 1).find((b): b is ResultsBlock => b.type === 'results')
+}
+
+/** The name a roll goes by: the option it sits in (a background), else the entry's (the move). */
+export function rollName(entry: Entry, rollId: string): LocalizedText {
+  return rollPlace(entry.blocks, rollId)?.owner ?? entry.name
 }
 
 /** What the book says for a band: the band's text, then "either way" on any hit. */

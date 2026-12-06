@@ -77,7 +77,7 @@ export function stepGaps(step: CreationStep, playbook: Entry, values: Values, en
 }
 
 /** The background picked (the playbook's choice with id "background"). */
-function backgroundOf(playbook: Entry, values: Values): string | undefined {
+export function backgroundOf(playbook: Entry, values: Values): string | undefined {
   const choice = playbook.blocks.find((b): b is ChoiceBlock => b.type === 'choice' && b.id === 'background')
   return choice ? pickedOptions(values[choiceReference(playbook, choice)], choice)[0] : undefined
 }

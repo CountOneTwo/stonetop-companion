@@ -1,7 +1,7 @@
 // Rolling from a move (step 3.3): the results that go with a roll, the band's text, the stat used.
 import { describe, expect, it } from 'vitest'
 import type { Entry } from '../../src/core/model'
-import { bandList, bandTexts, characterStat, resultsFor, rollOptions } from '../../src/core/moveRolls'
+import { bandList, bandTexts, characterStat, resultsFor, rollOptions, rollName } from '../../src/core/moveRolls'
 import { debilityReference, statReference, valueReference } from '../../src/core/sheet'
 
 const files = import.meta.glob<{ entries: Entry[] }>('../../src/content/book*/*.json', { eager: true, import: 'default' })
@@ -35,5 +35,11 @@ describe('move rolls', () => {
     const values = { [statReference(reference, 'STR')]: 2, [debilityReference(reference, weakened!.id)]: true }
     expect(characterStat(heavy, values, 'STR')).toEqual({ score: 2, debility: true })
     expect(characterStat(heavy, values, 'INT')).toEqual({ score: undefined, debility: false })
+  })
+  it("finds a roll inside a background's text, named after the background", () => {
+    const heavy = entry('playbook/the-heavy')
+    expect(bandTexts(resultsFor(heavy, 'background/sheriff/roll'), 'strong').length).toBeGreaterThan(0)
+    expect(rollName(heavy, 'background/sheriff/roll').en).toBe('Sheriff')
+    expect(rollName(entry('move/defy-danger'), 'roll').en).toMatch(/defy danger/i)
   })
 })

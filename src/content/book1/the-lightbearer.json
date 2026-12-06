@@ -1193,12 +1193,24 @@
               }
             },
             {
-              "id": "was-reincarnated-as-you-you-came-into-your-powers-choose-1",
+              "id": "was-reincarnated-as-you",
               "label": {
-                "en": "… was reincarnated—as you You came into your powers… (choose 1)",
-                "de": "… wurde wiedergeboren — als du Zu deinen Kräften kamst du … (wähle 1)"
+                "en": "… was reincarnated—as you",
+                "de": "… wurde wiedergeboren — als du"
               }
-            },
+            }
+          ],
+          "minimumPick": 2
+        },
+        {
+          "id": "praise-the-day-5",
+          "type": "choice",
+          "label": {
+            "en": "You came into your powers…",
+            "de": "Zu deinen Kräften kamst du …"
+          },
+          "pick": 1,
+          "options": [
             {
               "id": "through-years-of-study-and-devotion",
               "label": {
@@ -1235,8 +1247,7 @@
               },
               "blank": true
             }
-          ],
-          "minimumPick": 2
+          ]
         },
         {
           "id": "heading/introductions",

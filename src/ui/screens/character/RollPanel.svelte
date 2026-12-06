@@ -1,5 +1,6 @@
 <!--
-  The roll result (INTERFACE.md A3, DICE.md; step 3.1): a panel at the bottom of the screen with the dice
+  The roll result (INTERFACE.md A3, DICE.md; step 3.1): on a phone a panel at the bottom of the screen,
+  on a PC or tablet a card in the middle of the screen (decided 2026-12-06; a tap beside it closes it), with the dice
   (the dropped one greyed out), the modifier, the total and the band; why there was an edge (debility,
   the switch, both cancelling). On a miss, "Mark XP" (tap again to undo). It stays until closed or the
   next roll. Rolled from a move (step 3.3): the move's name and what the book says for the band
@@ -11,7 +12,7 @@
   import { trackValue, valueReference } from '../../../core/sheet'
   import { getEntry } from '../../../content/library'
   import { textIn } from '../../../core/model'
-  import { bandList, bandTexts, resultsFor } from '../../../core/moveRolls'
+  import { bandList, bandTexts, resultsFor, rollName } from '../../../core/moveRolls'
   import BookText from '../../blocks/BookText.svelte'
   import { bookLanguage } from '../../../texts/language.svelte'
   import { t } from '../../../texts/texts'
@@ -44,7 +45,7 @@
     if (roll.kind !== 'stat') return `${t('sheet.damage')} ${roll.die}`
     const dice = roll.stat ? `2d6 ${signed(roll.modifier)} (${roll.stat})` : '2d6'
     const move = moveOf(roll)
-    return move ? `${textIn(move.name, bookLanguage())} · ${dice}` : dice
+    return move && roll.move ? `${textIn(rollName(move, roll.move.rollId), bookLanguage())} · ${dice}` : dice
   }
   const bookSays = (roll: RollResult) => {
     const move = moveOf(roll)
@@ -54,7 +55,10 @@
   }
 </script>
 
+<svelte:window onkeydown={(event) => event.key === 'Escape' && wide && !dice.asking && (dice.result || dice.showHistory) && dice.close()} />
+
 {#if dice.result || dice.showHistory}
+  {#if wide}<button type="button" class="shade" tabindex="-1" aria-label={t('dice.close')} onclick={() => dice.close()}></button>{/if}
   <aside class="panel" class:wide aria-live="polite" aria-label={t('dice.panel')}>
     <div class="top">
       {#if dice.showHistory}
@@ -140,13 +144,40 @@
     padding: var(--space-2) var(--space-4) var(--space-3);
   }
   .panel.wide {
-    bottom: 0;
-    left: auto;
-    right: var(--space-4);
-    width: min(28rem, calc(100vw - 2rem));
+    top: 50%;
+    bottom: auto;
+    left: 50%;
+    right: auto;
+    transform: translate(-50%, -50%);
+    width: min(32rem, calc(100vw - 2rem));
+    max-height: 80vh;
     border: 1px solid var(--color-line);
-    border-top: 2px solid var(--color-accent);
-    border-radius: var(--radius) var(--radius) 0 0;
+    border-top: 4px solid var(--color-accent);
+    border-radius: var(--radius);
+    padding: var(--space-3) var(--space-4) var(--space-4);
+    box-shadow: 0 8px 32px rgb(0 0 0 / 0.3);
+  }
+  .shade {
+    position: fixed;
+    inset: 0;
+    z-index: 19;
+    border: none;
+    padding: 0;
+    background: rgb(0 0 0 / 0.2);
+    cursor: default;
+  }
+  .panel.wide .face {
+    width: 2.8rem;
+    height: 2.8rem;
+    font-size: 1.5rem;
+  }
+  .panel.wide .face.small {
+    width: 1.4rem;
+    height: 1.4rem;
+    font-size: 0.85rem;
+  }
+  .panel.wide .total {
+    font-size: 2rem;
   }
   .top {
     display: flex;

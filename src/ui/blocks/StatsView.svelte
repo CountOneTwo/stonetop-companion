@@ -44,11 +44,6 @@
     const playbook = canRoll ? sheet.entry(entryId) : undefined
     return playbook ? statWarnings(playbook, sheet.values, sheet.entry) : []
   })
-  const edges = [
-    { edge: -1, key: 'dice.disadvantage' },
-    { edge: 0, key: 'dice.normal' },
-    { edge: 1, key: 'dice.advantage' },
-  ] as const
 </script>
 
 {#if hasStats}
@@ -108,11 +103,7 @@
   </div>
   <RuleWarnings {warnings} />
   {#if canRoll}
-    <div class="next" role="group" aria-label={t('dice.next')}>
-      <span>{t('dice.next')}</span>
-      {#each edges as option (option.edge)}
-        <button type="button" class:chosen={dice.next === option.edge} aria-pressed={dice.next === option.edge} onclick={() => (dice.next = option.edge)}>{t(option.key)}</button>
-      {/each}
+    <div class="next">
       <button type="button" class="quiet" onclick={() => dice.openHistory()}>{t('dice.history')}</button>
     </div>
     <p class="note">{t('dice.tapHint')}</p>
@@ -206,22 +197,11 @@
     margin: var(--space-2) 0 0;
     font-size: var(--font-size-small);
   }
-  .next button {
+  .next .quiet {
     font: inherit;
     font-size: var(--font-size-small);
-    border: 1px solid var(--color-line);
-    border-radius: var(--radius-small);
-    background: var(--color-card);
-    color: var(--color-ink);
-    padding: 1px var(--space-2);
     cursor: pointer;
-  }
-  .next button.chosen {
-    background: var(--color-accent);
-    border-color: var(--color-accent);
-    color: var(--color-card);
-  }
-  .next .quiet {
+    padding: 0;
     border: none;
     background: none;
     color: var(--color-accent);

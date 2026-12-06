@@ -505,7 +505,7 @@ describe('inserts', () => {
     expect(greatness.every((b) => b.type === 'checkbox' && b.blank)).toBe(true)
     const ranger = block(entries('the-ranger')[0], 'choice', 'special-possessions').options.find((o) => o.blank && o.label.en === '___')
     expect(ranger?.id).toBe('write-in')
-    expect(block(entries('the-lightbearer')[0], 'choice', 'praise-the-day-4').options.some((o) => o.blank)).toBe(true)
+    expect(block(entries('the-lightbearer')[0], 'choice', 'praise-the-day-5').options.some((o) => o.blank)).toBe(true)
   })
 
   it('ends the follower sheets\' Tags, Instinct and Cost lists and the Thrall\'s impulses with a write-in', () => {
