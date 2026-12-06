@@ -154,6 +154,16 @@ export function withPiercing(text: LocalizedText, prosperity: number | undefined
   return { en: put(text.en), ...(text.de ? { de: put(text.de) } : {}) }
 }
 
+/**
+ * "4+Prosperity" in a sentence with its sum after it: "regain HP equal to 4+Prosperity (= 6)", "mark □
+ * equal to 4+Prosperity (= 6)" (decided 2026-12-06, the user). Left alone where the sum is already
+ * said ("4+Prosperity = 6 uses") or no Prosperity is ticked.
+ */
+export function withProsperitySums(line: string, prosperity: number | undefined): string {
+  if (prosperity === undefined || !/Prosperity|Wohlstand/.test(line)) return line
+  return line.replace(/(\d+)\s*\+\s*(Prosperity|Wohlstand)(?!\s*=)/g, (whole: string, base: string) => `${whole} (= ${Math.max(0, Number(base) + prosperity)})`)
+}
+
 /** How many boxes a track has: for uses that follow the Prosperity, (base + Prosperity) × times. */
 export function trackMaximum(track: TrackBlock, values: Record<string, BlockValue>): number | undefined {
   const prosperity = track.prosperityUses ? prosperityOf(values) : undefined

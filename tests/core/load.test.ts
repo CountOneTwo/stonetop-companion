@@ -1,7 +1,7 @@
 // What a character carries, the load level it comes to, the weapons among it; followers on the Sheet.
 import { describe, expect, it } from 'vitest'
 import type { BlockValue, Entry, TrackBlock } from '../../src/core/model'
-import { carriedThings, isWeapon, loadLevel, prosperityOf, rangesOf, takeableFromUndefined, totalLoad, trackMaximum, withPiercing, withoutCircles } from '../../src/core/load'
+import { carriedThings, isWeapon, loadLevel, prosperityOf, rangesOf, takeableFromUndefined, totalLoad, trackMaximum, withPiercing, withProsperitySums, withoutCircles } from '../../src/core/load'
 import { blocksFor, sheetParts } from '../../src/core/sheet'
 
 const files = import.meta.glob<{ entries: Entry[] }>('../../src/content/book1/*.json', { eager: true, import: 'default' })
@@ -149,5 +149,15 @@ describe('uses that follow the Prosperity (decided 2026-12-06)', () => {
   })
   it('says how many 4+Prosperity is', () => {
     expect(withPiercing({ en: '(4+Prosperity uses)', de: '(4+Wohlstand Anwendungen)' }, 1)).toEqual({ en: '(4+Prosperity = 5 uses)', de: '(4+Wohlstand = 5 Anwendungen)' })
+  })
+})
+
+describe('4+Prosperity in a sentence', () => {
+  it('says the sum, once, and only with a Prosperity ticked', () => {
+    expect(withProsperitySums('regain HP equal to 4+Prosperity.', 2)).toBe('regain HP equal to 4+Prosperity (= 6).')
+    expect(withProsperitySums('markiere □ entsprechend 4+Wohlstand', -1)).toBe('markiere □ entsprechend 4+Wohlstand (= 3)')
+    expect(withProsperitySums('(4+Prosperity = 6 uses)', 2)).toBe('(4+Prosperity = 6 uses)')
+    expect(withProsperitySums('roll +Prosperity', 2)).toBe('roll +Prosperity')
+    expect(withProsperitySums('4+Prosperity', undefined)).toBe('4+Prosperity')
   })
 })
