@@ -7,7 +7,7 @@
 -->
 <script lang="ts">
   import { untrack } from 'svelte'
-  import { customItemChanges, customItemOf, damageTags, detailsOf, gearCatalog, germanTag, isSmallLine, knownTags, lineReference, loadIsFree, piercingTags, searchGear, type CustomItem, type GearTemplate } from '../../core/customItems'
+  import { customItemChanges, customItemOf, detailsOf, gearCatalog, isSmallLine, lineReference, loadIsFree, searchGear, type CustomItem, type GearTemplate } from '../../core/customItems'
   import { newId } from '../../core/ids'
   import { textIn, type ChoiceBlock, type ChoiceOption, type Entry, type TrackBlock } from '../../core/model'
   import { pickedOptions } from '../../core/sheet'
@@ -18,6 +18,7 @@
   import { database } from '../database'
   import Dialog from './Dialog.svelte'
   import { useSheet } from './sheetContext'
+  import TagPicker from './TagPicker.svelte'
 
   let { block, option, reference, onclose }: { block: ChoiceBlock; option: ChoiceOption; reference: string; onclose: () => void } = $props()
   const sheet = useSheet()
@@ -40,8 +41,8 @@
   let keep = $state(false)
   let query = $state('')
 
-  const offered = [...knownTags.map((k) => k.en), ...damageTags, ...piercingTags]
-  let own = $state((start?.tags ?? []).filter((tag) => !offered.includes(tag)).join(', '))
+  /** Changes when the fields are filled from the books, so the tag chips start again from there. */
+  let filled = $state(0)
 
   // The books' gear, and the user's own library items, to start from.
   const catalog = gearCatalog([...bookEntries.values()])
@@ -53,24 +54,14 @@
   function fill(template: GearTemplate) {
     name = textIn(template.name, lang)
     tags = [...template.tags]
-    own = template.tags.filter((tag) => !offered.includes(tag)).join(', ')
     uses = template.uses ?? ''
+    filled++
     if (freeLoad) load = template.load
     query = ''
   }
 
-  const label = (tag: string) => (lang === 'de' ? germanTag(tag) : tag)
-  const has = (tag: string) => tags.includes(tag)
-  const toggle = (tag: string) => (tags = has(tag) ? tags.filter((x) => x !== tag) : [...tags, tag])
-  /** One of a group (extra damage, piercing): tapping it again takes it off. */
-  const pickOne = (group: string[], tag: string) => (tags = [...tags.filter((x) => !group.includes(x)), ...(has(tag) ? [] : [tag])])
-
-  const ownTags = $derived(own.split(',').map((x) => x.trim()).filter(Boolean))
-  const item = $derived<CustomItem>({ name, tags: [...tags.filter((tag) => offered.includes(tag)), ...ownTags], ...(uses ? { uses } : {}), ...(freeLoad ? { load } : {}) })
-  const weaponTags = $derived(item.tags.filter((tag) => knownTags.some((k) => k.en === tag && k.range)))
+  const item = $derived<CustomItem>({ name, tags, ...(uses ? { uses } : {}), ...(freeLoad ? { load } : {}) })
   const picked = $derived(pickedOptions(sheet.values[reference], block).includes(option.id))
-  const useChoices = ['', '1', '2', '3', '4', '5', '6', 'ammo', 'prosperity']
-  const useLabel = (value: string) => (value === '' ? t('itemEditor.none') : value === 'ammo' ? t('itemEditor.ammo') : value === 'prosperity' ? t('itemEditor.prosperity') : '○'.repeat(Number(value)))
 
   function save() {
     for (const [at, value] of customItemChanges(line, item, freeLoad)) sheet.set(at, value)
@@ -138,55 +129,8 @@
       {/if}
     </div>
 
-    <div class="field">
-      <span class="lab">{t('itemEditor.range')}</span>
-      <div class="chips">
-        {#each knownTags.filter((k) => k.range) as tag (tag.en)}
-          <button type="button" class="chip" class:on={has(tag.en)} aria-pressed={has(tag.en)} onclick={() => toggle(tag.en)}>{label(tag.en)}</button>
-        {/each}
-      </div>
-    </div>
-    <div class="field">
-      <span class="lab">{t('itemEditor.damage')}</span>
-      <div class="chips">
-        {#each damageTags as tag (tag)}
-          <button type="button" class="chip" class:on={has(tag)} aria-pressed={has(tag)} onclick={() => pickOne(damageTags, tag)}>{label(tag)}</button>
-        {/each}
-      </div>
-    </div>
-    <div class="field">
-      <span class="lab">{t('itemEditor.piercing')}</span>
-      <div class="chips">
-        {#each piercingTags as tag (tag)}
-          <button type="button" class="chip" class:on={has(tag)} aria-pressed={has(tag)} onclick={() => pickOne(piercingTags, tag)}>{label(tag)}</button>
-        {/each}
-      </div>
-    </div>
-    <div class="field">
-      <span class="lab">{t('itemEditor.other')}</span>
-      <div class="chips">
-        {#each knownTags.filter((k) => !k.range) as tag (tag.en)}
-          <button type="button" class="chip" class:on={has(tag.en)} aria-pressed={has(tag.en)} onclick={() => toggle(tag.en)}>{label(tag.en)}</button>
-        {/each}
-      </div>
-    </div>
-    <label class="field">
-      <span class="lab">{t('itemEditor.own')}</span>
-      <input type="text" bind:value={own} />
-    </label>
-    <div class="field">
-      <span class="lab">{t('itemEditor.uses')}</span>
-      <div class="chips">
-        {#each useChoices as value (value)}
-          <button type="button" class="chip" class:on={uses === value} aria-pressed={uses === value} onclick={() => (uses = value)}>{useLabel(value)}</button>
-        {/each}
-      </div>
-    </div>
-
-    <p class="summary">
-      {#if weaponTags.length}{t('itemEditor.weapon', { tags: item.tags.map(label).join(', ') })}{:else}{t('itemEditor.notWeapon')}{/if}
-      {#if !picked}<br /><span class="muted">{t('itemEditor.tickHint')}</span>{/if}
-    </p>
+    {#key filled}<TagPicker bind:tags bind:uses />{/key}
+    {#if !picked}<p class="muted tick">{t('itemEditor.tickHint')}</p>{/if}
     <label class="keep"><input type="checkbox" bind:checked={keep} /> {t('itemEditor.keep')}</label>
     {#if start}<button type="button" class="remove" onclick={clear}>{t('itemEditor.remove')}</button>{/if}
   </div>
@@ -273,12 +217,8 @@
     border-color: var(--color-accent);
     color: var(--color-on-accent);
   }
-  .summary {
+  .tick {
     margin: 0;
-    padding: var(--space-2);
-    border-left: 3px solid var(--color-accent);
-    background: var(--color-card);
-    font-size: var(--font-size-small);
   }
   /* Box and words on one line (the dialog stacks a label's parts otherwise). */
   .editor .keep {

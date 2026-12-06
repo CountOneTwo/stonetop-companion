@@ -2,6 +2,7 @@
 // Loaded once when the app starts; never changed by the app. Your library's custom entries (step 5.4)
 // join the same lookup: ui/customLibrary.svelte.ts loads them when the app starts and keeps them current.
 import type { Entry } from '../core/model'
+import { bookGearEntries } from '../core/bookGear'
 
 type ContentFile = { entries: Entry[]; attribution?: { source?: string } }
 
@@ -19,15 +20,22 @@ export const contentVersion: string =
     .map((file) => /version ([0-9a-f]{7})/.exec(file.attribution?.source ?? '')?.[1])
     .find((v) => v !== undefined) ?? 'unknown'
 
+/**
+ * The books' gear printed only in a playbook's or insert's choices (the Sword, the Crew's gear), as item
+ * entries of their own, so the finder finds them (core/bookGear.ts). Not in `bookEntries`: the sheets
+ * and the item editor read those choices themselves.
+ */
+export const bookGear: Map<string, Entry> = new Map(bookGearEntries([...bookEntries.values()]).map((entry) => [entry.id, entry] as const))
+
 /** Your library's custom entries by id (filled by ui/customLibrary.svelte.ts). */
 export const customEntries: Map<string, Entry> = new Map()
 
-/** Book entries, then your custom ones. */
-export const allEntries = (): Entry[] => [...bookEntries.values(), ...customEntries.values()]
+/** Book entries (with the gear from the playbooks), then your custom ones. */
+export const allEntries = (): Entry[] => [...bookEntries.values(), ...bookGear.values(), ...customEntries.values()]
 
 /** One entry (book or custom), or undefined if there is none with that id. */
 export function getEntry(id: string): Entry | undefined {
-  return bookEntries.get(id) ?? customEntries.get(id)
+  return bookEntries.get(id) ?? bookGear.get(id) ?? customEntries.get(id)
 }
 
 /** All entries of one kind, book ones in file order, then custom ones. */

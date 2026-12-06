@@ -7,7 +7,9 @@
 // A custom entry has the same structure as a book entry of its kind, `source: { type: 'custom' }`,
 // and an id "<kind>/custom-<uuid>" (as the item editor's "Keep in my library" already makes).
 import { newId, nowText } from './ids'
-import type { Block, BlockValue, Character, Entry, EntryKind, LocalizedText, StatKey } from './model'
+import { bookGearFromId } from './bookGear'
+import type { Block, BlockValue, Character, Entry, EntryKind, LocalizedText, StatKey, TrackBlock } from './model'
+import { damageTags, detailsOf, germanTag, knownTags, piercingTags, tagsFromDetails } from './customItems'
 
 /** What "+ New" offers. */
 export type TemplateKind = 'item' | 'minor-arcanum' | 'major-arcanum' | 'move'
@@ -99,7 +101,8 @@ export type TemplateWords = {
 export function copyEntry(entry: Entry): Entry {
   // Entries are plain data; a JSON copy also works on a screen's reactive (proxied) entry.
   const copy: Entry = JSON.parse(JSON.stringify(entry))
-  return { ...copy, id: customId(entry.kind), source: { type: 'custom' } }
+  // The book gear's "From: The Heavy" line is about the book, not the copy.
+  return { ...copy, id: customId(entry.kind), source: { type: 'custom' }, blocks: copy.blocks.filter((b) => b.id !== bookGearFromId) }
 }
 
 // --- Editing, block by block ---------------------------------------------------------------------
@@ -224,4 +227,86 @@ export function customEntriesUsed(characters: Character[], entryOf: (id: string)
     for (const reference of Object.keys(c.values as Record<string, BlockValue>)) ids.add(reference.split('#')[0])
   }
   return [...ids].map(entryOf).filter((e): e is Entry => e?.source.type === 'custom')
+}
+
+// --- An item's tags, for the tag chips ------------------------------------------------------------
+
+/**
+ * An item block's printed tags taken apart for the editor's chips (decided 2026-12-06, the user: chips
+ * like the Gear tab's item editor): the words before the brackets ("iron", "~25 ft"), the tags in
+ * English, the ○ to tick, and the German of own tags ("lasts ~1 hour" → "hält ~1 Stunde"), in order.
+ */
+export type ItemParts = { before?: LocalizedText; tags: string[]; uses: string; ownDe: string[] }
+
+const offeredTags = [...knownTags.map((k) => k.en), ...damageTags, ...piercingTags]
+/** The German words of ○ to tick ("Munition knapp", "aufgebraucht"): not own tags. */
+const germanUses = /munition|aufgebraucht|\bleer\b|anwendungen|stunden/i
+const beforeBrackets = (text: string) => (text.includes('(') ? text.slice(0, text.indexOf('(')) : text).trim()
+
+export function itemParts(details: LocalizedText | undefined): ItemParts {
+  const en = details?.en ?? ''
+  const { tags, uses } = tagsFromDetails(en)
+  const germanOffered = new Set(offeredTags.map(germanTag))
+  const ownDe = details?.de ? tagsFromDetails(details.de).tags.filter((tag) => !germanOffered.has(tag) && !germanUses.test(tag)) : []
+  const beforeEn = beforeBrackets(en)
+  const beforeDe = details?.de !== undefined ? beforeBrackets(details.de) : undefined
+  const before = beforeEn ? { en: beforeEn, ...(beforeDe && beforeDe !== beforeEn ? { de: beforeDe } : {}) } : undefined
+  return { ...(before ? { before } : {}), tags, uses: uses ?? '', ownDe }
+}
+
+/** The printed tags again, in both languages (known tags in the book's German; own ones as given). */
+export function itemDetails(parts: ItemParts, translating: boolean): LocalizedText | undefined {
+  const own = parts.tags.filter((tag) => !offeredTags.includes(tag))
+  const german = new Map(translating ? own.map((tag, i) => [tag, parts.ownDe[i] ?? tag] as const) : [])
+  const uses = parts.uses || undefined
+  const tagsEn = detailsOf({ name: '', tags: parts.tags, uses })?.en
+  const tagsDe = detailsOf({ name: '', tags: parts.tags.map((tag) => german.get(tag) ?? tag), uses })?.de
+  const en = [parts.before?.en, tagsEn].filter(Boolean).join(' ')
+  if (!en) return undefined
+  const de = [parts.before?.de ?? parts.before?.en, tagsDe].filter(Boolean).join(' ')
+  return de === en ? { en } : { en, de }
+}
+
+/** The ○ to tick that go with an item's uses ("3", "ammo", "prosperity"), as the book's items have them. */
+export function usesTrack(id: string, uses: string): TrackBlock | undefined {
+  if (uses === 'ammo') return { id, type: 'track', label: { en: 'Ammo', de: 'Munition' }, style: 'boxes', maximum: 2 }
+  if (uses === 'prosperity') return { id, type: 'track', label: { en: 'Uses', de: 'Anwendungen' }, style: 'boxes', maximum: 6, prosperityUses: { base: 4 } }
+  const count = Number(uses)
+  return count > 0 ? { id, type: 'track', label: { en: 'Uses', de: 'Anwendungen' }, style: 'boxes', maximum: count } : undefined
+}
+
+// --- Category: picked, not typed as tags ------------------------------------------------------------
+
+/**
+ * What kind of item or arcanum an entry is (decided 2026-12-06, the user: a choice instead of typing
+ * "inventory-item" or "minor-arcanum"). Kept as the tags the app reads; other tags stay as they are.
+ */
+export type Category = 'gear' | 'small' | 'minor' | 'major'
+
+const categoryTags: Record<Category, string> = { gear: 'inventory-item', small: 'small-item', minor: 'minor-arcanum', major: 'major-arcanum' }
+const allCategoryTags = new Set([...Object.values(categoryTags), 'special-possession'])
+
+/** The categories an entry of this kind can be (none for a move). */
+export const categoriesOf = (kind: EntryKind): Category[] => (kind === 'item' ? ['gear', 'small'] : kind === 'arcanum' ? ['minor', 'major'] : [])
+
+/** Its category: an item is gear unless it is small, an arcanum minor unless it is major. */
+export function categoryOf(entry: Entry): Category | undefined {
+  if (entry.kind === 'item') return entry.tags.includes('small-item') || entry.blocks.some((b) => b.type === 'item' && b.small) ? 'small' : 'gear'
+  if (entry.kind === 'arcanum') return entry.tags.includes('major-arcanum') ? 'major' : 'minor'
+  return undefined
+}
+
+/** The entry in another category; a small item has no load (its item block says small). */
+export function withCategory(entry: Entry, category: Category): Entry {
+  const tags = [...entry.tags.filter((tag) => !allCategoryTags.has(tag)), categoryTags[category]]
+  if (entry.kind !== 'item') return { ...entry, tags }
+  let first = true
+  const blocks = entry.blocks.map((block) => {
+    if (block.type !== 'item' || !first) return block
+    first = false
+    if (category === 'small') return { ...block, small: true, load: 0 }
+    const { small: _small, ...rest } = block
+    return { ...rest, load: rest.load || 1 }
+  })
+  return { ...entry, tags, blocks }
 }

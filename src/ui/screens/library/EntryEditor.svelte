@@ -8,7 +8,7 @@
 -->
 <script lang="ts">
   import { untrack } from 'svelte'
-  import { allStats, hasTranslation, moveBlock, newBlocks, type NewBlock } from '../../../core/libraryEntries'
+  import { allStats, categoriesOf, categoryOf, freeBlockId, hasTranslation, moveBlock, newBlocks, usesTrack, withCategory, type Category, type NewBlock } from '../../../core/libraryEntries'
   import type { Block, Entry, LocalizedText, StatKey, TextStyle } from '../../../core/model'
   import { getEntry } from '../../../content/library'
   import { t } from '../../../texts/texts'
@@ -19,13 +19,13 @@
   import { go } from '../../router.svelte'
   import TopBar from '../TopBar.svelte'
   import TextField from './TextField.svelte'
+  import ItemBlockEditor from './ItemBlockEditor.svelte'
 
   let { entryId }: { entryId: string } = $props()
   const original = untrack(() => getEntry(entryId))
   const editable = original?.source.type === 'custom'
   let draft: Entry | undefined = $state(editable && original ? structuredClone($state.snapshot(original) as Entry) : undefined)
   let translating = $state(original ? hasTranslation(original) : false)
-  let tagsText = $state(original?.tags.join(', ') ?? '')
 
   provideSheet({ values: {}, readonly: true, set: () => {}, entry: getEntry })
 
@@ -42,9 +42,20 @@
     for (const block of draft.blocks) if (block.type === 'text' && block.style === 'heading' && block.hidden && block.text.en === old) block.text = name
     draft.name = name
   }
-  function setTags(text: string) {
-    tagsText = text
-    if (draft) draft.tags = text.split(',').map((tag) => tag.trim()).filter(Boolean)
+  // Gear or small item, minor or major arcanum: picked, not typed as tags (decided 2026-12-06, the user).
+  const categories = $derived(draft ? categoriesOf(draft.kind) : [])
+  function setCategory(category: Category) {
+    if (draft) Object.assign(draft, withCategory($state.snapshot(draft) as Entry, category))
+  }
+  /** Uses picked for an item: its ○ to tick go right under it (changed, or taken away with none). */
+  function setUses(index: number, uses: string) {
+    if (!draft) return
+    const next = draft.blocks[index + 1]
+    const own = next?.type === 'track' && /^uses/.test(next.id) ? next : undefined
+    const track = usesTrack(own?.id ?? freeBlockId(draft, 'uses'), uses)
+    if (own && track) draft.blocks[index + 1] = { ...track, ...(own.hidden ? { hidden: true } : {}) }
+    else if (own) draft.blocks.splice(index + 1, 1)
+    else if (track) draft.blocks.splice(index + 1, 0, track)
   }
   function setHidden(block: Block, hidden: boolean) {
     if (hidden) block.hidden = true
@@ -79,11 +90,16 @@
   {:else}
     <section class="head">
       <TextField label={t('library.field.name')} text={draft.name} {translating} onchange={rename} />
-      <div class="field">
-        <span class="lab">{t('library.field.tags')}</span>
-        <input type="text" value={tagsText} oninput={(event) => setTags(event.currentTarget.value)} />
-        <span class="hint">{t('library.field.tagsHint')}</span>
-      </div>
+      {#if categories.length}
+        <div class="field">
+          <span class="lab">{t('library.field.category')}</span>
+          <div class="chips">
+            {#each categories as category (category)}
+              <button type="button" class="chip" class:on={categoryOf(draft) === category} aria-pressed={categoryOf(draft) === category} onclick={() => setCategory(category)}>{t(`library.category.${category}`)}</button>
+            {/each}
+          </div>
+        </div>
+      {/if}
       <label class="check"><input type="checkbox" bind:checked={translating} /> {t('library.translate')}</label>
     </section>
 
@@ -124,14 +140,7 @@
               <label class="check"><input type="checkbox" checked={block.shape === 'circle'} onchange={(event) => (event.currentTarget.checked ? (block.shape = 'circle') : delete block.shape)} /> {t('library.field.circles')}</label>
             </div>
           {:else if block.type === 'item'}
-            <div class="fields">
-              <label class="field narrow">
-                <span class="lab">{t('library.field.load')}</span>
-                <input type="number" min="0" max="5" value={block.load} disabled={block.small} onchange={(event) => (block.load = numberOf(event.currentTarget.value, 0))} />
-              </label>
-              <label class="check"><input type="checkbox" checked={!!block.small} onchange={(event) => (event.currentTarget.checked ? (block.small = true) : delete block.small)} /> {t('library.field.small')}</label>
-              <TextField label={t('library.field.details')} text={block.details} {translating} onchange={(text) => (block.details = text)} />
-            </div>
+            {#key translating}<ItemBlockEditor {block} {translating} onuses={(uses) => setUses(index, uses)} />{/key}
           {:else if block.type === 'roll'}
             <div class="stats">
               <span class="lab">{t('library.field.stats')}</span>
@@ -199,6 +208,27 @@
     gap: 2px;
     min-width: 0;
   }
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1);
+  }
+  .chip {
+    font: inherit;
+    font-size: var(--font-size-small);
+    min-height: 2rem;
+    padding: 2px var(--space-3);
+    border: 1px solid var(--color-line);
+    border-radius: 1rem;
+    background: var(--color-card);
+    color: var(--color-ink);
+    cursor: pointer;
+  }
+  .chip.on {
+    background: var(--color-accent);
+    border-color: var(--color-accent);
+    color: var(--color-on-accent);
+  }
   .narrow {
     flex: 0 0 auto;
   }
@@ -213,7 +243,6 @@
     font-size: var(--font-size-small);
     color: var(--color-muted);
   }
-  input[type='text'],
   input[type='number'],
   select {
     font: inherit;

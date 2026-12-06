@@ -2,7 +2,12 @@
 import { describe, expect, it } from 'vitest'
 import type { Entry } from '../../src/core/model'
 import {
+  categoryOf,
   copyEntry,
+  itemDetails,
+  itemParts,
+  usesTrack,
+  withCategory,
   customEntriesUsed,
   hasTranslation,
   LibraryFileError,
@@ -140,5 +145,48 @@ describe('library files', () => {
     const read = readCharacterFile(makeCharacterFile([character], [], used))
     expect(read.library).toEqual([arcanum])
     expect(readCharacterFile(makeCharacterFile([character])).library).toEqual([])
+  })
+})
+
+describe("an item's tags as chips", () => {
+  it("takes a book item's printed tags apart", () => {
+    expect(itemParts({ en: "iron (<i>close</i>, +1 damage)", de: "Eisen (<i>nah</i>, +1 Schaden)" })).toEqual({ before: { en: "iron", de: "Eisen" }, tags: ["close", "+1 damage"], uses: "", ownDe: [] })
+    expect(itemParts({ en: "~25 ft", de: "~8 m" })).toEqual({ before: { en: "~25 ft", de: "~8 m" }, tags: [], uses: "", ownDe: [] })
+    expect(itemParts({ en: "(<i>near</i>, <i>x</i> piercing, ○ low ammo, ○ all out)", de: "(<i>kurz</i>, <i>x</i> durchdringend, ○ Munition knapp, ○ aufgebraucht)" })).toEqual({ tags: ["near", "x piercing"], uses: "ammo", ownDe: [] })
+    expect(itemParts({ en: "(lasts ~1 hour; <i>reach</i>)", de: "(hält ~1 Stunde; <i>Reichweite</i>)" }).ownDe).toEqual(["hält ~1 Stunde"])
+  })
+  it("prints them again in both languages", () => {
+    expect(itemDetails({ before: { en: "iron", de: "Eisen" }, tags: ["close", "+1 damage"], uses: "", ownDe: [] }, true)).toEqual({ en: "iron (<i>close</i>, +1 damage)", de: "Eisen (<i>nah</i>, +1 Schaden)" })
+    expect(itemDetails({ tags: ["warm"], uses: "3", ownDe: ["warm"] }, false)).toEqual({ en: "(warm, ○○○ uses)", de: "(warm, ○○○ Anwendungen)" })
+    expect(itemDetails({ tags: ["lasts ~1 hour"], uses: "", ownDe: ["hält ~1 Stunde"] }, true)).toEqual({ en: "(lasts ~1 hour)", de: "(hält ~1 Stunde)" })
+    expect(itemDetails({ tags: [], uses: "", ownDe: [] }, false)).toBeUndefined()
+  })
+  it("uses become the ○ to tick", () => {
+    expect(usesTrack("uses", "ammo")).toMatchObject({ maximum: 2, label: { en: "Ammo" } })
+    expect(usesTrack("uses", "prosperity")).toMatchObject({ maximum: 6, prosperityUses: { base: 4 } })
+    expect(usesTrack("uses", "")).toBeUndefined()
+  })
+})
+
+describe("category", () => {
+  it("is picked instead of typed", () => {
+    const item = newFromTemplate("item", "Lamp", words)
+    expect(categoryOf(item)).toBe("gear")
+    const small = withCategory(item, "small")
+    expect(small.tags).toEqual(["small-item"])
+    expect(small.blocks[0]).toMatchObject({ small: true, load: 0 })
+    const back = withCategory(small, "gear")
+    expect(back.tags).toEqual(["inventory-item"])
+    expect(back.blocks[0]).toEqual(expect.not.objectContaining({ small: true }))
+    expect(back.blocks[0]).toMatchObject({ load: 1 })
+    const arcanum = newFromTemplate("minor-arcanum", "Eye", words)
+    expect(categoryOf(withCategory(arcanum, "major"))).toBe("major")
+    expect(withCategory(arcanum, "major").tags).toEqual(["major-arcanum"])
+    expect(categoryOf(newFromTemplate("move", "Leap", words))).toBeUndefined()
+  })
+  it("a copy of the books' gear leaves out where it is printed", () => {
+    const sword: Entry = { id: "item/book-gear-sword", kind: "item", source: { type: "book", book: "I", page: 113 }, name: { en: "Sword" }, tags: ["special-possession"], links: [], blocks: [{ id: "item", type: "item", load: 1 }, { id: "book-gear-from", type: "text", style: "hint", text: { en: "From: The Heavy" } }] }
+    expect(copyEntry(sword).blocks.map((b) => b.id)).toEqual(["item"])
+    expect(withCategory(copyEntry(sword), "gear").tags).toEqual(["inventory-item"])
   })
 })
