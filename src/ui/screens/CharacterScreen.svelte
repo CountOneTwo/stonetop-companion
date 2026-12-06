@@ -1,16 +1,25 @@
 <!--
-  A character (INTERFACE.md A2). Step 2.2: the playbook in book form, fully clickable,
-  saved on every change. The tabs come in step 2.2b.
+  A character (INTERFACE.md A2): six parts. On a phone, one at a time with tabs along the bottom;
+  the tab open last time opens again. On a PC or tablet, toggle buttons in the top bar pick which
+  parts sit side by side as columns, each scrolling on its own (remembered on this device).
 -->
 <script lang="ts">
   import { onMount } from 'svelte'
+  import { setLastTab } from '../../core/characters'
+  import type { CharacterTab } from '../../core/model'
   import { getEntry } from '../../content/library'
   import { loadCharacter } from '../../storage/characterStore'
   import { t } from '../../texts/texts'
-  import EntryBook from '../blocks/EntryBook.svelte'
   import { provideSheet } from '../blocks/sheetContext'
   import { CharacterSession } from '../characterSession.svelte'
   import { database } from '../database'
+  import { loadPref, savePref } from '../devicePrefs'
+  import GearTab from './character/GearTab.svelte'
+  import InsertsTab from './character/InsertsTab.svelte'
+  import MovesTab from './character/MovesTab.svelte'
+  import PlaybookTab from './character/PlaybookTab.svelte'
+  import SheetTab from './character/SheetTab.svelte'
+  import StoryTab from './character/StoryTab.svelte'
   import TopBar from './TopBar.svelte'
 
   let { characterId }: { characterId: string } = $props()
@@ -35,30 +44,183 @@
     else missing = true
   })
 
-  const playbook = $derived(session ? getEntry(session.character.playbookId) : undefined)
+  const tabs: { id: CharacterTab; icon: string }[] = [
+    { id: 'playbook', icon: '📖' },
+    { id: 'sheet', icon: '♥' },
+    { id: 'moves', icon: '⚔' },
+    { id: 'gear', icon: '🎒' },
+    { id: 'inserts', icon: '🗂' },
+    { id: 'story', icon: '✎' },
+  ]
+
+  // Phone or PC: wide screens get columns.
+  const wideQuery = window.matchMedia('(min-width: 768px)')
+  let wide = $state(wideQuery.matches)
+  onMount(() => {
+    const update = () => (wide = wideQuery.matches)
+    wideQuery.addEventListener('change', update)
+    return () => wideQuery.removeEventListener('change', update)
+  })
+
+  let columns: CharacterTab[] = $state(loadPref<CharacterTab[]>('columns', ['sheet', 'moves', 'gear']))
+  function toggleColumn(tab: CharacterTab) {
+    const next = columns.includes(tab) ? columns.filter((c) => c !== tab) : tabs.map((x) => x.id).filter((id) => id === tab || columns.includes(id))
+    if (next.length === 0) return
+    columns = next
+    savePref('columns', columns)
+  }
+  function openTab(tab: CharacterTab) {
+    if (session && session.character.lastTab !== tab) session.apply(setLastTab(session.character, tab))
+    window.scrollTo(0, 0)
+  }
+
+  let playbookSubTab = $state('')
+  /** "Open in book form" on the Inserts tab: the insert's sub-tab of the Playbook tab. */
+  function openInsert(insertId: string) {
+    playbookSubTab = insertId
+    if (wide) {
+      if (!columns.includes('playbook')) toggleColumn('playbook')
+    } else openTab('playbook')
+  }
+
+  const shown: CharacterTab[] = $derived(wide ? columns : session ? [session.character.lastTab] : [])
 </script>
 
-<TopBar title={session?.character.name ?? ''} back />
-<main class="page">
+<div class="screen" class:wide>
+  <TopBar title={session?.character.name ?? ''} back>
+    {#if wide && session}
+      <nav class="toggles" aria-label={t('tabs.columns')}>
+        {#each tabs as tab (tab.id)}
+          <button type="button" class:active={columns.includes(tab.id)} aria-pressed={columns.includes(tab.id)} onclick={() => toggleColumn(tab.id)}>{t(`tabs.${tab.id}`)}</button>
+        {/each}
+      </nav>
+    {/if}
+  </TopBar>
+
   {#if missing}
-    <p>{t('common.notFound')}</p>
-  {:else if session && playbook}
-    {#if session.saveError}<p class="error">{t('character.saveError')} {session.saveError}</p>{/if}
-    <EntryBook entry={playbook} spread />
-    {#each session.character.insertIds as insertId (insertId)}
-      {@const insert = getEntry(insertId)}
-      {#if insert}<EntryBook entry={insert} />{/if}
-    {/each}
+    <p class="message">{t('common.notFound')}</p>
+  {:else if session}
+    {#if session.saveError}<p class="message error">{t('character.saveError')} {session.saveError}</p>{/if}
+    <div class="columns" style:grid-template-columns={wide ? shown.map((tab) => (tab === 'playbook' ? 'minmax(0, 2fr)' : 'minmax(0, 1fr)')).join(' ') : undefined}>
+      {#each shown as tab (tab)}
+        <section class="column" class:playbook={tab === 'playbook'} aria-label={t(`tabs.${tab}`)}>
+          {#if tab === 'playbook'}
+            <PlaybookTab character={session.character} bind:subTab={playbookSubTab} spread={!wide || shown.length === 1} />
+          {:else if tab === 'sheet'}
+            <SheetTab character={session.character} />
+          {:else if tab === 'moves'}
+            <MovesTab character={session.character} />
+          {:else if tab === 'gear'}
+            <GearTab character={session.character} />
+          {:else if tab === 'inserts'}
+            <InsertsTab {session} onopen={openInsert} />
+          {:else}
+            <StoryTab character={session.character} />
+          {/if}
+        </section>
+      {/each}
+    </div>
+
+    {#if !wide}
+      <nav class="bottom-tabs" aria-label={t('tabs.label')}>
+        {#each tabs as tab (tab.id)}
+          <button type="button" class:active={session.character.lastTab === tab.id} aria-current={session.character.lastTab === tab.id ? 'page' : undefined} onclick={() => openTab(tab.id)}>
+            <span class="icon" aria-hidden="true">{tab.icon}</span>
+            <span class="tab-label">{t(`tabs.${tab.id}`)}</span>
+          </button>
+        {/each}
+      </nav>
+    {/if}
   {/if}
-</main>
+</div>
 
 <style>
-  .page {
-    max-width: 72rem;
-    margin: 0 auto;
-    padding: var(--space-3) var(--space-4) var(--space-6);
+  .screen {
+    min-height: 100dvh;
+  }
+  .wide {
+    height: 100dvh;
+    display: flex;
+    flex-direction: column;
+  }
+  .message {
+    padding: var(--space-4);
   }
   .error {
     color: var(--color-bad);
+  }
+  .column {
+    padding: var(--space-3) var(--space-4) calc(4.5rem + env(safe-area-inset-bottom));
+  }
+  .wide .columns {
+    flex: 1;
+    min-height: 0;
+    display: grid;
+  }
+  .wide .column {
+    overflow-y: auto;
+    padding-bottom: var(--space-6);
+    border-right: 1px solid var(--color-line);
+  }
+  .wide .column:last-child {
+    border-right: none;
+  }
+  .toggles {
+    display: flex;
+    gap: 2px;
+  }
+  .toggles button {
+    font: inherit;
+    font-size: var(--font-size-small);
+    padding: var(--space-1) var(--space-2);
+    border: 1px solid var(--color-line);
+    background: var(--color-paper);
+    color: var(--color-muted);
+    border-radius: var(--radius-small);
+    cursor: pointer;
+  }
+  .toggles button.active {
+    background: var(--color-accent);
+    border-color: var(--color-accent);
+    color: var(--color-card);
+  }
+  .bottom-tabs {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 10;
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    background: var(--color-card);
+    border-top: 1px solid var(--color-line);
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .bottom-tabs button {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1px;
+    padding: var(--space-1) 0 var(--space-2);
+    border: none;
+    background: none;
+    color: var(--color-muted);
+    font: inherit;
+    cursor: pointer;
+    min-width: 0;
+  }
+  .bottom-tabs button.active {
+    color: var(--color-accent);
+    box-shadow: inset 0 3px 0 var(--color-accent);
+  }
+  .icon {
+    font-size: 1.2rem;
+    line-height: 1.4;
+  }
+  .tab-label {
+    font-size: 0.65rem;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 </style>

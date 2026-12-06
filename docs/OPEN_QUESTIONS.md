@@ -18,3 +18,6 @@
 
 9. **A campaign you run**: the role is stored and shown, but a campaign you run looks the same as one you play in until the GM side (phase 6). *Default: as is.*
 10. **New character without the guided flow**: until step 4.2, "New character" asks only for a name and playbook and opens the empty sheet. *Default: as is.*
+11. **Inventory on every character**: the Inventory insert isn't attached by hand; every character has it, shown on the Gear tab (and it isn't offered under "+ Add insert"). *Default as listed.*
+12. **Moves tab start**: a new character shows its playbook's and inserts' moves plus the basic moves; special, expedition, homefront and follower moves start hidden (one tap shows them). *Default as listed.* Show all at first?
+13. **Tab icons**: the phone tabs use simple symbols (📖 ♥ ⚔ 🎒 🗂 ✎) until the visual design pass. *Default as listed.*

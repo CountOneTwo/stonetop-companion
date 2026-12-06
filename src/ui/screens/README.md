@@ -6,3 +6,4 @@ Which screen is open is kept in the address after `#` (`../router.svelte.ts`), s
 - `CharacterScreen.svelte`: a character (`#/character/<id>`); it changes and saves the character through `../characterSession.svelte.ts`.
 - `PlaybookScreen.svelte`: a playbook to look at, read-only (`#/playbook/<id>`).
 - `TopBar.svelte`: the bar at the top of every screen.
+- `character/`: the six parts of a character (Playbook, Sheet, Moves, Gear, Inserts, Story), shown as phone tabs or PC columns by `CharacterScreen.svelte`. `moveCategories.ts` lists the Moves tab's categories.
