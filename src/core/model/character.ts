@@ -34,6 +34,11 @@ export type Character = {
   inventory: InventoryItem[]
   /** The tab that was open last time (INTERFACE.md A2). */
   lastTab: CharacterTab
+  /**
+   * While the character is being created step by step (CHARACTER_SHEET.md 3, step 4.2): the step it
+   * is at, from 0. Not set once creation is finished, or for a character made without the guide.
+   */
+  creationStep?: number
   createdAt: string
   updatedAt: string
 }

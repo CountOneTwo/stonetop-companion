@@ -18,7 +18,7 @@
 - **Export / import** a character as a file (for the GM, for backups, for moving to another device).
 
 ## 3. Character creation
-- **Guided step-by-step flow** (decided 2026-12-05): pick a playbook, then walk through its creation steps one screen at a time.
+- **Guided step-by-step flow** (decided 2026-12-05): pick a playbook, then walk through its creation steps one screen at a time. **Built 2026-12-06 (step 4.2)**: the steps are the playbook's headings; Back/Next, Pick for me, saved as you go, Leave the guide (`OPEN_QUESTIONS.md` 61–62).
 - *(proposed)* The steps follow the playbook's own numbered creation steps from the book, so they come from the content files, not from code (FEATURES N4).
 - *(proposed)* Back/forward between steps; a half-finished character is saved and can be continued later.
 - *(proposed)* After creation, the normal sheet is fully editable, so nothing chosen in the flow is locked.

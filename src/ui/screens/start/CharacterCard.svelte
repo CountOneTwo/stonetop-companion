@@ -17,7 +17,7 @@
 
 <div class="card">
   <button type="button" class="open" onclick={() => go({ screen: 'character', characterId: character.id })}>
-    <span class="name">{character.name}</span>
+    <span class="name">{character.name || t('character.unnamed')}</span>
     <span class="playbook">{playbook ? textIn(playbook.name, bookLanguage()) : character.playbookId}</span>
     <span class="numbers">
       {t('character.level')} {numbers.level}

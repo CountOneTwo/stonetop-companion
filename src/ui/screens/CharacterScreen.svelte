@@ -3,6 +3,7 @@
   the tab open last time opens again. On a PC or tablet, toggle buttons in the top bar pick which
   parts sit side by side as columns (remembered on this device). The columns scroll together as one
   page, with the top bar staying in place (decided 2026-12-06: no column scrolls on its own).
+  While the character is being created step by step (step 4.2), the creation flow shows instead.
 -->
 <script lang="ts">
   import { onMount } from 'svelte'
@@ -24,6 +25,7 @@
   import SheetTab from './character/SheetTab.svelte'
   import StoryTab from './character/StoryTab.svelte'
   import TopBar from './TopBar.svelte'
+  import CreationFlow from './character/CreationFlow.svelte'
 
   let { characterId }: { characterId: string } = $props()
   let session: CharacterSession | undefined = $state()
@@ -87,8 +89,8 @@
 </script>
 
 <div class="screen" class:wide>
-  <TopBar title={session?.character.name ?? ''} back>
-    {#if wide && session}
+  <TopBar title={session ? session.character.name || t('character.unnamed') : ''} back>
+    {#if wide && session && session.character.creationStep === undefined}
       <nav class="toggles" aria-label={t('tabs.columns')}>
         {#each tabs as tab (tab.id)}
           <button type="button" class:active={columns.includes(tab.id)} aria-pressed={columns.includes(tab.id)} onclick={() => toggleColumn(tab.id)}>{t(`tabs.${tab.id}`)}</button>
@@ -99,6 +101,9 @@
 
   {#if missing}
     <p class="message">{t('common.notFound')}</p>
+  {:else if session && session.character.creationStep !== undefined}
+    {#if session.saveError}<p class="message error">{t('character.saveError')} {session.saveError}</p>{/if}
+    <div class="creation"><CreationFlow {session} /></div>
   {:else if session}
     {#if session.saveError}<p class="message error">{t('character.saveError')} {session.saveError}</p>{/if}
     <div class="columns" style:grid-template-columns={wide ? shown.map((tab) => (tab === 'playbook' ? 'minmax(0, 2fr)' : 'minmax(0, 1fr)')).join(' ') : undefined}>
@@ -217,5 +222,8 @@
     max-width: 100%;
     overflow: hidden;
     text-overflow: ellipsis;
+  }
+  .creation {
+    padding: var(--space-3) var(--space-4);
   }
 </style>

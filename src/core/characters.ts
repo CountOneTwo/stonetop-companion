@@ -33,10 +33,13 @@ export function nameFieldReference(character: Pick<Character, 'playbookId'>): st
   return `${character.playbookId}#name`
 }
 
-/** Creates a new character and writes its name into the playbook's name field too. */
-export function newCharacter(campaignId: string, name: string, playbookId: string): Character {
+/**
+ * Creates a new character and writes its name into the playbook's name field too. `guided`: it starts
+ * at the first step of the step-by-step creation (step 4.2); the name may then still be empty.
+ */
+export function newCharacter(campaignId: string, name: string, playbookId: string, guided = false): Character {
   const character = createCharacter(campaignId, name, playbookId)
-  return { ...character, values: { [nameFieldReference(character)]: name } }
+  return { ...character, values: name ? { [nameFieldReference(character)]: name } : {}, ...(guided ? { creationStep: 0 } : {}) }
 }
 
 /**
@@ -145,6 +148,12 @@ export function updateInventoryItem(
   const after = { ...before, ...update }
   const inventory = character.inventory.map((item) => (item.id === itemId ? after : item))
   return recordChange(character, { ...character, inventory }, 'update-item', itemId, before, after)
+}
+
+/** Moves the step-by-step creation to a step; undefined finishes it (the full sheet from then on). */
+export function setCreationStep(character: Character, step: number | undefined): CharacterChange {
+  const { creationStep: _, ...rest } = character
+  return recordChange(character, step === undefined ? rest : { ...rest, creationStep: step }, 'set-creation-step', 'creationStep', character.creationStep, step)
 }
 
 /** Remembers which tab was open last (INTERFACE.md A2). */

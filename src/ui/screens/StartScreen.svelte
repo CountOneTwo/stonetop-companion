@@ -61,6 +61,8 @@
   let characterCampaignId = $state('')
   let characterName = $state('')
   let characterPlaybookId = $state(playbooks[0]?.id ?? '')
+  /** Step-by-step creation (step 4.2); on by default. */
+  let characterGuided = $state(true)
 
   function openCharacterDialog(campaignId: string) {
     characterCampaignId = campaignId
@@ -68,7 +70,7 @@
     characterDialogOpen = true
   }
   async function createCharacterFromDialog() {
-    const character = newCharacter(characterCampaignId, characterName.trim(), characterPlaybookId)
+    const character = newCharacter(characterCampaignId, characterName.trim(), characterPlaybookId, characterGuided)
     await saveCharacter(database, character)
     askToKeepData()
     go({ screen: 'character', characterId: character.id })
@@ -199,15 +201,16 @@
   </label>
 </Dialog>
 
-<Dialog title={t('character.new')} bind:open={characterDialogOpen} confirmLabel={t('common.create')} confirmDisabled={!characterName.trim()} onconfirm={createCharacterFromDialog}>
-  <label>{t('character.name')}<input type="text" bind:value={characterName} /></label>
+<Dialog title={t('character.new')} bind:open={characterDialogOpen} confirmLabel={t('common.create')} confirmDisabled={!characterGuided && !characterName.trim()} onconfirm={createCharacterFromDialog}>
+  <label>{t('character.name')}<input type="text" bind:value={characterName} placeholder={characterGuided ? t('character.nameLater') : ''} /></label>
   <label>
     {t('character.playbook')}
     <select bind:value={characterPlaybookId}>
       {#each playbooks as playbook (playbook.id)}<option value={playbook.id}>{textIn(playbook.name, bookLanguage())}</option>{/each}
     </select>
   </label>
-  <p class="hint">{t('character.newHint')}</p>
+  <label class="guided"><input type="checkbox" bind:checked={characterGuided} /> {t('character.guided')}</label>
+  <p class="hint">{characterGuided ? t('character.guidedHint') : t('character.newHint')}</p>
 </Dialog>
 
 <style>
@@ -349,5 +352,11 @@
   }
   .attribution a {
     color: inherit;
+  }
+  .guided {
+    flex-direction: row !important;
+    align-items: center;
+    font-weight: normal !important;
+    gap: var(--space-2) !important;
   }
 </style>
