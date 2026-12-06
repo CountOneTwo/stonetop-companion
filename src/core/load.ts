@@ -3,7 +3,7 @@
 // Counted: a picked option with ◇ load anywhere in the playbook or an insert (special possessions,
 // weapons of war, a Seeker's arcanum, the Inventory's write-in lines), each ◇ marked on an Inventory
 // item, and the Undefined ◇. An option under another counts when the player ticked it (see `walk`).
-import type { Block, BlockValue, ChoiceOption, Entry, LocalizedText } from './model'
+import type { Block, BlockValue, ChoiceOption, Entry, LocalizedText, TrackBlock } from './model'
 import { blankTextReference, pickedOptions, timesTicked, trackValue, valueReference } from './sheet'
 
 export type Carried = {
@@ -19,6 +19,8 @@ export type Carried = {
   weapon: boolean
   /** A small item (fits in a pocket): no load. */
   small?: boolean
+  /** Its uses, ammo or hours (○), to tick off where it is listed (decided 2026-12-06). */
+  tracks?: { entryId: string; block: TrackBlock }[]
 }
 
 const weaponTag = /\b(hand|close|reach|near|far|thrown)\b/i
@@ -30,9 +32,20 @@ export function isWeapon(...texts: (string | undefined)[]): boolean {
   return [...plain.matchAll(/\(([^)]*)\)/g)].some((m) => weaponTag.test(m[1]) && !lightTag.test(m[1]))
 }
 
+/** Tags without the ○ printed in them, for things whose ○ are drawn as a row to tick: "(4+Prosperity uses)". */
+export function withoutCircles(text: LocalizedText): LocalizedText {
+  const strip = (line: string) => line.replace(/○+\s?/g, '').replace(/\(\s+/g, '(').replace(/\s+\)/g, ')').replace(/,\s*,/g, ',')
+  return { en: strip(text.en), ...(text.de ? { de: strip(text.de) } : {}) }
+}
+
 function optionDetails(option: ChoiceOption): LocalizedText | undefined {
   const first = option.details?.[0]
   return first?.type === 'text' ? first.text : undefined
+}
+
+function tracksOf(entryId: string, blocks: Block[] | undefined): Pick<Carried, 'tracks'> {
+  const tracks = (blocks ?? []).filter((b): b is TrackBlock => b.type === 'track').map((block) => ({ entryId, block }))
+  return tracks.length ? { tracks } : {}
 }
 
 /**
@@ -62,6 +75,7 @@ function walk(entry: Entry, blocks: Block[], values: Record<string, BlockValue>,
             load: option.load,
             details,
             weapon: isWeapon(option.label.en, details?.en),
+            ...tracksOf(entry.id, option.details),
           })
         }
         if (option.details) walk(entry, option.details, values, entryOf, out, ticked)
@@ -79,7 +93,7 @@ function walk(entry: Entry, blocks: Block[], values: Record<string, BlockValue>,
         if (!item || box?.type !== 'item') continue
         const marked = timesTicked(values[valueReference(item.id, box.id)])
         if (marked > 0) {
-          out.push({ key: item.id, name: item.name, load: box.small ? 0 : Math.min(marked, box.load), details: box.details, weapon: isWeapon(item.name.en, box.details?.en), small: box.small })
+          out.push({ key: item.id, name: item.name, load: box.small ? 0 : Math.min(marked, box.load), details: box.details, weapon: isWeapon(item.name.en, box.details?.en), small: box.small, ...tracksOf(item.id, item.blocks) })
         }
       }
     }

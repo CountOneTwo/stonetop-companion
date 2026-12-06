@@ -18,6 +18,37 @@ export type InventoryResult = { entries: Entry[]; flags: Flag[] }
 
 const insertId = 'insert/inventory'
 
+/**
+ * The book prints the items in groups by kind, with space between and no headings (Book I p. 142);
+ * the headings are ours (decided 2026-12-06), keyed by the first item of each group. Within a group
+ * the book goes A–Z only sometimes (Torch, Oil lamp, Extra oil, Firewood).
+ */
+type Group = [firstEntryId: string, en: string, de: string]
+const itemGroups: Group[] = [
+  ['item/supplies', 'Supplies', 'Vorräte'],
+  ['item/mess-kit', 'Food & sleep', 'Essen & Schlafen'],
+  ['item/blanket', 'Clothes & travel', 'Kleidung & Reisebedarf'],
+  ['item/torch', 'Light & fire', 'Licht & Feuer'],
+  ['item/hatchet', 'Tools & weapons: hand', 'Werkzeug & Waffen: Hand'],
+  ['item/mattock', 'Tools & weapons: close', 'Werkzeug & Waffen: nah'],
+  ['item/spear', 'Spears', 'Speere'],
+  ['item/bow-and-iron-arrows', 'Ranged', 'Fernkampf'],
+  ['item/shield', 'Armor & warmth', 'Rüstung & Wärme'],
+]
+const smallItemGroups: Group[] = [
+  ['item/knife-or-dagger', 'Weapons', 'Waffen'],
+  ['item/rushlight', 'Light & fire', 'Licht & Feuer'],
+  ['item/needle-and-thread', 'Handy things', 'Nützliches'],
+  ['item/awl', 'Odds & ends', 'Kleinkram'],
+]
+
+function groupsFor(groups: Group[], list: Entry[], flags: FlagList) {
+  for (const [id] of groups) {
+    if (!list.some((e) => e.id === id)) flags.add(`Item group starts at "${id}", which is not in the list.`, undefined, insertId)
+  }
+  return groups.map(([firstEntryId, en, de]) => ({ label: { en, de }, firstEntryId }))
+}
+
 /** One item from "◇ <b>Name</b> rest". */
 function item(lineHtml: string, small: boolean, page: number | undefined): Entry | undefined {
   // "<b>Knife</b> or <b>dagger</b>, iron": both words are the name.
@@ -126,7 +157,7 @@ export function convertInventory(text: string, file: string): InventoryResult {
     const at = blocks.findIndex((b) => b.id === headingId)
     blocks.splice(at < 0 ? blocks.length : at, 0, block)
   }
-  before('heading/possessions-items-loot', { id: 'items', type: 'entry-list', label: english('Items'), entryIds: items.map((e) => e.id) })
+  before('heading/possessions-items-loot', { id: 'items', type: 'entry-list', label: english('Items'), entryIds: items.map((e) => e.id), groups: groupsFor(itemGroups, items, flags) })
   // Lines to write your own items on, with their load printed in front (◇ or ◇◇).
   const blank = (n: number, load: number) => ({ id: `line-${n + 1}`, label: english('___'), blank: true, ...(load ? { load } : {}) })
   const possessions = inventoryBlankLines.possessions
@@ -140,7 +171,7 @@ export function convertInventory(text: string, file: string): InventoryResult {
     options: possessions.map((load, n) => blank(n, load)),
     addsToInventory: true,
   })
-  before('heading/prosperity', { id: 'small-items', type: 'entry-list', label: english('Small items'), entryIds: smallItems.map((e) => e.id) })
+  before('heading/prosperity', { id: 'small-items', type: 'entry-list', label: english('Small items'), entryIds: smallItems.map((e) => e.id), groups: groupsFor(smallItemGroups, smallItems, flags) })
   before('heading/prosperity', {
     id: 'other-small-items',
     type: 'choice',

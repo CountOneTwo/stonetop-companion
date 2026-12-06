@@ -200,6 +200,11 @@ export type EntryListBlock = BlockBase & {
   type: 'entry-list'
   label: LocalizedText
   entryIds: string[]
+  /**
+   * Headings within the list, each drawn before the entry named: the Inventory groups its items by
+   * kind with space between, A–Z within a group where it makes sense (decided 2026-12-06).
+   */
+  groups?: { label: LocalizedText; firstEntryId: string }[]
 }
 
 /**

@@ -29,7 +29,7 @@
   <MoveList {entries} {search} dimUntaken={!sheet.readonly} />
   {#if nothingFound}<p class="none">{t('moves.noMatch')}</p>{/if}
 {:else if items}
-  <ItemList {entries} />
+  <ItemList {entries} groups={block.groups} />
 {:else}
   <div class="entry-list">
     {#each entries as entry (entry.id)}

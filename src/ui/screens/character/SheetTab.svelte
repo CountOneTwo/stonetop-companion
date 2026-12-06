@@ -1,23 +1,22 @@
 <!--
   Sheet tab (INTERFACE.md A2): what you look at during play. Stats in pairs with their debilities,
-  HP, armor, level, XP toward the next level, damage die; the weapons the character carries (decided
-  2026-12-06: picked special possessions and marked Inventory items with a range tag); each insert's
+  HP, armor, level, XP toward the next level, damage die; the load card with what the character
+  carries, weapons marked and uses to tick off (decided 2026-12-06, LoadCard); each insert's
   tracked things as a collapsible card below (A2b), only for the followers picked (decided
   2026-12-06: the Initiates of Danu show the HP and Loyalty of the ones marked). Rolling (3.1) and
   hold (3.3) come later.
 -->
 <script lang="ts">
   import { textIn, type Character, type TrackBlock } from '../../../core/model'
-  import { carriedThings } from '../../../core/load'
   import { blocksFor, sheetParts } from '../../../core/sheet'
-  import { getEntry, inventoryInsertId } from '../../../content/library'
+  import { getEntry } from '../../../content/library'
   import { bookLanguage } from '../../../texts/language.svelte'
   import { t } from '../../../texts/texts'
   import BlockView from '../../blocks/BlockView.svelte'
   import BookText from '../../blocks/BookText.svelte'
-  import CarriedList from '../../blocks/CarriedList.svelte'
   import LabelledBlocks from '../../blocks/LabelledBlocks.svelte'
   import { useSheet } from '../../blocks/sheetContext'
+  import LoadCard from './LoadCard.svelte'
   import XpTrack from './XpTrack.svelte'
 
   let { character }: { character: Character } = $props()
@@ -26,8 +25,6 @@
   // XP has its own row of boxes; the other tracks and the stats are drawn as they are.
   const blocks = $derived(playbook ? blocksFor(playbook, 'sheet').filter((b) => !(b.type === 'track' && b.id === 'xp')) : [])
   const inserts = $derived(character.insertIds.map(getEntry).filter((e) => e !== undefined))
-  const inventory = getEntry(inventoryInsertId)
-  const weapons = $derived(carriedThings([playbook, ...inserts, inventory].filter((e) => e !== undefined), sheet.values, getEntry).filter((thing) => thing.weapon))
 </script>
 
 {#if playbook}
@@ -41,10 +38,7 @@
   {/each}
   {#if !blocks.some((b) => b.id === 'level')}<XpTrack {playbook} />{/if}
 
-  <section class="weapons">
-    <h4>{t('sheet.weapons')}</h4>
-    {#if weapons.length}<CarriedList things={weapons} />{:else}<p class="muted">{t('sheet.noWeapons')}</p>{/if}
-  </section>
+  <LoadCard {character} />
 {/if}
 
 {#each inserts as insert (insert.id)}
@@ -75,10 +69,6 @@
     font-weight: 700;
   }
   .playbook {
-    color: var(--color-accent);
-  }
-  .weapons h4 {
-    margin: var(--space-3) 0 0;
     color: var(--color-accent);
   }
   .muted {

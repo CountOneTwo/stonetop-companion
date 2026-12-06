@@ -127,6 +127,71 @@
             "item/shield",
             "item/thick-hides",
             "item/cloak"
+          ],
+          "groups": [
+            {
+              "label": {
+                "en": "Supplies",
+                "de": "Vorräte"
+              },
+              "firstEntryId": "item/supplies"
+            },
+            {
+              "label": {
+                "en": "Food & sleep",
+                "de": "Essen & Schlafen"
+              },
+              "firstEntryId": "item/mess-kit"
+            },
+            {
+              "label": {
+                "en": "Clothes & travel",
+                "de": "Kleidung & Reisebedarf"
+              },
+              "firstEntryId": "item/blanket"
+            },
+            {
+              "label": {
+                "en": "Light & fire",
+                "de": "Licht & Feuer"
+              },
+              "firstEntryId": "item/torch"
+            },
+            {
+              "label": {
+                "en": "Tools & weapons: hand",
+                "de": "Werkzeug & Waffen: Hand"
+              },
+              "firstEntryId": "item/hatchet"
+            },
+            {
+              "label": {
+                "en": "Tools & weapons: close",
+                "de": "Werkzeug & Waffen: nah"
+              },
+              "firstEntryId": "item/mattock"
+            },
+            {
+              "label": {
+                "en": "Spears",
+                "de": "Speere"
+              },
+              "firstEntryId": "item/spear"
+            },
+            {
+              "label": {
+                "en": "Ranged",
+                "de": "Fernkampf"
+              },
+              "firstEntryId": "item/bow-and-iron-arrows"
+            },
+            {
+              "label": {
+                "en": "Armor & warmth",
+                "de": "Rüstung & Wärme"
+              },
+              "firstEntryId": "item/shield"
+            }
           ]
         },
         {
@@ -311,6 +376,36 @@
             "item/waterskin",
             "item/whetstone",
             "item/whistle"
+          ],
+          "groups": [
+            {
+              "label": {
+                "en": "Weapons",
+                "de": "Waffen"
+              },
+              "firstEntryId": "item/knife-or-dagger"
+            },
+            {
+              "label": {
+                "en": "Light & fire",
+                "de": "Licht & Feuer"
+              },
+              "firstEntryId": "item/rushlight"
+            },
+            {
+              "label": {
+                "en": "Handy things",
+                "de": "Nützliches"
+              },
+              "firstEntryId": "item/needle-and-thread"
+            },
+            {
+              "label": {
+                "en": "Odds & ends",
+                "de": "Kleinkram"
+              },
+              "firstEntryId": "item/awl"
+            }
           ]
         },
         {

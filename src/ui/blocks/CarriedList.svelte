@@ -1,23 +1,29 @@
 <!--
   A list of things the character carries (core/load.ts): name (or what is written on a write-in
-  line), its ◇ load, and its tags as printed. Used for "What you carry" (Gear) and Weapons (Sheet).
+  line), its ◇ load, its tags as printed, and its uses, ammo or hours as a row of ○ to tick off
+  right here (decided 2026-12-06). Weapons are marked. Used by the load card on the Sheet tab.
 -->
 <script lang="ts">
-  import type { Carried } from '../../core/load'
+  import { withoutCircles, type Carried } from '../../core/load'
   import { t } from '../../texts/texts'
   import BookText from './BookText.svelte'
+  import TrackView from './TrackView.svelte'
 
-  let { things, showLoad = true }: { things: Carried[]; showLoad?: boolean } = $props()
+  let { things }: { things: Carried[] } = $props()
 </script>
 
 <ul class="carried">
   {#each things as thing (thing.key)}
     <li>
-      {#if showLoad && thing.load}<span class="load" title={t('sheet.load')}>{'◇'.repeat(thing.load)}</span>{/if}
+      <span class="load" title={t('sheet.load')}>{'◇'.repeat(thing.load)}</span>
       <span class="name">
         {#if thing.written !== undefined}{thing.written || t('gear.blankLine')}{:else}<BookText text={thing.name} />{/if}
       </span>
-      {#if thing.details}<span class="details"><BookText text={thing.details} /></span>{/if}
+      {#if thing.weapon}<span class="weapon" title={t('sheet.weapon')} aria-label={t('sheet.weapon')}>⚔</span>{/if}
+      {#if thing.details}<span class="details"><BookText text={thing.tracks ? withoutCircles(thing.details) : thing.details} /></span>{/if}
+      {#each thing.tracks ?? [] as track (track.block.id)}
+        <span class="uses"><TrackView block={track.block} entryId={track.entryId} /></span>
+      {/each}
     </li>
   {/each}
 </ul>
@@ -31,7 +37,7 @@
   li {
     display: flex;
     flex-wrap: wrap;
-    align-items: baseline;
+    align-items: center;
     gap: 0 var(--space-2);
     padding: var(--space-1) 0;
     border-bottom: 1px dotted var(--color-line);
@@ -44,8 +50,18 @@
   .name {
     font-weight: 600;
   }
+  .weapon {
+    color: var(--color-accent);
+  }
   .details {
     color: var(--color-muted);
     font-size: var(--font-size-small);
+  }
+  /* The ○ row on the thing's line, labelled by the line itself. */
+  .uses :global(.track) {
+    margin: 0;
+  }
+  .uses :global(.track .label) {
+    display: none;
   }
 </style>

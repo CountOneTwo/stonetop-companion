@@ -1,7 +1,7 @@
 // What a character carries, the load level it comes to, the weapons among it; followers on the Sheet.
 import { describe, expect, it } from 'vitest'
 import type { BlockValue, Entry } from '../../src/core/model'
-import { carriedThings, isWeapon, loadLevel, takeableFromUndefined, totalLoad } from '../../src/core/load'
+import { carriedThings, isWeapon, loadLevel, takeableFromUndefined, totalLoad, withoutCircles } from '../../src/core/load'
 import { blocksFor, sheetParts } from '../../src/core/sheet'
 
 const files = import.meta.glob<{ entries: Entry[] }>('../../src/content/book1/*.json', { eager: true, import: 'default' })
@@ -80,5 +80,33 @@ describe('takeableFromUndefined (Have What You Need)', () => {
   })
   it('offers nothing when a mark is taken away', () => {
     expect(takeableFromUndefined(2, 1, 3)).toBe(0)
+  })
+})
+
+describe('uses on the load card', () => {
+  it('brings an item’s uses along, to tick off where it is listed', () => {
+    const [supplies] = carry('playbook/the-heavy', { 'item/supplies#item': 1 })
+    expect(supplies.tracks?.map((t) => [t.entryId, t.block.label.en, t.block.maximum])).toEqual([['item/supplies', 'Uses', 6]])
+    expect(withoutCircles(supplies.details!).en).toBe('(4+Prosperity uses)')
+  })
+  it('strips the ○ from ammo printed among the tags', () => {
+    expect(withoutCircles({ en: '(<i>near</i>, <i>x</i> piercing, ○ low ammo, ○ all out)' }).en).toBe('(<i>near</i>, <i>x</i> piercing, low ammo, all out)')
+  })
+  it('has nothing to tick for a thing without uses', () => {
+    expect(carry('playbook/the-heavy', { 'item/rope#item': 1 })[0].tracks).toBeUndefined()
+  })
+})
+
+describe('Inventory item groups', () => {
+  const inventory = get('insert/inventory')
+  const list = (id: string) => inventory.blocks.find((b) => b.id === id)
+  it('heads each group the book sets apart, starting at an item in the list', () => {
+    for (const id of ['items', 'small-items']) {
+      const block = list(id)
+      if (block?.type !== 'entry-list') throw new Error(id)
+      expect(block.groups?.length).toBeGreaterThan(3)
+      expect(block.groups?.[0].firstEntryId).toBe(block.entryIds[0])
+      for (const group of block.groups ?? []) expect(block.entryIds).toContain(group.firstEntryId)
+    }
   })
 })
