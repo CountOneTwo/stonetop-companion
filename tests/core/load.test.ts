@@ -1,7 +1,7 @@
 // What a character carries, the load level it comes to, the weapons among it; followers on the Sheet.
 import { describe, expect, it } from 'vitest'
 import type { BlockValue, Entry } from '../../src/core/model'
-import { carriedThings, isWeapon, loadLevel, totalLoad } from '../../src/core/load'
+import { carriedThings, isWeapon, loadLevel, takeableFromUndefined, totalLoad } from '../../src/core/load'
 import { blocksFor, sheetParts } from '../../src/core/sheet'
 
 const files = import.meta.glob<{ entries: Entry[] }>('../../src/content/book1/*.json', { eager: true, import: 'default' })
@@ -69,5 +69,16 @@ describe('sheetParts (followers on the Sheet tab)', () => {
   })
   it('shows nothing before any is picked', () => {
     expect(sheetParts(initiates, blocks, {})).toEqual([])
+  })
+})
+
+describe('takeableFromUndefined (Have What You Need)', () => {
+  it('offers what was just marked, up to what Undefined holds', () => {
+    expect(takeableFromUndefined(0, 2, 5)).toBe(2)
+    expect(takeableFromUndefined(0, 2, 1)).toBe(1)
+    expect(takeableFromUndefined(1, 2, 0)).toBe(0)
+  })
+  it('offers nothing when a mark is taken away', () => {
+    expect(takeableFromUndefined(2, 1, 3)).toBe(0)
   })
 })

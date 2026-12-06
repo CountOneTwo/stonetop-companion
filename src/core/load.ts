@@ -93,6 +93,17 @@ export function carriedThings(entries: Entry[], values: Record<string, BlockValu
   return out
 }
 
+/** Where the Inventory's Undefined ◇ and Undefined small items □ are stored. */
+export const undefinedReference = { load: 'insert/inventory#undefined', small: 'insert/inventory#undefined-small' } as const
+
+/**
+ * Have What You Need (decided 2026-12-06): marking an item while Undefined marks are left offers to
+ * take them from there. How many can be taken: what was just marked, up to what Undefined holds.
+ */
+export function takeableFromUndefined(before: number, after: number, undefinedLeft: number): number {
+  return Math.max(0, Math.min(after - before, undefinedLeft))
+}
+
 export function totalLoad(carried: Carried[]): number {
   return carried.reduce((sum, thing) => sum + thing.load, 0)
 }
