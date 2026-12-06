@@ -50,7 +50,7 @@
   <div class="pairs">
     {#each statPairs as pair (pair[0])}
       {@const debility = block.debilities?.find((d) => d.stats.includes(pair[0]))}
-      <div class="pair">
+      <div class="pair" class:hindered={debility && timesTicked(sheet.values[debilityReference(reference, debility.id)]) > 0}>
         <div class="stats">
           {#each pair as stat (stat)}
             {@const value = score(stat)}
@@ -144,6 +144,16 @@
     border-radius: var(--radius);
     background: var(--color-card);
     padding: var(--space-2);
+  }
+  /* A marked debility colours its whole pair (decided 2026-12-06, the user: it was easy to miss). */
+  .pair.hindered {
+    border: 2px solid var(--color-bad);
+    background: color-mix(in srgb, var(--color-bad) 12%, var(--color-card));
+  }
+  .pair.hindered .debility {
+    color: var(--color-bad);
+    font-weight: 700;
+    border-top-color: color-mix(in srgb, var(--color-bad) 40%, transparent);
   }
   .stats {
     display: flex;
