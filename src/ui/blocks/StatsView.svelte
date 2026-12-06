@@ -6,7 +6,7 @@
 -->
 <script lang="ts">
   import { textIn, type StatKey, type StatsBlock } from '../../core/model'
-  import { debilityReference, statPairs, statReference, timesTicked, valueReference } from '../../core/sheet'
+  import { debilityReference, scoresLeft, statPairs, statReference, timesTicked, valueReference } from '../../core/sheet'
   import { bookLanguage } from '../../texts/language.svelte'
   import { t } from '../../texts/texts'
   import { useSheet } from './sheetContext'
@@ -17,14 +17,17 @@
   const reference = $derived(valueReference(entryId, block.id, prefix))
   const hasStats = $derived(block.valuesToAssign !== undefined || block.debilities !== undefined)
 
-  function score(stat: StatKey): number {
+  /** A stat starts empty until a score is given (the book: "Assign these scores"). */
+  function score(stat: StatKey): number | undefined {
     const value = sheet.values[statReference(reference, stat)]
-    return typeof value === 'number' ? value : 0
+    return typeof value === 'number' ? value : undefined
   }
-  function setScore(stat: StatKey, to: number) {
-    sheet.set(statReference(reference, stat), Math.max(-3, Math.min(3, to)))
+  function setScore(stat: StatKey, to: number | undefined) {
+    sheet.set(statReference(reference, stat), to === undefined ? undefined : Math.max(-3, Math.min(3, to)))
   }
-  const signed = (value: number) => (value > 0 ? `+${value}` : `${value}`)
+  const allStats = statPairs.flat()
+  const free = $derived(scoresLeft(block.valuesToAssign, allStats.map(score)))
+  const signed = (value: number) => (value >= 0 ? `+${value}` : `${value}`)
 </script>
 
 {#if hasStats}
@@ -34,14 +37,31 @@
       <div class="pair">
         <div class="stats">
           {#each pair as stat (stat)}
+            {@const value = score(stat)}
             <div class="stat">
               <span class="stat-name">{stat}</span>
-              <span class="score">{signed(score(stat))}</span>
-              {#if !sheet.readonly}
-                <span class="adjust">
-                  <button type="button" aria-label={t('sheet.less', { name: stat })} onclick={() => setScore(stat, score(stat) - 1)}>−</button>
-                  <button type="button" aria-label={t('sheet.more', { name: stat })} onclick={() => setScore(stat, score(stat) + 1)}>+</button>
-                </span>
+              {#if value === undefined}
+                <span class="score empty">–</span>
+                {#if !sheet.readonly}
+                  <select
+                    class="give"
+                    aria-label={t('sheet.giveScore', { name: stat })}
+                    value=""
+                    onchange={(event) => event.currentTarget.value !== '' && setScore(stat, Number(event.currentTarget.value))}
+                  >
+                    <option value="">{t('sheet.give')}</option>
+                    {#each free as option (option)}<option value={option}>{signed(option)}</option>{/each}
+                  </select>
+                {/if}
+              {:else}
+                <span class="score">{signed(value)}</span>
+                {#if !sheet.readonly}
+                  <span class="adjust">
+                    <button type="button" aria-label={t('sheet.less', { name: stat })} onclick={() => setScore(stat, value - 1)}>−</button>
+                    <button type="button" aria-label={t('sheet.more', { name: stat })} onclick={() => setScore(stat, value + 1)}>+</button>
+                    <button type="button" class="clear" aria-label={t('sheet.clearScore', { name: stat })} title={t('sheet.clearScore', { name: stat })} onclick={() => setScore(stat, undefined)}>×</button>
+                  </span>
+                {/if}
               {/if}
             </div>
           {/each}
@@ -114,6 +134,25 @@
     font-weight: 700;
     color: var(--color-accent);
     line-height: 1.2;
+  }
+  .score.empty {
+    color: var(--color-muted);
+  }
+  .give {
+    font: inherit;
+    font-size: var(--font-size-small);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-small);
+    background: var(--color-paper);
+    color: var(--color-accent);
+    padding: 0.1rem;
+  }
+  .adjust {
+    display: flex;
+    gap: 2px;
+  }
+  .adjust .clear {
+    color: var(--color-muted);
   }
   .adjust button {
     width: 1.6rem;

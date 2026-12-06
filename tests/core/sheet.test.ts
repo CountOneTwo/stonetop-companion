@@ -9,6 +9,7 @@ import {
   pickedOptions,
   placeOf,
   repeatCopyPrefix,
+  scoresLeft,
   timesTicked,
   toggleOption,
   trackValue,
@@ -68,6 +69,20 @@ describe('tracks', () => {
   it('XP to level up is 6 + 2 × level', () => {
     expect(xpNeeded(1)).toBe(8)
     expect(xpNeeded(3)).toBe(12)
+  })
+})
+
+describe('stats', () => {
+  it('offers the scores still free, each used once', () => {
+    const scores = [2, 1, 1, 0, 0, -1]
+    expect(scoresLeft(scores, [undefined, undefined])).toEqual([2, 1, 0, -1])
+    expect(scoresLeft(scores, [2, 1, undefined])).toEqual([1, 0, -1])
+    expect(scoresLeft(scores, [2, 1, 1, 0, 0, undefined])).toEqual([-1])
+  })
+
+  it('offers any score once all are given, or if none are printed', () => {
+    expect(scoresLeft([2, 1], [2, 1])).toEqual([3, 2, 1, 0, -1, -2, -3])
+    expect(scoresLeft(undefined, [])).toEqual([3, 2, 1, 0, -1, -2, -3])
   })
 })
 

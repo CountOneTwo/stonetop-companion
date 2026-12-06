@@ -360,6 +360,14 @@
                 "en": "old & merry",
                 "de": "alt & fröhlich"
               }
+            },
+            {
+              "id": "write-in",
+              "label": {
+                "en": "___",
+                "de": "___"
+              },
+              "blank": true
             }
           ]
         },
@@ -392,6 +400,14 @@
                 "en": "a soft voice",
                 "de": "sanfte Stimme"
               }
+            },
+            {
+              "id": "write-in",
+              "label": {
+                "en": "___",
+                "de": "___"
+              },
+              "blank": true
             }
           ]
         },
@@ -438,6 +454,14 @@
                 "en": "serene",
                 "de": "gelassen"
               }
+            },
+            {
+              "id": "write-in",
+              "label": {
+                "en": "___",
+                "de": "___"
+              },
+              "blank": true
             }
           ]
         },
@@ -470,6 +494,14 @@
                 "en": "working clothes",
                 "de": "Arbeitskleidung"
               }
+            },
+            {
+              "id": "write-in",
+              "label": {
+                "en": "___",
+                "de": "___"
+              },
+              "blank": true
             }
           ]
         },
@@ -599,47 +631,6 @@
             "en": "I am called...",
             "de": "Man nennt mich …"
           }
-        },
-        {
-          "id": "pronouns",
-          "type": "choice",
-          "label": {
-            "en": "Pronouns",
-            "de": "Pronomen"
-          },
-          "pick": 1,
-          "appExtra": true,
-          "options": [
-            {
-              "id": "he",
-              "label": {
-                "en": "he",
-                "de": "er"
-              }
-            },
-            {
-              "id": "she",
-              "label": {
-                "en": "she",
-                "de": "sie"
-              }
-            },
-            {
-              "id": "they",
-              "label": {
-                "en": "they",
-                "de": "they"
-              }
-            },
-            {
-              "id": "write-in",
-              "label": {
-                "en": "___",
-                "de": "___"
-              },
-              "blank": true
-            }
-          ]
         },
         {
           "id": "heading/stats",
@@ -1291,40 +1282,40 @@
           }
         },
         {
-          "id": "text-8",
-          "type": "text",
-          "style": "question",
-          "text": {
+          "id": "question-who-is-your-closest-kin",
+          "type": "fill-in",
+          "label": {
             "en": "Who is your closest kin?",
             "de": "Wer ist dein engster Verwandter?"
-          }
+          },
+          "multiline": true
         },
         {
-          "id": "text-9",
-          "type": "text",
-          "style": "question",
-          "text": {
+          "id": "question-who-fans-the-flames-of-your-heart",
+          "type": "fill-in",
+          "label": {
             "en": "Who fans the flames of your heart?",
             "de": "Wer entfacht die Flammen deines Herzens?"
-          }
+          },
+          "multiline": true
         },
         {
-          "id": "text-10",
-          "type": "text",
-          "style": "question",
-          "text": {
+          "id": "question-whose-kindness-and-generosity-warm-your-",
+          "type": "fill-in",
+          "label": {
             "en": "Whose kindness and generosity warm your soul?",
             "de": "Wessen Güte und Großzügigkeit wärmen deine Seele?"
-          }
+          },
+          "multiline": true
         },
         {
-          "id": "text-11",
-          "type": "text",
-          "style": "question",
-          "text": {
+          "id": "question-who-needs-heliors-light-badly",
+          "type": "fill-in",
+          "label": {
             "en": "Who needs Helior's light, badly?",
             "de": "Wer braucht Heliors Licht dringend?"
-          }
+          },
+          "multiline": true
         },
         {
           "id": "step-5",
@@ -1347,40 +1338,40 @@
           }
         },
         {
-          "id": "text-12",
-          "type": "text",
-          "style": "question",
-          "text": {
+          "id": "question-which-one-of-you-is-an-old-and-dear-frie",
+          "type": "fill-in",
+          "label": {
             "en": "Which one of you is an old and dear friend?",
             "de": "Wer von euch ist ein alter, lieber Freund?"
-          }
+          },
+          "multiline": true
         },
         {
-          "id": "text-13",
-          "type": "text",
-          "style": "question",
-          "text": {
+          "id": "question-which-one-of-you-shares-my-faith",
+          "type": "fill-in",
+          "label": {
             "en": "Which one of you shares my faith?",
             "de": "Wer von euch teilt meinen Glauben?"
-          }
+          },
+          "multiline": true
         },
         {
-          "id": "text-14",
-          "type": "text",
-          "style": "question",
-          "text": {
+          "id": "question-which-one-of-you-scoffs-at-mercy-and-hop",
+          "type": "fill-in",
+          "label": {
             "en": "Which one of you scoffs at mercy and hope?",
             "de": "Wer von euch spottet über Barmherzigkeit und Hoffnung?"
-          }
+          },
+          "multiline": true
         },
         {
-          "id": "text-15",
-          "type": "text",
-          "style": "question",
-          "text": {
+          "id": "question-which-one-of-you-will-need-my-guidance-s",
+          "type": "fill-in",
+          "label": {
             "en": "Which one of you will need my guidance soon?",
             "de": "Wer von euch wird bald meine Führung brauchen?"
-          }
+          },
+          "multiline": true
         },
         {
           "id": "step-7",

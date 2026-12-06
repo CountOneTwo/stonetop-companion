@@ -409,6 +409,14 @@
                 "en": "long in the tooth",
                 "de": "die Jahre gekommen"
               }
+            },
+            {
+              "id": "write-in",
+              "label": {
+                "en": "___",
+                "de": "___"
+              },
+              "blank": true
             }
           ]
         },
@@ -441,6 +449,14 @@
                 "en": "sing-song voice",
                 "de": "singende Stimme"
               }
+            },
+            {
+              "id": "write-in",
+              "label": {
+                "en": "___",
+                "de": "___"
+              },
+              "blank": true
             }
           ]
         },
@@ -473,6 +489,14 @@
                 "en": "wolfish",
                 "de": "wölfisch"
               }
+            },
+            {
+              "id": "write-in",
+              "label": {
+                "en": "___",
+                "de": "___"
+              },
+              "blank": true
             }
           ]
         },
@@ -505,6 +529,14 @@
                 "en": "well-groomed",
                 "de": "gepflegt"
               }
+            },
+            {
+              "id": "write-in",
+              "label": {
+                "en": "___",
+                "de": "___"
+              },
+              "blank": true
             }
           ]
         },
@@ -650,47 +682,6 @@
             "en": "I am called...",
             "de": "Man nennt mich …"
           }
-        },
-        {
-          "id": "pronouns",
-          "type": "choice",
-          "label": {
-            "en": "Pronouns",
-            "de": "Pronomen"
-          },
-          "pick": 1,
-          "appExtra": true,
-          "options": [
-            {
-              "id": "he",
-              "label": {
-                "en": "he",
-                "de": "er"
-              }
-            },
-            {
-              "id": "she",
-              "label": {
-                "en": "she",
-                "de": "sie"
-              }
-            },
-            {
-              "id": "they",
-              "label": {
-                "en": "they",
-                "de": "they"
-              }
-            },
-            {
-              "id": "write-in",
-              "label": {
-                "en": "___",
-                "de": "___"
-              },
-              "blank": true
-            }
-          ]
         },
         {
           "id": "heading/stats",
@@ -1239,40 +1230,40 @@
           }
         },
         {
-          "id": "text-7",
-          "type": "text",
-          "style": "question",
-          "text": {
+          "id": "question-who-is-your-closest-kin",
+          "type": "fill-in",
+          "label": {
             "en": "Who is your closest kin?",
             "de": "Wer ist dein engster Verwandter?"
-          }
+          },
+          "multiline": true
         },
         {
-          "id": "text-8",
-          "type": "text",
-          "style": "question",
-          "text": {
+          "id": "question-to-whom-do-you-always-return-home",
+          "type": "fill-in",
+          "label": {
             "en": "To whom do you always return home?",
             "de": "Zu wem kehrst du immer heim?"
-          }
+          },
+          "multiline": true
         },
         {
-          "id": "text-9",
-          "type": "text",
-          "style": "question",
-          "text": {
+          "id": "question-who-would-be-lost-without-you",
+          "type": "fill-in",
+          "label": {
             "en": "Who would be lost without you?",
             "de": "Wer wäre ohne dich verloren?"
-          }
+          },
+          "multiline": true
         },
         {
-          "id": "text-10",
-          "type": "text",
-          "style": "question",
-          "text": {
+          "id": "question-who-has-much-to-learn-from-you",
+          "type": "fill-in",
+          "label": {
             "en": "Who has much to learn from you?",
             "de": "Wer kann viel von dir lernen?"
-          }
+          },
+          "multiline": true
         },
         {
           "id": "step-5",
@@ -1295,40 +1286,40 @@
           }
         },
         {
-          "id": "text-11",
-          "type": "text",
-          "style": "question",
-          "text": {
+          "id": "question-which-one-of-you-fears-the-wider-world",
+          "type": "fill-in",
+          "label": {
             "en": "Which one of you fears the wider world?",
             "de": "Wer von euch fürchtet die weite Welt?"
-          }
+          },
+          "multiline": true
         },
         {
-          "id": "text-12",
-          "type": "text",
-          "style": "question",
-          "text": {
+          "id": "question-which-one-of-you-has-shown-me-great-beau",
+          "type": "fill-in",
+          "label": {
             "en": "Which one of you has shown me great beauty?",
             "de": "Wer von euch hat mir große Schönheit gezeigt?"
-          }
+          },
+          "multiline": true
         },
         {
-          "id": "text-13",
-          "type": "text",
-          "style": "question",
-          "text": {
+          "id": "question-which-one-of-you-have-i-caught-sometimes",
+          "type": "fill-in",
+          "label": {
             "en": "Which one of you have I caught sometimes staring out at the horizon?",
             "de": "Wen von euch habe ich manchmal dabei ertappt, zum Horizont hinauszustarren?"
-          }
+          },
+          "multiline": true
         },
         {
-          "id": "text-14",
-          "type": "text",
-          "style": "question",
-          "text": {
+          "id": "question-which-one-of-you-lacked-the-stomach-to-p",
+          "type": "fill-in",
+          "label": {
             "en": "Which one of you lacked the stomach to put something out of its misery?",
             "de": "Wem von euch fehlte der Mumm, etwas von seinem Elend zu erlösen?"
-          }
+          },
+          "multiline": true
         },
         {
           "id": "step-7",

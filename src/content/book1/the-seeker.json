@@ -410,6 +410,14 @@
                 "en": "bent with years",
                 "de": "von den Jahren gebeugt"
               }
+            },
+            {
+              "id": "write-in",
+              "label": {
+                "en": "___",
+                "de": "___"
+              },
+              "blank": true
             }
           ]
         },
@@ -442,6 +450,14 @@
                 "en": "whispery",
                 "de": "flüsternd"
               }
+            },
+            {
+              "id": "write-in",
+              "label": {
+                "en": "___",
+                "de": "___"
+              },
+              "blank": true
             }
           ]
         },
@@ -474,6 +490,14 @@
                 "en": "soft hands",
                 "de": "weiche Hände"
               }
+            },
+            {
+              "id": "write-in",
+              "label": {
+                "en": "___",
+                "de": "___"
+              },
+              "blank": true
             }
           ]
         },
@@ -513,6 +537,14 @@
                 "en": "thick-set",
                 "de": "stämmig"
               }
+            },
+            {
+              "id": "write-in",
+              "label": {
+                "en": "___",
+                "de": "___"
+              },
+              "blank": true
             }
           ]
         },
@@ -659,47 +691,6 @@
             "en": "I am called...",
             "de": "Man nennt mich …"
           }
-        },
-        {
-          "id": "pronouns",
-          "type": "choice",
-          "label": {
-            "en": "Pronouns",
-            "de": "Pronomen"
-          },
-          "pick": 1,
-          "appExtra": true,
-          "options": [
-            {
-              "id": "he",
-              "label": {
-                "en": "he",
-                "de": "er"
-              }
-            },
-            {
-              "id": "she",
-              "label": {
-                "en": "she",
-                "de": "sie"
-              }
-            },
-            {
-              "id": "they",
-              "label": {
-                "en": "they",
-                "de": "they"
-              }
-            },
-            {
-              "id": "write-in",
-              "label": {
-                "en": "___",
-                "de": "___"
-              },
-              "blank": true
-            }
-          ]
         },
         {
           "id": "heading/stats",
@@ -1255,40 +1246,40 @@
           }
         },
         {
-          "id": "text-18",
-          "type": "text",
-          "style": "question",
-          "text": {
+          "id": "question-who-is-your-closest-kin",
+          "type": "fill-in",
+          "label": {
             "en": "Who is your closest kin?",
             "de": "Wer ist dein engster Verwandter?"
-          }
+          },
+          "multiline": true
         },
         {
-          "id": "text-19",
-          "type": "text",
-          "style": "question",
-          "text": {
+          "id": "question-who-is-your-spouse-lover-betrothed",
+          "type": "fill-in",
+          "label": {
             "en": "Who is your spouse/lover/betrothed?",
             "de": "Wer ist dein Ehepartner/Liebster/Verlobter?"
-          }
+          },
+          "multiline": true
         },
         {
-          "id": "text-20",
-          "type": "text",
-          "style": "question",
-          "text": {
+          "id": "question-whom-do-you-trust-even-more-than-yoursel",
+          "type": "fill-in",
+          "label": {
             "en": "Whom do you trust, even more than yourself?",
             "de": "Wem vertraust du sogar mehr als dir selbst?"
-          }
+          },
+          "multiline": true
         },
         {
-          "id": "text-21",
-          "type": "text",
-          "style": "question",
-          "text": {
+          "id": "question-whom-do-you-secretly-watch-over-and-why",
+          "type": "fill-in",
+          "label": {
             "en": "Whom do you secretly watch over, and why?",
             "de": "Über wen wachst du heimlich, und warum?"
-          }
+          },
+          "multiline": true
         },
         {
           "id": "step-5",
@@ -1311,40 +1302,40 @@
           }
         },
         {
-          "id": "text-22",
-          "type": "text",
-          "style": "question",
-          "text": {
+          "id": "question-which-one-of-you-led-me-to-a-key-discove",
+          "type": "fill-in",
+          "label": {
             "en": "Which one of you led me to a key discovery?",
             "de": "Wer von euch hat mich zu einer entscheidenden Entdeckung geführt?"
-          }
+          },
+          "multiline": true
         },
         {
-          "id": "text-23",
-          "type": "text",
-          "style": "question",
-          "text": {
+          "id": "question-which-one-of-you-has-been-at-my-side-the",
+          "type": "fill-in",
+          "label": {
             "en": "Which one of you has been at my side the entire way?",
             "de": "Wer von euch war den ganzen Weg an meiner Seite?"
-          }
+          },
+          "multiline": true
         },
         {
-          "id": "text-24",
-          "type": "text",
-          "style": "question",
-          "text": {
+          "id": "question-which-one-of-you-most-fears-the-path-i-t",
+          "type": "fill-in",
+          "label": {
             "en": "Which one of you most fears the path I tread?",
             "de": "Wer von euch fürchtet den Pfad, den ich gehe, am meisten?"
-          }
+          },
+          "multiline": true
         },
         {
-          "id": "text-25",
-          "type": "text",
-          "style": "question",
-          "text": {
+          "id": "question-which-one-of-you-is-keeping-secrets-from",
+          "type": "fill-in",
+          "label": {
             "en": "Which one of you is keeping secrets from me?",
             "de": "Wer von euch hält Geheimnisse vor mir?"
-          }
+          },
+          "multiline": true
         },
         {
           "id": "step-7",

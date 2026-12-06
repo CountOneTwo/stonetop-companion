@@ -388,6 +388,14 @@
                 "en": "old & leathery",
                 "de": "alt & ledrig"
               }
+            },
+            {
+              "id": "write-in",
+              "label": {
+                "en": "___",
+                "de": "___"
+              },
+              "blank": true
             }
           ]
         },
@@ -420,6 +428,14 @@
                 "en": "soft-spoken",
                 "de": "leise Stimme"
               }
+            },
+            {
+              "id": "write-in",
+              "label": {
+                "en": "___",
+                "de": "___"
+              },
+              "blank": true
             }
           ]
         },
@@ -459,6 +475,14 @@
                 "en": "wiry",
                 "de": "drahtig"
               }
+            },
+            {
+              "id": "write-in",
+              "label": {
+                "en": "___",
+                "de": "___"
+              },
+              "blank": true
             }
           ]
         },
@@ -491,6 +515,14 @@
                 "en": "missing bits",
                 "de": "fehlende Teile"
               }
+            },
+            {
+              "id": "write-in",
+              "label": {
+                "en": "___",
+                "de": "___"
+              },
+              "blank": true
             }
           ]
         },
@@ -637,47 +669,6 @@
             "en": "I am called...",
             "de": "Man nennt mich …"
           }
-        },
-        {
-          "id": "pronouns",
-          "type": "choice",
-          "label": {
-            "en": "Pronouns",
-            "de": "Pronomen"
-          },
-          "pick": 1,
-          "appExtra": true,
-          "options": [
-            {
-              "id": "he",
-              "label": {
-                "en": "he",
-                "de": "er"
-              }
-            },
-            {
-              "id": "she",
-              "label": {
-                "en": "she",
-                "de": "sie"
-              }
-            },
-            {
-              "id": "they",
-              "label": {
-                "en": "they",
-                "de": "they"
-              }
-            },
-            {
-              "id": "write-in",
-              "label": {
-                "en": "___",
-                "de": "___"
-              },
-              "blank": true
-            }
-          ]
         },
         {
           "id": "heading/stats",
@@ -1330,40 +1321,40 @@
           }
         },
         {
-          "id": "text-7",
-          "type": "text",
-          "style": "question",
-          "text": {
+          "id": "question-who-is-your-closest-kin",
+          "type": "fill-in",
+          "label": {
             "en": "Who is your closest kin?",
             "de": "Wer ist dein engster Verwandter?"
-          }
+          },
+          "multiline": true
         },
         {
-          "id": "text-8",
-          "type": "text",
-          "style": "question",
-          "text": {
+          "id": "question-who-is-your-lover-spouse-betrothed",
+          "type": "fill-in",
+          "label": {
             "en": "Who is your lover/spouse/betrothed?",
             "de": "Wer ist deine Liebe/dein Ehepartner/dein Verlobter?"
-          }
+          },
+          "multiline": true
         },
         {
-          "id": "text-9",
-          "type": "text",
-          "style": "question",
-          "text": {
+          "id": "question-who-most-needs-deserves-your-protection",
+          "type": "fill-in",
+          "label": {
             "en": "Who most needs/deserves your protection?",
             "de": "Wer braucht/verdient deinen Schutz am meisten?"
-          }
+          },
+          "multiline": true
         },
         {
-          "id": "text-10",
-          "type": "text",
-          "style": "question",
-          "text": {
+          "id": "question-whose-forgiveness-do-you-strive-to-earn",
+          "type": "fill-in",
+          "label": {
             "en": "Whose forgiveness do you strive to earn?",
             "de": "Wessen Vergebung versuchst du dir zu verdienen?"
-          }
+          },
+          "multiline": true
         },
         {
           "id": "step-5",
@@ -1386,40 +1377,40 @@
           }
         },
         {
-          "id": "text-11",
-          "type": "text",
-          "style": "question",
-          "text": {
+          "id": "question-which-one-of-you-once-dragged-me-home-bl",
+          "type": "fill-in",
+          "label": {
             "en": "Which one of you once dragged me home, bleeding and unconscious?",
             "de": "Wer von euch hat mich einmal blutend und bewusstlos nach Hause geschleppt?"
-          }
+          },
+          "multiline": true
         },
         {
-          "id": "text-12",
-          "type": "text",
-          "style": "question",
-          "text": {
+          "id": "question-which-one-of-you-can-i-trust-to-always-h",
+          "type": "fill-in",
+          "label": {
             "en": "Which one of you can I trust to always have my back?",
             "de": "Auf wen von euch kann ich mich immer verlassen, dass er mir den Rücken freihält?"
-          }
+          },
+          "multiline": true
         },
         {
-          "id": "text-13",
-          "type": "text",
-          "style": "question",
-          "text": {
+          "id": "question-which-one-of-you-has-stayed-my-hand",
+          "type": "fill-in",
+          "label": {
             "en": "Which one of you has stayed my hand?",
             "de": "Wer von euch hat mir schon einmal Einhalt geboten?"
-          }
+          },
+          "multiline": true
         },
         {
-          "id": "text-14",
-          "type": "text",
-          "style": "question",
-          "text": {
+          "id": "question-which-one-of-you-has-traded-blows-with-m",
+          "type": "fill-in",
+          "label": {
             "en": "Which one of you has traded blows with me?",
             "de": "Wer von euch hat sich schon mit mir geprügelt?"
-          }
+          },
+          "multiline": true
         },
         {
           "id": "step-7",

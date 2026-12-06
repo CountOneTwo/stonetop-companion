@@ -1,7 +1,9 @@
 <!--
   Moves tab (INTERFACE.md A2): every move the character can make, by category. A row of boxes on top
   shows or hides each category (remembered per character on this device). The character's own
-  moves: taken first, untaken greyed out. Rolling from a move comes in step 3.3.
+  moves: taken first, untaken greyed out; "Only taken moves" hides the untaken ones (remembered per
+  character too; new moves can still be taken there by switching it off, or on the Playbook tab).
+  Rolling from a move comes in step 3.3.
 -->
 <script lang="ts">
   import type { Character, CheckboxBlock, Entry } from '../../../core/model'
@@ -24,6 +26,16 @@
     hidden = loadPref<string[]>(prefKey, ['special-move', 'expedition-move', 'homefront-move', 'follower-move'])
   })
 
+  const takenOnlyKey = $derived(`moves-taken-only/${character.id}`)
+  let takenOnly = $state(false)
+  $effect(() => {
+    takenOnly = loadPref<boolean>(takenOnlyKey, false)
+  })
+  function toggleTakenOnly() {
+    takenOnly = !takenOnly
+    savePref(takenOnlyKey, takenOnly)
+  }
+
   function toggle(id: string) {
     hidden = hidden.includes(id) ? hidden.filter((h) => h !== id) : [...hidden, id]
     savePref(prefKey, hidden)
@@ -36,7 +48,9 @@
   /** The character's own moves: taken ones first, each group in book order. */
   function ordered(category: MoveCategory): Entry[] {
     const entries = category.entryIds.map(getEntry).filter((e) => e !== undefined)
-    return category.own ? [...entries.filter(isTaken), ...entries.filter((e) => !isTaken(e))] : entries
+    if (!category.own) return entries
+    const taken = entries.filter(isTaken)
+    return takenOnly ? taken : [...taken, ...entries.filter((e) => !isTaken(e))]
   }
 </script>
 
@@ -47,17 +61,24 @@
       {titleOf(category)}
     </label>
   {/each}
+  <label class="taken-only" class:off={!takenOnly}>
+    <input type="checkbox" checked={takenOnly} onchange={toggleTakenOnly} />
+    {t('moves.takenOnly')}
+  </label>
 </div>
 
 {#each categories.filter((c) => !hidden.includes(c.id)) as category (category.id)}
+  {@const entries = ordered(category)}
+  {#if entries.length}
   <section>
     <h3>{titleOf(category)}</h3>
     <div class="list">
-      {#each ordered(category) as entry (entry.id)}
+      {#each entries as entry (entry.id)}
         <EntryCard {entry} dimUntaken={category.own} />
       {/each}
     </div>
   </section>
+  {/if}
 {/each}
 
 <style>
@@ -76,6 +97,10 @@
     background: var(--color-card);
     font-size: var(--font-size-small);
     cursor: pointer;
+  }
+  .taken-only {
+    margin-left: auto;
+    border-style: dashed;
   }
   .off {
     color: var(--color-muted);

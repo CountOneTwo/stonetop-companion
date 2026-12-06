@@ -405,6 +405,14 @@
                 "en": "showing my years",
                 "de": "man sieht mir mein Alter an"
               }
+            },
+            {
+              "id": "write-in",
+              "label": {
+                "en": "___",
+                "de": "___"
+              },
+              "blank": true
             }
           ]
         },
@@ -437,6 +445,14 @@
                 "en": "a voice that carries",
                 "de": "eine Stimme, die weit trägt"
               }
+            },
+            {
+              "id": "write-in",
+              "label": {
+                "en": "___",
+                "de": "___"
+              },
+              "blank": true
             }
           ]
         },
@@ -476,6 +492,14 @@
                 "en": "well-fed",
                 "de": "wohlgenährt"
               }
+            },
+            {
+              "id": "write-in",
+              "label": {
+                "en": "___",
+                "de": "___"
+              },
+              "blank": true
             }
           ]
         },
@@ -508,6 +532,14 @@
                 "en": "modest clothes",
                 "de": "Kleidung"
               }
+            },
+            {
+              "id": "write-in",
+              "label": {
+                "en": "___",
+                "de": "___"
+              },
+              "blank": true
             }
           ]
         },
@@ -637,47 +669,6 @@
             "en": "I am called...",
             "de": "Man nennt mich …"
           }
-        },
-        {
-          "id": "pronouns",
-          "type": "choice",
-          "label": {
-            "en": "Pronouns",
-            "de": "Pronomen"
-          },
-          "pick": 1,
-          "appExtra": true,
-          "options": [
-            {
-              "id": "he",
-              "label": {
-                "en": "he",
-                "de": "er"
-              }
-            },
-            {
-              "id": "she",
-              "label": {
-                "en": "she",
-                "de": "sie"
-              }
-            },
-            {
-              "id": "they",
-              "label": {
-                "en": "they",
-                "de": "they"
-              }
-            },
-            {
-              "id": "write-in",
-              "label": {
-                "en": "___",
-                "de": "___"
-              },
-              "blank": true
-            }
-          ]
         },
         {
           "id": "heading/stats",
@@ -1339,40 +1330,40 @@
           }
         },
         {
-          "id": "text-9",
-          "type": "text",
-          "style": "question",
-          "text": {
+          "id": "question-who-is-your-closest-kin",
+          "type": "fill-in",
+          "label": {
             "en": "Who is your closest kin?",
             "de": "Wer ist dein engster Verwandter?"
-          }
+          },
+          "multiline": true
         },
         {
-          "id": "text-10",
-          "type": "text",
-          "style": "question",
-          "text": {
+          "id": "question-who-is-your-lover-spouse-betrothed",
+          "type": "fill-in",
+          "label": {
             "en": "Who is your lover/spouse/betrothed?",
             "de": "Wer ist deine Liebe/dein Ehepartner/dein Verlobter?"
-          }
+          },
+          "multiline": true
         },
         {
-          "id": "text-11",
-          "type": "text",
-          "style": "question",
-          "text": {
+          "id": "question-who-is-your-apprentice",
+          "type": "fill-in",
+          "label": {
             "en": "Who is your apprentice?",
             "de": "Wer ist dein Lehrling?"
-          }
+          },
+          "multiline": true
         },
         {
-          "id": "text-12",
-          "type": "text",
-          "style": "question",
-          "text": {
+          "id": "question-who-is-the-wisest-of-the-town-elders",
+          "type": "fill-in",
+          "label": {
             "en": "Who is the wisest of the town elders?",
             "de": "Wer ist der Weiseste unter den Dorfältesten?"
-          }
+          },
+          "multiline": true
         },
         {
           "id": "step-5",
@@ -1395,40 +1386,40 @@
           }
         },
         {
-          "id": "text-13",
-          "type": "text",
-          "style": "question",
-          "text": {
+          "id": "question-which-one-of-you-is-a-true-disciple-of-a",
+          "type": "fill-in",
+          "label": {
             "en": "Which one of you is a true disciple of Aratis?",
             "de": "Wer von euch ist ein wahrer Jünger der Aratis?"
-          }
+          },
+          "multiline": true
         },
         {
-          "id": "text-14",
-          "type": "text",
-          "style": "question",
-          "text": {
+          "id": "question-which-one-of-you-is-my-closest-confidant",
+          "type": "fill-in",
+          "label": {
             "en": "Which one of you is my closest confidant?",
             "de": "Wer von euch ist mein engster Vertrauter?"
-          }
+          },
+          "multiline": true
         },
         {
-          "id": "text-15",
-          "type": "text",
-          "style": "question",
-          "text": {
+          "id": "question-which-one-of-you-has-stood-beside-me-in-",
+          "type": "fill-in",
+          "label": {
             "en": "Which one of you has stood beside me in battle against unnatural chaos?",
             "de": "Wer von euch hat an meiner Seite gegen widernatürliches Chaos gekämpft?"
-          }
+          },
+          "multiline": true
         },
         {
-          "id": "text-16",
-          "type": "text",
-          "style": "question",
-          "text": {
+          "id": "question-against-which-of-you-have-i-passed-judge",
+          "type": "fill-in",
+          "label": {
             "en": "Against which of you have I passed judgement?",
             "de": "Über wen von euch habe ich ein Urteil gefällt?"
-          }
+          },
+          "multiline": true
         },
         {
           "id": "step-7",

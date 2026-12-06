@@ -410,6 +410,14 @@
                 "en": "cagey old-timer",
                 "de": "verschlagener alter Hase"
               }
+            },
+            {
+              "id": "write-in",
+              "label": {
+                "en": "___",
+                "de": "___"
+              },
+              "blank": true
             }
           ]
         },
@@ -442,6 +450,14 @@
                 "en": "well-spoken",
                 "de": "wohlgesetzt"
               }
+            },
+            {
+              "id": "write-in",
+              "label": {
+                "en": "___",
+                "de": "___"
+              },
+              "blank": true
             }
           ]
         },
@@ -481,6 +497,14 @@
                 "en": "like a whippin' stick",
                 "de": "wie eine Weidengerte"
               }
+            },
+            {
+              "id": "write-in",
+              "label": {
+                "en": "___",
+                "de": "___"
+              },
+              "blank": true
             }
           ]
         },
@@ -513,6 +537,14 @@
                 "en": "more like a strut",
                 "de": "schon ein Stolzieren"
               }
+            },
+            {
+              "id": "write-in",
+              "label": {
+                "en": "___",
+                "de": "___"
+              },
+              "blank": true
             }
           ]
         },
@@ -642,47 +674,6 @@
             "en": "I am called...",
             "de": "Man nennt mich …"
           }
-        },
-        {
-          "id": "pronouns",
-          "type": "choice",
-          "label": {
-            "en": "Pronouns",
-            "de": "Pronomen"
-          },
-          "pick": 1,
-          "appExtra": true,
-          "options": [
-            {
-              "id": "he",
-              "label": {
-                "en": "he",
-                "de": "er"
-              }
-            },
-            {
-              "id": "she",
-              "label": {
-                "en": "she",
-                "de": "sie"
-              }
-            },
-            {
-              "id": "they",
-              "label": {
-                "en": "they",
-                "de": "they"
-              }
-            },
-            {
-              "id": "write-in",
-              "label": {
-                "en": "___",
-                "de": "___"
-              },
-              "blank": true
-            }
-          ]
         },
         {
           "id": "heading/stats",
@@ -1370,40 +1361,40 @@
           }
         },
         {
-          "id": "text-7",
-          "type": "text",
-          "style": "question",
-          "text": {
+          "id": "question-who-is-your-closest-kin",
+          "type": "fill-in",
+          "label": {
             "en": "Who is your closest kin?",
             "de": "Wer ist dein engster Verwandter?"
-          }
+          },
+          "multiline": true
         },
         {
-          "id": "text-8",
-          "type": "text",
-          "style": "question",
-          "text": {
+          "id": "question-who-holds-the-reins-to-your-heart",
+          "type": "fill-in",
+          "label": {
             "en": "Who holds the reins to your heart?",
             "de": "Wer hält die Zügel deines Herzens?"
-          }
+          },
+          "multiline": true
         },
         {
-          "id": "text-9",
-          "type": "text",
-          "style": "question",
-          "text": {
+          "id": "question-whose-respect-means-the-world-to-you",
+          "type": "fill-in",
+          "label": {
             "en": "Whose respect means the world to you?",
             "de": "Wessen Achtung bedeutet dir die Welt?"
-          }
+          },
+          "multiline": true
         },
         {
-          "id": "text-10",
-          "type": "text",
-          "style": "question",
-          "text": {
+          "id": "question-to-whom-do-you-owe-a-debt-that-cannot-be",
+          "type": "fill-in",
+          "label": {
             "en": "To whom do you owe a debt that cannot be repaid?",
             "de": "Wem schuldest du etwas, das sich nie zurückzahlen lässt?"
-          }
+          },
+          "multiline": true
         },
         {
           "id": "step-5",
@@ -1426,40 +1417,40 @@
           }
         },
         {
-          "id": "text-11",
-          "type": "text",
-          "style": "question",
-          "text": {
+          "id": "question-which-one-of-you-joined-me-in-my-latest-",
+          "type": "fill-in",
+          "label": {
             "en": "Which one of you joined me in my latest hijinx?",
             "de": "Wer von euch hat bei meinem letzten Streich mitgemacht?"
-          }
+          },
+          "multiline": true
         },
         {
-          "id": "text-12",
-          "type": "text",
-          "style": "question",
-          "text": {
+          "id": "question-which-one-of-you-brings-your-problems-to",
+          "type": "fill-in",
+          "label": {
             "en": "Which one of you brings your problems to me?",
             "de": "Wer von euch kommt mit seinen Problemen zu mir?"
-          }
+          },
+          "multiline": true
         },
         {
-          "id": "text-13",
-          "type": "text",
-          "style": "question",
-          "text": {
+          "id": "question-which-one-of-you-saved-my-bacon-morn-onc",
+          "type": "fill-in",
+          "label": {
             "en": "Which one of you saved my bacon, mor'n once?",
             "de": "Wer von euch hat mir mehr als einmal den Hals gerettet?"
-          }
+          },
+          "multiline": true
         },
         {
-          "id": "text-14",
-          "type": "text",
-          "style": "question",
-          "text": {
+          "id": "question-which-one-of-you-trusts-me-not-one-bit",
+          "type": "fill-in",
+          "label": {
             "en": "Which one of you trusts me not one bit?",
             "de": "Wer von euch traut mir kein Stück?"
-          }
+          },
+          "multiline": true
         },
         {
           "id": "step-7",

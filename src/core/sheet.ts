@@ -28,6 +28,20 @@ export function statReference(reference: string, stat: StatKey): string {
   return `${reference}/${stat}`
 }
 
+/**
+ * The scores still free to give an empty stat: the playbook's scores to assign ("+2, +1, +1, +0, +0, -1")
+ * minus the ones already given, each used once. With none left (or none printed), any score -3..+3.
+ */
+export function scoresLeft(toAssign: number[] | undefined, given: (number | undefined)[]): number[] {
+  const left = [...(toAssign ?? [])]
+  for (const score of given) {
+    const at = score === undefined ? -1 : left.indexOf(score)
+    if (at >= 0) left.splice(at, 1)
+  }
+  const distinct = [...new Set(left)].sort((a, b) => b - a)
+  return distinct.length ? distinct : [3, 2, 1, 0, -1, -2, -3]
+}
+
 /** Where a debility tick is stored, e.g. "playbook/the-heavy#stats/weakened". */
 export function debilityReference(reference: string, debilityId: string): string {
   return `${reference}/${debilityId}`

@@ -435,6 +435,14 @@
                 "en": "gray & wizened",
                 "de": "grau & verhutzelt"
               }
+            },
+            {
+              "id": "write-in",
+              "label": {
+                "en": "___",
+                "de": "___"
+              },
+              "blank": true
             }
           ]
         },
@@ -467,6 +475,14 @@
                 "en": "soothing voice",
                 "de": "sanfte Stimme"
               }
+            },
+            {
+              "id": "write-in",
+              "label": {
+                "en": "___",
+                "de": "___"
+              },
+              "blank": true
             }
           ]
         },
@@ -513,6 +529,14 @@
                 "en": "willowy",
                 "de": "gertenschlank"
               }
+            },
+            {
+              "id": "write-in",
+              "label": {
+                "en": "___",
+                "de": "___"
+              },
+              "blank": true
             }
           ]
         },
@@ -545,6 +569,14 @@
                 "en": "work clothes",
                 "de": "Arbeitskleidung"
               }
+            },
+            {
+              "id": "write-in",
+              "label": {
+                "en": "___",
+                "de": "___"
+              },
+              "blank": true
             }
           ]
         },
@@ -655,47 +687,6 @@
             "en": "I am called...",
             "de": "Man nennt mich …"
           }
-        },
-        {
-          "id": "pronouns",
-          "type": "choice",
-          "label": {
-            "en": "Pronouns",
-            "de": "Pronomen"
-          },
-          "pick": 1,
-          "appExtra": true,
-          "options": [
-            {
-              "id": "he",
-              "label": {
-                "en": "he",
-                "de": "er"
-              }
-            },
-            {
-              "id": "she",
-              "label": {
-                "en": "she",
-                "de": "sie"
-              }
-            },
-            {
-              "id": "they",
-              "label": {
-                "en": "they",
-                "de": "they"
-              }
-            },
-            {
-              "id": "write-in",
-              "label": {
-                "en": "___",
-                "de": "___"
-              },
-              "blank": true
-            }
-          ]
         },
         {
           "id": "heading/stats",
@@ -1398,40 +1389,40 @@
           }
         },
         {
-          "id": "text-11",
-          "type": "text",
-          "style": "question",
-          "text": {
+          "id": "question-who-is-your-closest-kin",
+          "type": "fill-in",
+          "label": {
             "en": "Who is your closest kin?",
             "de": "Wer ist dein engster Verwandter?"
-          }
+          },
+          "multiline": true
         },
         {
-          "id": "text-12",
-          "type": "text",
-          "style": "question",
-          "text": {
+          "id": "question-whose-heart-and-soul-is-entwined-with-yo",
+          "type": "fill-in",
+          "label": {
             "en": "Whose heart & soul is entwined with yours?",
             "de": "Wessen Herz und Seele ist mit deiner verwoben?"
-          }
+          },
+          "multiline": true
         },
         {
-          "id": "text-13",
-          "type": "text",
-          "style": "question",
-          "text": {
+          "id": "question-who-taught-you-the-secret-ways",
+          "type": "fill-in",
+          "label": {
             "en": "Who taught you the secret ways?",
             "de": "Wer hat dich die geheimen Wege gelehrt?"
-          }
+          },
+          "multiline": true
         },
         {
-          "id": "text-14",
-          "type": "text",
-          "style": "question",
-          "text": {
+          "id": "question-who-is-beloved-by-the-goddess-your-charg",
+          "type": "fill-in",
+          "label": {
             "en": "Who is beloved by the goddess, your charge to nurture/guide/protect/heal?",
             "de": "Wer ist der Göttin lieb und teuer und dir anvertraut, um ihn zu hegen/leiten/schützen/heilen?"
-          }
+          },
+          "multiline": true
         },
         {
           "id": "step-5",
@@ -1454,40 +1445,40 @@
           }
         },
         {
-          "id": "text-15",
-          "type": "text",
-          "style": "question",
-          "text": {
+          "id": "question-which-one-of-you-do-the-spirits-whisper-",
+          "type": "fill-in",
+          "label": {
             "en": "Which one of you do the spirits whisper of?",
             "de": "Von wem von euch flüstern die Geister?"
-          }
+          },
+          "multiline": true
         },
         {
-          "id": "text-16",
-          "type": "text",
-          "style": "question",
-          "text": {
+          "id": "question-which-one-of-you-has-joined-me-in-a-sacr",
+          "type": "fill-in",
+          "label": {
             "en": "Which one of you has joined me in a sacred rite?",
             "de": "Wer von euch hat mit mir einen heiligen Ritus begangen?"
-          }
+          },
+          "multiline": true
         },
         {
-          "id": "text-17",
-          "type": "text",
-          "style": "question",
-          "text": {
+          "id": "question-which-of-you-has-made-a-blood-oath-with-",
+          "type": "fill-in",
+          "label": {
             "en": "Which of you has made a blood-oath with me?",
             "de": "Wer von euch hat mit mir einen Bluteid geschworen?"
-          }
+          },
+          "multiline": true
         },
         {
-          "id": "text-18",
-          "type": "text",
-          "style": "question",
-          "text": {
+          "id": "question-which-one-of-you-doubts-the-power-of-dan",
+          "type": "fill-in",
+          "label": {
             "en": "Which one of you doubts the power of Danu?",
             "de": "Wer von euch zweifelt an Danus Macht?"
-          }
+          },
+          "multiline": true
         },
         {
           "id": "step-7",

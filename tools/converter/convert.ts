@@ -94,16 +94,14 @@ export function convertAll(readSource: (path: string) => string): { outputs: Map
         block.options.push({ id: 'write-in', label: english('___'), blank: true })
       }
     }
-    // The playbooks have no pronouns in the book, only "I am called…"; the app adds them after the name,
-    // as the book does for followers (he / she / they / ___, Book I p. 145). Decided by the user 2026-12-06.
-    const blocks = p.entries[0].blocks
-    const nameAt = blocks.findIndex((b) => b.id === 'name')
-    if (nameAt >= 0 && !blocks.some((b) => b.id === 'pronouns')) {
-      blocks.splice(nameAt + 1, 0, {
-        id: 'pronouns', type: 'choice', label: english('Pronouns'), pick: 1, appExtra: true,
-        options: [...['he', 'she', 'they'].map((pr) => ({ id: pr, label: english(pr) })), { id: 'write-in', label: english('___'), blank: true }],
-      })
-    } else if (nameAt < 0) appFlags.push({ file: `book1/${p.name}.txt`, entryId: p.entries[0].id, message: 'no name field found, so no pronouns added' })
+    // "Choose 1 on each line, or make something up" (every playbook's Appearance): each line gets an
+    // empty option to write your own, like the Instinct list. No pronouns: the book has none on the
+    // playbooks (the user decided 2026-12-06 to leave them out again).
+    for (const block of p.entries[0].blocks) {
+      if (block.type === 'choice' && block.id.startsWith('appearance') && !block.options.some((o) => o.blank)) {
+        block.options.push({ id: 'write-in', label: english('___'), blank: true })
+      }
+    }
   }
   const groups = [
     { title: 'Basic moves', entries: basic.entries },

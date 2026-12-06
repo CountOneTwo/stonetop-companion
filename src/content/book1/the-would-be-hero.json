@@ -573,6 +573,14 @@
                 "en": "all grown up",
                 "de": "erwachsen"
               }
+            },
+            {
+              "id": "write-in",
+              "label": {
+                "en": "___",
+                "de": "___"
+              },
+              "blank": true
             }
           ]
         },
@@ -605,6 +613,14 @@
                 "en": "quiet voice",
                 "de": "leise Stimme"
               }
+            },
+            {
+              "id": "write-in",
+              "label": {
+                "en": "___",
+                "de": "___"
+              },
+              "blank": true
             }
           ]
         },
@@ -651,6 +667,14 @@
                 "en": "thick",
                 "de": "stämmig"
               }
+            },
+            {
+              "id": "write-in",
+              "label": {
+                "en": "___",
+                "de": "___"
+              },
+              "blank": true
             }
           ]
         },
@@ -683,6 +707,14 @@
                 "en": "soulful eyes",
                 "de": "seelenvolle Augen"
               }
+            },
+            {
+              "id": "write-in",
+              "label": {
+                "en": "___",
+                "de": "___"
+              },
+              "blank": true
             }
           ]
         },
@@ -829,47 +861,6 @@
             "en": "I am called...",
             "de": "Man nennt mich …"
           }
-        },
-        {
-          "id": "pronouns",
-          "type": "choice",
-          "label": {
-            "en": "Pronouns",
-            "de": "Pronomen"
-          },
-          "pick": 1,
-          "appExtra": true,
-          "options": [
-            {
-              "id": "he",
-              "label": {
-                "en": "he",
-                "de": "er"
-              }
-            },
-            {
-              "id": "she",
-              "label": {
-                "en": "she",
-                "de": "sie"
-              }
-            },
-            {
-              "id": "they",
-              "label": {
-                "en": "they",
-                "de": "they"
-              }
-            },
-            {
-              "id": "write-in",
-              "label": {
-                "en": "___",
-                "de": "___"
-              },
-              "blank": true
-            }
-          ]
         },
         {
           "id": "heading/stats",
@@ -1466,40 +1457,40 @@
           }
         },
         {
-          "id": "text-10",
-          "type": "text",
-          "style": "question",
-          "text": {
+          "id": "question-whose-heart-do-you-hope-to-win",
+          "type": "fill-in",
+          "label": {
             "en": "Whose heart do you hope to win?",
             "de": "Wessen Herz hoffst du zu gewinnen?"
-          }
+          },
+          "multiline": true
         },
         {
-          "id": "text-11",
-          "type": "text",
-          "style": "question",
-          "text": {
+          "id": "question-who-is-counting-on-you",
+          "type": "fill-in",
+          "label": {
             "en": "Who is counting on you?",
             "de": "Wer zählt auf dich?"
-          }
+          },
+          "multiline": true
         },
         {
-          "id": "text-12",
-          "type": "text",
-          "style": "question",
-          "text": {
+          "id": "question-who-quietly-understands-the-path-you-are",
+          "type": "fill-in",
+          "label": {
             "en": "Who quietly understands the path you are on?",
             "de": "Wer versteht still den Weg, den du gehst?"
-          }
+          },
+          "multiline": true
         },
         {
-          "id": "text-13",
-          "type": "text",
-          "style": "question",
-          "text": {
+          "id": "question-who-do-you-intend-to-prove-wrong",
+          "type": "fill-in",
+          "label": {
             "en": "Who do you intend to prove wrong?",
             "de": "Wem willst du beweisen, dass er sich irrt?"
-          }
+          },
+          "multiline": true
         },
         {
           "id": "step-5",
@@ -1522,40 +1513,40 @@
           }
         },
         {
-          "id": "text-14",
-          "type": "text",
-          "style": "question",
-          "text": {
+          "id": "question-which-one-of-you-is-my-closest-truest-fr",
+          "type": "fill-in",
+          "label": {
             "en": "Which one of you is my closest, truest friend?",
             "de": "Wer von euch ist mein engster, treuester Freund?"
-          }
+          },
+          "multiline": true
         },
         {
-          "id": "text-15",
-          "type": "text",
-          "style": "question",
-          "text": {
+          "id": "question-which-one-of-you-believes-in-me-despite-",
+          "type": "fill-in",
+          "label": {
             "en": "Which one of you believes in me, despite it all?",
             "de": "Wer von euch glaubt trotz allem an mich?"
-          }
+          },
+          "multiline": true
         },
         {
-          "id": "text-16",
-          "type": "text",
-          "style": "question",
-          "text": {
+          "id": "question-which-one-of-you-has-promised-to-teach-m",
+          "type": "fill-in",
+          "label": {
             "en": "Which one of you has promised to teach me?",
             "de": "Wer von euch hat versprochen, mich zu unterrichten?"
-          }
+          },
+          "multiline": true
         },
         {
-          "id": "text-17",
-          "type": "text",
-          "style": "question",
-          "text": {
+          "id": "question-which-one-of-you-have-i-hurt-through-wha",
+          "type": "fill-in",
+          "label": {
             "en": "Which one of you have I hurt, through what I have done or what I've failed to do?",
             "de": "Wem von euch habe ich wehgetan, durch das, was ich getan oder zu tun versäumt habe?"
-          }
+          },
+          "multiline": true
         },
         {
           "id": "step-7",

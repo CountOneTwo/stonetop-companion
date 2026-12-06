@@ -475,13 +475,21 @@ describe('inserts', () => {
     }
   })
 
-  it('adds pronouns (not in the book) right after each playbook\'s name, marked as an app extra', () => {
+  it('has no pronouns on the playbooks (the book has none), and a write-in on each appearance line', () => {
     for (const name of playbookFiles) {
       const blocks = entries(name)[0].blocks
-      const at = blocks.findIndex((b) => b.id === 'name')
-      const pronouns = blocks[at + 1]
-      expect(pronouns.type === 'choice' && pronouns.id === 'pronouns' && pronouns.appExtra, name).toBe(true)
-      expect(pronouns.type === 'choice' && pronouns.options.map((o) => o.id), name).toEqual(['he', 'she', 'they', 'write-in'])
+      expect(blocks.some((b) => b.id === 'pronouns'), name).toBe(false)
+      const lines = blocks.filter((b) => b.type === 'choice' && b.id.startsWith('appearance'))
+      expect(lines.length, name).toBeGreaterThan(0)
+      for (const line of lines) expect(line.type === 'choice' && line.options.at(-1)?.blank, `${name} ${line.id}`).toBe(true)
+    }
+  })
+
+  it('turns the introduction questions into fields to write the answer in (Book I p. 116)', () => {
+    for (const name of playbookFiles) {
+      const questions = entries(name)[0].blocks.filter((b) => b.id.startsWith('question-'))
+      expect(questions.length, name).toBe(8)
+      for (const q of questions) expect(q.type === 'fill-in' && q.multiline, `${name} ${q.id}`).toBe(true)
     }
   })
 

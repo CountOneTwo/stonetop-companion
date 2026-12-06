@@ -579,7 +579,12 @@ export function convertPlaybook(
         case 'step':
           closeChoice()
           blocks.push({ id: uniqueId(`step-${unit.number}`), type: 'text', style: 'step', number: unit.number, text: english(unit.html) })
-          for (const question of unit.questions) blocks.push(textBlock(question))
+          // The questions under a step have a box and room to write the answer (Book I p. 116), so each
+          // is a field; other text under a step stays text.
+          for (const question of unit.questions) {
+            if (question.kind === 'question') blocks.push({ id: uniqueId(`question-${slug(plainText(question.html)).slice(0, 40)}`), type: 'fill-in', label: english(question.html), multiline: true })
+            else blocks.push(textBlock(question))
+          }
           break
         case 'stats':
           closeChoice()
