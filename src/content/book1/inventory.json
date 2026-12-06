@@ -26,7 +26,7 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "When you <b><i>Outfit</i></b>, mark a number of ◇"
+            "en": "When you <b><i>Outfit</i></b>, mark a number of ◇ below, on specific items or Undefined."
           }
         },
         {
@@ -40,7 +40,7 @@
             {
               "id": "light-load",
               "label": {
-                "en": "<b>light load</b> (<i>quick & quiet</i>), mark up to 3"
+                "en": "<b>light load</b> (<i>quick & quiet</i>), mark up to 3 ◇"
               }
             },
             {
@@ -71,7 +71,7 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "When you <b><i>Have What You Need</i></b>, move ◇ from here to …"
+            "en": "When you <b><i>Have What You Need</i></b>, move ◇ from here to ◇ below."
           }
         },
         {
@@ -79,7 +79,7 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "Use supplies to Recover, Make Camp, or have extra …"
+            "en": "Use supplies to Recover, Make Camp, or have extra <i>small</i> items."
           }
         },
         {
@@ -128,18 +128,86 @@
           }
         },
         {
-          "id": "text-5",
-          "type": "text",
-          "style": "paragraph",
-          "text": {
-            "en": "Other things (animals, kits, stashed items, etc.) below, on specific items or Undefined."
-          }
-        },
-        {
           "id": "possessions",
-          "type": "fill-in",
+          "type": "choice",
           "label": {
             "en": "Possessions, items, loot"
+          },
+          "pick": 8,
+          "minimumPick": 0,
+          "options": [
+            {
+              "id": "line-1",
+              "label": {
+                "en": "___"
+              },
+              "blank": true,
+              "load": 1
+            },
+            {
+              "id": "line-2",
+              "label": {
+                "en": "___"
+              },
+              "blank": true,
+              "load": 1
+            },
+            {
+              "id": "line-3",
+              "label": {
+                "en": "___"
+              },
+              "blank": true,
+              "load": 1
+            },
+            {
+              "id": "line-4",
+              "label": {
+                "en": "___"
+              },
+              "blank": true,
+              "load": 2
+            },
+            {
+              "id": "line-5",
+              "label": {
+                "en": "___"
+              },
+              "blank": true,
+              "load": 2
+            },
+            {
+              "id": "line-6",
+              "label": {
+                "en": "___"
+              },
+              "blank": true,
+              "load": 2
+            },
+            {
+              "id": "line-7",
+              "label": {
+                "en": "___"
+              },
+              "blank": true,
+              "load": 2
+            },
+            {
+              "id": "line-8",
+              "label": {
+                "en": "___"
+              },
+              "blank": true,
+              "load": 2
+            }
+          ],
+          "addsToInventory": true
+        },
+        {
+          "id": "other-things",
+          "type": "fill-in",
+          "label": {
+            "en": "Other things (animals, kits, stashed items, etc.)"
           },
           "multiline": true
         },
@@ -152,19 +220,19 @@
           }
         },
         {
+          "id": "text-6",
+          "type": "text",
+          "style": "paragraph",
+          "text": {
+            "en": "Fit in a pocket, pouch, or boot."
+          }
+        },
+        {
           "id": "text-7",
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "… below. Fit in a pocket, pouch, or boot."
-          }
-        },
-        {
-          "id": "text-8",
-          "type": "text",
-          "style": "paragraph",
-          "text": {
-            "en": "When you <b><i>Outfit</i></b>, mark below equal to 4+Prosperity."
+            "en": "When you <b><i>Outfit</i></b>, mark □ below equal to 4+Prosperity."
           }
         },
         {
@@ -174,14 +242,14 @@
             "en": "Undefined small items"
           },
           "style": "boxes",
-          "maximum": 1
+          "maximum": 6
         },
         {
-          "id": "text-9",
+          "id": "text-8",
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "When you <b><i>Have What You Need</i></b>, move from here to items below, or expend supplies to mark an additional."
+            "en": "When you <b><i>Have What You Need</i></b>, move □ from here to items below, or expend supplies to mark an additional □."
           }
         },
         {
@@ -219,6 +287,74 @@
           ]
         },
         {
+          "id": "other-small-items",
+          "type": "choice",
+          "label": {
+            "en": "Other small items"
+          },
+          "pick": 8,
+          "minimumPick": 0,
+          "options": [
+            {
+              "id": "line-1",
+              "label": {
+                "en": "___"
+              },
+              "blank": true
+            },
+            {
+              "id": "line-2",
+              "label": {
+                "en": "___"
+              },
+              "blank": true
+            },
+            {
+              "id": "line-3",
+              "label": {
+                "en": "___"
+              },
+              "blank": true
+            },
+            {
+              "id": "line-4",
+              "label": {
+                "en": "___"
+              },
+              "blank": true
+            },
+            {
+              "id": "line-5",
+              "label": {
+                "en": "___"
+              },
+              "blank": true
+            },
+            {
+              "id": "line-6",
+              "label": {
+                "en": "___"
+              },
+              "blank": true
+            },
+            {
+              "id": "line-7",
+              "label": {
+                "en": "___"
+              },
+              "blank": true
+            },
+            {
+              "id": "line-8",
+              "label": {
+                "en": "___"
+              },
+              "blank": true
+            }
+          ],
+          "addsToInventory": true
+        },
+        {
           "id": "heading/prosperity",
           "type": "text",
           "style": "heading",
@@ -227,44 +363,44 @@
           }
         },
         {
-          "id": "prosperity-1",
-          "type": "text",
-          "style": "bullet",
-          "text": {
-            "en": "-1 Gear is <i>crude</i>"
-          }
-        },
-        {
-          "id": "prosperity-2",
-          "type": "text",
-          "style": "bullet",
-          "text": {
-            "en": "+0"
-          }
-        },
-        {
-          "id": "prosperity-3",
-          "type": "text",
-          "style": "bullet",
-          "text": {
-            "en": "+1 <i>x</i>=1 piercing"
-          }
-        },
-        {
-          "id": "prosperity-4",
-          "type": "text",
-          "style": "bullet",
-          "text": {
-            "en": "+2 <i>x</i>=2 piercing"
-          }
-        },
-        {
-          "id": "prosperity-5",
-          "type": "text",
-          "style": "bullet",
-          "text": {
-            "en": "+3 <i>x</i>=3 piercing"
-          }
+          "id": "prosperity",
+          "type": "choice",
+          "label": {
+            "en": "Prosperity"
+          },
+          "pick": 1,
+          "options": [
+            {
+              "id": "minus-1",
+              "label": {
+                "en": "-1 Gear is <i>crude</i>"
+              }
+            },
+            {
+              "id": "plus-0",
+              "label": {
+                "en": "+0"
+              }
+            },
+            {
+              "id": "plus-1",
+              "label": {
+                "en": "+1 <i>x</i>=1 piercing"
+              }
+            },
+            {
+              "id": "plus-2",
+              "label": {
+                "en": "+2 <i>x</i>=2 piercing"
+              }
+            },
+            {
+              "id": "plus-3",
+              "label": {
+                "en": "+3 <i>x</i>=3 piercing"
+              }
+            }
+          ]
         }
       ],
       "links": [
@@ -343,7 +479,7 @@
           "type": "item",
           "load": 1,
           "details": {
-            "en": "(4+Prosperity uses ◇◇◇◇◇◇ )"
+            "en": "(4+Prosperity uses ○○○○○○)"
           }
         },
         {
@@ -380,7 +516,7 @@
           "type": "item",
           "load": 1,
           "details": {
-            "en": "(4+Prosperity uses ◇◇◇◇◇◇ )"
+            "en": "(4+Prosperity uses ○○○○○○)"
           }
         },
         {
@@ -417,7 +553,7 @@
           "type": "item",
           "load": 1,
           "details": {
-            "en": "(4+Prosperity uses ◇◇◇◇◇◇ )"
+            "en": "(4+Prosperity uses ○○○○○○)"
           }
         },
         {
@@ -697,7 +833,7 @@
           "type": "item",
           "load": 1,
           "details": {
-            "en": "(◇◇◇ hours, <i>close</i>, <i>area</i>, <i>crude</i>)"
+            "en": "(○○○ hours, <i>close</i>, <i>area</i>, <i>crude</i>)"
           }
         },
         {
@@ -734,7 +870,7 @@
           "type": "item",
           "load": 1,
           "details": {
-            "en": "(◇◇◇◇◇ hours, for lamp/lantern, useless as a weapon)"
+            "en": "(○○○○○ hours, for lamp/lantern, useless as a weapon)"
           }
         },
         {
@@ -995,7 +1131,7 @@
           "type": "item",
           "load": 1,
           "details": {
-            "en": "(<i>near</i>, <i>x</i> piercing, ◇ low ammo, all out)"
+            "en": "(<i>near</i>, <i>x</i> piercing, ○ low ammo, ○ all out)"
           }
         },
         {
@@ -1005,7 +1141,7 @@
             "en": "Ammo"
           },
           "style": "boxes",
-          "maximum": 1
+          "maximum": 2
         }
       ],
       "links": [
@@ -1032,7 +1168,7 @@
           "type": "item",
           "load": 1,
           "details": {
-            "en": "(<i>x</i> piercing, plenty left, low ammo, all out)◇◇"
+            "en": "(<i>x</i> piercing, ○ plenty left, ○ low ammo, ○ all out)"
           }
         },
         {
@@ -1042,7 +1178,7 @@
             "en": "Ammo"
           },
           "style": "boxes",
-          "maximum": 2
+          "maximum": 3
         }
       ],
       "links": [
@@ -1069,8 +1205,17 @@
           "type": "item",
           "load": 1,
           "details": {
-            "en": "a few, iron (<i>thrown</i>, <i>x</i> piercing, +1 damage, all out)"
+            "en": "a few, iron (<i>thrown</i>, <i>x</i> piercing, +1 damage, ○ all out)"
           }
+        },
+        {
+          "id": "uses",
+          "type": "track",
+          "label": {
+            "en": "Ammo"
+          },
+          "style": "boxes",
+          "maximum": 1
         }
       ],
       "links": [
@@ -1210,7 +1355,7 @@
           "type": "item",
           "load": 0,
           "details": {
-            "en": "(<i>near</i>, <i>reload</i>, <i>awkward</i>, ◇ low ammo, all out)◇"
+            "en": "(<i>near</i>, <i>reload</i>, <i>awkward</i>, ○ low ammo, ○ all out)"
           },
           "small": true
         },
@@ -1358,7 +1503,7 @@
           "type": "item",
           "load": 0,
           "details": {
-            "en": "skin (◇◇ uses)"
+            "en": "skin (○○ uses)"
           },
           "small": true
         },

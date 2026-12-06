@@ -251,28 +251,43 @@ export const playbookCorrections: Record<string, PlaybookCorrections> = {
 
 /**
  * The Inventory insert (Book I, p. 142): its two columns were glued together by the extraction.
- * Source line (tag and text, as in the file) → the lines it should be. "…" marks text that is cut off
- * in the source. Flagged until checked against the book (inventoryLinesChecked).
+ * Source line (tag and text, as in the file) → the lines it should be, as printed (checked against a
+ * photo of the page from the user, 2026-12-06). The page prints three kinds of boxes: ◇ is load,
+ * ○ are uses and ammo to mark off (the source turned them into ◇), □ are small items.
  */
 export const inventoryLines: Record<string, string[]> = {
-  // The end of this line landed further down, under "Possessions, items, loot".
+  // The end of this sentence landed under "Possessions, items, loot".
+  'P\tWhen you <b><i>Outfit</i></b>, mark a number of ◇': ['P\tWhen you <b><i>Outfit</i></b>, mark a number of ◇ below, on specific items or Undefined.'],
+  'B\tFor a <b>light load</b> (<i>quick & quiet</i>), mark up to 3': ['B\tFor a <b>light load</b> (<i>quick & quiet</i>), mark up to 3 ◇'],
   'B\tFor a <b>heavy load</b> (<i>noisy, slow, hot, quick to tire</i>': ['B\tFor a <b>heavy load</b> (<i>noisy, slow, hot, quick to tire</i>), mark 7-9 ◇'],
   'P\t), mark 7-9 ◇': [],
-  'P\tWhen you <b><i>Have What You Need</i></b>, move ◇ from here to': ['P\tWhen you <b><i>Have What You Need</i></b>, move ◇ from here to …'],
+  'P\tWhen you <b><i>Have What You Need</i></b>, move ◇ from here to': ['P\tWhen you <b><i>Have What You Need</i></b>, move ◇ from here to ◇ below.'],
   'P\t◇ <b>Even more supplies</b> (4+Prosperity uses ◇◇◇◇◇◇ Use supplies to Recover, Make Camp, or have extra': [
-    'P\t◇ <b>Even more supplies</b> (4+Prosperity uses ◇◇◇◇◇◇ )',
-    'P\tUse supplies to Recover, Make Camp, or have extra …',
+    'P\t◇ <b>Even more supplies</b> (4+Prosperity uses ○○○○○○)',
+    'P\tUse supplies to Recover, Make Camp, or have extra <i>small</i> items.',
   ],
   'P\t◇◇ <b>Firewood</b> (enough to last 1 full night, <i>reach</i>, <i>area</i>': ['P\t◇◇ <b>Firewood</b> (enough to last 1 full night, <i>reach</i>, <i>area</i>)'],
-  // As on the Crew sheet; the rest of the line landed in the Sack line.
-  'P\t◇ <b>Bow & iron arrows</b> (<i>near</i>, <i>x</i> piercing, ◇': ['P\t◇ <b>Bow & iron arrows</b> (<i>near</i>, <i>x</i> piercing, ◇ low ammo, all out)'],
-  'P\t◇ below. Fit in a pocket, pouch, or boot.': ['P\t… below. Fit in a pocket, pouch, or boot.'],
+  'P\t◇ <b>Bow & iron arrows</b> (<i>near</i>, <i>x</i> piercing, ◇': ['P\t◇ <b>Bow & iron arrows</b> (<i>near</i>, <i>x</i> piercing, ○ low ammo, ○ all out)'],
+  'P\t◇ <b>Extra arrows</b> (<i>x</i> piercing, plenty left, low ammo, all out)◇◇': ['P\t◇ <b>Extra arrows</b> (<i>x</i> piercing, ○ plenty left, ○ low ammo, ○ all out)'],
+  'P\t◇ <b>Javelins</b>, a few, iron (<i>thrown</i>, <i>x</i> piercing, +1 damage, all out)': ['P\t◇ <b>Javelins</b>, a few, iron (<i>thrown</i>, <i>x</i> piercing, +1 damage, ○ all out)'],
+  // "Possessions, items, loot" is followed by lines to write on (inventoryBlankLines), then a field.
+  'P\tOther things (animals, kits, stashed items, etc.) below, on specific items or Undefined.': ['WRITE\tOther things (animals, kits, stashed items, etc.)'],
+  'P\t◇ below. Fit in a pocket, pouch, or boot.': ['P\tFit in a pocket, pouch, or boot.'],
+  'P\tWhen you <b><i>Outfit</i></b>, mark below equal to 4+Prosperity.': ['P\tWhen you <b><i>Outfit</i></b>, mark □ below equal to 4+Prosperity.'],
   'P\t◇ )': [],
+  'P\t◇ <b>Undefined</b> <i>small</i> items.': ['P\t<b>Undefined</b> □□□□□□'],
+  'P\tWhen you <b><i>Have What You Need</i></b>, move from here to items below, or expend supplies to mark an additional.': [
+    'P\tWhen you <b><i>Have What You Need</i></b>, move □ from here to items below, or expend supplies to mark an additional □.',
+  ],
+  'C\t<b>Sling</b> (<i>near</i>, <i>reload</i>, <i>awkward</i>, ◇ low ammo, all out)◇': ['C\t<b>Sling</b> (<i>near</i>, <i>reload</i>, <i>awkward</i>, ○ low ammo, ○ all out)'],
   'C\t<b>Tinderbox</b> (<i>slow</i>) )': ['C\t<b>Tinderbox</b> (<i>slow</i>)'],
   'C\t<b>Awl Bowstring</b>': ['C\t<b>Awl</b>', 'C\t<b>Bowstring</b>'],
   'C\t<b>Sack</b> (empty) low ammo, all out) <b>Sawdust Tallow</b>': ['C\t<b>Sack</b> (empty)', 'C\t<b>Sawdust</b>', 'C\t<b>Tallow</b>'],
 }
-export const inventoryLinesChecked = false
+export const inventoryLinesChecked = true
+
+/** The Inventory insert's lines to write on, missing from the source: their load each, and the small ones. */
+export const inventoryBlankLines = { possessions: [1, 1, 1, 2, 2, 2, 2, 2], smallItems: 8 }
 
 /** Shorter block ids for long section names (block ids are stored in characters, so they must stay stable). */
 export const sectionIds: Record<string, string> = {

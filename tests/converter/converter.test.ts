@@ -490,6 +490,19 @@ describe('gear', () => {
     expect(block(insert, 'entry-list', 'small-items').entryIds).toHaveLength(small.length)
     expect(block(insert, 'choice', 'load').options.map((o) => o.id)).toEqual(['light-load', 'normal-load', 'heavy-load'])
     expect(block(insert, 'track', 'undefined').maximum).toBe(9)
+    expect(block(insert, 'track', 'undefined-small').maximum).toBe(6)
+    // Lines to write your own items on: 3 with ◇, 5 with ◇◇; 8 for small items.
+    expect(block(insert, 'choice', 'possessions').options.map((o) => o.load)).toEqual([1, 1, 1, 2, 2, 2, 2, 2])
+    expect(block(insert, 'choice', 'other-small-items').options.every((o) => o.blank)).toBe(true)
+    expect(block(insert, 'choice', 'prosperity').options.map((o) => o.id)).toEqual(['minus-1', 'plus-0', 'plus-1', 'plus-2', 'plus-3'])
+  })
+
+  it('reads the circles after an item as boxes to mark off (as printed on p. 142)', () => {
+    const items = entries('inventory')
+    expect(block(entry(items, 'item/extra-arrows'), 'item').details?.en).toBe('(<i>x</i> piercing, ○ plenty left, ○ low ammo, ○ all out)')
+    expect(block(entry(items, 'item/extra-arrows'), 'track')).toMatchObject({ label: { en: 'Ammo' }, maximum: 3 })
+    expect(block(entry(items, 'item/sling'), 'track').maximum).toBe(2)
+    expect(block(entry(items, 'item/supplies'), 'track')).toMatchObject({ label: { en: 'Uses' }, maximum: 6 })
   })
 
   const arcana = (name: string): Entry[] => JSON.parse(outputs.get(`src/content/book2/${name}.json`) ?? '{"entries":[]}').entries

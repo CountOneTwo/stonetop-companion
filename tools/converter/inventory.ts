@@ -9,7 +9,7 @@
 // Its two columns were glued together by the extraction: those lines are fixed by hand
 // (corrections.ts → inventoryLines) and flagged until checked against the book.
 import type { Block, ChoiceBlock, Entry, TrackBlock } from '../../src/core/model'
-import { inventoryLines, inventoryLinesChecked } from './corrections'
+import { inventoryBlankLines, inventoryLines, inventoryLinesChecked } from './corrections'
 import { FlagList, type Flag } from './flags'
 import { cleanInline, english, plainText, slug } from './inline'
 import { parseSource, type Marker } from './markers'
@@ -25,12 +25,13 @@ function item(lineHtml: string, small: boolean, page: number | undefined): Entry
   if (!m) return undefined
   const [, diamonds, first, alternative, rest] = m
   const name = alternative ? `${first} ${plainText(alternative)}` : first
-  const details = rest.replace(/^,\s*/, '').trim()
+  // After the name, the page prints circles to mark off ("○○○ hours", "uses ○○○○○○", "○ low ammo, ○ all out");
+  // the source turned them into ◇.
+  const details = rest.replace(/^,\s*/, '').replace(/◇/g, '○').replace(/\s+\)/g, ')').trim()
   const blocks: Block[] = [{ id: 'item', type: 'item', load: diamonds.length, ...(details ? { details: english(details) } : {}), ...(small ? { small: true } : {}) }]
-  // Boxes to mark off: "◇◇◇ hours", "uses ◇◇◇◇◇◇", "◇ low ammo"; a stray "◇◇" after the brackets too.
-  const boxes = (details.match(/◇/g) ?? []).length
+  const boxes = (details.match(/○/g) ?? []).length
   if (boxes > 0) {
-    const label = /hours/.test(details) ? 'Hours' : /uses/.test(details) ? 'Uses' : /ammo/.test(details) ? 'Ammo' : 'Marks'
+    const label = /hours/.test(details) ? 'Hours' : /uses/.test(details) ? 'Uses' : /all out/.test(details) ? 'Ammo' : 'Marks'
     blocks.push({ id: 'uses', type: 'track', label: english(label), style: 'boxes', maximum: boxes } satisfies TrackBlock)
   }
   return {
@@ -97,15 +98,20 @@ export function convertInventory(text: string, file: string): InventoryResult {
       prosperity.push(h)
       continue
     }
+    if (m.tag === 'WRITE') {
+      // "Other things (animals, kits, stashed items, etc.)": room to write.
+      blocks.push({ id: 'other-things', type: 'fill-in', label: english(h), multiline: true })
+      continue
+    }
     if (m.tag === 'C' && section === 'Small items') {
       add(item(h, true, page), m.line, smallItems)
       continue
     }
     if (m.tag !== 'P') continue
-    // "Undefined ◇◇◇◇◇◇◇◇◇" / "◇ Undefined small items.": boxes for Have What You Need.
-    if (/^◇*\s*<b>Undefined<\/b>/.test(h)) {
+    // "Undefined ◇◇◇◇◇◇◇◇◇" / "Undefined □□□□□□" (small items): boxes for Have What You Need.
+    if (/^<b>Undefined<\/b>/.test(h)) {
       const small = section === 'Small items'
-      blocks.push({ id: small ? 'undefined-small' : 'undefined', type: 'track', label: english(small ? 'Undefined small items' : 'Undefined'), style: 'boxes', maximum: (plain.match(/◇/g) ?? []).length })
+      blocks.push({ id: small ? 'undefined-small' : 'undefined', type: 'track', label: english(small ? 'Undefined small items' : 'Undefined'), style: 'boxes', maximum: (plain.match(/[◇□]/g) ?? []).length })
       continue
     }
     if (/^◇+\s*<b>/.test(h)) {
@@ -121,11 +127,38 @@ export function convertInventory(text: string, file: string): InventoryResult {
     blocks.splice(at < 0 ? blocks.length : at, 0, block)
   }
   before('heading/possessions-items-loot', { id: 'items', type: 'entry-list', label: english('Items'), entryIds: items.map((e) => e.id) })
-  // A place to note other things (animals, kits, stashed items, …).
-  before('heading/small-items', { id: 'possessions', type: 'fill-in', label: english('Possessions, items, loot'), multiline: true })
+  // Lines to write your own items on, with their load printed in front (◇ or ◇◇).
+  const blank = (n: number, load: number) => ({ id: `line-${n + 1}`, label: english('___'), blank: true, ...(load ? { load } : {}) })
+  const possessions = inventoryBlankLines.possessions
+  const afterPossessions = blocks.findIndex((b) => b.id === 'heading/possessions-items-loot') + 1
+  blocks.splice(afterPossessions, 0, {
+    id: 'possessions',
+    type: 'choice',
+    label: english('Possessions, items, loot'),
+    pick: possessions.length,
+    minimumPick: 0,
+    options: possessions.map((load, n) => blank(n, load)),
+    addsToInventory: true,
+  })
   before('heading/prosperity', { id: 'small-items', type: 'entry-list', label: english('Small items'), entryIds: smallItems.map((e) => e.id) })
-  // The Prosperity row: what the steading's Prosperity does to gear (to read, not to pick).
-  for (const [n, line] of prosperity.entries()) blocks.push({ id: `prosperity-${n + 1}`, type: 'text', style: 'bullet', text: english(line) })
+  before('heading/prosperity', {
+    id: 'other-small-items',
+    type: 'choice',
+    label: english('Other small items'),
+    pick: inventoryBlankLines.smallItems,
+    minimumPick: 0,
+    options: Array.from({ length: inventoryBlankLines.smallItems }, (_, n) => blank(n, 0)),
+    addsToInventory: true,
+  })
+  // The Prosperity row: the steading's Prosperity, ticked, says what gear is like.
+  if (prosperity.length) {
+    // "-1 Gear is crude" → id "minus-1", "+2 x=2 piercing" → "plus-2".
+    const valueId = (line: string) => {
+      const value = plainText(line).split(' ')[0]
+      return value.startsWith('-') ? `minus-${value.slice(1)}` : `plus-${value.replace('+', '')}`
+    }
+    blocks.push({ id: 'prosperity', type: 'choice', label: english('Prosperity'), pick: 1, options: prosperity.map((line) => ({ id: valueId(line), label: english(line) })) })
+  }
   if (!inventoryLinesChecked) {
     flags.add(`${Object.keys(inventoryLines).length} lines were untangled by hand (the source glued two columns together; "…" marks text cut off in the source); check against the book.`, undefined, insertId)
   }

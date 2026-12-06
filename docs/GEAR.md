@@ -16,6 +16,7 @@
 ## 2. Inventory and load (decided 2026-12-05)
 - Each item shows its name, tags and **use boxes** (◇) that can be ticked off.
 - **What ◇ means in the book** (confirmed by the user 2026-12-05): ◇ printed **in front of an item** is its **load** (◇ = 1, ◇◇ = 2). ◇ printed after a word, such as "◇◇ uses" or a status, are **boxes to mark off**. A move's marks printed as "◇◇ | ◇" are separate rows (Up With People: 2 for you, 1 for the other person). The converter stores load as `load` on the option.
+- **Three kinds of boxes on the Inventory insert** (seen on the printed page, 2026-12-06): ◇ is load; ○ are uses and ammo to mark off ("○○○ hours", "○ low ammo, ○ all out"); □ are small items, of which you mark 4+Prosperity when you Outfit. The insert also has lines to write your own items on (3 with ◇, 5 with ◇◇, and 8 small ones).
 - Weapons can be marked **equipped** (at hand); equipped weapons and their tags show on the Sheet tab and in the GM's overview (`INTERFACE.md` B2).
 - The app **adds up the load** of what the character carries.
 - Before setting out, the player chooses the **load level** they go out with (the book has named levels, e.g. light / normal / heavy; exact names and limits from the Inventory insert). The chosen level is shown on the sheet.
