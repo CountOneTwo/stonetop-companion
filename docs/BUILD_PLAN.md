@@ -114,8 +114,9 @@
 |---|---|---|
 | 5.1 | Gear picker and inventory with use boxes; equipped weapons with tags on the Sheet; book/custom marks | Pick special possessions and outfit items; equip a weapon |
 
-> **5.1 status (2026-12-06):** partly built: the item editor for write-in gear lines (GEAR.md 3a), with a search over the books' gear and the first library entries; weapons, load, uses and Prosperity were already on the Sheet and Gear tabs.
+> **5.1 status (2026-12-06):** built: the item editor for write-in gear lines (GEAR.md 3a), with a search over the books' gear and your library; weapons, load, uses and Prosperity on the Sheet and Gear tabs.
 | 5.2 | Load level and load warning | Go over the chosen load: warning |
+> **5.2 status (2026-12-06):** built: the load card shows the load level from the playbook and "more than a heavy load" past 9 ◇.
 | 5.3 | Arcana, including hidden parts | Give a character an arcanum with a hidden secret |
 > **5.3 status (2026-12-06):** built: "+ Arcanum" on the Gear tab, the arcanum as a card on the character with its hidden side left out until the player taps Reveal, load and weapon from it while kept on you, and the hidden side as a folded spoiler in the finder (GEAR.md 4a).
 | 5.4 | Your library: custom entries from templates, "Copy and change", export/import | Create your own arcanum and give it to another character by file |
@@ -125,6 +126,7 @@
 | # | Step | You can check |
 |---|---|---|
 | 6.1 | Campaigns you run: import characters, flip through, edit; Players overview (key numbers + equipped weapons) as the first screen | Import three characters and flip through them |
+> **6.1 status (2026-12-06):** built: the campaign screen with the Players overview as cards, quick HP and debilities, import there, ‹ › on the sheet (INTERFACE.md B1).
 | 6.2 | GM moves and principles in the reference (GM mode only) | They appear in GM mode, not otherwise |
 | 6.3 | GM board: pin entries as cards, free board, lines between cards, several named boards in named groups; simple list view on phones | Build a "fight" board with a monster and some moves |
 | 6.4 | Opponents panel: compact rows with HP, attacks with tags, and notes | Run a fight with three opponents |

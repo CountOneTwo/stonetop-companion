@@ -77,6 +77,7 @@ See the questions in the current discussion round; answers get folded in here.
 - **Devices**: the GM mainly uses a **laptop, tablet or PC**; that's what the GM side is designed for. On a phone, a board is shown as a simple list of its cards plus the opponents panel.
 - Your **role is set per campaign**: "I play in this one" or "I run this one". So you can play in one group and GM another on the same device.
 - In a campaign you run, the sections below appear; the **Players overview** is the first thing you see.
+- **As built (step 6.1, decided 2026-12-06, the user):** a campaign you run has **Players overview ›** on the start screen, which opens its own campaign screen (`#/campaign/<id>`). There, **Import character file** brings in a player's file, and each character is a **card** side by side (stacked on a phone): name, playbook, level; HP with − / + (red border at 0); armor, XP, load (light/normal/heavy), damage die; the debilities as chips to tick; the weapons carried with their tags. HP and debilities change right on the card; the name opens the full sheet with all tabs, editable, with **‹ ›** in the top bar to flip through the campaign's characters (Back returns to the overview). Boards, reference and notes join this screen in later steps.
 
 ### B2. A GM's campaign
 | Section | What's in it |

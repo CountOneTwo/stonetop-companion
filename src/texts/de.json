@@ -487,5 +487,22 @@
   "library.category.gear": "Ausrüstung (◇ Last)",
   "library.category.small": "Kleiner Gegenstand",
   "library.category.minor": "Kleines Arkanum",
-  "library.category.major": "Großes Arkanum"
+  "library.category.major": "Großes Arkanum",
+  "campaign.overview": "Spielerübersicht",
+  "campaign.openOverview": "Spielerübersicht",
+  "campaign.players": "Spieler",
+  "campaign.importPlayer": "Charakterdatei importieren",
+  "campaign.noPlayers": "Noch keine Charaktere. Bitte deine Spieler um ihre Charakterdatei (⇩ neben ihrem Charakter auf dem Startbildschirm) und importiere sie hier.",
+  "overview.hpDown": "HP −1",
+  "overview.hpUp": "HP +1",
+  "overview.damage": "Schaden",
+  "overview.debilities": "Schwächungen",
+  "overview.noWeapons": "Keine Waffe dabei",
+  "overview.saveError": "Die letzte Änderung konnte nicht gespeichert werden.",
+  "overview.load.0": "leicht",
+  "overview.load.1": "normal",
+  "overview.load.2": "schwer",
+  "overview.load.3": "über schwer",
+  "character.previous": "Vorheriger Charakter",
+  "character.next": "Nächster Charakter"
 }

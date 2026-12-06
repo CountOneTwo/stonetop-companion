@@ -141,6 +141,7 @@
         <header>
           <h2>{campaign.name}</h2>
           <span class="role">{t(`campaign.role.${campaign.role}`)}</span>
+          {#if campaign.role === 'run'}<button type="button" class="overview" onclick={() => go({ screen: 'campaign', campaignId: campaign.id })}>{t('campaign.openOverview')} ›</button>{/if}
           <button type="button" class="icon" title={t('campaign.edit')} aria-label={t('campaign.edit')} onclick={() => openCampaignDialog(campaign)}>✎</button>
           <button type="button" class="icon" title={t('campaign.delete')} aria-label={t('campaign.delete')} onclick={() => removeCampaign(campaign, characters.length)}>🗑</button>
         </header>
@@ -314,6 +315,16 @@
     display: flex;
     flex-wrap: wrap;
     gap: var(--space-2);
+  }
+  .overview {
+    font: inherit;
+    font-size: var(--font-size-small);
+    padding: 2px var(--space-3);
+    border-radius: var(--radius-small);
+    background: var(--color-accent);
+    color: var(--color-on-accent);
+    border: 1px solid var(--color-accent);
+    cursor: pointer;
   }
   .library-line {
     display: flex;

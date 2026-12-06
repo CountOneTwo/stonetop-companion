@@ -487,5 +487,22 @@
   "library.category.gear": "Gear (◇ load)",
   "library.category.small": "Small item",
   "library.category.minor": "Minor arcanum",
-  "library.category.major": "Major arcanum"
+  "library.category.major": "Major arcanum",
+  "campaign.overview": "Players overview",
+  "campaign.openOverview": "Players overview",
+  "campaign.players": "Players",
+  "campaign.importPlayer": "Import character file",
+  "campaign.noPlayers": "No characters yet. Ask your players for their character file (⇩ next to their character on the start screen) and import it here.",
+  "overview.hpDown": "HP −1",
+  "overview.hpUp": "HP +1",
+  "overview.damage": "Damage",
+  "overview.debilities": "Debilities",
+  "overview.noWeapons": "No weapon carried",
+  "overview.saveError": "Could not save the last change.",
+  "overview.load.0": "light",
+  "overview.load.1": "normal",
+  "overview.load.2": "heavy",
+  "overview.load.3": "over heavy",
+  "character.previous": "Previous character",
+  "character.next": "Next character"
 }

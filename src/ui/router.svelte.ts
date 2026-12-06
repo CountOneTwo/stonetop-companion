@@ -1,6 +1,7 @@
 // Which screen is open, kept in the address after "#" so the phone's back button and reloading work.
 // "#/" start screen, "#/playbook/<id>" a playbook to look at, "#/character/<id>" a character,
-// "#/library" your library, "#/library/<id>" one of its entries in the editor (step 5.4).
+// "#/library" your library, "#/library/<id>" one of its entries in the editor (step 5.4),
+// "#/campaign/<id>" a campaign you run, opening on its Players overview (step 6.1).
 
 export type Route =
   | { screen: 'start' }
@@ -8,6 +9,7 @@ export type Route =
   | { screen: 'character'; characterId: string }
   | { screen: 'library' }
   | { screen: 'entry'; entryId: string }
+  | { screen: 'campaign'; campaignId: string }
 
 /** Reads the screen from the address. */
 function parse(hash: string): Route {
@@ -15,6 +17,7 @@ function parse(hash: string): Route {
   const id = decodeURIComponent(rest.join('/'))
   if (screen === 'playbook' && id) return { screen: 'playbook', playbookId: id }
   if (screen === 'character' && id) return { screen: 'character', characterId: id }
+  if (screen === 'campaign' && id) return { screen: 'campaign', campaignId: id }
   if (screen === 'library') return id ? { screen: 'entry', entryId: id } : { screen: 'library' }
   return { screen: 'start' }
 }
@@ -27,11 +30,22 @@ window.addEventListener('hashchange', () => {
   window.scrollTo(0, 0)
 })
 
+/** The address of a screen. */
+function hashOf(route: Route): string {
+  if (route.screen === 'start') return '#/'
+  if (route.screen === 'playbook') return `#/playbook/${encodeURIComponent(route.playbookId)}`
+  if (route.screen === 'library') return '#/library'
+  if (route.screen === 'entry') return `#/library/${encodeURIComponent(route.entryId)}`
+  if (route.screen === 'campaign') return `#/campaign/${encodeURIComponent(route.campaignId)}`
+  return `#/character/${encodeURIComponent(route.characterId)}`
+}
+
+/** Opens a screen in place of this one (flipping through characters: Back still goes to where you came from). */
+export function goInstead(route: Route): void {
+  location.replace(hashOf(route))
+}
+
 /** Opens a screen (adds it to the browser's history). */
 export function go(route: Route): void {
-  if (route.screen === 'start') location.hash = '#/'
-  else if (route.screen === 'playbook') location.hash = `#/playbook/${encodeURIComponent(route.playbookId)}`
-  else if (route.screen === 'library') location.hash = '#/library'
-  else if (route.screen === 'entry') location.hash = `#/library/${encodeURIComponent(route.entryId)}`
-  else location.hash = `#/character/${encodeURIComponent(route.characterId)}`
+  location.hash = hashOf(route)
 }
