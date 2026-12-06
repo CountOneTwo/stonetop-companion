@@ -21,3 +21,5 @@
 11. **Inventory on every character**: the Inventory insert isn't attached by hand; every character has it, shown on the Gear tab (and it isn't offered under "+ Add insert"). *Default as listed.*
 12. **Moves tab start**: a new character shows its playbook's and inserts' moves plus the basic moves; special, expedition, homefront and follower moves start hidden (one tap shows them). *Default as listed.* Show all at first?
 13. **Tab icons**: the phone tabs use simple symbols (📖 ♥ ⚔ 🎒 🗂 ✎) until the visual design pass. *Default as listed.*
+14. **Backup reminder timing**: after 14 days without an export (if anything changed), "Later" waits 3 days. *Default as listed.*
+15. **What a backup holds**: "Back up all" saves all characters (with their notes) in one file, but not the campaigns themselves (their names and roles); on import you pick the campaign. A full campaign file is step 6.6. *Default as listed.*

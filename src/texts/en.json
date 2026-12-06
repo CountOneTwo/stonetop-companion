@@ -68,5 +68,20 @@
   "inserts.add": "Add insert",
   "inserts.choose": "Choose an insert…",
   "inserts.hint": "Every character has the Inventory insert: it is on the Gear tab.",
-  "sheet.levelUpReady": "Enough XP to level up. Levelling up happens in a quiet stretch at home (Level Up move)."
+  "sheet.levelUpReady": "Enough XP to level up. Levelling up happens in a quiet stretch at home (Level Up move).",
+  "import.button": "Import file",
+  "import.title": "Import characters",
+  "import.into": "Into which campaign?",
+  "import.confirm": "Import",
+  "import.campaignName": "Imported characters",
+  "import.done": "Imported: {count} character(s).",
+  "import.replaceConfirm": "{name} is already on this device. Replace it with the one from the file? (Cancel keeps both: the file's comes in as a copy.)",
+  "import.error.not-json": "This file can't be read: it isn't a character file.",
+  "import.error.not-a-character-file": "This isn't a Stonetop Companion character file.",
+  "import.error.newer-version": "This file comes from a newer version of the app. Update the app (reload it) and try again.",
+  "import.error.damaged": "This character file is damaged and can't be imported.",
+  "backup.all": "Back up all",
+  "backup.reminder": "Your characters live only in this browser. Nothing has been exported for a while: save a backup file now?",
+  "backup.now": "Save backup",
+  "backup.later": "Later"
 }

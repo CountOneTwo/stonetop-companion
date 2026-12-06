@@ -1,6 +1,7 @@
 <!--
   Start screen (INTERFACE.md A1): your campaigns, each with its characters as cards; new campaign,
-  new character, duplicate, delete (asks first). Below: the playbooks to look at.
+  new character, duplicate, delete (asks first); export / import character files and a backup
+  reminder (step 2.3). Below: the playbooks to look at.
 -->
 <script lang="ts">
   import { onMount } from 'svelte'
@@ -15,6 +16,8 @@
   import Dialog from '../blocks/Dialog.svelte'
   import { askToKeepData, database } from '../database'
   import { go } from '../router.svelte'
+  import { exportCharacters, importCharacters } from '../characterFiles'
+  import BackupReminder from './start/BackupReminder.svelte'
   import CharacterCard from './start/CharacterCard.svelte'
   import TopBar from './TopBar.svelte'
 
@@ -79,12 +82,49 @@
     await deleteCharacter(database, character.id)
     await reload()
   }
+
+  // Export and import (step 2.3).
+  const allCharacters = $derived(campaigns.flatMap((c) => c.characters))
+  async function backUpAll() {
+    await exportCharacters(allCharacters, true)
+    await reload()
+  }
+  let fileInput: HTMLInputElement | undefined = $state()
+  let pickedFile: File | undefined = $state.raw()
+  let importDialogOpen = $state(false)
+  let importCampaignId = $state('')
+  let importMessage = $state('')
+
+  /** After picking a file: with one campaign it goes there, with several you choose, with none one is made. */
+  async function filePicked(file: File | undefined) {
+    if (!file) return
+    pickedFile = file
+    if (campaigns.length === 1) return finishImport(campaigns[0].campaign.id)
+    if (campaigns.length === 0) {
+      const campaign = createCampaign(t('import.campaignName'), 'play')
+      await saveCampaign(database, campaign)
+      return finishImport(campaign.id)
+    }
+    importCampaignId = campaigns[0].campaign.id
+    importDialogOpen = true
+  }
+  async function finishImport(campaignId: string) {
+    if (!pickedFile) return
+    const result = await importCharacters(pickedFile, campaignId)
+    importMessage = 'error' in result ? result.error : t('import.done', { count: result.imported })
+    pickedFile = undefined
+    if (fileInput) fileInput.value = ''
+    askToKeepData()
+    await reload()
+  }
 </script>
 
 <div class="screen">
   <TopBar title={t('app.title')} />
 
   <main class="content">
+    <BackupReminder characters={allCharacters} onbackup={backUpAll} />
+    {#if importMessage}<p class="message" role="status">{importMessage}</p>{/if}
     {#if loaded && campaigns.length === 0}
       <div class="empty">
         <img class="logo" src="{import.meta.env.BASE_URL}icon.svg" alt="" />
@@ -103,7 +143,7 @@
         </header>
         <div class="cards">
           {#each characters as character (character.id)}
-            <CharacterCard {character} onduplicate={() => duplicate(character)} ondelete={() => remove(character)} />
+            <CharacterCard {character} onduplicate={() => duplicate(character)} ondelete={() => remove(character)} onexport={() => exportCharacters([character], false)} />
           {/each}
           <button type="button" class="add" onclick={() => openCharacterDialog(campaign.id)}>+ {t('character.new')}</button>
         </div>
@@ -112,6 +152,9 @@
 
     <div class="main-actions">
       <button type="button" class="primary" onclick={() => openCampaignDialog()}>+ {t('campaign.new')}</button>
+      <button type="button" class="secondary" onclick={() => fileInput?.click()}>{t('import.button')}</button>
+      {#if allCharacters.length}<button type="button" class="secondary" onclick={backUpAll}>{t('backup.all')}</button>{/if}
+      <input bind:this={fileInput} type="file" accept=".json,application/json" hidden onchange={(event) => filePicked(event.currentTarget.files?.[0])} />
     </div>
 
     <section>
@@ -145,6 +188,15 @@
     <label class="radio"><input type="radio" bind:group={campaignRole} value="play" /> {t('campaign.role.play.long')}</label>
     <label class="radio"><input type="radio" bind:group={campaignRole} value="run" /> {t('campaign.role.run.long')}</label>
   </fieldset>
+</Dialog>
+
+<Dialog title={t('import.title')} bind:open={importDialogOpen} confirmLabel={t('import.confirm')} onconfirm={() => finishImport(importCampaignId)}>
+  <label>
+    {t('import.into')}
+    <select bind:value={importCampaignId}>
+      {#each campaigns as { campaign } (campaign.id)}<option value={campaign.id}>{campaign.name}</option>{/each}
+    </select>
+  </label>
 </Dialog>
 
 <Dialog title={t('character.new')} bind:open={characterDialogOpen} confirmLabel={t('common.create')} confirmDisabled={!characterName.trim()} onconfirm={createCharacterFromDialog}>
@@ -247,6 +299,24 @@
   }
   .main-actions {
     margin: var(--space-4) 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+  .secondary {
+    font: inherit;
+    padding: var(--space-2) var(--space-4);
+    border-radius: var(--radius-small);
+    background: var(--color-card);
+    color: var(--color-accent);
+    border: 1px solid var(--color-accent);
+    cursor: pointer;
+  }
+  .message {
+    background: var(--color-card);
+    border-left: 4px solid var(--color-good);
+    padding: var(--space-2) var(--space-3);
+    border-radius: var(--radius-small);
   }
   .primary {
     font: inherit;

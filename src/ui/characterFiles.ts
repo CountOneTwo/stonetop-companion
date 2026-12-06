@@ -1,0 +1,57 @@
+// Exporting characters to a file and importing them again, for the start screen (step 2.3).
+// The file format itself is in core/characterFile.ts.
+import { CharacterFileError, exportFileName, makeCharacterFile, prepareImport, readCharacterFile } from '../core/characterFile'
+import { nowText } from '../core/ids'
+import type { Character, Note } from '../core/model'
+import { loadCharacter, saveCharacter } from '../storage/characterStore'
+import { listCharacterNotes, saveNote } from '../storage/noteStore'
+import { t } from '../texts/texts'
+import { database } from './database'
+import { savePref } from './devicePrefs'
+
+/** Device setting: when everything was last exported (for the backup reminder). */
+export const lastBackupPref = 'last-backup'
+/** Device setting: "remind me later" until this time. */
+export const backupSnoozePref = 'backup-snoozed-until'
+
+/** Hands a text to the browser as a file download. */
+function download(fileName: string, text: string): void {
+  const url = URL.createObjectURL(new Blob([text], { type: 'application/json' }))
+  const link = document.createElement('a')
+  link.href = url
+  link.download = fileName
+  document.body.append(link)
+  link.click()
+  link.remove()
+  setTimeout(() => URL.revokeObjectURL(url), 1000)
+}
+
+/** Exports characters with their own notes. Exporting all of them counts as a backup. */
+export async function exportCharacters(characters: Character[], isBackup: boolean): Promise<void> {
+  const notes: Note[] = (await Promise.all(characters.map((c) => listCharacterNotes(database, c.id)))).flat()
+  const name = isBackup ? `backup-${nowText().slice(0, 10)}` : characters.length === 1 ? characters[0].name : 'characters'
+  download(exportFileName(name), makeCharacterFile(characters, notes))
+  if (isBackup) savePref(lastBackupPref, nowText())
+}
+
+/**
+ * Imports the characters of a file into a campaign. A character that is already on this device is
+ * replaced only if the user says so; otherwise it comes in as a copy next to it.
+ * Returns how many were imported, or the text of what went wrong.
+ */
+export async function importCharacters(file: File, campaignId: string): Promise<{ imported: number } | { error: string }> {
+  let content: ReturnType<typeof readCharacterFile>
+  try {
+    content = readCharacterFile(await file.text())
+  } catch (error) {
+    return { error: t(`import.error.${error instanceof CharacterFileError ? error.reason : 'damaged'}`) }
+  }
+  for (const incoming of content.characters) {
+    const existing = await loadCharacter(database, incoming.id)
+    const asCopy = existing !== undefined && !confirm(t('import.replaceConfirm', { name: existing.name }))
+    const prepared = prepareImport(incoming, content.notes, campaignId, asCopy)
+    await saveCharacter(database, prepared.character)
+    for (const note of prepared.notes) await saveNote(database, note)
+  }
+  return { imported: content.characters.length }
+}

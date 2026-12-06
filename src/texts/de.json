@@ -68,5 +68,20 @@
   "inserts.add": "Beiblatt hinzufügen",
   "inserts.choose": "Beiblatt wählen …",
   "inserts.hint": "Jeder Charakter hat das Inventar-Beiblatt: Es steht im Reiter Ausrüstung.",
-  "sheet.levelUpReady": "Genug EP für den Stufenaufstieg. Der Aufstieg geschieht in einer ruhigen Zeit daheim (Spielzug Stufenaufstieg)."
+  "sheet.levelUpReady": "Genug EP für den Stufenaufstieg. Der Aufstieg geschieht in einer ruhigen Zeit daheim (Spielzug Stufenaufstieg).",
+  "import.button": "Datei importieren",
+  "import.title": "Charaktere importieren",
+  "import.into": "In welche Kampagne?",
+  "import.confirm": "Importieren",
+  "import.campaignName": "Importierte Charaktere",
+  "import.done": "Importiert: {count} Charakter(e).",
+  "import.replaceConfirm": "{name} ist schon auf diesem Gerät. Durch den aus der Datei ersetzen? (Abbrechen behält beide: der aus der Datei kommt als Kopie dazu.)",
+  "import.error.not-json": "Diese Datei lässt sich nicht lesen: Sie ist keine Charakterdatei.",
+  "import.error.not-a-character-file": "Das ist keine Charakterdatei des Stonetop Companion.",
+  "import.error.newer-version": "Diese Datei stammt aus einer neueren Version der App. Lade die App neu und versuche es noch einmal.",
+  "import.error.damaged": "Diese Charakterdatei ist beschädigt und lässt sich nicht importieren.",
+  "backup.all": "Alles sichern",
+  "backup.reminder": "Deine Charaktere gibt es nur in diesem Browser. Seit einer Weile wurde nichts exportiert: Jetzt eine Sicherungsdatei speichern?",
+  "backup.now": "Sicherung speichern",
+  "backup.later": "Später"
 }
