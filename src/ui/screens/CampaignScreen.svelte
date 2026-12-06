@@ -11,6 +11,7 @@
   import { claimGmMode } from '../gmMode.svelte'
   import { loadPref, savePref } from '../devicePrefs'
   import GmReference from './campaign/GmReference.svelte'
+  import BoardsTab from './campaign/BoardsTab.svelte'
   import type { Campaign } from '../../core/model'
   import { loadCampaign } from '../../storage/campaignStore'
   import { listCharacters } from '../../storage/characterStore'
@@ -65,7 +66,7 @@
   onDestroy(claimGmMode())
 
   /** Players or Reference; remembered on this device. */
-  let tab: 'players' | 'reference' = $state(loadPref<'players' | 'reference'>('campaign-tab', 'players'))
+  let tab: 'players' | 'boards' | 'reference' = $state(loadPref<'players' | 'boards' | 'reference'>('campaign-tab', 'players'))
   const wideQuery = window.matchMedia('(min-width: 768px)')
   let wide = $state(wideQuery.matches)
   onMount(() => {
@@ -140,10 +141,13 @@
   {:else if campaign}
     <div class="tabs" role="tablist">
       <button type="button" role="tab" aria-selected={tab === 'players'} class:on={tab === 'players'} onclick={() => show('players')}>{t('campaign.overviewTab')}</button>
+      <button type="button" role="tab" aria-selected={tab === 'boards'} class:on={tab === 'boards'} onclick={() => show('boards')}>{t('campaign.boards')}</button>
       <button type="button" role="tab" aria-selected={tab === 'reference'} class:on={tab === 'reference'} onclick={() => show('reference')}>{t('campaign.reference')}</button>
     </div>
     {#if tab === 'reference'}
       <GmReference />
+    {:else if tab === 'boards'}
+      <BoardsTab {sessions} {wide} />
     {:else}
     <header class="head">
       <h2>{t('campaign.players')}</h2>

@@ -10,9 +10,18 @@
   import BlockList from '../../blocks/BlockList.svelte'
   import BookText from '../../blocks/BookText.svelte'
   import { provideSheet } from '../../blocks/sheetContext'
+  import { boards } from '../../boards.svelte'
+  import { fight } from '../../fight.svelte'
 
   provideSheet({ values: {}, readonly: true, set: () => {}, entry: getEntry })
   const groups = gmReference([...bookEntries.values()])
+  // 📌 pins a GM move to the board shown (step 6.3); ✓ for a moment after.
+  let pinned = $state('')
+  async function pin(id: string) {
+    await boards.pin(id, undefined, t('boards.firstName'))
+    pinned = id
+    setTimeout(() => pinned === id && (pinned = ''), 1500)
+  }
   const pageOf = (groupEntries: { source: { type: string; page?: number } }[]) => groupEntries.find((e) => e.source.page)?.source.page
 </script>
 
@@ -30,7 +39,7 @@
           {#each entries as entry (entry.id)}
             <li>
               <details class="entry">
-                <summary><BookText text={entry.name} /></summary>
+                <summary><BookText text={entry.name} />{#if fight.campaign}<button type="button" class="pin" title={boards.current ? t('boards.pinTo', { name: boards.current.name }) : t('boards.pinNew')} aria-label={boards.current ? t('boards.pinTo', { name: boards.current.name }) : t('boards.pinNew')} onclick={(event) => { event.preventDefault(); pin(entry.id) }}>{pinned === entry.id ? '✓' : '📌'}</button>{/if}</summary>
                 <div class="text"><BlockList blocks={entry.blocks} entryId={entry.id} /></div>
               </details>
             </li>
@@ -85,6 +94,17 @@
     cursor: pointer;
     padding: var(--space-1) 0;
     font-weight: 600;
+  }
+  .pin {
+    float: right;
+    border: none;
+    background: none;
+    cursor: pointer;
+    font: inherit;
+    opacity: 0.6;
+  }
+  .pin:hover {
+    opacity: 1;
   }
   .entry[open] > summary {
     color: var(--color-accent);

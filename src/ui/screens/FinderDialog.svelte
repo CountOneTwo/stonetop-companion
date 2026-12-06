@@ -14,6 +14,8 @@
   import { go } from '../router.svelte'
   import { gmMode } from '../gmMode.svelte'
   import { fight } from '../fight.svelte'
+  import { boards } from '../boards.svelte'
+  import { boardGroups } from '../../core/boards'
   import { isGmEntry } from '../../core/gmReference'
   import { bookLanguage } from '../../texts/language.svelte'
   import { t } from '../../texts/texts'
@@ -63,6 +65,8 @@
     shown = entry
     fightCount = 1
     added = ''
+    pinned = ''
+    pinBoard = boards.current?.id ?? ''
     recent = addRecent(recent, entry.id)
     savePref('finder-recent', recent)
   }
@@ -75,6 +79,16 @@
     const count = Math.max(1, Math.min(20, Math.round(fightCount) || 1))
     await fight.add(entry, count)
     added = entry.id
+  }
+  /** "📌 Pin to board" (step 6.3): the opened entry onto one of the campaign's boards (the one shown, or another). */
+  let pinBoard = $state('')
+  let pinned = $state('')
+  async function pinTo(entry: Entry) {
+    const board = await boards.pin(entry.id, pinBoard || undefined, t('boards.firstName'))
+    if (board) {
+      pinned = entry.id
+      pinBoard = board.id
+    }
   }
   /** "Copy and change" (step 5.4): a copy in your library, opened in the editor; your own entries open there directly. */
   async function change(entry: Entry) {
@@ -120,6 +134,20 @@
           <label>{t('fight.count')} <input type="number" min="1" max="20" bind:value={fightCount} /></label>
           <button type="submit" class="change">{t('fight.addToFight')}</button>
           {#if added === entry.id}<span class="muted" role="status">{t('fight.added')}</span>{/if}
+        </form>
+      {/if}
+      {#if gmMode.on && fight.campaign && shown.kind !== 'playbook'}
+        {@const entry = shown}
+        <form class="to-fight" onsubmit={(event) => { event.preventDefault(); pinTo(entry) }}>
+          {#if boards.all.length > 1}
+            <select bind:value={pinBoard} aria-label={t('boards.pick')}>
+              {#each boardGroups(boards.all) as { group, boards: list } (group)}
+                {#each list as b (b.id)}<option value={b.id}>{group ? `${group} · ` : ''}{b.name}</option>{/each}
+              {/each}
+            </select>
+          {/if}
+          <button type="submit" class="change">📌 {boards.all.length ? (boards.all.length === 1 ? t('boards.pinTo', { name: boards.all[0].name }) : t('boards.pin')) : t('boards.pinNew')}</button>
+          {#if pinned === entry.id}<span class="muted" role="status">{t('boards.pinned')}</span>{/if}
         </form>
       {/if}
       {#key shown.id}<EntryCard entry={shown} />{/key}

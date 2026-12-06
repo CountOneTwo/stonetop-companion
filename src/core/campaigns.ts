@@ -8,7 +8,7 @@ export function createCampaign(name: string, role: CampaignRole): Campaign {
   return { id: newId(), name, role, createdAt: now, updatedAt: now }
 }
 
-/** Renames a campaign, changes your role in it, or the opponents of its fight. */
-export function updateCampaign(campaign: Campaign, update: Partial<Pick<Campaign, 'name' | 'role' | 'opponents'>>): Campaign {
+/** Renames a campaign, changes your role in it, the opponents of its fight, or its GM boards. */
+export function updateCampaign(campaign: Campaign, update: Partial<Pick<Campaign, 'name' | 'role' | 'opponents' | 'boards'>>): Campaign {
   return { ...campaign, ...update, updatedAt: nowText() }
 }

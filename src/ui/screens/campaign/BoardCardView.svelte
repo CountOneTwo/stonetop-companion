@@ -1,0 +1,214 @@
+<!--
+  One card on a GM board (step 6.3, GM_SCREEN.md 2–3, decided 2026-12-06, the user): a pinned entry
+  (collapsed: its name and key numbers; open: the full text), a text card of your own, one of the
+  fight's opponents or a player (live: the same card as on the Overview). The bar on top moves it
+  (on the free board), ▸/▾ folds it, ✕ takes it off the board; the corner resizes it.
+-->
+<script lang="ts">
+  import type { BoardCard } from '../../../core/boards'
+  import { textIn, type StatsBlock } from '../../../core/model'
+  import { attackDice, changeOpponent, copyOpponent } from '../../../core/opponents'
+  import { overviewOf } from '../../../core/overview'
+  import { getEntry } from '../../../content/library'
+  import { bookLanguage } from '../../../texts/language.svelte'
+  import { t } from '../../../texts/texts'
+  import EntryCard from '../../blocks/EntryCard.svelte'
+  import type { CharacterSession } from '../../characterSession.svelte'
+  import { fight } from '../../fight.svelte'
+  import OpponentCard from './OpponentCard.svelte'
+  import PlayerCard from './PlayerCard.svelte'
+
+  let {
+    card,
+    sessions,
+    free = true,
+    onchange,
+    onremove,
+    ongrab,
+    onresize,
+  }: {
+    card: BoardCard
+    sessions: CharacterSession[]
+    /** On the free board (moved and resized), or in the phone's list. */
+    free?: boolean
+    onchange: (change: Partial<Omit<BoardCard, 'id' | 'kind'>>) => void
+    onremove: () => void
+    ongrab?: (event: PointerEvent) => void
+    onresize?: (event: PointerEvent) => void
+  } = $props()
+
+  const lang = $derived(bookLanguage())
+  const entry = $derived(card.kind === 'entry' && card.ref ? getEntry(card.ref) : undefined)
+  const opponent = $derived(card.kind === 'opponent' ? fight.opponents.find((o) => o.id === card.ref) : undefined)
+  const session = $derived(card.kind === 'player' ? sessions.find((s) => s.character.id === card.ref) : undefined)
+  const gone = $derived((card.kind === 'entry' && !entry) || (card.kind === 'opponent' && !opponent) || (card.kind === 'player' && !session))
+
+  const title = $derived.by(() => {
+    if (entry) return textIn(entry.name, lang)
+    if (opponent) return `${textIn(opponent.name, lang)}${opponent.number ? ` ${opponent.number}` : ''}`
+    if (session) return session.character.name || t('character.unnamed')
+    if (card.kind === 'text') return card.title || t('boards.untitled')
+    return t('boards.gone')
+  })
+  const icon = $derived({ entry: '📌', text: '✎', opponent: '⚔', player: '♥' }[card.kind])
+
+  /** A monster's key numbers for the folded card: HP, armor, damage. */
+  const numbers = $derived.by(() => {
+    const stats = entry?.blocks.find((b): b is StatsBlock => b.type === 'stats')
+    if (!entry || !stats) return entry ? t(`finder.entry.${entry.kind}`) : ''
+    const parts = [stats.baseHp !== undefined ? `HP ${stats.baseHp}` : '', stats.armor !== undefined ? `${t('sheet.armor')} ${stats.armor}` : '', ...(stats.damage ?? []).map((d) => `${d.label ? `${textIn(d.label, lang)} ` : ''}${attackDice(d)}`)]
+    return parts.filter(Boolean).join(' · ')
+  })
+  const sized = $derived(free && card.height !== undefined && !card.collapsed)
+</script>
+
+<div class="card" class:gone class:sized class:capped={free && !card.collapsed && card.height === undefined} style:height={sized ? `${card.height}px` : undefined}>
+  <div class="bar" class:grab={free} onpointerdown={(event) => free && ongrab?.(event)} role="presentation">
+    <span class="icon" aria-hidden="true">{icon}</span>
+    <span class="title">{title}</span>
+    <button type="button" class="tool" aria-expanded={!card.collapsed} aria-label={card.collapsed ? t('boards.open') : t('boards.fold')} title={card.collapsed ? t('boards.open') : t('boards.fold')} onpointerdown={(event) => event.stopPropagation()} onclick={() => onchange({ collapsed: !card.collapsed })}>{card.collapsed ? '▸' : '▾'}</button>
+    <button type="button" class="tool" aria-label={t('boards.unpin', { name: title })} title={t('boards.unpin', { name: title })} onpointerdown={(event) => event.stopPropagation()} onclick={onremove}>✕</button>
+  </div>
+
+  <div class="body">
+    {#if gone}
+      <p class="muted">{t('boards.gone')}</p>
+    {:else if card.kind === 'text'}
+      {#if card.collapsed}
+        {#if card.text}<p class="muted one">{card.text}</p>{/if}
+      {:else}
+        <input class="text-title" type="text" value={card.title ?? ''} placeholder={t('boards.textTitle')} aria-label={t('boards.textTitle')} onchange={(event) => onchange({ title: event.currentTarget.value })} />
+        <textarea rows="4" value={card.text ?? ''} placeholder={t('boards.textBody')} aria-label={t('boards.textBody')} onchange={(event) => onchange({ text: event.currentTarget.value })}></textarea>
+      {/if}
+    {:else if entry}
+      {#if card.collapsed}
+        <p class="muted">{numbers}</p>
+      {:else}
+        <EntryCard {entry} />
+      {/if}
+    {:else if opponent}
+      {#if card.collapsed}
+        <p class="muted">HP {opponent.hp}{opponent.maximumHp !== undefined ? `/${opponent.maximumHp}` : ''} · {t('sheet.armor')} {opponent.armor}</p>
+      {:else}
+        <OpponentCard
+          {opponent}
+          onchange={(change) => fight.set(changeOpponent(fight.opponents, opponent.id, change))}
+          onremove={() => fight.set(fight.opponents.filter((o) => o.id !== opponent.id))}
+          oncopy={() => fight.set(copyOpponent(fight.opponents, opponent.id))}
+          onsetup={(next) => fight.set(fight.opponents.map((o) => (o.id === next.id ? next : o)))}
+        />
+      {/if}
+    {:else if session}
+      {#if card.collapsed}
+        {@const view = overviewOf(session.character, getEntry)}
+        <p class="muted">{view.playbook ? textIn(view.playbook.name, lang) : ''}{view.hp ? ` · HP ${view.hp.value}${view.hp.maximum ? `/${view.hp.maximum}` : ''}` : ''}{view.armor !== undefined ? ` · ${t('sheet.armor')} ${view.armor}` : ''}</p>
+      {:else}
+        <PlayerCard {session} />
+      {/if}
+    {/if}
+  </div>
+  {#if sized || (free && !card.collapsed)}
+    <span class="resize" onpointerdown={(event) => onresize?.(event)} role="presentation" title={t('boards.resize')}></span>
+  {/if}
+</div>
+
+<style>
+  .card {
+    background: var(--color-card);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius);
+    box-shadow: 0 2px 6px rgb(0 0 0 / 0.25);
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    min-height: 2.5rem;
+  }
+  .card.gone {
+    opacity: 0.6;
+  }
+  .bar {
+    display: flex;
+    align-items: center;
+    gap: var(--space-1);
+    padding: var(--space-1) var(--space-2);
+    border-bottom: 1px solid var(--color-line);
+    background: var(--color-paper);
+    border-radius: var(--radius) var(--radius) 0 0;
+    touch-action: none;
+    user-select: none;
+  }
+  .bar.grab {
+    cursor: grab;
+  }
+  .title {
+    flex: 1;
+    font-weight: 700;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .icon {
+    font-size: var(--font-size-small);
+  }
+  .tool {
+    border: none;
+    background: none;
+    font: inherit;
+    color: var(--color-muted);
+    cursor: pointer;
+    padding: 0 var(--space-1);
+  }
+  .body {
+    padding: var(--space-2);
+    min-height: 0;
+  }
+  /* An open card on the free board scrolls past this height until resized (decided 2026-12-06). */
+  .capped {
+    max-height: 26rem;
+  }
+  .capped .body,
+  .sized .body {
+    overflow: auto;
+    flex: 1;
+  }
+  .muted {
+    margin: 0;
+    color: var(--color-muted);
+    font-size: var(--font-size-small);
+  }
+  .one {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .text-title,
+  textarea {
+    font: inherit;
+    width: 100%;
+    box-sizing: border-box;
+    padding: var(--space-1) var(--space-2);
+    color: var(--color-ink);
+    background: var(--color-paper);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-small);
+  }
+  .text-title {
+    font-weight: 700;
+    margin-bottom: var(--space-1);
+  }
+  textarea {
+    resize: vertical;
+  }
+  .resize {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 14px;
+    height: 14px;
+    cursor: nwse-resize;
+    touch-action: none;
+    background: linear-gradient(135deg, transparent 50%, var(--color-muted) 50%, var(--color-muted) 60%, transparent 60%, transparent 75%, var(--color-muted) 75%, var(--color-muted) 85%, transparent 85%);
+    border-radius: 0 0 var(--radius) 0;
+  }
+</style>

@@ -1,6 +1,8 @@
-// The fight of the campaign you run that is open (step 6.4): its opponents, kept with the campaign.
-// The GM screen and its characters' sheets open it; the finder's "Add to fight" adds to it.
+// The campaign you run that is open (steps 6.4 and 6.3): the fight's opponents and the GM boards,
+// both kept with the campaign and saved through this one copy of it (so neither overwrites the other).
+// The GM screen and its characters' sheets open it; the finder's "Add to fight" and "Pin" add to it.
 import { updateCampaign } from '../core/campaigns'
+import type { Board } from '../core/boards'
 import type { Campaign, Entry } from '../core/model'
 import { addOpponents, type Opponent } from '../core/opponents'
 import { saveCampaign } from '../storage/campaignStore'
@@ -27,11 +29,28 @@ class Fight {
     }
   }
 
+  get boards(): Board[] {
+    return this.campaign?.boards ?? []
+  }
+
+  /** Changes the campaign (opponents, boards) and saves it. Saves run one after the other, in order. */
+  private saving: Promise<void> = Promise.resolve()
+  change(update: { opponents?: Opponent[]; boards?: Board[] }): Promise<void> {
+    if (!this.campaign) return Promise.resolve()
+    this.campaign = updateCampaign(this.campaign, JSON.parse(JSON.stringify(update)))
+    const campaign = this.campaign
+    this.saving = this.saving.then(() => saveCampaign(database, campaign)).catch(() => {})
+    return this.saving
+  }
+
   /** Sets the opponents and saves the campaign. */
-  async set(opponents: Opponent[]): Promise<void> {
-    if (!this.campaign) return
-    this.campaign = updateCampaign(this.campaign, { opponents })
-    await saveCampaign(database, this.campaign)
+  set(opponents: Opponent[]): Promise<void> {
+    return this.change({ opponents })
+  }
+
+  /** Sets the boards and saves the campaign. */
+  setBoards(boards: Board[]): Promise<void> {
+    return this.change({ boards })
   }
 
   /** Adds `count` of a monster, with what was picked for them. */
