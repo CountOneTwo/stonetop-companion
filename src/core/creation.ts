@@ -13,6 +13,7 @@
 import type { Random } from './dice'
 import type { Block, BlockValue, CheckboxBlock, ChoiceBlock, Entry, FillInBlock, LocalizedText, StartingMovesBlock, StatKey } from './model'
 import { isTaken, unmetRequirements } from './ruleChecks'
+import { statRaiseMax } from './statRaise'
 import { listedEntryIds, pickCount, pickCountReference, pickedOptions, scoresLeft, statReference, valueReference, withExtraPicks } from './sheet'
 
 type EntryOf = (id: string) => Entry | undefined
@@ -233,7 +234,8 @@ function startingMovePicks(block: StartingMovesBlock, playbook: Entry, values: V
   const candidates = listedEntryIds(playbook).filter((id) => {
     const move = entryOf(id)
     const box = boxOf(move)
-    return move && box && !accounted.has(id) && !taken(id) && !box.borrows && unmetRequirements(box.rule, playbook, current, entryOf).length === 0
+    // Not a move that raises a stat: which stat is the player's call (statRaise.ts).
+    return move && box && !accounted.has(id) && !taken(id) && !box.borrows && statRaiseMax(move) === undefined && unmetRequirements(box.rule, playbook, current, entryOf).length === 0
   })
   for (const id of shuffled(candidates, random)) {
     if (own() >= block.ofChoice) break

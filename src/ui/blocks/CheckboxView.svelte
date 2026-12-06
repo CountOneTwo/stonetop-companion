@@ -3,6 +3,8 @@
   A move that lets you take another playbook's move (Seasoned Warrior): unticking a box clears the
   move picked for it (the picks are drawn under the move by MoveList). On a character, a ticked box
   whose rule isn't met gets a warning with the reason (step 4.1, RULE_CHECKS.md).
+  Improved/Superior Stat on a character (decided 2026-12-06): ticking asks which stat to raise and
+  adds the +1; unticking takes the last +1 off again (core/statRaise.ts).
 -->
 <script lang="ts">
   import type { CheckboxBlock } from '../../core/model'
@@ -16,6 +18,10 @@
   import Tick from './Tick.svelte'
   import RuleWarnings from './RuleWarnings.svelte'
   import { boxWarnings } from '../../core/ruleChecks'
+  import { lowerChanges, raisableStats, raiseChanges, statRaiseMax } from '../../core/statRaise'
+  import type { StatKey } from '../../core/model'
+  import { characterStat } from '../../core/moveRolls'
+  import { t } from '../../texts/texts'
 
   let { block, entryId, prefix = '', big = false }: { block: CheckboxBlock; entryId: string; prefix?: string; big?: boolean } = $props()
   const sheet = useSheet()
@@ -29,9 +35,33 @@
     return entry && playbook ? boxWarnings(entry, block, playbook, sheet.values, sheet.entry) : []
   })
 
+  /** A move that raises a stat, on a character: the playbook, the move and its maximum. */
+  const raise = $derived.by(() => {
+    if (sheet.readonly || prefix || !sheet.playbookId) return undefined
+    const entry = sheet.entry(entryId)
+    const playbook = sheet.entry(sheet.playbookId)
+    const max = statRaiseMax(entry)
+    return entry && playbook && max !== undefined ? { entry, playbook, max } : undefined
+  })
+  /** Asking which stat to raise (the box isn't ticked until one is picked). */
+  let asking = $state(false)
+  const raisable = $derived(raise ? raisableStats(raise.playbook, sheet.values, raise.max) : [])
+  const signed = (value: number) => (value >= 0 ? `+${value}` : `${value}`)
+  const scoreOf = (stat: StatKey) => characterStat(raise?.playbook, sheet.values, stat).score ?? 0
+  function raiseStat(stat: StatKey) {
+    if (!raise) return
+    for (const [ref, value] of raiseChanges(raise.entry, block, raise.playbook, sheet.values, stat)) sheet.set(ref, value)
+    asking = false
+  }
+
   /** Ticking box n sets the count to n; ticking the last ticked box again unticks it. */
   function tick(box: number) {
     const count = ticked === box ? box - 1 : box
+    if (raise) {
+      if (count > ticked) asking = !asking
+      else for (let n = ticked; n > count; n--) for (const [ref, value] of lowerChanges(raise.entry, block, raise.playbook, sheet.values)) sheet.set(ref, value)
+      return
+    }
     sheet.set(reference, boxes === 1 ? count === 1 : count)
     const via = sheet.entry(entryId)
     if (via && block.borrows) for (const [ref, value] of dropBorrowed(via, block, count, sheet.values, sheet.entry)) sheet.set(ref, value)
@@ -47,6 +77,19 @@
     <BlankLine reference={blankTextReference(reference)} label={textIn(block.label, bookLanguage())} />
   {/if}
 </div>
+{#if asking}
+  <div class="raise" role="group" aria-label={t('statRaise.which')}>
+    {#if raisable.length}
+      <span>{t('statRaise.which')}</span>
+      {#each raisable as stat (stat)}
+        <button type="button" onclick={() => raiseStat(stat)}>{stat} {signed(scoreOf(stat))} → {signed(scoreOf(stat) + 1)}</button>
+      {/each}
+    {:else}
+      <span>{t('statRaise.none', { max: signed(raise?.max ?? 0) })}</span>
+    {/if}
+    <button type="button" class="cancel" onclick={() => (asking = false)}>{t('common.cancel')}</button>
+  </div>
+{/if}
 <RuleWarnings {warnings} />
 
 <style>
@@ -56,6 +99,32 @@
     flex-wrap: wrap;
     gap: 0 var(--space-1);
     margin: var(--space-1) 0;
+  }
+  .raise {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-1);
+    margin: 0 0 var(--space-2);
+    padding: var(--space-1) var(--space-2);
+    border-left: 3px solid var(--color-accent);
+    background: var(--color-card);
+    font-size: var(--font-size-small);
+  }
+  .raise button {
+    font: inherit;
+    border: 1px solid var(--color-accent);
+    border-radius: var(--radius-small);
+    background: var(--color-paper);
+    color: var(--color-ink);
+    padding: 1px var(--space-2);
+    cursor: pointer;
+  }
+  .raise .cancel {
+    border: none;
+    background: none;
+    color: var(--color-accent);
+    text-decoration: underline;
   }
   .big .label {
     font-weight: 700;

@@ -3,7 +3,8 @@
   underneath (INTERFACE.md A3), the scores to assign, damage die and base HP.
   For a follower or monster: its numbers (HP, armor, damage) as printed.
   On a character (step 3.1, DICE.md): tap a stat's number to roll 2d6 + it (a marked debility gives
-  disadvantage); advantage is asked before each roll (RollAskDialog).
+  disadvantage); advantage is asked before each roll (RollAskDialog). A score can be cleared (×) and
+  picked again; it is raised only by Improved/Superior Stat (decided 2026-12-06: no free − / +).
 -->
 <script lang="ts">
   import { textIn, type StatKey, type StatsBlock } from '../../core/model'
@@ -76,8 +77,6 @@
                 {/if}
                 {#if !sheet.readonly}
                   <span class="adjust">
-                    <button type="button" aria-label={t('sheet.less', { name: stat })} onclick={() => setScore(stat, value - 1)}>−</button>
-                    <button type="button" aria-label={t('sheet.more', { name: stat })} onclick={() => setScore(stat, value + 1)}>+</button>
                     <button type="button" class="clear" aria-label={t('sheet.clearScore', { name: stat })} title={t('sheet.clearScore', { name: stat })} onclick={() => setScore(stat, undefined)}>×</button>
                   </span>
                 {/if}

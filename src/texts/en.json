@@ -12,8 +12,6 @@
   "sheet.pickWord": "pick",
   "sheet.pickCount": "Pick {count}, then fold away the rest",
   "sheet.load": "Load",
-  "sheet.less": "{name} −1",
-  "sheet.more": "{name} +1",
   "sheet.assign": "Scores to assign",
   "source.book": "Book {book}",
   "source.bookPage": "Book {book}, p. {page}",
@@ -320,5 +318,9 @@
   "creation.inserts.other": "Other inserts (e.g. after Death's Door):",
   "creation.gap.insertPlaybook": "Not attached yet: {names} (from your playbook)",
   "creation.inserts.fromMove": "from the move {name}",
-  "creation.inserts.fromPlaybook": "from your playbook"
+  "creation.inserts.fromPlaybook": "from your playbook",
+  "statRaise.which": "Raise which stat by 1?",
+  "statRaise.none": "No stat can be raised: each is at {max} already or has no score yet.",
+  "sheet.less": "{name} −1",
+  "sheet.more": "{name} +1"
 }

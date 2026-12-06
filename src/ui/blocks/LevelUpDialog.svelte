@@ -16,6 +16,9 @@
   import BlockList from './BlockList.svelte'
   import EntryCard from './EntryCard.svelte'
   import { useSheet } from './sheetContext'
+  import { lowerChanges, statRaiseMax } from '../../core/statRaise'
+  import { timesTicked } from '../../core/sheet'
+  import type { CheckboxBlock } from '../../core/model'
 
   let { playbook, open = $bindable(false) }: { playbook: Entry; open?: boolean } = $props()
   const sheet = useSheet()
@@ -24,6 +27,8 @@
   let before: ValueChange[] = $state([])
   let choices: { playbook: Entry[]; inserts: { insert: Entry; moves: Entry[] }[] } = $state({ playbook: [], inserts: [] })
   let takenAtStart: string[] = $state([])
+  /** How often each move offered was taken when the list opened (for Undo). */
+  let countsAtStart: Record<string, number> = {}
 
   const levelUpMove = $derived(sheet.entry('move/level-up'))
   const now = $derived(levelState(playbook, sheet.values))
@@ -46,13 +51,25 @@
     for (const [reference, value] of changes) sheet.set(reference, value)
     const inserts = (sheet.insertIds ?? []).map((id) => sheet.entry(id)).filter((e): e is Entry => !!e)
     choices = newMoveChoices(playbook, inserts, sheet.values, sheet.entry, new Set(entriesTagged('follower-move').map((m) => m.name.en)))
-    takenAtStart = takenMoves([...choices.playbook, ...choices.inserts.flatMap((g) => g.moves)].map((m) => m.id), sheet.values, playbook, sheet.entry)
+    const offered = [...choices.playbook, ...choices.inserts.flatMap((g) => g.moves)]
+    takenAtStart = takenMoves(offered.map((m) => m.id), sheet.values, playbook, sheet.entry)
+    countsAtStart = Object.fromEntries(offered.map((m) => [m.id, timesOf(m)]))
     stage = 'moves'
   }
+  const boxOf = (move: Entry) => (move.blocks[0]?.type === 'checkbox' ? (move.blocks[0] as CheckboxBlock) : undefined)
+  function timesOf(move: Entry): number {
+    const box = boxOf(move)
+    return box ? timesTicked(sheet.values[`${move.id}#${box.id}`], box.startsChecked) : 0
+  }
   function undo() {
-    for (const id of newlyTaken) {
-      const box = sheet.entry(id)?.blocks[0]
-      if (box?.type === 'checkbox') sheet.set(`${id}#${box.id}`, undefined)
+    // Every move ticked here goes back to how often it was taken; a raised stat comes down again.
+    for (const move of [...choices.playbook, ...choices.inserts.flatMap((g) => g.moves)]) {
+      const box = boxOf(move)
+      const before = countsAtStart[move.id] ?? 0
+      if (!box || timesOf(move) <= before) continue
+      if (statRaiseMax(move) !== undefined) {
+        while (timesOf(move) > before) for (const [reference, value] of lowerChanges(move, box, playbook, sheet.values)) sheet.set(reference, value)
+      } else sheet.set(`${move.id}#${box.id}`, before === 0 ? undefined : before)
     }
     for (const [reference, value] of before) sheet.set(reference, value)
     open = false

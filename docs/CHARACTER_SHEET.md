@@ -5,7 +5,7 @@
 ## 1. What a character is made of
 - **One playbook** (The Blessed, Fox, Heavy, Judge, Lightbearer, Marshal, Ranger, Seeker, Would-be Hero).
 - **Inserts** that can be added (e.g. Animal Companion, Crew, Followers, Invocations, …), each showing its own checkboxes and tracks.
-- **Stats** (STR, DEX, INT, WIS, CON, CHA) — tapping one rolls (`DICE.md`).
+- **Stats** (STR, DEX, INT, WIS, CON, CHA) — tapping one rolls (`DICE.md`). A score is picked from the scores still free and can be cleared (×) to pick again. **No free − / + (changed 2026-12-06, the user):** in the book only Improved Stat (+1, to a max of +2, up to 3 times) and Superior Stat (+1, to a max of +3) raise a stat. Ticking one of them asks "Raise which stat by 1?" (only stats with a score below the maximum); the +1 goes onto the score and the stat is remembered with the move, so unticking takes the last +1 off again (also Undo in the level-up dialog). Pick for me never picks these two.
 - **Tracks**: HP (with max), armor, XP, level; debilities (weakened, dazed, miserable). **XP needed to level up: 6 + twice the current level** (level 1 → 8, level 3 → 12; Level Up move, Book I, Homefront). XP can go over that amount; levelling up subtracts it and the rest carries over.
 - **Hold and move counters** from moves (`MOVES.md` 4).
 - **Choices** from character creation (background, origin, look, drive, …) as fill-ins or picks.

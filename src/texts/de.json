@@ -12,8 +12,6 @@
   "sheet.pickWord": "wähle",
   "sheet.pickCount": "{count} wählen, dann den Rest einklappen",
   "sheet.load": "Last",
-  "sheet.less": "{name} −1",
-  "sheet.more": "{name} +1",
   "sheet.assign": "Zu verteilende Werte",
   "source.book": "Buch {book}",
   "source.bookPage": "Buch {book}, S. {page}",
@@ -320,5 +318,9 @@
   "creation.inserts.other": "Andere Beiblätter (z. B. nach An der Schwelle des Todes):",
   "creation.gap.insertPlaybook": "Noch nicht angehängt: {names} (durch dein Spielbuch)",
   "creation.inserts.fromMove": "durch den Spielzug {name}",
-  "creation.inserts.fromPlaybook": "durch dein Spielbuch"
+  "creation.inserts.fromPlaybook": "durch dein Spielbuch",
+  "statRaise.which": "Welchen Wert um 1 erhöhen?",
+  "statRaise.none": "Kein Wert kann erhöht werden: Jeder ist schon bei {max} oder hat noch keinen Wert.",
+  "sheet.less": "{name} −1",
+  "sheet.more": "{name} +1"
 }
