@@ -43,5 +43,5 @@ Run on every conversion; anything that fails becomes a **spot to check** on the 
 - **Where:** a **⚑ Report a problem** button on every book entry (in its menu), and in the roll result panel.
 - **What you fill in:** what's wrong (text missing or cut off / wrong rule (pick, requires, roll, results) / translation / other) and a free-text description. Attached automatically: the entry and the part you tapped, the language, the app version and the content version. **No character data.**
 - **Where it goes:** saved on the device in a **Content reports** list (in settings), marked open or sent. Nothing is sent automatically.
-- **Sending:** "Open as GitHub issue" opens a pre-filled issue on the project's public GitHub page, which you check and submit yourself (needs a GitHub account; the issue is public). Or "Copy as text" to send it any other way.
+- **Sending:** "Copy as text", to send it to whoever looks after the app (e.g. in a chat). ~~"Open as GitHub issue" opens a pre-filled issue on the project's public GitHub page~~: **dropped 2026-12-06** (the user: players have no GitHub account).
 - **Fixing:** a report is fixed in the converter or `tools/converter/corrections.ts`, never in the content files directly, and gets a test so it stays fixed.

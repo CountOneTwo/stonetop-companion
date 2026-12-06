@@ -1,6 +1,7 @@
 <!--
-  What can be done with a saved report (ACCURACY.md 4): open it as a pre-filled GitHub issue (marks it
-  sent), copy it as text, and in the list also mark it open again or delete it.
+  What can be done with a saved report (ACCURACY.md 4): copy it as text, to send to whoever looks after
+  the app; in the list also mark it sent or open again, or delete it. (The GitHub issue button was
+  dropped 2026-12-06, the user: players have no GitHub account.)
 -->
 <script lang="ts">
   import type { ContentReport } from '../../core/reports'
@@ -19,8 +20,7 @@
 </script>
 
 <div class="actions">
-  <button type="button" class="main" onclick={() => reports.sendAsIssue(report)}>{t('report.asIssue')}</button>
-  <button type="button" onclick={copy}>{copied === true ? t('report.copied') : copied === false ? t('report.copyFailed') : t('report.copy')}</button>
+  <button type="button" class="main" onclick={copy}>{copied === true ? t('report.copied') : copied === false ? t('report.copyFailed') : t('report.copy')}</button>
   {#if inList}
     {#if report.status === 'sent'}
       <button type="button" onclick={() => reports.mark(report.id, 'open')}>{t('report.markOpen')}</button>

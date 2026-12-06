@@ -1,8 +1,8 @@
 <!--
   Report a problem (ACCURACY.md 4, step 3.4): the form (what's wrong, a description; the entry, the
   part tapped, the language and versions go with it, no character data), then, once saved, the offer
-  to send it: "Open as GitHub issue" (pre-filled, checked and submitted by the user on GitHub; public)
-  or "Copy as text". Saved reports are listed in settings.
+  to send it: "Copy as text" (~~"Open as GitHub issue"~~ dropped 2026-12-06, the user: players have no
+  GitHub account). Saved reports are listed in settings.
 -->
 <script lang="ts">
   import { textIn } from '../../core/model'

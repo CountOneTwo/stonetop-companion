@@ -1,9 +1,9 @@
 // Report a problem on screen (ACCURACY.md 4, step 3.4): the reports saved on this device, the form
 // being filled in, and the one just saved (offered for sending right away). Nothing is sent by the
-// app: the user opens a pre-filled GitHub issue and submits it there, or copies the text.
+// app: the user copies the text and sends it on (the GitHub issue button was dropped 2026-12-06).
 import type { Entry } from '../core/model'
 import { newId, nowText } from '../core/ids'
-import { issueLink, reportText, reportTitle, type ContentReport, type ReportCategory } from '../core/reports'
+import { reportText, reportTitle, type ContentReport, type ReportCategory } from '../core/reports'
 import { contentVersion } from '../content/library'
 import { languageState } from '../texts/language.svelte'
 import { loadPref, savePref } from './devicePrefs'
@@ -45,12 +45,7 @@ class Reports {
     this.savedOpen = true
   }
 
-  /** Opens the pre-filled GitHub issue in a new tab and marks the report sent. */
-  sendAsIssue(report: ContentReport): void {
-    window.open(issueLink(report), '_blank', 'noopener')
-    this.mark(report.id, 'sent')
-  }
-
+  /** Copies the report as text; false if the browser refused. */
   async copy(report: ContentReport): Promise<boolean> {
     try {
       await navigator.clipboard.writeText(`${reportTitle(report)}\n\n${reportText(report)}`)

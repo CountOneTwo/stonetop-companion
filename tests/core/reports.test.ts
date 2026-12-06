@@ -1,6 +1,6 @@
-// Report a problem (ACCURACY.md 4): the text and the pre-filled GitHub issue.
+// Report a problem (ACCURACY.md 4): the text to copy.
 import { describe, expect, it } from 'vitest'
-import { issueLink, issuesUrl, reportText, reportTitle, type ContentReport } from '../../src/core/reports'
+import { reportText, reportTitle, type ContentReport } from '../../src/core/reports'
 
 const report: ContentReport = {
   id: 'r1',
@@ -28,15 +28,5 @@ describe('content reports', () => {
     expect(text).toContain('Language: de')
     expect(text).toContain('App: 0.0.1 (abc1234)')
     expect(text).toContain('Content: e89510b')
-  })
-  it('opens a new issue with the title and text filled in', () => {
-    const link = new URL(issueLink(report))
-    expect(`${link.origin}${link.pathname}`).toBe(issuesUrl)
-    expect(link.searchParams.get('title')).toBe(reportTitle(report))
-    expect(link.searchParams.get('body')).toBe(reportText(report))
-  })
-  it('shortens a very long description', () => {
-    const link = new URL(issueLink({ ...report, description: 'x'.repeat(10000) }, 100))
-    expect(link.searchParams.get('body')!.startsWith(`${'x'.repeat(100)}…`)).toBe(true)
   })
 })

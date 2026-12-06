@@ -1,5 +1,6 @@
 // Report a problem (ACCURACY.md 4, step 3.4): a report about the book content, saved on the device,
-// sent only by the user, as a pre-filled GitHub issue they check and submit, or copied as text.
+// sent only by the user, copied as text (e.g. into a chat with whoever looks after the app).
+// ~~Or as a pre-filled GitHub issue~~: dropped 2026-12-06 (the user: players have no GitHub account).
 // It carries the entry and the part tapped, the language and the app and content versions, never
 // character data.
 
@@ -23,9 +24,6 @@ export type ContentReport = {
   contentVersion: string
   status: 'open' | 'sent'
 }
-
-/** Where the project's issues are filed. */
-export const issuesUrl = 'https://github.com/CountOneTwo/stonetop-companion/issues/new'
 
 const categoryTitle: Record<ReportCategory, string> = {
   missing: 'Text missing or cut off',
@@ -59,9 +57,3 @@ export function reportText(report: ContentReport): string {
     .join('\n')
 }
 
-/** The address of a new GitHub issue filled in with the report (the description shortened if long). */
-export function issueLink(report: ContentReport, maxDescription = 4000): string {
-  const short = report.description.length > maxDescription ? { ...report, description: `${report.description.slice(0, maxDescription)}…` } : report
-  const query = new URLSearchParams({ title: reportTitle(short), body: reportText(short), labels: 'content report' })
-  return `${issuesUrl}?${query.toString()}`
-}
