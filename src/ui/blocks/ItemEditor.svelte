@@ -98,7 +98,7 @@
   }
 </script>
 
-<Dialog title={t('itemEditor.title')} bind:open confirmLabel={t('itemEditor.save')} onconfirm={save}>
+<Dialog title={t('itemEditor.title')} bind:open wide confirmLabel={t('itemEditor.save')} onconfirm={save}>
   <div class="editor">
     <label class="field">
       <span class="lab">{t('itemEditor.search')}</span>
@@ -197,7 +197,7 @@
     display: flex;
     flex-direction: column;
     gap: var(--space-2);
-    min-width: min(26rem, 80vw);
+    min-width: 0;
   }
   .field {
     display: flex;
@@ -219,6 +219,8 @@
     border-radius: var(--radius-small);
     background: var(--color-card);
     color: var(--color-ink);
+    width: 100%;
+    min-width: 0;
   }
   .results {
     list-style: none;
@@ -278,8 +280,13 @@
     background: var(--color-card);
     font-size: var(--font-size-small);
   }
-  .keep {
+  /* Box and words on one line (the dialog stacks a label's parts otherwise). */
+  .editor .keep {
+    flex-direction: row;
+    align-items: center;
+    gap: var(--space-2);
     font-size: var(--font-size-small);
+    font-weight: normal;
   }
   .remove {
     align-self: flex-start;

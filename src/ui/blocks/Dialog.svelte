@@ -12,9 +12,10 @@
     confirmLabel,
     confirmDisabled = false,
     hideCancel = false,
+    wide = false,
     onconfirm,
     children,
-  }: { title: string; open?: boolean; confirmLabel: string; confirmDisabled?: boolean; hideCancel?: boolean; onconfirm: () => void; children: Snippet } = $props()
+  }: { title: string; open?: boolean; confirmLabel: string; confirmDisabled?: boolean; hideCancel?: boolean; wide?: boolean; onconfirm: () => void; children: Snippet } = $props()
 
   let dialog: HTMLDialogElement | undefined = $state()
 
@@ -27,6 +28,7 @@
 
 <dialog
   bind:this={dialog}
+  class:wide
   onclose={() => (open = false)}
   onclick={(event) => event.target === dialog && (open = false)}
 >
@@ -55,6 +57,10 @@
     border-radius: var(--radius);
     padding: 0;
     width: min(26rem, calc(100vw - 2rem));
+  }
+  /* A longer form (the item editor): more room on a big screen. */
+  dialog.wide {
+    width: min(36rem, calc(100vw - 2rem));
     background: var(--color-card);
     color: var(--color-ink);
   }
