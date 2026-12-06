@@ -9,8 +9,10 @@ export type StatKey = 'STR' | 'DEX' | 'INT' | 'WIS' | 'CON' | 'CHA'
 /** What every block has: an id unique within its entry, and whether the GM hid it. */
 type BlockBase = {
   id: string
-  /** Hidden by the GM, e.g. an arcanum's secret (DATA_MODEL.md 6). */
+  /** Hidden by the GM, e.g. an arcanum's secret (DATA_MODEL.md 7). */
   hidden?: boolean
+  /** Not printed in the book: added by the app (e.g. the playbooks' pronouns). */
+  appExtra?: boolean
 }
 
 /** How a piece of text is shown. */

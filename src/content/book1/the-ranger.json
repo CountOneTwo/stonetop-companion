@@ -581,6 +581,42 @@
           }
         },
         {
+          "id": "pronouns",
+          "type": "choice",
+          "label": {
+            "en": "Pronouns"
+          },
+          "pick": 1,
+          "appExtra": true,
+          "options": [
+            {
+              "id": "he",
+              "label": {
+                "en": "he"
+              }
+            },
+            {
+              "id": "she",
+              "label": {
+                "en": "she"
+              }
+            },
+            {
+              "id": "they",
+              "label": {
+                "en": "they"
+              }
+            },
+            {
+              "id": "write-in",
+              "label": {
+                "en": "___"
+              },
+              "blank": true
+            }
+          ]
+        },
+        {
           "id": "heading/stats",
           "type": "text",
           "style": "heading",

@@ -3,7 +3,7 @@
 > **Status:** **Later** (decided 2026-12-05). v1 works fully offline with file export/import; v1 is built so sync can be added (section 3). The sync technology is chosen when this is picked up.
 
 ## 1. The wish
-A shared **campaign**: every player's character and the GM's material live in one shared place. The GM sees changes to a playbook **the moment they happen** (HP, ticks, gear), and reveals (hidden arcana parts, `DATA_MODEL.md` 6) reach the player directly. Today's plan, exporting and importing files, stays as the fallback.
+A shared **campaign**: every player's character and the GM's material live in one shared place. The GM sees changes to a playbook **the moment they happen** (HP, ticks, gear), and reveals (hidden arcana parts, `DATA_MODEL.md` 7) reach the player directly. Today's plan, exporting and importing files, stays as the fallback.
 
 ## 2. Options
 | Option | How it works | Live? | Effort / catch |

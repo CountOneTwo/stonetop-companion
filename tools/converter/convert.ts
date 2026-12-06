@@ -67,6 +67,7 @@ export function convertAll(readSource: (path: string) => string): { outputs: Map
   const arcana = arcanaFiles.map((name) => convertArcanum(readSource(`book2/${name}.txt`), `book2/${name}.txt`))
   const majorArcana = arcana.filter((a) => a.entries[0].tags.includes('major-arcanum'))
   const minorArcana = arcana.filter((a) => a.entries[0].tags.includes('minor-arcanum'))
+  const appFlags: Flag[] = []
   // A playbook's special possessions go into the inventory when picked (GEAR.md 1).
   for (const p of playbooks) {
     for (const block of p.entries[0].blocks) {
@@ -77,6 +78,16 @@ export function convertAll(readSource: (path: string) => string): { outputs: Map
         block.options.push({ id: 'write-in', label: english('___'), blank: true })
       }
     }
+    // The playbooks have no pronouns in the book, only "I am called…"; the app adds them after the name,
+    // as the book does for followers (he / she / they / ___, Book I p. 145). Decided by the user 2026-12-06.
+    const blocks = p.entries[0].blocks
+    const nameAt = blocks.findIndex((b) => b.id === 'name')
+    if (nameAt >= 0 && !blocks.some((b) => b.id === 'pronouns')) {
+      blocks.splice(nameAt + 1, 0, {
+        id: 'pronouns', type: 'choice', label: english('Pronouns'), pick: 1, appExtra: true,
+        options: [...['he', 'she', 'they'].map((pr) => ({ id: pr, label: english(pr) })), { id: 'write-in', label: english('___'), blank: true }],
+      })
+    } else if (nameAt < 0) appFlags.push({ file: `book1/${p.name}.txt`, entryId: p.entries[0].id, message: 'no name field found, so no pronouns added' })
   }
   const groups = [
     { title: 'Basic moves', entries: basic.entries },
@@ -91,7 +102,7 @@ export function convertAll(readSource: (path: string) => string): { outputs: Map
   const allEntries = groups.flatMap((g) => g.entries)
   markBlanks(allEntries)
   const rollsAsText = new Set(chapterMoves.flatMap((c) => c.moves.filter((m) => m.rollsAsText).map((m) => `move/${slug(m.name)}`)))
-  const flags: Flag[] = [...basic.flags, ...[...chapters.values()].flatMap((g) => g.flags), ...playbooks.flatMap((p) => p.flags), ...inserts.flatMap((i) => i.flags), ...followerSheets.flatMap((i) => i.flags), ...inventory.flags, ...arcana.flatMap((a) => a.flags), ...selfCheck(allEntries, rollsAsText)]
+  const flags: Flag[] = [...basic.flags, ...[...chapters.values()].flatMap((g) => g.flags), ...playbooks.flatMap((p) => p.flags), ...inserts.flatMap((i) => i.flags), ...followerSheets.flatMap((i) => i.flags), ...inventory.flags, ...arcana.flatMap((a) => a.flags), ...appFlags, ...selfCheck(allEntries, rollsAsText)]
 
   const outputs = new Map<string, string>()
   outputs.set('src/content/book1/basic-moves.json', contentFile(basic.entries))

@@ -29,5 +29,5 @@
 
 ## 4. Arcana
 - An arcanum has a fixed structure: name, minor/major, description, what it does, its own checkboxes and tracks, and (for many) secrets or conditions that unlock as it's used. The exact structure comes from Book II Appendix C/D when the content is imported.
-- **Hidden parts** (decided 2026-12-05): the GM can hand over an arcanum with some parts hidden and reveal them later (`DATA_MODEL.md` 6).
+- **Hidden parts** (decided 2026-12-05): the GM can hand over an arcanum with some parts hidden and reveal them later (`DATA_MODEL.md` 7).
 - **Two sides, the second hidden by default** (decided 2026-12-06). A minor arcanum shows its unknown side (what it looks like, its tags, "to unlock it, you must…" with boxes); its true name and powers are hidden. A major arcanum shows its front (what it looks like, its moves and marks); its mysteries (more moves, Consequences) are hidden. The GM reveals the hidden side once it is unlocked.

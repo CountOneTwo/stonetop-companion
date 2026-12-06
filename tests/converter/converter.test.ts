@@ -474,6 +474,16 @@ describe('inserts', () => {
     }
   })
 
+  it('adds pronouns (not in the book) right after each playbook\'s name, marked as an app extra', () => {
+    for (const name of playbookFiles) {
+      const blocks = entries(name)[0].blocks
+      const at = blocks.findIndex((b) => b.id === 'name')
+      const pronouns = blocks[at + 1]
+      expect(pronouns.type === 'choice' && pronouns.id === 'pronouns' && pronouns.appExtra, name).toBe(true)
+      expect(pronouns.type === 'choice' && pronouns.options.map((o) => o.id), name).toEqual(['he', 'she', 'they', 'write-in'])
+    }
+  })
+
   it('ticks the trait each Animal Companion type comes with, on top of "Pick N more" (Book I p. 143)', () => {
     const type = block(entries('animal-companion')[0], 'choice', 'type')
     const ticked = type.options.map((o) => {

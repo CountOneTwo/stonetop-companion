@@ -20,7 +20,7 @@ function plain(text: string): string {
 function renderBlocks(blocks: Block[], entries: Map<string, Entry>): string {
   // Hidden parts (an arcanum's second side) are shown, but marked: the GM reveals them in the app.
   return blocks
-    .map((block) => (block.hidden ? `<div class="hidden-part" title="hidden until the GM reveals it">${renderBlock(block, entries)}</div>` : renderBlock(block, entries)))
+    .map((block) => (block.appExtra ? `<div class="app-extra" title="not in the book: added by the app">${renderBlock(block, entries)}</div>` : block.hidden ? `<div class="hidden-part" title="hidden until the GM reveals it">${renderBlock(block, entries)}</div>` : renderBlock(block, entries)))
     .join('\n')
 }
 
@@ -223,13 +223,14 @@ export function renderPreview(groups: PreviewGroup[], flags: Flag[], sourceNote:
   table.stats th { text-align: left; padding-right: 1rem; }
   .totals { font-family: system-ui, sans-serif; font-size: 0.85rem; background: #f3efe6; border-radius: 4px; padding: 0.3rem 0.6rem; }
   body.hide-rules .rule { display: none; }
+  .app-extra { border-left: 3px dotted #4a7a4a; padding-left: 0.6rem; background: #eef6ee; }
   .hidden-part { border-left: 3px dashed #b07a3a; padding-left: 0.6rem; background: #fbf4ea; }
 </style>
 </head>
 <body>
 <header>
 <h1>Content preview</h1>
-<p>What the converter made from the book text. Book text as printed; <span class="rule"><span class="rule-label">rule data</span>blue boxes</span> are what the converter read out of it for dice and rule checks; <span class="hidden-part">parts with an orange line</span> are hidden until the GM reveals them.
+<p>What the converter made from the book text. Book text as printed; <span class="rule"><span class="rule-label">rule data</span>blue boxes</span> are what the converter read out of it for dice and rule checks; <span class="hidden-part">parts with an orange line</span> are hidden until the GM reveals them; <span class="app-extra">parts with a green line</span> are not in the book and were added by the app.
 <label><input type="checkbox" checked onchange="document.body.classList.toggle('hide-rules', !this.checked)"> show rule data</label></p>
 <p>Text from <i>Stonetop</i> by Jeremy Strandberg, licensed <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. ${plain(sourceNote)}</p>
 </header>

@@ -64,7 +64,11 @@ A **character** doesn't copy the book text. It stores *references* to entries pl
 - Flows are **data**, like everything else: a playbook's creation steps, and the book's procedure for **making a monster** (Book II), become flows.
 - v1: character creation and monster creation. Other kinds simply use their template.
 
-## 6. Hidden parts (decided 2026-12-05)
+## 6. Additions by the app (decided 2026-12-06)
+- A block that is not printed in the book but added by the app is marked **appExtra**, so it can be told apart from book content (the preview shows it with a green line).
+- So far: **pronouns on every playbook** (he / she / they / ___), right after "I am called…". The book has no pronouns on the playbooks, only on followers; the user decided to add them.
+
+## 7. Hidden parts (decided 2026-12-05)
 - Any block can be marked **hidden** by the GM (e.g. an arcanum's secrets). The player sees that something is hidden, not what. The GM reveals it later; how the reveal reaches the player depends on sync (`SYNC.md`): by file in v1, live with sync.
 - **Arcana come with their second side hidden** (decided 2026-12-06, `GEAR.md` 4): every block from the minor arcanum's true name, or from the major arcanum's "Mysteries of …", is marked hidden, and so are the moves found there. A minor arcanum's entry name is its true name ("Flaming Sword"), so while its second side is hidden, the app shows the player its first heading instead ("A rusty steel blade").
 

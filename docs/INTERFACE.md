@@ -85,7 +85,7 @@ See the questions in the current discussion round; answers get folded in here.
 | **Notes** | The GM's own session notes for the campaign, with links to entries (C1). |
 
 ### B3. Handing things to players
-- The GM can **export a single entry** (e.g. an arcanum with hidden parts, a custom item) as a file for a player to import (`GEAR.md` 3, `DATA_MODEL.md` 6).
+- The GM can **export a single entry** (e.g. an arcanum with hidden parts, a custom item) as a file for a player to import (`GEAR.md` 3, `DATA_MODEL.md` 7).
 - Revealing a hidden part in v1: the GM reveals it and sends the updated entry/character file again.
 
 ---
