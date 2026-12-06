@@ -9,7 +9,7 @@ import { convertBasicMoves } from './basicMoves'
 import { markBlanks } from './blanks'
 import { basicMoveBoundaries, chapterMoves, playbookCorrections } from './corrections'
 import type { Flag } from './flags'
-import { slug } from './inline'
+import { english, slug } from './inline'
 import { convertFollowerSheet } from './followerSheets'
 import { convertInsert } from './insert'
 import { convertInventory } from './inventory'
@@ -69,7 +69,14 @@ export function convertAll(readSource: (path: string) => string): { outputs: Map
   const minorArcana = arcana.filter((a) => a.entries[0].tags.includes('minor-arcanum'))
   // A playbook's special possessions go into the inventory when picked (GEAR.md 1).
   for (const p of playbooks) {
-    for (const block of p.entries[0].blocks) if (block.type === 'choice' && block.id === 'special-possessions') block.addsToInventory = true
+    for (const block of p.entries[0].blocks) {
+      if (block.type === 'choice' && block.id === 'special-possessions') block.addsToInventory = true
+      // Every playbook's Instinct list ends with an empty box to write your own (checked in the book:
+      // The Heavy p. 113, The Fox p. 109; the source shows a divider, or nothing).
+      if (block.type === 'choice' && block.id === 'instinct' && !block.options.some((o) => o.blank)) {
+        block.options.push({ id: 'write-in', label: english('___'), blank: true })
+      }
+    }
   }
   const groups = [
     { title: 'Basic moves', entries: basic.entries },

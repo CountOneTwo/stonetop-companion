@@ -89,7 +89,7 @@
                   "label": {
                     "en": "Pick 4 more"
                   },
-                  "pick": 4,
+                  "pick": 5,
                   "options": [
                     {
                       "id": "improved-damage-die-d6",
@@ -161,7 +161,8 @@
                       "id": "tiny",
                       "label": {
                         "en": "<i>tiny</i>"
-                      }
+                      },
+                      "startsChecked": true
                     },
                     {
                       "id": "tireless",
@@ -209,7 +210,7 @@
                   "label": {
                     "en": "Pick 5 more"
                   },
-                  "pick": 5,
+                  "pick": 6,
                   "options": [
                     {
                       "id": "4-hp",
@@ -311,7 +312,8 @@
                       "id": "tiny",
                       "label": {
                         "en": "<i>tiny</i>"
-                      }
+                      },
+                      "startsChecked": true
                     },
                     {
                       "id": "thieving",
@@ -359,7 +361,7 @@
                   "label": {
                     "en": "Pick 3 more"
                   },
-                  "pick": 3,
+                  "pick": 4,
                   "options": [
                     {
                       "id": "1-armor-hide-scales-etc",
@@ -437,7 +439,8 @@
                       "id": "tough",
                       "label": {
                         "en": "<i>tough</i>"
-                      }
+                      },
+                      "startsChecked": true
                     },
                     {
                       "id": "write-in",
@@ -479,7 +482,7 @@
                   "label": {
                     "en": "Pick 3 more"
                   },
-                  "pick": 3,
+                  "pick": 4,
                   "options": [
                     {
                       "id": "4-hp",
@@ -533,7 +536,8 @@
                       "id": "fierce",
                       "label": {
                         "en": "<i>fierce</i>"
-                      }
+                      },
+                      "startsChecked": true
                     },
                     {
                       "id": "keen-eared",
@@ -623,7 +627,7 @@
                   "label": {
                     "en": "Pick 4 more"
                   },
-                  "pick": 4,
+                  "pick": 5,
                   "options": [
                     {
                       "id": "4-hp",
@@ -689,7 +693,8 @@
                       "id": "large",
                       "label": {
                         "en": "<i>large</i>"
-                      }
+                      },
+                      "startsChecked": true
                     },
                     {
                       "id": "powerful",

@@ -184,7 +184,16 @@ function convertOneFollower(markers: Marker[], blocks: Block[], uniqueId: Unique
     const plain = plainText(h)
     if (m.tag === 'HR') {
       // The line after a type's traits is a blank trait to write in (the extraction shows it as a divider).
-      if (nested) nested.options.push({ id: 'write-in', label: english('___'), blank: true })
+      if (nested) {
+        nested.options.push({ id: 'write-in', label: english('___'), blank: true })
+        // One trait is printed ticked, on top of the "Pick N more" (Bird: tiny); like the Crew's group.
+        const ticked = corrections.preTickedTraits?.[plainText(typeOption?.label.en ?? '').split(' ')[0]]
+        const trait = nested.options.find((o) => o.id === ticked)
+        if (trait) {
+          trait.startsChecked = true
+          nested.pick++
+        } else if (ticked) flags.add(`Pre-ticked trait "${ticked}" not found.`, m.line, insertId)
+      }
       // So is the line after the Tags, Instinct and Cost lists (checked against the book, 2026-12-06).
       // (The Crew also has a divider right under each heading, before any option: not a blank.)
       else if (choice && /^(Tags|Instinct|Cost)$/.test(choice.label.en) && choice.options.length > 0 && !choice.options.some((o) => o.id === 'write-in')) {
@@ -333,6 +342,8 @@ function convertInitiates(markers: Marker[], blocks: Block[], uniqueId: UniqueId
   for (const follower of followers) {
     const id = slug(follower.name.split(/[,\s]/)[0])
     blocks.push({ id: uniqueId(`heading/${id}`), type: 'text', style: 'heading', text: english(follower.name) })
+    // The box next to each name: "Mark those you picked and treat them as followers" (2 or 3 of them).
+    blocks.push({ id: uniqueId(`${id}/picked`), type: 'checkbox', label: english(follower.name) })
     const stats: StatsBlock = { id: uniqueId(`${id}/stats`), type: 'stats' }
     let maxHp: number | undefined
     const moves: string[] = []
@@ -387,7 +398,10 @@ function convertInitiates(markers: Marker[], blocks: Block[], uniqueId: UniqueId
     const groups = corrections.lineGroups?.[id]
     const lineChoices: ChoiceBlock[] = []
     const taken = new Set<string>()
-    if (pronouns.length) lineChoices.push({ id: uniqueId(`${id}/pronouns`), type: 'choice', label: english('Pronouns'), pick: 1, options: pronouns.map((p) => option(p, taken)) })
+    // "□ he □ she □ they □ ___": the last box is a line to write your own (Book I p. 145).
+    if (pronouns.length) {
+      lineChoices.push({ id: uniqueId(`${id}/pronouns`), type: 'choice', label: english('Pronouns'), pick: 1, options: [...pronouns.map((p) => option(p, taken)), { id: 'write-in', label: english('___'), blank: true }] })
+    }
     const wanted = (groups ?? []).reduce<number>((sum, g) => sum + (typeof g === 'number' ? g : g.count), 0)
     if (!groups || wanted !== options.length) {
       flags.add(`${follower.name}: ${options.length} options on the "pick 1 on each line" lines, ${groups ? `but the groups add up to ${wanted}` : 'no grouping given'}; kept as one list.`, follower.line, insertId)

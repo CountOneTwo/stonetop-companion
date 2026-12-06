@@ -406,7 +406,7 @@ describe('inserts', () => {
     const bird = type.options[0]
     expect(bird.details?.find((b) => b.type === 'stats')).toMatchObject({ baseHp: 5, armor: 1, damageDie: 'd4' })
     const traits = bird.details?.find((b): b is ChoiceBlock => b.type === 'choice')
-    expect(traits?.pick).toBe(4)
+    expect(traits?.pick).toBe(5) // "Pick 4 more" plus tiny, printed ticked
     expect(traits?.options.length).toBeGreaterThan(4)
     expect(bird.blank).toBe(true)
     const legend = block(companion, 'choice', 'each-time-you-take-beast-of-legend-pick-1')
@@ -439,7 +439,7 @@ describe('inserts', () => {
     expect(afon.find((b) => b.type === 'stats')).toMatchObject({ baseHp: 8, armor: 2, damageDie: 'd6' })
     expect(afon.find((b) => b.id === 'afon/damage')).toMatchObject({ text: { en: '<b>Damage</b> bronze hatchet d6 (<i>hand</i>)' } })
     expect(afon.find((b): b is TrackBlock => b.id === 'afon/hp')?.maximum).toBe(8)
-    expect(afon.filter((b) => b.type === 'choice').map((b) => b.type === 'choice' && b.options.length)).toEqual([3, 3, 3, 3])
+    expect(afon.filter((b) => b.type === 'choice').map((b) => b.type === 'choice' && b.options.length)).toEqual([4, 3, 3, 3]) // pronouns: he, she, they, ___
   })
 
   it('makes every printed line (___) in an option or box a blank to write in', () => {
@@ -464,6 +464,27 @@ describe('inserts', () => {
     const [companion] = entries('animal-companion')
     for (const id of ['instinct', 'cost']) expect(block(companion, 'choice', id).options.at(-1), id).toEqual(writeIn)
     expect(block(entries('thrall')[0], 'choice', 'impulse').options.at(-1)).toEqual(writeIn)
+  })
+
+  it('gives pronouns a fourth option to write in, and each Initiate a box to mark (Book I p. 145)', () => {
+    const [initiates] = entries('initiates-of-danu')
+    for (const id of ['enfys', 'afon', 'gwendyl', 'olwin', 'seren']) {
+      expect(block(initiates, 'choice', `${id}/pronouns`).options.map((o) => o.id), id).toEqual(['he', 'she', 'they', 'write-in'])
+      expect(block(initiates, 'checkbox', `${id}/picked`), id).toBeDefined()
+    }
+  })
+
+  it('ticks the trait each Animal Companion type comes with, on top of "Pick N more" (Book I p. 143)', () => {
+    const type = block(entries('animal-companion')[0], 'choice', 'type')
+    const ticked = type.options.map((o) => {
+      const traits = o.details?.find((b): b is ChoiceBlock => b.type === 'choice')
+      return [traits?.options.filter((t) => t.startsChecked).map((t) => t.id), traits?.pick]
+    })
+    expect(ticked).toEqual([[['tiny'], 5], [['tiny'], 6], [['tough'], 4], [['fierce'], 4], [['large'], 5]])
+  })
+
+  it('ends every playbook\'s Instinct list with a line to write in', () => {
+    for (const name of playbookFiles) expect(block(entries(name)[0], 'choice', 'instinct').options.at(-1)?.blank, name).toBe(true)
   })
 
   it('makes the Followers sheet a repeatable form', () => {

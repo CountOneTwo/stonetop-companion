@@ -39,6 +39,13 @@
           }
         },
         {
+          "id": "enfys/picked",
+          "type": "checkbox",
+          "label": {
+            "en": "Enfys, the acolyte"
+          }
+        },
+        {
           "id": "enfys/tags",
           "type": "text",
           "style": "paragraph",
@@ -152,6 +159,13 @@
               "label": {
                 "en": "they"
               }
+            },
+            {
+              "id": "write-in",
+              "label": {
+                "en": "___"
+              },
+              "blank": true
             }
           ]
         },
@@ -250,6 +264,13 @@
           "type": "text",
           "style": "heading",
           "text": {
+            "en": "Afon, a fellow initiate"
+          }
+        },
+        {
+          "id": "afon/picked",
+          "type": "checkbox",
+          "label": {
             "en": "Afon, a fellow initiate"
           }
         },
@@ -367,6 +388,13 @@
               "label": {
                 "en": "they"
               }
+            },
+            {
+              "id": "write-in",
+              "label": {
+                "en": "___"
+              },
+              "blank": true
             }
           ]
         },
@@ -459,6 +487,13 @@
           "type": "text",
           "style": "heading",
           "text": {
+            "en": "Gwendyl, your mentor"
+          }
+        },
+        {
+          "id": "gwendyl/picked",
+          "type": "checkbox",
+          "label": {
             "en": "Gwendyl, your mentor"
           }
         },
@@ -576,6 +611,13 @@
               "label": {
                 "en": "they"
               }
+            },
+            {
+              "id": "write-in",
+              "label": {
+                "en": "___"
+              },
+              "blank": true
             }
           ]
         },
@@ -674,6 +716,13 @@
           "type": "text",
           "style": "heading",
           "text": {
+            "en": "Olwin, your anointed lover"
+          }
+        },
+        {
+          "id": "olwin/picked",
+          "type": "checkbox",
+          "label": {
             "en": "Olwin, your anointed lover"
           }
         },
@@ -791,6 +840,13 @@
               "label": {
                 "en": "they"
               }
+            },
+            {
+              "id": "write-in",
+              "label": {
+                "en": "___"
+              },
+              "blank": true
             }
           ]
         },
@@ -895,6 +951,13 @@
           "type": "text",
           "style": "heading",
           "text": {
+            "en": "Seren the Eldest"
+          }
+        },
+        {
+          "id": "seren/picked",
+          "type": "checkbox",
+          "label": {
             "en": "Seren the Eldest"
           }
         },
@@ -1012,6 +1075,13 @@
               "label": {
                 "en": "they"
               }
+            },
+            {
+              "id": "write-in",
+              "label": {
+                "en": "___"
+              },
+              "blank": true
             }
           ]
         },

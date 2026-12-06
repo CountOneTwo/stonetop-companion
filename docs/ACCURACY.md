@@ -33,6 +33,7 @@ Run on every conversion; anything that fails becomes a **spot to check** on the 
 | All nine playbooks | (converter step 1.2a, self-checks + spot checks by eye) | 2026-12-05 | 0 failed self-checks; 30 spots to check, mostly appearance lines and write-in lines |
 | Inventory insert (p. 142) | the user (photo of the page) | 2026-12-06 | Scrambled lines, ○ uses/ammo, □ small items, lines to write on; **0 spots left** |
 | Crew sheet (p. 144) | Claude, from the user's book PDF | 2026-12-06 | 3 lines under Tags, bow ammo ○○, 36 supply uses, 6 lines to write on |
+| Pronouns, Animal Companion, Initiates, playbook instincts (pp. 109, 113, 143, 145) | the user (pronouns) + Claude, from the book PDF | 2026-12-06 | Pronouns always have a fourth option to write in (he / she / they / ___); each Initiate has a box to mark (2 or 3 picked); each companion type has one trait printed ticked (Bird and Critter *tiny*, Brute *tough*, Predator *fierce*, Steed *large*); every playbook's Instinct list ends with a line to write in |
 | Spots walked through with the user (book open) | the user | 2026-12-05 | Appearance and sacred-pouch groupings confirmed; ◇ = load vs. boxes confirmed; Up With People marks split; Fox tall tales rebuilt as a repeat block. Starting moves structured (either/or, background moves), cross-playbook and "all marks" requirements, "can be taken N times" cross-checked against the text (new self-check). A background split by a mid-sentence "(pick 1)" (Seeker, Witch Hunter) found and fixed. **0 spots left** |
 
 ## 4. Report a problem (in the app)
