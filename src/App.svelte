@@ -1,11 +1,13 @@
 <!--
-  The app's outer frame: shows the screen the address names (ui/router.svelte.ts).
+  The app's outer frame: shows the screen the address names (ui/router.svelte.ts), and the
+  "Report a problem" dialogs any screen can open (step 3.4).
 -->
 <script lang="ts">
   import { router } from './ui/router.svelte'
   import CharacterScreen from './ui/screens/CharacterScreen.svelte'
   import PlaybookScreen from './ui/screens/PlaybookScreen.svelte'
   import StartScreen from './ui/screens/StartScreen.svelte'
+  import ReportDialogs from './ui/screens/ReportDialogs.svelte'
 </script>
 
 {#if router.route.screen === 'playbook'}
@@ -15,3 +17,4 @@
 {:else}
   <StartScreen />
 {/if}
+<ReportDialogs />

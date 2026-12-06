@@ -1,17 +1,39 @@
 <!--
-  Settings (INTERFACE.md A1, ⚙): about & attribution, and where the German comes from. The language
+  Settings (INTERFACE.md A1, ⚙): about & attribution, where the German comes from, and the content
+  reports saved on this device (Report a problem, ACCURACY.md 4). The language
   itself is switched only with the button in the top bar (decided 2026-12-06: one place, always visible).
 -->
 <script lang="ts">
-  import { languageState } from '../../texts/language.svelte'
+  import { bookLanguage, languageState } from '../../texts/language.svelte'
+  import { textIn } from '../../core/model'
+  import { getEntry } from '../../content/library'
   import { t } from '../../texts/texts'
   import Dialog from '../blocks/Dialog.svelte'
+  import { reports } from '../reports.svelte'
+  import ReportActions from './ReportActions.svelte'
 
   let { open = $bindable(false) }: { open?: boolean } = $props()
 </script>
 
 <Dialog title={t('settings.title')} bind:open confirmLabel={t('common.done')} hideCancel onconfirm={() => {}}>
   {#if languageState.code === 'de'}<p class="note">{t('settings.germanNote')}</p>{/if}
+  <section class="reports">
+    <h3>{t('report.listTitle')} ({reports.list.length})</h3>
+    {#if reports.list.length}
+      <ul>
+        {#each reports.list as report (report.id)}
+          <li>
+            <strong>{report.entryId && getEntry(report.entryId) ? textIn(getEntry(report.entryId)!.name, bookLanguage()) : (report.entryName ?? t('report.aboutDice'))}</strong>
+            <span class="meta">{t(`report.category.${report.category}`)} · {report.at.slice(0, 10)} · {report.status === 'sent' ? t('report.sent') : t('report.open')}</span>
+            <p class="text">{report.description}</p>
+            <ReportActions {report} inList />
+          </li>
+        {/each}
+      </ul>
+    {:else}
+      <p class="muted">{t('report.listEmpty')}</p>
+    {/if}
+  </section>
   <section class="about">
     <h3>{t('settings.about')}</h3>
     <p>
@@ -30,6 +52,32 @@
     font-size: var(--font-size-small);
     color: var(--color-muted);
     margin: var(--space-1) 0;
+  }
+  .reports ul {
+    list-style: none;
+    margin: var(--space-1) 0 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    max-height: 40vh;
+    overflow-y: auto;
+  }
+  .reports li {
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-small);
+    padding: var(--space-2);
+  }
+  .meta,
+  .muted {
+    display: block;
+    font-size: var(--font-size-small);
+    color: var(--color-muted);
+  }
+  .text {
+    margin: var(--space-1) 0;
+    font-size: var(--font-size-small);
+    white-space: pre-wrap;
   }
   h3 {
     font-size: var(--font-size-normal);

@@ -2,13 +2,26 @@
 import { svelte } from '@sveltejs/vite-plugin-svelte'
 import { defineConfig } from 'vite'
 import { VitePWA } from 'vite-plugin-pwa'
+import { execSync } from 'node:child_process'
+import { readFileSync } from 'node:fs'
 
 // The app is published at https://countonetwo.github.io/stonetop-companion/,
 // so every file path starts with /stonetop-companion/.
 const basePath = '/stonetop-companion/'
 
+// The app's version for "Report a problem" (ACCURACY.md 4): package version and commit.
+const packageVersion = (JSON.parse(readFileSync('package.json', 'utf8')) as { version: string }).version
+const commit = (() => {
+  try {
+    return execSync('git rev-parse --short HEAD').toString().trim()
+  } catch {
+    return 'dev'
+  }
+})()
+
 export default defineConfig({
   base: basePath,
+  define: { __APP_VERSION__: JSON.stringify(`${packageVersion} (${commit})`) },
   plugins: [
     svelte(),
     // Makes the app installable ("add to home screen") and usable offline.

@@ -2,7 +2,7 @@
 // Loaded once when the app starts; never changed by the app.
 import type { Entry } from '../core/model'
 
-type ContentFile = { entries: Entry[] }
+type ContentFile = { entries: Entry[]; attribution?: { source?: string } }
 
 // Every content file of Book I and Book II, read when the app is built.
 const files = import.meta.glob<ContentFile>('./book*/*.json', { eager: true, import: 'default' })
@@ -11,6 +11,12 @@ const files = import.meta.glob<ContentFile>('./book*/*.json', { eager: true, imp
 export const bookEntries: Map<string, Entry> = new Map(
   Object.values(files).flatMap((file) => file.entries.map((entry) => [entry.id, entry] as const)),
 )
+
+/** The content version: the source project's commit the files were converted from (short). */
+export const contentVersion: string =
+  Object.values(files)
+    .map((file) => /version ([0-9a-f]{7})/.exec(file.attribution?.source ?? '')?.[1])
+    .find((v) => v !== undefined) ?? 'unknown'
 
 /** One entry, or undefined if there is none with that id. */
 export function getEntry(id: string): Entry | undefined {

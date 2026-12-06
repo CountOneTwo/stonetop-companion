@@ -17,6 +17,7 @@
   import { t } from '../../../texts/texts'
   import { useSheet } from '../../blocks/sheetContext'
   import { dice } from '../../dice.svelte'
+  import { reports } from '../../reports.svelte'
 
   let { character, wide }: { character: Character; wide: boolean } = $props()
   const sheet = useSheet()
@@ -62,6 +63,7 @@
       {:else if dice.result}
         <strong>{what(dice.result)}</strong>
         <button type="button" class="quiet" onclick={() => (dice.showHistory = true)}>{t('dice.history')}</button>
+        <button type="button" class="close" title={t('report.button')} aria-label={t('report.button')} onclick={() => dice.result && reports.open(moveOf(dice.result), dice.result.kind === 'stat' ? `roll result: ${dice.result.band}${dice.result.stat ? ` (${dice.result.stat})` : ''}` : `damage roll ${dice.result.die}`)}>⚑</button>
       {/if}
       <button type="button" class="close" aria-label={t('dice.close')} title={t('dice.close')} onclick={() => dice.close()}>×</button>
     </div>
