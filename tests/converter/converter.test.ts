@@ -492,6 +492,47 @@ describe('gear', () => {
     expect(block(insert, 'track', 'undefined').maximum).toBe(9)
   })
 
+  const arcana = (name: string): Entry[] => JSON.parse(outputs.get(`src/content/book2/${name}.json`) ?? '{"entries":[]}').entries
+
+  it('converts every arcanum, with its second side hidden', () => {
+    const major = arcana('major-arcana').filter((e) => e.kind === 'arcanum')
+    const minor = arcana('minor-arcana').filter((e) => e.kind === 'arcanum')
+    expect([major.length, minor.length]).toEqual([18, 64])
+    for (const a of [...major, ...minor]) {
+      const firstHidden = a.blocks.findIndex((b) => b.hidden)
+      expect(firstHidden, a.id).toBeGreaterThan(0)
+      // Once hidden, the rest of the arcanum is hidden too.
+      expect(a.blocks.slice(firstHidden).every((b) => b.hidden), a.id).toBe(true)
+    }
+  })
+
+  it('reads a minor arcanum: unknown side with unlock steps, known side with tags, tracks and rolls', () => {
+    const sword = entry(arcana('minor-arcana'), 'arcanum/flaming-sword')
+    expect(sword.blocks[0]).toMatchObject({ type: 'text', style: 'heading', text: { en: 'A rusty steel blade' } })
+    expect(sword.blocks.filter((b) => b.id.startsWith('unlock-'))).toHaveLength(3)
+    expect(block(sword, 'item', 'item')).toMatchObject({ load: 1, details: { en: '<i>close</i>, <i>crude</i>' } })
+    expect(block(sword, 'track', 'blaze')).toMatchObject({ maximum: 5, hidden: true })
+    const branch = entry(arcana('minor-arcana'), 'arcanum/the-silver-branch')
+    expect(block(branch, 'roll').stats).toEqual(['CHA'])
+    // A servant's tags stay text, its numbers are a stat block.
+    const protector = entry(arcana('minor-arcana'), 'arcanum/bronze-protector')
+    expect(protector.blocks.filter((b) => b.type === 'item')).toHaveLength(1)
+    expect(block(protector, 'stats')).toMatchObject({ baseHp: 13, armor: 3, damageDie: '1d8' })
+  })
+
+  it('reads a major arcanum: front moves and marks, hidden mysteries and Consequences', () => {
+    const all = arcana('major-arcana')
+    const scepter = entry(all, 'arcanum/red-scepter')
+    expect(block(scepter, 'track', 'marks').maximum).toBe(4)
+    expect(block(scepter, 'entry-list', 'moves').entryIds).toEqual(['move/red-scepter/inflame'])
+    expect(block(scepter, 'entry-list', 'mystery-moves')).toMatchObject({ hidden: true, entryIds: ['move/red-scepter/burning-hatred', 'move/red-scepter/fanning-the-flames'] })
+    expect(scepter.blocks.filter((b) => b.id.startsWith('consequence-'))).toHaveLength(9)
+    expect(block(entry(all, 'move/red-scepter/inflame'), 'checkbox').startsChecked).toBe(true)
+    expect(entry(all, 'move/red-scepter/burning-hatred').blocks.every((b) => b.hidden)).toBe(true)
+    // The Codex's spells are moves too.
+    expect(block(entry(all, 'arcanum/hectumel-codex'), 'entry-list', 'mystery-moves').entryIds).toHaveLength(4)
+  })
+
   it('puts the playbooks\' special possessions into the inventory', () => {
     for (const name of playbookFiles) {
       expect(block(entries(name)[0], 'choice', 'special-possessions').addsToInventory, name).toBe(true)
