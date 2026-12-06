@@ -8,7 +8,7 @@
 <script lang="ts">
   import { textIn, type TrackBlock } from '../../core/model'
   import { clampTrack, trackShape, trackValue, valueReference } from '../../core/sheet'
-  import { trackMaximum } from '../../core/load'
+  import { prosperityOf, smallItemsMarked, trackMaximum, undefinedReference } from '../../core/load'
   import { bookLanguage } from '../../texts/language.svelte'
   import { t } from '../../texts/texts'
   import BookText from './BookText.svelte'
@@ -22,6 +22,14 @@
   const shaped = $derived({ ...block, maximum: trackMaximum(block, sheet.values) })
   const value = $derived(trackValue(sheet.values[reference], shaped))
   const name = $derived(textIn(block.label, bookLanguage()))
+  // Under Undefined small items: how many small items are marked against the 4+Prosperity of Outfit.
+  const outfit = $derived.by(() => {
+    if (reference !== undefinedReference.small) return undefined
+    const prosperity = prosperityOf(sheet.values)
+    const inventory = sheet.entry(entryId)
+    if (prosperity === undefined || !inventory) return undefined
+    return { marked: smallItemsMarked(inventory, sheet.values, sheet.entry), total: Math.max(0, 4 + prosperity) }
+  })
 
   function change(to: number) {
     sheet.set(reference, clampTrack(to, shaped))
@@ -65,10 +73,22 @@
         <Tick checked={value > index} shape={trackShape(block)} disabled={sheet.readonly} label={`${name} ${index + 1}`} onclick={() => change(value === index + 1 ? index : index + 1)} />
       {/each}
     </span>
+    {#if outfit}<span class="outfit" class:done={outfit.marked === outfit.total} class:over={outfit.marked > outfit.total}>{t('gear.smallMarked', { marked: String(outfit.marked), total: String(outfit.total) })}</span>{/if}
   </div>
 {/if}
 
 <style>
+  .outfit {
+    flex-basis: 100%;
+    font-size: var(--font-size-small);
+    color: var(--color-muted);
+  }
+  .outfit.done {
+    color: var(--color-good);
+  }
+  .outfit.over {
+    color: var(--color-bad);
+  }
   .track {
     display: flex;
     align-items: center;

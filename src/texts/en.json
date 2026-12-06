@@ -335,5 +335,6 @@
   "sheet.zone.stats": "Stats",
   "sheet.zone.condition": "Condition",
   "sheet.zone.fight": "Fight",
-  "sheet.zone.gear": "Gear"
+  "sheet.zone.gear": "Gear",
+  "gear.smallMarked": "{marked} of {total} small items marked (Outfit: 4+Prosperity)"
 }

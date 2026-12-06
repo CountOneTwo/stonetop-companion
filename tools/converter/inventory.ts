@@ -142,9 +142,10 @@ export function convertInventory(text: string, file: string): InventoryResult {
     }
     if (m.tag !== 'P') continue
     // "Undefined ◇◇◇◇◇◇◇◇◇" / "Undefined □□□□□□" (small items): boxes for Have What You Need.
+    // You mark 4+Prosperity small items when you Outfit, so the □ row has that many (decided 2026-12-06).
     if (/^<b>Undefined<\/b>/.test(h)) {
       const small = section === 'Small items'
-      blocks.push({ id: small ? 'undefined-small' : 'undefined', type: 'track', label: english(small ? 'Undefined small items' : 'Undefined'), style: 'boxes', maximum: (plain.match(/[◇□]/g) ?? []).length })
+      blocks.push({ id: small ? 'undefined-small' : 'undefined', type: 'track', label: english(small ? 'Undefined small items' : 'Undefined'), style: 'boxes', maximum: (plain.match(/[◇□]/g) ?? []).length, ...(small ? { prosperityUses: { base: 4 } } : {}) })
       continue
     }
     if (/^◇+\s*<b>/.test(h)) {

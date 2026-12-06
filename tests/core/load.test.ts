@@ -1,7 +1,7 @@
 // What a character carries, the load level it comes to, the weapons among it; followers on the Sheet.
 import { describe, expect, it } from 'vitest'
 import type { BlockValue, Entry, TrackBlock } from '../../src/core/model'
-import { carriedThings, isWeapon, loadLevel, prosperityOf, rangesOf, takeableFromUndefined, totalLoad, trackMaximum, withPiercing, withProsperitySums, withoutCircles } from '../../src/core/load'
+import { carriedThings, isWeapon, loadLevel, prosperityOf, rangesOf, takeableFromUndefined, totalLoad, smallItemsMarked, trackMaximum, withPiercing, withProsperitySums, withoutCircles } from '../../src/core/load'
 import { blocksFor, sheetParts } from '../../src/core/sheet'
 
 const files = import.meta.glob<{ entries: Entry[] }>('../../src/content/book1/*.json', { eager: true, import: 'default' })
@@ -159,5 +159,20 @@ describe('4+Prosperity in a sentence', () => {
     expect(withProsperitySums('(4+Prosperity = 6 uses)', 2)).toBe('(4+Prosperity = 6 uses)')
     expect(withProsperitySums('roll +Prosperity', 2)).toBe('roll +Prosperity')
     expect(withProsperitySums('4+Prosperity', undefined)).toBe('4+Prosperity')
+  })
+})
+
+describe('small items and Outfit (decided 2026-12-06)', () => {
+  it('gives Undefined small items 4+Prosperity boxes and counts every small item marked', () => {
+    const inventory = entry('insert/inventory')!
+    const row = inventory.blocks.find((b) => b.id === 'undefined-small') as TrackBlock
+    expect(trackMaximum(row, { 'insert/inventory#prosperity': ['minus-1'] })).toBe(3)
+    const smallItem = all.find((e) => e.kind === 'item' && e.blocks.some((b) => b.type === 'item' && b.small))!
+    const values: Record<string, BlockValue> = {
+      'insert/inventory#prosperity': ['plus-1'],
+      'insert/inventory#undefined-small': 2,
+      [`${smallItem.id}#item`]: 1,
+    }
+    expect(smallItemsMarked(inventory, values, entry)).toBe(3)
   })
 })

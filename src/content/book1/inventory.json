@@ -332,7 +332,10 @@
             "de": "<b>Unbestimmt</b> <i>kleine</i> Gegenstände"
           },
           "style": "boxes",
-          "maximum": 6
+          "maximum": 6,
+          "prosperityUses": {
+            "base": 4
+          }
         },
         {
           "id": "text-8",

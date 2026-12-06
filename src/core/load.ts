@@ -175,6 +175,19 @@ export function trackMaximum(track: TrackBlock, values: Record<string, BlockValu
 export const undefinedReference = { load: 'insert/inventory#undefined', small: 'insert/inventory#undefined-small' } as const
 
 /**
+ * The small items marked on the Inventory: items ticked, Other small items written in, Undefined □.
+ * When you Outfit you mark 4+Prosperity of them (decided 2026-12-06: shown as "3 of 5 marked").
+ */
+export function smallItemsMarked(inventory: Entry, values: Record<string, BlockValue>, entryOf: (id: string) => Entry | undefined): number {
+  const items = carriedThings([inventory], values, entryOf).filter((c) => c.small).length
+  const other = inventory.blocks.find((b) => b.id === 'other-small-items')
+  const lines = other?.type === 'choice' ? pickedOptions(values[valueReference(inventory.id, other.id)], other).length : 0
+  const undefinedRow = inventory.blocks.find((b) => b.id === 'undefined-small')
+  const left = undefinedRow?.type === 'track' ? trackValue(values[undefinedReference.small], { ...undefinedRow, maximum: trackMaximum(undefinedRow, values) }) : 0
+  return items + lines + left
+}
+
+/**
  * Have What You Need (decided 2026-12-06): marking an item while Undefined marks are left offers to
  * take them from there. How many can be taken: what was just marked, up to what Undefined holds.
  */

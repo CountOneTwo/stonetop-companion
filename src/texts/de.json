@@ -335,5 +335,6 @@
   "sheet.zone.stats": "Werte",
   "sheet.zone.condition": "Zustand",
   "sheet.zone.fight": "Kampf",
-  "sheet.zone.gear": "Ausrüstung"
+  "sheet.zone.gear": "Ausrüstung",
+  "gear.smallMarked": "{marked} von {total} kleinen Gegenständen markiert (Ausrüsten: 4+Wohlstand)"
 }
