@@ -45,8 +45,9 @@ class Dice {
     savePref(historyKey(this.characterId), this.history)
   }
 
-  stat(stat: string, modifier: number, debility: boolean): void {
-    this.keep({ ...rollStat(stat, modifier, debility, this.next, fairRandom), at: nowText() })
+  /** A stat roll; from a move, `move` says which (its band text is shown, step 3.3). */
+  stat(stat: string, modifier: number, debility: boolean, move?: { entryId: string; rollId: string }): void {
+    this.keep({ ...rollStat(stat, modifier, debility, this.next, fairRandom), ...(move ? { move } : {}), at: nowText() })
   }
 
   damage(die: string): void {

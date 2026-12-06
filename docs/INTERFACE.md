@@ -61,6 +61,7 @@ Inserts are entries like everything else (`DATA_MODEL.md`), attached to a charac
 ### A3. Rolling *(proposal)*
 - Tapping a stat, a damage die or a move's Roll button opens a **result panel** sliding up from the bottom: dice, total, band, and (for a move) that band's text.
 - **Advantage/disadvantage** (decided 2026-12-05, see `DICE.md` 2): the stats are shown in their three **pairs** (STR/DEX, INT/WIS, CON/CHA) with the matching **debility checkbox under each pair**; a ticked debility gives that pair's rolls disadvantage. Below, a **"Next roll"** switch (disadvantage / normal / advantage) for situational advantage; it stays as set until changed (2026-12-06), and the damage card has its own switch for damage rolls. Both cancel out when combined.
+- **Built 2026-12-06 (step 3.3):** a move's roll is a row of small 🎲 buttons under its text, one per stat it names, with the character's score; the panel then shows the move's name and the book's text for the band.
 - The panel stays until you close it or roll again, so the table can read it.
 - On a miss, the panel has a **Mark XP** button.
 

@@ -12,6 +12,7 @@
   import FollowerHpView from './FollowerHpView.svelte'
   import ItemView from './ItemView.svelte'
   import RepeatView from './RepeatView.svelte'
+  import RollButtons from './RollButtons.svelte'
   import StatsView from './StatsView.svelte'
   import TextView from './TextView.svelte'
   import TrackView from './TrackView.svelte'
@@ -45,4 +46,6 @@
   <RepeatView {block} {entryId} {prefix} />
 {:else if block.type === 'item'}
   <ItemView {block} {entryId} {prefix} />
+{:else if block.type === 'roll' && !prefix}
+  <RollButtons {block} {entryId} />
 {/if}

@@ -175,7 +175,7 @@
   "dice.back": "Back to the roll",
   "dice.close": "Close",
   "dice.panel": "Roll result",
-  "dice.tapHint": "Tap a stat’s number to roll 2d6 + it. Damage is rolled on its own card below.",
+  "dice.tapHint": "Tap a stat’s number to roll 2d6 + it, or a move’s 🎲 button to roll it with the move’s text in the result. Damage is rolled on its own card below.",
   "dice.rollStat": "Roll 2d6 + {stat}",
   "dice.band.strong": "Strong hit",
   "dice.band.weak": "Weak hit",
@@ -219,5 +219,15 @@
   "finder.recent": "Opened recently",
   "finder.hint": "Type a name or a few words. Small typos are fine, and names are found in English and German.",
   "finder.backToResults": "Results",
-  "finder.backToRecent": "Back"
+  "finder.backToRecent": "Back",
+  "roll.roll": "Roll",
+  "roll.noStat": "Roll",
+  "roll.noScore": "Give {stat} a score first (Sheet tab)",
+  "roll.hindered": "A marked debility gives this roll disadvantage",
+  "roll.steading": "The steading's {stat}:",
+  "roll.steadingStat.Fortunes": "Fortunes",
+  "roll.steadingStat.Prosperity": "Prosperity",
+  "roll.steadingStat.Population": "Population",
+  "roll.steadingStat.Defenses": "Defenses",
+  "roll.missDefault": "The move says nothing for a miss: the GM says what happens, and it won’t be good. Mark XP, unless the move says otherwise."
 }

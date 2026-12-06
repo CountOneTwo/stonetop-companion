@@ -1,6 +1,7 @@
 <!--
   Draws a list of blocks in book order (DATA_MODEL.md 2). Rule data the book text already says
-  (trigger, roll, results, hold, starting moves) isn't drawn. Parts added by the app get a mark.
+  (trigger, roll, results, hold, starting moves) isn't drawn, except a roll on a character: its 🎲
+  buttons (step 3.3). Parts added by the app get a mark.
   A heading followed by a box with the same text (an initiate's name with its box to pick them) is
   drawn once: the box with the name as its heading. A choice's own question or lead-in ("What do the
   folk of Stonetop leave as offerings?", "rites of...") is drawn above it where it adds something
@@ -21,7 +22,8 @@
   let { blocks, entryId, prefix = '', owner = '' }: { blocks: Block[]; entryId: string; prefix?: string; owner?: string } = $props()
   const sheet = useSheet()
   const groups = $derived(pickGroups(blocks, entryId, sheet.values, sheet.readonly))
-  const drawn = $derived(blocks.filter((b) => isDrawnInBookForm(b) && !isFolded(b, groups)))
+  const canRoll = $derived(!sheet.readonly && !!sheet.playbookId && !prefix)
+  const drawn = $derived(blocks.filter((b) => (isDrawnInBookForm(b) || (b.type === 'roll' && canRoll)) && !isFolded(b, groups)))
   /** The first box of each group (or the heading drawn with it), where the count goes. */
   const barAt = $derived.by(() => {
     const at = new Map<string, string>()

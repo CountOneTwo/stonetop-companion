@@ -62,6 +62,8 @@ export type StatRoll = {
   cancelled: boolean
   /** A marked debility counted. */
   debility: boolean
+  /** Rolled from a move (step 3.3): which roll of which entry, for the band's text. */
+  move?: { entryId: string; rollId: string }
 }
 
 /** 2d6 + stat, with the edge: 3d6, dropping the lowest (advantage) or highest (disadvantage). */

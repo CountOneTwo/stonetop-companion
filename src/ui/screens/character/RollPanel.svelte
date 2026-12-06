@@ -2,7 +2,8 @@
   The roll result (INTERFACE.md A3, DICE.md; step 3.1): a panel at the bottom of the screen with the dice
   (the dropped one greyed out), the modifier, the total and the band; why there was an edge (debility,
   the switch, both cancelling). On a miss, "Mark XP" (tap again to undo). It stays until closed or the
-  next roll. "History" shows this character's last 50 rolls, kept on this device only.
+  next roll. Rolled from a move (step 3.3): the move's name and what the book says for the band
+  (with "either way" on a hit, and the list a band refers to). "History" shows this character's last 50 rolls, kept on this device only.
 -->
 <script lang="ts">
   import type { Character, TrackBlock } from '../../../core/model'
@@ -10,6 +11,8 @@
   import { trackValue, valueReference } from '../../../core/sheet'
   import { getEntry } from '../../../content/library'
   import { textIn } from '../../../core/model'
+  import { bandList, bandTexts, resultsFor } from '../../../core/moveRolls'
+  import BookText from '../../blocks/BookText.svelte'
   import { bookLanguage } from '../../../texts/language.svelte'
   import { t } from '../../../texts/texts'
   import { useSheet } from '../../blocks/sheetContext'
@@ -35,7 +38,19 @@
     if (roll.edge === -1) return roll.kind === 'stat' && roll.debility ? t('dice.withDebility') : t('dice.withDisadvantage')
     return ''
   }
-  const what = (roll: RollResult) => (roll.kind === 'stat' ? `2d6 ${signed(roll.modifier)} (${roll.stat})` : `${t('sheet.damage')} ${roll.die}`)
+  const moveOf = (roll: RollResult) => (roll.kind === 'stat' && roll.move ? getEntry(roll.move.entryId) : undefined)
+  const what = (roll: RollResult) => {
+    if (roll.kind !== 'stat') return `${t('sheet.damage')} ${roll.die}`
+    const dice = roll.stat ? `2d6 ${signed(roll.modifier)} (${roll.stat})` : '2d6'
+    const move = moveOf(roll)
+    return move ? `${textIn(move.name, bookLanguage())} · ${dice}` : dice
+  }
+  const bookSays = (roll: RollResult) => {
+    const move = moveOf(roll)
+    if (roll.kind !== 'stat' || !move || !roll.move) return { texts: [], list: [] }
+    const results = resultsFor(move, roll.move.rollId)
+    return { texts: bandTexts(results, roll.band), list: bandList(results, roll.band) }
+  }
 </script>
 
 {#if dice.result || dice.showHistory}
@@ -90,6 +105,15 @@
         <span class="total">= {roll.total}</span>
         {#if roll.kind === 'stat'}<span class="band {roll.band}">{t(`dice.band.${roll.band}`)}</span>{/if}
       </div>
+      {@const says = bookSays(roll)}
+      {#if moveOf(roll) && roll.kind === 'stat' && roll.band === 'miss' && !says.texts.length}
+        <div class="says"><p>{t('roll.missDefault')}</p></div>
+      {:else if says.texts.length}
+        <div class="says">
+          {#each says.texts as text, i (i)}<p><BookText {text} /></p>{/each}
+          {#if says.list.length}<ul>{#each says.list as item, i (i)}<li><BookText text={item} /></li>{/each}</ul>{/if}
+        </div>
+      {/if}
       {#if edgeText(roll)}<p class="muted">{edgeText(roll)}</p>{/if}
       {#if roll.kind === 'damage' && roll.sources?.length}<p class="muted">{t('damage.with')} {roll.sources.map((s) => textIn(s, bookLanguage())).join(', ')}</p>{/if}
       {#if roll.kind === 'stat' && roll.band === 'miss' && xpTrack}
@@ -210,6 +234,18 @@
     color: var(--color-muted);
     font-size: var(--font-size-small);
     margin: 0 0 var(--space-1);
+  }
+  .says {
+    border-left: 3px solid var(--color-accent);
+    padding-left: var(--space-2);
+    margin: 0 0 var(--space-2);
+  }
+  .says p {
+    margin: 0 0 var(--space-1);
+  }
+  .says ul {
+    margin: 0;
+    padding-left: 1.2rem;
   }
   .xp {
     border: 1px solid var(--color-accent);

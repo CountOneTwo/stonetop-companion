@@ -175,7 +175,7 @@
   "dice.back": "Zurück zum Wurf",
   "dice.close": "Schließen",
   "dice.panel": "Wurfergebnis",
-  "dice.tapHint": "Tippe auf die Zahl eines Werts, um 2d6 + Wert zu würfeln. Schaden würfelst du in seiner eigenen Karte weiter unten.",
+  "dice.tapHint": "Tippe auf die Zahl eines Werts, um 2d6 + Wert zu würfeln, oder auf den 🎲-Knopf eines Spielzugs, um ihn mit dem Text des Spielzugs im Ergebnis zu würfeln. Schaden würfelst du in seiner eigenen Karte weiter unten.",
   "dice.rollStat": "2d6 + {stat} würfeln",
   "dice.band.strong": "Voller Erfolg",
   "dice.band.weak": "Teilerfolg",
@@ -219,5 +219,15 @@
   "finder.recent": "Zuletzt geöffnet",
   "finder.hint": "Tippe einen Namen oder ein paar Wörter. Kleine Tippfehler sind kein Problem, und Namen werden auf Deutsch und Englisch gefunden.",
   "finder.backToResults": "Ergebnisse",
-  "finder.backToRecent": "Zurück"
+  "finder.backToRecent": "Zurück",
+  "roll.roll": "Würfeln",
+  "roll.noStat": "Würfeln",
+  "roll.noScore": "Gib {stat} zuerst einen Wert (Reiter Bogen)",
+  "roll.hindered": "Eine markierte Schwächung gibt diesem Wurf Nachteil",
+  "roll.steading": "{stat} der Siedlung:",
+  "roll.steadingStat.Fortunes": "Geschick",
+  "roll.steadingStat.Prosperity": "Wohlstand",
+  "roll.steadingStat.Population": "Bevölkerung",
+  "roll.steadingStat.Defenses": "Verteidigung",
+  "roll.missDefault": "Der Spielzug sagt nichts zum Fehlschlag: Die SL sagt, was passiert, und es wird nichts Gutes sein. Markiere EP, sofern der Spielzug nichts anderes sagt."
 }
