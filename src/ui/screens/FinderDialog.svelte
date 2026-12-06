@@ -13,6 +13,7 @@
   import { customLibrary, saveCustom } from '../customLibrary.svelte'
   import { go } from '../router.svelte'
   import { gmMode } from '../gmMode.svelte'
+  import { fight } from '../fight.svelte'
   import { isGmEntry } from '../../core/gmReference'
   import { bookLanguage } from '../../texts/language.svelte'
   import { t } from '../../texts/texts'
@@ -60,11 +61,21 @@
   }
   function show(entry: Entry) {
     shown = entry
+    fightCount = 1
+    added = ''
     recent = addRecent(recent, entry.id)
     savePref('finder-recent', recent)
   }
   const pageOf = (entry: Entry) =>
     entry.source.type === 'book' ? (entry.source.page ? t('finder.bookPage', { book: entry.source.book, page: entry.source.page }) : t('finder.book', { book: entry.source.book })) : t('library.title')
+  /** "Add to fight" (step 6.4): a monster into the open campaign's fight, several at once. */
+  let fightCount = $state(1)
+  let added = $state('')
+  async function addToFight(entry: Entry) {
+    const count = Math.max(1, Math.min(20, Math.round(fightCount) || 1))
+    await fight.add(entry, count)
+    added = entry.id
+  }
   /** "Copy and change" (step 5.4): a copy in your library, opened in the editor; your own entries open there directly. */
   async function change(entry: Entry) {
     let id = entry.id
@@ -103,6 +114,14 @@
         {t(`finder.entry.${shown.kind}`)}{pageOf(shown) ? ` · ${pageOf(shown)}` : ''}
         {#if shown.kind !== 'playbook'}{@const entry = shown}<button type="button" class="change" onclick={() => change(entry)}>{entry.source.type === 'custom' ? t('library.edit') : t('library.copyAndChange')}</button>{/if}
       </p>
+      {#if shown.kind === 'monster' && gmMode.on && fight.campaign}
+        {@const entry = shown}
+        <form class="to-fight" onsubmit={(event) => { event.preventDefault(); addToFight(entry) }}>
+          <label>{t('fight.count')} <input type="number" min="1" max="20" bind:value={fightCount} /></label>
+          <button type="submit" class="change">{t('fight.addToFight')}</button>
+          {#if added === entry.id}<span class="muted" role="status">{t('fight.added')}</span>{/if}
+        </form>
+      {/if}
       {#key shown.id}<EntryCard entry={shown} />{/key}
     {:else if query.trim()}
       {#if results.length}
@@ -261,6 +280,21 @@
     padding: 0;
     margin-bottom: var(--space-1);
     cursor: pointer;
+  }
+  .to-fight {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2);
+    margin: 0 0 var(--space-2);
+    font-size: var(--font-size-small);
+  }
+  .to-fight input {
+    font: inherit;
+    width: 3.5rem;
+  }
+  .to-fight .change {
+    float: none;
   }
   .change {
     float: right;

@@ -1,8 +1,10 @@
 <!--
   A campaign you run (step 6.1, INTERFACE.md B2, decided 2026-12-06, the user: its own screen, opened
-  from the start screen): the Players overview first, as cards side by side (stacked on a phone).
+  from the start screen): the Overview first, as cards side by side (stacked on a phone): the players,
+  then the NPCs and monsters of the fight (step 6.4, the user: on the same screen, under headings).
   Import your players' character files here; tap a name for the full sheet (‹ › there flips through
-  the campaign's characters). Boards, reference and notes join this screen in later steps.
+  the campaign's characters). Opponents: from Book II's monsters (with a count), your own quick one, or
+  the finder's "Add to fight"; their attacks roll in the dice panel. Boards and notes join later.
 -->
 <script lang="ts">
   import { onDestroy, onMount } from 'svelte'
@@ -18,6 +20,18 @@
   import { askToKeepData, database } from '../database'
   import PlayerCard from './campaign/PlayerCard.svelte'
   import TopBar from './TopBar.svelte'
+  import Dialog from '../blocks/Dialog.svelte'
+  import BookText from '../blocks/BookText.svelte'
+  import OpponentCard from './campaign/OpponentCard.svelte'
+  import RollPanel from './character/RollPanel.svelte'
+  import RollAskDialog from './character/RollAskDialog.svelte'
+  import { provideSheet } from '../blocks/sheetContext'
+  import { entriesOfKind, getEntry } from '../../content/library'
+  import { changeOpponent, inOrder, quickOpponent } from '../../core/opponents'
+  import { textIn, type Entry } from '../../core/model'
+  import { bookLanguage } from '../../texts/language.svelte'
+  import { dice } from '../dice.svelte'
+  import { fight } from '../fight.svelte'
 
   let { campaignId }: { campaignId: string } = $props()
   let campaign: Campaign | undefined = $state.raw()
@@ -26,20 +40,83 @@
   let message = $state('')
   let fileInput: HTMLInputElement | undefined = $state()
 
+  // The monsters' full text unfolds read-only on their cards.
+  provideSheet({ values: {}, readonly: true, set: () => {}, entry: getEntry })
+
+  let releaseFight: (() => void) | undefined
+  let closed = false
+  onDestroy(() => {
+    closed = true
+    releaseFight?.()
+  })
+
   async function reload() {
     campaign = await loadCampaign(database, campaignId)
+    if (campaign && !releaseFight && !closed) releaseFight = fight.open(campaign)
     sessions = campaign ? (await listCharacters(database, campaignId)).map((c) => new CharacterSession(c)) : []
     loaded = true
   }
   onMount(reload)
+  // The GM's own rolls (opponents' damage), kept apart from any character's.
+  onMount(() => dice.open(`gm:${campaignId}`))
   // GM mode while the campaign is open: the finder shows the GM's material (step 6.2).
   onDestroy(claimGmMode())
 
   /** Players or Reference; remembered on this device. */
   let tab: 'players' | 'reference' = $state(loadPref<'players' | 'reference'>('campaign-tab', 'players'))
+  const wideQuery = window.matchMedia('(min-width: 768px)')
+  let wide = $state(wideQuery.matches)
+  onMount(() => {
+    const update = () => (wide = wideQuery.matches)
+    wideQuery.addEventListener('change', update)
+    return () => wideQuery.removeEventListener('change', update)
+  })
   function show(to: typeof tab) {
     tab = to
     savePref('campaign-tab', to)
+  }
+
+  // Opponents (step 6.4).
+  const opponents = $derived(inOrder(fight.opponents))
+  const monsters = entriesOfKind('monster')
+  let monsterOpen = $state(false)
+  let monsterQuery = $state('')
+  let monsterPicked: Entry | undefined = $state.raw()
+  let monsterCount = $state(1)
+  const lang = $derived(bookLanguage())
+  const monsterList = $derived.by(() => {
+    const q = monsterQuery.trim().toLowerCase()
+    const named = monsters.map((entry) => ({ entry, name: textIn(entry.name, lang) })).sort((a, b) => a.name.localeCompare(b.name))
+    return q ? named.filter((m) => m.name.toLowerCase().includes(q) || m.entry.name.en.toLowerCase().includes(q)) : named
+  })
+  function openMonsters() {
+    monsterQuery = ''
+    monsterPicked = undefined
+    monsterCount = 1
+    monsterOpen = true
+  }
+  const count = (n: number) => Math.max(1, Math.min(20, Math.round(n) || 1))
+  async function addMonsters() {
+    if (monsterPicked) await fight.add(monsterPicked, count(monsterCount))
+  }
+
+  let quickOpen = $state(false)
+  let quickName = $state('')
+  let quickHp = $state(6)
+  let quickArmor = $state(0)
+  let quickDie = $state('d6')
+  function openQuick() {
+    quickName = ''
+    quickHp = 6
+    quickArmor = 0
+    quickDie = 'd6'
+    quickOpen = true
+  }
+  async function addQuick() {
+    if (quickName.trim()) await fight.set([...fight.opponents, quickOpponent(quickName.trim(), Math.max(0, Math.round(quickHp) || 0), Math.max(0, Math.round(quickArmor) || 0), quickDie)])
+  }
+  async function clearFight() {
+    if (confirm(t('fight.clearConfirm', { count: fight.opponents.length }))) await fight.set([])
   }
 
   async function picked(file: File | undefined) {
@@ -58,14 +135,14 @@
     <p>{t('common.notFound')}</p>
   {:else if campaign}
     <div class="tabs" role="tablist">
-      <button type="button" role="tab" aria-selected={tab === 'players'} class:on={tab === 'players'} onclick={() => show('players')}>{t('campaign.players')}</button>
+      <button type="button" role="tab" aria-selected={tab === 'players'} class:on={tab === 'players'} onclick={() => show('players')}>{t('campaign.overviewTab')}</button>
       <button type="button" role="tab" aria-selected={tab === 'reference'} class:on={tab === 'reference'} onclick={() => show('reference')}>{t('campaign.reference')}</button>
     </div>
     {#if tab === 'reference'}
       <GmReference />
     {:else}
     <header class="head">
-      <span></span>
+      <h2>{t('campaign.players')}</h2>
       <button type="button" class="secondary" onclick={() => fileInput?.click()}>{t('campaign.importPlayer')}</button>
       <input bind:this={fileInput} type="file" accept=".json,application/json" hidden onchange={(event) => picked(event.currentTarget.files?.[0])} />
     </header>
@@ -77,9 +154,53 @@
     {:else}
       <p class="empty">{t('campaign.noPlayers')}</p>
     {/if}
+
+    <header class="head opponents">
+      <h2>{t('fight.heading')}</h2>
+      <span class="buttons">
+        <button type="button" class="secondary" onclick={openMonsters}>{t('fight.addMonster')}</button>
+        <button type="button" class="secondary" onclick={openQuick}>{t('fight.addOwn')}</button>
+        {#if fight.opponents.length}<button type="button" class="quiet" onclick={clearFight}>{t('fight.clear')}</button>{/if}
+      </span>
+    </header>
+    {#if opponents.length}
+      <div class="grid">
+        {#each opponents as opponent (opponent.id)}
+          <OpponentCard {opponent} onchange={(change) => fight.set(changeOpponent(fight.opponents, opponent.id, change))} onremove={() => fight.set(fight.opponents.filter((o) => o.id !== opponent.id))} />
+        {/each}
+      </div>
+    {:else}
+      <p class="empty">{t('fight.none')}</p>
+    {/if}
     {/if}
   {/if}
 </main>
+
+{#if campaign}
+  <RollPanel {wide} />
+  <RollAskDialog />
+{/if}
+
+<Dialog title={t('fight.addMonster')} bind:open={monsterOpen} wide confirmLabel={t('fight.add')} confirmDisabled={!monsterPicked} onconfirm={addMonsters}>
+  <input class="search" type="search" bind:value={monsterQuery} placeholder={t('fight.searchMonster')} aria-label={t('fight.searchMonster')} />
+  <ul class="monsters" role="listbox" aria-label={t('fight.monsters')}>
+    {#each monsterList as { entry } (entry.id)}
+      <li><button type="button" role="option" aria-selected={monsterPicked?.id === entry.id} class:on={monsterPicked?.id === entry.id} onclick={() => (monsterPicked = entry)}><BookText text={entry.name} /></button></li>
+    {:else}
+      <li class="empty">{t('finder.none')}</li>
+    {/each}
+  </ul>
+  <label class="field">{t('fight.count')} <input type="number" min="1" max="20" bind:value={monsterCount} /></label>
+</Dialog>
+
+<Dialog title={t('fight.addOwn')} bind:open={quickOpen} confirmLabel={t('fight.add')} confirmDisabled={!quickName.trim()} onconfirm={addQuick}>
+  <label class="field">{t('campaign.name')} <input type="text" bind:value={quickName} placeholder={t('fight.ownPlaceholder')} /></label>
+  <div class="row">
+    <label class="field">HP <input type="number" min="0" bind:value={quickHp} /></label>
+    <label class="field">{t('sheet.armor')} <input type="number" min="0" bind:value={quickArmor} /></label>
+    <label class="field">{t('overview.damage')} <input type="text" bind:value={quickDie} placeholder="d6" /></label>
+  </div>
+</Dialog>
 
 <style>
   .page {
@@ -113,6 +234,84 @@
     align-items: center;
     justify-content: space-between;
     gap: var(--space-2);
+  }
+  h2 {
+    margin: 0;
+    font-size: var(--font-size-large);
+  }
+  .head.opponents {
+    margin-top: var(--space-5);
+    padding-top: var(--space-3);
+    border-top: 1px solid var(--color-line);
+  }
+  .buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+  .quiet {
+    font: inherit;
+    padding: var(--space-2) var(--space-3);
+    border: none;
+    background: none;
+    color: var(--color-muted);
+    cursor: pointer;
+    text-decoration: underline;
+  }
+  .search {
+    font: inherit;
+    width: 100%;
+    box-sizing: border-box;
+    padding: var(--space-2);
+  }
+  .monsters {
+    list-style: none;
+    margin: var(--space-2) 0;
+    padding: 0;
+    max-height: 18rem;
+    overflow-y: auto;
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-small);
+  }
+  .monsters button {
+    font: inherit;
+    width: 100%;
+    text-align: left;
+    padding: var(--space-1) var(--space-2);
+    border: none;
+    background: none;
+    color: var(--color-ink);
+    cursor: pointer;
+  }
+  .monsters button.on {
+    background: var(--color-accent);
+    color: var(--color-on-accent);
+  }
+  .monsters .empty {
+    padding: var(--space-2);
+  }
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    font-size: var(--font-size-small);
+    color: var(--color-muted);
+  }
+  .field input {
+    font: inherit;
+    font-size: var(--font-size-normal);
+    padding: var(--space-1) var(--space-2);
+    color: var(--color-ink);
+  }
+  .row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-2);
+    margin-top: var(--space-2);
+  }
+  .row input {
+    width: 100%;
+    box-sizing: border-box;
   }
   .grid {
     display: grid;

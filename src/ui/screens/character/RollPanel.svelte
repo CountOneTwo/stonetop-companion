@@ -24,13 +24,14 @@
   import { tick } from 'svelte'
   import DamageCard from './DamageCard.svelte'
 
-  let { character, wide }: { character: Character; wide: boolean } = $props()
+  /** Without a character: the GM's rolls on the GM screen (opponents' damage, step 6.4). */
+  let { character, wide }: { character?: Character; wide: boolean } = $props()
   const sheet = useSheet()
   const signed = (value: number) => (value >= 0 ? `+${value}` : `${value}`)
   const time = (at: string) => new Date(at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
 
-  const xpTrack = $derived(getEntry(character.playbookId)?.blocks.find((b): b is TrackBlock => b.type === 'track' && b.id === 'xp'))
-  const xpAt = $derived(valueReference(character.playbookId, 'xp'))
+  const xpTrack = $derived(character && getEntry(character.playbookId)?.blocks.find((b): b is TrackBlock => b.type === 'track' && b.id === 'xp'))
+  const xpAt = $derived(character ? valueReference(character.playbookId, 'xp') : '')
   function markXp() {
     if (!xpTrack) return
     const xp = trackValue(sheet.values[xpAt], xpTrack)
@@ -148,7 +149,7 @@
       {#if edgeText(roll)}<p class="muted">{edgeText(roll)}</p>{/if}
       {#if roll.kind === 'damage' && (roll.sources?.length || roll.weapon)}<p class="muted">{t('damage.with')} {[...(roll.weapon ? [roll.weapon] : []), ...(roll.sources ?? [])].map((s) => textIn(s, bookLanguage())).join(', ')}</p>{/if}
       {#if roll.kind === 'damage' && roll.piercing}<p class="muted">{t('damage.piercingNote', { count: roll.piercing })}</p>{/if}
-      {#if dealsDamage(roll)}<DamageCard {character} inline />{/if}
+      {#if character && dealsDamage(roll)}<DamageCard {character} inline />{/if}
       {#if roll.kind === 'stat' && roll.band === 'miss' && xpTrack}
         <button type="button" class="xp" class:done={dice.xpMarked} onclick={markXp}>{dice.xpMarked ? t('dice.xpMarked') : t('dice.markXp')}</button>
       {/if}

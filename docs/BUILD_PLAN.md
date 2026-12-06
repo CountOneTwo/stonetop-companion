@@ -131,6 +131,7 @@
 > **6.2 status (2026-12-06):** built: the Reference tab on the campaign screen and the finder's GM chip, both only in campaigns you run (INTERFACE.md B1).
 | 6.3 | GM board: pin entries as cards, free board, lines between cards, several named boards in named groups; simple list view on phones | Build a "fight" board with a monster and some moves |
 | 6.4 | Opponents panel: compact rows with HP, attacks with tags, and notes | Run a fight with three opponents |
+> **6.4 status (2026-12-06):** built: opponents on the campaign screen's Overview under the players (the user's call instead of a side panel), as cards with HP, attacks to roll, notes; from Book II, your own, or the finder's Add to fight; defeated ones below (GM_SCREEN.md 4).
 | 6.5 | Monster creation flow | Build a monster step by step |
 | 6.6 | Export a single entry for a player; campaign export/import (characters, boards, library in one file) | Move a whole campaign to another device |
 

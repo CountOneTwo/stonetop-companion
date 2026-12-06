@@ -6,6 +6,7 @@
 import type { DamageBonus, Weapon } from '../core/damage'
 import { addToHistory, fairRandom, rollDamage, rollStat, type Edge, type RollResult } from '../core/dice'
 import { nowText } from '../core/ids'
+import type { LocalizedText } from '../core/model'
 import { loadPref, savePref } from './devicePrefs'
 
 const historyKey = (characterId: string) => `rolls/${characterId}`
@@ -61,6 +62,13 @@ class Dice {
   /** A damage roll, asked about first. */
   damage(die: string): void {
     this.asking = { kind: 'damage', die }
+  }
+
+  /** An opponent's attack on the GM screen (step 6.4): its own dice and piercing, nothing picked before. */
+  attack(die: string, name: LocalizedText, piercing?: number): void {
+    this.bonuses = []
+    this.weapon = { key: `attack:${die}:${name.en}`, name, ...(piercing ? { piercing } : {}) }
+    this.damage(die)
   }
 
   /** Rolls what was asked about, with the edge chosen (a debility is added on top: they can cancel). */
