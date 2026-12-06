@@ -148,5 +148,13 @@
   "settings.germanNote": "The German game text is a machine translation (by the source project), filled in with our own translation where it had none. To see the English original, switch to EN with the language button in the top bar.",
   "settings.about": "About",
   "settings.source": "Text taken from the open-source project",
-  "settings.code": "The app's code on GitHub"
+  "settings.code": "The app's code on GitHub",
+  "moves.borrowed": "Moves from other playbooks",
+  "borrow.slot": "Move {n}:",
+  "borrow.choose": "Choose a move …",
+  "borrow.change": "Change",
+  "borrow.remove": "Remove",
+  "borrow.title": "Take a move from another playbook",
+  "borrow.take": "Take this move",
+  "borrow.none": "No move you qualify for (or none that matches the search)."
 }

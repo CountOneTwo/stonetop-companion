@@ -2636,6 +2636,13 @@
           "rule": {
             "minimumLevel": 2,
             "requiresPlaybook": "playbook/the-would-be-hero"
+          },
+          "borrows": {
+            "anyOther": true,
+            "excluded": [
+              "improved-stat",
+              "superior-stat"
+            ]
           }
         },
         {
@@ -2652,17 +2659,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "Choose a move from any other playbook, as long as you meet its requirements. You can pick from a different playbook each time. You can't take Improved",
-            "de": "Wähle einen Spielzug aus einem anderen Spielbuch, sofern du seine Voraussetzungen erfüllst. Du kannst jedes Mal aus einem anderen Spielbuch wählen. Du kannst nicht Verbesserter"
-          }
-        },
-        {
-          "id": "text-2",
-          "type": "text",
-          "style": "paragraph",
-          "text": {
-            "en": "Stat or Superior Stat.",
-            "de": "Wert oder Überragender Wert nehmen."
+            "en": "Choose a move from any other playbook, as long as you meet its requirements. You can pick from a different playbook each time. You can't take Improved Stat or Superior Stat.",
+            "de": "Wähle einen Spielzug aus einem anderen Spielbuch, sofern du seine Voraussetzungen erfüllst. Du kannst jedes Mal aus einem anderen Spielbuch wählen. Du kannst nicht Verbesserter Wert oder Überragender Wert nehmen."
           }
         },
         {

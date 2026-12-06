@@ -12,6 +12,8 @@ export type SheetContext = {
   set(reference: string, value: BlockValue | undefined): void
   /** Looks up another entry, e.g. a move a playbook lists. */
   entry(id: string): Entry | undefined
+  /** The character's playbook, if a character is open (moves taken from other playbooks need it). */
+  readonly playbookId?: string
 }
 
 const key = Symbol('sheet')

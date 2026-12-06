@@ -100,6 +100,12 @@ export type CheckboxBlock = BlockBase & {
   blank?: boolean
   /** One of several boxes that together are a "pick 2–3" (the Initiates of Danu): see `pickGroups`. */
   pickGroup?: { id: string; pick: number; minimumPick?: number }
+  /**
+   * Taking this move lets you take a move from another playbook, one per box ticked (Seasoned Warrior:
+   * the Fox, Marshal, Ranger or Seeker; Versatile: any other), never the moves named in `excluded`
+   * ("improved-stat"): see core/borrowedMoves.ts.
+   */
+  borrows?: { playbookIds?: string[]; anyOther?: boolean; excluded: string[] }
 }
 
 /** One option of a choice block. */

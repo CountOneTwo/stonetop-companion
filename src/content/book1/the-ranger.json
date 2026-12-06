@@ -2543,6 +2543,19 @@
           "rule": {
             "minimumLevel": 2,
             "requiresPlaybook": "playbook/the-ranger"
+          },
+          "borrows": {
+            "playbookIds": [
+              "playbook/the-blessed",
+              "playbook/the-fox",
+              "playbook/the-heavy",
+              "playbook/the-marshal",
+              "playbook/the-seeker"
+            ],
+            "excluded": [
+              "improved-stat",
+              "superior-stat"
+            ]
           }
         },
         {

@@ -2399,6 +2399,18 @@
           "rule": {
             "minimumLevel": 2,
             "requiresPlaybook": "playbook/the-heavy"
+          },
+          "borrows": {
+            "playbookIds": [
+              "playbook/the-fox",
+              "playbook/the-marshal",
+              "playbook/the-ranger",
+              "playbook/the-seeker"
+            ],
+            "excluded": [
+              "improved-stat",
+              "superior-stat"
+            ]
           }
         },
         {

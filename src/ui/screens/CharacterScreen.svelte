@@ -36,6 +36,9 @@
     },
     set: (reference, value) => session?.set(reference, value),
     entry: getEntry,
+    get playbookId() {
+      return session?.character.playbookId
+    },
   })
 
   onMount(async () => {

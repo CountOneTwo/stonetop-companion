@@ -75,6 +75,10 @@
 
 48. **Initiates of Danu: pick 2 or 3** (2026-12-06, later): the insert says you chose 2 or 3 fellow initiates. Their boxes now work like any "pick 2–3": the count stands above the first (tap 2 or 3), and once that many are marked, the others fold away with everything under them; untick one and they come back. *Default:* until you tap a number, the others fold away after 3, as with other "pick 2–3" choices.
 
+49. **Moves from other playbooks** (2026-12-06, later; the user chose the picker): the Heavy's Seasoned Warrior, the Marshal's Arts of War, the Ranger's Worldly and the Would-be Hero's Versatile. Each box ticked gets "Choose a move …": a list by playbook (only the playbooks the move names; Versatile: all others) with a search box and the text of the move marked. Offered are only moves the character otherwise qualifies for: level, moves it requires (taken), stat, all marks of another move; being of that playbook is the one requirement waived; never Improved or Superior Stat; none already taken. The move picked counts as taken (its box is ticked, its choices work as anywhere) and has its own category on the Moves tab, "Moves from other playbooks"; it can be changed or removed, and unticking the box removes it. Versatile's text, cut in two by the extraction, is joined again.
+    - *Default:* the level is the one on the sheet when picking; lowering the level later doesn't take a move away (as with the playbook's own moves, rule checks come later, RULE_CHECKS.md).
+    - *Default:* a starting move printed ticked on another playbook counts as not taken for this character, so it can be picked.
+
 ## Still open (my questions from the first round, not yet answered)
 - **Introduction questions: one field each.** A filled-in answer counts as the box ticked, so there is no separate box. *Default as described.*
 - **"Only taken moves"** applies to the Moves tab only; the Playbook tab still shows every move (untaken greyed out, see 28), as the book does (that's where you take new ones). *Default as described.*

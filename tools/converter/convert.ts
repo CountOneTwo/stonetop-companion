@@ -3,7 +3,7 @@
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import type { Entry } from '../../src/core/model'
+import type { CheckboxBlock, Entry, TextBlock } from '../../src/core/model'
 import { convertArcanum } from './arcana'
 import { convertBasicMoves } from './basicMoves'
 import { markBlanks } from './blanks'
@@ -130,6 +130,8 @@ export function convertAll(readSource: (path: string) => string): { outputs: Map
     if (!translator.addFile(readSource(path), readSource(`de/${path}`))) translationFlags.push({ file: `de/${path}`, message: 'the German file does not match the English one line for line' })
   }
   translator.translate(allEntries)
+  // After the German, as it joins texts (both languages).
+  for (const p of playbooks) for (const entry of p.entries) markBorrowing(entry, appFlags)
   translationCoverage = { total: translator.total, translated: translator.translated, missed: translator.missed }
   const rollsAsText = new Set(chapterMoves.flatMap((c) => c.moves.filter((m) => m.rollsAsText).map((m) => `move/${slug(m.name)}`)))
   const flags: Flag[] = [...basic.flags, ...[...chapters.values()].flatMap((g) => g.flags), ...playbooks.flatMap((p) => p.flags), ...inserts.flatMap((i) => i.flags), ...followerSheets.flatMap((i) => i.flags), ...inventory.flags, ...arcana.flatMap((a) => a.flags), ...gm.flags, ...monsters.flatMap((r) => r.flags), ...appFlags, ...translationFlags, ...selfCheck(allEntries, rollsAsText)]
@@ -168,4 +170,31 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   if (process.env.SHOW_MISSED) for (const m of missed.slice(0, Number(process.env.SHOW_MISSED))) console.log(`  no German: ${m.slice(0, 160)}`)
   console.log(`\n${flags.length} spots to check:`)
   for (const f of flags) console.log(`- ${f.entryId ?? ''} ${f.message} (${f.file}${f.line ? `:${f.line}` : ''})`)
+}
+
+/**
+ * A move that lets you take another playbook's move (Seasoned Warrior, Arts of War, Worldly, Versatile;
+ * decided 2026-12-06): its box gets `borrows` (which playbooks; never Improved or Superior Stat), so the
+ * app can offer the moves to pick. A text the extraction cut in two ("…You can't take Improved" /
+ * "Stat or Superior Stat.") is joined again.
+ */
+export function markBorrowing(entry: Entry, flags: Flag[]): void {
+  if (entry.kind !== 'move') return
+  const box = entry.blocks[0]?.type === 'checkbox' ? (entry.blocks[0] as CheckboxBlock) : undefined
+  const texts = entry.blocks.filter((b): b is TextBlock => b.type === 'text')
+  const all = texts.map((b) => b.text.en).join(' ')
+  const named = /Take a move from the (.+?) playbooks/.exec(all)
+  const anyOther = /Choose a move from any other playbook/.test(all)
+  if (!box || (!named && !anyOther)) return
+  const playbookIds = named ? named[1].split(/,\s*(?:or\s+)?|\s+or\s+/).filter(Boolean).map((name) => `playbook/the-${slug(name)}`) : undefined
+  box.borrows = { ...(playbookIds ? { playbookIds } : { anyOther: true }), excluded: ['improved-stat', 'superior-stat'] }
+  if (!/Improved Stat/.test(all)) flags.push({ file: 'app', entryId: entry.id, message: 'A move to borrow with: "Improved Stat" not found among the moves excluded.' })
+  for (let i = entry.blocks.length - 2; i >= 0; i--) {
+    const a = entry.blocks[i]
+    const b = entry.blocks[i + 1]
+    if (a.type !== 'text' || b.type !== 'text' || a.style !== 'paragraph' || b.style !== 'paragraph') continue
+    if (/[.!?:)]$/.test(a.text.en.trim())) continue
+    a.text = { en: `${a.text.en.trim()} ${b.text.en.trim()}`, ...(a.text.de && b.text.de ? { de: `${a.text.de.trim()} ${b.text.de.trim()}` } : {}) }
+    entry.blocks.splice(i + 1, 1)
+  }
 }
