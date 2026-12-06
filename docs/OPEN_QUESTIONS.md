@@ -43,6 +43,8 @@
 33. **"Pick 2–3"**: tap the number you want (2 | 3, starts at the most, remembered per choice); the rest fold away after that many. Settling on 1 makes it a pick-1 (picking another replaces the first). Not for lists of write-in lines ("up to 8" possessions). Done.
 34. **Less vertical space for choices**: the count sits left of the options, short options stand side by side. Done.
 
+35. **Order of moves**: explained (the book: level-1 moves A–Z with a move that needs another right under it, then level 6+ moves A–Z, no headings; a few spots bent to fit the columns). Wanted: short headings, indentation, the alphabet fixed, and a search box. Done (Playbook tab, inserts, Moves tab).
+
 ## Still open (my questions from the first round, not yet answered)
 - **Introduction questions: one field each.** A filled-in answer counts as the box ticked, so there is no separate box. *Default as described.*
 - **"Only taken moves"** applies to the Moves tab only; the Playbook tab still shows every move (untaken greyed out, see 28), as the book does (that's where you take new ones). *Default as described.*

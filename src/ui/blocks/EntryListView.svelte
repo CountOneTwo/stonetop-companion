@@ -1,22 +1,38 @@
 <!--
   A list of other entries, e.g. a playbook's moves or the Inventory's items, each drawn as a card.
   On a character's sheet, untaken moves are greyed out but stay visible (decided 2026-12-06).
+  Moves are laid out by level group, A–Z, with a move that needs another under it, and a long list
+  has a search box (MoveList, decided 2026-12-06). Other entries (items) keep the book's order.
 -->
 <script lang="ts">
-  import type { EntryListBlock } from '../../core/model'
+  import type { Entry, EntryListBlock } from '../../core/model'
+  import { matchesSearch } from '../../core/moveOrder'
+  import { bookLanguage } from '../../texts/language.svelte'
+  import { t } from '../../texts/texts'
   import EntryCard from './EntryCard.svelte'
+  import MoveList from './MoveList.svelte'
+  import SearchBox from './SearchBox.svelte'
   import { useSheet } from './sheetContext'
 
   let { block }: { block: EntryListBlock } = $props()
   const sheet = useSheet()
+  const entries = $derived(block.entryIds.map((id) => sheet.entry(id)).filter((e): e is Entry => e !== undefined))
+  const moves = $derived(entries.length > 0 && entries.every((e) => e.kind === 'move'))
+  let search = $state('')
+  const nothingFound = $derived(search.trim() !== '' && !entries.some((e) => matchesSearch(e, search, bookLanguage())))
 </script>
 
-<div class="entry-list">
-  {#each block.entryIds as id (id)}
-    {@const entry = sheet.entry(id)}
-    {#if entry}<EntryCard {entry} dimUntaken={!sheet.readonly} />{/if}
-  {/each}
-</div>
+{#if moves}
+  {#if entries.length >= 8}<SearchBox bind:value={search} label={t('moves.search')} />{/if}
+  <MoveList {entries} {search} dimUntaken={!sheet.readonly} />
+  {#if nothingFound}<p class="none">{t('moves.noMatch')}</p>{/if}
+{:else}
+  <div class="entry-list">
+    {#each entries as entry (entry.id)}
+      <EntryCard {entry} dimUntaken={!sheet.readonly} />
+    {/each}
+  </div>
+{/if}
 
 <style>
   .entry-list {
@@ -24,5 +40,8 @@
     flex-direction: column;
     gap: var(--space-2);
     margin: var(--space-2) 0;
+  }
+  .none {
+    color: var(--color-muted);
   }
 </style>

@@ -3,16 +3,21 @@
   shows or hides each category (remembered per character on this device). The character's own
   moves: taken first, untaken greyed out; "Only taken moves" hides the untaken ones (remembered per
   character too; new moves can still be taken there by switching it off, or on the Playbook tab).
-  Rolling from a move comes in step 3.3.
+  A search box on top filters every category shown (decided 2026-12-06). The own moves, taken and
+  untaken each, are laid out like the Playbook tab (MoveList: level groups, A–Z, needs-another
+  indented). Rolling from a move comes in step 3.3.
 -->
 <script lang="ts">
   import type { Character, CheckboxBlock, Entry } from '../../../core/model'
   import { textIn } from '../../../core/model'
   import { timesTicked, valueReference } from '../../../core/sheet'
+  import { matchesSearch } from '../../../core/moveOrder'
   import { getEntry } from '../../../content/library'
   import { bookLanguage } from '../../../texts/language.svelte'
   import { t } from '../../../texts/texts'
   import EntryCard from '../../blocks/EntryCard.svelte'
+  import MoveList from '../../blocks/MoveList.svelte'
+  import SearchBox from '../../blocks/SearchBox.svelte'
   import { useSheet } from '../../blocks/sheetContext'
   import { loadPref, savePref } from '../../devicePrefs'
   import { moveCategories, type MoveCategory } from './moveCategories'
@@ -45,12 +50,12 @@
     const box = entry.blocks[0]?.type === 'checkbox' ? (entry.blocks[0] as CheckboxBlock) : undefined
     return box ? timesTicked(sheet.values[valueReference(entry.id, box.id)], box.startsChecked) > 0 : false
   }
-  /** The character's own moves: taken ones first, each group in book order. */
-  function ordered(category: MoveCategory): Entry[] {
-    const entries = category.entryIds.map(getEntry).filter((e) => e !== undefined)
-    if (!category.own) return entries
-    const taken = entries.filter(isTaken)
-    return takenOnly ? taken : [...taken, ...entries.filter((e) => !isTaken(e))]
+  let search = $state('')
+  /** A category's moves that match the search; the character's own: taken, then (unless taken only) untaken. */
+  function split(category: MoveCategory): { taken: Entry[]; rest: Entry[] } {
+    const entries = category.entryIds.map(getEntry).filter((e) => e !== undefined).filter((e) => matchesSearch(e, search, bookLanguage()))
+    if (!category.own) return { taken: [], rest: entries }
+    return { taken: entries.filter(isTaken), rest: takenOnly ? [] : entries.filter((e) => !isTaken(e)) }
   }
 </script>
 
@@ -67,19 +72,30 @@
   </label>
 </div>
 
+<SearchBox bind:value={search} label={t('moves.search')} />
+
 {#each categories.filter((c) => !hidden.includes(c.id)) as category (category.id)}
-  {@const entries = ordered(category)}
-  {#if entries.length}
+  {@const { taken, rest } = split(category)}
+  {#if taken.length || rest.length}
   <section>
     <h3>{titleOf(category)}</h3>
-    <div class="list">
-      {#each entries as entry (entry.id)}
-        <EntryCard {entry} dimUntaken={category.own} />
-      {/each}
-    </div>
+    {#if category.own}
+      {#if taken.length}<MoveList entries={taken} headings={false} />{/if}
+      {#if rest.length}<div class="rest"><MoveList entries={rest} dimUntaken /></div>{/if}
+    {:else}
+      <div class="list">
+        {#each rest as entry (entry.id)}
+          <EntryCard {entry} />
+        {/each}
+      </div>
+    {/if}
   </section>
   {/if}
 {/each}
+
+{#if search.trim() && categories.filter((c) => !hidden.includes(c.id)).every((c) => { const { taken, rest } = split(c); return !taken.length && !rest.length })}
+  <p class="none">{t('moves.noMatch')}</p>
+{/if}
 
 <style>
   .filters {
@@ -110,6 +126,12 @@
     color: var(--color-accent);
     border-bottom: 1px solid var(--color-line);
     margin: var(--space-4) 0 var(--space-2);
+  }
+  .none {
+    color: var(--color-muted);
+  }
+  .rest {
+    margin-top: var(--space-2);
   }
   .list {
     display: flex;
