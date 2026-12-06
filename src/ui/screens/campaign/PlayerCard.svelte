@@ -10,6 +10,7 @@
   import { bookLanguage } from '../../../texts/language.svelte'
   import { t } from '../../../texts/texts'
   import BookText from '../../blocks/BookText.svelte'
+  import DeathsDoorText from '../../blocks/DeathsDoorText.svelte'
   import type { CharacterSession } from '../../characterSession.svelte'
   import { go } from '../../router.svelte'
 
@@ -17,6 +18,8 @@
   const character = $derived(session.character)
   const view = $derived(overviewOf(character, getEntry))
   const down = $derived(view.hp ? view.hp.value === 0 : false)
+  // At 0 HP the character is dying: Death's Door to unfold (decided 2026-12-06, the user).
+  let door = $state(false)
 </script>
 
 <article class="card" class:down>
@@ -32,6 +35,11 @@
       <span class="value"><span class="lab">HP</span> <strong>{hp.value}</strong>{#if hp.maximum}<span class="of">/{hp.maximum}</span>{/if}</span>
       <button type="button" class="step" aria-label={t('overview.hpUp')} title={t('overview.hpUp')} disabled={hp.maximum !== undefined && hp.value >= hp.maximum} onclick={() => session.set(hp.reference, hpAfter(hp, 1))}>+</button>
     </div>
+  {/if}
+
+  {#if down && view.playbook}
+    <button type="button" class="door" aria-expanded={door} onclick={() => (door = !door)}>☠ {t('deathsDoor.title')} {door ? '▾' : '▸'}</button>
+    {#if door}<div class="door-text"><DeathsDoorText playbook={view.playbook} values={character.values} /></div>{/if}
   {/if}
 
   <dl class="numbers">
@@ -126,6 +134,20 @@
   .step:disabled {
     opacity: 0.3;
     cursor: default;
+  }
+  .door {
+    font: inherit;
+    font-weight: 700;
+    text-align: left;
+    padding: var(--space-1) var(--space-2);
+    border: 1px solid var(--color-bad);
+    border-radius: var(--radius-small);
+    background: none;
+    color: var(--color-bad);
+    cursor: pointer;
+  }
+  .door-text {
+    font-size: var(--font-size-small);
   }
   .numbers {
     display: flex;

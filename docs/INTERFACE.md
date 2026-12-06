@@ -37,6 +37,8 @@ On a phone, a character is split into **six tabs** along the bottom of the scree
 | **Inserts** (decided 2026-12-05) | Each attached insert **in full, in book form** (changed 2026-12-06: the cards with only a few parts were not usable), a sub-tab per insert when there are several, **remove** (asks first) under it and **+ Add insert** below. |
 | **Story** | What doesn't change often: background, origin, look, drive, the playbook's other fill-ins. Inserts' non-move parts (e.g. an animal companion's details) appear here as their own sections. Plus the player's **session notes** (A2c). |
 
+**Death's Door at 0 HP** (decided 2026-12-06, the user): when HP drops to 0, a red card appears on the Sheet under HP with Death's Door (Book I p. 233) and its 🎲 roll +nothing; below it, what of the character's own changes the move (a taken move such as the Heavy's Hard to Kill or Unstoppable, the Would-be Hero's Never Gonna Keep Me Down, or the Destined background), with the text that says how. ✕ closes it (the GM may rule otherwise); HP back above 0 takes it away. On the GM's player card, a character at 0 HP has a **☠ Death's Door** button that unfolds the same text (no roll there: the player rolls).
+
 Opening a character shows **the tab that was open last time** (decided 2026-12-05).
 
 ### A2c. Session notes (decided 2026-12-05)

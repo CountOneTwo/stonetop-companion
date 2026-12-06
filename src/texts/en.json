@@ -532,5 +532,8 @@
   "fight.advantage": "w/advantage",
   "fight.disadvantage": "w/disadvantage",
   "fight.addToFight": "Add to fight",
-  "fight.added": "Added to the fight"
+  "fight.added": "Added to the fight",
+  "deathsDoor.title": "Death's Door",
+  "deathsDoor.hint": "HP 0: you are dying. Close this if the GM rules otherwise.",
+  "deathsDoor.yours": "Yours changes this:"
 }

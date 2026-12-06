@@ -532,5 +532,8 @@
   "fight.advantage": "mit Vorteil",
   "fight.disadvantage": "mit Nachteil",
   "fight.addToFight": "Zum Kampf hinzufügen",
-  "fight.added": "Zum Kampf hinzugefügt"
+  "fight.added": "Zum Kampf hinzugefügt",
+  "deathsDoor.title": "An der Schwelle des Todes",
+  "deathsDoor.hint": "HP 0: du liegst im Sterben. Schließe das, wenn die SL es anders entscheidet.",
+  "deathsDoor.yours": "Bei dir ändert das:"
 }

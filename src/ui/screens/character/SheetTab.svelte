@@ -20,6 +20,7 @@
   import LabelledBlocks from '../../blocks/LabelledBlocks.svelte'
   import { useSheet } from '../../blocks/sheetContext'
   import DamageCard from './DamageCard.svelte'
+  import DeathsDoorCard from './DeathsDoorCard.svelte'
   import SheetZone from './SheetZone.svelte'
   import FollowerCard from './FollowerCard.svelte'
   import LoadCard from './LoadCard.svelte'
@@ -51,6 +52,8 @@
         <div class="tiles">
           {#each tiles as tile (tile.id)}<TrackView block={tile} entryId={playbook.id} tile />{/each}
         </div>
+        <!-- At 0 HP: Death's Door shows up by itself (decided 2026-12-06, the user). -->
+        <DeathsDoorCard {playbook} />
         <XpTrack {playbook} />
       </SheetZone>
     {:else if block.type === 'stats'}
