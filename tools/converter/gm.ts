@@ -45,8 +45,13 @@ export function summary(items: SectionItem[]): SectionItem[] {
 
 export type SectionItem = { kind: 'paragraph' | 'list'; html: string }
 
-export function convertGm(text: string, file: string): GmResult {
-  const flags = new FlagList(file)
+type Section = { name: string; level: string; at: Marker; paragraphs: string[]; items: SectionItem[]; bullets: string[] }
+
+/**
+ * Each heading's paragraphs up to the first example (HR) or the next heading. Two H3s in a row,
+ * the second in brackets, are one name. Also: where each section starts (page) and helpers.
+ */
+function readGmSections(text: string) {
   const { markers } = parseSource(text)
   let page: number | undefined
   const pageAt = new Map<Marker, number | undefined>()
@@ -55,9 +60,6 @@ export function convertGm(text: string, file: string): GmResult {
     pageAt.set(m, page)
   }
 
-  // Each heading's paragraphs up to the first example (HR) or the next heading. Two H3s in a row,
-  // the second in brackets, are one name.
-  type Section = { name: string; level: string; at: Marker; paragraphs: string[]; items: SectionItem[]; bullets: string[] }
   const sections: Section[] = []
   let examples = false
   for (let i = 0; i < markers.length; i++) {
@@ -77,12 +79,49 @@ export function convertGm(text: string, file: string): GmResult {
     else if (current && !examples && m.tag === 'E') current.items.push({ kind: 'list', html: html(m) })
     else if (current && !examples && m.tag === 'B') current.bullets.push(html(m))
   }
-  const section = (name: string, level?: string) => sections.find((s) => slug(s.name) === slug(name) && (!level || s.level === level))
-
-  const entries: Entry[] = []
+  /** The first section of that name (and level), from the given section on. */
+  const section = (name: string, level?: string, after?: Section) => sections.slice(after ? sections.indexOf(after) : 0).find((s) => slug(s.name) === slug(name) && (!level || s.level === level))
   const source = (s: Section) => ({ type: 'book' as const, book: 'I' as const, page: pageAt.get(s.at) })
+  return { sections, section, source }
+}
+
+const summaryBlocks = (items: SectionItem[]): Block[] => summary(items).map((item, n) => ({ id: n ? `text-${n + 1}` : 'text', type: 'text', style: item.kind === 'list' ? 'bullet' : 'paragraph', text: english(item.html) }))
+
+/**
+ * A list of GM moves (Book I): the "• name" lines under a heading give names and order; the
+ * explanation comes from the H3 of the same name after it, and only its start is kept (`summary`).
+ * Used for the basic GM moves, the exploration moves (p. 317) and the homefront moves (p. 502).
+ */
+function gmMoveList(read: ReturnType<typeof readGmSections>, flags: FlagList, list: { heading: string; tag: string; idPrefix: string; expected: number }): Entry[] {
+  const { section, source } = read
+  const heading = section(list.heading, 'H2')
+  const names = (heading?.paragraphs ?? []).filter((p) => /^•/.test(p)).map((p) => plainText(p.replace(/^•s*/, '')))
+  if (names.length !== list.expected) flags.add(`expected ${list.expected} moves under "${list.heading}", found ${names.length}`, heading?.at.line)
+  const entries: Entry[] = []
+  for (const name of names) {
+    const id = `${list.idPrefix}/${slug(name)}`
+    const explained = section(name, 'H3', heading)
+    if (!explained || explained.paragraphs.length === 0) {
+      flags.add(`no explanation found for the GM move "${name}"`, heading?.at.line, id)
+      continue
+    }
+    entries.push({ id, kind: 'move', source: source(explained), name: english(name), tags: [list.tag], links: [], blocks: summaryBlocks(explained.items) })
+  }
+  return entries
+}
+
+/** The exploration moves (expeditions chapter) or the homefront moves (homefront chapter). */
+export function convertGmMoves(text: string, file: string, list: { heading: string; tag: string; idPrefix: string; expected: number }): GmResult {
+  const flags = new FlagList(file)
+  return { entries: gmMoveList(readGmSections(text), flags, list), flags: flags.flags }
+}
+
+export function convertGm(text: string, file: string): GmResult {
+  const flags = new FlagList(file)
+  const read = readGmSections(text)
+  const { section, source } = read
+  const entries: Entry[] = []
   const paragraphs = (texts: string[], prefix = 'text'): Block[] => texts.map((t, n) => ({ id: n ? `${prefix}-${n + 1}` : prefix, type: 'text', style: 'paragraph', text: english(t) }))
-  const summaryBlocks = (items: SectionItem[]): Block[] => summary(items).map((item, n) => ({ id: n ? `text-${n + 1}` : 'text', type: 'text', style: item.kind === 'list' ? 'bullet' : 'paragraph', text: english(item.html) }))
 
   // The agenda.
   const agenda = section('Your agenda', 'H2')
@@ -95,18 +134,7 @@ export function convertGm(text: string, file: string): GmResult {
   }
 
   // The basic GM moves, in the order of the list.
-  const list = section('Your GM moves', 'H2')
-  const moveNames = (list?.paragraphs ?? []).filter((p) => /^•/.test(p)).map((p) => p.replace(/^•\s*/, ''))
-  if (moveNames.length !== 13) flags.add(`expected 13 basic GM moves, found ${moveNames.length}`, list?.at.line)
-  for (const name of moveNames) {
-    const id = `gm-move/${slug(name)}`
-    const explained = section(name, 'H3')
-    if (!explained || explained.paragraphs.length === 0) {
-      flags.add(`no explanation found for the GM move "${name}"`, list?.at.line, id)
-      continue
-    }
-    entries.push({ id, kind: 'move', source: source(explained), name: english(name), tags: ['gm-move'], links: [], blocks: summaryBlocks(explained.items) })
-  }
+  entries.push(...gmMoveList(read, flags, { heading: 'Your GM moves', tag: 'gm-move', idPrefix: 'gm-move', expected: 13 }))
 
   // The principles, in the order of the list.
   const principles = section('Your principles', 'H2')

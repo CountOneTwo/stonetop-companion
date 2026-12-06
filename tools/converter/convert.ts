@@ -12,7 +12,8 @@ import type { Flag } from './flags'
 import { english, slug } from './inline'
 import { convertFollowerSheet } from './followerSheets'
 import { convertInsert } from './insert'
-import { convertGm } from './gm'
+import { convertGm, convertGmMoves } from './gm'
+import { convertThreatMoves } from './threatMoves'
 import { convertInventory } from './inventory'
 import { convertMonsters } from './monsters'
 import { convertPlaybook } from './playbook'
@@ -71,7 +72,11 @@ export function convertAll(readSource: (path: string) => string): { outputs: Map
   const followerSheets = followerSheetFiles.map((name) => ({ name, ...convertFollowerSheet(readSource(`book1/${name}.txt`), `book1/${name}.txt`, playbookCorrections[name]) }))
   const inventory = convertInventory(readSource(`book1/${inventoryFile}.txt`), `book1/${inventoryFile}.txt`)
   const arcana = arcanaFiles.map((name) => convertArcanum(readSource(`book2/${name}.txt`), `book2/${name}.txt`))
-  const gm = convertGm(readSource(`book1/${gmFile}.txt`), `book1/${gmFile}.txt`)
+  const basicGm = convertGm(readSource(`book1/${gmFile}.txt`), `book1/${gmFile}.txt`)
+  // The other GM move lists (decided 2026-12-06): exploration (p. 317), homefront (p. 502), threat types (pp. 284–287).
+  const exploration = convertGmMoves(readSource('book1/expeditions.txt'), 'book1/expeditions.txt', { heading: 'Exploration moves', tag: 'exploration-gm-move', idPrefix: 'gm-move/exploration', expected: 7 })
+  const homefrontGm = convertGmMoves(readSource('book1/homefront.txt'), 'book1/homefront.txt', { heading: 'moves', tag: 'homefront-gm-move', idPrefix: 'gm-move/homefront', expected: 10 })
+  const gm = { entries: [...basicGm.entries, ...exploration.entries, ...homefrontGm.entries, ...convertThreatMoves()], flags: [...basicGm.flags, ...exploration.flags, ...homefrontGm.flags] }
   const monsters = monsterFiles.map((name) => convertMonsters(readSource(`book2/${name}.txt`), `book2/${name}.txt`, monsterCorrections[name]))
   // The same monster name in two regions: the second gets its region in the id.
   const monsterIds = new Set<string>()
@@ -110,7 +115,7 @@ export function convertAll(readSource: (path: string) => string): { outputs: Map
     ...inserts.map((i) => ({ title: `Insert: ${i.entries[0].name.en}`, entries: i.entries })),
     ...followerSheets.map((i) => ({ title: `Insert: ${i.entries[0].name.en}`, entries: i.entries })),
     { title: 'Insert: Inventory', entries: inventory.entries },
-    { title: 'GM: agenda, basic moves and principles', entries: gm.entries },
+    { title: 'GM: agenda, GM moves and principles', entries: gm.entries },
     ...monsters.map((r) => ({ title: `Monsters: ${r.region}`, entries: r.entries })),
     { title: 'Major arcana', entries: majorArcana.flatMap((a) => a.entries) },
     { title: 'Minor arcana', entries: minorArcana.flatMap((a) => a.entries) },

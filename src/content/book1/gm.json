@@ -876,6 +876,1455 @@
           }
         }
       ]
+    },
+    {
+      "id": "gm-move/exploration/provide-a-choice-of-paths",
+      "kind": "move",
+      "source": {
+        "type": "book",
+        "book": "I",
+        "page": 317
+      },
+      "name": {
+        "en": "Provide a choice of paths",
+        "de": "Stelle mehrere Wege zur Wahl"
+      },
+      "tags": [
+        "exploration-gm-move"
+      ],
+      "links": [],
+      "blocks": [
+        {
+          "id": "text",
+          "type": "text",
+          "style": "paragraph",
+          "text": {
+            "en": "Present the proverbial fork in the road and ask them which way they go. There might be other paths, and they might do something different, but you're presenting the obvious options and prompting them to choose.",
+            "de": "Präsentiere die sprichwörtliche Weggabelung und frag sie, welchen Weg sie nehmen. Es mag andere Wege geben, und sie tun vielleicht etwas ganz anderes, aber du präsentierst die naheliegenden Möglichkeiten und forderst sie auf, sich zu entscheiden."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gm-move/exploration/hint-at-more-than-meets-the-eye",
+      "kind": "move",
+      "source": {
+        "type": "book",
+        "book": "I",
+        "page": 318
+      },
+      "name": {
+        "en": "Hint at more than meets the eye",
+        "de": "Deute an, dass mehr dahintersteckt, als man sieht"
+      },
+      "tags": [
+        "exploration-gm-move"
+      ],
+      "links": [],
+      "blocks": [
+        {
+          "id": "text",
+          "type": "text",
+          "style": "paragraph",
+          "text": {
+            "en": "Drop a hint that there's something interesting here, a discovery to be discovered or a lie to be uncovered. This move often spurs the players to Seek Insight or Know Things or otherwise look closer.",
+            "de": "Lass einen Hinweis fallen, dass es hier etwas Interessantes gibt, eine Entdeckung, die gemacht werden will, oder eine Lüge, die aufgedeckt werden will. Dieser Spielzug bringt die Spieler oft dazu, Erkenntnis zu suchen, Dinge zu wissen oder auf andere Weise genauer hinzusehen."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gm-move/exploration/offer-riches-at-a-price",
+      "kind": "move",
+      "source": {
+        "type": "book",
+        "book": "I",
+        "page": 318
+      },
+      "name": {
+        "en": "Offer riches at a price",
+        "de": "Biete Reichtümer zu einem Preis an"
+      },
+      "tags": [
+        "exploration-gm-move"
+      ],
+      "links": [],
+      "blocks": [
+        {
+          "id": "text",
+          "type": "text",
+          "style": "paragraph",
+          "text": {
+            "en": "Show them something valuable, but costly or difficult to get. Then sit back and see if they think it's worth it.",
+            "de": "Zeig ihnen etwas Wertvolles, das aber teuer oder schwer zu bekommen ist. Lehn dich dann zurück und sieh zu, ob sie meinen, dass es das wert ist."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gm-move/exploration/present-a-discovery",
+      "kind": "move",
+      "source": {
+        "type": "book",
+        "book": "I",
+        "page": 319
+      },
+      "name": {
+        "en": "Present a discovery",
+        "de": "Präsentiere eine Entdeckung"
+      },
+      "tags": [
+        "exploration-gm-move"
+      ],
+      "links": [],
+      "blocks": [
+        {
+          "id": "text",
+          "type": "text",
+          "style": "paragraph",
+          "text": {
+            "en": "Discoveries are interesting things that the PCs find but that aren't inherently or immediately dangerous. They might be useful or valuable, or just something mysterious that's worth investigating. See the <b>Discoveries</b> chapter, starting on page 421.",
+            "de": "Entdeckungen sind interessante Dinge, die die SC finden, die aber nicht von sich aus oder unmittelbar gefährlich sind. Sie können nützlich oder wertvoll sein oder einfach etwas Rätselhaftes, dem nachzugehen sich lohnt. Siehe das Kapitel <b>Entdeckungen</b> ab Seite 421."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gm-move/exploration/point-to-a-looming-danger",
+      "kind": "move",
+      "source": {
+        "type": "book",
+        "book": "I",
+        "page": 319
+      },
+      "name": {
+        "en": "Point to a looming danger",
+        "de": "Weise auf eine drohende Gefahr hin"
+      },
+      "tags": [
+        "exploration-gm-move"
+      ],
+      "links": [],
+      "blocks": [
+        {
+          "id": "text",
+          "type": "text",
+          "style": "paragraph",
+          "text": {
+            "en": "This is the claw-print in the mud, the wolves howling in the distance. This is the piles of sticks, strangely neat and tidy, sure sign that a hagr dwells nearby.",
+            "de": "Das ist der Krallenabdruck im Schlamm, das Wolfsgeheul in der Ferne. Das sind die Reisighaufen, seltsam ordentlich und aufgeräumt, ein sicheres Zeichen, dass in der Nähe ein Hagr haust."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gm-move/exploration/introduce-a-danger-person-or-faction",
+      "kind": "move",
+      "source": {
+        "type": "book",
+        "book": "I",
+        "page": 320
+      },
+      "name": {
+        "en": "Introduce a danger, person, or faction",
+        "de": "Führe eine Gefahr, eine Person oder eine Fraktion ein"
+      },
+      "tags": [
+        "exploration-gm-move"
+      ],
+      "links": [],
+      "blocks": [
+        {
+          "id": "text",
+          "type": "text",
+          "style": "paragraph",
+          "text": {
+            "en": "With this move, you're putting a danger on screen. You're not pointing to it, it's not looming, it's <i>here</i>, what do you do?",
+            "de": "Mit diesem Spielzug bringst du eine Gefahr auf den Bildschirm. Du weist nicht auf sie hin, sie droht nicht nur, sie ist <i>hier</i> – was tust du?"
+          }
+        }
+      ]
+    },
+    {
+      "id": "gm-move/exploration/bar-the-way",
+      "kind": "move",
+      "source": {
+        "type": "book",
+        "book": "I",
+        "page": 321
+      },
+      "name": {
+        "en": "Bar the way",
+        "de": "Versperre den Weg"
+      },
+      "tags": [
+        "exploration-gm-move"
+      ],
+      "links": [],
+      "blocks": [
+        {
+          "id": "text",
+          "type": "text",
+          "style": "paragraph",
+          "text": {
+            "en": "They encounter an obstacle, or hit a dead end, or discover they lack something needed to move ahead. They've got to find a way through, or over, or to backtrack and find a way around.",
+            "de": "Sie stoßen auf ein Hindernis, geraten in eine Sackgasse oder stellen fest, dass ihnen etwas fehlt, das sie zum Weiterkommen brauchen. Sie müssen einen Weg hindurch oder hinüber finden oder umkehren und einen Umweg suchen."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gm-move/homefront/introduce-someone-interesting",
+      "kind": "move",
+      "source": {
+        "type": "book",
+        "book": "I",
+        "page": 502
+      },
+      "name": {
+        "en": "Introduce someone interesting",
+        "de": "Führe jemand Interessantes ein"
+      },
+      "tags": [
+        "homefront-gm-move"
+      ],
+      "links": [],
+      "blocks": [
+        {
+          "id": "text",
+          "type": "text",
+          "style": "paragraph",
+          "text": {
+            "en": "Put someone new in front of the PCs.",
+            "de": "Bring jemand Neues vor die SC."
+          }
+        },
+        {
+          "id": "text-2",
+          "type": "text",
+          "style": "paragraph",
+          "text": {
+            "en": "It could be a stranger from out of town, someone out of a PC's past, or just a local we've not yet met in play.",
+            "de": "Es kann ein Fremder von außerhalb sein, jemand aus der Vergangenheit eines SC oder einfach ein Einheimischer, den wir im Spiel noch nicht getroffen haben."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gm-move/homefront/reveal-simmering-tensions",
+      "kind": "move",
+      "source": {
+        "type": "book",
+        "book": "I",
+        "page": 503
+      },
+      "name": {
+        "en": "Reveal simmering tensions",
+        "de": "Enthülle schwelende Spannungen"
+      },
+      "tags": [
+        "homefront-gm-move"
+      ],
+      "links": [],
+      "blocks": [
+        {
+          "id": "text",
+          "type": "text",
+          "style": "paragraph",
+          "text": {
+            "en": "Use this move to set up a future conflict, either among NPCs or between NPCs and PCs.",
+            "de": "Nutze diesen Spielzug, um einen künftigen Konflikt aufzubauen, entweder unter NSC oder zwischen NSC und SC."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gm-move/homefront/present-a-want-or-need",
+      "kind": "move",
+      "source": {
+        "type": "book",
+        "book": "I",
+        "page": 503
+      },
+      "name": {
+        "en": "Present a want or need",
+        "de": "Zeige einen Wunsch oder ein Bedürfnis"
+      },
+      "tags": [
+        "homefront-gm-move"
+      ],
+      "links": [],
+      "blocks": [
+        {
+          "id": "text",
+          "type": "text",
+          "style": "paragraph",
+          "text": {
+            "en": "Someone asks for help, or clearly needs it, or makes their wishes known. Someone's in a bad place, but doesn't know how to ask for help. Someone confronts the PCs and makes demands.",
+            "de": "Jemand bittet um Hilfe, braucht sie offensichtlich oder macht seine Wünsche bekannt. Jemandem geht es schlecht, doch er weiß nicht, wie er um Hilfe bitten soll. Jemand stellt die SC zur Rede und stellt Forderungen."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gm-move/homefront/show-how-others-really-feel",
+      "kind": "move",
+      "source": {
+        "type": "book",
+        "book": "I",
+        "page": 504
+      },
+      "name": {
+        "en": "Show how others really feel",
+        "de": "Zeige, was andere wirklich fühlen"
+      },
+      "tags": [
+        "homefront-gm-move"
+      ],
+      "links": [],
+      "blocks": [
+        {
+          "id": "text",
+          "type": "text",
+          "style": "paragraph",
+          "text": {
+            "en": "Reveal the inner lives of your NPCs, in a way that provokes a response or adds tension to a scene. Make it clear that someone is angry, or disappointed, or sad or scared or worried or all the above. Have someone declare their love. Have an NPC show a PC genuine affection, appreciation, or respect.",
+            "de": "Enthülle das Innenleben deiner NSC auf eine Weise, die eine Reaktion herausfordert oder einer Szene Spannung verleiht. Mach deutlich, dass jemand wütend ist oder enttäuscht, traurig, verängstigt, besorgt oder all das zusammen. Lass jemanden seine Liebe erklären. Lass einen NSC einem SC echte Zuneigung, Wertschätzung oder Respekt zeigen."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gm-move/homefront/draw-out-their-feelings",
+      "kind": "move",
+      "source": {
+        "type": "book",
+        "book": "I",
+        "page": 504
+      },
+      "name": {
+        "en": "Draw out their feelings",
+        "de": "Lock ihre Gefühle hervor"
+      },
+      "tags": [
+        "homefront-gm-move"
+      ],
+      "links": [],
+      "blocks": [
+        {
+          "id": "text",
+          "type": "text",
+          "style": "paragraph",
+          "text": {
+            "en": "Have an NPC invite or prompt a PC to open up, to talk, to process what they're going through. Or have an NPC show them kindness or concern, and ask what they do. Invite the player to <b>portray a compelling character</b>, and <b>give your characters life</b> by showing that they really do care about the PCs.",
+            "de": "Lass einen NSC einen SC einladen oder dazu bringen, sich zu öffnen, zu reden, zu verarbeiten, was er durchmacht. Oder lass einen NSC ihm Freundlichkeit oder Sorge zeigen und frag, was er tut. Lade den Spieler ein, <b>einen fesselnden Charakter darzustellen</b>, und <b>erwecke deine Charaktere zum Leben</b>, indem du zeigst, dass ihnen die SC wirklich am Herzen liegen."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gm-move/homefront/change-a-relationship",
+      "kind": "move",
+      "source": {
+        "type": "book",
+        "book": "I",
+        "page": 505
+      },
+      "name": {
+        "en": "Change a relationship",
+        "de": "Verändere eine Beziehung"
+      },
+      "tags": [
+        "homefront-gm-move"
+      ],
+      "links": [],
+      "blocks": [
+        {
+          "id": "text",
+          "type": "text",
+          "style": "paragraph",
+          "text": {
+            "en": "A loved one grows distant. A friendship is lost. A peer becomes a rival. A couple calls it quits. Etc.",
+            "de": "Ein geliebter Mensch wird distanziert. Eine Freundschaft zerbricht. Ein Ebenbürtiger wird zum Rivalen. Ein Paar trennt sich. Usw."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gm-move/homefront/oppose-their-wishes",
+      "kind": "move",
+      "source": {
+        "type": "book",
+        "book": "I",
+        "page": 505
+      },
+      "name": {
+        "en": "Oppose their wishes",
+        "de": "Stell dich ihren Wünschen entgegen"
+      },
+      "tags": [
+        "homefront-gm-move"
+      ],
+      "links": [],
+      "blocks": [
+        {
+          "id": "text",
+          "type": "text",
+          "style": "paragraph",
+          "text": {
+            "en": "Have NPCs object to the PCs' plans, or get in the way, or need to be convinced.",
+            "de": "Lass NSC Einwände gegen die Pläne der SC erheben, ihnen in die Quere kommen oder überzeugt werden müssen."
+          }
+        },
+        {
+          "id": "text-2",
+          "type": "text",
+          "style": "paragraph",
+          "text": {
+            "en": "Or have them do things on their own, something the PCs don't want them to do, and see how the PCs respond.",
+            "de": "Oder lass sie von sich aus etwas tun, das die SC nicht wollen, und sieh, wie die SC reagieren."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gm-move/homefront/remind-them-of-their-obligations",
+      "kind": "move",
+      "source": {
+        "type": "book",
+        "book": "I",
+        "page": 506
+      },
+      "name": {
+        "en": "Remind them of their obligations",
+        "de": "Erinnere sie an ihre Pflichten"
+      },
+      "tags": [
+        "homefront-gm-move"
+      ],
+      "links": [],
+      "blocks": [
+        {
+          "id": "text",
+          "type": "text",
+          "style": "paragraph",
+          "text": {
+            "en": "Point out something that needs doing or that is expected of them. Have an NPC make explicit demands on their time. Warn them of what might happen if they ignore their responsibilities. Show them the consequences if they do.",
+            "de": "Weise auf etwas hin, das getan werden muss oder das von ihnen erwartet wird. Lass einen NSC ausdrücklich Ansprüche auf ihre Zeit erheben. Warne sie, was passieren könnte, wenn sie ihre Verantwortung vernachlässigen. Zeig ihnen die Folgen, wenn sie es tun."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gm-move/homefront/start-a-conflict-or-crisis",
+      "kind": "move",
+      "source": {
+        "type": "book",
+        "book": "I",
+        "page": 506
+      },
+      "name": {
+        "en": "Start a conflict or crisis",
+        "de": "Beginne einen Konflikt oder eine Krise"
+      },
+      "tags": [
+        "homefront-gm-move"
+      ],
+      "links": [],
+      "blocks": [
+        {
+          "id": "text",
+          "type": "text",
+          "style": "paragraph",
+          "text": {
+            "en": "Bring simmering tensions to a boil. Have two NPCs start screaming at each other or come to blows. Have someone call out a PC, loudly and in public. Have panic spread.",
+            "de": "Bring schwelende Spannungen zum Überkochen. Lass zwei NSC anfangen, sich anzuschreien, oder handgreiflich werden. Lass jemanden einen SC laut und öffentlich zur Rede stellen. Lass Panik um sich greifen."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gm-move/homefront/play-them-against-each-other",
+      "kind": "move",
+      "source": {
+        "type": "book",
+        "book": "I",
+        "page": 507
+      },
+      "name": {
+        "en": "Play them against each other",
+        "de": "Spiel sie gegeneinander aus"
+      },
+      "tags": [
+        "homefront-gm-move"
+      ],
+      "links": [],
+      "blocks": [
+        {
+          "id": "text",
+          "type": "text",
+          "style": "paragraph",
+          "text": {
+            "en": "Set up a triangle between two PCs and an NPC. Have the smith ask the Judge to do something about the Fox. Have the Seeker's wife tell the Blessed what the Seeker is up to. Have the midwife gossip about the Heavy with the Fox.",
+            "de": "Baue ein Dreieck zwischen zwei SC und einem NSC auf. Lass die Schmiedin den Richter bitten, etwas wegen des Fuchses zu unternehmen. Lass die Frau des Suchers dem Gesegneten erzählen, was der Sucher treibt. Lass die Hebamme mit dem Fuchs über den Haudegen tratschen."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gm-move/threat/affliction",
+      "kind": "move",
+      "source": {
+        "type": "book",
+        "book": "I",
+        "page": 284
+      },
+      "name": {
+        "en": "Affliction",
+        "de": "Heimsuchung"
+      },
+      "tags": [
+        "threat-move"
+      ],
+      "links": [],
+      "blocks": [
+        {
+          "id": "text",
+          "type": "text",
+          "style": "paragraph",
+          "text": {
+            "en": "Afflictions aren’t people or monsters or tangible things. They’re behaviors, circumstances, or conditions that make people suffer, bring them into conflict, or just make them worry and fret."
+          }
+        },
+        {
+          "id": "worsen-or-quicken",
+          "type": "text",
+          "style": "bullet",
+          "text": {
+            "en": "Worsen or quicken",
+            "de": "Schlimmer werden oder sich beschleunigen"
+          }
+        },
+        {
+          "id": "spread-to-others-suck-others-in",
+          "type": "text",
+          "style": "bullet",
+          "text": {
+            "en": "Spread to others/suck others in"
+          }
+        },
+        {
+          "id": "mutate-take-on-a-new-form-aspect",
+          "type": "text",
+          "style": "bullet",
+          "text": {
+            "en": "Mutate, take on a new form/aspect"
+          }
+        },
+        {
+          "id": "eat-away-at-something-someone",
+          "type": "text",
+          "style": "bullet",
+          "text": {
+            "en": "Eat away at something/someone"
+          }
+        },
+        {
+          "id": "strip-someone-of-honor-dignity",
+          "type": "text",
+          "style": "bullet",
+          "text": {
+            "en": "Strip someone of honor/dignity"
+          }
+        },
+        {
+          "id": "drive-someone-to-desperation",
+          "type": "text",
+          "style": "bullet",
+          "text": {
+            "en": "Drive someone to desperation"
+          }
+        },
+        {
+          "id": "justify-selfishness-neglect",
+          "type": "text",
+          "style": "bullet",
+          "text": {
+            "en": "Justify selfishness, neglect"
+          }
+        },
+        {
+          "id": "drive-a-wedge-between-people",
+          "type": "text",
+          "style": "bullet",
+          "text": {
+            "en": "Drive a wedge between people"
+          }
+        },
+        {
+          "id": "cause-delusion-stubbornness-foolishness",
+          "type": "text",
+          "style": "bullet",
+          "text": {
+            "en": "Cause delusion, stubbornness, foolishness"
+          }
+        },
+        {
+          "id": "sow-panic-or-despair",
+          "type": "text",
+          "style": "bullet",
+          "text": {
+            "en": "Sow panic or despair"
+          }
+        },
+        {
+          "id": "trigger-shortages-hoarding",
+          "type": "text",
+          "style": "bullet",
+          "text": {
+            "en": "Trigger shortages, hoarding"
+          }
+        },
+        {
+          "id": "prompt-violence-hatred-blame",
+          "type": "text",
+          "style": "bullet",
+          "text": {
+            "en": "Prompt violence, hatred, blame"
+          }
+        }
+      ]
+    },
+    {
+      "id": "gm-move/threat/beast",
+      "kind": "move",
+      "source": {
+        "type": "book",
+        "book": "I",
+        "page": 284
+      },
+      "name": {
+        "en": "Beast"
+      },
+      "tags": [
+        "threat-move"
+      ],
+      "links": [],
+      "blocks": [
+        {
+          "id": "text",
+          "type": "text",
+          "style": "paragraph",
+          "text": {
+            "en": "Beasts are monsters, animals, or NPCs driven by basic need and instinct."
+          }
+        },
+        {
+          "id": "show-up-where-its-not-wanted",
+          "type": "text",
+          "style": "bullet",
+          "text": {
+            "en": "Show up where it’s not wanted"
+          }
+        },
+        {
+          "id": "stalk-or-pursue-prey",
+          "type": "text",
+          "style": "bullet",
+          "text": {
+            "en": "Stalk or pursue prey"
+          }
+        },
+        {
+          "id": "protect-its-home-or-family",
+          "type": "text",
+          "style": "bullet",
+          "text": {
+            "en": "Protect its home or family"
+          }
+        },
+        {
+          "id": "make-a-show-of-strength-aggression",
+          "type": "text",
+          "style": "bullet",
+          "text": {
+            "en": "Make a show of strength, aggression"
+          }
+        },
+        {
+          "id": "build-or-expand-a-nest-den-lair",
+          "type": "text",
+          "style": "bullet",
+          "text": {
+            "en": "Build or expand a nest/den/lair"
+          }
+        },
+        {
+          "id": "modify-its-environment",
+          "type": "text",
+          "style": "bullet",
+          "text": {
+            "en": "Modify its environment"
+          }
+        },
+        {
+          "id": "flee-or-panic-or-rage",
+          "type": "text",
+          "style": "bullet",
+          "text": {
+            "en": "Flee or panic or rage"
+          }
+        },
+        {
+          "id": "consume-something-or-someone",
+          "type": "text",
+          "style": "bullet",
+          "text": {
+            "en": "Consume something (or someone)"
+          }
+        },
+        {
+          "id": "grow-or-diminish-in-size-or-numbers",
+          "type": "text",
+          "style": "bullet",
+          "text": {
+            "en": "Grow or diminish, in size or numbers"
+          }
+        }
+      ]
+    },
+    {
+      "id": "gm-move/threat/institution",
+      "kind": "move",
+      "source": {
+        "type": "book",
+        "book": "I",
+        "page": 285
+      },
+      "name": {
+        "en": "Institution"
+      },
+      "tags": [
+        "threat-move"
+      ],
+      "links": [],
+      "blocks": [
+        {
+          "id": "text",
+          "type": "text",
+          "style": "paragraph",
+          "text": {
+            "en": "Institutions are people, groups, or positions that have power within a community (or multiple communities)."
+          }
+        },
+        {
+          "id": "sway-public-opinion",
+          "type": "text",
+          "style": "bullet",
+          "text": {
+            "en": "Sway public opinion"
+          }
+        },
+        {
+          "id": "put-someone-in-their-place",
+          "type": "text",
+          "style": "bullet",
+          "text": {
+            "en": "Put someone in their place"
+          }
+        },
+        {
+          "id": "change-a-rule-law-or-custom",
+          "type": "text",
+          "style": "bullet",
+          "text": {
+            "en": "Change a rule, law, or custom"
+          }
+        },
+        {
+          "id": "acquire-leverage-resources-influence",
+          "type": "text",
+          "style": "bullet",
+          "text": {
+            "en": "Acquire leverage, resources, influence"
+          }
+        },
+        {
+          "id": "denounce-something-or-someone",
+          "type": "text",
+          "style": "bullet",
+          "text": {
+            "en": "Denounce something or someone"
+          }
+        },
+        {
+          "id": "support-a-course-of-action",
+          "type": "text",
+          "style": "bullet",
+          "text": {
+            "en": "Support a course of action"
+          }
+        },
+        {
+          "id": "recruit-new-members-or-minions",
+          "type": "text",
+          "style": "bullet",
+          "text": {
+            "en": "Recruit new members or minions"
+          }
+        },
+        {
+          "id": "squabble-amongst-themselves",
+          "type": "text",
+          "style": "bullet",
+          "text": {
+            "en": "Squabble amongst themselves"
+          }
+        },
+        {
+          "id": "change-leadership",
+          "type": "text",
+          "style": "bullet",
+          "text": {
+            "en": "Change leadership"
+          }
+        },
+        {
+          "id": "negotiate-a-deal-or-treaty",
+          "type": "text",
+          "style": "bullet",
+          "text": {
+            "en": "Negotiate a deal or treaty"
+          }
+        },
+        {
+          "id": "send-someone-else-to-do-their-dirty-work",
+          "type": "text",
+          "style": "bullet",
+          "text": {
+            "en": "Send someone else to do their dirty work"
+          }
+        }
+      ]
+    },
+    {
+      "id": "gm-move/threat/macguffin",
+      "kind": "move",
+      "source": {
+        "type": "book",
+        "book": "I",
+        "page": 285
+      },
+      "name": {
+        "en": "MacGuffin"
+      },
+      "tags": [
+        "threat-move"
+      ],
+      "links": [],
+      "blocks": [
+        {
+          "id": "text",
+          "type": "text",
+          "style": "paragraph",
+          "text": {
+            "en": "MacGuffins are things—objects, places, even secrets—that stir up conflict."
+          }
+        },
+        {
+          "id": "reveal-a-secret",
+          "type": "text",
+          "style": "bullet",
+          "text": {
+            "en": "Reveal a secret"
+          }
+        },
+        {
+          "id": "draw-attention-to-itself",
+          "type": "text",
+          "style": "bullet",
+          "text": {
+            "en": "Draw attention to itself",
+            "de": "Aufmerksamkeit auf sich ziehen"
+          }
+        },
+        {
+          "id": "point-to-something-else",
+          "type": "text",
+          "style": "bullet",
+          "text": {
+            "en": "Point to something else"
+          }
+        },
+        {
+          "id": "generate-envy-fear-discord",
+          "type": "text",
+          "style": "bullet",
+          "text": {
+            "en": "Generate envy/fear/discord"
+          }
+        },
+        {
+          "id": "weigh-heavily-become-a-burden",
+          "type": "text",
+          "style": "bullet",
+          "text": {
+            "en": "Weigh heavily, become a burden"
+          }
+        },
+        {
+          "id": "be-the-target-of-theft",
+          "type": "text",
+          "style": "bullet",
+          "text": {
+            "en": "Be the target of theft"
+          }
+        },
+        {
+          "id": "go-missing",
+          "type": "text",
+          "style": "bullet",
+          "text": {
+            "en": "Go missing"
+          }
+        },
+        {
+          "id": "perform-its-function-heedlessly",
+          "type": "text",
+          "style": "bullet",
+          "text": {
+            "en": "Perform its function, heedlessly"
+          }
+        },
+        {
+          "id": "fail-at-the-worst-possible-moment",
+          "type": "text",
+          "style": "bullet",
+          "text": {
+            "en": "Fail at the worst possible moment"
+          }
+        },
+        {
+          "id": "leave-its-mark-on-someone-or-thing",
+          "type": "text",
+          "style": "bullet",
+          "text": {
+            "en": "Leave its mark on someone or thing"
+          }
+        },
+        {
+          "id": "become-something-greater-or-lesser",
+          "type": "text",
+          "style": "bullet",
+          "text": {
+            "en": "Become something greater, or lesser"
+          }
+        }
+      ]
+    },
+    {
+      "id": "gm-move/threat/magical-entity",
+      "kind": "move",
+      "source": {
+        "type": "book",
+        "book": "I",
+        "page": 286
+      },
+      "name": {
+        "en": "Magical entity"
+      },
+      "tags": [
+        "threat-move"
+      ],
+      "links": [],
+      "blocks": [
+        {
+          "id": "text",
+          "type": "text",
+          "style": "paragraph",
+          "text": {
+            "en": "Magical entities include spirits, many Fae, the Things Below, even gods or their agents. They are beings that live and breathe magic and power, for whom mundane concerns like food and shelter are alien or superfluous."
+          }
+        },
+        {
+          "id": "spy-on-someone-unseen-from-afar",
+          "type": "text",
+          "style": "bullet",
+          "text": {
+            "en": "Spy on someone, unseen/from afar"
+          }
+        },
+        {
+          "id": "sense-powerful-longings-emotions",
+          "type": "text",
+          "style": "bullet",
+          "text": {
+            "en": "Sense powerful longings/emotions"
+          }
+        },
+        {
+          "id": "appear-in-glimpses-dreams-visions",
+          "type": "text",
+          "style": "bullet",
+          "text": {
+            "en": "Appear in glimpses, dreams, visions"
+          }
+        },
+        {
+          "id": "offer-service-secrets-power",
+          "type": "text",
+          "style": "bullet",
+          "text": {
+            "en": "Offer service, secrets, power"
+          }
+        },
+        {
+          "id": "demand-an-oath-or-sacrifice",
+          "type": "text",
+          "style": "bullet",
+          "text": {
+            "en": "Demand an oath or sacrifice"
+          }
+        },
+        {
+          "id": "lay-a-curse",
+          "type": "text",
+          "style": "bullet",
+          "text": {
+            "en": "Lay a curse"
+          }
+        },
+        {
+          "id": "twist-a-bargain-to-its-favor",
+          "type": "text",
+          "style": "bullet",
+          "text": {
+            "en": "Twist a bargain to its favor"
+          }
+        },
+        {
+          "id": "send-forth-minions-to-do-its-bidding",
+          "type": "text",
+          "style": "bullet",
+          "text": {
+            "en": "Send forth minions to do its bidding"
+          }
+        },
+        {
+          "id": "shape-its-environs-per-its-nature",
+          "type": "text",
+          "style": "bullet",
+          "text": {
+            "en": "Shape its environs, per its nature"
+          }
+        },
+        {
+          "id": "pursue-alien-goals",
+          "type": "text",
+          "style": "bullet",
+          "text": {
+            "en": "Pursue alien goals"
+          }
+        },
+        {
+          "id": "foster-rivalries-with-similar-powers",
+          "type": "text",
+          "style": "bullet",
+          "text": {
+            "en": "Foster rivalries with similar powers"
+          }
+        },
+        {
+          "id": "grow-or-diminish-in-strength",
+          "type": "text",
+          "style": "bullet",
+          "text": {
+            "en": "Grow or diminish in strength"
+          }
+        }
+      ]
+    },
+    {
+      "id": "gm-move/threat/rabble",
+      "kind": "move",
+      "source": {
+        "type": "book",
+        "book": "I",
+        "page": 286
+      },
+      "name": {
+        "en": "Rabble"
+      },
+      "tags": [
+        "threat-move"
+      ],
+      "links": [],
+      "blocks": [
+        {
+          "id": "text",
+          "type": "text",
+          "style": "paragraph",
+          "text": {
+            "en": "A rabble is a group, with or without a leader, united by emotion, blood, or circumstance rather than by any sort of common purpose or goal."
+          }
+        },
+        {
+          "id": "grow-or-gather-in-numbers",
+          "type": "text",
+          "style": "bullet",
+          "text": {
+            "en": "Grow or gather in numbers"
+          }
+        },
+        {
+          "id": "claim-territory-or-resources",
+          "type": "text",
+          "style": "bullet",
+          "text": {
+            "en": "Claim territory or resources"
+          }
+        },
+        {
+          "id": "fall-under-a-new-leaders-sway",
+          "type": "text",
+          "style": "bullet",
+          "text": {
+            "en": "Fall under a (new) leader’s sway"
+          }
+        },
+        {
+          "id": "undergo-internal-turmoil",
+          "type": "text",
+          "style": "bullet",
+          "text": {
+            "en": "Undergo internal turmoil"
+          }
+        },
+        {
+          "id": "make-a-show-of-strength-numbers",
+          "type": "text",
+          "style": "bullet",
+          "text": {
+            "en": "Make a show of strength/numbers"
+          }
+        },
+        {
+          "id": "declare-an-enemy-or-an-alliance",
+          "type": "text",
+          "style": "bullet",
+          "text": {
+            "en": "Declare an enemy or an alliance"
+          }
+        },
+        {
+          "id": "turn-on-one-of-their-own",
+          "type": "text",
+          "style": "bullet",
+          "text": {
+            "en": "Turn on one of their own"
+          }
+        },
+        {
+          "id": "overwhelm-a-position-or-a-weaker-group",
+          "type": "text",
+          "style": "bullet",
+          "text": {
+            "en": "Overwhelm a position or a weaker group"
+          }
+        },
+        {
+          "id": "despoil-loot-pillage-burn",
+          "type": "text",
+          "style": "bullet",
+          "text": {
+            "en": "Despoil, loot, pillage, burn"
+          }
+        },
+        {
+          "id": "refuse-to-be-controlled-contained",
+          "type": "text",
+          "style": "bullet",
+          "text": {
+            "en": "Refuse to be controlled/contained"
+          }
+        },
+        {
+          "id": "disperse-scatter-flee",
+          "type": "text",
+          "style": "bullet",
+          "text": {
+            "en": "Disperse, scatter, flee"
+          }
+        }
+      ]
+    },
+    {
+      "id": "gm-move/threat/villain",
+      "kind": "move",
+      "source": {
+        "type": "book",
+        "book": "I",
+        "page": 287
+      },
+      "name": {
+        "en": "Villain"
+      },
+      "tags": [
+        "threat-move"
+      ],
+      "links": [],
+      "blocks": [
+        {
+          "id": "text",
+          "type": "text",
+          "style": "paragraph",
+          "text": {
+            "en": "Villains are just the worst. They are individuals with the ruthlessness, drive, and power to make life awful for any number of other people."
+          }
+        },
+        {
+          "id": "grasp-power-recklessly",
+          "type": "text",
+          "style": "bullet",
+          "text": {
+            "en": "Grasp power, recklessly"
+          }
+        },
+        {
+          "id": "gain-followers-or-allies",
+          "type": "text",
+          "style": "bullet",
+          "text": {
+            "en": "Gain followers or allies"
+          }
+        },
+        {
+          "id": "find-someones-weakness",
+          "type": "text",
+          "style": "bullet",
+          "text": {
+            "en": "Find someone’s weakness"
+          }
+        },
+        {
+          "id": "make-an-offer-with-strings-attached",
+          "type": "text",
+          "style": "bullet",
+          "text": {
+            "en": "Make an offer, with strings attached"
+          }
+        },
+        {
+          "id": "demand-concessions-obedience-or-respect",
+          "type": "text",
+          "style": "bullet",
+          "text": {
+            "en": "Demand concessions, obedience, or respect"
+          }
+        },
+        {
+          "id": "make-threats-veiled-or-not",
+          "type": "text",
+          "style": "bullet",
+          "text": {
+            "en": "Make threats, veiled or not"
+          }
+        },
+        {
+          "id": "outmaneuver-their-enemies",
+          "type": "text",
+          "style": "bullet",
+          "text": {
+            "en": "Outmaneuver their enemies"
+          }
+        },
+        {
+          "id": "attack-cautiously-holding-reserves",
+          "type": "text",
+          "style": "bullet",
+          "text": {
+            "en": "Attack cautiously, holding reserves"
+          }
+        },
+        {
+          "id": "attack-ruthlessly-with-little-warning",
+          "type": "text",
+          "style": "bullet",
+          "text": {
+            "en": "Attack ruthlessly, with little warning"
+          }
+        },
+        {
+          "id": "reveal-preparations-made-in-advance",
+          "type": "text",
+          "style": "bullet",
+          "text": {
+            "en": "Reveal preparations made in advance"
+          }
+        },
+        {
+          "id": "sacrifice-another-to-advance-a-goal",
+          "type": "text",
+          "style": "bullet",
+          "text": {
+            "en": "Sacrifice another to advance a goal"
+          }
+        },
+        {
+          "id": "betray-an-ally-or-a-trust",
+          "type": "text",
+          "style": "bullet",
+          "text": {
+            "en": "Betray an ally or a trust"
+          }
+        },
+        {
+          "id": "take-a-prisoner",
+          "type": "text",
+          "style": "bullet",
+          "text": {
+            "en": "Take a prisoner"
+          }
+        },
+        {
+          "id": "do-the-unthinkable",
+          "type": "text",
+          "style": "bullet",
+          "text": {
+            "en": "Do the unthinkable"
+          }
+        }
+      ]
+    },
+    {
+      "id": "gm-move/threat/wildcard",
+      "kind": "move",
+      "source": {
+        "type": "book",
+        "book": "I",
+        "page": 287
+      },
+      "name": {
+        "en": "Wildcard"
+      },
+      "tags": [
+        "threat-move"
+      ],
+      "links": [],
+      "blocks": [
+        {
+          "id": "text",
+          "type": "text",
+          "style": "paragraph",
+          "text": {
+            "en": "Wildcards are individuals who cause trouble because they’re a mystery. Or because the PCs care about them but can’t trust them. Or because they’re opposed to the PCs, but aren’t necessarily bad people."
+          }
+        },
+        {
+          "id": "aggressively-pursue-their-instinct",
+          "type": "text",
+          "style": "bullet",
+          "text": {
+            "en": "Aggressively pursue their instinct"
+          }
+        },
+        {
+          "id": "show-their-worth-or-lack-thereof",
+          "type": "text",
+          "style": "bullet",
+          "text": {
+            "en": "Show their worth, or lack thereof"
+          }
+        },
+        {
+          "id": "display-the-contents-of-their-heart",
+          "type": "text",
+          "style": "bullet",
+          "text": {
+            "en": "Display the contents of their heart"
+          }
+        },
+        {
+          "id": "provide-advice-aid-wanted-or-not",
+          "type": "text",
+          "style": "bullet",
+          "text": {
+            "en": "Provide advice/aid, wanted or not"
+          }
+        },
+        {
+          "id": "reveal-a-secret-or-keep-one-closely",
+          "type": "text",
+          "style": "bullet",
+          "text": {
+            "en": "Reveal a secret, or keep one closely"
+          }
+        },
+        {
+          "id": "draw-attention-to-themselves-others",
+          "type": "text",
+          "style": "bullet",
+          "text": {
+            "en": "Draw attention to themselves/others"
+          }
+        },
+        {
+          "id": "appear-unannounced",
+          "type": "text",
+          "style": "bullet",
+          "text": {
+            "en": "Appear unannounced"
+          }
+        },
+        {
+          "id": "act-strangely-for-them",
+          "type": "text",
+          "style": "bullet",
+          "text": {
+            "en": "Act strangely (for them)"
+          }
+        },
+        {
+          "id": "bear-witness",
+          "type": "text",
+          "style": "bullet",
+          "text": {
+            "en": "Bear witness"
+          }
+        },
+        {
+          "id": "tell-stories-true-or-not",
+          "type": "text",
+          "style": "bullet",
+          "text": {
+            "en": "Tell stories (true or not)"
+          }
+        },
+        {
+          "id": "make-keep-break-demand-a-promise",
+          "type": "text",
+          "style": "bullet",
+          "text": {
+            "en": "Make/keep/break/demand a promise"
+          }
+        },
+        {
+          "id": "force-an-issue-or-a-confrontation",
+          "type": "text",
+          "style": "bullet",
+          "text": {
+            "en": "Force an issue or a confrontation"
+          }
+        },
+        {
+          "id": "stand-resolute-and-refuse-to-budge",
+          "type": "text",
+          "style": "bullet",
+          "text": {
+            "en": "Stand resolute and refuse to budge"
+          }
+        }
+      ]
     }
   ]
 }

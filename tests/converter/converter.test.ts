@@ -620,6 +620,18 @@ describe('GM content and monsters (step 1.2d)', () => {
   }
   const texts = (e: Entry) => e.blocks.filter((b) => b.type === 'text').map((b) => (b.type === 'text' ? b.text.en : ''))
 
+  it('has the other GM move lists: exploration, homefront and the threat types (Book I pp. 284–287, 317, 502)', () => {
+    expect(gm.filter((e) => e.tags.includes('exploration-gm-move')).map((e) => e.name.en)).toEqual([
+      'Provide a choice of paths', 'Hint at more than meets the eye', 'Offer riches at a price', 'Present a discovery',
+      'Point to a looming danger', 'Introduce a danger, person, or faction', 'Bar the way',
+    ])
+    expect(gm.filter((e) => e.tags.includes('homefront-gm-move'))).toHaveLength(10)
+    const threats = gm.filter((e) => e.tags.includes('threat-move'))
+    expect(threats.map((e) => e.name.en)).toEqual(['Affliction', 'Beast', 'Institution', 'MacGuffin', 'Magical entity', 'Rabble', 'Villain', 'Wildcard'])
+    // Each threat move is its own part: the first text, then one bullet per move.
+    expect(entry(gm, 'gm-move/threat/beast').blocks.filter((b) => b.type === 'text' && b.style === 'bullet')).toHaveLength(9)
+  })
+
   it('has the agenda, the 13 basic GM moves and the 13 principles, each with only the start of its explanation', () => {
     expect(entry(gm, 'principle/agenda').blocks.filter((b) => b.id.startsWith('goal-'))).toHaveLength(3)
     expect(gm.filter((e) => e.tags.includes('gm-move'))).toHaveLength(13)

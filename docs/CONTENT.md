@@ -34,7 +34,10 @@
 
 ## 5. GM content and monsters (decided 2026-12-06, step 1.2d)
 - **GM agenda, basic GM moves and principles** (Book I, *Running the Game*): only the **basic version**, for a general idea of what each is about. The agenda is one entry (its 3 goals). Each of the 13 basic GM moves and each of the 13 principles is its own entry with only the **first paragraph** of its explanation; the longer explanations and the example quotes are left out.
-- **The other GM move lists** (exploration, threat, homefront and danger moves) come **later**, not in step 1.2d.
+- **The other GM move lists** (added 2026-12-06, after the user said "can be done now"), in the same basic form:
+  - **Exploration moves** (Book I p. 317, 7) and **homefront moves** (p. 502, 10): each its own entry with the start of its explanation, like the basic GM moves.
+  - **Threat moves** (pp. 284–287): one entry per threat type (affliction, beast, institution, MacGuffin, magical entity, rabble, villain, wildcard) with its first sentences and its list of moves, each move its own part. The source has no text for this chapter, so it is typed from the book (`tools/converter/threatMoves.ts`); the example threats are left out.
+  - **Danger moves** (Book II, a danger's own moves, pp. 386, 401) come with the Book II dangers; the monsters already have theirs.
 - **Monsters** (Book II): **each monster is its own entry**, with everything printed: tags, HP and armor, damage, special qualities, instinct, its moves, the description and the lore ("Something interesting / useful").
   - Tagged with its **region or chapter** (e.g. "The Great Wood", "Fae"), so search can filter by it.
   - Tagged with its **type**, one of the book's 13 (Book I p. 392): human individual, human group, natural/beast, spirit, construct, spirit/construct, Fae, undead, corrupted/Fomoraij, Maker, emanation, Thing Below, unknown origin. The book shows it as an icon; the icons themselves are not used. The source's icon file names don't match the book's types, so each was checked against the printed icons (`tools/converter/monsters.ts`).
