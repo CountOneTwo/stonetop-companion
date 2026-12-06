@@ -15,7 +15,8 @@
         "page": 152
       },
       "name": {
-        "en": "Thrall"
+        "en": "Thrall",
+        "de": "Höriger"
       },
       "tags": [
         "insert"
@@ -26,7 +27,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "When you <b><i>die but call on one of the Things Below by name and beseech them to intercede</i></b>, they do. Death is averted, but you gain this insert and 1 Mark (see reverse)."
+            "en": "When you <b><i>die but call on one of the Things Below by name and beseech them to intercede</i></b>, they do. Death is averted, but you gain this insert and 1 Mark (see reverse).",
+            "de": "Wenn du <b><i>stirbst, aber eines der Dinge in der Tiefe beim Namen rufst und es anflehst einzugreifen</i></b>, dann tut es das. Der Tod ist abgewendet, doch du erhältst dieses Beiblatt und 1 Mal (siehe Rückseite)."
           }
         },
         {
@@ -34,7 +36,8 @@
           "type": "text",
           "style": "heading",
           "text": {
-            "en": "Your master"
+            "en": "Your master",
+            "de": "Dein Meister"
           }
         },
         {
@@ -42,14 +45,16 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "The Thing Below that you called upon? The one that plucked your soul from the Last Door and hides you from the Pale Hunter? It owns you now."
+            "en": "The Thing Below that you called upon? The one that plucked your soul from the Last Door and hides you from the Pale Hunter? It owns you now.",
+            "de": "Das Ding in der Tiefe, das du angerufen hast? Das deine Seele von der Letzten Tür weggerissen hat und dich vor dem Bleichen Jäger verbirgt? Es besitzt dich jetzt."
           }
         },
         {
           "id": "name-your-master-here-along-with-any-titles-that-you-know",
           "type": "fill-in",
           "label": {
-            "en": "Name your master here, along with any titles that you know:"
+            "en": "Name your master here, along with any titles that you know:",
+            "de": "Trage hier deinen Meister ein, samt aller Titel, die du kennst:"
           }
         },
         {
@@ -57,7 +62,8 @@
           "type": "text",
           "style": "heading",
           "text": {
-            "en": "Impulse"
+            "en": "Impulse",
+            "de": "Drang"
           }
         },
         {
@@ -65,63 +71,73 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "Ask the GM to choose 1, to represent your master's nature and will:"
+            "en": "Ask the GM to choose 1, to represent your master's nature and will:",
+            "de": "Bitte die SL, 1 zu wählen, um Wesen und Willen deines Meisters darzustellen:"
           }
         },
         {
           "id": "impulse",
           "type": "choice",
           "label": {
-            "en": "Impulse"
+            "en": "Impulse",
+            "de": "Drang"
           },
           "pick": 1,
           "options": [
             {
               "id": "stoke-conflict-confusion-distrust",
               "label": {
-                "en": "Stoke conflict, confusion, distrust"
+                "en": "Stoke conflict, confusion, distrust",
+                "de": "Streit, Verwirrung, Misstrauen schüren"
               }
             },
             {
               "id": "erode-hope-faith-honor-self-image",
               "label": {
-                "en": "Erode hope/faith/honor/self-image"
+                "en": "Erode hope/faith/honor/self-image",
+                "de": "Hoffnung/Glauben/Ehre/Selbstbild zersetzen"
               }
             },
             {
               "id": "hide-bury-smother-things-or-ideas",
               "label": {
-                "en": "Hide/bury/smother things or ideas"
+                "en": "Hide/bury/smother things or ideas",
+                "de": "Dinge oder Ideen verbergen/begraben/ersticken"
               }
             },
             {
               "id": "deprive-others-of-what-they-need",
               "label": {
-                "en": "Deprive others of what they need"
+                "en": "Deprive others of what they need",
+                "de": "Anderen vorenthalten, was sie brauchen"
               }
             },
             {
               "id": "inflict-harm-cruelly-and-unnecessarily",
               "label": {
-                "en": "Inflict harm, cruelly and unnecessarily"
+                "en": "Inflict harm, cruelly and unnecessarily",
+                "de": "Leid zufügen, grausam und ohne Not"
               }
             },
             {
               "id": "desecrate-mutilate-ruin-things-of-value",
               "label": {
-                "en": "Desecrate/mutilate/ruin things of value"
+                "en": "Desecrate/mutilate/ruin things of value",
+                "de": "Wertvolles entweihen/verstümmeln/verderben"
               }
             },
             {
               "id": "shock-terrify-horrify-others",
               "label": {
-                "en": "Shock/terrify/horrify others"
+                "en": "Shock/terrify/horrify others",
+                "de": "Andere erschüttern/ängstigen/entsetzen"
               }
             },
             {
               "id": "write-in",
               "label": {
-                "en": "___"
+                "en": "___",
+                "de": "___"
               },
               "blank": true
             }
@@ -132,7 +148,8 @@
           "type": "text",
           "style": "heading",
           "text": {
-            "en": "Instinct"
+            "en": "Instinct",
+            "de": "Instinkt"
           }
         },
         {
@@ -140,21 +157,24 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "Lose the Instinct from your playbook, and replace it with one of these (your choice):"
+            "en": "Lose the Instinct from your playbook, and replace it with one of these (your choice):",
+            "de": "Verliere den Instinkt aus deinem Spielbuch und ersetze ihn durch einen dieser (deine Wahl):"
           }
         },
         {
           "id": "instinct",
           "type": "choice",
           "label": {
-            "en": "Instinct"
+            "en": "Instinct",
+            "de": "Instinkt"
           },
           "pick": 1,
           "options": [
             {
               "id": "fascination",
               "label": {
-                "en": "Fascination"
+                "en": "Fascination",
+                "de": "Faszination"
               },
               "details": [
                 {
@@ -162,7 +182,8 @@
                   "type": "text",
                   "style": "paragraph",
                   "text": {
-                    "en": "To explore your powers, your master, your new existence."
+                    "en": "To explore your powers, your master, your new existence.",
+                    "de": "Deine Kräfte, deinen Meister, dein neues Dasein zu erkunden."
                   }
                 }
               ]
@@ -170,7 +191,8 @@
             {
               "id": "resistance",
               "label": {
-                "en": "Resistance"
+                "en": "Resistance",
+                "de": "Widerstand"
               },
               "details": [
                 {
@@ -178,7 +200,8 @@
                   "type": "text",
                   "style": "paragraph",
                   "text": {
-                    "en": "To struggle against your master and cling to your humanity."
+                    "en": "To struggle against your master and cling to your humanity.",
+                    "de": "Gegen deinen Meister anzukämpfen und dich an deine Menschlichkeit zu klammern."
                   }
                 }
               ]
@@ -186,7 +209,8 @@
             {
               "id": "shame",
               "label": {
-                "en": "Shame"
+                "en": "Shame",
+                "de": "Scham"
               },
               "details": [
                 {
@@ -194,7 +218,8 @@
                   "type": "text",
                   "style": "paragraph",
                   "text": {
-                    "en": "To hide and deny your true nature."
+                    "en": "To hide and deny your true nature.",
+                    "de": "Dein wahres Wesen zu verbergen und zu leugnen."
                   }
                 }
               ]
@@ -206,7 +231,8 @@
           "type": "text",
           "style": "heading",
           "text": {
-            "en": "Moves"
+            "en": "Moves",
+            "de": "Spielzüge"
           }
         },
         {
@@ -214,14 +240,16 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "You gain all of the following:"
+            "en": "You gain all of the following:",
+            "de": "Du erhältst alle folgenden:"
           }
         },
         {
           "id": "moves",
           "type": "entry-list",
           "label": {
-            "en": "Moves"
+            "en": "Moves",
+            "de": "Spielzüge"
           },
           "entryIds": [
             "move/thrall/favor",
@@ -265,7 +293,8 @@
         "page": 152
       },
       "name": {
-        "en": "Favor"
+        "en": "Favor",
+        "de": "Gunst"
       },
       "tags": [
         "insert-move",
@@ -276,7 +305,8 @@
           "id": "taken",
           "type": "checkbox",
           "label": {
-            "en": "Favor"
+            "en": "Favor",
+            "de": "Gunst"
           },
           "startsChecked": true
         },
@@ -285,7 +315,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "Your Favor starts at 0 and can go no higher than 3. When you <b><i>have 3 Favor and would gain another</i></b>, reduce your Favor to 0 and choose 1:"
+            "en": "Your Favor starts at 0 and can go no higher than 3. When you <b><i>have 3 Favor and would gain another</i></b>, reduce your Favor to 0 and choose 1:",
+            "de": "Deine Gunst beginnt bei 0 und kann nicht über 3 steigen. Wenn du <b><i>3 Gunst hast und eine weitere erhalten würdest</i></b>, senke deine Gunst auf 0 und wähle 1:"
           }
         },
         {
@@ -293,7 +324,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "Ask a question of your master and gain advantage on your next roll to act on the answer."
+            "en": "Ask a question of your master and gain advantage on your next roll to act on the answer.",
+            "de": "Stelle deinem Meister eine Frage und erhalte Vorteil auf deinen nächsten Wurf, um nach der Antwort zu handeln."
           }
         },
         {
@@ -301,14 +333,16 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "Gain a new Mark of your choice. Then ask the GM to choose a Mark that you don't have, and cross it off—you can never gain it."
+            "en": "Gain a new Mark of your choice. Then ask the GM to choose a Mark that you don't have, and cross it off—you can never gain it.",
+            "de": "Erhalte ein neues Mal deiner Wahl. Bitte dann die SL, ein Mal zu wählen, das du nicht hast, und streiche es durch – du kannst es nie erhalten."
           }
         },
         {
           "id": "marks",
           "type": "track",
           "label": {
-            "en": "Favor"
+            "en": "Favor",
+            "de": "Gunst"
           },
           "style": "boxes",
           "maximum": 3
@@ -327,7 +361,8 @@
         "page": 152
       },
       "name": {
-        "en": "Urges"
+        "en": "Urges",
+        "de": "Triebe"
       },
       "tags": [
         "insert-move",
@@ -338,7 +373,8 @@
           "id": "taken",
           "type": "checkbox",
           "label": {
-            "en": "Urges"
+            "en": "Urges",
+            "de": "Triebe"
           },
           "startsChecked": true
         },
@@ -346,7 +382,8 @@
           "id": "trigger",
           "type": "trigger",
           "text": {
-            "en": "When <b><i>the GM compels you to act on your impulse</i></b>"
+            "en": "When <b><i>the GM compels you to act on your impulse</i></b>",
+            "de": "Wenn <b><i>die SL dich zwingt, deinem Drang zu folgen</i></b>"
           }
         },
         {
@@ -354,7 +391,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "When <b><i>the GM compels you to act on your impulse</i></b>, gain 1 Favor if you act as bidden. If you resist, roll +WIS: <b>on a 10+</b>, your actions are your own; <b>on a 7-9</b>, choose 1:"
+            "en": "When <b><i>the GM compels you to act on your impulse</i></b>, gain 1 Favor if you act as bidden. If you resist, roll +WIS: <b>on a 10+</b>, your actions are your own; <b>on a 7-9</b>, choose 1:",
+            "de": "Wenn <b><i>die SL dich zwingt, deinem Drang zu folgen</i></b>, erhalte 1 Gunst, wenn du wie geheißen handelst. Widerstehst du, würfle +WIS: <b>bei 10+</b> gehören deine Handlungen dir; <b>bei 7-9</b> wähle 1:"
           }
         },
         {
@@ -362,7 +400,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "Struggle for control until something/one snaps you out of it"
+            "en": "Struggle for control until something/one snaps you out of it",
+            "de": "Ringe um die Kontrolle, bis dich etwas/jemand herausreißt"
           }
         },
         {
@@ -370,7 +409,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "Start acting as compelled, putting yourself or an ally in a spot before you regain control"
+            "en": "Start acting as compelled, putting yourself or an ally in a spot before you regain control",
+            "de": "Beginne, wie gezwungen zu handeln, und bringe dich oder einen Verbündeten in die Klemme, bevor du die Kontrolle zurückgewinnst"
           }
         },
         {
@@ -378,7 +418,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "Harm yourself (d6 damage, ignores armor) to regain control"
+            "en": "Harm yourself (d6 damage, ignores armor) to regain control",
+            "de": "Füge dir selbst Schaden zu (d6 Schaden, ignoriert Rüstung), um die Kontrolle zurückzugewinnen"
           }
         },
         {
@@ -386,7 +427,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "<b>On a 6-</b>, you come to your senses later, having done gods-know-what."
+            "en": "<b>On a 6-</b>, you come to your senses later, having done gods-know-what.",
+            "de": "<b>Bei 6-</b> kommst du später wieder zu dir, nachdem du die Götter wissen was getan hast."
           }
         },
         {
@@ -394,7 +436,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "When you <b><i>act on your impulse without being compelled to do so</i></b>, and your actions cause you or your allies trouble, gain 1 Favor."
+            "en": "When you <b><i>act on your impulse without being compelled to do so</i></b>, and your actions cause you or your allies trouble, gain 1 Favor.",
+            "de": "Wenn du <b><i>deinem Drang folgst, ohne dazu gezwungen zu werden</i></b>, und deine Handlungen dir oder deinen Verbündeten Ärger bereiten, erhalte 1 Gunst."
           }
         },
         {
@@ -408,13 +451,16 @@
           "id": "results",
           "type": "results",
           "strongHit": {
-            "en": "Your actions are your own"
+            "en": "Your actions are your own",
+            "de": "Gehören deine Handlungen dir"
           },
           "weakHit": {
-            "en": "Choose 1:\n• Struggle for control until something/one snaps you out of it\n• Start acting as compelled, putting yourself or an ally in a spot before you regain control\n• Harm yourself (d6 damage, ignores armor) to regain control"
+            "en": "Choose 1:\n• Struggle for control until something/one snaps you out of it\n• Start acting as compelled, putting yourself or an ally in a spot before you regain control\n• Harm yourself (d6 damage, ignores armor) to regain control",
+            "de": "Wähle 1:\n• Ringe um die Kontrolle, bis dich etwas/jemand herausreißt\n• Beginne, wie gezwungen zu handeln, und bringe dich oder einen Verbündeten in die Klemme, bevor du die Kontrolle zurückgewinnst\n• Füge dir selbst Schaden zu (d6 Schaden, ignoriert Rüstung), um die Kontrolle zurückzugewinnen"
           },
           "miss": {
-            "en": "You come to your senses later, having done gods-know-what."
+            "en": "You come to your senses later, having done gods-know-what.",
+            "de": "Kommst du später wieder zu dir, nachdem du die Götter wissen was getan hast."
           }
         }
       ],
@@ -431,7 +477,8 @@
         "page": 152
       },
       "name": {
-        "en": "Dark Succor"
+        "en": "Dark Succor",
+        "de": "Finsterer Beistand"
       },
       "tags": [
         "insert-move",
@@ -442,7 +489,8 @@
           "id": "taken",
           "type": "checkbox",
           "label": {
-            "en": "Dark Succor"
+            "en": "Dark Succor",
+            "de": "Finsterer Beistand"
           },
           "startsChecked": true
         },
@@ -450,7 +498,8 @@
           "id": "trigger",
           "type": "trigger",
           "text": {
-            "en": "When you <b><i>are dying or killed outright,</i></b>"
+            "en": "When you <b><i>are dying or killed outright,</i></b>",
+            "de": "Wenn du <b><i>im Sterben liegst oder auf der Stelle getötet wirst,</i></b>"
           }
         },
         {
@@ -458,7 +507,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "When you <b><i>are dying or killed outright,</i></b> your master intercedes on your behalf. You will recover, here and now or at a time and place of the GM's choosing. Then, roll +Favor: <b>on a 10+</b>, choose 1; <b>on a 7-9</b>, choose 2; <b>on a 6-</b>, all 3 apply."
+            "en": "When you <b><i>are dying or killed outright,</i></b> your master intercedes on your behalf. You will recover, here and now or at a time and place of the GM's choosing. Then, roll +Favor: <b>on a 10+</b>, choose 1; <b>on a 7-9</b>, choose 2; <b>on a 6-</b>, all 3 apply.",
+            "de": "Wenn du <b><i>im Sterben liegst oder auf der Stelle getötet wirst,</i></b> tritt dein Meister für dich ein. Du wirst dich erholen, hier und jetzt oder zu einer Zeit und an einem Ort nach Wahl der SL. Würfle dann +Gunst: <b>bei 10+</b> wähle 1; <b>bei 7-9</b> wähle 2; <b>bei 6-</b> gilt alles 3."
           }
         },
         {
@@ -466,7 +516,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "Gain a new Mark of the GM's choice"
+            "en": "Gain a new Mark of the GM's choice",
+            "de": "Erhalte ein neues Mal nach Wahl der SL"
           }
         },
         {
@@ -474,7 +525,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "Cross off a Mark that you don't have—you can never gain it"
+            "en": "Cross off a Mark that you don't have—you can never gain it",
+            "de": "Streiche ein Mal durch, das du nicht hast – du kannst es nie erhalten"
           }
         },
         {
@@ -482,7 +534,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "Your master gives you a task; until you complete it, your Favor stays at 0."
+            "en": "Your master gives you a task; until you complete it, your Favor stays at 0.",
+            "de": "Dein Meister gibt dir eine Aufgabe; bis du sie erfüllst, bleibt deine Gunst bei 0."
           }
         },
         {
@@ -490,7 +543,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "Regardless, reset your Favor to 0."
+            "en": "Regardless, reset your Favor to 0.",
+            "de": "In jedem Fall setze deine Gunst auf 0 zurück."
           }
         }
       ],
@@ -507,7 +561,8 @@
         "page": 152
       },
       "name": {
-        "en": "Unholy Vessel"
+        "en": "Unholy Vessel",
+        "de": "Unheiliges Gefäss"
       },
       "tags": [
         "insert-move",
@@ -518,7 +573,8 @@
           "id": "taken",
           "type": "checkbox",
           "label": {
-            "en": "Unholy Vessel"
+            "en": "Unholy Vessel",
+            "de": "Unheiliges Gefäss"
           },
           "startsChecked": true
         },
@@ -526,7 +582,8 @@
           "id": "trigger",
           "type": "trigger",
           "text": {
-            "en": "When you <b><i>would gain a Mark but there are none left to gain</i></b>"
+            "en": "When you <b><i>would gain a Mark but there are none left to gain</i></b>",
+            "de": "Wenn du <b><i>ein Mal erhalten würdest, aber keines mehr übrig ist</i></b>"
           }
         },
         {
@@ -534,7 +591,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "When you <b><i>would gain a Mark but there are none left to gain</i></b>, your humanity is utterly lost. You become a threat in the GM's control. Make a new character."
+            "en": "When you <b><i>would gain a Mark but there are none left to gain</i></b>, your humanity is utterly lost. You become a threat in the GM's control. Make a new character.",
+            "de": "Wenn du <b><i>ein Mal erhalten würdest, aber keines mehr übrig ist</i></b>, ist deine Menschlichkeit völlig verloren. Du wirst zu einer Bedrohung unter der Kontrolle der SL. Erschaffe einen neuen Charakter."
           }
         },
         {
@@ -542,7 +600,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "When you first gain this insert, the GM will choose 1 Mark for you, based on your master's nature. Gain more when a move tells you."
+            "en": "When you first gain this insert, the GM will choose 1 Mark for you, based on your master's nature. Gain more when a move tells you.",
+            "de": "Wenn du dieses Beiblatt zum ersten Mal erhältst, wählt die SL 1 Mal für dich, passend zum Wesen deines Meisters. Weitere erhältst du, wenn ein Spielzug es dir sagt."
           }
         }
       ],
@@ -559,7 +618,8 @@
         "page": 153
       },
       "name": {
-        "en": "A Festering Rot"
+        "en": "A Festering Rot",
+        "de": "Schwärende Fäulnis"
       },
       "tags": [
         "insert-move",
@@ -570,7 +630,8 @@
           "id": "taken",
           "type": "checkbox",
           "label": {
-            "en": "A Festering Rot"
+            "en": "A Festering Rot",
+            "de": "Schwärende Fäulnis"
           }
         },
         {
@@ -578,7 +639,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "You are unharmed by poison, disease, caustic substances, and vermin bites. Things in your presence rot, crack, corrode, and spoil."
+            "en": "You are unharmed by poison, disease, caustic substances, and vermin bites. Things in your presence rot, crack, corrode, and spoil.",
+            "de": "Gift, Krankheit, ätzende Stoffe und Ungezieferbisse schaden dir nicht. Dinge in deiner Gegenwart faulen, reißen, korrodieren und verderben."
           }
         },
         {
@@ -586,7 +648,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "When you <b><i>roll doubles</i></b>, something on your person is ruined. The GM will tell you what, and how."
+            "en": "When you <b><i>roll doubles</i></b>, something on your person is ruined. The GM will tell you what, and how.",
+            "de": "Wenn du <b><i>einen Pasch würfelst</i></b>, wird etwas, das du bei dir trägst, ruiniert. Die SL sagt dir, was und wie."
           }
         }
       ],
@@ -603,7 +666,8 @@
         "page": 153
       },
       "name": {
-        "en": "Child of the Deeps"
+        "en": "Child of the Deeps",
+        "de": "Kind der Tiefen"
       },
       "tags": [
         "insert-move",
@@ -614,7 +678,8 @@
           "id": "taken",
           "type": "checkbox",
           "label": {
-            "en": "Child of the Deeps"
+            "en": "Child of the Deeps",
+            "de": "Kind der Tiefen"
           }
         },
         {
@@ -622,7 +687,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "Reduce your max HP by 2."
+            "en": "Reduce your max HP by 2.",
+            "de": "Senke deine max. HP um 2."
           }
         },
         {
@@ -630,7 +696,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "You can breathe water and suffer no harm from cold or pressure. Your skin becomes squamous. When you <b><i>go a day without bathing</i></b>, mark a debility."
+            "en": "You can breathe water and suffer no harm from cold or pressure. Your skin becomes squamous. When you <b><i>go a day without bathing</i></b>, mark a debility.",
+            "de": "Du kannst Wasser atmen und nimmst durch Kälte oder Druck keinen Schaden. Deine Haut wird schuppig. Wenn du <b><i>einen Tag lang nicht badest</i></b>, kreuze eine Schwächung an."
           }
         },
         {
@@ -638,7 +705,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "While near a body of water, you can spend 1 Favor to call forth a slimy tentacle to do your bidding."
+            "en": "While near a body of water, you can spend 1 Favor to call forth a slimy tentacle to do your bidding.",
+            "de": "In der Nähe eines Gewässers kannst du 1 Gunst ausgeben, um einen schleimigen Tentakel herbeizurufen, der dir zu Willen ist."
           }
         },
         {
@@ -646,7 +714,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "Treat it as a follower: <i>stealthy</i>, <i>relentless</i>; HP 6;"
+            "en": "Treat it as a follower: <i>stealthy</i>, <i>relentless</i>; HP 6;",
+            "de": "Behandle ihn als Gefolgsmann: <i>verstohlen</i>, <i>unerbittlich</i>; HP 6;"
           }
         },
         {
@@ -654,7 +723,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "Damage d10 (<i>reach</i>, <i>forceful</i>, <i>grabby</i>); <b>Instinct</b> to squeeze the life from things; Cost: lives drowned."
+            "en": "Damage d10 (<i>reach</i>, <i>forceful</i>, <i>grabby</i>); <b>Instinct</b> to squeeze the life from things; Cost: lives drowned.",
+            "de": "Schaden d10 (<i>Reichweite</i>, <i>wuchtig</i>, <i>packend</i>); <b>Instinkt</b>: Dingen das Leben herauszupressen; Preis: ertränkte Leben."
           }
         }
       ],
@@ -671,7 +741,8 @@
         "page": 153
       },
       "name": {
-        "en": "Death Mask"
+        "en": "Death Mask",
+        "de": "Totenmaske"
       },
       "tags": [
         "insert-move",
@@ -682,7 +753,8 @@
           "id": "taken",
           "type": "checkbox",
           "label": {
-            "en": "Death Mask"
+            "en": "Death Mask",
+            "de": "Totenmaske"
           }
         },
         {
@@ -690,7 +762,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "You find or craft a horrid mask. When you <b><i>do not wear your mask</i></b>, you have disadvantage on all rolls."
+            "en": "You find or craft a horrid mask. When you <b><i>do not wear your mask</i></b>, you have disadvantage on all rolls.",
+            "de": "Du findest oder fertigst eine grässliche Maske. Wenn du <b><i>deine Maske nicht trägst</i></b>, hast du Nachteil auf alle Würfe."
           }
         },
         {
@@ -698,7 +771,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "When you <b><i>wear your mask</i></b>, undead treat as one of their own."
+            "en": "When you <b><i>wear your mask</i></b>, undead treat as one of their own.",
+            "de": "Wenn du <b><i>deine Maske trägst</i></b>, behandeln Untote dich wie ihresgleichen."
           }
         },
         {
@@ -706,7 +780,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "When you <b><i>wear your mask</i></b>, you can spend 1 Favor to fill any living thing that sees you with dread."
+            "en": "When you <b><i>wear your mask</i></b>, you can spend 1 Favor to fill any living thing that sees you with dread.",
+            "de": "Wenn du <b><i>deine Maske trägst</i></b>, kannst du 1 Gunst ausgeben, um jedes lebende Wesen, das dich sieht, mit Grauen zu erfüllen."
           }
         },
         {
@@ -714,7 +789,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "They must choose: flee, cower, or stand fast. If they stand fast, you have advantage on your first roll against them."
+            "en": "They must choose: flee, cower, or stand fast. If they stand fast, you have advantage on your first roll against them.",
+            "de": "Es muss wählen: fliehen, sich ducken oder standhalten. Hält es stand, hast du Vorteil auf deinen ersten Wurf gegen es."
           }
         }
       ],
@@ -731,7 +807,8 @@
         "page": 153
       },
       "name": {
-        "en": "Quicksilver Dreams"
+        "en": "Quicksilver Dreams",
+        "de": "Quecksilberträume"
       },
       "tags": [
         "insert-move",
@@ -742,7 +819,8 @@
           "id": "taken",
           "type": "checkbox",
           "label": {
-            "en": "Quicksilver Dreams"
+            "en": "Quicksilver Dreams",
+            "de": "Quecksilberträume"
           }
         },
         {
@@ -750,7 +828,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "Reduce your max HP by 2."
+            "en": "Reduce your max HP by 2.",
+            "de": "Senke deine max. HP um 2."
           }
         },
         {
@@ -758,7 +837,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "When <b><i>you Make Camp,</i></b> everyone with you suffers nightmares and has disadvantage on their next roll."
+            "en": "When <b><i>you Make Camp,</i></b> everyone with you suffers nightmares and has disadvantage on their next roll.",
+            "de": "Wenn <b><i>du Lager aufschlägst,</i></b> leiden alle bei dir unter Albträumen und haben Nachteil auf ihren nächsten Wurf."
           }
         },
         {
@@ -766,7 +846,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "You can spend 1 Favor to inflict false sensations upon someone, as long you can see them."
+            "en": "You can spend 1 Favor to inflict false sensations upon someone, as long you can see them.",
+            "de": "Du kannst 1 Gunst ausgeben, um jemandem falsche Sinneseindrücke einzugeben, solange du ihn sehen kannst."
           }
         }
       ],
@@ -783,7 +864,8 @@
         "page": 153
       },
       "name": {
-        "en": "Ravenous"
+        "en": "Ravenous",
+        "de": "Unersättlich"
       },
       "tags": [
         "insert-move",
@@ -794,7 +876,8 @@
           "id": "taken",
           "type": "checkbox",
           "label": {
-            "en": "Ravenous"
+            "en": "Ravenous",
+            "de": "Unersättlich"
           }
         },
         {
@@ -802,7 +885,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "You are filled with unending hunger. Gain an extra impulse: \"Wantonly devour flesh.\""
+            "en": "You are filled with unending hunger. Gain an extra impulse: \"Wantonly devour flesh.\"",
+            "de": "Ein Hunger ohne Ende erfüllt dich. Erhalte einen zusätzlichen Drang: „Hemmungslos Fleisch verschlingen.“"
           }
         },
         {
@@ -810,7 +894,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "When you <b><i>Make Camp</i></b>, consume an extra 1d4 provisions or uses of supplies."
+            "en": "When you <b><i>Make Camp</i></b>, consume an extra 1d4 provisions or uses of supplies.",
+            "de": "Wenn du <b><i>Lager aufschlägst</i></b>, verbrauche zusätzlich 1d4 Proviant oder Anwendungen Vorräte."
           }
         },
         {
@@ -818,7 +903,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "You can spend 1 Favor to:"
+            "en": "You can spend 1 Favor to:",
+            "de": "Du kannst 1 Gunst ausgeben, um:"
           }
         },
         {
@@ -826,7 +912,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "Touch something. For as long as you hold it, everyone who sees it desires it."
+            "en": "Touch something. For as long as you hold it, everyone who sees it desires it.",
+            "de": "Etwas zu berühren. Solange du es hältst, begehrt es jeder, der es sieht."
           }
         },
         {
@@ -834,7 +921,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "Gain a horrid, iron-rending maw (<i>hand</i>, 3 piercing, <i>messy</i>) for as long as you wish, and with it the ability to eat and digest anything."
+            "en": "Gain a horrid, iron-rending maw (<i>hand</i>, 3 piercing, <i>messy</i>) for as long as you wish, and with it the ability to eat and digest anything.",
+            "de": "Ein grässliches, eisenzerreißendes Maul zu erhalten (<i>Hand</i>, 3 durchdringend, <i>blutig</i>), solange du willst, und mit ihm die Fähigkeit, alles zu fressen und zu verdauen."
           }
         }
       ],
@@ -851,7 +939,8 @@
         "page": 153
       },
       "name": {
-        "en": "Red Wrath"
+        "en": "Red Wrath",
+        "de": "Roter Zorn"
       },
       "tags": [
         "insert-move",
@@ -862,7 +951,8 @@
           "id": "taken",
           "type": "checkbox",
           "label": {
-            "en": "Red Wrath"
+            "en": "Red Wrath",
+            "de": "Roter Zorn"
           }
         },
         {
@@ -870,7 +960,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "Reduce your max HP by 2."
+            "en": "Reduce your max HP by 2.",
+            "de": "Senke deine max. HP um 2."
           }
         },
         {
@@ -878,7 +969,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "When <b><i>the GM compels you to violence</i></b>, you have disadvantage to resist."
+            "en": "When <b><i>the GM compels you to violence</i></b>, you have disadvantage to resist.",
+            "de": "Wenn <b><i>die SL dich zur Gewalt zwingt</i></b>, hast du Nachteil beim Widerstehen."
           }
         },
         {
@@ -886,7 +978,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "When <b><i>you let your fury fly and lash out at someone</i></b> (<i>hand</i>, <i>close</i>), spend 1-3 Favor and roll +Favor spent:"
+            "en": "When <b><i>you let your fury fly and lash out at someone</i></b> (<i>hand</i>, <i>close</i>), spend 1-3 Favor and roll +Favor spent:",
+            "de": "Wenn <b><i>du deiner Wut freien Lauf lässt und auf jemanden losgehst</i></b> (<i>Hand</i>, <i>nah</i>), gib 1-3 Gunst aus und würfle +ausgegebene Gunst:"
           }
         },
         {
@@ -894,7 +987,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "<b>on a 10+</b>, deal 2d8 damage (<i>messy</i>, <i>forceful</i>) and shock, terrify, or impress any onlookers; <b>on a 7-9</b>, as a 10+ but you keep attacking your victim (or their corpse) in an unthinking rage, heedless of other danger."
+            "en": "<b>on a 10+</b>, deal 2d8 damage (<i>messy</i>, <i>forceful</i>) and shock, terrify, or impress any onlookers; <b>on a 7-9</b>, as a 10+ but you keep attacking your victim (or their corpse) in an unthinking rage, heedless of other danger.",
+            "de": "<b>bei 10+</b> verursache 2d8 Schaden (<i>blutig</i>, <i>wuchtig</i>) und erschüttere, ängstige oder beeindrucke alle Zuschauer; <b>bei 7-9</b> wie bei 10+, aber du greifst dein Opfer (oder seinen Leichnam) in blinder Raserei weiter an, ohne auf andere Gefahren zu achten."
           }
         }
       ],
@@ -911,7 +1005,8 @@
         "page": 153
       },
       "name": {
-        "en": "Shadow's Cold Embrace"
+        "en": "Shadow's Cold Embrace",
+        "de": "Kalte Umarmung des Schattens"
       },
       "tags": [
         "insert-move",
@@ -922,7 +1017,8 @@
           "id": "taken",
           "type": "checkbox",
           "label": {
-            "en": "Shadow's Cold Embrace"
+            "en": "Shadow's Cold Embrace",
+            "de": "Kalte Umarmung des Schattens"
           }
         },
         {
@@ -930,7 +1026,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "Reduce your max HP by 2. You cast no shadow and no reflection."
+            "en": "Reduce your max HP by 2. You cast no shadow and no reflection.",
+            "de": "Senke deine max. HP um 2. Du wirfst keinen Schatten und hast kein Spiegelbild."
           }
         },
         {
@@ -938,7 +1035,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "When you are <b><i>exposed to sunlight or holy light</i></b>, you cannot spend Favor (for any reason)."
+            "en": "When you are <b><i>exposed to sunlight or holy light</i></b>, you cannot spend Favor (for any reason).",
+            "de": "Wenn du <b><i>Sonnenlicht oder heiligem Licht ausgesetzt bist</i></b>, kannst du keine Gunst ausgeben (aus keinem Grund)."
           }
         },
         {
@@ -946,7 +1044,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "Otherwise you can spend 1 Favor to:"
+            "en": "Otherwise you can spend 1 Favor to:",
+            "de": "Ansonsten kannst du 1 Gunst ausgeben, um:"
           }
         },
         {
@@ -954,7 +1053,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "Remain unnoticed, even when under scrutiny or after doing something to draw attention."
+            "en": "Remain unnoticed, even when under scrutiny or after doing something to draw attention.",
+            "de": "Unbemerkt zu bleiben, selbst unter genauer Beobachtung oder nachdem du etwas getan hast, das Aufmerksamkeit erregt."
           }
         },
         {
@@ -962,7 +1062,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "Leave no trace of your comings or goings"
+            "en": "Leave no trace of your comings or goings",
+            "de": "Keine Spur deines Kommens und Gehens zu hinterlassen"
           }
         },
         {
@@ -970,7 +1071,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "Pass off a lie as an obvious, evident truth"
+            "en": "Pass off a lie as an obvious, evident truth",
+            "de": "Eine Lüge als offenkundige, augenscheinliche Wahrheit durchgehen zu lassen"
           }
         }
       ],
@@ -987,7 +1089,8 @@
         "page": 153
       },
       "name": {
-        "en": "Speak Truth, Whisper Secrets"
+        "en": "Speak Truth, Whisper Secrets",
+        "de": "Wahrheit Sprechen, Geheimnisse Flüstern"
       },
       "tags": [
         "insert-move",
@@ -998,7 +1101,8 @@
           "id": "taken",
           "type": "checkbox",
           "label": {
-            "en": "Speak Truth, Whisper Secrets"
+            "en": "Speak Truth, Whisper Secrets",
+            "de": "Wahrheit Sprechen, Geheimnisse Flüstern"
           }
         },
         {
@@ -1006,7 +1110,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "Reduce your max HP by 2. Your tongue grows unusually long and your teeth become stained and jagged."
+            "en": "Reduce your max HP by 2. Your tongue grows unusually long and your teeth become stained and jagged.",
+            "de": "Senke deine max. HP um 2. Deine Zunge wird ungewöhnlich lang, und deine Zähne werden fleckig und schartig."
           }
         },
         {
@@ -1014,7 +1119,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "You can spend 1 Favor to look someone in the eye and learn (pick 1):"
+            "en": "You can spend 1 Favor to look someone in the eye and learn (pick 1):",
+            "de": "Du kannst 1 Gunst ausgeben, um jemandem in die Augen zu sehen und zu erfahren (wähle 1):"
           }
         },
         {
@@ -1022,7 +1128,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "What do they desire above all else?"
+            "en": "What do they desire above all else?",
+            "de": "Was begehrt die Person über alles?"
           }
         },
         {
@@ -1030,7 +1137,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "What secret shame do they bear?"
+            "en": "What secret shame do they bear?",
+            "de": "Welche geheime Scham trägt sie?"
           }
         },
         {
@@ -1038,7 +1146,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "What is their greatest fear?"
+            "en": "What is their greatest fear?",
+            "de": "Was ist ihre größte Angst?"
           }
         },
         {
@@ -1046,7 +1155,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "What is their worst memory?"
+            "en": "What is their worst memory?",
+            "de": "Was ist ihre schlimmste Erinnerung?"
           }
         },
         {
@@ -1054,7 +1164,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "When you <b><i>use the answer against them</i></b>, you have advantage."
+            "en": "When you <b><i>use the answer against them</i></b>, you have advantage.",
+            "de": "Wenn du <b><i>die Antwort gegen sie verwendest</i></b>, hast du Vorteil."
           }
         }
       ],
@@ -1071,7 +1182,8 @@
         "page": 153
       },
       "name": {
-        "en": "Torment's Blessing"
+        "en": "Torment's Blessing",
+        "de": "Segen der Qual"
       },
       "tags": [
         "insert-move",
@@ -1082,7 +1194,8 @@
           "id": "taken",
           "type": "checkbox",
           "label": {
-            "en": "Torment's Blessing"
+            "en": "Torment's Blessing",
+            "de": "Segen der Qual"
           }
         },
         {
@@ -1090,7 +1203,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "Your wounds are slow to heal. When you recover HP, recover only half the amount that you should. But, you never need to Defy Danger due to pain, blood loss, and weakness due to wounds."
+            "en": "Your wounds are slow to heal. When you recover HP, recover only half the amount that you should. But, you never need to Defy Danger due to pain, blood loss, and weakness due to wounds.",
+            "de": "Deine Wunden heilen langsam. Wenn du HP zurückgewinnst, erhältst du nur die Hälfte dessen, was dir zustünde. Dafür musst du nie wegen Schmerz, Blutverlust oder wundbedingter Schwäche Gefahr trotzen."
           }
         },
         {
@@ -1098,7 +1212,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "When you <b><i>speak a word of torment</i></b>, name someone nearby, spend 1-3 Favor, and roll +Favor spent: <b>on a 10+</b>, they take 2d4 damage and are wracked with pain—lesser victims are incapacitated, and mighty foes are momentarily stunned; <b>on a 7-9</b>, they take 1d6 damage (ignores armor) and lesser victims are momentarily stunned."
+            "en": "When you <b><i>speak a word of torment</i></b>, name someone nearby, spend 1-3 Favor, and roll +Favor spent: <b>on a 10+</b>, they take 2d4 damage and are wracked with pain—lesser victims are incapacitated, and mighty foes are momentarily stunned; <b>on a 7-9</b>, they take 1d6 damage (ignores armor) and lesser victims are momentarily stunned.",
+            "de": "Wenn du <b><i>ein Wort der Qual sprichst</i></b>, nenne jemanden in der Nähe, gib 1-3 Gunst aus und würfle +ausgegebene Gunst: <b>bei 10+</b> erleidet die Person 2d4 Schaden und wird von Schmerz geschüttelt – schwächere Opfer sind außer Gefecht, mächtige Feinde für einen Moment betäubt; <b>bei 7-9</b> erleidet sie 1d6 Schaden (ignoriert Rüstung), und schwächere Opfer sind für einen Moment betäubt."
           }
         }
       ],

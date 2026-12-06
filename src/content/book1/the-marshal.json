@@ -15,7 +15,8 @@
         "page": 125
       },
       "name": {
-        "en": "The Marshal"
+        "en": "The Marshal",
+        "de": "Der Marschall"
       },
       "tags": [
         "playbook"
@@ -26,7 +27,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "<i>Hoping for peace isn't enough. Trouble always comes knocking. And that's why we need you: to run the drills, to man the towers, to take charge when things get bad. To be cold enough to send your neighbors to a sure death in order to keep Stonetop safe. That's the job, Marshal. You up for it?</i>"
+            "en": "<i>Hoping for peace isn't enough. Trouble always comes knocking. And that's why we need you: to run the drills, to man the towers, to take charge when things get bad. To be cold enough to send your neighbors to a sure death in order to keep Stonetop safe. That's the job, Marshal. You up for it?</i>",
+            "de": "<i>Auf Frieden zu hoffen reicht nicht. Der Ärger klopft immer irgendwann an. Und darum brauchen wir dich: um die Übungen zu leiten, die Türme zu besetzen, das Kommando zu übernehmen, wenn es schlimm wird. Um kalt genug zu sein, deine Nachbarn in den sicheren Tod zu schicken, damit Stonetop sicher bleibt. Das ist die Aufgabe, Marschall. Bist du ihr gewachsen?</i>"
           }
         },
         {
@@ -34,21 +36,24 @@
           "type": "text",
           "style": "heading",
           "text": {
-            "en": "Background (Choose 1)"
+            "en": "Background (Choose 1)",
+            "de": "Hintergrund (Wähle 1)"
           }
         },
         {
           "id": "background",
           "type": "choice",
           "label": {
-            "en": "Background"
+            "en": "Background",
+            "de": "Hintergrund"
           },
           "pick": 1,
           "options": [
             {
               "id": "scion",
               "label": {
-                "en": "Scion"
+                "en": "Scion",
+                "de": "Spross"
               },
               "details": [
                 {
@@ -56,7 +61,8 @@
                   "type": "text",
                   "style": "paragraph",
                   "text": {
-                    "en": "You grew up here, descended from a long line. Some of the biggest names in Stonetop's past are perched in your family tree. Everyone in the village takes your authority as a given, and your crew is a well-established institution in town."
+                    "en": "You grew up here, descended from a long line. Some of the biggest names in Stonetop's past are perched in your family tree. Everyone in the village takes your authority as a given, and your crew is a well-established institution in town.",
+                    "de": "Du bist hier aufgewachsen, Nachkomme einer langen Linie. Einige der größten Namen aus Stonetops Vergangenheit sitzen in deinem Stammbaum. Jeder im Dorf nimmt deine Autorität als gegeben hin, und dein Trupp ist eine fest etablierte Einrichtung im Ort."
                   }
                 },
                 {
@@ -64,7 +70,8 @@
                   "type": "text",
                   "style": "paragraph",
                   "text": {
-                    "en": "You start with the Veteran Crew move, in addition to your usual moves. Go mark it now."
+                    "en": "You start with the Veteran Crew move, in addition to your usual moves. Go mark it now.",
+                    "de": "Du beginnst zusätzlich zu deinen üblichen Spielzügen mit dem Spielzug Veteranentrupp. Kreuze ihn jetzt an."
                   }
                 },
                 {
@@ -72,7 +79,8 @@
                   "type": "text",
                   "style": "paragraph",
                   "text": {
-                    "en": "When you <b><i>create your Crew</i></b>, they automatically have the <i>respected</i> tag (in addition to your usual picks, and any you get from Veteran Crew)."
+                    "en": "When you <b><i>create your Crew</i></b>, they automatically have the <i>respected</i> tag (in addition to your usual picks, and any you get from Veteran Crew).",
+                    "de": "Wenn du <b><i>deinen Trupp erschaffst</i></b>, hat er automatisch das Merkmal <i>angesehen</i> (zusätzlich zu deiner üblichen Auswahl und allen, die du durch Veteranentrupp erhältst)."
                   }
                 }
               ]
@@ -80,7 +88,8 @@
             {
               "id": "penitent",
               "label": {
-                "en": "Penitent"
+                "en": "Penitent",
+                "de": "Büsser"
               },
               "details": [
                 {
@@ -88,7 +97,8 @@
                   "type": "text",
                   "style": "paragraph",
                   "text": {
-                    "en": "Before you came here, you led a band of ne'er-dowells: bandits, raiders, or bloody-handed mercenaries. But something changed. A moment of truth led you and your followers—some of them at least—to leave that life behind. And for whatever reason, the people of Stonetop took you in."
+                    "en": "Before you came here, you led a band of ne'er-dowells: bandits, raiders, or bloody-handed mercenaries. But something changed. A moment of truth led you and your followers—some of them at least—to leave that life behind. And for whatever reason, the people of Stonetop took you in.",
+                    "de": "Bevor du hierherkamst, hast du eine Bande von Taugenichtsen angeführt: Banditen, Plünderer oder Söldner mit blutigen Händen. Doch etwas hat sich geändert. Ein Moment der Wahrheit brachte dich und deine Gefolgsleute – zumindest einige von ihnen – dazu, dieses Leben hinter euch zu lassen. Und aus welchem Grund auch immer haben die Leute von Stonetop euch aufgenommen."
                   }
                 },
                 {
@@ -96,7 +106,8 @@
                   "type": "text",
                   "style": "paragraph",
                   "text": {
-                    "en": "When you <b><i>draw on your bloody past to Know Things</i></b>, you may roll +STR instead of +INT. If you do, the GM will ask you who you wronged back then or who might still hold a grudge. Answer them now."
+                    "en": "When you <b><i>draw on your bloody past to Know Things</i></b>, you may roll +STR instead of +INT. If you do, the GM will ask you who you wronged back then or who might still hold a grudge. Answer them now.",
+                    "de": "Wenn du <b><i>auf deine blutige Vergangenheit zurückgreifst, um Dinge zu wissen</i></b>, darfst du +STR statt +INT würfeln. Tust du das, fragt dich die SL, wem du damals Unrecht getan hast oder wer noch einen Groll hegen könnte. Beantworte das jetzt."
                   }
                 },
                 {
@@ -104,7 +115,8 @@
                   "type": "text",
                   "style": "paragraph",
                   "text": {
-                    "en": "When you <b><i>create your Crew</i></b>, they automatically have the <i>warriors</i> tag (in addition to your usual picks)."
+                    "en": "When you <b><i>create your Crew</i></b>, they automatically have the <i>warriors</i> tag (in addition to your usual picks).",
+                    "de": "Wenn du <b><i>deinen Trupp erschaffst</i></b>, hat er automatisch das Merkmal <i>Krieger</i> (zusätzlich zu deiner üblichen Auswahl)."
                   }
                 }
               ]
@@ -112,7 +124,8 @@
             {
               "id": "luminary",
               "label": {
-                "en": "Luminary"
+                "en": "Luminary",
+                "de": "Lichtgestalt"
               },
               "details": [
                 {
@@ -120,7 +133,8 @@
                   "type": "text",
                   "style": "paragraph",
                   "text": {
-                    "en": "You're a natural leader—your words inspire, your plans win the day, your deeds are recounted far and wide. Are you touched by the gods? Does ancient blood flow in your veins? Or are you simply the champion that Stonetop needs in these trying times?"
+                    "en": "You're a natural leader—your words inspire, your plans win the day, your deeds are recounted far and wide. Are you touched by the gods? Does ancient blood flow in your veins? Or are you simply the champion that Stonetop needs in these trying times?",
+                    "de": "Du bist ein geborener Anführer – deine Worte begeistern, deine Pläne entscheiden den Tag, deine Taten werden weit und breit erzählt. Haben dich die Götter berührt? Fließt uraltes Blut in deinen Adern? Oder bist du einfach der Held, den Stonetop in diesen schweren Zeiten braucht?"
                   }
                 },
                 {
@@ -128,7 +142,8 @@
                   "type": "text",
                   "style": "paragraph",
                   "text": {
-                    "en": "You start with the We Happy Few move, in addition to your usual moves. Go mark it now."
+                    "en": "You start with the We Happy Few move, in addition to your usual moves. Go mark it now.",
+                    "de": "Du beginnst zusätzlich zu deinen üblichen Spielzügen mit dem Spielzug Wir glücklichen Wenigen. Kreuze ihn jetzt an."
                   }
                 },
                 {
@@ -136,7 +151,8 @@
                   "type": "text",
                   "style": "paragraph",
                   "text": {
-                    "en": "When you <b><i>create your Crew</i></b>, they automatically have the <i>devoted</i> tag (in addition to your usual picks)."
+                    "en": "When you <b><i>create your Crew</i></b>, they automatically have the <i>devoted</i> tag (in addition to your usual picks).",
+                    "de": "Wenn du <b><i>deinen Trupp erschaffst</i></b>, hat er automatisch das Merkmal <i>ergeben</i> (zusätzlich zu deiner üblichen Auswahl)."
                   }
                 }
               ]
@@ -148,21 +164,24 @@
           "type": "text",
           "style": "heading",
           "text": {
-            "en": "Instinct (Choose 1)"
+            "en": "Instinct (Choose 1)",
+            "de": "Instinkt (Wähle 1)"
           }
         },
         {
           "id": "instinct",
           "type": "choice",
           "label": {
-            "en": "Instinct"
+            "en": "Instinct",
+            "de": "Instinkt"
           },
           "pick": 1,
           "options": [
             {
               "id": "authority",
               "label": {
-                "en": "Authority"
+                "en": "Authority",
+                "de": "Autorität"
               },
               "details": [
                 {
@@ -170,7 +189,8 @@
                   "type": "text",
                   "style": "paragraph",
                   "text": {
-                    "en": "To take charge and throw your weight around."
+                    "en": "To take charge and throw your weight around.",
+                    "de": "Das Kommando an dich reißen und dein Gewicht einsetzen."
                   }
                 }
               ]
@@ -178,7 +198,8 @@
             {
               "id": "caution",
               "label": {
-                "en": "Caution"
+                "en": "Caution",
+                "de": "Vorsicht"
               },
               "details": [
                 {
@@ -186,7 +207,8 @@
                   "type": "text",
                   "style": "paragraph",
                   "text": {
-                    "en": "To keep everyone safe, to agonize over decisions."
+                    "en": "To keep everyone safe, to agonize over decisions.",
+                    "de": "Alle in Sicherheit halten, mit Entscheidungen ringen."
                   }
                 }
               ]
@@ -194,7 +216,8 @@
             {
               "id": "drive",
               "label": {
-                "en": "Drive"
+                "en": "Drive",
+                "de": "Tatendrang"
               },
               "details": [
                 {
@@ -202,7 +225,8 @@
                   "type": "text",
                   "style": "paragraph",
                   "text": {
-                    "en": "To take on ever more responsibility."
+                    "en": "To take on ever more responsibility.",
+                    "de": "Immer mehr Verantwortung übernehmen."
                   }
                 }
               ]
@@ -210,7 +234,8 @@
             {
               "id": "honor",
               "label": {
-                "en": "Honor"
+                "en": "Honor",
+                "de": "Ehre"
               },
               "details": [
                 {
@@ -218,7 +243,8 @@
                   "type": "text",
                   "style": "paragraph",
                   "text": {
-                    "en": "To keep your word, to follow a moral code."
+                    "en": "To keep your word, to follow a moral code.",
+                    "de": "Dein Wort halten, einem moralischen Kodex folgen."
                   }
                 }
               ]
@@ -226,7 +252,8 @@
             {
               "id": "ruthlessness",
               "label": {
-                "en": "Ruthlessness"
+                "en": "Ruthlessness",
+                "de": "Skrupellosigkeit"
               },
               "details": [
                 {
@@ -234,7 +261,8 @@
                   "type": "text",
                   "style": "paragraph",
                   "text": {
-                    "en": "To do whatever it takes to win or survive."
+                    "en": "To do whatever it takes to win or survive.",
+                    "de": "Alles tun, was nötig ist, um zu siegen oder zu überleben."
                   }
                 }
               ]
@@ -242,7 +270,8 @@
             {
               "id": "write-in",
               "label": {
-                "en": "___"
+                "en": "___",
+                "de": "___"
               },
               "blank": true
             }
@@ -253,7 +282,8 @@
           "type": "text",
           "style": "heading",
           "text": {
-            "en": "Appearance"
+            "en": "Appearance",
+            "de": "Aussehen"
           }
         },
         {
@@ -261,33 +291,38 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "Choose 1 on each line, or make something up:"
+            "en": "Choose 1 on each line, or make something up:",
+            "de": "Wähle 1 pro Zeile oder denk dir etwas aus:"
           }
         },
         {
           "id": "appearance-1",
           "type": "choice",
           "label": {
-            "en": "Appearance"
+            "en": "Appearance",
+            "de": "Aussehen"
           },
           "pick": 1,
           "options": [
             {
               "id": "upstart-youth",
               "label": {
-                "en": "upstart youth"
+                "en": "upstart youth",
+                "de": "junger Emporkömmling"
               }
             },
             {
               "id": "experienced-and-sober",
               "label": {
-                "en": "experienced & sober"
+                "en": "experienced & sober",
+                "de": "erfahren & besonnen"
               }
             },
             {
               "id": "grizzled",
               "label": {
-                "en": "grizzled"
+                "en": "grizzled",
+                "de": "ergraut"
               }
             }
           ]
@@ -296,26 +331,30 @@
           "id": "appearance-2",
           "type": "choice",
           "label": {
-            "en": "Appearance"
+            "en": "Appearance",
+            "de": "Aussehen"
           },
           "pick": 1,
           "options": [
             {
               "id": "clear-voice",
               "label": {
-                "en": "clear voice"
+                "en": "clear voice",
+                "de": "klare Stimme"
               }
             },
             {
               "id": "resonant-voice",
               "label": {
-                "en": "resonant voice"
+                "en": "resonant voice",
+                "de": "volltönende Stimme"
               }
             },
             {
               "id": "rumbling-voice",
               "label": {
-                "en": "rumbling voice"
+                "en": "rumbling voice",
+                "de": "grollende Stimme"
               }
             }
           ]
@@ -324,26 +363,30 @@
           "id": "appearance-3",
           "type": "choice",
           "label": {
-            "en": "Appearance"
+            "en": "Appearance",
+            "de": "Aussehen"
           },
           "pick": 1,
           "options": [
             {
               "id": "stern-frown",
               "label": {
-                "en": "stern frown"
+                "en": "stern frown",
+                "de": "strenges Stirnrunzeln"
               }
             },
             {
               "id": "grim-set-jaw",
               "label": {
-                "en": "grim-set jaw"
+                "en": "grim-set jaw",
+                "de": "grimmig gesetzter Kiefer"
               }
             },
             {
               "id": "knowing-smirk",
               "label": {
-                "en": "knowing smirk"
+                "en": "knowing smirk",
+                "de": "wissendes Grinsen"
               }
             }
           ]
@@ -352,26 +395,30 @@
           "id": "appearance-4",
           "type": "choice",
           "label": {
-            "en": "Appearance"
+            "en": "Appearance",
+            "de": "Aussehen"
           },
           "pick": 1,
           "options": [
             {
               "id": "badge-of-office",
               "label": {
-                "en": "badge of office"
+                "en": "badge of office",
+                "de": "Amtsabzeichen blitzblank"
               }
             },
             {
               "id": "spit-and-polish",
               "label": {
-                "en": "spit & polish"
+                "en": "spit & polish",
+                "de": "poliert"
               }
             },
             {
               "id": "timeworn-gear",
               "label": {
-                "en": "timeworn gear"
+                "en": "timeworn gear",
+                "de": "abgenutzte Ausrüstung"
               }
             }
           ]
@@ -381,7 +428,8 @@
           "type": "text",
           "style": "heading",
           "text": {
-            "en": "Place of origin and name"
+            "en": "Place of origin and name",
+            "de": "Herkunft und Name"
           }
         },
         {
@@ -389,21 +437,24 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "Stonetop is your home, or close enough, but where are you (or your family) from originally? Pick 1 and a name to match (or make up something similar)."
+            "en": "Stonetop is your home, or close enough, but where are you (or your family) from originally? Pick 1 and a name to match (or make up something similar).",
+            "de": "Stonetop ist deine Heimat, oder fast, aber woher stammst du (oder deine Familie) ursprünglich? Wähle 1 und einen passenden Namen (oder erfinde etwas Ähnliches)."
           }
         },
         {
           "id": "origin",
           "type": "choice",
           "label": {
-            "en": "Place of origin and name"
+            "en": "Place of origin and name",
+            "de": "Herkunft und Name"
           },
           "pick": 1,
           "options": [
             {
               "id": "stonetop",
               "label": {
-                "en": "Stonetop"
+                "en": "Stonetop",
+                "de": "Stonetop"
               },
               "details": [
                 {
@@ -411,7 +462,8 @@
                   "type": "text",
                   "style": "paragraph",
                   "text": {
-                    "en": "Bethan, Cadfael, Ffraid, Gwythyr, Llewelyn, Meredith, Rhianna, or Urien"
+                    "en": "Bethan, Cadfael, Ffraid, Gwythyr, Llewelyn, Meredith, Rhianna, or Urien",
+                    "de": "Bethan, Cadfael, Ffraid, Gwythyr, Llewelyn, Meredith, Rhianna oder Urien"
                   }
                 }
               ]
@@ -419,7 +471,8 @@
             {
               "id": "gordins-delve",
               "label": {
-                "en": "Gordin's Delve"
+                "en": "Gordin's Delve",
+                "de": "Gordins Grube"
               },
               "details": [
                 {
@@ -427,7 +480,8 @@
                   "type": "text",
                   "style": "paragraph",
                   "text": {
-                    "en": "Pick a name from any list"
+                    "en": "Pick a name from any list",
+                    "de": "Wähle einen Namen aus einer beliebigen Liste"
                   }
                 }
               ]
@@ -435,7 +489,8 @@
             {
               "id": "marshedge",
               "label": {
-                "en": "Marshedge"
+                "en": "Marshedge",
+                "de": "Marschrand"
               },
               "details": [
                 {
@@ -443,7 +498,8 @@
                   "type": "text",
                   "style": "paragraph",
                   "text": {
-                    "en": "Brigh, Cathal, Conn, Donal, Fionna, Laith, Talulla, or Torin"
+                    "en": "Brigh, Cathal, Conn, Donal, Fionna, Laith, Talulla, or Torin",
+                    "de": "Brigh, Cathal, Conn, Donal, Fionna, Laith, Talulla oder Torin"
                   }
                 }
               ]
@@ -459,7 +515,8 @@
                   "type": "text",
                   "style": "paragraph",
                   "text": {
-                    "en": "Adl, Aeln, Clotild, Judoc, Katrn, Mygl, Pirn, or Sera"
+                    "en": "Adl, Aeln, Clotild, Judoc, Katrn, Mygl, Pirn, or Sera",
+                    "de": "Adl, Aeln, Clotild, Judoc, Katrn, Mygl, Pirn oder Sera"
                   }
                 }
               ]
@@ -467,7 +524,8 @@
             {
               "id": "the-manmarch",
               "label": {
-                "en": "The Manmarch"
+                "en": "The Manmarch",
+                "de": "Die Manmarch"
               },
               "details": [
                 {
@@ -475,7 +533,8 @@
                   "type": "text",
                   "style": "paragraph",
                   "text": {
-                    "en": "Berkhard, Gerhild, Hartig, Hilde, Sabrinne, Ulrike, Urrsla, or Weillem"
+                    "en": "Berkhard, Gerhild, Hartig, Hilde, Sabrinne, Ulrike, Urrsla, or Weillem",
+                    "de": "Berkhard, Gerhild, Hartig, Hilde, Sabrinne, Ulrike, Urrsla oder Weillem"
                   }
                 }
               ]
@@ -483,7 +542,8 @@
             {
               "id": "lygos-or-some-other-point-south",
               "label": {
-                "en": "Lygos or some other point south"
+                "en": "Lygos or some other point south",
+                "de": "Lygos oder ein anderer Ort im Süden"
               },
               "details": [
                 {
@@ -491,7 +551,8 @@
                   "type": "text",
                   "style": "paragraph",
                   "text": {
-                    "en": "Ameer, Calixta, Hadar, Kelila, Sulaim, Ursa or Xandros"
+                    "en": "Ameer, Calixta, Hadar, Kelila, Sulaim, Ursa or Xandros",
+                    "de": "Ameer, Calixta, Hadar, Kelila, Sulaim, Ursa oder Xandros"
                   }
                 }
               ]
@@ -502,14 +563,16 @@
           "id": "name",
           "type": "fill-in",
           "label": {
-            "en": "I am called..."
+            "en": "I am called...",
+            "de": "Man nennt mich …"
           }
         },
         {
           "id": "pronouns",
           "type": "choice",
           "label": {
-            "en": "Pronouns"
+            "en": "Pronouns",
+            "de": "Pronomen"
           },
           "pick": 1,
           "appExtra": true,
@@ -517,25 +580,29 @@
             {
               "id": "he",
               "label": {
-                "en": "he"
+                "en": "he",
+                "de": "er"
               }
             },
             {
               "id": "she",
               "label": {
-                "en": "she"
+                "en": "she",
+                "de": "sie"
               }
             },
             {
               "id": "they",
               "label": {
-                "en": "they"
+                "en": "they",
+                "de": "they"
               }
             },
             {
               "id": "write-in",
               "label": {
-                "en": "___"
+                "en": "___",
+                "de": "___"
               },
               "blank": true
             }
@@ -546,7 +613,8 @@
           "type": "text",
           "style": "heading",
           "text": {
-            "en": "Stats"
+            "en": "Stats",
+            "de": "Werte"
           }
         },
         {
@@ -554,7 +622,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "Assign these scores: +2, +1, +1, +0, +0, -1. When a debility is marked, you roll with disadvantage."
+            "en": "Assign these scores: +2, +1, +1, +0, +0, -1. When a debility is marked, you roll with disadvantage.",
+            "de": "Verteile diese Werte: +2, +1, +1, +0, +0, -1. Ist eine Schwächung angekreuzt, würfelst du mit Nachteil."
           }
         },
         {
@@ -574,7 +643,8 @@
             {
               "id": "weakened",
               "label": {
-                "en": "weakened"
+                "en": "weakened",
+                "de": "weakened"
               },
               "stats": [
                 "STR",
@@ -584,7 +654,8 @@
             {
               "id": "dazed",
               "label": {
-                "en": "dazed"
+                "en": "dazed",
+                "de": "dazed"
               },
               "stats": [
                 "INT",
@@ -594,7 +665,8 @@
             {
               "id": "miserable",
               "label": {
-                "en": "miserable"
+                "en": "miserable",
+                "de": "miserable"
               },
               "stats": [
                 "CON",
@@ -607,7 +679,8 @@
           "id": "hp",
           "type": "track",
           "label": {
-            "en": "HP"
+            "en": "HP",
+            "de": "HP"
           },
           "style": "number",
           "maximum": 20
@@ -616,7 +689,8 @@
           "id": "armor",
           "type": "track",
           "label": {
-            "en": "Armor"
+            "en": "Armor",
+            "de": "Armor"
           },
           "style": "number"
         },
@@ -624,7 +698,8 @@
           "id": "xp",
           "type": "track",
           "label": {
-            "en": "XP"
+            "en": "XP",
+            "de": "XP"
           },
           "style": "number"
         },
@@ -632,7 +707,8 @@
           "id": "level",
           "type": "track",
           "label": {
-            "en": "Level"
+            "en": "Level",
+            "de": "Level"
           },
           "style": "number"
         },
@@ -641,21 +717,24 @@
           "type": "text",
           "style": "heading",
           "text": {
-            "en": "Special possessions (Pick 2)"
+            "en": "Special possessions (Pick 2)",
+            "de": "Besondere Besitztümer (Wähle 2)"
           }
         },
         {
           "id": "special-possessions",
           "type": "choice",
           "label": {
-            "en": "Special possessions"
+            "en": "Special possessions",
+            "de": "Besondere Besitztümer"
           },
           "pick": 2,
           "options": [
             {
               "id": "chirurgeons-tools",
               "label": {
-                "en": "Chirurgeon's tools"
+                "en": "Chirurgeon's tools",
+                "de": "Wundarztbesteck"
               },
               "details": [
                 {
@@ -663,7 +742,8 @@
                   "type": "text",
                   "style": "paragraph",
                   "text": {
-                    "en": "catgut, straps, bandages, tubes, poultice, willow bark, ◇ bonesaws, etc."
+                    "en": "catgut, straps, bandages, tubes, poultice, willow bark, ◇ bonesaws, etc.",
+                    "de": "Katgut, Riemen, Verbände, Röhrchen, Umschläge, Weidenrinde, ◇ Knochensägen usw."
                   }
                 }
               ]
@@ -671,7 +751,8 @@
             {
               "id": "distillery",
               "label": {
-                "en": "Distillery"
+                "en": "Distillery",
+                "de": "Destille"
               },
               "details": [
                 {
@@ -679,7 +760,8 @@
                   "type": "text",
                   "style": "paragraph",
                   "text": {
-                    "en": "skins of fine whisky (◇◇ uses, grants advantage to Persuade), copper tubes, malt, ◇◇ firkins, stills, barrels, etc."
+                    "en": "skins of fine whisky (◇◇ uses, grants advantage to Persuade), copper tubes, malt, ◇◇ firkins, stills, barrels, etc.",
+                    "de": "Schläuche mit feinem Whisky (◇◇ Anwendungen, gewährt Vorteil beim Überzeugen), Kupferrohre, Malz, ◇◇ Fässchen, Brennkolben, Fässer usw."
                   }
                 }
               ]
@@ -687,7 +769,8 @@
             {
               "id": "engineers-tools",
               "label": {
-                "en": "Engineer's tools"
+                "en": "Engineer's tools",
+                "de": "Baumeisterwerkzeug"
               },
               "details": [
                 {
@@ -695,7 +778,8 @@
                   "type": "text",
                   "style": "paragraph",
                   "text": {
-                    "en": "rulers, tapes, rods, plumb-bobs, ◇ tripods, ◇ block & tackles, wheelbarrow, etc."
+                    "en": "rulers, tapes, rods, plumb-bobs, ◇ tripods, ◇ block & tackles, wheelbarrow, etc.",
+                    "de": "Lineale, Messbänder, Messstäbe, Senkblei, ◇ Dreibeine, ◇ Flaschenzüge, Schubkarre usw."
                   }
                 }
               ]
@@ -719,7 +803,8 @@
             {
               "id": "scribes-tools",
               "label": {
-                "en": "Scribe's tools"
+                "en": "Scribe's tools",
+                "de": "Schreiberwerkzeug"
               },
               "details": [
                 {
@@ -727,7 +812,8 @@
                   "type": "text",
                   "style": "paragraph",
                   "text": {
-                    "en": "parchment, ink, pigments, vials, quills, ◇ a notebook, etc."
+                    "en": "parchment, ink, pigments, vials, quills, ◇ a notebook, etc.",
+                    "de": "Pergament, Tinte, Pigmente, Phiolen, Federkiele, ◇ ein Notizbuch usw."
                   }
                 }
               ]
@@ -735,7 +821,8 @@
             {
               "id": "weapons-of-war",
               "label": {
-                "en": "Weapons of war"
+                "en": "Weapons of war",
+                "de": "Kriegswaffen"
               },
               "details": [
                 {
@@ -743,42 +830,48 @@
                   "type": "text",
                   "style": "paragraph",
                   "text": {
-                    "en": "choose up to 3 (now or later):"
+                    "en": "choose up to 3 (now or later):",
+                    "de": "wähle bis zu 3 (jetzt oder später):"
                   }
                 },
                 {
                   "id": "special-possessions/weapons-of-war",
                   "type": "choice",
                   "label": {
-                    "en": "Weapons of war"
+                    "en": "Weapons of war",
+                    "de": "Kriegswaffen"
                   },
                   "pick": 3,
                   "options": [
                     {
                       "id": "sword-iron-close-1-damage",
                       "label": {
-                        "en": "Sword, iron (close, +1 damage)"
+                        "en": "Sword, iron (close, +1 damage)",
+                        "de": "Schwert, Eisen (nah, +1 Schaden)"
                       },
                       "load": 1
                     },
                     {
                       "id": "long-spear-fine-steel-reach-2-piercing",
                       "label": {
-                        "en": "Long spear, fine steel (reach, 2 piercing)"
+                        "en": "Long spear, fine steel (reach, 2 piercing)",
+                        "de": "Langspeer, feiner Stahl (<i>Reichweite</i>, 2 durchdringend)"
                       },
                       "load": 2
                     },
                     {
                       "id": "battleaxe-iron-close-messy",
                       "label": {
-                        "en": "Battleaxe, iron (close, messy)"
+                        "en": "Battleaxe, iron (close, messy)",
+                        "de": "Streitaxt, Eisen (nah, blutig)"
                       },
                       "load": 1
                     },
                     {
                       "id": "composite-bow-far-1-damage-x-piercing-low-ammo-all-out-discuss-with-gm",
                       "label": {
-                        "en": "Composite bow (far, +1 damage, x piercing; low ammo, all out)◇◇ (discuss with GM)"
+                        "en": "Composite bow (far, +1 damage, x piercing; low ammo, all out)◇◇ (discuss with GM)",
+                        "de": "Kompositbogen (<i>fern</i>, +1 Schaden, <i>x</i> durchdringend; wenig Munition, leer)◇◇ (mit der SL besprechen)"
                       },
                       "load": 1
                     }
@@ -795,7 +888,8 @@
           "type": "text",
           "style": "heading",
           "text": {
-            "en": "Moves"
+            "en": "Moves",
+            "de": "Spielzüge"
           }
         },
         {
@@ -803,7 +897,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "You start with Crew, Logistics, any moves from your Background, and 1 move of your choice."
+            "en": "You start with Crew, Logistics, any moves from your Background, and 1 move of your choice.",
+            "de": "Du beginnst mit Trupp, Logistik, allen Spielzügen aus deinem Hintergrund und 1 Spielzug deiner Wahl."
           }
         },
         {
@@ -832,7 +927,8 @@
           "id": "moves",
           "type": "entry-list",
           "label": {
-            "en": "Moves"
+            "en": "Moves",
+            "de": "Spielzüge"
           },
           "entryIds": [
             "move/the-marshal/armored",
@@ -866,51 +962,59 @@
           "type": "text",
           "style": "heading",
           "text": {
-            "en": "War stories"
+            "en": "War stories",
+            "de": "Kriegsgeschichten"
           }
         },
         {
           "id": "war-stories-1",
           "type": "choice",
           "label": {
-            "en": "The last time the militia saw serious action, it was..."
+            "en": "The last time the militia saw serious action, it was...",
+            "de": "Als die Miliz das letzte Mal ernsthaft kämpfen musste, war es ..."
           },
           "pick": 1,
           "options": [
             {
               "id": "to-repel-a-nighttime-raid-by-crinwin-from-the-great-wood",
               "label": {
-                "en": "...to repel a nighttime raid by crinwin from the Great Wood."
+                "en": "...to repel a nighttime raid by crinwin from the Great Wood.",
+                "de": "... um einen nächtlichen Überfall von Crinwin aus dem Großen Wald abzuwehren."
               }
             },
             {
               "id": "to-drive-off-bandits-whod-taken-up-near-the-ruined-tower",
               "label": {
-                "en": "...to drive off bandits who'd taken up near the Ruined Tower."
+                "en": "...to drive off bandits who'd taken up near the Ruined Tower.",
+                "de": "... um Banditen zu vertreiben, die sich beim Verfallenen Turm eingenistet hatten."
               }
             },
             {
               "id": "to-fend-off-hillfolk-pursuing-a-blood-feud",
               "label": {
-                "en": "...to fend off Hillfolk pursuing a blood feud."
+                "en": "...to fend off Hillfolk pursuing a blood feud.",
+                "de": "... um Hügelvolk abzuwehren, das eine Blutfehde verfolgte."
               }
             },
             {
               "id": "against-brennan-and-his-claws-before-they-settled-in-marshedge",
               "label": {
-                "en": "...against Brennan and his Claws, before they settled in Marshedge."
+                "en": "...against Brennan and his Claws, before they settled in Marshedge.",
+                "de": "... gegen Brennan und seine Klauen, bevor sie sich in Marschrand niederließen."
               }
             },
             {
               "id": "to-face-a-brutish-hagr-come-down-from-the-foothills-to-wreak-havoc",
               "label": {
-                "en": "...to face a brutish hagr, come down from the Foothills to wreak havoc."
+                "en": "...to face a brutish hagr, come down from the Foothills to wreak havoc.",
+                "de": "... gegen einen brutalen Hagr, der aus dem Vorgebirge herabkam, um Verwüstung anzurichten."
               }
             },
             {
               "id": "to-hunt-down-beasts-wolves-drakes-or-bears-maybe-whod-been-preying-on-the-village",
               "label": {
-                "en": "...to hunt down beasts (wolves, drakes, or bears maybe?) who'd been preying on the village."
+                "en": "...to hunt down beasts (wolves, drakes, or bears maybe?) who'd been preying on the village.",
+                "de": "... um Bestien zu jagen (Wölfe, Drachlinge oder vielleicht Bären?), die das Dorf heimgesucht hatten."
               }
             }
           ]
@@ -920,63 +1024,73 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "Answer at least 3 of the following questions about that action:"
+            "en": "Answer at least 3 of the following questions about that action:",
+            "de": "Beantworte mindestens 3 der folgenden Fragen zu diesem Kampf:"
           }
         },
         {
           "id": "war-stories-2",
           "type": "choice",
           "label": {
-            "en": "War stories"
+            "en": "War stories",
+            "de": "Kriegsgeschichten"
           },
           "pick": 8,
           "options": [
             {
               "id": "when-exactly-did-it-happen",
               "label": {
-                "en": "When exactly did it happen?"
+                "en": "When exactly did it happen?",
+                "de": "Wann genau ist es geschehen?"
               }
             },
             {
               "id": "who-lost-their-life-and-who-mourns-them",
               "label": {
-                "en": "Who lost their life, and who mourns them?"
+                "en": "Who lost their life, and who mourns them?",
+                "de": "Wer hat sein Leben verloren, und wer trauert um ihn?"
               }
             },
             {
               "id": "who-from-stonetop-was-maimed-and-how",
               "label": {
-                "en": "Who from Stonetop was maimed, and how?"
+                "en": "Who from Stonetop was maimed, and how?",
+                "de": "Wer aus Stonetop wurde verstümmelt, und wie?"
               }
             },
             {
               "id": "who-saved-the-day-and-how",
               "label": {
-                "en": "Who saved the day, and how?"
+                "en": "Who saved the day, and how?",
+                "de": "Wer hat den Tag gerettet, und wie?"
               }
             },
             {
               "id": "how-did-the-enemy-get-away-and-whom-do-you-still-blame-for-it",
               "label": {
-                "en": "How did the enemy get away, and whom do you still blame for it?"
+                "en": "How did the enemy get away, and whom do you still blame for it?",
+                "de": "Wie ist der Feind entkommen, und wem gibst du noch immer die Schuld daran?"
               }
             },
             {
               "id": "who-comported-themselves-with-honor",
               "label": {
-                "en": "Who comported themselves with honor?"
+                "en": "Who comported themselves with honor?",
+                "de": "Wer hat sich ehrenhaft verhalten?"
               }
             },
             {
               "id": "whats-been-bugging-you-about-it-ever-since",
               "label": {
-                "en": "What's been bugging you about it ever since?"
+                "en": "What's been bugging you about it ever since?",
+                "de": "Was lässt dich seitdem nicht los?"
               }
             },
             {
               "id": "whats-got-you-even-more-worried-now",
               "label": {
-                "en": "What's got you even more worried now?"
+                "en": "What's got you even more worried now?",
+                "de": "Was bereitet dir jetzt noch größere Sorgen?"
               }
             }
           ],
@@ -987,7 +1101,8 @@
           "type": "text",
           "style": "heading",
           "text": {
-            "en": "Introductions"
+            "en": "Introductions",
+            "de": "Vorstellungsrunde"
           }
         },
         {
@@ -995,7 +1110,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "Wait here for everyone else. When everyone's ready, take turns introducing your characters. When <b><i>someone reveals something and you want to know more</i></b>, ask them about it. When <b><i>someone asks you a question</i></b>, answer it truthfully."
+            "en": "Wait here for everyone else. When everyone's ready, take turns introducing your characters. When <b><i>someone reveals something and you want to know more</i></b>, ask them about it. When <b><i>someone asks you a question</i></b>, answer it truthfully.",
+            "de": "Warte hier auf alle anderen. Wenn alle bereit sind, stellt eure Charaktere reihum vor. Wenn <b><i>jemand etwas offenbart und du mehr wissen willst</i></b>, frag danach. Wenn <b><i>dir jemand eine Frage stellt</i></b>, antworte wahrheitsgemäß."
           }
         },
         {
@@ -1004,7 +1120,8 @@
           "style": "step",
           "number": 1,
           "text": {
-            "en": "On your first turn, <b>introduce yourself</b> by name, pronouns, background, origin, and appearance."
+            "en": "On your first turn, <b>introduce yourself</b> by name, pronouns, background, origin, and appearance.",
+            "de": "Bei deinem ersten Zug <b>stell dich vor</b>: Name, Pronomen, Hintergrund, Herkunft und Aussehen."
           }
         },
         {
@@ -1013,7 +1130,8 @@
           "style": "step",
           "number": 2,
           "text": {
-            "en": "On your second turn, <b>describe your special possessions</b> and how you contribute to the village (beyond working the fields)."
+            "en": "On your second turn, <b>describe your special possessions</b> and how you contribute to the village (beyond working the fields).",
+            "de": "Bei deinem zweiten Zug <b>beschreibe deine besonderen Besitztümer</b> und wie du zum Dorf beiträgst (über die Feldarbeit hinaus)."
           }
         },
         {
@@ -1022,7 +1140,8 @@
           "style": "step",
           "number": 3,
           "text": {
-            "en": "On your third turn, <b>tell us the town's war stories</b>, plus the answers to the questions you chose."
+            "en": "On your third turn, <b>tell us the town's war stories</b>, plus the answers to the questions you chose.",
+            "de": "In deiner dritten Runde <b>erzähl uns die Kriegsgeschichten des Ortes</b>, samt den Antworten auf die Fragen, die du gewählt hast."
           }
         },
         {
@@ -1031,7 +1150,8 @@
           "style": "step",
           "number": 4,
           "text": {
-            "en": "On your next turn, <b>answer one of the following</b>, naming one or more NPCs who live in Stonetop."
+            "en": "On your next turn, <b>answer one of the following</b>, naming one or more NPCs who live in Stonetop.",
+            "de": "Bei deinem nächsten Zug <b>beantworte eine der folgenden Fragen</b> und nenne einen oder mehrere NSC, die in Stonetop leben."
           }
         },
         {
@@ -1039,7 +1159,8 @@
           "type": "text",
           "style": "question",
           "text": {
-            "en": "Who is your closest kin?"
+            "en": "Who is your closest kin?",
+            "de": "Wer ist dein engster Verwandter?"
           }
         },
         {
@@ -1047,7 +1168,8 @@
           "type": "text",
           "style": "question",
           "text": {
-            "en": "Who is your lover/spouse/betrothed?"
+            "en": "Who is your lover/spouse/betrothed?",
+            "de": "Wer ist deine Liebe/dein Ehepartner/dein Verlobter?"
           }
         },
         {
@@ -1055,7 +1177,8 @@
           "type": "text",
           "style": "question",
           "text": {
-            "en": "Who is your lieutenant?"
+            "en": "Who is your lieutenant?",
+            "de": "Wer ist dein Stellvertreter?"
           }
         },
         {
@@ -1063,7 +1186,8 @@
           "type": "text",
           "style": "question",
           "text": {
-            "en": "Whose kin is dead because of your decisions?"
+            "en": "Whose kin is dead because of your decisions?",
+            "de": "Wessen Angehörige sind wegen deiner Entscheidungen tot?"
           }
         },
         {
@@ -1072,7 +1196,8 @@
           "style": "step",
           "number": 5,
           "text": {
-            "en": "Go around again. Answer another question from 4, or pass. When everyone has passed, go on."
+            "en": "Go around again. Answer another question from 4, or pass. When everyone has passed, go on.",
+            "de": "Noch eine Runde. Beantworte eine weitere Frage aus 4 oder passe. Wenn alle gepasst haben, geht weiter."
           }
         },
         {
@@ -1081,7 +1206,8 @@
           "style": "step",
           "number": 6,
           "text": {
-            "en": "On your next turn, <b>ask your fellow PCs one of these</b>. When others ask you, answer as you like."
+            "en": "On your next turn, <b>ask your fellow PCs one of these</b>. When others ask you, answer as you like.",
+            "de": "Bei deinem nächsten Zug <b>stell deinen Mit-SC eine dieser Fragen</b>. Wenn andere dich fragen, antworte, wie du magst."
           }
         },
         {
@@ -1089,7 +1215,8 @@
           "type": "text",
           "style": "question",
           "text": {
-            "en": "Which one of you is or was part of my crew?"
+            "en": "Which one of you is or was part of my crew?",
+            "de": "Wer von euch ist oder war Teil meines Trupps?"
           }
         },
         {
@@ -1097,7 +1224,8 @@
           "type": "text",
           "style": "question",
           "text": {
-            "en": "Which one of you have I promised to keep safe?"
+            "en": "Which one of you have I promised to keep safe?",
+            "de": "Wem von euch habe ich versprochen, ihn zu beschützen?"
           }
         },
         {
@@ -1105,7 +1233,8 @@
           "type": "text",
           "style": "question",
           "text": {
-            "en": "Which one of you do I still have doubts about?"
+            "en": "Which one of you do I still have doubts about?",
+            "de": "An wem von euch habe ich noch immer Zweifel?"
           }
         },
         {
@@ -1113,7 +1242,8 @@
           "type": "text",
           "style": "question",
           "text": {
-            "en": "Which one of you ignored my orders and got someone killed?"
+            "en": "Which one of you ignored my orders and got someone killed?",
+            "de": "Wer von euch hat meine Befehle missachtet und dadurch jemanden getötet?"
           }
         },
         {
@@ -1122,7 +1252,8 @@
           "style": "step",
           "number": 7,
           "text": {
-            "en": "Go around again. Ask another question from 6, or pass. When everyone has passed, go on."
+            "en": "Go around again. Ask another question from 6, or pass. When everyone has passed, go on.",
+            "de": "Noch eine Runde. Stell eine weitere Frage aus 6 oder passe. Wenn alle gepasst haben, geht weiter."
           }
         },
         {
@@ -1131,7 +1262,8 @@
           "style": "step",
           "number": 8,
           "text": {
-            "en": "Add your home to the steading playbook. When everyone is done, let spring burst forth!"
+            "en": "Add your home to the steading playbook. When everyone is done, let spring burst forth!",
+            "de": "Trag dein Zuhause ins Siedlungs-Spielbuch ein. Wenn alle fertig sind, lasst den Frühling hereinbrechen!"
           }
         }
       ],
@@ -1171,7 +1303,8 @@
         "page": 126
       },
       "name": {
-        "en": "Armored"
+        "en": "Armored",
+        "de": "Gepanzert"
       },
       "tags": [
         "playbook-move",
@@ -1182,14 +1315,16 @@
           "id": "taken",
           "type": "checkbox",
           "label": {
-            "en": "Armored"
+            "en": "Armored",
+            "de": "Gepanzert"
           }
         },
         {
           "id": "trigger",
           "type": "trigger",
           "text": {
-            "en": "When you <b><i>carry a shield</i></b>"
+            "en": "When you <b><i>carry a shield</i></b>",
+            "de": "Wenn du <b><i>einen Schild trägst</i></b>"
           }
         },
         {
@@ -1197,7 +1332,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "When you <b><i>carry a shield</i></b>, mark only ◇ (instead of ◇◇). Also, you can ignore the <i>cumbersome</i> tag on any armor you wear."
+            "en": "When you <b><i>carry a shield</i></b>, mark only ◇ (instead of ◇◇). Also, you can ignore the <i>cumbersome</i> tag on any armor you wear.",
+            "de": "Wenn du <b><i>einen Schild trägst</i></b>, kreuze nur ◇ an (statt ◇◇). Außerdem kannst du den Tag <i>sperrig</i> bei jeder Rüstung ignorieren, die du trägst."
           }
         },
         {
@@ -1205,7 +1341,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "If you take this move at the start of play, add an ◇◇ iron hauberk, ◇◇ bronze cuirass, or ◇◇ scale coat to your inventory (all are 2 armor, <i>warm</i>, <i>cumbersome</i>)."
+            "en": "If you take this move at the start of play, add an ◇◇ iron hauberk, ◇◇ bronze cuirass, or ◇◇ scale coat to your inventory (all are 2 armor, <i>warm</i>, <i>cumbersome</i>).",
+            "de": "Nimmst du diesen Spielzug zu Spielbeginn, füge deinem Inventar ein ◇◇ eisernes Kettenhemd, einen ◇◇ Bronzekürass oder einen ◇◇ Schuppenpanzer hinzu (alle 2 Rüstung, <i>warm</i>, <i>sperrig</i>)."
           }
         }
       ],
@@ -1222,7 +1359,8 @@
         "page": 126
       },
       "name": {
-        "en": "Arts of War"
+        "en": "Arts of War",
+        "de": "Kriegskünste"
       },
       "tags": [
         "playbook-move",
@@ -1233,7 +1371,8 @@
           "id": "taken",
           "type": "checkbox",
           "label": {
-            "en": "Arts of War"
+            "en": "Arts of War",
+            "de": "Kriegskünste"
           },
           "timesTakeable": 2,
           "rule": {
@@ -1246,7 +1385,8 @@
           "type": "text",
           "style": "requirement",
           "text": {
-            "en": "(Requires level 2+, the Marshal)"
+            "en": "(Requires level 2+, the Marshal)",
+            "de": "(Erfordert Stufe 2+, Marschall)"
           }
         },
         {
@@ -1254,7 +1394,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "Take a move from the Fox, Heavy, Judge, Ranger, or Seeker playbooks, for which you otherwise qualify. You can pick from a different playbook each time. You can't take Improved Stat or Superior Stat."
+            "en": "Take a move from the Fox, Heavy, Judge, Ranger, or Seeker playbooks, for which you otherwise qualify. You can pick from a different playbook each time. You can't take Improved Stat or Superior Stat.",
+            "de": "Nimm einen Spielzug aus den Spielbüchern Fuchs, Haudegen, Richter, Waldläufer oder Sucher, für den du ansonsten die Voraussetzungen erfüllst. Du kannst jedes Mal aus einem anderen Spielbuch wählen. Du kannst nicht Verbesserter Wert oder Überragender Wert nehmen."
           }
         }
       ],
@@ -1271,7 +1412,8 @@
         "page": 126
       },
       "name": {
-        "en": "Crew"
+        "en": "Crew",
+        "de": "Trupp"
       },
       "tags": [
         "playbook-move",
@@ -1282,7 +1424,8 @@
           "id": "taken",
           "type": "checkbox",
           "label": {
-            "en": "Crew"
+            "en": "Crew",
+            "de": "Trupp"
           },
           "startsChecked": true
         },
@@ -1291,7 +1434,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "You've got a crew of stalwarts, six or so residents of Stonetop with some steel to them. See the Crew insert for details."
+            "en": "You've got a crew of stalwarts, six or so residents of Stonetop with some steel to them. See the Crew insert for details.",
+            "de": "Du hast einen Trupp von Getreuen, etwa sechs Einwohner von Stonetop mit Mumm in den Knochen. Details findest du im Beiblatt Trupp."
           }
         }
       ],
@@ -1308,7 +1452,8 @@
         "page": 126
       },
       "name": {
-        "en": "Veteran Crew"
+        "en": "Veteran Crew",
+        "de": "Veteranentrupp"
       },
       "tags": [
         "playbook-move",
@@ -1319,7 +1464,8 @@
           "id": "taken",
           "type": "checkbox",
           "label": {
-            "en": "Veteran Crew"
+            "en": "Veteran Crew",
+            "de": "Veteranentrupp"
           },
           "timesTakeable": 2,
           "rule": {
@@ -1333,7 +1479,8 @@
           "type": "text",
           "style": "requirement",
           "text": {
-            "en": "(Requires Crew)"
+            "en": "(Requires Crew)",
+            "de": "(Erfordert Trupp)"
           }
         },
         {
@@ -1341,28 +1488,32 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "Each time you take this move, pick 1. You can also choose to reselect their Instinct and Cost."
+            "en": "Each time you take this move, pick 1. You can also choose to reselect their Instinct and Cost.",
+            "de": "Jedes Mal, wenn du diesen Spielzug nimmst, wähle 1. Du kannst außerdem ihren Instinkt und Preis neu wählen."
           }
         },
         {
           "id": "box-1",
           "type": "checkbox",
           "label": {
-            "en": "Select 2 new tags for your Crew"
+            "en": "Select 2 new tags for your Crew",
+            "de": "Wähle 2 neue Merkmale für deinen Trupp"
           }
         },
         {
           "id": "box-2",
           "type": "checkbox",
           "label": {
-            "en": "Increase their damage die from d6 to d8"
+            "en": "Increase their damage die from d6 to d8",
+            "de": "Erhöhe ihren Schadenswürfel von d6 auf d8"
           }
         },
         {
           "id": "box-3",
           "type": "checkbox",
           "label": {
-            "en": "Increase their max HP by 2 each"
+            "en": "Increase their max HP by 2 each",
+            "de": "Erhöhe ihre maximalen HP um je 2"
           }
         }
       ],
@@ -1380,7 +1531,8 @@
         "page": 126
       },
       "name": {
-        "en": "Front Line Leader"
+        "en": "Front Line Leader",
+        "de": "Anführer der Ersten Reihe"
       },
       "tags": [
         "playbook-move",
@@ -1391,14 +1543,16 @@
           "id": "taken",
           "type": "checkbox",
           "label": {
-            "en": "Front Line Leader"
+            "en": "Front Line Leader",
+            "de": "Anführer der Ersten Reihe"
           }
         },
         {
           "id": "trigger",
           "type": "trigger",
           "text": {
-            "en": "When you <b><i>lead your crew into battle</i></b>"
+            "en": "When you <b><i>lead your crew into battle</i></b>",
+            "de": "Wenn du <b><i>deinen Trupp in die Schlacht führst</i></b>"
           }
         },
         {
@@ -1406,14 +1560,16 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "When you <b><i>lead your crew into battle</i></b>, hold 2 Presence. Spend Presence in lieu of your crew's Loyalty or as Readiness (as if you Defended them)."
+            "en": "When you <b><i>lead your crew into battle</i></b>, hold 2 Presence. Spend Presence in lieu of your crew's Loyalty or as Readiness (as if you Defended them).",
+            "de": "Wenn du <b><i>deinen Trupp in die Schlacht führst</i></b>, halte 2 Präsenz. Gib Präsenz anstelle der Loyalität deines Trupps oder als Bereitschaft aus (als hättest du sie Verteidigt)."
           }
         },
         {
           "id": "marks",
           "type": "track",
           "label": {
-            "en": "Front Line Leader"
+            "en": "Front Line Leader",
+            "de": "Anführer der Ersten Reihe"
           },
           "style": "boxes",
           "maximum": 2
@@ -1432,7 +1588,8 @@
         "page": 126
       },
       "name": {
-        "en": "Improved Stat"
+        "en": "Improved Stat",
+        "de": "Verbesserter Wert"
       },
       "tags": [
         "playbook-move",
@@ -1443,7 +1600,8 @@
           "id": "taken",
           "type": "checkbox",
           "label": {
-            "en": "Improved Stat"
+            "en": "Improved Stat",
+            "de": "Verbesserter Wert"
           },
           "timesTakeable": 3
         },
@@ -1452,7 +1610,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "Each time you take this move, increase one of your stats by 1 (to a max of +2)."
+            "en": "Each time you take this move, increase one of your stats by 1 (to a max of +2).",
+            "de": "Jedes Mal, wenn du diesen Spielzug nimmst, erhöhe einen deiner Werte um 1 (bis höchstens +2)."
           }
         }
       ],
@@ -1469,7 +1628,8 @@
         "page": 126
       },
       "name": {
-        "en": "Logistics"
+        "en": "Logistics",
+        "de": "Logistik"
       },
       "tags": [
         "playbook-move",
@@ -1480,7 +1640,8 @@
           "id": "taken",
           "type": "checkbox",
           "label": {
-            "en": "Logistics"
+            "en": "Logistics",
+            "de": "Logistik"
           },
           "startsChecked": true
         },
@@ -1488,7 +1649,8 @@
           "id": "trigger",
           "type": "trigger",
           "text": {
-            "en": "When you <b><i>have a steading Muster or Pull Together</i></b>"
+            "en": "When you <b><i>have a steading Muster or Pull Together</i></b>",
+            "de": "Wenn du <b><i>eine Siedlung Aufbieten oder Zusammenhalten lässt</i></b>"
           }
         },
         {
@@ -1496,7 +1658,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "When you <b><i>have a steading Muster or Pull Together</i></b>, or when you <b><i>Requisition</i></b>, you have advantage."
+            "en": "When you <b><i>have a steading Muster or Pull Together</i></b>, or when you <b><i>Requisition</i></b>, you have advantage.",
+            "de": "Wenn du <b><i>eine Siedlung Aufbieten oder Zusammenhalten lässt</i></b> oder wenn du <b><i>etwas Anforderst</i></b>, hast du Vorteil."
           }
         }
       ],
@@ -1513,7 +1676,8 @@
         "page": 126
       },
       "name": {
-        "en": "Read the Land"
+        "en": "Read the Land",
+        "de": "Das Gelände Lesen"
       },
       "tags": [
         "playbook-move",
@@ -1524,14 +1688,16 @@
           "id": "taken",
           "type": "checkbox",
           "label": {
-            "en": "Read the Land"
+            "en": "Read the Land",
+            "de": "Das Gelände Lesen"
           }
         },
         {
           "id": "trigger",
           "type": "trigger",
           "text": {
-            "en": "When you <b><i>first take a moment to survey the terrain</i></b>"
+            "en": "When you <b><i>first take a moment to survey the terrain</i></b>",
+            "de": "Wenn du <b><i>dir zum ersten Mal einen Moment nimmst, das Gelände zu überblicken</i></b>"
           }
         },
         {
@@ -1539,7 +1705,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "When you <b><i>first take a moment to survey the terrain</i></b>, ask the GM one of the following; gain advantage on your next roll to act on the answer."
+            "en": "When you <b><i>first take a moment to survey the terrain</i></b>, ask the GM one of the following; gain advantage on your next roll to act on the answer.",
+            "de": "Wenn du <b><i>dir zum ersten Mal einen Moment nimmst, das Gelände zu überblicken</i></b>, stelle der SL eine der folgenden Fragen; erhalte Vorteil auf deinen nächsten Wurf, um nach der Antwort zu handeln."
           }
         },
         {
@@ -1547,7 +1714,8 @@
           "type": "text",
           "style": "question",
           "text": {
-            "en": "What's the best way in, out, through, or past?"
+            "en": "What's the best way in, out, through, or past?",
+            "de": "Was ist der beste Weg hinein, hinaus, hindurch oder vorbei?"
           }
         },
         {
@@ -1555,7 +1723,8 @@
           "type": "text",
           "style": "question",
           "text": {
-            "en": "Where's the best spot for a trap or an ambush?"
+            "en": "Where's the best spot for a trap or an ambush?",
+            "de": "Wo ist der beste Ort für eine Falle oder einen Hinterhalt?"
           }
         },
         {
@@ -1563,7 +1732,8 @@
           "type": "text",
           "style": "question",
           "text": {
-            "en": "Where's the most defensible position?"
+            "en": "Where's the most defensible position?",
+            "de": "Wo ist die am besten zu verteidigende Stellung?"
           }
         },
         {
@@ -1571,7 +1741,8 @@
           "type": "text",
           "style": "question",
           "text": {
-            "en": "What here is out of place?"
+            "en": "What here is out of place?",
+            "de": "Was hier ist fehl am Platz?"
           }
         }
       ],
@@ -1588,7 +1759,8 @@
         "page": 126
       },
       "name": {
-        "en": "Prepare a Welcome"
+        "en": "Prepare a Welcome",
+        "de": "Einen Empfang Bereiten"
       },
       "tags": [
         "playbook-move",
@@ -1599,7 +1771,8 @@
           "id": "taken",
           "type": "checkbox",
           "label": {
-            "en": "Prepare a Welcome"
+            "en": "Prepare a Welcome",
+            "de": "Einen Empfang Bereiten"
           },
           "rule": {
             "requires": [
@@ -1612,14 +1785,16 @@
           "type": "text",
           "style": "requirement",
           "text": {
-            "en": "(Requires Read the Land)"
+            "en": "(Requires Read the Land)",
+            "de": "(Erfordert Das Gelände lesen)"
           }
         },
         {
           "id": "trigger",
           "type": "trigger",
           "text": {
-            "en": "When you <b><i>have your allies fortify a position and lie in wait for battle</i></b>"
+            "en": "When you <b><i>have your allies fortify a position and lie in wait for battle</i></b>",
+            "de": "Wenn du <b><i>deine Verbündeten eine Stellung befestigen und auf die Schlacht lauern lässt</i></b>"
           }
         },
         {
@@ -1627,7 +1802,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "When you <b><i>have your allies fortify a position and lie in wait for battle</i></b>, hold 1 Surprise if you're rushed or 2 Surprises if you can take your time."
+            "en": "When you <b><i>have your allies fortify a position and lie in wait for battle</i></b>, hold 1 Surprise if you're rushed or 2 Surprises if you can take your time.",
+            "de": "Wenn du <b><i>deine Verbündeten eine Stellung befestigen und auf die Schlacht lauern lässt</i></b>, halte 1 Überraschung, wenn ihr in Eile seid, oder 2 Überraschungen, wenn ihr euch Zeit lassen könnt."
           }
         },
         {
@@ -1635,7 +1811,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "Once battle is joined, spend 1 Surprise to reveal a ploy, defense, or dirty trick you prepared in advance and roll +INT: <b>on a 10+</b>, it works as well as can be expected, and you've still got a few tricks up your sleeve—regain 1 Surprise; <b>on a 7-9</b>, it works as well as can be expected."
+            "en": "Once battle is joined, spend 1 Surprise to reveal a ploy, defense, or dirty trick you prepared in advance and roll +INT: <b>on a 10+</b>, it works as well as can be expected, and you've still got a few tricks up your sleeve—regain 1 Surprise; <b>on a 7-9</b>, it works as well as can be expected.",
+            "de": "Hat die Schlacht begonnen, gib 1 Überraschung aus, um eine List, eine Verteidigung oder einen schmutzigen Trick zu enthüllen, den du vorbereitet hast, und würfle +INT: <b>bei 10+</b> funktioniert es so gut wie erhofft, und du hast noch ein paar Tricks im Ärmel – erhalte 1 Überraschung zurück; <b>bei 7-9</b> funktioniert es so gut wie erhofft."
           }
         },
         {
@@ -1649,17 +1826,20 @@
           "id": "results",
           "type": "results",
           "strongHit": {
-            "en": "It works as well as can be expected, and you've still got a few tricks up your sleeve—regain 1 Surprise"
+            "en": "It works as well as can be expected, and you've still got a few tricks up your sleeve—regain 1 Surprise",
+            "de": "Funktioniert es so gut wie erhofft, und du hast noch ein paar Tricks im Ärmel – erhalte 1 Überraschung zurück"
           },
           "weakHit": {
-            "en": "It works as well as can be expected."
+            "en": "It works as well as can be expected.",
+            "de": "Funktioniert es so gut wie erhofft."
           }
         },
         {
           "id": "marks",
           "type": "track",
           "label": {
-            "en": "Prepare a Welcome"
+            "en": "Prepare a Welcome",
+            "de": "Einen Empfang Bereiten"
           },
           "style": "boxes",
           "maximum": 2
@@ -1679,7 +1859,8 @@
         "page": 126
       },
       "name": {
-        "en": "Set-up Strike"
+        "en": "Set-up Strike",
+        "de": "Steilvorlage"
       },
       "tags": [
         "playbook-move",
@@ -1690,14 +1871,16 @@
           "id": "taken",
           "type": "checkbox",
           "label": {
-            "en": "Set-up Strike"
+            "en": "Set-up Strike",
+            "de": "Steilvorlage"
           }
         },
         {
           "id": "trigger",
           "type": "trigger",
           "text": {
-            "en": "When you <b><i>Clash and get a 7+</i></b>"
+            "en": "When you <b><i>Clash and get a 7+</i></b>",
+            "de": "Wenn du <b><i>Klingen kreuzt und 7+ erzielst</i></b>"
           }
         },
         {
@@ -1705,7 +1888,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "When you <b><i>Clash and get a 7+</i></b>, you can choose to deal damage with disadvantage. If you do, you create an opening for ally to act on, as if you provided Aid. Describe it!"
+            "en": "When you <b><i>Clash and get a 7+</i></b>, you can choose to deal damage with disadvantage. If you do, you create an opening for ally to act on, as if you provided Aid. Describe it!",
+            "de": "Wenn du <b><i>Klingen kreuzt und 7+ erzielst</i></b>, kannst du dich entscheiden, Schaden mit Nachteil zu verursachen. Tust du das, schaffst du eine Lücke, die ein Verbündeter nutzen kann, als hättest du Hilfe geleistet. Beschreibe sie!"
           }
         }
       ],
@@ -1722,7 +1906,8 @@
         "page": 126
       },
       "name": {
-        "en": "Shake It Off"
+        "en": "Shake It Off",
+        "de": "Reiss Dich Zusammen"
       },
       "tags": [
         "playbook-move",
@@ -1733,14 +1918,16 @@
           "id": "taken",
           "type": "checkbox",
           "label": {
-            "en": "Shake It Off"
+            "en": "Shake It Off",
+            "de": "Reiss Dich Zusammen"
           }
         },
         {
           "id": "trigger",
           "type": "trigger",
           "text": {
-            "en": "When you <b><i>order an ally to overcome fear, pain, doubt, or delusion</i></b>"
+            "en": "When you <b><i>order an ally to overcome fear, pain, doubt, or delusion</i></b>",
+            "de": "Wenn du <b><i>einem Verbündeten befiehlst, Angst, Schmerz, Zweifel oder Wahn zu überwinden</i></b>"
           }
         },
         {
@@ -1756,7 +1943,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "<b>on a 7-9</b>, a PC gets advantage to do it; an NPC will do it, but they'll need time, they'll resent you, or they'll feel humiliated (GM decides)."
+            "en": "<b>on a 7-9</b>, a PC gets advantage to do it; an NPC will do it, but they'll need time, they'll resent you, or they'll feel humiliated (GM decides).",
+            "de": "<b>bei 7-9</b> erhält ein SC Vorteil, es zu tun; ein NSC tut es, aber er braucht Zeit, grollt dir oder fühlt sich gedemütigt (die SL entscheidet)."
           }
         },
         {
@@ -1770,7 +1958,8 @@
           "id": "results",
           "type": "results",
           "strongHit": {
-            "en": "They do it"
+            "en": "They do it",
+            "de": "Tut er es"
           },
           "weakHit": {
             "en": "A PC gets advantage to do it; an NPC will do it, but they'll need time, they'll resent you, or they'll feel humiliated (GM decides)."
@@ -1790,7 +1979,8 @@
         "page": 126
       },
       "name": {
-        "en": "Shield Wall"
+        "en": "Shield Wall",
+        "de": "Schildwall"
       },
       "tags": [
         "playbook-move",
@@ -1801,14 +1991,16 @@
           "id": "taken",
           "type": "checkbox",
           "label": {
-            "en": "Shield Wall"
+            "en": "Shield Wall",
+            "de": "Schildwall"
           }
         },
         {
           "id": "trigger",
           "type": "trigger",
           "text": {
-            "en": "When you <b><i>have your crew form a shield wall</i></b>"
+            "en": "When you <b><i>have your crew form a shield wall</i></b>",
+            "de": "Wenn du <b><i>deinen Trupp einen Schildwall bilden lässt</i></b>"
           }
         },
         {
@@ -1816,7 +2008,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "When you <b><i>have your crew form a shield wall</i></b>, they Defend with advantage and <b>on a 7+</b> they hold +2 Readiness (instead of the usual +1 for shields). <b><i>As long as they maintain formation</i></b>, they can go on the offensive without losing Readiness."
+            "en": "When you <b><i>have your crew form a shield wall</i></b>, they Defend with advantage and <b>on a 7+</b> they hold +2 Readiness (instead of the usual +1 for shields). <b><i>As long as they maintain formation</i></b>, they can go on the offensive without losing Readiness.",
+            "de": "Wenn du <b><i>deinen Trupp einen Schildwall bilden lässt</i></b>, Verteidigt er mit Vorteil und hält <b>bei 7+</b> +2 Bereitschaft (statt der üblichen +1 für Schilde). <b><i>Solange er die Formation hält</i></b>, kann er in die Offensive gehen, ohne Bereitschaft zu verlieren."
           }
         }
       ],
@@ -1833,7 +2026,8 @@
         "page": 127
       },
       "name": {
-        "en": "Sir, Permission to Die, Sir"
+        "en": "Sir, Permission to Die, Sir",
+        "de": "Sir, Erlaubnis zu Sterben, Sir"
       },
       "tags": [
         "playbook-move",
@@ -1844,14 +2038,16 @@
           "id": "taken",
           "type": "checkbox",
           "label": {
-            "en": "Sir, Permission to Die, Sir"
+            "en": "Sir, Permission to Die, Sir",
+            "de": "Sir, Erlaubnis zu Sterben, Sir"
           }
         },
         {
           "id": "trigger",
           "type": "trigger",
           "text": {
-            "en": "When <b><i>one of your followers would die</i></b>"
+            "en": "When <b><i>one of your followers would die</i></b>",
+            "de": "Wenn <b><i>einer deiner Gefolgsleute sterben würde</i></b>"
           }
         },
         {
@@ -1859,7 +2055,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "When <b><i>one of your followers would die</i></b>, you can spend 1 of their Loyalty to have them survive (out of the action, but alive). If you let them go, mark XP."
+            "en": "When <b><i>one of your followers would die</i></b>, you can spend 1 of their Loyalty to have them survive (out of the action, but alive). If you let them go, mark XP.",
+            "de": "Wenn <b><i>einer deiner Gefolgsleute sterben würde</i></b>, kannst du 1 seiner Loyalität ausgeben, damit er überlebt (außer Gefecht, aber am Leben). Lässt du ihn ziehen, kreuze XP an."
           }
         }
       ],
@@ -1876,7 +2073,8 @@
         "page": 127
       },
       "name": {
-        "en": "Speak Softly"
+        "en": "Speak Softly",
+        "de": "Sanfte Worte"
       },
       "tags": [
         "playbook-move",
@@ -1887,14 +2085,16 @@
           "id": "taken",
           "type": "checkbox",
           "label": {
-            "en": "Speak Softly"
+            "en": "Speak Softly",
+            "de": "Sanfte Worte"
           }
         },
         {
           "id": "trigger",
           "type": "trigger",
           "text": {
-            "en": "When you <b><i>offer peace but your enemy refuses</i></b>"
+            "en": "When you <b><i>offer peace but your enemy refuses</i></b>",
+            "de": "Wenn du <b><i>Frieden anbietest, dein Feind aber ablehnt</i></b>"
           }
         },
         {
@@ -1902,7 +2102,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "When you <b><i>offer peace but your enemy refuses</i></b>, gain advantage on your next roll against them."
+            "en": "When you <b><i>offer peace but your enemy refuses</i></b>, gain advantage on your next roll against them.",
+            "de": "Wenn du <b><i>Frieden anbietest, dein Feind aber ablehnt</i></b>, erhalte Vorteil auf deinen nächsten Wurf gegen ihn."
           }
         }
       ],
@@ -1919,7 +2120,8 @@
         "page": 127
       },
       "name": {
-        "en": "Stentorian"
+        "en": "Stentorian",
+        "de": "Stentorstimme"
       },
       "tags": [
         "playbook-move",
@@ -1930,14 +2132,16 @@
           "id": "taken",
           "type": "checkbox",
           "label": {
-            "en": "Stentorian"
+            "en": "Stentorian",
+            "de": "Stentorstimme"
           }
         },
         {
           "id": "trigger",
           "type": "trigger",
           "text": {
-            "en": "When you <b><i>raise your voice</i></b>"
+            "en": "When you <b><i>raise your voice</i></b>",
+            "de": "Wenn du <b><i>deine Stimme erhebst</i></b>"
           }
         },
         {
@@ -1945,7 +2149,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "When you <b><i>raise your voice</i></b>, it carries far and cuts through even the din of battle. When you <b><i>go into battle</i></b>, hold 2 Command. Spend 1 Command to shout an order or warning and pick 1:"
+            "en": "When you <b><i>raise your voice</i></b>, it carries far and cuts through even the din of battle. When you <b><i>go into battle</i></b>, hold 2 Command. Spend 1 Command to shout an order or warning and pick 1:",
+            "de": "Wenn du <b><i>deine Stimme erhebst</i></b>, trägt sie weit und durchdringt selbst den Lärm der Schlacht. Wenn du <b><i>in die Schlacht ziehst</i></b>, halte 2 Kommando. Gib 1 Kommando aus, um einen Befehl oder eine Warnung zu rufen, und wähle 1:"
           }
         },
         {
@@ -1953,7 +2158,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "PCs get advantage on their next roll to do as you say"
+            "en": "PCs get advantage on their next roll to do as you say",
+            "de": "SC erhalten Vorteil auf ihren nächsten Wurf, deiner Anweisung zu folgen"
           }
         },
         {
@@ -1961,14 +2167,16 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "You have advantage to Order Followers or Deploy"
+            "en": "You have advantage to Order Followers or Deploy",
+            "de": "Du hast Vorteil, um Gefolgsleute zu befehligen oder Auszurücken"
           }
         },
         {
           "id": "marks",
           "type": "track",
           "label": {
-            "en": "Stentorian"
+            "en": "Stentorian",
+            "de": "Stentorstimme"
           },
           "style": "boxes",
           "maximum": 2
@@ -1987,7 +2195,8 @@
         "page": 127
       },
       "name": {
-        "en": "Take the Measure"
+        "en": "Take the Measure",
+        "de": "Mass Nehmen"
       },
       "tags": [
         "playbook-move",
@@ -1998,14 +2207,16 @@
           "id": "taken",
           "type": "checkbox",
           "label": {
-            "en": "Take the Measure"
+            "en": "Take the Measure",
+            "de": "Mass Nehmen"
           }
         },
         {
           "id": "trigger",
           "type": "trigger",
           "text": {
-            "en": "When you <b><i>size someone up</i></b>"
+            "en": "When you <b><i>size someone up</i></b>",
+            "de": "Wenn du <b><i>jemanden abschätzt</i></b>"
           }
         },
         {
@@ -2013,7 +2224,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "When you <b><i>size someone up</i></b>, ask their player one of the questions below and get an honest answer. If they <b><i>fear or respect you</i></b> (their call), you can ask another question. You can't use this move on them again until your relationship significantly changes."
+            "en": "When you <b><i>size someone up</i></b>, ask their player one of the questions below and get an honest answer. If they <b><i>fear or respect you</i></b> (their call), you can ask another question. You can't use this move on them again until your relationship significantly changes.",
+            "de": "Wenn du <b><i>jemanden abschätzt</i></b>, stelle seinem Spieler eine der Fragen unten und erhalte eine ehrliche Antwort. Wenn er <b><i>dich fürchtet oder respektiert</i></b> (seine Entscheidung), darfst du eine weitere Frage stellen. Du kannst diesen Spielzug erst wieder bei ihm einsetzen, wenn sich eure Beziehung wesentlich verändert hat."
           }
         },
         {
@@ -2021,7 +2233,8 @@
           "type": "text",
           "style": "question",
           "text": {
-            "en": "Can I trust them (to ______ )?"
+            "en": "Can I trust them (to ______ )?",
+            "de": "Kann ich ihm vertrauen (dass er ______ )?"
           }
         },
         {
@@ -2029,7 +2242,8 @@
           "type": "text",
           "style": "question",
           "text": {
-            "en": "What do they intend to do?"
+            "en": "What do they intend to do?",
+            "de": "Was hat er vor?"
           }
         },
         {
@@ -2037,7 +2251,8 @@
           "type": "text",
           "style": "question",
           "text": {
-            "en": "How are they most useful/dangerous?"
+            "en": "How are they most useful/dangerous?",
+            "de": "Wie ist er am nützlichsten/gefährlichsten?"
           }
         },
         {
@@ -2045,7 +2260,8 @@
           "type": "text",
           "style": "question",
           "text": {
-            "en": "What weakness of theirs can I exploit?"
+            "en": "What weakness of theirs can I exploit?",
+            "de": "Welche seiner Schwächen kann ich ausnutzen?"
           }
         }
       ],
@@ -2062,7 +2278,8 @@
         "page": 127
       },
       "name": {
-        "en": "We Happy Few"
+        "en": "We Happy Few",
+        "de": "Wir Glücklichen Wenigen"
       },
       "tags": [
         "playbook-move",
@@ -2073,14 +2290,16 @@
           "id": "taken",
           "type": "checkbox",
           "label": {
-            "en": "We Happy Few"
+            "en": "We Happy Few",
+            "de": "Wir Glücklichen Wenigen"
           }
         },
         {
           "id": "trigger",
           "type": "trigger",
           "text": {
-            "en": "When you <b><i>give an inspiring speech to your allies before facing a dire threat</i></b>"
+            "en": "When you <b><i>give an inspiring speech to your allies before facing a dire threat</i></b>",
+            "de": "Wenn du <b><i>deinen Verbündeten eine mitreißende Rede hältst, bevor ihr einer schrecklichen Bedrohung gegenübertretet</i></b>"
           }
         },
         {
@@ -2088,7 +2307,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "When you <b><i>give an inspiring speech to your allies before facing a dire threat</i></b>, roll +CHA: <b>on a 10+</b>, each ally holds 2 Inspiration; <b>on a 7-9</b>, each ally holds 1 Inspiration; <b>on a 6-</b>, each ally holds 1, but you have disadvantage on all rolls until you share your nagging doubts with someone else."
+            "en": "When you <b><i>give an inspiring speech to your allies before facing a dire threat</i></b>, roll +CHA: <b>on a 10+</b>, each ally holds 2 Inspiration; <b>on a 7-9</b>, each ally holds 1 Inspiration; <b>on a 6-</b>, each ally holds 1, but you have disadvantage on all rolls until you share your nagging doubts with someone else.",
+            "de": "Wenn du <b><i>deinen Verbündeten eine mitreißende Rede hältst, bevor ihr einer schrecklichen Bedrohung gegenübertretet</i></b>, würfle +CHA: <b>bei 10+</b> hält jeder Verbündete 2 Inspiration; <b>bei 7-9</b> hält jeder Verbündete 1 Inspiration; <b>bei 6-</b> hält jeder Verbündete 1, aber du hast Nachteil auf alle Würfe, bis du deine nagenden Zweifel jemand anderem anvertraust."
           }
         },
         {
@@ -2096,7 +2316,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "Once battle is joined, your allies can spend their Inspiration at any time, 1-for-1 to do the following:"
+            "en": "Once battle is joined, your allies can spend their Inspiration at any time, 1-for-1 to do the following:",
+            "de": "Hat die Schlacht begonnen, können deine Verbündeten ihre Inspiration jederzeit 1 zu 1 ausgeben, um Folgendes zu tun:"
           }
         },
         {
@@ -2104,7 +2325,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "Act fearlessly in the face of terror or overwhelming odds"
+            "en": "Act fearlessly in the face of terror or overwhelming odds",
+            "de": "Furchtlos handeln angesichts von Schrecken oder erdrückender Übermacht"
           }
         },
         {
@@ -2112,7 +2334,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "Keep 1 HP instead of being reduced to 0 HP"
+            "en": "Keep 1 HP instead of being reduced to 0 HP",
+            "de": "1 HP behalten, statt auf 0 HP zu fallen"
           }
         },
         {
@@ -2120,7 +2343,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "Add 1d6 to a damage roll they just made"
+            "en": "Add 1d6 to a damage roll they just made",
+            "de": "1d6 zu einem gerade gewürfelten Schadenswurf addieren"
           }
         },
         {
@@ -2134,13 +2358,16 @@
           "id": "results",
           "type": "results",
           "strongHit": {
-            "en": "Each ally holds 2 Inspiration"
+            "en": "Each ally holds 2 Inspiration",
+            "de": "Hält jeder Verbündete 2 Inspiration"
           },
           "weakHit": {
-            "en": "Each ally holds 1 Inspiration"
+            "en": "Each ally holds 1 Inspiration",
+            "de": "Hält jeder Verbündete 1 Inspiration"
           },
           "miss": {
-            "en": "Each ally holds 1, but you have disadvantage on all rolls until you share your nagging doubts with someone else."
+            "en": "Each ally holds 1, but you have disadvantage on all rolls until you share your nagging doubts with someone else.",
+            "de": "Hält jeder Verbündete 1, aber du hast Nachteil auf alle Würfe, bis du deine nagenden Zweifel jemand anderem anvertraust."
           }
         }
       ],
@@ -2157,7 +2384,8 @@
         "page": 127
       },
       "name": {
-        "en": "Battlefield Grace"
+        "en": "Battlefield Grace",
+        "de": "Anmut im Gefecht"
       },
       "tags": [
         "playbook-move",
@@ -2168,7 +2396,8 @@
           "id": "taken",
           "type": "checkbox",
           "label": {
-            "en": "Battlefield Grace"
+            "en": "Battlefield Grace",
+            "de": "Anmut im Gefecht"
           },
           "rule": {
             "minimumLevel": 6,
@@ -2182,14 +2411,16 @@
           "type": "text",
           "style": "requirement",
           "text": {
-            "en": "(Requires level 6+ and Front Line Leader)"
+            "en": "(Requires level 6+ and Front Line Leader)",
+            "de": "(Erfordert Stufe 6+ und Anführer der ersten Reihe)"
           }
         },
         {
           "id": "trigger",
           "type": "trigger",
           "text": {
-            "en": "When you <b><i>take damage while leading your allies in battle</i></b>"
+            "en": "When you <b><i>take damage while leading your allies in battle</i></b>",
+            "de": "Wenn du <b><i>Schaden erleidest, während du deine Verbündeten in die Schlacht führst</i></b>"
           }
         },
         {
@@ -2197,7 +2428,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "When you <b><i>take damage while leading your allies in battle</i></b>, the damage roll has disadvantage."
+            "en": "When you <b><i>take damage while leading your allies in battle</i></b>, the damage roll has disadvantage.",
+            "de": "Wenn du <b><i>Schaden erleidest, während du deine Verbündeten in die Schlacht führst</i></b>, hat der Schadenswurf Nachteil."
           }
         }
       ],
@@ -2215,7 +2447,8 @@
         "page": 127
       },
       "name": {
-        "en": "Heroes to the Last"
+        "en": "Heroes to the Last",
+        "de": "Helden Bis Zuletzt"
       },
       "tags": [
         "playbook-move",
@@ -2226,7 +2459,8 @@
           "id": "taken",
           "type": "checkbox",
           "label": {
-            "en": "Heroes to the Last"
+            "en": "Heroes to the Last",
+            "de": "Helden Bis Zuletzt"
           },
           "timesTakeable": 2,
           "rule": {
@@ -2241,7 +2475,8 @@
           "type": "text",
           "style": "requirement",
           "text": {
-            "en": "(Requires level 6+ and Veteran Crew)"
+            "en": "(Requires level 6+ and Veteran Crew)",
+            "de": "(Erfordert Stufe 6+ und Veteranentrupp)"
           }
         },
         {
@@ -2249,35 +2484,40 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "Each time you take this move, pick 1:"
+            "en": "Each time you take this move, pick 1:",
+            "de": "Jedes Mal, wenn du diesen Spielzug nimmst, wähle 1:"
           }
         },
         {
           "id": "box-1",
           "type": "checkbox",
           "label": {
-            "en": "They are <i>exceptional</i> (and roll +2 instead of +1)"
+            "en": "They are <i>exceptional</i> (and roll +2 instead of +1)",
+            "de": "Sie sind <i>außergewöhnlich</i> (und würfeln +2 statt +1)"
           }
         },
         {
           "id": "box-2",
           "type": "checkbox",
           "label": {
-            "en": "They are inured to terror & horror"
+            "en": "They are inured to terror & horror",
+            "de": "Sie sind abgehärtet gegen Schrecken & Grauen"
           }
         },
         {
           "id": "box-3",
           "type": "checkbox",
           "label": {
-            "en": "Increase their max HP by 4 each"
+            "en": "Increase their max HP by 4 each",
+            "de": "Erhöhe ihre maximalen HP um je 4"
           }
         },
         {
           "id": "box-4",
           "type": "checkbox",
           "label": {
-            "en": "Increase their damage die one size (max d10)"
+            "en": "Increase their damage die one size (max d10)",
+            "de": "Erhöhe ihren Schadenswürfel um eine Stufe (max. d10)"
           }
         }
       ],
@@ -2295,7 +2535,8 @@
         "page": 127
       },
       "name": {
-        "en": "Focus Fire"
+        "en": "Focus Fire",
+        "de": "Feuer Konzentrieren"
       },
       "tags": [
         "playbook-move",
@@ -2306,7 +2547,8 @@
           "id": "taken",
           "type": "checkbox",
           "label": {
-            "en": "Focus Fire"
+            "en": "Focus Fire",
+            "de": "Feuer Konzentrieren"
           },
           "rule": {
             "minimumLevel": 6,
@@ -2320,7 +2562,8 @@
           "type": "text",
           "style": "requirement",
           "text": {
-            "en": "(Requires level 6+, Stentorian)"
+            "en": "(Requires level 6+, Stentorian)",
+            "de": "(Erfordert Stufe 6+, Stentorstimme)"
           }
         },
         {
@@ -2328,7 +2571,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "You can spend 1 Command to order your allies to bring down a foe. If you do, each ally has advantage on their next damage roll against that foe."
+            "en": "You can spend 1 Command to order your allies to bring down a foe. If you do, each ally has advantage on their next damage roll against that foe.",
+            "de": "Du kannst 1 Kommando ausgeben, um deinen Verbündeten zu befehlen, einen Feind zu Fall zu bringen. Tust du das, hat jeder Verbündete Vorteil auf seinen nächsten Schadenswurf gegen diesen Feind."
           }
         }
       ],
@@ -2346,7 +2590,8 @@
         "page": 127
       },
       "name": {
-        "en": "Like an Open Book"
+        "en": "Like an Open Book",
+        "de": "Wie ein Offenes Buch"
       },
       "tags": [
         "playbook-move",
@@ -2357,7 +2602,8 @@
           "id": "taken",
           "type": "checkbox",
           "label": {
-            "en": "Like an Open Book"
+            "en": "Like an Open Book",
+            "de": "Wie ein Offenes Buch"
           },
           "rule": {
             "minimumLevel": 6,
@@ -2371,14 +2617,16 @@
           "type": "text",
           "style": "requirement",
           "text": {
-            "en": "(Requires level 6+ and Take the Measure)"
+            "en": "(Requires level 6+ and Take the Measure)",
+            "de": "(Erfordert Stufe 6+ und Maß nehmen)"
           }
         },
         {
           "id": "trigger",
           "type": "trigger",
           "text": {
-            "en": "When you <b><i>Take the Measure of someone who fears or respects you</i></b>"
+            "en": "When you <b><i>Take the Measure of someone who fears or respects you</i></b>",
+            "de": "Wenn du <b><i>bei jemandem Maß nimmst, der dich fürchtet oder respektiert</i></b>"
           }
         },
         {
@@ -2386,7 +2634,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "When you <b><i>Take the Measure of someone who fears or respects you</i></b>, your second question can be anything you want. The GM might ask how you could possibly know this; tell them or ask something else."
+            "en": "When you <b><i>Take the Measure of someone who fears or respects you</i></b>, your second question can be anything you want. The GM might ask how you could possibly know this; tell them or ask something else.",
+            "de": "Wenn du <b><i>bei jemandem Maß nimmst, der dich fürchtet oder respektiert</i></b>, darf deine zweite Frage alles sein, was du willst. Die SL fragt vielleicht, woher du das überhaupt wissen könntest; sag es ihr oder frag etwas anderes."
           }
         }
       ],
@@ -2404,7 +2653,8 @@
         "page": 127
       },
       "name": {
-        "en": "Noble Mien"
+        "en": "Noble Mien",
+        "de": "Edles Auftreten"
       },
       "tags": [
         "playbook-move",
@@ -2415,7 +2665,8 @@
           "id": "taken",
           "type": "checkbox",
           "label": {
-            "en": "Noble Mien"
+            "en": "Noble Mien",
+            "de": "Edles Auftreten"
           },
           "rule": {
             "minimumLevel": 6
@@ -2426,14 +2677,16 @@
           "type": "text",
           "style": "requirement",
           "text": {
-            "en": "(Requires level 6+)"
+            "en": "(Requires level 6+)",
+            "de": "(Erfordert Stufe 6+)"
           }
         },
         {
           "id": "trigger",
           "type": "trigger",
           "text": {
-            "en": "When you <b><i>lead an NPC through danger and return them to safety</i></b>"
+            "en": "When you <b><i>lead an NPC through danger and return them to safety</i></b>",
+            "de": "Wenn du <b><i>einen NSC durch Gefahr führst und ihn in Sicherheit zurückbringst</i></b>"
           }
         },
         {
@@ -2441,7 +2694,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "When you <b><i>lead an NPC through danger and return them to safety</i></b>, if they aren't part of your crew they will either offer to join your crew or pledge their future aid and support."
+            "en": "When you <b><i>lead an NPC through danger and return them to safety</i></b>, if they aren't part of your crew they will either offer to join your crew or pledge their future aid and support.",
+            "de": "Wenn du <b><i>einen NSC durch Gefahr führst und ihn in Sicherheit zurückbringst</i></b>, bietet er – falls er nicht zu deinem Trupp gehört – entweder an, deinem Trupp beizutreten, oder sagt dir seine künftige Hilfe und Unterstützung zu."
           }
         }
       ],
@@ -2458,7 +2712,8 @@
         "page": 127
       },
       "name": {
-        "en": "Peace Through Strength"
+        "en": "Peace Through Strength",
+        "de": "Frieden Durch Stärke"
       },
       "tags": [
         "playbook-move",
@@ -2469,7 +2724,8 @@
           "id": "taken",
           "type": "checkbox",
           "label": {
-            "en": "Peace Through Strength"
+            "en": "Peace Through Strength",
+            "de": "Frieden Durch Stärke"
           },
           "rule": {
             "minimumLevel": 6,
@@ -2483,14 +2739,16 @@
           "type": "text",
           "style": "requirement",
           "text": {
-            "en": "(Requires level 6+ and Speak Softly)"
+            "en": "(Requires level 6+ and Speak Softly)",
+            "de": "(Erfordert Stufe 6+ und Sanfte Worte)"
           }
         },
         {
           "id": "trigger",
           "type": "trigger",
           "text": {
-            "en": "When you <b><i>stand ready to fight alongside like-minded allies</i></b>"
+            "en": "When you <b><i>stand ready to fight alongside like-minded allies</i></b>",
+            "de": "Wenn du <b><i>kampfbereit an der Seite gleichgesinnter Verbündeter stehst</i></b>"
           }
         },
         {
@@ -2498,7 +2756,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "When you <b><i>stand ready to fight alongside like-minded allies</i></b>, anything capable of fear recognizes you as a serious threat and treats you accordingly."
+            "en": "When you <b><i>stand ready to fight alongside like-minded allies</i></b>, anything capable of fear recognizes you as a serious threat and treats you accordingly.",
+            "de": "Wenn du <b><i>kampfbereit an der Seite gleichgesinnter Verbündeter stehst</i></b>, erkennt dich alles, was Furcht empfinden kann, als ernste Bedrohung und behandelt dich entsprechend."
           }
         }
       ],
@@ -2516,7 +2775,8 @@
         "page": 127
       },
       "name": {
-        "en": "Superior Stat"
+        "en": "Superior Stat",
+        "de": "Überragender Wert"
       },
       "tags": [
         "playbook-move",
@@ -2527,7 +2787,8 @@
           "id": "taken",
           "type": "checkbox",
           "label": {
-            "en": "Superior Stat"
+            "en": "Superior Stat",
+            "de": "Überragender Wert"
           },
           "rule": {
             "minimumLevel": 6
@@ -2538,7 +2799,8 @@
           "type": "text",
           "style": "requirement",
           "text": {
-            "en": "(Requires level 6+)"
+            "en": "(Requires level 6+)",
+            "de": "(Erfordert Stufe 6+)"
           }
         },
         {
@@ -2546,7 +2808,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "Increase one of your stats by +1 (to a max of +3)."
+            "en": "Increase one of your stats by +1 (to a max of +3).",
+            "de": "Erhöhe einen deiner Werte um +1 (bis höchstens +3)."
           }
         }
       ],

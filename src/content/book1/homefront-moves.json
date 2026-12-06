@@ -15,7 +15,8 @@
         "page": 517
       },
       "name": {
-        "en": "Seasons Change"
+        "en": "Seasons Change",
+        "de": "Die Jahreszeiten wechseln"
       },
       "tags": [
         "homefront-move"
@@ -26,7 +27,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "When <b><i>spring bursts forth upon the land</i></b>, whoever is the most hopeful rolls +Fortunes: <b>on a 10+</b>, pick 1 seasonal gain; <b>on a 7-9</b>, pick 1 seasonal gain, but a threat to the steading makes itself known or gets worse; <b>on a 6-</b>, threats abound (and don't mark XP)."
+            "en": "When <b><i>spring bursts forth upon the land</i></b>, whoever is the most hopeful rolls +Fortunes: <b>on a 10+</b>, pick 1 seasonal gain; <b>on a 7-9</b>, pick 1 seasonal gain, but a threat to the steading makes itself known or gets worse; <b>on a 6-</b>, threats abound (and don't mark XP).",
+            "de": "Wenn <b><i>der Frühling über das Land hereinbricht</i></b>, würfelt, wer am hoffnungsvollsten ist, +Geschick: <b>bei 10+</b> wähle 1 jahreszeitlichen Gewinn; <b>bei 7-9</b> wähle 1 jahreszeitlichen Gewinn, aber eine Bedrohung für die Siedlung zeigt sich oder wird schlimmer; <b>bei 6-</b> wimmelt es von Bedrohungen (und kreuze kein XP an)."
           }
         },
         {
@@ -34,7 +36,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "Whatever the result, reset Fortunes to +1."
+            "en": "Whatever the result, reset Fortunes to +1.",
+            "de": "Unabhängig vom Ergebnis wird das Geschick auf +1 zurückgesetzt."
           }
         },
         {
@@ -42,7 +45,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "When <b><i>the hot days of summer settle across the land</i></b>, whoever is most content rolls +Fortunes:"
+            "en": "When <b><i>the hot days of summer settle across the land</i></b>, whoever is most content rolls +Fortunes:",
+            "de": "Wenn <b><i>sich die heißen Sommertage über das Land legen</i></b>, würfelt, wer am zufriedensten ist, +Geschick:"
           }
         },
         {
@@ -50,7 +54,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "<b>on a 10+</b>, pick 2 seasonal gains; <b>on a 7-9</b>, pick 1 seasonal gain; <b>on a 6-</b>, a threat to the steading makes itself known or gets worse (and don't mark XP)."
+            "en": "<b>on a 10+</b>, pick 2 seasonal gains; <b>on a 7-9</b>, pick 1 seasonal gain; <b>on a 6-</b>, a threat to the steading makes itself known or gets worse (and don't mark XP).",
+            "de": "<b>bei 10+</b> wähle 2 jahreszeitliche Gewinne; <b>bei 7-9</b> wähle 1 jahreszeitlichen Gewinn; <b>bei 6-</b> zeigt sich eine Bedrohung für die Siedlung oder wird schlimmer (und kreuze kein XP an)."
           }
         },
         {
@@ -58,7 +63,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "Whatever the result, the steading generates 1d4-1 Surplus. Then, reset Fortunes to +1."
+            "en": "Whatever the result, the steading generates 1d4-1 Surplus. Then, reset Fortunes to +1.",
+            "de": "Unabhängig vom Ergebnis erzeugt die Siedlung 1d4-1 Überschuss. Dann wird das Geschick auf +1 zurückgesetzt."
           }
         },
         {
@@ -66,7 +72,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "When <b><i>autumn falls and the land is ripe for harvest</i></b>, whoever is most determined rolls +Fortunes: <b>on a 10+</b>, pick 1 seasonal gain; <b>on a 7-9</b>, pick 1 seasonal gain, but a threat to the steading makes itself known or gets worse; <b>on a 6-</b>, threats abound (and don't mark XP)."
+            "en": "When <b><i>autumn falls and the land is ripe for harvest</i></b>, whoever is most determined rolls +Fortunes: <b>on a 10+</b>, pick 1 seasonal gain; <b>on a 7-9</b>, pick 1 seasonal gain, but a threat to the steading makes itself known or gets worse; <b>on a 6-</b>, threats abound (and don't mark XP).",
+            "de": "Wenn <b><i>der Herbst anbricht und das Land reif für die Ernte ist</i></b>, würfelt, wer am entschlossensten ist, +Geschick: <b>bei 10+</b> wähle 1 jahreszeitlichen Gewinn; <b>bei 7-9</b> wähle 1 jahreszeitlichen Gewinn, aber eine Bedrohung für die Siedlung zeigt sich oder wird schlimmer; <b>bei 6-</b> wimmelt es von Bedrohungen (und kreuze kein XP an)."
           }
         },
         {
@@ -74,7 +81,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "Whatever the result, reset Fortunes to +1."
+            "en": "Whatever the result, reset Fortunes to +1.",
+            "de": "Unabhängig vom Ergebnis wird das Geschick auf +1 zurückgesetzt."
           }
         },
         {
@@ -82,7 +90,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "When <b><i>the harvest is complete</i></b>, roll 1d4; the steading generates that much Surplus."
+            "en": "When <b><i>the harvest is complete</i></b>, roll 1d4; the steading generates that much Surplus.",
+            "de": "Wenn <b><i>die Ernte eingebracht ist</i></b>, würfle 1d4; so viel Überschuss erzeugt die Siedlung."
           }
         },
         {
@@ -90,7 +99,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "When <b><i>winter grips the land</i></b>, whoever is weariest rolls 1d4+Population (min 0); the steading consumes that much Surplus. If there's not enough, reduce Surplus to 0, reduce Fortunes by 1, and pick 1:"
+            "en": "When <b><i>winter grips the land</i></b>, whoever is weariest rolls 1d4+Population (min 0); the steading consumes that much Surplus. If there's not enough, reduce Surplus to 0, reduce Fortunes by 1, and pick 1:",
+            "de": "Wenn <b><i>der Winter das Land fest im Griff hat</i></b>, würfelt, wer am erschöpftesten ist, 1d4+Bevölkerung (min. 0); so viel Überschuss verbraucht die Siedlung. Reicht er nicht, senke den Überschuss auf 0, senke das Geschick um 1 und wähle 1:"
           }
         },
         {
@@ -98,7 +108,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "Reduce Population by 1 (min -1) due to death, decripitude, and departure"
+            "en": "Reduce Population by 1 (min -1) due to death, decripitude, and departure",
+            "de": "Senke die Bevölkerung um 1 (min. -1) durch Tod, Gebrechlichkeit und Fortgang"
           }
         },
         {
@@ -106,7 +117,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "An important resource (one of the horses, the cistern, etc.) is lost or not maintained"
+            "en": "An important resource (one of the horses, the cistern, etc.) is lost or not maintained",
+            "de": "Eine wichtige Ressource (eines der Pferde, die Zisterne usw.) geht verloren oder wird nicht instand gehalten"
           }
         },
         {
@@ -114,7 +126,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "An important NPC dies, their role unfilled"
+            "en": "An important NPC dies, their role unfilled",
+            "de": "Ein wichtiger NSC stirbt, und seine Rolle bleibt unbesetzt"
           }
         },
         {
@@ -122,7 +135,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "Your PC dies, leaves, or retires from play"
+            "en": "Your PC dies, leaves, or retires from play",
+            "de": "Dein SC stirbt, geht fort oder scheidet aus dem Spiel aus"
           }
         },
         {
@@ -130,7 +144,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "Then, roll +Fortunes: <b>on a 10+</b>, the winter is relatively mild, and each player can name a local NPC with whom their relationship improves at least a little (work together to figure out how); <b>on a 7-9</b>, the steading must consume additional Surplus equal to 1d4+Population before winter ends or suffer the consequences as above; <b>on a 6-</b>, as a 7-9, but also threats abound (and don't mark XP)."
+            "en": "Then, roll +Fortunes: <b>on a 10+</b>, the winter is relatively mild, and each player can name a local NPC with whom their relationship improves at least a little (work together to figure out how); <b>on a 7-9</b>, the steading must consume additional Surplus equal to 1d4+Population before winter ends or suffer the consequences as above; <b>on a 6-</b>, as a 7-9, but also threats abound (and don't mark XP).",
+            "de": "Dann würfle +Geschick: <b>bei 10+</b> ist der Winter verhältnismäßig mild, und jeder Spieler kann einen NSC aus dem Dorf nennen, mit dem sich seine Beziehung zumindest ein wenig verbessert (legt gemeinsam fest, wie); <b>bei 7-9</b> muss die Siedlung vor Ende des Winters zusätzlichen Überschuss in Höhe von 1d4+Bevölkerung verbrauchen oder die Folgen wie oben tragen; <b>bei 6-</b> wie bei 7-9, doch zudem wimmelt es von Bedrohungen (und kreuze kein XP an)."
           }
         },
         {
@@ -138,7 +153,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "Whatever the result, reset Fortunes to +1."
+            "en": "Whatever the result, reset Fortunes to +1.",
+            "de": "Unabhängig vom Ergebnis wird das Geschick auf +1 zurückgesetzt."
           }
         }
       ],
@@ -153,7 +169,8 @@
         "page": 524
       },
       "name": {
-        "en": "Bolster"
+        "en": "Bolster",
+        "de": "Bestärken"
       },
       "tags": [
         "homefront-move"
@@ -163,7 +180,8 @@
           "id": "trigger",
           "type": "trigger",
           "text": {
-            "en": "When you <b><i>prepare for what's coming or seek the favor of the gods</i></b>"
+            "en": "When you <b><i>prepare for what's coming or seek the favor of the gods</i></b>",
+            "de": "Wenn du <b><i>dich auf das vorbereitest, was kommt, oder die Gunst der Götter suchst</i></b>"
           }
         },
         {
@@ -171,7 +189,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "When you <b><i>prepare for what's coming or seek the favor of the gods</i></b>, say how and answer the GM's questions."
+            "en": "When you <b><i>prepare for what's coming or seek the favor of the gods</i></b>, say how and answer the GM's questions.",
+            "de": "Wenn du <b><i>dich auf das vorbereitest, was kommt, oder die Gunst der Götter suchst</i></b>, sag, wie, und beantworte die Fragen der SL."
           }
         },
         {
@@ -179,7 +198,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "Then, hold Preparation based on the amount of time you devote:"
+            "en": "Then, hold Preparation based on the amount of time you devote:",
+            "de": "Halte dann Vorbereitung, je nachdem, wie viel Zeit du aufwendest:"
           }
         },
         {
@@ -187,7 +207,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "A week or so: 1 Preparation"
+            "en": "A week or so: 1 Preparation",
+            "de": "Etwa eine Woche: 1 Vorbereitung"
           }
         },
         {
@@ -195,7 +216,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "A month or so: 2 Preparation"
+            "en": "A month or so: 2 Preparation",
+            "de": "Etwa einen Monat: 2 Vorbereitung"
           }
         },
         {
@@ -203,7 +225,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "The better part of a season: 3 Preparation"
+            "en": "The better part of a season: 3 Preparation",
+            "de": "Den größten Teil einer Jahreszeit: 3 Vorbereitung"
           }
         },
         {
@@ -211,7 +234,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "When you <b><i>make any roll to which your efforts might apply</i></b>, you may spend 1 Preparation to add +1 to that roll, after it is made (maximum +1 per roll)."
+            "en": "When you <b><i>make any roll to which your efforts might apply</i></b>, you may spend 1 Preparation to add +1 to that roll, after it is made (maximum +1 per roll).",
+            "de": "Wenn du <b><i>einen Wurf machst, für den deine Mühen gelten könnten</i></b>, kannst du 1 Vorbereitung ausgeben, um nach dem Wurf +1 darauf zu addieren (maximal +1 pro Wurf)."
           }
         }
       ],
@@ -226,7 +250,8 @@
         "page": 526
       },
       "name": {
-        "en": "Deploy"
+        "en": "Deploy",
+        "de": "Ausrücken"
       },
       "tags": [
         "homefront-move"
@@ -236,7 +261,8 @@
           "id": "trigger",
           "type": "trigger",
           "text": {
-            "en": "When you <b><i>send a steading's people into danger or rally them against an attack</i></b>"
+            "en": "When you <b><i>send a steading's people into danger or rally them against an attack</i></b>",
+            "de": "Wenn du <b><i>die Leute einer Siedlung in Gefahr schickst oder sie gegen einen Angriff sammelst</i></b>"
           }
         },
         {
@@ -244,7 +270,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "When you <b><i>send a steading's people into danger or rally them against an attack</i></b>, roll +Defenses: <b>on a 10+</b>, it goes as well as can be expected; <b>on a 7-9</b>, it works but someone picks 1 from the list below. If the steading is acting from a position of strength, you choose. Otherwise, the GM chooses."
+            "en": "When you <b><i>send a steading's people into danger or rally them against an attack</i></b>, roll +Defenses: <b>on a 10+</b>, it goes as well as can be expected; <b>on a 7-9</b>, it works but someone picks 1 from the list below. If the steading is acting from a position of strength, you choose. Otherwise, the GM chooses.",
+            "de": "Wenn du <b><i>die Leute einer Siedlung in Gefahr schickst oder sie gegen einen Angriff sammelst</i></b>, würfle +Verteidigung: <b>bei 10+</b> läuft es so gut, wie man erwarten kann; <b>bei 7-9</b> klappt es, aber jemand wählt 1 aus der folgenden Liste. Handelt die Siedlung aus einer Position der Stärke, wählst du. Andernfalls wählt die SL."
           }
         },
         {
@@ -252,7 +279,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "It's less effective than you expected"
+            "en": "It's less effective than you expected",
+            "de": "Es ist weniger wirksam, als du erwartet hast"
           }
         },
         {
@@ -260,7 +288,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "Injuries abound; the steading marks <i>diminished</i> (disadvantage to Deploy, Muster, Pull Together)"
+            "en": "Injuries abound; the steading marks <i>diminished</i> (disadvantage to Deploy, Muster, Pull Together)",
+            "de": "Es gibt reihenweise Verletzte; die Siedlung kreuzt <i>dezimiert</i> an (Nachteil beim Ausrücken, Aufbieten, Zusammenhalten)"
           }
         },
         {
@@ -268,7 +297,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "The GM picks a named NPC involved in the action; they die"
+            "en": "The GM picks a named NPC involved in the action; they die",
+            "de": "Die SL wählt einen namentlich bekannten NSC, der an der Aktion beteiligt ist; er stirbt"
           }
         },
         {
@@ -281,20 +311,25 @@
           "id": "results",
           "type": "results",
           "strongHit": {
-            "en": "It goes as well as can be expected"
+            "en": "It goes as well as can be expected",
+            "de": "Läuft es so gut, wie man erwarten kann"
           },
           "weakHit": {
-            "en": "It works but someone picks 1 from the list below. If the steading is acting from a position of strength, you choose. Otherwise, the GM chooses."
+            "en": "It works but someone picks 1 from the list below. If the steading is acting from a position of strength, you choose. Otherwise, the GM chooses.",
+            "de": "Klappt es, aber jemand wählt 1 aus der folgenden Liste. Handelt die Siedlung aus einer Position der Stärke, wählst du. Andernfalls wählt die SL."
           },
           "list": [
             {
-              "en": "It's less effective than you expected"
+              "en": "It's less effective than you expected",
+              "de": "Es ist weniger wirksam, als du erwartet hast"
             },
             {
-              "en": "Injuries abound; the steading marks <i>diminished</i> (disadvantage to Deploy, Muster, Pull Together)"
+              "en": "Injuries abound; the steading marks <i>diminished</i> (disadvantage to Deploy, Muster, Pull Together)",
+              "de": "Es gibt reihenweise Verletzte; die Siedlung kreuzt <i>dezimiert</i> an (Nachteil beim Ausrücken, Aufbieten, Zusammenhalten)"
             },
             {
-              "en": "The GM picks a named NPC involved in the action; they die"
+              "en": "The GM picks a named NPC involved in the action; they die",
+              "de": "Die SL wählt einen namentlich bekannten NSC, der an der Aktion beteiligt ist; er stirbt"
             }
           ]
         }
@@ -310,7 +345,8 @@
         "page": 528
       },
       "name": {
-        "en": "Level Up"
+        "en": "Level Up",
+        "de": "Stufenaufstieg"
       },
       "tags": [
         "homefront-move"
@@ -320,7 +356,8 @@
           "id": "trigger",
           "type": "trigger",
           "text": {
-            "en": "When you <b><i>have a quiet stretch of time at home and XP equal to (or greater than) 6 + twice your current level</i></b>"
+            "en": "When you <b><i>have a quiet stretch of time at home and XP equal to (or greater than) 6 + twice your current level</i></b>",
+            "de": "Wenn du <b><i>eine ruhige Zeit zu Hause hast und XP in Höhe von (oder mehr als) 6 + zweimal deine aktuelle Stufe</i></b>"
           }
         },
         {
@@ -328,7 +365,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "When you <b><i>have a quiet stretch of time at home and XP equal to (or greater than) 6 + twice your current level</i></b>, follow these steps:"
+            "en": "When you <b><i>have a quiet stretch of time at home and XP equal to (or greater than) 6 + twice your current level</i></b>, follow these steps:",
+            "de": "Wenn du <b><i>eine ruhige Zeit zu Hause hast und XP in Höhe von (oder mehr als) 6 + zweimal deine aktuelle Stufe</i></b>, befolge diese Schritte:"
           }
         },
         {
@@ -336,7 +374,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "1) Subtract 6 + twice your current level from your XP."
+            "en": "1) Subtract 6 + twice your current level from your XP.",
+            "de": "1) Zieh 6 + zweimal deine aktuelle Stufe von deinen XP ab."
           }
         },
         {
@@ -344,7 +383,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "2) Increase your level by 1."
+            "en": "2) Increase your level by 1.",
+            "de": "2) Erhöhe deine Stufe um 1."
           }
         },
         {
@@ -352,7 +392,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "3) Choose a new move from your class playbook, or an insert that you've unlocked."
+            "en": "3) Choose a new move from your class playbook, or an insert that you've unlocked.",
+            "de": "3) Wähle einen neuen Spielzug aus deinem Klassen-Spielbuch oder einem Beiblatt, das du freigeschaltet hast."
           }
         },
         {
@@ -360,7 +401,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "4) If you are the Blessed (or have a sacred pouch) and your new level is even, increase your max Stock by 1."
+            "en": "4) If you are the Blessed (or have a sacred pouch) and your new level is even, increase your max Stock by 1.",
+            "de": "4) Bist du der Gesegnete (oder hast einen geweihten Beutel) und ist deine neue Stufe gerade, erhöhe deinen maximalen Bestand um 1."
           }
         },
         {
@@ -368,7 +410,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "5) If you are the Lightbearer (or have Invoke the Sun God) and your new level is even, choose a new invocation."
+            "en": "5) If you are the Lightbearer (or have Invoke the Sun God) and your new level is even, choose a new invocation.",
+            "de": "5) Bist du der Lichtträger (oder hast Den Sonnengott anrufen) und ist deine neue Stufe gerade, wähle eine neue Anrufung."
           }
         },
         {
@@ -376,7 +419,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "6) Review your Instinct and Appearance (on the front of your playbook). Change anything that no longer applies. Feel free to make up new options."
+            "en": "6) Review your Instinct and Appearance (on the front of your playbook). Change anything that no longer applies. Feel free to make up new options.",
+            "de": "6) Überprüfe deinen Instinkt und dein Aussehen (auf der Vorderseite deines Spielbuchs). Ändere alles, was nicht mehr zutrifft. Denk dir ruhig neue Möglichkeiten aus."
           }
         }
       ],
@@ -391,7 +435,8 @@
         "page": 530
       },
       "name": {
-        "en": "Make a Plan"
+        "en": "Make a Plan",
+        "de": "schmiedet einen Plan"
       },
       "tags": [
         "homefront-move"
@@ -401,7 +446,8 @@
           "id": "trigger",
           "type": "trigger",
           "text": {
-            "en": "When you <b><i>wish to accomplish some project but don't know how to go about it</i></b>"
+            "en": "When you <b><i>wish to accomplish some project but don't know how to go about it</i></b>",
+            "de": "Wenn du <b><i>ein Vorhaben umsetzen willst, aber nicht weißt, wie du es anpacken sollst</i></b>"
           }
         },
         {
@@ -409,7 +455,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "When you <b><i>wish to accomplish some project but don't know how to go about it</i></b>, tell the GM what you hope to achieve. They'll say what's required. If you're stumped on how to accomplish one of the requirements, tell the GM and Make a Plan for that."
+            "en": "When you <b><i>wish to accomplish some project but don't know how to go about it</i></b>, tell the GM what you hope to achieve. They'll say what's required. If you're stumped on how to accomplish one of the requirements, tell the GM and Make a Plan for that.",
+            "de": "Wenn du <b><i>ein Vorhaben umsetzen willst, aber nicht weißt, wie du es anpacken sollst</i></b>, sag der SL, was du erreichen willst. Sie sagt dir, was dafür nötig ist. Weißt du nicht, wie du eine der Voraussetzungen erfüllen sollst, sag es der SL und schmiede dafür einen Plan."
           }
         }
       ],
@@ -424,7 +471,8 @@
         "page": 532
       },
       "name": {
-        "en": "Meet With Disaster"
+        "en": "Meet With Disaster",
+        "de": "Ins Unglück geraten"
       },
       "tags": [
         "homefront-move"
@@ -434,7 +482,8 @@
           "id": "trigger",
           "type": "trigger",
           "text": {
-            "en": "When <b><i>calamity befalls the steading or panic spreads</i></b>"
+            "en": "When <b><i>calamity befalls the steading or panic spreads</i></b>",
+            "de": "Wenn <b><i>ein Unheil über die Siedlung hereinbricht oder sich Panik ausbreitet</i></b>"
           }
         },
         {
@@ -442,7 +491,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "When <b><i>calamity befalls the steading or panic spreads</i></b>, reduce Fortunes by 1 (min -1)."
+            "en": "When <b><i>calamity befalls the steading or panic spreads</i></b>, reduce Fortunes by 1 (min -1).",
+            "de": "Wenn <b><i>ein Unheil über die Siedlung hereinbricht oder sich Panik ausbreitet</i></b>, senke das Geschick um 1 (min. -1)."
           }
         },
         {
@@ -450,7 +500,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "When <b><i>Fortunes would drop below -1 for any reason</i></b> (not just calamity or panic), then the GM picks 1 instead:"
+            "en": "When <b><i>Fortunes would drop below -1 for any reason</i></b> (not just calamity or panic), then the GM picks 1 instead:",
+            "de": "Wenn <b><i>das Geschick aus irgendeinem Grund unter -1 fallen würde</i></b> (nicht nur durch Unheil oder Panik), wählt die SL stattdessen 1:"
           }
         },
         {
@@ -458,7 +509,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "The steading marks diminished from injuries/sickness/doubt (disadvantage to Deploy, Muster, Pull Together)"
+            "en": "The steading marks diminished from injuries/sickness/doubt (disadvantage to Deploy, Muster, Pull Together)",
+            "de": "Die Siedlung kreuzt dezimiert an, durch Verletzungen/Krankheit/Zweifel (Nachteil beim Ausrücken, Aufbieten, Zusammenhalten)"
           }
         },
         {
@@ -466,7 +518,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "The steading marks <i>lacking</i> due to shortages/hoarding/distrust (treat Prosperity as 1 lower)"
+            "en": "The steading marks <i>lacking</i> due to shortages/hoarding/distrust (treat Prosperity as 1 lower)",
+            "de": "Die Siedlung kreuzt <i>bedürftig</i> an, durch Knappheit/Hortung/Misstrauen (behandle den Wohlstand als 1 niedriger)"
           }
         },
         {
@@ -474,7 +527,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "The steading marks <i>malcontent</i> from fear/anger/despair (Fortunes reset to +0 each season, not +1; folks need Persuading more often than usual)"
+            "en": "The steading marks <i>malcontent</i> from fear/anger/despair (Fortunes reset to +0 each season, not +1; folks need Persuading more often than usual)",
+            "de": "Die Siedlung kreuzt <i>unzufrieden</i> an, aus Furcht/Zorn/Verzweiflung (das Geschick wird jede Jahreszeit auf +0 zurückgesetzt, nicht auf +1; die Leute müssen öfter als sonst Überzeugt werden)"
           }
         },
         {
@@ -482,7 +536,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "Folks start to leave; reduce Population by 1"
+            "en": "Folks start to leave; reduce Population by 1",
+            "de": "Die Leute beginnen fortzugehen; senke die Bevölkerung um 1"
           }
         }
       ],
@@ -497,7 +552,8 @@
         "page": 534
       },
       "name": {
-        "en": "Muster"
+        "en": "Muster",
+        "de": "Aufbieten"
       },
       "tags": [
         "homefront-move"
@@ -507,7 +563,8 @@
           "id": "trigger",
           "type": "trigger",
           "text": {
-            "en": "When you <b><i>press every able body into the defense of a steading</i></b>"
+            "en": "When you <b><i>press every able body into the defense of a steading</i></b>",
+            "de": "Wenn du <b><i>jeden arbeitsfähigen Menschen zur Verteidigung einer Siedlung heranziehst</i></b>"
           }
         },
         {
@@ -515,7 +572,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "When you <b><i>press every able body into the defense of a steading</i></b>, reduce Fortunes by 1 and roll +Population: <b>on a 7+</b>, the steading is alert and ready for action until the threat passes, the Seasons Change, or you cease to oversee the muster. <b>On a 10+</b>, also pick 2; <b>on a 7-9</b>, also pick 1."
+            "en": "When you <b><i>press every able body into the defense of a steading</i></b>, reduce Fortunes by 1 and roll +Population: <b>on a 7+</b>, the steading is alert and ready for action until the threat passes, the Seasons Change, or you cease to oversee the muster. <b>On a 10+</b>, also pick 2; <b>on a 7-9</b>, also pick 1.",
+            "de": "Wenn du <b><i>jeden arbeitsfähigen Menschen zur Verteidigung einer Siedlung heranziehst</i></b>, senke das Geschick um 1 und würfle +Bevölkerung: <b>bei 7+</b> ist die Siedlung wachsam und einsatzbereit, bis die Bedrohung vorüber ist, die Jahreszeiten wechseln oder du das Aufgebot nicht mehr beaufsichtigst. <b>Bei 10+</b> wähle zudem 2; <b>bei 7-9</b> wähle zudem 1."
           }
         },
         {
@@ -523,7 +581,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "Increase Defenses by 1 as long as the muster holds"
+            "en": "Increase Defenses by 1 as long as the muster holds",
+            "de": "Erhöhe die Verteidigung um 1, solange das Aufgebot besteht"
           }
         },
         {
@@ -531,7 +590,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "Everyone's willing to pitch in; don't reduce Fortunes after all"
+            "en": "Everyone's willing to pitch in; don't reduce Fortunes after all",
+            "de": "Alle packen bereitwillig mit an; senke das Geschick doch nicht"
           }
         },
         {
@@ -539,7 +599,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "The muster holds together even without your presence"
+            "en": "The muster holds together even without your presence",
+            "de": "Das Aufgebot hält auch ohne deine Anwesenheit zusammen"
           }
         },
         {
@@ -547,7 +608,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "1 or 2 individuals show real potential; ask the GM who and how"
+            "en": "1 or 2 individuals show real potential; ask the GM who and how",
+            "de": "1 oder 2 Leute zeigen echtes Potenzial; frag die SL, wer und wie"
           }
         },
         {
@@ -560,23 +622,29 @@
           "id": "results",
           "type": "results",
           "strongHit": {
-            "en": "The steading is alert and ready for action until the threat passes, the Seasons Change, or you cease to oversee the muster.\nAlso pick 2"
+            "en": "The steading is alert and ready for action until the threat passes, the Seasons Change, or you cease to oversee the muster.\nAlso pick 2",
+            "de": "Ist die Siedlung wachsam und einsatzbereit, bis die Bedrohung vorüber ist, die Jahreszeiten wechseln oder du das Aufgebot nicht mehr beaufsichtigst.\nWähle zusätzlich 2"
           },
           "weakHit": {
-            "en": "The steading is alert and ready for action until the threat passes, the Seasons Change, or you cease to oversee the muster.\nAlso pick 1."
+            "en": "The steading is alert and ready for action until the threat passes, the Seasons Change, or you cease to oversee the muster.\nAlso pick 1.",
+            "de": "Ist die Siedlung wachsam und einsatzbereit, bis die Bedrohung vorüber ist, die Jahreszeiten wechseln oder du das Aufgebot nicht mehr beaufsichtigst.\nWähle zudem 1."
           },
           "list": [
             {
-              "en": "Increase Defenses by 1 as long as the muster holds"
+              "en": "Increase Defenses by 1 as long as the muster holds",
+              "de": "Erhöhe die Verteidigung um 1, solange das Aufgebot besteht"
             },
             {
-              "en": "Everyone's willing to pitch in; don't reduce Fortunes after all"
+              "en": "Everyone's willing to pitch in; don't reduce Fortunes after all",
+              "de": "Alle packen bereitwillig mit an; senke das Geschick doch nicht"
             },
             {
-              "en": "The muster holds together even without your presence"
+              "en": "The muster holds together even without your presence",
+              "de": "Das Aufgebot hält auch ohne deine Anwesenheit zusammen"
             },
             {
-              "en": "1 or 2 individuals show real potential; ask the GM who and how"
+              "en": "1 or 2 individuals show real potential; ask the GM who and how",
+              "de": "1 oder 2 Leute zeigen echtes Potenzial; frag die SL, wer und wie"
             }
           ]
         }
@@ -592,7 +660,8 @@
         "page": 536
       },
       "name": {
-        "en": "Pull Together"
+        "en": "Pull Together",
+        "de": "Zusammenhalten"
       },
       "tags": [
         "homefront-move"
@@ -602,7 +671,8 @@
           "id": "trigger",
           "type": "trigger",
           "text": {
-            "en": "When you <b><i>set a community to work on improvements</i></b>"
+            "en": "When you <b><i>set a community to work on improvements</i></b>",
+            "de": "Wenn du <b><i>eine Gemeinschaft an Verbesserungen arbeiten lässt</i></b>"
           }
         },
         {
@@ -610,7 +680,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "When you <b><i>set a community to work on improvements</i></b>, to secure new resources, or to make major repairs, spend whatever the GM says is required (time, materiel, Surplus, etc.) and roll +Population: <b>on a 10+</b>, the job gets done; <b>on a 7-9</b>, pick 1:"
+            "en": "When you <b><i>set a community to work on improvements</i></b>, to secure new resources, or to make major repairs, spend whatever the GM says is required (time, materiel, Surplus, etc.) and roll +Population: <b>on a 10+</b>, the job gets done; <b>on a 7-9</b>, pick 1:",
+            "de": "Wenn du <b><i>eine Gemeinschaft an Verbesserungen arbeiten lässt</i></b>, um neue Ressourcen zu sichern oder größere Reparaturen vorzunehmen, gib aus, was die SL für nötig erklärt (Zeit, Material, Überschuss usw.), und würfle +Bevölkerung: <b>bei 10+</b> wird die Arbeit erledigt; <b>bei 7-9</b> wähle 1:"
           }
         },
         {
@@ -618,7 +689,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "It gets done, but other work doesn't; reduce Fortunes by 1"
+            "en": "It gets done, but other work doesn't; reduce Fortunes by 1",
+            "de": "Sie wird erledigt, aber andere Arbeit nicht; senke das Geschick um 1"
           }
         },
         {
@@ -626,7 +698,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "It gets done, but the work is shoddy, crude"
+            "en": "It gets done, but the work is shoddy, crude",
+            "de": "Sie wird erledigt, aber schlampig und grob"
           }
         },
         {
@@ -634,7 +707,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "It gets done, but there's a consequence (bad blood, an injury, a threat unearthed, etc.)"
+            "en": "It gets done, but there's a consequence (bad blood, an injury, a threat unearthed, etc.)",
+            "de": "Sie wird erledigt, aber es gibt eine Folge (böses Blut, eine Verletzung, eine ausgegrabene Bedrohung usw.)"
           }
         },
         {
@@ -642,7 +716,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "There's an unforeseen cost, requirement, or challenge; address it and the job gets done"
+            "en": "There's an unforeseen cost, requirement, or challenge; address it and the job gets done",
+            "de": "Es gibt einen unvorhergesehenen Preis, eine Voraussetzung oder eine Herausforderung; kümmere dich darum, und die Arbeit wird erledigt"
           }
         },
         {
@@ -655,10 +730,12 @@
           "id": "results",
           "type": "results",
           "strongHit": {
-            "en": "The job gets done"
+            "en": "The job gets done",
+            "de": "Wird die Arbeit erledigt"
           },
           "weakHit": {
-            "en": "Pick 1:\n• It gets done, but other work doesn't; reduce Fortunes by 1\n• It gets done, but the work is shoddy, crude\n• It gets done, but there's a consequence (bad blood, an injury, a threat unearthed, etc.)\n• There's an unforeseen cost, requirement, or challenge; address it and the job gets done"
+            "en": "Pick 1:\n• It gets done, but other work doesn't; reduce Fortunes by 1\n• It gets done, but the work is shoddy, crude\n• It gets done, but there's a consequence (bad blood, an injury, a threat unearthed, etc.)\n• There's an unforeseen cost, requirement, or challenge; address it and the job gets done",
+            "de": "Wähle 1:\n• Sie wird erledigt, aber andere Arbeit nicht; senke das Geschick um 1\n• Sie wird erledigt, aber schlampig und grob\n• Sie wird erledigt, aber es gibt eine Folge (böses Blut, eine Verletzung, eine ausgegrabene Bedrohung usw.)\n• Es gibt einen unvorhergesehenen Preis, eine Voraussetzung oder eine Herausforderung; kümmere dich darum, und die Arbeit wird erledigt"
           }
         }
       ],
@@ -673,7 +750,8 @@
         "page": 540
       },
       "name": {
-        "en": "Trade & Barter"
+        "en": "Trade & Barter",
+        "de": "Handeln und Feilschen"
       },
       "tags": [
         "homefront-move"
@@ -683,7 +761,8 @@
           "id": "trigger",
           "type": "trigger",
           "text": {
-            "en": "When you <b><i>wish to acquire or sell a commonly available item</i></b>"
+            "en": "When you <b><i>wish to acquire or sell a commonly available item</i></b>",
+            "de": "Wenn du <b><i>einen allgemein erhältlichen Gegenstand erwerben oder verkaufen willst</i></b>"
           }
         },
         {
@@ -691,7 +770,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "When you <b><i>wish to acquire or sell a commonly available item</i></b>, you can. When you <b><i>seek to acquire or sell a special item</i></b>, roll +Prosperity and subtract the item's Value. In winter, you have disadvantage. <b>On a 10+</b>, you can get it or sell it for a fair price; <b>on a 7-9</b>, when you're trying to buy, the GM picks 1:"
+            "en": "When you <b><i>wish to acquire or sell a commonly available item</i></b>, you can. When you <b><i>seek to acquire or sell a special item</i></b>, roll +Prosperity and subtract the item's Value. In winter, you have disadvantage. <b>On a 10+</b>, you can get it or sell it for a fair price; <b>on a 7-9</b>, when you're trying to buy, the GM picks 1:",
+            "de": "Wenn du <b><i>einen allgemein erhältlichen Gegenstand erwerben oder verkaufen willst</i></b>, kannst du das. Wenn du <b><i>einen besonderen Gegenstand erwerben oder verkaufen willst</i></b>, würfle +Wohlstand und zieh den Wert des Gegenstands ab. Im Winter hast du Nachteil. <b>Bei 10+</b> kannst du ihn zu einem fairen Preis bekommen oder verkaufen; <b>bei 7-9</b> wählt die SL, wenn du kaufen willst, 1:"
           }
         },
         {
@@ -699,7 +779,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "You can get it, but it'll cost more than usual"
+            "en": "You can get it, but it'll cost more than usual",
+            "de": "Du kannst ihn bekommen, aber er kostet mehr als üblich"
           }
         },
         {
@@ -707,7 +788,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "___ has it, but they aren't keen to give it up"
+            "en": "___ has it, but they aren't keen to give it up",
+            "de": "___ hat ihn, will ihn aber nicht gern hergeben"
           }
         },
         {
@@ -715,7 +797,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "You can get something close, but not quite right"
+            "en": "You can get something close, but not quite right",
+            "de": "Du kannst etwas Ähnliches bekommen, aber nicht ganz das Richtige"
           }
         },
         {
@@ -723,7 +806,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "<b>On a 7-9 when you're looking to sell</b>, you can sell it now but you won't get its full worth."
+            "en": "<b>On a 7-9 when you're looking to sell</b>, you can sell it now but you won't get its full worth.",
+            "de": "<b>Bei 7-9, wenn du verkaufen willst</b>, kannst du ihn jetzt verkaufen, bekommst aber nicht den vollen Wert."
           }
         },
         {
@@ -731,7 +815,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "<b>On a 6- either way</b>, don't mark XP."
+            "en": "<b>On a 6- either way</b>, don't mark XP.",
+            "de": "<b>Bei 6- in beiden Fällen</b> kreuze kein XP an."
           }
         },
         {
@@ -739,7 +824,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "If you want to acquire/sell it, you'll need to travel to ___ or wait until next season, and then try again."
+            "en": "If you want to acquire/sell it, you'll need to travel to ___ or wait until next season, and then try again.",
+            "de": "Willst du ihn erwerben/verkaufen, musst du nach ___ reisen oder bis zur nächsten Jahreszeit warten und es dann erneut versuchen."
           }
         },
         {
@@ -747,7 +833,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "For unique or truly exceptional items, don't Trade & Barter. Either get with the GM and Make a Plan or wait for a trade opportunity when Seasons Change."
+            "en": "For unique or truly exceptional items, don't Trade & Barter. Either get with the GM and Make a Plan or wait for a trade opportunity when Seasons Change.",
+            "de": "Bei einzigartigen oder wirklich außergewöhnlichen Gegenständen wird nicht Gehandelt und Gefeilscht. Schmiede stattdessen mit der SL einen Plan oder warte auf eine Handelsgelegenheit, wenn die Jahreszeiten wechseln."
           }
         },
         {
@@ -760,7 +847,8 @@
           "id": "results",
           "type": "results",
           "strongHit": {
-            "en": "You can get it or sell it for a fair price"
+            "en": "You can get it or sell it for a fair price",
+            "de": "Kannst du ihn zu einem fairen Preis bekommen oder verkaufen"
           },
           "weakHit": {
             "en": "When you're trying to buy, the GM picks 1:\n• You can get it, but it'll cost more than usual\n• ___ has it, but they aren't keen to give it up\n• You can get something close, but not quite right\nWhen you're looking to sell, you can sell it now but you won't get its full worth."
@@ -781,7 +869,8 @@
         "page": 249
       },
       "name": {
-        "en": "Convalesce"
+        "en": "Convalesce",
+        "de": "Auskurieren"
       },
       "tags": [
         "homefront-move"
@@ -791,7 +880,8 @@
           "id": "trigger",
           "type": "trigger",
           "text": {
-            "en": "When you <b><i>rest for a few days in safety and comfort,</i></b> set your HP back to your max and clear all your debilities. When you <b><i>rest for a few weeks under the care of a healer</i></b>"
+            "en": "When you <b><i>rest for a few days in safety and comfort,</i></b> set your HP back to your max and clear all your debilities. When you <b><i>rest for a few weeks under the care of a healer</i></b>",
+            "de": "Wenn du <b><i>ein paar Tage in Sicherheit und Behaglichkeit ruhst,</i></b> setz deine HP wieder auf dein Maximum und lösche alle deine Schwächungen. Wenn du <b><i>ein paar Wochen in der Obhut eines Heilers ruhst</i></b>"
           }
         },
         {
@@ -799,7 +889,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "When you <b><i>rest for a few days in safety and comfort,</i></b> set your HP back to your max and clear all your debilities. When you <b><i>rest for a few weeks under the care of a healer</i></b>, you heal any problematic wounds that can heal. If you <b><i>have suffered a permanent injury or impairment</i></b>, either retire or Make a Plan to adapt to it."
+            "en": "When you <b><i>rest for a few days in safety and comfort,</i></b> set your HP back to your max and clear all your debilities. When you <b><i>rest for a few weeks under the care of a healer</i></b>, you heal any problematic wounds that can heal. If you <b><i>have suffered a permanent injury or impairment</i></b>, either retire or Make a Plan to adapt to it.",
+            "de": "Wenn du <b><i>ein paar Tage in Sicherheit und Behaglichkeit ruhst,</i></b> setz deine HP wieder auf dein Maximum und lösche alle deine Schwächungen. Wenn du <b><i>ein paar Wochen in der Obhut eines Heilers ruhst</i></b>, heilst du alle problematischen Wunden, die heilen können. Wenn du <b><i>eine dauerhafte Verletzung oder Beeinträchtigung erlitten hast</i></b>, setz dich entweder zur Ruhe oder Schmiede einen Plan, um dich darauf einzustellen."
           }
         }
       ],

@@ -15,7 +15,8 @@
         "page": 302
       },
       "name": {
-        "en": "Chart a Course"
+        "en": "Chart a Course",
+        "de": "Kurs bestimmen"
       },
       "tags": [
         "expedition-move"
@@ -25,7 +26,8 @@
           "id": "trigger",
           "type": "trigger",
           "text": {
-            "en": "When you <b><i>wish to travel to a distant place</i></b>"
+            "en": "When you <b><i>wish to travel to a distant place</i></b>",
+            "de": "Wenn du <b><i>an einen weit entfernten Ort reisen willst</i></b>"
           }
         },
         {
@@ -33,7 +35,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "When you <b><i>wish to travel to a distant place</i></b>, name or describe your destination (\"Gordin's Delve,\" \"the hagr's lair,\" or \"wherever these tracks lead\")."
+            "en": "When you <b><i>wish to travel to a distant place</i></b>, name or describe your destination (\"Gordin's Delve,\" \"the hagr's lair,\" or \"wherever these tracks lead\").",
+            "de": "Wenn du <b><i>an einen weit entfernten Ort reisen willst</i></b>, nenne oder beschreibe dein Ziel („Gordins Grube“, „der Bau des Hagr“ oder „wohin auch immer diese Spuren führen“)."
           }
         },
         {
@@ -41,7 +44,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "If the route is unclear, tell the GM how you intend to reach it. The GM will then tell you what's required, the risks, and how long it will likely take."
+            "en": "If the route is unclear, tell the GM how you intend to reach it. The GM will then tell you what's required, the risks, and how long it will likely take.",
+            "de": "Wenn der Weg unklar ist, sag der SL, wie du dorthin gelangen willst. Die SL sagt dir dann, was dafür nötig ist, welche Risiken bestehen und wie lange es voraussichtlich dauern wird."
           }
         },
         {
@@ -49,7 +53,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "When you <b><i>set out on the journey</i></b>, the GM will present each of the challenges one at a time—plus any surprises that you couldn't have seen coming—in whatever order makes the most sense. Address them all and reach your destination."
+            "en": "When you <b><i>set out on the journey</i></b>, the GM will present each of the challenges one at a time—plus any surprises that you couldn't have seen coming—in whatever order makes the most sense. Address them all and reach your destination.",
+            "de": "Wenn ihr <b><i>zu der Reise aufbrecht</i></b>, präsentiert die SL euch die Herausforderungen eine nach der anderen – dazu alle Überraschungen, die ihr nicht kommen sehen konntet – in der Reihenfolge, die am meisten Sinn ergibt. Bewältigt sie alle, und ihr erreicht euer Ziel."
           }
         }
       ],
@@ -64,7 +69,8 @@
         "page": 306
       },
       "name": {
-        "en": "Outfit"
+        "en": "Outfit",
+        "de": "Ausrüsten"
       },
       "tags": [
         "expedition-move"
@@ -74,7 +80,8 @@
           "id": "trigger",
           "type": "trigger",
           "text": {
-            "en": "When you <b><i>prepare for an expedition in a friendly community</i></b>"
+            "en": "When you <b><i>prepare for an expedition in a friendly community</i></b>",
+            "de": "Wenn du dich <b><i>in einer freundlich gesinnten Gemeinschaft auf eine Expedition vorbereitest</i></b>"
           }
         },
         {
@@ -82,7 +89,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "When you <b><i>prepare for an expedition in a friendly community</i></b>, mark as many ◇ on your Inventory insert as you wish to carry, either on specific items or in \"undefined.\" Mark up to 3 for a ◇ <i>light</i> load (quick and quiet), 4-6 for ◇ a <i>normal</i> load, or 7-9 for a ◇ <i>heavy</i> load (noisy, slow, quick to tire). Also, mark a number of in the <b>Small Items</b> section equal to 4+Prosperity (again, on specific items or in Undefined)."
+            "en": "When you <b><i>prepare for an expedition in a friendly community</i></b>, mark as many ◇ on your Inventory insert as you wish to carry, either on specific items or in \"undefined.\" Mark up to 3 for a ◇ <i>light</i> load (quick and quiet), 4-6 for ◇ a <i>normal</i> load, or 7-9 for a ◇ <i>heavy</i> load (noisy, slow, quick to tire). Also, mark a number of in the <b>Small Items</b> section equal to 4+Prosperity (again, on specific items or in Undefined).",
+            "de": "Wenn du dich <b><i>in einer freundlich gesinnten Gemeinschaft auf eine Expedition vorbereitest</i></b>, kreuze so viele ◇ auf deinem Beiblatt „Inventar“ an, wie du tragen willst, entweder bei bestimmten Gegenständen oder unter „unbestimmt“. Kreuze bis zu 3 an für eine ◇ <i>leichte</i> Last (schnell und leise), 4-6 für ◇ eine <i>normale</i> Last oder 7-9 für eine ◇ <i>schwere</i> Last (laut, langsam, schnell ermüdet). Kreuze außerdem im Abschnitt <b>Kleine Gegenstände</b> eine Anzahl an, die 4+Wohlstand entspricht (wiederum bei bestimmten Gegenständen oder unter „unbestimmt“)."
           }
         },
         {
@@ -90,7 +98,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "You can select:"
+            "en": "You can select:",
+            "de": "Du kannst wählen:"
           }
         },
         {
@@ -98,7 +107,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "Items printed on the Inventory sheet"
+            "en": "Items printed on the Inventory sheet",
+            "de": "Gegenstände, die auf dem Inventarbogen aufgedruckt sind"
           }
         },
         {
@@ -106,7 +116,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "Other common, mundane items"
+            "en": "Other common, mundane items",
+            "de": "Andere gewöhnliche, alltägliche Gegenstände"
           }
         },
         {
@@ -114,7 +125,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "Any of your special possessions"
+            "en": "Any of your special possessions",
+            "de": "Jedes deiner besonderen Besitztümer"
           }
         },
         {
@@ -122,7 +134,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "Special items for which you Trade & Barter"
+            "en": "Special items for which you Trade & Barter",
+            "de": "Besondere Gegenstände, für die du Handelst und Feilschst"
           }
         },
         {
@@ -130,7 +143,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "Tell the GM what you're bringing and answer their questions about your gear and where you got it."
+            "en": "Tell the GM what you're bringing and answer their questions about your gear and where you got it.",
+            "de": "Sag der SL, was du mitnimmst, und beantworte ihre Fragen zu deiner Ausrüstung und woher du sie hast."
           }
         }
       ],
@@ -145,7 +159,8 @@
         "page": 308
       },
       "name": {
-        "en": "Requisition"
+        "en": "Requisition",
+        "de": "etwas Anforderst"
       },
       "tags": [
         "expedition-move"
@@ -155,7 +170,8 @@
           "id": "trigger",
           "type": "trigger",
           "text": {
-            "en": "When you <b><i>borrow some of the steading's assets for an expedition</i></b>"
+            "en": "When you <b><i>borrow some of the steading's assets for an expedition</i></b>",
+            "de": "Wenn du <b><i>dir für eine Expedition etwas vom Besitz der Siedlung leihst</i></b>"
           }
         },
         {
@@ -163,7 +179,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "When you <b><i>borrow some of the steading's assets for an expedition</i></b> (like the horses or a plow), roll +Fortunes: <b>on a 10+</b>, go ahead, but bring it back safely; <b>on a 7-9</b>, you'll need to do some convincing; <b>on a 6-</b>, don't mark XP—you can take the asset with you, but if you do, reduce Fortunes by 1."
+            "en": "When you <b><i>borrow some of the steading's assets for an expedition</i></b> (like the horses or a plow), roll +Fortunes: <b>on a 10+</b>, go ahead, but bring it back safely; <b>on a 7-9</b>, you'll need to do some convincing; <b>on a 6-</b>, don't mark XP—you can take the asset with you, but if you do, reduce Fortunes by 1.",
+            "de": "Wenn du <b><i>dir für eine Expedition etwas vom Besitz der Siedlung leihst</i></b> (etwa die Pferde oder einen Pflug), würfle +Geschick: <b>bei 10+</b> nur zu, aber bring es heil zurück; <b>bei 7-9</b> musst du erst Überzeugungsarbeit leisten; <b>bei 6-</b> kreuze keine XP an – du kannst das Gut mitnehmen, aber wenn du es tust, sinkt das Geschick um 1."
           }
         },
         {
@@ -176,13 +193,16 @@
           "id": "results",
           "type": "results",
           "strongHit": {
-            "en": "Go ahead, but bring it back safely"
+            "en": "Go ahead, but bring it back safely",
+            "de": "Nur zu, aber bring es heil zurück"
           },
           "weakHit": {
-            "en": "You'll need to do some convincing"
+            "en": "You'll need to do some convincing",
+            "de": "Musst du erst Überzeugungsarbeit leisten"
           },
           "miss": {
-            "en": "Don't mark XP—you can take the asset with you, but if you do, reduce Fortunes by 1."
+            "en": "Don't mark XP—you can take the asset with you, but if you do, reduce Fortunes by 1.",
+            "de": "Kreuze keine XP an – du kannst das Gut mitnehmen, aber wenn du es tust, sinkt das Geschick um 1."
           }
         }
       ],
@@ -197,7 +217,8 @@
         "page": 326
       },
       "name": {
-        "en": "Have What You Need"
+        "en": "Have What You Need",
+        "de": "das Nötige dabeihast"
       },
       "tags": [
         "expedition-move"
@@ -207,7 +228,8 @@
           "id": "trigger",
           "type": "trigger",
           "text": {
-            "en": "When you <b><i>decide that you had something all along</i></b>"
+            "en": "When you <b><i>decide that you had something all along</i></b>",
+            "de": "Wenn du <b><i>beschließt, dass du etwas die ganze Zeit dabeihattest</i></b>"
           }
         },
         {
@@ -215,7 +237,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "When you <b><i>decide that you had something all along</i></b>, transfer a mark (or marks) from your \"undefined\" inventory to a specific item or a slot. If you mark a slot, fill it with a common mundane item or something from your special possessions."
+            "en": "When you <b><i>decide that you had something all along</i></b>, transfer a mark (or marks) from your \"undefined\" inventory to a specific item or a slot. If you mark a slot, fill it with a common mundane item or something from your special possessions.",
+            "de": "Wenn du <b><i>beschließt, dass du etwas die ganze Zeit dabeihattest</i></b>, übertrage ein Kreuz (oder mehrere) von deinem „unbestimmten“ Inventar auf einen bestimmten Gegenstand oder ein Feld. Kreuzt du ein Feld an, trag einen gewöhnlichen, alltäglichen Gegenstand oder etwas aus deinen besonderen Besitztümern ein."
           }
         },
         {
@@ -223,7 +246,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "Alternately, you can expend a use of supplies to mark an additional small item/slot ( )."
+            "en": "Alternately, you can expend a use of supplies to mark an additional small item/slot ( ).",
+            "de": "Alternativ kannst du 1 Anwendung Vorräte ausgeben, um einen zusätzlichen kleinen Gegenstand/ein zusätzliches Feld ( ) anzukreuzen."
           }
         },
         {
@@ -231,7 +255,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "Whatever you produce, it must be something you could have had all along. The GM or any player can veto unreasonable items."
+            "en": "Whatever you produce, it must be something you could have had all along. The GM or any player can veto unreasonable items.",
+            "de": "Was immer du hervorholst, es muss etwas sein, das du die ganze Zeit hättest dabeihaben können. Die SL oder jeder Spieler kann unvernünftige Gegenstände ablehnen."
           }
         }
       ],
@@ -246,7 +271,8 @@
         "page": 328
       },
       "name": {
-        "en": "Recover"
+        "en": "Recover",
+        "de": "Genesen"
       },
       "tags": [
         "expedition-move"
@@ -256,7 +282,8 @@
           "id": "trigger",
           "type": "trigger",
           "text": {
-            "en": "When you <b><i>take time to catch your breath and tend to what ails you</i></b>"
+            "en": "When you <b><i>take time to catch your breath and tend to what ails you</i></b>",
+            "de": "Wenn du <b><i>dir Zeit nimmst, um zu Atem zu kommen und zu versorgen, was dir fehlt</i></b>"
           }
         },
         {
@@ -264,7 +291,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "When you <b><i>take time to catch your breath and tend to what ails you</i></b>, expend 1 use of supplies and regain HP equal to 4+Prosperity. You can't gain this benefit again until you take more damage."
+            "en": "When you <b><i>take time to catch your breath and tend to what ails you</i></b>, expend 1 use of supplies and regain HP equal to 4+Prosperity. You can't gain this benefit again until you take more damage.",
+            "de": "Wenn du <b><i>dir Zeit nimmst, um zu Atem zu kommen und zu versorgen, was dir fehlt</i></b>, gib 1 Anwendung Vorräte aus und erhalte HP in Höhe von 4+Wohlstand zurück. Diesen Vorteil kannst du erst wieder nutzen, wenn du erneut Schaden genommen hast."
           }
         },
         {
@@ -272,7 +300,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "When you <b><i>tend to a debility or a problematic wound</i></b>, say how. The GM will either say that it's taken care of or tell you what else is required to do so."
+            "en": "When you <b><i>tend to a debility or a problematic wound</i></b>, say how. The GM will either say that it's taken care of or tell you what else is required to do so.",
+            "de": "Wenn du <b><i>eine Schwächung oder eine problematische Wunde versorgst</i></b>, sag, wie. Die SL sagt dir dann entweder, dass sie versorgt ist, oder was dafür noch nötig ist."
           }
         }
       ],
@@ -287,7 +316,8 @@
         "page": 328
       },
       "name": {
-        "en": "Struggle as One"
+        "en": "Struggle as One",
+        "de": "Gemeinsam bestehen"
       },
       "tags": [
         "expedition-move"
@@ -297,7 +327,8 @@
           "id": "trigger",
           "type": "trigger",
           "text": {
-            "en": "When you <b><i>Defy Danger as a group</i></b>"
+            "en": "When you <b><i>Defy Danger as a group</i></b>",
+            "de": "Wenn ihr <b><i>als Gruppe Gefahr trotzt</i></b>"
           }
         },
         {
@@ -305,7 +336,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "When you <b><i>Defy Danger as a group</i></b>, establish the party's approach and each roll +STAT (per Defy Danger):"
+            "en": "When you <b><i>Defy Danger as a group</i></b>, establish the party's approach and each roll +STAT (per Defy Danger):",
+            "de": "Wenn ihr <b><i>als Gruppe Gefahr trotzt</i></b>, legt fest, wie die Gruppe vorgeht, und jeder würfelt +WERT (wie bei Gefahr trotzen):"
           }
         },
         {
@@ -313,7 +345,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "<b>on a 6-</b>, you find yourself in a spot, the GM will describe it or ask you to; <b>on a 7-9</b>, you pull your weight;"
+            "en": "<b>on a 6-</b>, you find yourself in a spot, the GM will describe it or ask you to; <b>on a 7-9</b>, you pull your weight;",
+            "de": "<b>bei 6-</b> gerätst du in die Klemme, die SL beschreibt sie oder bittet dich darum; <b>bei 7-9</b> trägst du deinen Teil bei;"
           }
         },
         {
@@ -321,7 +354,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "<b>on a 10+</b>, you do well enough to get someone else out of a spot, if you can tell us how."
+            "en": "<b>on a 10+</b>, you do well enough to get someone else out of a spot, if you can tell us how.",
+            "de": "<b>bei 10+</b> schlägst du dich gut genug, um jemand anderen aus der Klemme zu holen, wenn du uns sagen kannst, wie."
           }
         },
         {
@@ -329,7 +363,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "If you roll a 6- but someone saves you, don't mark XP."
+            "en": "If you roll a 6- but someone saves you, don't mark XP.",
+            "de": "Würfelst du eine 6-, aber jemand rettet dich, kreuze keine XP an."
           }
         },
         {
@@ -348,13 +383,16 @@
           "id": "results",
           "type": "results",
           "strongHit": {
-            "en": "You do well enough to get someone else out of a spot, if you can tell us how."
+            "en": "You do well enough to get someone else out of a spot, if you can tell us how.",
+            "de": "Schlägst du dich gut genug, um jemand anderen aus der Klemme zu holen, wenn du uns sagen kannst, wie."
           },
           "weakHit": {
-            "en": "You pull your weight"
+            "en": "You pull your weight",
+            "de": "Trägst du deinen Teil bei"
           },
           "miss": {
-            "en": "You find yourself in a spot, the GM will describe it or ask you to"
+            "en": "You find yourself in a spot, the GM will describe it or ask you to",
+            "de": "Gerätst du in die Klemme, die SL beschreibt sie oder bittet dich darum"
           }
         }
       ],
@@ -369,7 +407,8 @@
         "page": 332
       },
       "name": {
-        "en": "Keep Company"
+        "en": "Keep Company",
+        "de": "Gesellschaft zu leisten"
       },
       "tags": [
         "expedition-move"
@@ -379,7 +418,8 @@
           "id": "trigger",
           "type": "trigger",
           "text": {
-            "en": "When you <b><i>spend a stretch of time together,</i></b>"
+            "en": "When you <b><i>spend a stretch of time together,</i></b>",
+            "de": "Wenn ihr <b><i>eine Weile Zeit miteinander verbringt,</i></b>"
           }
         },
         {
@@ -387,7 +427,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "When you <b><i>spend a stretch of time together,</i></b> ask the others if they want to Keep Company. If they do, take turns asking a PC or NPC one of the following."
+            "en": "When you <b><i>spend a stretch of time together,</i></b> ask the others if they want to Keep Company. If they do, take turns asking a PC or NPC one of the following.",
+            "de": "Wenn ihr <b><i>eine Weile Zeit miteinander verbringt,</i></b> frag die anderen, ob sie einander Gesellschaft leisten wollen. Wenn ja, stellt reihum einem SC oder NSC eine der folgenden Fragen."
           }
         },
         {
@@ -395,7 +436,8 @@
           "type": "text",
           "style": "question",
           "text": {
-            "en": "What do you do that's annoying/ endearing?"
+            "en": "What do you do that's annoying/ endearing?",
+            "de": "Was tust du, das nervig/liebenswert ist?"
           }
         },
         {
@@ -403,7 +445,8 @@
           "type": "text",
           "style": "question",
           "text": {
-            "en": "What do I do that you find annoying/endearing?"
+            "en": "What do I do that you find annoying/endearing?",
+            "de": "Was tue ich, das du nervig/liebenswert findest?"
           }
         },
         {
@@ -411,7 +454,8 @@
           "type": "text",
           "style": "question",
           "text": {
-            "en": "Who or what seems to be on your mind?"
+            "en": "Who or what seems to be on your mind?",
+            "de": "Wer oder was scheint dich zu beschäftigen?"
           }
         },
         {
@@ -419,7 +463,8 @@
           "type": "text",
           "style": "question",
           "text": {
-            "en": "What do we find ourselves talking about?"
+            "en": "What do we find ourselves talking about?",
+            "de": "Worüber reden wir am Ende?"
           }
         },
         {
@@ -427,7 +472,8 @@
           "type": "text",
           "style": "question",
           "text": {
-            "en": "How do you/we pass the time?"
+            "en": "How do you/we pass the time?",
+            "de": "Wie vertreibst du dir/vertreiben wir uns die Zeit?"
           }
         },
         {
@@ -435,7 +481,8 @@
           "type": "text",
           "style": "question",
           "text": {
-            "en": "What new thing do you reveal about yourself?"
+            "en": "What new thing do you reveal about yourself?",
+            "de": "Was Neues enthüllst du über dich?"
           }
         }
       ],
@@ -450,7 +497,8 @@
         "page": 334
       },
       "name": {
-        "en": "Make Camp"
+        "en": "Make Camp",
+        "de": "ein Lager aufschlagen"
       },
       "tags": [
         "expedition-move"
@@ -460,7 +508,8 @@
           "id": "trigger",
           "type": "trigger",
           "text": {
-            "en": "When you <b><i>settle in to rest in an unsafe area</i></b>"
+            "en": "When you <b><i>settle in to rest in an unsafe area</i></b>",
+            "de": "Wenn ihr <b><i>euch in einer unsicheren Gegend zur Ruhe niederlasst</i></b>"
           }
         },
         {
@@ -468,7 +517,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "When you <b><i>settle in to rest in an unsafe area</i></b>, answer the GM's questions about your campsite. Each member of the party must consume 1 use of supplies or provisions; if you use a ◇ mess kit (<i>requires fire & water</i>), then 1 use can provide for up to four people."
+            "en": "When you <b><i>settle in to rest in an unsafe area</i></b>, answer the GM's questions about your campsite. Each member of the party must consume 1 use of supplies or provisions; if you use a ◇ mess kit (<i>requires fire & water</i>), then 1 use can provide for up to four people.",
+            "de": "Wenn ihr <b><i>euch in einer unsicheren Gegend zur Ruhe niederlasst</i></b>, beantwortet die Fragen der SL zu eurem Lagerplatz. Jedes Gruppenmitglied muss 1 Anwendung Vorräte oder Proviant verbrauchen; benutzt ihr ein ◇ Kochgeschirr (<i>erfordert Feuer & Wasser</i>), kann 1 Anwendung bis zu vier Leute versorgen."
           }
         },
         {
@@ -476,7 +526,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "If you <b><i>eat and drink your fill</i></b>, and <b><i>get at least a few hours of sleep</i></b>, pick 1."
+            "en": "If you <b><i>eat and drink your fill</i></b>, and <b><i>get at least a few hours of sleep</i></b>, pick 1.",
+            "de": "Wenn du <b><i>dich satt isst und trinkst</i></b> und <b><i>mindestens ein paar Stunden Schlaf bekommst</i></b>, wähle 1."
           }
         },
         {
@@ -484,7 +535,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "Regain HP equal to ½ your max"
+            "en": "Regain HP equal to ½ your max",
+            "de": "Erhalte HP in Höhe der Hälfte deines Maximums zurück"
           }
         },
         {
@@ -492,7 +544,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "Clear a debility"
+            "en": "Clear a debility",
+            "de": "Lösche eine Schwächung"
           }
         },
         {
@@ -500,7 +553,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "If <b><i>your rest was particularly peaceful, comfortable, or enjoyable,</i></b> you also gain advantage on your next roll."
+            "en": "If <b><i>your rest was particularly peaceful, comfortable, or enjoyable,</i></b> you also gain advantage on your next roll.",
+            "de": "War <b><i>deine Rast besonders friedlich, bequem oder angenehm,</i></b> erhältst du außerdem Vorteil auf deinen nächsten Wurf."
           }
         }
       ],
@@ -515,7 +569,8 @@
         "page": 336
       },
       "name": {
-        "en": "Forage"
+        "en": "Forage",
+        "de": "Nahrung suchst"
       },
       "tags": [
         "expedition-move"
@@ -525,7 +580,8 @@
           "id": "trigger",
           "type": "trigger",
           "text": {
-            "en": "When you <b><i>spend a few hours seeking food in the wild</i></b>"
+            "en": "When you <b><i>spend a few hours seeking food in the wild</i></b>",
+            "de": "Wenn du <b><i>ein paar Stunden damit verbringst, in der Wildnis nach Nahrung zu suchen</i></b>"
           }
         },
         {
@@ -533,7 +589,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "When you <b><i>spend a few hours seeking food in the wild</i></b>, roll +WIS. In winter, you have disadvantage. <b>On a 10+</b>, pick 2; <b>on a 7-9</b>, pick 1:"
+            "en": "When you <b><i>spend a few hours seeking food in the wild</i></b>, roll +WIS. In winter, you have disadvantage. <b>On a 10+</b>, pick 2; <b>on a 7-9</b>, pick 1:",
+            "de": "Wenn du <b><i>ein paar Stunden damit verbringst, in der Wildnis nach Nahrung zu suchen</i></b>, würfle +WIS. Im Winter hast du Nachteil. <b>Bei 10+</b> wähle 2; <b>bei 7-9</b> wähle 1:"
           }
         },
         {
@@ -541,7 +598,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "You acquire ◇ provisions (1d6 uses)"
+            "en": "You acquire ◇ provisions (1d6 uses)",
+            "de": "Du erhältst ◇ Proviant (1d6 Anwendungen)"
           }
         },
         {
@@ -549,7 +607,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "You acquire an extra 1d6 uses of provisions"
+            "en": "You acquire an extra 1d6 uses of provisions",
+            "de": "Du erhältst zusätzlich 1d6 Anwendungen Proviant"
           }
         },
         {
@@ -557,7 +616,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "You discover something interesting or useful"
+            "en": "You discover something interesting or useful",
+            "de": "Du entdeckst etwas Interessantes oder Nützliches"
           }
         },
         {
@@ -565,7 +625,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "You avoid danger or risk (else, there is some)"
+            "en": "You avoid danger or risk (else, there is some)",
+            "de": "Du entgehst Gefahr oder Risiko (andernfalls gibt es welche)"
           }
         },
         {
@@ -573,7 +634,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "Provisions can substitute for supplies when you Make Camp, 1-for-1."
+            "en": "Provisions can substitute for supplies when you Make Camp, 1-for-1.",
+            "de": "Proviant kann beim Lager aufschlagen Vorräte ersetzen, 1 zu 1."
           }
         },
         {
@@ -587,10 +649,12 @@
           "id": "results",
           "type": "results",
           "strongHit": {
-            "en": "Pick 2"
+            "en": "Pick 2",
+            "de": "Wähle 2"
           },
           "weakHit": {
-            "en": "Pick 1:\n• You acquire ◇ provisions (1d6 uses)\n• You acquire an extra 1d6 uses of provisions\n• You discover something interesting or useful\n• You avoid danger or risk (else, there is some)"
+            "en": "Pick 1:\n• You acquire ◇ provisions (1d6 uses)\n• You acquire an extra 1d6 uses of provisions\n• You discover something interesting or useful\n• You avoid danger or risk (else, there is some)",
+            "de": "Wähle 1:\n• Du erhältst ◇ Proviant (1d6 Anwendungen)\n• Du erhältst zusätzlich 1d6 Anwendungen Proviant\n• Du entdeckst etwas Interessantes oder Nützliches\n• Du entgehst Gefahr oder Risiko (andernfalls gibt es welche)"
           }
         }
       ],
@@ -605,7 +669,8 @@
         "page": 339
       },
       "name": {
-        "en": "Return Triumphant"
+        "en": "Return Triumphant",
+        "de": "Triumphal Heimkehren"
       },
       "tags": [
         "expedition-move"
@@ -615,7 +680,8 @@
           "id": "trigger",
           "type": "trigger",
           "text": {
-            "en": "When you <b><i>return home in triumph</i></b>"
+            "en": "When you <b><i>return home in triumph</i></b>",
+            "de": "Wenn du <b><i>triumphal heimkehrst</i></b>"
           }
         },
         {
@@ -623,7 +689,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "When you <b><i>return home in triumph</i></b>, having saved your fellows, put down the threat, seized the opportunity, etc., then clear one of the steading's debilities (<i>diminished</i>, <i>lacking</i>, or <i>malcontent</i>). If the steading has no debilities marked, then increase Fortunes by 1."
+            "en": "When you <b><i>return home in triumph</i></b>, having saved your fellows, put down the threat, seized the opportunity, etc., then clear one of the steading's debilities (<i>diminished</i>, <i>lacking</i>, or <i>malcontent</i>). If the steading has no debilities marked, then increase Fortunes by 1.",
+            "de": "Wenn du <b><i>triumphal heimkehrst</i></b>, nachdem du deine Leute gerettet, die Bedrohung beseitigt, die Gelegenheit ergriffen hast usw., dann lösche eine der Schwächungen der Siedlung (<i>dezimiert</i>, <i>bedürftig</i> oder <i>unzufrieden</i>). Hat die Siedlung keine Schwächungen angekreuzt, erhöhe das Geschick um 1."
           }
         }
       ],

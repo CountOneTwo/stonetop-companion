@@ -146,3 +146,6 @@ export const sourceFiles = [
 
 /** Where the fetched copies are kept in this project. */
 export const sourceFolder = 'tools/converter/source'
+
+/** Where the German translations are kept: the same paths as the English files (step 1.2e). */
+export const germanFolder = 'tools/converter/source/de'

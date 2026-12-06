@@ -15,7 +15,8 @@
         "page": 144
       },
       "name": {
-        "en": "Crew"
+        "en": "Crew",
+        "de": "Trupp"
       },
       "tags": [
         "insert",
@@ -41,7 +42,8 @@
           "id": "hp",
           "type": "track",
           "label": {
-            "en": "HP"
+            "en": "HP",
+            "de": "HP"
           },
           "style": "number"
         },
@@ -50,7 +52,8 @@
           "type": "text",
           "style": "heading",
           "text": {
-            "en": "Tags"
+            "en": "Tags",
+            "de": "Eigenschaften"
           }
         },
         {
@@ -65,7 +68,8 @@
           "id": "tags",
           "type": "choice",
           "label": {
-            "en": "Tags"
+            "en": "Tags",
+            "de": "Eigenschaften"
           },
           "pick": 3,
           "options": [
@@ -109,7 +113,8 @@
             {
               "id": "hardy",
               "label": {
-                "en": "<i>hardy</i>"
+                "en": "<i>hardy</i>",
+                "de": "<i>hardy</i>"
               }
             },
             {
@@ -127,7 +132,8 @@
             {
               "id": "patient",
               "label": {
-                "en": "<i>patient</i>"
+                "en": "<i>patient</i>",
+                "de": "<i>patient</i>"
               }
             },
             {
@@ -139,7 +145,8 @@
             {
               "id": "stealthy",
               "label": {
-                "en": "<i>stealthy</i>"
+                "en": "<i>stealthy</i>",
+                "de": "<i>stealthy</i>"
               }
             },
             {
@@ -151,21 +158,24 @@
             {
               "id": "write-in",
               "label": {
-                "en": "___"
+                "en": "___",
+                "de": "___"
               },
               "blank": true
             },
             {
               "id": "write-in-2",
               "label": {
-                "en": "___"
+                "en": "___",
+                "de": "___"
               },
               "blank": true
             },
             {
               "id": "write-in-3",
               "label": {
-                "en": "___"
+                "en": "___",
+                "de": "___"
               },
               "blank": true
             }
@@ -175,7 +185,8 @@
           "id": "exceptional",
           "type": "checkbox",
           "label": {
-            "en": "<i>exceptional</i>"
+            "en": "<i>exceptional</i>",
+            "de": "<i>außergewöhnlich</i>"
           },
           "rule": {
             "requires": [
@@ -196,57 +207,66 @@
           "type": "text",
           "style": "heading",
           "text": {
-            "en": "Instinct"
+            "en": "Instinct",
+            "de": "Instinkt"
           }
         },
         {
           "id": "instinct",
           "type": "choice",
           "label": {
-            "en": "Instinct"
+            "en": "Instinct",
+            "de": "Instinkt"
           },
           "pick": 1,
           "options": [
             {
               "id": "to-bicker-infight-and-hold-grudges",
               "label": {
-                "en": "To bicker, infight, and hold grudges"
+                "en": "To bicker, infight, and hold grudges",
+                "de": "Zanken, sich untereinander streiten und nachtragend sein"
               }
             },
             {
               "id": "to-hew-to-tradition-and-superstition",
               "label": {
-                "en": "To hew to tradition and superstition"
+                "en": "To hew to tradition and superstition",
+                "de": "An Tradition und Aberglauben festhalten"
               }
             },
             {
               "id": "to-indulge-their-baser-instincts",
               "label": {
-                "en": "To indulge their baser instincts"
+                "en": "To indulge their baser instincts",
+                "de": "Ihren niederen Trieben nachgeben"
               }
             },
             {
               "id": "to-lord-over-others",
               "label": {
-                "en": "To lord over others"
+                "en": "To lord over others",
+                "de": "Sich über andere erheben"
               }
             },
             {
               "id": "to-take-needless-risks",
               "label": {
-                "en": "To take needless risks"
+                "en": "To take needless risks",
+                "de": "Unnötige Risiken eingehen"
               }
             },
             {
               "id": "to-take-things-too-far",
               "label": {
-                "en": "To take things too far"
+                "en": "To take things too far",
+                "de": "Es zu weit zu treiben"
               }
             },
             {
               "id": "write-in",
               "label": {
-                "en": "___"
+                "en": "___",
+                "de": "___"
               },
               "blank": true
             }
@@ -257,14 +277,16 @@
           "type": "text",
           "style": "heading",
           "text": {
-            "en": "Cost"
+            "en": "Cost",
+            "de": "Preis"
           }
         },
         {
           "id": "loyalty",
           "type": "track",
           "label": {
-            "en": "Loyalty"
+            "en": "Loyalty",
+            "de": "Loyalität"
           },
           "style": "boxes",
           "maximum": 3
@@ -273,44 +295,51 @@
           "id": "cost",
           "type": "choice",
           "label": {
-            "en": "Cost"
+            "en": "Cost",
+            "de": "Preis"
           },
           "pick": 1,
           "options": [
             {
               "id": "merry-making-as-a-group",
               "label": {
-                "en": "Merry-making, as a group"
+                "en": "Merry-making, as a group",
+                "de": "Gemeinsames Feiern als Gruppe"
               }
             },
             {
               "id": "public-recognition-and-respect-honor",
               "label": {
-                "en": "Public recognition and respect, honor"
+                "en": "Public recognition and respect, honor",
+                "de": "Öffentliche Anerkennung und Respekt, Ehre"
               }
             },
             {
               "id": "risks-taken-by-you-to-help-them",
               "label": {
-                "en": "Risks taken, by you, to help them"
+                "en": "Risks taken, by you, to help them",
+                "de": "Risiken, die du eingehst, um ihnen zu helfen"
               }
             },
             {
               "id": "victories-won-against-worthy-foes",
               "label": {
-                "en": "Victories won against worthy foes"
+                "en": "Victories won against worthy foes",
+                "de": "Siege über würdige Feinde"
               }
             },
             {
               "id": "wealth-gained-for-themselves-or-stonetop",
               "label": {
-                "en": "Wealth gained for themselves or Stonetop"
+                "en": "Wealth gained for themselves or Stonetop",
+                "de": "Reichtum für sie selbst oder für Stonetop"
               }
             },
             {
               "id": "write-in",
               "label": {
-                "en": "___"
+                "en": "___",
+                "de": "___"
               },
               "blank": true
             }
@@ -321,7 +350,8 @@
           "type": "text",
           "style": "heading",
           "text": {
-            "en": "Inventory"
+            "en": "Inventory",
+            "de": "Inventar"
           }
         },
         {
@@ -336,21 +366,24 @@
           "id": "inventory",
           "type": "choice",
           "label": {
-            "en": "Inventory"
+            "en": "Inventory",
+            "de": "Inventar"
           },
           "pick": 13,
           "options": [
             {
               "id": "hatchet-iron-hand-thrown-x-piercing",
               "label": {
-                "en": "<b>Hatchet</b>, iron (<i>hand</i>, <i>thrown</i>, <i>x</i> piercing)"
+                "en": "<b>Hatchet</b>, iron (<i>hand</i>, <i>thrown</i>, <i>x</i> piercing)",
+                "de": "<b>Handbeil</b>, Eisen (<i>Hand</i>, <i>Wurfwaffe</i>, <i>x</i> durchdringend)"
               },
               "load": 1
             },
             {
               "id": "spear-iron-close-thrown-x-piercing",
               "label": {
-                "en": "<b>Spear</b>, iron (<i>close</i>, <i>thrown</i>, <i>x</i> piercing)"
+                "en": "<b>Spear</b>, iron (<i>close</i>, <i>thrown</i>, <i>x</i> piercing)",
+                "de": "<b>Speer</b>, Eisen (<i>nah</i>, <i>Wurfwaffe</i>, <i>x</i> durchdringend)"
               },
               "load": 1
             },
@@ -375,28 +408,32 @@
             {
               "id": "shield-1-armor-1-readiness-on-a-7-to-defend",
               "label": {
-                "en": "<b>Shield</b> (+1 armor, +1 Readiness on a 7+ to Defend)"
+                "en": "<b>Shield</b> (+1 armor, +1 Readiness on a 7+ to Defend)",
+                "de": "<b>Schild</b> (+1 Rüstung, +1 Bereitschaft bei 7+ beim Verteidigen)"
               },
               "load": 2
             },
             {
               "id": "thick-hides-1-armor-warm",
               "label": {
-                "en": "<b>Thick hides</b> (1 armor, <i>warm</i>)"
+                "en": "<b>Thick hides</b> (1 armor, <i>warm</i>)",
+                "de": "<b>Dicke Felle</b> (1 Rüstung, <i>warm</i>)"
               },
               "load": 2
             },
             {
               "id": "cloak-warm",
               "label": {
-                "en": "<b>Cloak</b> (<i>warm</i>)"
+                "en": "<b>Cloak</b> (<i>warm</i>)",
+                "de": "<b>Umhang</b> (<i>warm</i>)"
               },
               "load": 1
             },
             {
               "id": "supplies-4-prosperity-uses-per-crew-member",
               "label": {
-                "en": "<b>Supplies</b> (4+Prosperity uses per crew member)"
+                "en": "<b>Supplies</b> (4+Prosperity uses per crew member)",
+                "de": "<b>Vorräte</b> (4+Wohlstand Anwendungen je Truppmitglied)"
               },
               "load": 1,
               "details": [
@@ -414,7 +451,8 @@
             {
               "id": "line-1",
               "label": {
-                "en": "___"
+                "en": "___",
+                "de": "___"
               },
               "blank": true,
               "load": 1
@@ -422,7 +460,8 @@
             {
               "id": "line-2",
               "label": {
-                "en": "___"
+                "en": "___",
+                "de": "___"
               },
               "blank": true,
               "load": 1
@@ -430,7 +469,8 @@
             {
               "id": "line-3",
               "label": {
-                "en": "___"
+                "en": "___",
+                "de": "___"
               },
               "blank": true,
               "load": 1
@@ -438,7 +478,8 @@
             {
               "id": "line-4",
               "label": {
-                "en": "___"
+                "en": "___",
+                "de": "___"
               },
               "blank": true,
               "load": 2
@@ -446,7 +487,8 @@
             {
               "id": "line-5",
               "label": {
-                "en": "___"
+                "en": "___",
+                "de": "___"
               },
               "blank": true,
               "load": 2
@@ -454,7 +496,8 @@
             {
               "id": "line-6",
               "label": {
-                "en": "___"
+                "en": "___",
+                "de": "___"
               },
               "blank": true,
               "load": 2
@@ -483,7 +526,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "<b>Names:</b> Aled, Culhwich, Eira, Gerat, Glaw, Harri, Lowri, Mervyn, Nesta <b>Tags:</b> <i>animal-lover, big</i>, <i>bully</i>, <i>cynical</i>, <i>drunkard</i>,"
+            "en": "<b>Names:</b> Aled, Culhwich, Eira, Gerat, Glaw, Harri, Lowri, Mervyn, Nesta <b>Tags:</b> <i>animal-lover, big</i>, <i>bully</i>, <i>cynical</i>, <i>drunkard</i>,",
+            "de": "<b>Namen:</b> Aled, Culhwich, Eira, Gerat, Glaw, Harri, Lowri, Mervyn, Nesta <b>Merkmale:</b> <i>Tierfreund, groß</i>, <i>Tyrann</i>, <i>zynisch</i>, <i>Trinker</i>,"
           }
         },
         {
@@ -491,14 +535,16 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "<i>eager</i>, <i>gambler</i>, <i>greedy</i>, <i>grumpy</i>, <i>gullible</i>, <i>heartthrob</i>, <i>honest</i>, <i>kind</i>, <i>lewd</i>, <i>little</i>, <i>naive</i>, <i>old</i>, <i>popular</i>, <i>proud</i>, <i>rookie</i>, <i>reckless</i>, <i>shameless</i>, <i>sharp-eyed</i>, <i>short-tempered</i> <b>Traits:</b> __'s kid/sibling/parent/cousin/__, bald, crush on __, grudge against __, hates __, idolizes __, jokes, messy, missing eye/finger/hand/__, misses their kids, nightmares, recently married, religious, scars, skinny, sharp-tongued, sings, snores, tells tall tales, too serious, troubles at home, whistles, whittler"
+            "en": "<i>eager</i>, <i>gambler</i>, <i>greedy</i>, <i>grumpy</i>, <i>gullible</i>, <i>heartthrob</i>, <i>honest</i>, <i>kind</i>, <i>lewd</i>, <i>little</i>, <i>naive</i>, <i>old</i>, <i>popular</i>, <i>proud</i>, <i>rookie</i>, <i>reckless</i>, <i>shameless</i>, <i>sharp-eyed</i>, <i>short-tempered</i> <b>Traits:</b> __'s kid/sibling/parent/cousin/__, bald, crush on __, grudge against __, hates __, idolizes __, jokes, messy, missing eye/finger/hand/__, misses their kids, nightmares, recently married, religious, scars, skinny, sharp-tongued, sings, snores, tells tall tales, too serious, troubles at home, whistles, whittler",
+            "de": "<i>eifrig</i>, <i>Glücksspieler</i>, <i>gierig</i>, <i>griesgrämig</i>, <i>leichtgläubig</i>, <i>Herzensbrecher</i>, <i>ehrlich</i>, <i>freundlich</i>, <i>anzüglich</i>, <i>klein</i>, <i>naiv</i>, <i>alt</i>, <i>beliebt</i>, <i>stolz</i>, <i>Neuling</i>, <i>waghalsig</i>, <i>schamlos</i>, <i>scharfäugig</i>, <i>aufbrausend</i> <b>Eigenheiten:</b> Kind/Geschwister/Elternteil/Cousin/__ von __, kahl, verknallt in __, Groll gegen __, hasst __, vergöttert __, reißt Witze, unordentlich, fehlendes Auge/Finger/Hand/__, vermisst die eigenen Kinder, Albträume, frisch verheiratet, fromm, Narben, dürr, scharfzüngig, singt, schnarcht, erzählt Räuberpistolen, zu ernst, Ärger daheim, pfeift, schnitzt"
           }
         },
         {
           "id": "moves",
           "type": "entry-list",
           "label": {
-            "en": "Moves"
+            "en": "Moves",
+            "de": "Spielzüge"
           },
           "entryIds": [
             "move/crew/order-followers",
@@ -520,7 +566,8 @@
         "page": 144
       },
       "name": {
-        "en": "Order Followers"
+        "en": "Order Followers",
+        "de": "Gefolgsleuten Befehle erteilen"
       },
       "tags": [
         "insert-move",
@@ -531,7 +578,8 @@
           "id": "taken",
           "type": "checkbox",
           "label": {
-            "en": "Order Followers"
+            "en": "Order Followers",
+            "de": "Gefolgsleuten Befehle erteilen"
           },
           "startsChecked": true
         },
@@ -539,7 +587,8 @@
           "id": "trigger",
           "type": "trigger",
           "text": {
-            "en": "When you <b><i>direct them to make a move and they do so,</i></b>"
+            "en": "When you <b><i>direct them to make a move and they do so,</i></b>",
+            "de": "Wenn du <b><i>ihnen aufträgst, einen Spielzug zu machen, und sie es tun,</i></b>"
           }
         },
         {
@@ -547,7 +596,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "When you <b><i>direct them to make a move and they do so,</i></b> roll +1 instead of +STAT if any of their tags apply (or +2 if they're also <i>exceptional</i>). If no tags apply, roll +0. If any of their tags would get in the way, roll with disadvantage."
+            "en": "When you <b><i>direct them to make a move and they do so,</i></b> roll +1 instead of +STAT if any of their tags apply (or +2 if they're also <i>exceptional</i>). If no tags apply, roll +0. If any of their tags would get in the way, roll with disadvantage.",
+            "de": "Wenn du <b><i>ihnen aufträgst, einen Spielzug zu machen, und sie es tun,</i></b> würfle +1 statt +WERT, falls eines ihrer Merkmale zutrifft (oder +2, wenn sie zudem <i>außergewöhnlich</i> sind). Trifft kein Merkmal zu, würfle +0. Stünde eines ihrer Merkmale im Weg, würfle mit Nachteil."
           }
         },
         {
@@ -555,7 +605,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "When they <b><i>are without orders</i></b> or they <b><i>act on their own initiative</i></b>, the GM says what they do and how it goes."
+            "en": "When they <b><i>are without orders</i></b> or they <b><i>act on their own initiative</i></b>, the GM says what they do and how it goes.",
+            "de": "Wenn sie <b><i>ohne Befehle sind</i></b> oder <b><i>aus eigenem Antrieb handeln</i></b>, sagt die SL, was sie tun und wie es ausgeht."
           }
         }
       ],
@@ -572,7 +623,8 @@
         "page": 144
       },
       "name": {
-        "en": "Strengthen Your Bond"
+        "en": "Strengthen Your Bond",
+        "de": "Die Bindung stärken"
       },
       "tags": [
         "insert-move",
@@ -583,7 +635,8 @@
           "id": "taken",
           "type": "checkbox",
           "label": {
-            "en": "Strengthen Your Bond"
+            "en": "Strengthen Your Bond",
+            "de": "Die Bindung stärken"
           },
           "startsChecked": true
         },
@@ -591,7 +644,8 @@
           "id": "trigger",
           "type": "trigger",
           "text": {
-            "en": "When you <b><i>pay their cost</i></b>"
+            "en": "When you <b><i>pay their cost</i></b>",
+            "de": "Wenn du <b><i>ihren Preis zahlst</i></b>"
           }
         },
         {
@@ -599,7 +653,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "When you <b><i>pay their cost</i></b> and you haven't done so recently, they hold +1 Loyalty (max 3)."
+            "en": "When you <b><i>pay their cost</i></b> and you haven't done so recently, they hold +1 Loyalty (max 3).",
+            "de": "Wenn du <b><i>ihren Preis zahlst</i></b> und das nicht erst kürzlich getan hast, erhalten sie +1 Loyalität (max. 3)."
           }
         },
         {
@@ -607,7 +662,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "Spend their Loyalty 1-for-1 to have them:"
+            "en": "Spend their Loyalty 1-for-1 to have them:",
+            "de": "Gib ihre Loyalität 1-zu-1 aus, damit sie:"
           }
         },
         {
@@ -615,7 +671,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "Overcome their fear to do as you say"
+            "en": "Overcome their fear to do as you say",
+            "de": "seine Furcht überwindet, um zu tun, was du sagst"
           }
         },
         {
@@ -623,7 +680,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "Resist acting on their instinct/tags/traits"
+            "en": "Resist acting on their instinct/tags/traits",
+            "de": "Widerstehen, nach ihrem Instinkt/ihren Merkmalen/Eigenheiten zu handeln"
           }
         },
         {
@@ -631,7 +689,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "Do something they don't want to do (as long as it's not abhorrent or suicidal)"
+            "en": "Do something they don't want to do (as long as it's not abhorrent or suicidal)",
+            "de": "etwas tut, was er nicht tun will (solange es nicht abscheulich oder selbstmörderisch ist)"
           }
         }
       ],

@@ -17,8 +17,9 @@ import { convertInventory } from './inventory'
 import { convertMonsters } from './monsters'
 import { convertPlaybook } from './playbook'
 import { renderPreview } from './preview'
+import { Translator } from './translate'
 import { selfCheck } from './selfCheck'
-import { arcanaFiles, followerSheetFiles, gmFile, insertFiles, inventoryFile, monsterFiles, playbookFiles, sourceFolder, sourceRepository, sourceVersion } from './sourceFiles'
+import { arcanaFiles, followerSheetFiles, gmFile, insertFiles, inventoryFile, monsterFiles, playbookFiles, sourceFiles, sourceFolder, sourceRepository, sourceVersion } from './sourceFiles'
 
 const projectRoot = join(dirname(fileURLToPath(import.meta.url)), '..', '..')
 
@@ -33,6 +34,9 @@ const attribution = {
 function contentFile(entries: Entry[]): string {
   return `${JSON.stringify({ attribution, entries }, null, 2)}\n`
 }
+
+/** How much of the content got German in the last conversion (step 1.2e). */
+export let translationCoverage: { total: number; translated: number; missed: string[] } = { total: 0, translated: 0, missed: [] }
 
 const chapterTitles: Record<string, string> = {
   'special-moves': 'Special moves',
@@ -115,8 +119,16 @@ export function convertAll(readSource: (path: string) => string): { outputs: Map
   ]
   const allEntries = groups.flatMap((g) => g.entries)
   markBlanks(allEntries)
+  // German (step 1.2e): every text gets the German of the lines it was made from.
+  const translator = new Translator()
+  const translationFlags: Flag[] = []
+  for (const path of sourceFiles) {
+    if (!translator.addFile(readSource(path), readSource(`de/${path}`))) translationFlags.push({ file: `de/${path}`, message: 'the German file does not match the English one line for line' })
+  }
+  translator.translate(allEntries)
+  translationCoverage = { total: translator.total, translated: translator.translated, missed: translator.missed }
   const rollsAsText = new Set(chapterMoves.flatMap((c) => c.moves.filter((m) => m.rollsAsText).map((m) => `move/${slug(m.name)}`)))
-  const flags: Flag[] = [...basic.flags, ...[...chapters.values()].flatMap((g) => g.flags), ...playbooks.flatMap((p) => p.flags), ...inserts.flatMap((i) => i.flags), ...followerSheets.flatMap((i) => i.flags), ...inventory.flags, ...arcana.flatMap((a) => a.flags), ...gm.flags, ...monsters.flatMap((r) => r.flags), ...appFlags, ...selfCheck(allEntries, rollsAsText)]
+  const flags: Flag[] = [...basic.flags, ...[...chapters.values()].flatMap((g) => g.flags), ...playbooks.flatMap((p) => p.flags), ...inserts.flatMap((i) => i.flags), ...followerSheets.flatMap((i) => i.flags), ...inventory.flags, ...arcana.flatMap((a) => a.flags), ...gm.flags, ...monsters.flatMap((r) => r.flags), ...appFlags, ...translationFlags, ...selfCheck(allEntries, rollsAsText)]
 
   const outputs = new Map<string, string>()
   outputs.set('src/content/book1/basic-moves.json', contentFile(basic.entries))
@@ -130,6 +142,7 @@ export function convertAll(readSource: (path: string) => string): { outputs: Map
   outputs.set('src/content/book1/gm.json', contentFile(gm.entries))
   outputs.set('src/content/book2/monsters.json', contentFile(monsters.flatMap((r) => r.entries)))
   outputs.set('public/content-preview.html', renderPreview(groups, flags, `Converted from ${attribution.source}.`))
+  outputs.set('public/content-preview-de.html', renderPreview(groups, flags, `Converted from ${attribution.source}.`, 'de', translationCoverage))
   return { outputs, flags }
 }
 
@@ -146,6 +159,9 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
     writeFileSync(target, content, 'utf8')
     console.log(`wrote ${path}`)
   }
+  const { total, translated, missed } = translationCoverage
+  console.log(`\nGerman: ${translated} of ${total} texts (${Math.round((100 * translated) / total)}%)`)
+  if (process.env.SHOW_MISSED) for (const m of missed.slice(0, Number(process.env.SHOW_MISSED))) console.log(`  no German: ${m.slice(0, 160)}`)
   console.log(`\n${flags.length} spots to check:`)
   for (const f of flags) console.log(`- ${f.entryId ?? ''} ${f.message} (${f.file}${f.line ? `:${f.line}` : ''})`)
 }

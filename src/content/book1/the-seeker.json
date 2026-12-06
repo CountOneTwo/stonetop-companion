@@ -15,7 +15,8 @@
         "page": 133
       },
       "name": {
-        "en": "The Seeker"
+        "en": "The Seeker",
+        "de": "Der Sucher"
       },
       "tags": [
         "playbook"
@@ -26,7 +27,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "<i>Look at us. Huddling behind our walls, hearing evil in every passing noise. Cowards, all. All, but you. You fear not the unknown. You plunge into it, searching. Grasping at what has been lost. What will you find, o Seeker? Signs of a bright new age? Or signs of our doom?</i>"
+            "en": "<i>Look at us. Huddling behind our walls, hearing evil in every passing noise. Cowards, all. All, but you. You fear not the unknown. You plunge into it, searching. Grasping at what has been lost. What will you find, o Seeker? Signs of a bright new age? Or signs of our doom?</i>",
+            "de": "<i>Sieh uns an. Wir kauern hinter unseren Mauern und hören in jedem Geräusch das Böse. Feiglinge, alle. Alle, außer dir. Du fürchtest das Unbekannte nicht. Du stürzt dich hinein, suchend. Greifst nach dem, was verloren ging. Was wirst du finden, o Sucher? Zeichen eines strahlenden neuen Zeitalters? Oder Zeichen unseres Untergangs?</i>"
           }
         },
         {
@@ -34,21 +36,24 @@
           "type": "text",
           "style": "heading",
           "text": {
-            "en": "Background (Choose 1)"
+            "en": "Background (Choose 1)",
+            "de": "Hintergrund (Wähle 1)"
           }
         },
         {
           "id": "background",
           "type": "choice",
           "label": {
-            "en": "Background"
+            "en": "Background",
+            "de": "Hintergrund"
           },
           "pick": 1,
           "options": [
             {
               "id": "patriot",
               "label": {
-                "en": "Patriot"
+                "en": "Patriot",
+                "de": "Patriot"
               },
               "details": [
                 {
@@ -56,7 +61,8 @@
                   "type": "text",
                   "style": "paragraph",
                   "text": {
-                    "en": "These people are family. Chaos grows all around, but you'll be damned if you'll let your family come to harm. Damned indeed."
+                    "en": "These people are family. Chaos grows all around, but you'll be damned if you'll let your family come to harm. Damned indeed.",
+                    "de": "Diese Leute sind deine Familie. Überall wächst das Chaos, aber hol dich der Teufel, wenn du zulässt, dass deiner Familie ein Leid geschieht. Hol dich wahrhaftig der Teufel."
                   }
                 },
                 {
@@ -64,7 +70,8 @@
                   "type": "text",
                   "style": "paragraph",
                   "text": {
-                    "en": "You have sought out and embraced dark power to protect that which you hold dear. Or perhaps that power fell upon you, and you took it up for the greater good. Either way, you seek more."
+                    "en": "You have sought out and embraced dark power to protect that which you hold dear. Or perhaps that power fell upon you, and you took it up for the greater good. Either way, you seek more.",
+                    "de": "Du hast dunkle Macht gesucht und angenommen, um zu beschützen, was dir lieb ist. Oder vielleicht ist dir diese Macht zugefallen, und du hast sie zum größeren Wohl ergriffen. So oder so suchst du mehr."
                   }
                 },
                 {
@@ -72,35 +79,40 @@
                   "type": "text",
                   "style": "paragraph",
                   "text": {
-                    "en": "You start with the Let's Make a Deal move and are Well Versed in the Things Below (go mark them now). You've also acquired 1 major arcanum:"
+                    "en": "You start with the Let's Make a Deal move and are Well Versed in the Things Below (go mark them now). You've also acquired 1 major arcanum:",
+                    "de": "Du beginnst mit dem Spielzug Machen wir einen Handel und bist Belesen über die Dinge in der Tiefe (kreuze beides jetzt an). Außerdem hast du 1 großes Arkanum erworben:"
                   }
                 },
                 {
                   "id": "background/patriot",
                   "type": "choice",
                   "label": {
-                    "en": "Patriot"
+                    "en": "Patriot",
+                    "de": "Patriot"
                   },
                   "pick": 1,
                   "options": [
                     {
                       "id": "the-hectumel-codex",
                       "label": {
-                        "en": "The Hec'tumel Codex"
+                        "en": "The Hec'tumel Codex",
+                        "de": "Der Hec'tumel-Kodex (The Hec'tumel Codex)"
                       },
                       "load": 1
                     },
                     {
                       "id": "the-red-scepter",
                       "label": {
-                        "en": "The Red Scepter"
+                        "en": "The Red Scepter",
+                        "de": "Das Rote Zepter (The Red Scepter)"
                       },
                       "load": 1
                     },
                     {
                       "id": "the-staff-of-the-lidless-orb",
                       "label": {
-                        "en": "The Staff of the Lidless Orb"
+                        "en": "The Staff of the Lidless Orb",
+                        "de": "Der Stab des Lidlosen Auges (The Staff of the Lidless Orb)"
                       },
                       "load": 1
                     }
@@ -111,7 +123,8 @@
             {
               "id": "antiquarian",
               "label": {
-                "en": "Antiquarian"
+                "en": "Antiquarian",
+                "de": "Antiquar"
               },
               "details": [
                 {
@@ -119,7 +132,8 @@
                   "type": "text",
                   "style": "paragraph",
                   "text": {
-                    "en": "The past has buried many secrets, and you are determined to dig them up. Years of study across the land have led you here, and you are convinced that this town holds the key to your greatest discoveries. What is it you hope to find? What is it that keeps you here?"
+                    "en": "The past has buried many secrets, and you are determined to dig them up. Years of study across the land have led you here, and you are convinced that this town holds the key to your greatest discoveries. What is it you hope to find? What is it that keeps you here?",
+                    "de": "Die Vergangenheit hat viele Geheimnisse begraben, und du bist entschlossen, sie auszugraben. Jahre des Studiums quer durchs Land haben dich hierhergeführt, und du bist überzeugt, dass dieser Ort den Schlüssel zu deinen größten Entdeckungen birgt. Was hoffst du zu finden? Was hält dich hier?"
                   }
                 },
                 {
@@ -127,35 +141,40 @@
                   "type": "text",
                   "style": "paragraph",
                   "text": {
-                    "en": "In any case, your travels and studies mean that you start with the Polyglot move and that you are Well Versed in the Makers and their arts (go mark them now). You've also acquired 1 major arcanum:"
+                    "en": "In any case, your travels and studies mean that you start with the Polyglot move and that you are Well Versed in the Makers and their arts (go mark them now). You've also acquired 1 major arcanum:",
+                    "de": "Jedenfalls beginnst du dank deiner Reisen und Studien mit dem Spielzug Polyglott und bist Belesen über die Erbauer und ihre Künste (kreuze beides jetzt an). Außerdem hast du 1 großes Arkanum erworben:"
                   }
                 },
                 {
                   "id": "background/antiquarian",
                   "type": "choice",
                   "label": {
-                    "en": "Antiquarian"
+                    "en": "Antiquarian",
+                    "de": "Antiquar"
                   },
                   "pick": 1,
                   "options": [
                     {
                       "id": "norubas-ice-sphere",
                       "label": {
-                        "en": "Noruba's Ice Sphere"
+                        "en": "Noruba's Ice Sphere",
+                        "de": "Norubas Eissphäre (Noruba's Ice Sphere)"
                       },
                       "load": 1
                     },
                     {
                       "id": "the-azure-hand",
                       "label": {
-                        "en": "The Azure Hand"
+                        "en": "The Azure Hand",
+                        "de": "Die Azurne Hand (The Azure Hand)"
                       },
                       "load": 1
                     },
                     {
                       "id": "the-mindgem",
                       "label": {
-                        "en": "The Mindgem"
+                        "en": "The Mindgem",
+                        "de": "Das Gedankenjuwel (The Mindgem)"
                       },
                       "load": 2
                     }
@@ -166,7 +185,8 @@
             {
               "id": "witch-hunter",
               "label": {
-                "en": "Witch Hunter"
+                "en": "Witch Hunter",
+                "de": "Hexenjäger"
               },
               "details": [
                 {
@@ -174,7 +194,8 @@
                   "type": "text",
                   "style": "paragraph",
                   "text": {
-                    "en": "You've dedicated your life to rooting out and destroying horrors and their servants. What set you down this path? What did you sacrifice to walk it? What led you to call Stonetop home?"
+                    "en": "You've dedicated your life to rooting out and destroying horrors and their servants. What set you down this path? What did you sacrifice to walk it? What led you to call Stonetop home?",
+                    "de": "Du hast dein Leben der Aufgabe verschrieben, Schrecken und ihre Diener aufzuspüren und zu vernichten. Was hat dich auf diesen Weg gebracht? Was hast du geopfert, um ihn zu gehen? Was hat dich dazu gebracht, Stonetop dein Zuhause zu nennen?"
                   }
                 },
                 {
@@ -182,34 +203,39 @@
                   "type": "text",
                   "style": "paragraph",
                   "text": {
-                    "en": "Regardless, you start with the Everything Bleeds move and are Well Versed in (pick 1) the Fae, the Things Below, or the Last Door and what lies beyond (go mark them now). You've also acquired 1 major arcanum:"
+                    "en": "Regardless, you start with the Everything Bleeds move and are Well Versed in (pick 1) the Fae, the Things Below, or the Last Door and what lies beyond (go mark them now). You've also acquired 1 major arcanum:",
+                    "de": "Wie auch immer, du beginnst mit dem Spielzug Alles blutet und bist Belesen über (wähle 1) die Fae, die Dinge in der Tiefe oder die Letzte Tür und was dahinter liegt (kreuze beides jetzt an). Außerdem hast du 1 großes Arkanum erworben:"
                   }
                 },
                 {
                   "id": "background/witch-hunter",
                   "type": "choice",
                   "label": {
-                    "en": "Witch Hunter"
+                    "en": "Witch Hunter",
+                    "de": "Hexenjäger"
                   },
                   "pick": 1,
                   "options": [
                     {
                       "id": "the-demonhide-cloak",
                       "label": {
-                        "en": "The Demonhide Cloak"
+                        "en": "The Demonhide Cloak",
+                        "de": "Der Dämonenhaut-Umhang (The Demonhide Cloak)"
                       },
                       "load": 1
                     },
                     {
                       "id": "the-redwood-effigy",
                       "label": {
-                        "en": "The Redwood Effigy"
+                        "en": "The Redwood Effigy",
+                        "de": "Das Rotholz-Bildnis (The Redwood Effigy)"
                       }
                     },
                     {
                       "id": "the-twisted-spear",
                       "label": {
-                        "en": "The Twisted Spear"
+                        "en": "The Twisted Spear",
+                        "de": "Der Verdrehte Speer (The Twisted Spear)"
                       },
                       "load": 2
                     }
@@ -224,21 +250,24 @@
           "type": "text",
           "style": "heading",
           "text": {
-            "en": "Instinct (Choose 1)"
+            "en": "Instinct (Choose 1)",
+            "de": "Instinkt (Wähle 1)"
           }
         },
         {
           "id": "instinct",
           "type": "choice",
           "label": {
-            "en": "Instinct"
+            "en": "Instinct",
+            "de": "Instinkt"
           },
           "pick": 1,
           "options": [
             {
               "id": "cunning",
               "label": {
-                "en": "Cunning"
+                "en": "Cunning",
+                "de": "Gerissenheit"
               },
               "details": [
                 {
@@ -246,7 +275,8 @@
                   "type": "text",
                   "style": "paragraph",
                   "text": {
-                    "en": "To scheme, manipulate, and plot."
+                    "en": "To scheme, manipulate, and plot.",
+                    "de": "Pläne schmieden, manipulieren und intrigieren."
                   }
                 }
               ]
@@ -254,7 +284,8 @@
             {
               "id": "curiosity",
               "label": {
-                "en": "Curiosity"
+                "en": "Curiosity",
+                "de": "Neugier"
               },
               "details": [
                 {
@@ -262,7 +293,8 @@
                   "type": "text",
                   "style": "paragraph",
                   "text": {
-                    "en": "To seek answers that maybe you oughtn't."
+                    "en": "To seek answers that maybe you oughtn't.",
+                    "de": "Antworten suchen, die du vielleicht besser nicht suchen solltest."
                   }
                 }
               ]
@@ -270,7 +302,8 @@
             {
               "id": "hubris",
               "label": {
-                "en": "Hubris"
+                "en": "Hubris",
+                "de": "Hybris"
               },
               "details": [
                 {
@@ -278,7 +311,8 @@
                   "type": "text",
                   "style": "paragraph",
                   "text": {
-                    "en": "To assume you know best, that you can't fail."
+                    "en": "To assume you know best, that you can't fail.",
+                    "de": "Annehmen, dass du es am besten weißt, dass du nicht scheitern kannst."
                   }
                 }
               ]
@@ -286,7 +320,8 @@
             {
               "id": "mystery",
               "label": {
-                "en": "Mystery"
+                "en": "Mystery",
+                "de": "Geheimnis"
               },
               "details": [
                 {
@@ -294,7 +329,8 @@
                   "type": "text",
                   "style": "paragraph",
                   "text": {
-                    "en": "To avoid straight answers; to keep secrets."
+                    "en": "To avoid straight answers; to keep secrets.",
+                    "de": "Klaren Antworten ausweichen; Geheimnisse wahren."
                   }
                 }
               ]
@@ -302,7 +338,8 @@
             {
               "id": "vision",
               "label": {
-                "en": "Vision"
+                "en": "Vision",
+                "de": "Vision"
               },
               "details": [
                 {
@@ -310,7 +347,8 @@
                   "type": "text",
                   "style": "paragraph",
                   "text": {
-                    "en": "To think big and pursue grandiose goals."
+                    "en": "To think big and pursue grandiose goals.",
+                    "de": "Groß denken und hochfliegende Ziele verfolgen."
                   }
                 }
               ]
@@ -318,7 +356,8 @@
             {
               "id": "write-in",
               "label": {
-                "en": "___"
+                "en": "___",
+                "de": "___"
               },
               "blank": true
             }
@@ -329,7 +368,8 @@
           "type": "text",
           "style": "heading",
           "text": {
-            "en": "Appearance"
+            "en": "Appearance",
+            "de": "Aussehen"
           }
         },
         {
@@ -337,33 +377,38 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "Choose 1 on each line, or make something up:"
+            "en": "Choose 1 on each line, or make something up:",
+            "de": "Wähle 1 pro Zeile oder denk dir etwas aus:"
           }
         },
         {
           "id": "appearance-1",
           "type": "choice",
           "label": {
-            "en": "Appearance"
+            "en": "Appearance",
+            "de": "Aussehen"
           },
           "pick": 1,
           "options": [
             {
               "id": "curiously-young",
               "label": {
-                "en": "curiously young"
+                "en": "curiously young",
+                "de": "seltsam jung"
               }
             },
             {
               "id": "world-weary",
               "label": {
-                "en": "world-weary"
+                "en": "world-weary",
+                "de": "weltmüde"
               }
             },
             {
               "id": "bent-with-years",
               "label": {
-                "en": "bent with years"
+                "en": "bent with years",
+                "de": "von den Jahren gebeugt"
               }
             }
           ]
@@ -372,26 +417,30 @@
           "id": "appearance-2",
           "type": "choice",
           "label": {
-            "en": "Appearance"
+            "en": "Appearance",
+            "de": "Aussehen"
           },
           "pick": 1,
           "options": [
             {
               "id": "haunted-voice",
               "label": {
-                "en": "haunted voice"
+                "en": "haunted voice",
+                "de": "gehetzte Stimme"
               }
             },
             {
               "id": "rich-voice",
               "label": {
-                "en": "rich voice"
+                "en": "rich voice",
+                "de": "volle Stimme"
               }
             },
             {
               "id": "whispery",
               "label": {
-                "en": "whispery"
+                "en": "whispery",
+                "de": "flüsternd"
               }
             }
           ]
@@ -400,26 +449,30 @@
           "id": "appearance-3",
           "type": "choice",
           "label": {
-            "en": "Appearance"
+            "en": "Appearance",
+            "de": "Aussehen"
           },
           "pick": 1,
           "options": [
             {
               "id": "ink-stained-fingers",
               "label": {
-                "en": "ink-stained fingers"
+                "en": "ink-stained fingers",
+                "de": "tintenfleckige Finger"
               }
             },
             {
               "id": "sinewy-hands",
               "label": {
-                "en": "sinewy hands"
+                "en": "sinewy hands",
+                "de": "sehnige Hände"
               }
             },
             {
               "id": "soft-hands",
               "label": {
-                "en": "soft hands"
+                "en": "soft hands",
+                "de": "weiche Hände"
               }
             }
           ]
@@ -428,32 +481,37 @@
           "id": "appearance-4",
           "type": "choice",
           "label": {
-            "en": "Appearance"
+            "en": "Appearance",
+            "de": "Aussehen"
           },
           "pick": 1,
           "options": [
             {
               "id": "bony-limbed",
               "label": {
-                "en": "bony limbed"
+                "en": "bony limbed",
+                "de": "knochige Glieder"
               }
             },
             {
               "id": "lean-and-lanky",
               "label": {
-                "en": "lean & lanky"
+                "en": "lean & lanky",
+                "de": "hager & schlaksig"
               }
             },
             {
               "id": "short",
               "label": {
-                "en": "short"
+                "en": "short",
+                "de": "klein"
               }
             },
             {
               "id": "thick-set",
               "label": {
-                "en": "thick-set"
+                "en": "thick-set",
+                "de": "stämmig"
               }
             }
           ]
@@ -463,7 +521,8 @@
           "type": "text",
           "style": "heading",
           "text": {
-            "en": "Place of origin and name"
+            "en": "Place of origin and name",
+            "de": "Herkunft und Name"
           }
         },
         {
@@ -471,21 +530,24 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "Stonetop is your home, or close enough, but where are you (or your family) from originally? Pick 1 and a name to match (or make up something similar)."
+            "en": "Stonetop is your home, or close enough, but where are you (or your family) from originally? Pick 1 and a name to match (or make up something similar).",
+            "de": "Stonetop ist deine Heimat, oder fast, aber woher stammst du (oder deine Familie) ursprünglich? Wähle 1 und einen passenden Namen (oder erfinde etwas Ähnliches)."
           }
         },
         {
           "id": "origin",
           "type": "choice",
           "label": {
-            "en": "Place of origin and name"
+            "en": "Place of origin and name",
+            "de": "Herkunft und Name"
           },
           "pick": 1,
           "options": [
             {
               "id": "stonetop",
               "label": {
-                "en": "Stonetop"
+                "en": "Stonetop",
+                "de": "Stonetop"
               },
               "details": [
                 {
@@ -493,7 +555,8 @@
                   "type": "text",
                   "style": "paragraph",
                   "text": {
-                    "en": "Alis, Dylan, Eilwen, Gerlt, Gwenda, Macsen, Mirgan, Owena, Taliesyn, or Twymor"
+                    "en": "Alis, Dylan, Eilwen, Gerlt, Gwenda, Macsen, Mirgan, Owena, Taliesyn, or Twymor",
+                    "de": "Alis, Dylan, Eilwen, Gerlt, Gwenda, Macsen, Mirgan, Owena, Taliesyn oder Twymor"
                   }
                 }
               ]
@@ -501,7 +564,8 @@
             {
               "id": "barrier-pass",
               "label": {
-                "en": "Barrier Pass"
+                "en": "Barrier Pass",
+                "de": "Der Riegelpass"
               },
               "details": [
                 {
@@ -509,7 +573,8 @@
                   "type": "text",
                   "style": "paragraph",
                   "text": {
-                    "en": "Bayanaganengri, Chakha, Jetei, Moog, Narengawa, Ogul, Ozbeg, or Solongo"
+                    "en": "Bayanaganengri, Chakha, Jetei, Moog, Narengawa, Ogul, Ozbeg, or Solongo",
+                    "de": "Bayanaganengri, Chakha, Jetei, Moog, Narengawa, Ogul, Ozbeg oder Solongo"
                   }
                 }
               ]
@@ -525,7 +590,8 @@
                   "type": "text",
                   "style": "paragraph",
                   "text": {
-                    "en": "Anook, Anxo, Dors, Jory, Mari, Padg, Pons, or Silf"
+                    "en": "Anook, Anxo, Dors, Jory, Mari, Padg, Pons, or Silf",
+                    "de": "Anook, Anxo, Dors, Jory, Mari, Padg, Pons oder Silf"
                   }
                 }
               ]
@@ -533,7 +599,8 @@
             {
               "id": "gordins-delve",
               "label": {
-                "en": "Gordin's Delve"
+                "en": "Gordin's Delve",
+                "de": "Gordins Grube"
               },
               "details": [
                 {
@@ -541,7 +608,8 @@
                   "type": "text",
                   "style": "paragraph",
                   "text": {
-                    "en": "Pick a name from any list"
+                    "en": "Pick a name from any list",
+                    "de": "Wähle einen Namen aus einer beliebigen Liste"
                   }
                 }
               ]
@@ -549,7 +617,8 @@
             {
               "id": "marshedge",
               "label": {
-                "en": "Marshedge"
+                "en": "Marshedge",
+                "de": "Marschrand"
               },
               "details": [
                 {
@@ -557,7 +626,8 @@
                   "type": "text",
                   "style": "paragraph",
                   "text": {
-                    "en": "Aiden, Barrfind, Caolan, Ciara, Deirbhile, Moirin, Tiern, or Reamann"
+                    "en": "Aiden, Barrfind, Caolan, Ciara, Deirbhile, Moirin, Tiern, or Reamann",
+                    "de": "Aiden, Barrfind, Caolan, Ciara, Deirbhile, Moirin, Tiern oder Reamann"
                   }
                 }
               ]
@@ -565,7 +635,8 @@
             {
               "id": "lygos-or-some-other-point-south",
               "label": {
-                "en": "Lygos or some other point south"
+                "en": "Lygos or some other point south",
+                "de": "Lygos oder ein anderer Ort im Süden"
               },
               "details": [
                 {
@@ -573,7 +644,8 @@
                   "type": "text",
                   "style": "paragraph",
                   "text": {
-                    "en": "Dana, Eliana, Erez, Fikri, Isra, Persefoni, Spiro, or Vahid"
+                    "en": "Dana, Eliana, Erez, Fikri, Isra, Persefoni, Spiro, or Vahid",
+                    "de": "Dana, Eliana, Erez, Fikri, Isra, Persefoni, Spiro oder Vahid"
                   }
                 }
               ]
@@ -584,14 +656,16 @@
           "id": "name",
           "type": "fill-in",
           "label": {
-            "en": "I am called..."
+            "en": "I am called...",
+            "de": "Man nennt mich …"
           }
         },
         {
           "id": "pronouns",
           "type": "choice",
           "label": {
-            "en": "Pronouns"
+            "en": "Pronouns",
+            "de": "Pronomen"
           },
           "pick": 1,
           "appExtra": true,
@@ -599,25 +673,29 @@
             {
               "id": "he",
               "label": {
-                "en": "he"
+                "en": "he",
+                "de": "er"
               }
             },
             {
               "id": "she",
               "label": {
-                "en": "she"
+                "en": "she",
+                "de": "sie"
               }
             },
             {
               "id": "they",
               "label": {
-                "en": "they"
+                "en": "they",
+                "de": "they"
               }
             },
             {
               "id": "write-in",
               "label": {
-                "en": "___"
+                "en": "___",
+                "de": "___"
               },
               "blank": true
             }
@@ -628,7 +706,8 @@
           "type": "text",
           "style": "heading",
           "text": {
-            "en": "Stats"
+            "en": "Stats",
+            "de": "Werte"
           }
         },
         {
@@ -636,7 +715,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "Assign these scores: +2, +1, +1, +0, +0, -1. When a debility is marked, you roll with disadvantage."
+            "en": "Assign these scores: +2, +1, +1, +0, +0, -1. When a debility is marked, you roll with disadvantage.",
+            "de": "Verteile diese Werte: +2, +1, +1, +0, +0, -1. Ist eine Schwächung angekreuzt, würfelst du mit Nachteil."
           }
         },
         {
@@ -656,7 +736,8 @@
             {
               "id": "weakened",
               "label": {
-                "en": "weakened"
+                "en": "weakened",
+                "de": "weakened"
               },
               "stats": [
                 "STR",
@@ -666,7 +747,8 @@
             {
               "id": "dazed",
               "label": {
-                "en": "dazed"
+                "en": "dazed",
+                "de": "dazed"
               },
               "stats": [
                 "INT",
@@ -676,7 +758,8 @@
             {
               "id": "miserable",
               "label": {
-                "en": "miserable"
+                "en": "miserable",
+                "de": "miserable"
               },
               "stats": [
                 "CON",
@@ -689,7 +772,8 @@
           "id": "hp",
           "type": "track",
           "label": {
-            "en": "HP"
+            "en": "HP",
+            "de": "HP"
           },
           "style": "number",
           "maximum": 16
@@ -698,7 +782,8 @@
           "id": "armor",
           "type": "track",
           "label": {
-            "en": "Armor"
+            "en": "Armor",
+            "de": "Armor"
           },
           "style": "number"
         },
@@ -706,7 +791,8 @@
           "id": "xp",
           "type": "track",
           "label": {
-            "en": "XP"
+            "en": "XP",
+            "de": "XP"
           },
           "style": "number"
         },
@@ -714,7 +800,8 @@
           "id": "level",
           "type": "track",
           "label": {
-            "en": "Level"
+            "en": "Level",
+            "de": "Level"
           },
           "style": "number"
         },
@@ -723,21 +810,24 @@
           "type": "text",
           "style": "heading",
           "text": {
-            "en": "Special possessions (Pick 2, in addition to your scribe's tools)"
+            "en": "Special possessions (Pick 2, in addition to your scribe's tools)",
+            "de": "Besondere Besitztümer (Wähle 2, zusätzlich zu deinem Schreiberwerkzeug)"
           }
         },
         {
           "id": "special-possessions",
           "type": "choice",
           "label": {
-            "en": "Special possessions"
+            "en": "Special possessions",
+            "de": "Besondere Besitztümer"
           },
           "pick": 2,
           "options": [
             {
               "id": "scribes-tools",
               "label": {
-                "en": "Scribe's tools"
+                "en": "Scribe's tools",
+                "de": "Schreiberwerkzeug"
               },
               "details": [
                 {
@@ -745,7 +835,8 @@
                   "type": "text",
                   "style": "paragraph",
                   "text": {
-                    "en": "parchment, ink, pigments, vials, quills, ◇ a notebook, etc."
+                    "en": "parchment, ink, pigments, vials, quills, ◇ a notebook, etc.",
+                    "de": "Pergament, Tinte, Pigmente, Phiolen, Federkiele, ◇ ein Notizbuch usw."
                   }
                 }
               ]
@@ -769,7 +860,8 @@
             {
               "id": "distillery",
               "label": {
-                "en": "Distillery"
+                "en": "Distillery",
+                "de": "Destille"
               },
               "details": [
                 {
@@ -777,7 +869,8 @@
                   "type": "text",
                   "style": "paragraph",
                   "text": {
-                    "en": "skins of fine whisky (◇◇ uses, grants advantage to Persuade), copper tubes, malt, ◇◇ firkins, stills, barrels, etc."
+                    "en": "skins of fine whisky (◇◇ uses, grants advantage to Persuade), copper tubes, malt, ◇◇ firkins, stills, barrels, etc.",
+                    "de": "Schläuche mit feinem Whisky (◇◇ Anwendungen, gewährt Vorteil beim Überzeugen), Kupferrohre, Malz, ◇◇ Fässchen, Brennkolben, Fässer usw."
                   }
                 }
               ]
@@ -785,7 +878,8 @@
             {
               "id": "engineers-tools",
               "label": {
-                "en": "Engineer's tools"
+                "en": "Engineer's tools",
+                "de": "Baumeisterwerkzeug"
               },
               "details": [
                 {
@@ -793,7 +887,8 @@
                   "type": "text",
                   "style": "paragraph",
                   "text": {
-                    "en": "rulers, tapes, rods, plumb-bobs, ◇ tripods, ◇ block & tackles, wheelbarrow, etc."
+                    "en": "rulers, tapes, rods, plumb-bobs, ◇ tripods, ◇ block & tackles, wheelbarrow, etc.",
+                    "de": "Lineale, Messbänder, Messstäbe, Senkblei, ◇ Dreibeine, ◇ Flaschenzüge, Schubkarre usw."
                   }
                 }
               ]
@@ -801,7 +896,8 @@
             {
               "id": "laboratory",
               "label": {
-                "en": "Laboratory"
+                "en": "Laboratory",
+                "de": "Laboratorium"
               },
               "details": [
                 {
@@ -809,7 +905,8 @@
                   "type": "text",
                   "style": "paragraph",
                   "text": {
-                    "en": "chemics, reagents, vials, measures, ◇ scales, ◇ decanters, etc. Every season, produce d4-1 uses of ◇ naphtha (<i>thrown</i>, <i>area</i>, <i>dangerous</i>, ignores armor)."
+                    "en": "chemics, reagents, vials, measures, ◇ scales, ◇ decanters, etc. Every season, produce d4-1 uses of ◇ naphtha (<i>thrown</i>, <i>area</i>, <i>dangerous</i>, ignores armor).",
+                    "de": "Chemikalien, Reagenzien, Fläschchen, Messgefäße, ◇ Waagen, ◇ Karaffen usw. Stelle jede Jahreszeit d4-1 Anwendungen ◇ Naphtha her (<i>geworfen</i>, <i>Fläche</i>, <i>gefährlich</i>, ignoriert Rüstung)."
                   }
                 }
               ]
@@ -817,7 +914,8 @@
             {
               "id": "paraphernalia",
               "label": {
-                "en": "Paraphernalia"
+                "en": "Paraphernalia",
+                "de": "Utensilien"
               },
               "details": [
                 {
@@ -825,7 +923,8 @@
                   "type": "text",
                   "style": "paragraph",
                   "text": {
-                    "en": "crystals, incense, talismans, blood, bone, horn, eye of newt, ◇ braziers, ◇◇ a cauldron, etc."
+                    "en": "crystals, incense, talismans, blood, bone, horn, eye of newt, ◇ braziers, ◇◇ a cauldron, etc.",
+                    "de": "Kristalle, Räucherwerk, Talismane, Blut, Knochen, Horn, Molchauge, ◇ Kohlebecken, ◇◇ ein Kessel usw."
                   }
                 }
               ]
@@ -833,7 +932,8 @@
             {
               "id": "trade-contacts",
               "label": {
-                "en": "Trade contacts"
+                "en": "Trade contacts",
+                "de": "Handelskontakte"
               },
               "details": [
                 {
@@ -841,7 +941,8 @@
                   "type": "text",
                   "style": "paragraph",
                   "text": {
-                    "en": "small amounts of salt, glass, silk, spice, medicinal herbs, pigments, ivory, etc."
+                    "en": "small amounts of salt, glass, silk, spice, medicinal herbs, pigments, ivory, etc.",
+                    "de": "kleine Mengen Salz, Glas, Seide, Gewürze, Heilkräuter, Pigmente, Elfenbein usw."
                   }
                 },
                 {
@@ -849,7 +950,8 @@
                   "type": "text",
                   "style": "paragraph",
                   "text": {
-                    "en": "(discuss with GM)"
+                    "en": "(discuss with GM)",
+                    "de": "(mit der SL absprechen)"
                   }
                 }
               ]
@@ -862,7 +964,8 @@
           "type": "text",
           "style": "heading",
           "text": {
-            "en": "Moves"
+            "en": "Moves",
+            "de": "Spielzüge"
           }
         },
         {
@@ -870,7 +973,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "You start with Well Versed, Work With What You've Got, plus 1 from your Background."
+            "en": "You start with Well Versed, Work With What You've Got, plus 1 from your Background.",
+            "de": "Du beginnst mit Belesen, Nimm, was da ist, plus 1 aus deinem Hintergrund."
           }
         },
         {
@@ -905,14 +1009,16 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "When you <b><i>Know Things about one of your topics</i></b>, you can ask the GM a follow-up question of your choice (even on a 6-)."
+            "en": "When you <b><i>Know Things about one of your topics</i></b>, you can ask the GM a follow-up question of your choice (even on a 6-).",
+            "de": "Wenn du <b><i>Dinge über eines deiner Themen weißt</i></b>, kannst du der SL eine Folgefrage deiner Wahl stellen (selbst bei 6-)."
           }
         },
         {
           "id": "moves",
           "type": "entry-list",
           "label": {
-            "en": "Moves"
+            "en": "Moves",
+            "de": "Spielzüge"
           },
           "entryIds": [
             "move/the-seeker/attuned",
@@ -947,7 +1053,8 @@
           "type": "text",
           "style": "heading",
           "text": {
-            "en": "Collection"
+            "en": "Collection",
+            "de": "Sammlung"
           }
         },
         {
@@ -955,7 +1062,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "In your travels and investigations you have acquired arcana—artifacts of power and mystery."
+            "en": "In your travels and investigations you have acquired arcana—artifacts of power and mystery.",
+            "de": "Auf deinen Reisen und Nachforschungen hast du Arkana erworben – Artefakte voller Macht und Geheimnis."
           }
         },
         {
@@ -963,7 +1071,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "<b>MAJOR ARCANA</b>"
+            "en": "<b>MAJOR ARCANA</b>",
+            "de": "<b>GROSSE ARKANA</b>"
           }
         },
         {
@@ -971,7 +1080,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "Your Background grants you 1 major arcanum."
+            "en": "Your Background grants you 1 major arcanum.",
+            "de": "Dein Hintergrund gewährt dir 1 großes Arkanum."
           }
         },
         {
@@ -979,39 +1089,45 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "Answer at least 2 questions about it:"
+            "en": "Answer at least 2 questions about it:",
+            "de": "Beantworte mindestens 2 Fragen dazu:"
           }
         },
         {
           "id": "collection",
           "type": "choice",
           "label": {
-            "en": "Collection"
+            "en": "Collection",
+            "de": "Sammlung"
           },
           "pick": 4,
           "options": [
             {
               "id": "where-did-you-acquire-it",
               "label": {
-                "en": "Where did you acquire it?"
+                "en": "Where did you acquire it?",
+                "de": "Wo hast du es erworben?"
               }
             },
             {
               "id": "from-whose-grasp-did-you-wrest-it",
               "label": {
-                "en": "From whose grasp did you wrest it?"
+                "en": "From whose grasp did you wrest it?",
+                "de": "Wem hast du es entrissen?"
               }
             },
             {
               "id": "who-else-wants-it",
               "label": {
-                "en": "Who else wants it?"
+                "en": "Who else wants it?",
+                "de": "Wer will es noch?"
               }
             },
             {
               "id": "what-did-it-cost-you",
               "label": {
-                "en": "What did it cost you?"
+                "en": "What did it cost you?",
+                "de": "Was hat es dich gekostet?"
               }
             }
           ],
@@ -1022,7 +1138,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "You've begun to unlock the mysteries of your major arcanum; mark 1 or on the front of its insert.◇"
+            "en": "You've begun to unlock the mysteries of your major arcanum; mark 1 or on the front of its insert.◇",
+            "de": "Du hast begonnen, die Geheimnisse deines großen Arkanums zu entschlüsseln; kreuze 1 auf der Vorderseite seines Beiblatts an.◇"
           }
         },
         {
@@ -1030,7 +1147,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "When and how did that happen?"
+            "en": "When and how did that happen?",
+            "de": "Wann und wie ist das geschehen?"
           }
         },
         {
@@ -1038,7 +1156,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "<b>MINOR ARCANA</b>"
+            "en": "<b>MINOR ARCANA</b>",
+            "de": "<b>KLEINE ARKANA</b>"
           }
         },
         {
@@ -1046,7 +1165,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "Ask the GM for the Minor Arcana cards. Draw 3 at random and review both sides."
+            "en": "Ask the GM for the Minor Arcana cards. Draw 3 at random and review both sides.",
+            "de": "Bitte die SL um die Karten der kleinen Arkana. Ziehe 3 zufällig und sieh dir beide Seiten an."
           }
         },
         {
@@ -1054,7 +1174,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "Choose one whose secrets you have unlocked. If it's portable, you either keep it on your person or hidden away somewhere safe. Where is it now? How did you come to master it?"
+            "en": "Choose one whose secrets you have unlocked. If it's portable, you either keep it on your person or hidden away somewhere safe. Where is it now? How did you come to master it?",
+            "de": "Wähle eine, deren Geheimnisse du entschlüsselt hast. Ist sie tragbar, hast du sie entweder bei dir oder an einem sicheren Ort versteckt. Wo ist sie jetzt? Wie hast du sie gemeistert?"
           }
         },
         {
@@ -1062,7 +1183,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "Choose another, which you have not yet mastered. It is either in your possession or in a secret place known only to you. Where is it? How did you find it?"
+            "en": "Choose another, which you have not yet mastered. It is either in your possession or in a secret place known only to you. Where is it? How did you find it?",
+            "de": "Wähle eine weitere, die du noch nicht gemeistert hast. Sie ist entweder in deinem Besitz oder an einem geheimen Ort, den nur du kennst. Wo ist sie? Wie hast du sie gefunden?"
           }
         },
         {
@@ -1070,7 +1192,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "The third you have not yet found, but you have a lead on it. Give the card back to the GM, but make note of it below. During play, ask the GM what you know about it."
+            "en": "The third you have not yet found, but you have a lead on it. Give the card back to the GM, but make note of it below. During play, ask the GM what you know about it.",
+            "de": "Die dritte hast du noch nicht gefunden, aber du hast eine Spur. Gib die Karte der SL zurück, aber notiere sie unten. Frag die SL im Spiel, was du darüber weißt."
           }
         },
         {
@@ -1078,7 +1201,8 @@
           "type": "text",
           "style": "heading",
           "text": {
-            "en": "Introductions"
+            "en": "Introductions",
+            "de": "Vorstellungsrunde"
           }
         },
         {
@@ -1086,7 +1210,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "Wait here for everyone else. When everyone's ready, take turns introducing your characters. When <b><i>someone reveals something and you want to know more</i></b>, ask them about it. When <b><i>someone asks you a question</i></b>, answer it truthfully."
+            "en": "Wait here for everyone else. When everyone's ready, take turns introducing your characters. When <b><i>someone reveals something and you want to know more</i></b>, ask them about it. When <b><i>someone asks you a question</i></b>, answer it truthfully.",
+            "de": "Warte hier auf alle anderen. Wenn alle bereit sind, stellt eure Charaktere reihum vor. Wenn <b><i>jemand etwas offenbart und du mehr wissen willst</i></b>, frag danach. Wenn <b><i>dir jemand eine Frage stellt</i></b>, antworte wahrheitsgemäß."
           }
         },
         {
@@ -1095,7 +1220,8 @@
           "style": "step",
           "number": 1,
           "text": {
-            "en": "On your first turn, <b>introduce yourself</b> by name, pronouns, background, origin, and appearance."
+            "en": "On your first turn, <b>introduce yourself</b> by name, pronouns, background, origin, and appearance.",
+            "de": "Bei deinem ersten Zug <b>stell dich vor</b>: Name, Pronomen, Hintergrund, Herkunft und Aussehen."
           }
         },
         {
@@ -1104,7 +1230,8 @@
           "style": "step",
           "number": 2,
           "text": {
-            "en": "On your second turn, <b>describe your special possessions</b> and how you contribute to the village (beyond working the fields)."
+            "en": "On your second turn, <b>describe your special possessions</b> and how you contribute to the village (beyond working the fields).",
+            "de": "Bei deinem zweiten Zug <b>beschreibe deine besonderen Besitztümer</b> und wie du zum Dorf beiträgst (über die Feldarbeit hinaus)."
           }
         },
         {
@@ -1113,7 +1240,8 @@
           "style": "step",
           "number": 3,
           "text": {
-            "en": "On your third turn, <b>describe your major arcana</b>. Tell us your answers to the questions you chose. Then, <b>tell us about your minor arcana</b>, too."
+            "en": "On your third turn, <b>describe your major arcana</b>. Tell us your answers to the questions you chose. Then, <b>tell us about your minor arcana</b>, too.",
+            "de": "In deiner dritten Runde <b>beschreibe deine großen Arkana</b>. Erzähl uns deine Antworten auf die gewählten Fragen. Dann <b>erzähl uns auch von deinen kleinen Arkana</b>."
           }
         },
         {
@@ -1122,7 +1250,8 @@
           "style": "step",
           "number": 4,
           "text": {
-            "en": "On your next turn, <b>answer one of the following</b>, naming one or more NPCs who live in Stonetop."
+            "en": "On your next turn, <b>answer one of the following</b>, naming one or more NPCs who live in Stonetop.",
+            "de": "Bei deinem nächsten Zug <b>beantworte eine der folgenden Fragen</b> und nenne einen oder mehrere NSC, die in Stonetop leben."
           }
         },
         {
@@ -1130,7 +1259,8 @@
           "type": "text",
           "style": "question",
           "text": {
-            "en": "Who is your closest kin?"
+            "en": "Who is your closest kin?",
+            "de": "Wer ist dein engster Verwandter?"
           }
         },
         {
@@ -1138,7 +1268,8 @@
           "type": "text",
           "style": "question",
           "text": {
-            "en": "Who is your spouse/lover/betrothed?"
+            "en": "Who is your spouse/lover/betrothed?",
+            "de": "Wer ist dein Ehepartner/Liebster/Verlobter?"
           }
         },
         {
@@ -1146,7 +1277,8 @@
           "type": "text",
           "style": "question",
           "text": {
-            "en": "Whom do you trust, even more than yourself?"
+            "en": "Whom do you trust, even more than yourself?",
+            "de": "Wem vertraust du sogar mehr als dir selbst?"
           }
         },
         {
@@ -1154,7 +1286,8 @@
           "type": "text",
           "style": "question",
           "text": {
-            "en": "Whom do you secretly watch over, and why?"
+            "en": "Whom do you secretly watch over, and why?",
+            "de": "Über wen wachst du heimlich, und warum?"
           }
         },
         {
@@ -1163,7 +1296,8 @@
           "style": "step",
           "number": 5,
           "text": {
-            "en": "Go around again. Answer another question from 4, or pass. When everyone has passed, go on."
+            "en": "Go around again. Answer another question from 4, or pass. When everyone has passed, go on.",
+            "de": "Noch eine Runde. Beantworte eine weitere Frage aus 4 oder passe. Wenn alle gepasst haben, geht weiter."
           }
         },
         {
@@ -1172,7 +1306,8 @@
           "style": "step",
           "number": 6,
           "text": {
-            "en": "On your next turn, <b>ask your fellow PCs one of these</b>. When others ask you, answer as you like."
+            "en": "On your next turn, <b>ask your fellow PCs one of these</b>. When others ask you, answer as you like.",
+            "de": "Bei deinem nächsten Zug <b>stell deinen Mit-SC eine dieser Fragen</b>. Wenn andere dich fragen, antworte, wie du magst."
           }
         },
         {
@@ -1180,7 +1315,8 @@
           "type": "text",
           "style": "question",
           "text": {
-            "en": "Which one of you led me to a key discovery?"
+            "en": "Which one of you led me to a key discovery?",
+            "de": "Wer von euch hat mich zu einer entscheidenden Entdeckung geführt?"
           }
         },
         {
@@ -1188,7 +1324,8 @@
           "type": "text",
           "style": "question",
           "text": {
-            "en": "Which one of you has been at my side the entire way?"
+            "en": "Which one of you has been at my side the entire way?",
+            "de": "Wer von euch war den ganzen Weg an meiner Seite?"
           }
         },
         {
@@ -1196,7 +1333,8 @@
           "type": "text",
           "style": "question",
           "text": {
-            "en": "Which one of you most fears the path I tread?"
+            "en": "Which one of you most fears the path I tread?",
+            "de": "Wer von euch fürchtet den Pfad, den ich gehe, am meisten?"
           }
         },
         {
@@ -1204,7 +1342,8 @@
           "type": "text",
           "style": "question",
           "text": {
-            "en": "Which one of you is keeping secrets from me?"
+            "en": "Which one of you is keeping secrets from me?",
+            "de": "Wer von euch hält Geheimnisse vor mir?"
           }
         },
         {
@@ -1213,7 +1352,8 @@
           "style": "step",
           "number": 7,
           "text": {
-            "en": "Go around again. Ask another question from 6, or pass. When everyone has passed, go on."
+            "en": "Go around again. Ask another question from 6, or pass. When everyone has passed, go on.",
+            "de": "Noch eine Runde. Stell eine weitere Frage aus 6 oder passe. Wenn alle gepasst haben, geht weiter."
           }
         },
         {
@@ -1222,7 +1362,8 @@
           "style": "step",
           "number": 8,
           "text": {
-            "en": "Add your home to the steading playbook. When everyone is done, let spring burst forth!"
+            "en": "Add your home to the steading playbook. When everyone is done, let spring burst forth!",
+            "de": "Trag dein Zuhause ins Siedlungs-Spielbuch ein. Wenn alle fertig sind, lasst den Frühling hereinbrechen!"
           }
         }
       ],
@@ -1263,7 +1404,8 @@
         "page": 134
       },
       "name": {
-        "en": "Attuned"
+        "en": "Attuned",
+        "de": "Eingestimmt"
       },
       "tags": [
         "playbook-move",
@@ -1274,14 +1416,16 @@
           "id": "taken",
           "type": "checkbox",
           "label": {
-            "en": "Attuned"
+            "en": "Attuned",
+            "de": "Eingestimmt"
           }
         },
         {
           "id": "trigger",
           "type": "trigger",
           "text": {
-            "en": "When you <b><i>Seek Insight</i></b>"
+            "en": "When you <b><i>Seek Insight</i></b>",
+            "de": "Wenn du <b><i>Erkenntnis suchst</i></b>"
           }
         },
         {
@@ -1289,7 +1433,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "When you <b><i>Seek Insight</i></b>, you can always ask, \"What here is infused with magic?\" for free, even on a 6-."
+            "en": "When you <b><i>Seek Insight</i></b>, you can always ask, \"What here is infused with magic?\" for free, even on a 6-.",
+            "de": "Wenn du <b><i>Erkenntnis suchst</i></b>, kannst du immer kostenlos fragen: „Was hier ist von Magie durchdrungen?\", selbst bei 6-."
           }
         }
       ],
@@ -1306,7 +1451,8 @@
         "page": 134
       },
       "name": {
-        "en": "Conduit of Power"
+        "en": "Conduit of Power",
+        "de": "Kanal der Macht"
       },
       "tags": [
         "playbook-move",
@@ -1317,14 +1463,16 @@
           "id": "taken",
           "type": "checkbox",
           "label": {
-            "en": "Conduit of Power"
+            "en": "Conduit of Power",
+            "de": "Kanal der Macht"
           }
         },
         {
           "id": "trigger",
           "type": "trigger",
           "text": {
-            "en": "When you <b><i>would mark a Consequence from a major arcanum</i></b>"
+            "en": "When you <b><i>would mark a Consequence from a major arcanum</i></b>",
+            "de": "Wenn du <b><i>eine Konsequenz eines großen Arkanums ankreuzen würdest</i></b>"
           }
         },
         {
@@ -1332,7 +1480,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "When you <b><i>would mark a Consequence from a major arcanum</i></b>, you can mark 1 box here instead, with no negative effect. (These marks never clear.)"
+            "en": "When you <b><i>would mark a Consequence from a major arcanum</i></b>, you can mark 1 box here instead, with no negative effect. (These marks never clear.)",
+            "de": "Wenn du <b><i>eine Konsequenz eines großen Arkanums ankreuzen würdest</i></b>, kannst du stattdessen 1 Kästchen hier ankreuzen, ohne negative Wirkung. (Diese Markierungen werden nie gelöscht.)"
           }
         }
       ],
@@ -1349,7 +1498,8 @@
         "page": 134
       },
       "name": {
-        "en": "Countermeasures"
+        "en": "Countermeasures",
+        "de": "Gegenmassnahmen"
       },
       "tags": [
         "playbook-move",
@@ -1360,14 +1510,16 @@
           "id": "taken",
           "type": "checkbox",
           "label": {
-            "en": "Countermeasures"
+            "en": "Countermeasures",
+            "de": "Gegenmassnahmen"
           }
         },
         {
           "id": "trigger",
           "type": "trigger",
           "text": {
-            "en": "When you <b><i>witness a magical effect</i></b>"
+            "en": "When you <b><i>witness a magical effect</i></b>",
+            "de": "Wenn du <b><i>Zeuge einer magischen Wirkung wirst</i></b>"
           }
         },
         {
@@ -1375,7 +1527,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "When you <b><i>witness a magical effect</i></b>, you may ask the GM, \"how can this be countered or interrupted?\" and get an honest answer. You or an ally gain advantage on your next roll to act on the answer."
+            "en": "When you <b><i>witness a magical effect</i></b>, you may ask the GM, \"how can this be countered or interrupted?\" and get an honest answer. You or an ally gain advantage on your next roll to act on the answer.",
+            "de": "Wenn du <b><i>Zeuge einer magischen Wirkung wirst</i></b>, darfst du die SL fragen: „Wie kann man dem entgegenwirken oder es unterbrechen?\" und erhältst eine ehrliche Antwort. Du oder ein Verbündeter erhaltet Vorteil auf den nächsten Wurf, um nach der Antwort zu handeln."
           }
         }
       ],
@@ -1392,7 +1545,8 @@
         "page": 134
       },
       "name": {
-        "en": "Everything Bleeds"
+        "en": "Everything Bleeds",
+        "de": "Alles Blutet"
       },
       "tags": [
         "playbook-move",
@@ -1403,14 +1557,16 @@
           "id": "taken",
           "type": "checkbox",
           "label": {
-            "en": "Everything Bleeds"
+            "en": "Everything Bleeds",
+            "de": "Alles Blutet"
           }
         },
         {
           "id": "trigger",
           "type": "trigger",
           "text": {
-            "en": "When you <b><i>exploit an unnatural foe's specific weakness or vulnerability</i></b>"
+            "en": "When you <b><i>exploit an unnatural foe's specific weakness or vulnerability</i></b>",
+            "de": "Wenn du <b><i>die bestimmte Schwäche oder Verwundbarkeit eines widernatürlichen Feindes ausnutzt</i></b>"
           }
         },
         {
@@ -1418,7 +1574,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "When you <b><i>exploit an unnatural foe's specific weakness or vulnerability</i></b>, deal +1d6 damage."
+            "en": "When you <b><i>exploit an unnatural foe's specific weakness or vulnerability</i></b>, deal +1d6 damage.",
+            "de": "Wenn du <b><i>die bestimmte Schwäche oder Verwundbarkeit eines widernatürlichen Feindes ausnutzt</i></b>, verursachst du +1d6 Schaden."
           }
         }
       ],
@@ -1435,7 +1592,8 @@
         "page": 134
       },
       "name": {
-        "en": "Everything Burns"
+        "en": "Everything Burns",
+        "de": "Alles Brennt"
       },
       "tags": [
         "playbook-move",
@@ -1446,14 +1604,16 @@
           "id": "taken",
           "type": "checkbox",
           "label": {
-            "en": "Everything Burns"
+            "en": "Everything Burns",
+            "de": "Alles Brennt"
           }
         },
         {
           "id": "trigger",
           "type": "trigger",
           "text": {
-            "en": "When you <b><i>inspect a work of artifice or magic for a fatal flaw</i></b>"
+            "en": "When you <b><i>inspect a work of artifice or magic for a fatal flaw</i></b>",
+            "de": "Wenn du <b><i>ein Werk der Kunstfertigkeit oder Magie nach einem fatalen Fehler untersuchst</i></b>"
           }
         },
         {
@@ -1461,7 +1621,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "When you <b><i>inspect a work of artifice or magic for a fatal flaw</i></b>, roll +INT: <b>on a 7+</b>, the GM will reveal the best way to destroy/sabotage it; <b>on a 10+</b>, you or an ally also gain advantage to act on the info."
+            "en": "When you <b><i>inspect a work of artifice or magic for a fatal flaw</i></b>, roll +INT: <b>on a 7+</b>, the GM will reveal the best way to destroy/sabotage it; <b>on a 10+</b>, you or an ally also gain advantage to act on the info.",
+            "de": "Wenn du <b><i>ein Werk der Kunstfertigkeit oder Magie nach einem fatalen Fehler untersuchst</i></b>, würfle +INT: <b>bei 7+</b> verrät dir die SL den besten Weg, es zu zerstören/sabotieren; <b>bei 10+</b> erhältst du oder ein Verbündeter außerdem Vorteil, um nach der Information zu handeln."
           }
         },
         {
@@ -1475,10 +1636,12 @@
           "id": "results",
           "type": "results",
           "strongHit": {
-            "en": "The GM will reveal the best way to destroy/sabotage it\nYou or an ally also gain advantage to act on the info."
+            "en": "The GM will reveal the best way to destroy/sabotage it\nYou or an ally also gain advantage to act on the info.",
+            "de": "Verrät dir die SL den besten Weg, es zu zerstören/sabotieren\nErhältst du oder ein Verbündeter außerdem Vorteil, um nach der Information zu handeln."
           },
           "weakHit": {
-            "en": "The GM will reveal the best way to destroy/sabotage it"
+            "en": "The GM will reveal the best way to destroy/sabotage it",
+            "de": "Verrät dir die SL den besten Weg, es zu zerstören/sabotieren"
           }
         }
       ],
@@ -1495,7 +1658,8 @@
         "page": 134
       },
       "name": {
-        "en": "Improved Stat"
+        "en": "Improved Stat",
+        "de": "Verbesserter Wert"
       },
       "tags": [
         "playbook-move",
@@ -1506,7 +1670,8 @@
           "id": "taken",
           "type": "checkbox",
           "label": {
-            "en": "Improved Stat"
+            "en": "Improved Stat",
+            "de": "Verbesserter Wert"
           },
           "timesTakeable": 3
         },
@@ -1515,7 +1680,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "Each time you take this move, increase one of your stats by 1 (to a max of +2)."
+            "en": "Each time you take this move, increase one of your stats by 1 (to a max of +2).",
+            "de": "Jedes Mal, wenn du diesen Spielzug nimmst, erhöhe einen deiner Werte um 1 (bis höchstens +2)."
           }
         }
       ],
@@ -1532,7 +1698,8 @@
         "page": 134
       },
       "name": {
-        "en": "Initiate of the Secret Arts"
+        "en": "Initiate of the Secret Arts",
+        "de": "Eingeweihter der Geheimen Künste"
       },
       "tags": [
         "playbook-move",
@@ -1543,7 +1710,8 @@
           "id": "taken",
           "type": "checkbox",
           "label": {
-            "en": "Initiate of the Secret Arts"
+            "en": "Initiate of the Secret Arts",
+            "de": "Eingeweihter der Geheimen Künste"
           },
           "timesTakeable": 3,
           "rule": {
@@ -1556,7 +1724,8 @@
           "type": "text",
           "style": "requirement",
           "text": {
-            "en": "(Requires level 2+ and the Seeker)"
+            "en": "(Requires level 2+ and the Seeker)",
+            "de": "(Erfordert Stufe 2+ und den Sucher)"
           }
         },
         {
@@ -1564,7 +1733,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "You have a \"Sacred Pouch\" (3 Stock, <i>magical</i>), as per the Blessed, but with no remarkable traits. Each time you take this move, choose a Blessed move for which you otherwise qualify. (You can't take Improved Stat or Superior Stat.)"
+            "en": "You have a \"Sacred Pouch\" (3 Stock, <i>magical</i>), as per the Blessed, but with no remarkable traits. Each time you take this move, choose a Blessed move for which you otherwise qualify. (You can't take Improved Stat or Superior Stat.)",
+            "de": "Du hast einen „geweihten Beutel\" (3 Weihgut, <i>magisch</i>) wie der Gesegnete, aber ohne bemerkenswerte Eigenschaften. Jedes Mal, wenn du diesen Spielzug nimmst, wähle einen Spielzug des Gesegneten, für den du ansonsten die Voraussetzungen erfüllst. (Du kannst nicht Verbesserter Wert oder Überragender Wert nehmen.)"
           }
         }
       ],
@@ -1581,7 +1751,8 @@
         "page": 134
       },
       "name": {
-        "en": "Let's Make a Deal"
+        "en": "Let's Make a Deal",
+        "de": "Machen Wir einen Handel"
       },
       "tags": [
         "playbook-move",
@@ -1592,14 +1763,16 @@
           "id": "taken",
           "type": "checkbox",
           "label": {
-            "en": "Let's Make a Deal"
+            "en": "Let's Make a Deal",
+            "de": "Machen Wir einen Handel"
           }
         },
         {
           "id": "trigger",
           "type": "trigger",
           "text": {
-            "en": "When you <b><i>Seek Insight</i></b>"
+            "en": "When you <b><i>Seek Insight</i></b>",
+            "de": "Wenn du <b><i>Erkenntnis suchst</i></b>"
           }
         },
         {
@@ -1607,7 +1780,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "When you <b><i>Seek Insight</i></b>, add \"What do they really want or need?\" to the list of questions. When you <b><i>Persuade by offering them something that you know they want or need</i></b>, treat a 7-9 as a 10+."
+            "en": "When you <b><i>Seek Insight</i></b>, add \"What do they really want or need?\" to the list of questions. When you <b><i>Persuade by offering them something that you know they want or need</i></b>, treat a 7-9 as a 10+.",
+            "de": "Wenn du <b><i>Erkenntnis suchst</i></b>, füge der Liste der Fragen „Was wollen oder brauchen sie wirklich?\" hinzu. Wenn du <b><i>Überzeugst, indem du ihnen etwas anbietest, von dem du weißt, dass sie es wollen oder brauchen</i></b>, zählt ein 7-9 als 10+."
           }
         }
       ],
@@ -1624,7 +1798,8 @@
         "page": 134
       },
       "name": {
-        "en": "Logbook"
+        "en": "Logbook",
+        "de": "Logbuch"
       },
       "tags": [
         "playbook-move",
@@ -1635,7 +1810,8 @@
           "id": "taken",
           "type": "checkbox",
           "label": {
-            "en": "Logbook"
+            "en": "Logbook",
+            "de": "Logbuch"
           }
         },
         {
@@ -1643,14 +1819,16 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "You have a logbook (2 uses, <i>slow</i>) that doesn't take up space in your inventory. When you (and only you) <b><i>consult your logbook and expend a use</i></b>, you can ignore a Know Things roll you just made and treat the result as a 10+. When <b><i>the Seasons Change</i></b>, reset your logbook to 2 uses."
+            "en": "You have a logbook (2 uses, <i>slow</i>) that doesn't take up space in your inventory. When you (and only you) <b><i>consult your logbook and expend a use</i></b>, you can ignore a Know Things roll you just made and treat the result as a 10+. When <b><i>the Seasons Change</i></b>, reset your logbook to 2 uses.",
+            "de": "Du hast ein Logbuch (2 Anwendungen, <i>langsam</i>), das keinen Platz in deinem Inventar einnimmt. Wenn du (und nur du) <b><i>dein Logbuch zu Rate ziehst und eine Anwendung verbrauchst</i></b>, kannst du einen gerade gewürfelten Wurf auf Dinge wissen ignorieren und das Ergebnis als 10+ werten. Wenn <b><i>die Jahreszeiten wechseln</i></b>, setze dein Logbuch auf 2 Anwendungen zurück."
           }
         },
         {
           "id": "marks",
           "type": "track",
           "label": {
-            "en": "Logbook"
+            "en": "Logbook",
+            "de": "Logbuch"
           },
           "style": "boxes",
           "maximum": 2
@@ -1669,7 +1847,8 @@
         "page": 134
       },
       "name": {
-        "en": "Magpie"
+        "en": "Magpie",
+        "de": "Elster"
       },
       "tags": [
         "playbook-move",
@@ -1680,14 +1859,16 @@
           "id": "taken",
           "type": "checkbox",
           "label": {
-            "en": "Magpie"
+            "en": "Magpie",
+            "de": "Elster"
           }
         },
         {
           "id": "trigger",
           "type": "trigger",
           "text": {
-            "en": "When you <b><i>Have What You Need</i></b>"
+            "en": "When you <b><i>Have What You Need</i></b>",
+            "de": "Wenn du <b><i>das Nötige dabeihast</i></b>"
           }
         },
         {
@@ -1695,7 +1876,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "When you <b><i>Have What You Need</i></b>, you can produce something strange, specific, maybe even valuable or a little bit magical, but if you do, tell us where you got it and 2 of the following:"
+            "en": "When you <b><i>Have What You Need</i></b>, you can produce something strange, specific, maybe even valuable or a little bit magical, but if you do, tell us where you got it and 2 of the following:",
+            "de": "Wenn du <b><i>das Nötige dabeihast</i></b>, kannst du etwas Seltsames, Spezielles, vielleicht sogar Wertvolles oder ein wenig Magisches hervorholen, aber dann erzähl uns, woher du es hast, und 2 der folgenden Dinge:"
           }
         },
         {
@@ -1703,7 +1885,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "How it's not quite right, but maybe it'll do?"
+            "en": "How it's not quite right, but maybe it'll do?",
+            "de": "Inwiefern es nicht ganz passt, aber vielleicht reicht es?"
           }
         },
         {
@@ -1711,7 +1894,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "The trouble you caused back home by getting it"
+            "en": "The trouble you caused back home by getting it",
+            "de": "Welchen Ärger du daheim verursacht hast, um es zu bekommen"
           }
         },
         {
@@ -1719,7 +1903,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "Why using it will draw unwanted attention"
+            "en": "Why using it will draw unwanted attention",
+            "de": "Warum seine Benutzung unerwünschte Aufmerksamkeit erregt"
           }
         },
         {
@@ -1727,7 +1912,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "That it's the only thing like this that you've got, and why it'll only work the one time"
+            "en": "That it's the only thing like this that you've got, and why it'll only work the one time",
+            "de": "Dass es das einzige Ding dieser Art ist, das du hast, und warum es nur ein einziges Mal funktioniert"
           }
         }
       ],
@@ -1744,7 +1930,8 @@
         "page": 134
       },
       "name": {
-        "en": "Never at a Loss"
+        "en": "Never at a Loss",
+        "de": "Nie Um eine Antwort Verlegen"
       },
       "tags": [
         "playbook-move",
@@ -1755,14 +1942,16 @@
           "id": "taken",
           "type": "checkbox",
           "label": {
-            "en": "Never at a Loss"
+            "en": "Never at a Loss",
+            "de": "Nie Um eine Antwort Verlegen"
           }
         },
         {
           "id": "trigger",
           "type": "trigger",
           "text": {
-            "en": "When you <b><i>Know Things and roll a 6-</i></b>"
+            "en": "When you <b><i>Know Things and roll a 6-</i></b>",
+            "de": "Wenn du <b><i>Dinge weißt und 6- würfelst</i></b>"
           }
         },
         {
@@ -1770,7 +1959,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "When you <b><i>Know Things and roll a 6-</i></b>, you may choose to not mark XP. If you don't mark XP, the worst that happens is that the GM tells you nothing interesting or useful about the subject, but instead tells you how you could learn more."
+            "en": "When you <b><i>Know Things and roll a 6-</i></b>, you may choose to not mark XP. If you don't mark XP, the worst that happens is that the GM tells you nothing interesting or useful about the subject, but instead tells you how you could learn more.",
+            "de": "Wenn du <b><i>Dinge weißt und 6- würfelst</i></b>, kannst du dich entscheiden, keine XP anzukreuzen. Tust du das nicht, ist das Schlimmste, was passiert, dass dir die SL nichts Interessantes oder Nützliches über das Thema erzählt, sondern stattdessen, wie du mehr erfahren könntest."
           }
         }
       ],
@@ -1787,7 +1977,8 @@
         "page": 134
       },
       "name": {
-        "en": "Polyglot"
+        "en": "Polyglot",
+        "de": "Polyglott"
       },
       "tags": [
         "playbook-move",
@@ -1798,14 +1989,16 @@
           "id": "taken",
           "type": "checkbox",
           "label": {
-            "en": "Polyglot"
+            "en": "Polyglot",
+            "de": "Polyglott"
           }
         },
         {
           "id": "trigger",
           "type": "trigger",
           "text": {
-            "en": "When you <b><i>first encounter a living language in play</i></b>"
+            "en": "When you <b><i>first encounter a living language in play</i></b>",
+            "de": "Wenn du <b><i>im Spiel zum ersten Mal einer lebenden Sprache begegnest</i></b>"
           }
         },
         {
@@ -1813,7 +2006,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "When you <b><i>first encounter a living language in play</i></b>, describe your proficiency with it (if any) and how you came to acquire it."
+            "en": "When you <b><i>first encounter a living language in play</i></b>, describe your proficiency with it (if any) and how you came to acquire it.",
+            "de": "Wenn du <b><i>im Spiel zum ersten Mal einer lebenden Sprache begegnest</i></b>, beschreibe, wie gut du sie beherrschst (falls überhaupt) und wie du dazu gekommen bist."
           }
         },
         {
@@ -1821,7 +2015,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "When you <b><i>Know Things about any script, text, runes or symbols that you encounter</i></b>, you have advantage."
+            "en": "When you <b><i>Know Things about any script, text, runes or symbols that you encounter</i></b>, you have advantage.",
+            "de": "Wenn du <b><i>Dinge über eine Schrift, einen Text, Runen oder Symbole weißt, denen du begegnest</i></b>, hast du Vorteil."
           }
         }
       ],
@@ -1838,7 +2033,8 @@
         "page": 134
       },
       "name": {
-        "en": "Cryptologist"
+        "en": "Cryptologist",
+        "de": "Kryptologe"
       },
       "tags": [
         "playbook-move",
@@ -1849,7 +2045,8 @@
           "id": "taken",
           "type": "checkbox",
           "label": {
-            "en": "Cryptologist"
+            "en": "Cryptologist",
+            "de": "Kryptologe"
           },
           "rule": {
             "requires": [
@@ -1862,14 +2059,16 @@
           "type": "text",
           "style": "requirement",
           "text": {
-            "en": "(Requires Polyglot)"
+            "en": "(Requires Polyglot)",
+            "de": "(Erfordert Polyglott)"
           }
         },
         {
           "id": "trigger",
           "type": "trigger",
           "text": {
-            "en": "When you <b><i>study encoded, forgotten, or arcane marks or writing</i></b>"
+            "en": "When you <b><i>study encoded, forgotten, or arcane marks or writing</i></b>",
+            "de": "Wenn du <b><i>verschlüsselte, vergessene oder arkane Zeichen oder Schriften studierst</i></b>"
           }
         },
         {
@@ -1877,7 +2076,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "When you <b><i>study encoded, forgotten, or arcane marks or writing</i></b>, roll +INT: <b>on a 10+</b>, you can fully decipher them in just a few minutes; <b>on a 7-9</b>, you get the gist in a few minutes, but fully deciphering them will take you an hour or so."
+            "en": "When you <b><i>study encoded, forgotten, or arcane marks or writing</i></b>, roll +INT: <b>on a 10+</b>, you can fully decipher them in just a few minutes; <b>on a 7-9</b>, you get the gist in a few minutes, but fully deciphering them will take you an hour or so.",
+            "de": "Wenn du <b><i>verschlüsselte, vergessene oder arkane Zeichen oder Schriften studierst</i></b>, würfle +INT: <b>bei 10+</b> kannst du sie in wenigen Minuten vollständig entziffern; <b>bei 7-9</b> erfasst du in wenigen Minuten das Wesentliche, aber sie vollständig zu entziffern dauert etwa eine Stunde."
           }
         },
         {
@@ -1891,10 +2091,12 @@
           "id": "results",
           "type": "results",
           "strongHit": {
-            "en": "You can fully decipher them in just a few minutes"
+            "en": "You can fully decipher them in just a few minutes",
+            "de": "Kannst du sie in wenigen Minuten vollständig entziffern"
           },
           "weakHit": {
-            "en": "You get the gist in a few minutes, but fully deciphering them will take you an hour or so."
+            "en": "You get the gist in a few minutes, but fully deciphering them will take you an hour or so.",
+            "de": "Erfasst du in wenigen Minuten das Wesentliche, aber sie vollständig zu entziffern dauert etwa eine Stunde."
           }
         }
       ],
@@ -1912,7 +2114,8 @@
         "page": 135
       },
       "name": {
-        "en": "Quick Study"
+        "en": "Quick Study",
+        "de": "Schnelle Auffassung"
       },
       "tags": [
         "playbook-move",
@@ -1923,14 +2126,16 @@
           "id": "taken",
           "type": "checkbox",
           "label": {
-            "en": "Quick Study"
+            "en": "Quick Study",
+            "de": "Schnelle Auffassung"
           }
         },
         {
           "id": "trigger",
           "type": "trigger",
           "text": {
-            "en": "When you <b><i>study something magical that should take months to understand</i></b>"
+            "en": "When you <b><i>study something magical that should take months to understand</i></b>",
+            "de": "Wenn du <b><i>etwas Magisches studierst, das eigentlich Monate bräuchte, um es zu verstehen</i></b>"
           }
         },
         {
@@ -1938,7 +2143,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "When you <b><i>study something magical that should take months to understand</i></b>, it instead takes mere weeks."
+            "en": "When you <b><i>study something magical that should take months to understand</i></b>, it instead takes mere weeks.",
+            "de": "Wenn du <b><i>etwas Magisches studierst, das eigentlich Monate bräuchte, um es zu verstehen</i></b>, dauert es stattdessen nur Wochen."
           }
         },
         {
@@ -1946,7 +2152,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "If it should take weeks, it takes days. If it should take days, it takes only a few hours."
+            "en": "If it should take weeks, it takes days. If it should take days, it takes only a few hours.",
+            "de": "Bräuchte es Wochen, dauert es Tage. Bräuchte es Tage, dauert es nur ein paar Stunden."
           }
         }
       ],
@@ -1963,7 +2170,8 @@
         "page": 135
       },
       "name": {
-        "en": "Safety First"
+        "en": "Safety First",
+        "de": "Sicherheit Zuerst"
       },
       "tags": [
         "playbook-move",
@@ -1974,14 +2182,16 @@
           "id": "taken",
           "type": "checkbox",
           "label": {
-            "en": "Safety First"
+            "en": "Safety First",
+            "de": "Sicherheit Zuerst"
           }
         },
         {
           "id": "trigger",
           "type": "trigger",
           "text": {
-            "en": "When you <b><i>spend an hour or so preparing your mystical defenses</i></b>"
+            "en": "When you <b><i>spend an hour or so preparing your mystical defenses</i></b>",
+            "de": "Wenn du <b><i>etwa eine Stunde damit verbringst, deine mystischen Abwehren vorzubereiten</i></b>"
           }
         },
         {
@@ -1989,14 +2199,16 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "When you <b><i>spend an hour or so preparing your mystical defenses</i></b>, hold 2 Protection. When you <b><i>are affected by harmful magic</i></b>, spend 1 Protection either to gain advantage on any roll to resist it or to halve its damage/effects."
+            "en": "When you <b><i>spend an hour or so preparing your mystical defenses</i></b>, hold 2 Protection. When you <b><i>are affected by harmful magic</i></b>, spend 1 Protection either to gain advantage on any roll to resist it or to halve its damage/effects.",
+            "de": "Wenn du <b><i>etwa eine Stunde damit verbringst, deine mystischen Abwehren vorzubereiten</i></b>, halte 2 Schutz. Wenn du <b><i>von schädlicher Magie betroffen bist</i></b>, gib 1 Schutz aus, um entweder Vorteil auf jeden Wurf zu erhalten, ihr zu widerstehen, oder ihren Schaden/ihre Wirkung zu halbieren."
           }
         },
         {
           "id": "marks",
           "type": "track",
           "label": {
-            "en": "Safety First"
+            "en": "Safety First",
+            "de": "Sicherheit Zuerst"
           },
           "style": "boxes",
           "maximum": 2
@@ -2015,7 +2227,8 @@
         "page": 135
       },
       "name": {
-        "en": "Sage Advice"
+        "en": "Sage Advice",
+        "de": "Weiser Rat"
       },
       "tags": [
         "playbook-move",
@@ -2026,14 +2239,16 @@
           "id": "taken",
           "type": "checkbox",
           "label": {
-            "en": "Sage Advice"
+            "en": "Sage Advice",
+            "de": "Weiser Rat"
           }
         },
         {
           "id": "trigger",
           "type": "trigger",
           "text": {
-            "en": "When <b><i>another PC asks you for guidance</i></b>"
+            "en": "When <b><i>another PC asks you for guidance</i></b>",
+            "de": "Wenn <b><i>ein anderer SC dich um Rat bittet</i></b>"
           }
         },
         {
@@ -2041,7 +2256,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "When <b><i>another PC asks you for guidance</i></b>, they get advantage on their next roll to follow your advice."
+            "en": "When <b><i>another PC asks you for guidance</i></b>, they get advantage on their next roll to follow your advice.",
+            "de": "Wenn <b><i>ein anderer SC dich um Rat bittet</i></b>, erhält er Vorteil auf seinen nächsten Wurf, deinem Rat zu folgen."
           }
         }
       ],
@@ -2058,7 +2274,8 @@
         "page": 135
       },
       "name": {
-        "en": "Well Versed"
+        "en": "Well Versed",
+        "de": "Belesen"
       },
       "tags": [
         "playbook-move",
@@ -2069,7 +2286,8 @@
           "id": "taken",
           "type": "checkbox",
           "label": {
-            "en": "Well Versed"
+            "en": "Well Versed",
+            "de": "Belesen"
           },
           "startsChecked": true,
           "timesTakeable": 3
@@ -2079,56 +2297,64 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "Mark 1 topic, in addition to the one noted in your Background. Each additional time you take this move, mark 2 more topics."
+            "en": "Mark 1 topic, in addition to the one noted in your Background. Each additional time you take this move, mark 2 more topics.",
+            "de": "Kreuze 1 Thema an, zusätzlich zu dem aus deinem Hintergrund. Jedes weitere Mal, wenn du diesen Spielzug nimmst, kreuze 2 weitere Themen an."
           }
         },
         {
           "id": "box-1",
           "type": "checkbox",
           "label": {
-            "en": "The Last Door, death, and the undead"
+            "en": "The Last Door, death, and the undead",
+            "de": "Die Letzte Tür, der Tod und die Untoten"
           }
         },
         {
           "id": "box-2",
           "type": "checkbox",
           "label": {
-            "en": "The civilizations of humanity"
+            "en": "The civilizations of humanity",
+            "de": "Die Zivilisationen der Menschheit"
           }
         },
         {
           "id": "box-3",
           "type": "checkbox",
           "label": {
-            "en": "The Fae and their strange ways"
+            "en": "The Fae and their strange ways",
+            "de": "Die Fae und ihre seltsamen Sitten"
           }
         },
         {
           "id": "box-4",
           "type": "checkbox",
           "label": {
-            "en": "The Makers and their arts"
+            "en": "The Makers and their arts",
+            "de": "Die Erbauer und ihre Künste"
           }
         },
         {
           "id": "box-5",
           "type": "checkbox",
           "label": {
-            "en": "The primordial powers"
+            "en": "The primordial powers",
+            "de": "Die urzeitlichen Mächte"
           }
         },
         {
           "id": "box-6",
           "type": "checkbox",
           "label": {
-            "en": "The Things Below"
+            "en": "The Things Below",
+            "de": "Die Dinge in der Tiefe"
           }
         },
         {
           "id": "box-7",
           "type": "checkbox",
           "label": {
-            "en": "The wild world and its spirits"
+            "en": "The wild world and its spirits",
+            "de": "Die wilde Welt und ihre Geister"
           }
         }
       ],
@@ -2145,7 +2371,8 @@
         "page": 135
       },
       "name": {
-        "en": "Work With What You've Got"
+        "en": "Work With What You've Got",
+        "de": "Nimm, Was Da Ist"
       },
       "tags": [
         "playbook-move",
@@ -2156,7 +2383,8 @@
           "id": "taken",
           "type": "checkbox",
           "label": {
-            "en": "Work With What You've Got"
+            "en": "Work With What You've Got",
+            "de": "Nimm, Was Da Ist"
           },
           "startsChecked": true
         },
@@ -2164,7 +2392,8 @@
           "id": "trigger",
           "type": "trigger",
           "text": {
-            "en": "When you <b><i>cleverly use your environment to harm or impede your foe(s)</i></b>"
+            "en": "When you <b><i>cleverly use your environment to harm or impede your foe(s)</i></b>",
+            "de": "Wenn du <b><i>deine Umgebung geschickt nutzt, um deinem Feind oder deinen Feinden zu schaden oder sie zu behindern</i></b>"
           }
         },
         {
@@ -2172,7 +2401,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "When you <b><i>cleverly use your environment to harm or impede your foe(s)</i></b>, roll +INT: <b>on a 10+</b>, pick 2; <b>on a 7-9</b>, pick 1:"
+            "en": "When you <b><i>cleverly use your environment to harm or impede your foe(s)</i></b>, roll +INT: <b>on a 10+</b>, pick 2; <b>on a 7-9</b>, pick 1:",
+            "de": "Wenn du <b><i>deine Umgebung geschickt nutzt, um deinem Feind oder deinen Feinden zu schaden oder sie zu behindern</i></b>, würfle +INT: <b>bei 10+</b> wähle 2; <b>bei 7-9</b> wähle 1:"
           }
         },
         {
@@ -2180,7 +2410,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "Interrupt or thwart their action(s)"
+            "en": "Interrupt or thwart their action(s)",
+            "de": "Ihre Handlung(en) unterbrechen oder vereiteln"
           }
         },
         {
@@ -2188,7 +2419,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "Create an opportunity that grants you or an ally advantage on the next roll to exploit it"
+            "en": "Create an opportunity that grants you or an ally advantage on the next roll to exploit it",
+            "de": "Eine Gelegenheit schaffen, die dir oder einem Verbündeten Vorteil auf den nächsten Wurf gibt, sie zu nutzen"
           }
         },
         {
@@ -2196,7 +2428,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "Deal damage appropriate to the source (d4 for bruises/scrapes, d6 for bloodshed, d8 if it'd break bones, d10 if it'd kill a common person)"
+            "en": "Deal damage appropriate to the source (d4 for bruises/scrapes, d6 for bloodshed, d8 if it'd break bones, d10 if it'd kill a common person)",
+            "de": "Schaden verursachen, der zur Quelle passt (d4 für Prellungen/Schrammen, d6 für Blutvergießen, d8, wenn es Knochen brechen würde, d10, wenn es einen gewöhnlichen Menschen töten würde)"
           }
         },
         {
@@ -2210,10 +2443,12 @@
           "id": "results",
           "type": "results",
           "strongHit": {
-            "en": "Pick 2"
+            "en": "Pick 2",
+            "de": "Wähle 2"
           },
           "weakHit": {
-            "en": "Pick 1:\n• Interrupt or thwart their action(s)\n• Create an opportunity that grants you or an ally advantage on the next roll to exploit it\n• Deal damage appropriate to the source (d4 for bruises/scrapes, d6 for bloodshed, d8 if it'd break bones, d10 if it'd kill a common person)"
+            "en": "Pick 1:\n• Interrupt or thwart their action(s)\n• Create an opportunity that grants you or an ally advantage on the next roll to exploit it\n• Deal damage appropriate to the source (d4 for bruises/scrapes, d6 for bloodshed, d8 if it'd break bones, d10 if it'd kill a common person)",
+            "de": "Wähle 1:\n• Ihre Handlung(en) unterbrechen oder vereiteln\n• Eine Gelegenheit schaffen, die dir oder einem Verbündeten Vorteil auf den nächsten Wurf gibt, sie zu nutzen\n• Schaden verursachen, der zur Quelle passt (d4 für Prellungen/Schrammen, d6 für Blutvergießen, d8, wenn es Knochen brechen würde, d10, wenn es einen gewöhnlichen Menschen töten würde)"
           }
         }
       ],
@@ -2230,7 +2465,8 @@
         "page": 135
       },
       "name": {
-        "en": "Arcane Adept"
+        "en": "Arcane Adept",
+        "de": "Arkaner Adept"
       },
       "tags": [
         "playbook-move",
@@ -2241,7 +2477,8 @@
           "id": "taken",
           "type": "checkbox",
           "label": {
-            "en": "Arcane Adept"
+            "en": "Arcane Adept",
+            "de": "Arkaner Adept"
           },
           "rule": {
             "minimumLevel": 6
@@ -2252,14 +2489,16 @@
           "type": "text",
           "style": "requirement",
           "text": {
-            "en": "(Requires level 6+)"
+            "en": "(Requires level 6+)",
+            "de": "(Erfordert Stufe 6+)"
           }
         },
         {
           "id": "trigger",
           "type": "trigger",
           "text": {
-            "en": "When you <b><i>wish to invent a spell or magical effect</i></b>"
+            "en": "When you <b><i>wish to invent a spell or magical effect</i></b>",
+            "de": "Wenn du <b><i>einen Zauber oder eine magische Wirkung erfinden willst</i></b>"
           }
         },
         {
@@ -2267,7 +2506,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "When you <b><i>wish to invent a spell or magical effect</i></b>, detail its workings with the GM and Make a Plan to invent it. If you like, pick one requirement and ask the GM to provide an alternative (for example \"first you must ____\" could become \"first you must ____, or it will take months\")."
+            "en": "When you <b><i>wish to invent a spell or magical effect</i></b>, detail its workings with the GM and Make a Plan to invent it. If you like, pick one requirement and ask the GM to provide an alternative (for example \"first you must ____\" could become \"first you must ____, or it will take months\").",
+            "de": "Wenn du <b><i>einen Zauber oder eine magische Wirkung erfinden willst</i></b>, arbeite ihre Funktionsweise mit der SL aus und Schmiede einen Plan, um sie zu erfinden. Wenn du willst, wähle eine Voraussetzung und bitte die SL um eine Alternative (zum Beispiel könnte „zuerst musst du ____\" zu „zuerst musst du ____, oder es dauert Monate\" werden)."
           }
         }
       ],
@@ -2284,7 +2524,8 @@
         "page": 135
       },
       "name": {
-        "en": "Deep Insight"
+        "en": "Deep Insight",
+        "de": "Tiefe Einsicht"
       },
       "tags": [
         "playbook-move",
@@ -2295,7 +2536,8 @@
           "id": "taken",
           "type": "checkbox",
           "label": {
-            "en": "Deep Insight"
+            "en": "Deep Insight",
+            "de": "Tiefe Einsicht"
           },
           "rule": {
             "minimumLevel": 6,
@@ -2309,14 +2551,16 @@
           "type": "text",
           "style": "requirement",
           "text": {
-            "en": "(Requires level 6+ and Attuned)"
+            "en": "(Requires level 6+ and Attuned)",
+            "de": "(Erfordert Stufe 6+ und Eingestimmt)"
           }
         },
         {
           "id": "trigger",
           "type": "trigger",
           "text": {
-            "en": "When you <b><i>Seek Insight about something magical</i></b>"
+            "en": "When you <b><i>Seek Insight about something magical</i></b>",
+            "de": "Wenn du <b><i>Erkenntnis über etwas Magisches suchst</i></b>"
           }
         },
         {
@@ -2324,7 +2568,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "When you <b><i>Seek Insight about something magical</i></b>, you may ask one additional question,, not limited to the list. Even on a 6-, you get to ask this question."
+            "en": "When you <b><i>Seek Insight about something magical</i></b>, you may ask one additional question,, not limited to the list. Even on a 6-, you get to ask this question.",
+            "de": "Wenn du <b><i>Erkenntnis über etwas Magisches suchst</i></b>, darfst du eine zusätzliche Frage stellen, die nicht auf die Liste beschränkt ist. Selbst bei 6- darfst du diese Frage stellen."
           }
         }
       ],
@@ -2342,7 +2587,8 @@
         "page": 135
       },
       "name": {
-        "en": "Improvise"
+        "en": "Improvise",
+        "de": "Improvisieren"
       },
       "tags": [
         "playbook-move",
@@ -2353,7 +2599,8 @@
           "id": "taken",
           "type": "checkbox",
           "label": {
-            "en": "Improvise"
+            "en": "Improvise",
+            "de": "Improvisieren"
           },
           "rule": {
             "minimumLevel": 6,
@@ -2367,14 +2614,16 @@
           "type": "text",
           "style": "requirement",
           "text": {
-            "en": "(Requires level 6+ and Quick Study)"
+            "en": "(Requires level 6+ and Quick Study)",
+            "de": "(Erfordert Stufe 6+ und Schnelle Auffassung)"
           }
         },
         {
           "id": "trigger",
           "type": "trigger",
           "text": {
-            "en": "When you <b><i>wish to use an arcanum's move or option without having unlocked it</i></b>"
+            "en": "When you <b><i>wish to use an arcanum's move or option without having unlocked it</i></b>",
+            "de": "Wenn du <b><i>den Spielzug oder die Option eines Arkanums nutzen willst, ohne sie freigeschaltet zu haben</i></b>"
           }
         },
         {
@@ -2382,7 +2631,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "When you <b><i>wish to use an arcanum's move or option without having unlocked it</i></b>, ask the GM what fool risk(s) it requires and/or what consequence(s) you'll incur. If you go for it, roll +INT: <b>on a 7+</b>, you get it to work this once—trigger the move or use the option as if you'd unlocked it; and <b>on a 10+</b>, also mark one step towards unlocking the arcanum's mysteries."
+            "en": "When you <b><i>wish to use an arcanum's move or option without having unlocked it</i></b>, ask the GM what fool risk(s) it requires and/or what consequence(s) you'll incur. If you go for it, roll +INT: <b>on a 7+</b>, you get it to work this once—trigger the move or use the option as if you'd unlocked it; and <b>on a 10+</b>, also mark one step towards unlocking the arcanum's mysteries.",
+            "de": "Wenn du <b><i>den Spielzug oder die Option eines Arkanums nutzen willst, ohne sie freigeschaltet zu haben</i></b>, frage die SL, welches törichte Risiko oder welche Konsequenz(en) das mit sich bringt. Wagst du es, würfle +INT: <b>bei 7+</b> bringst du es dieses eine Mal zum Laufen – löse den Spielzug aus oder nutze die Option, als hättest du sie freigeschaltet; und <b>bei 10+</b> kreuze außerdem einen Schritt zur Entschlüsselung der Geheimnisse des Arkanums an."
           }
         },
         {
@@ -2396,10 +2646,12 @@
           "id": "results",
           "type": "results",
           "strongHit": {
-            "en": "You get it to work this once—trigger the move or use the option as if you'd unlocked it; and\nAlso mark one step towards unlocking the arcanum's mysteries."
+            "en": "You get it to work this once—trigger the move or use the option as if you'd unlocked it; and\nAlso mark one step towards unlocking the arcanum's mysteries.",
+            "de": "Bringst du es dieses eine Mal zum Laufen – löse den Spielzug aus oder nutze die Option, als hättest du sie freigeschaltet; und\nKreuze außerdem einen Schritt zur Entschlüsselung der Geheimnisse des Arkanums an."
           },
           "weakHit": {
-            "en": "You get it to work this once—trigger the move or use the option as if you'd unlocked it; and"
+            "en": "You get it to work this once—trigger the move or use the option as if you'd unlocked it; and",
+            "de": "Bringst du es dieses eine Mal zum Laufen – löse den Spielzug aus oder nutze die Option, als hättest du sie freigeschaltet; und"
           }
         }
       ],
@@ -2417,7 +2669,8 @@
         "page": 135
       },
       "name": {
-        "en": "Superior Stat"
+        "en": "Superior Stat",
+        "de": "Überragender Wert"
       },
       "tags": [
         "playbook-move",
@@ -2428,7 +2681,8 @@
           "id": "taken",
           "type": "checkbox",
           "label": {
-            "en": "Superior Stat"
+            "en": "Superior Stat",
+            "de": "Überragender Wert"
           },
           "rule": {
             "minimumLevel": 6
@@ -2439,7 +2693,8 @@
           "type": "text",
           "style": "requirement",
           "text": {
-            "en": "(Requires level 6+)"
+            "en": "(Requires level 6+)",
+            "de": "(Erfordert Stufe 6+)"
           }
         },
         {
@@ -2447,7 +2702,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "Increase one of your stats by +1 (to a max of +3)."
+            "en": "Increase one of your stats by +1 (to a max of +3).",
+            "de": "Erhöhe einen deiner Werte um +1 (bis höchstens +3)."
           }
         }
       ],
@@ -2464,7 +2720,8 @@
         "page": 135
       },
       "name": {
-        "en": "Mind Over Magic"
+        "en": "Mind Over Magic",
+        "de": "Geist über Magie"
       },
       "tags": [
         "playbook-move",
@@ -2475,7 +2732,8 @@
           "id": "taken",
           "type": "checkbox",
           "label": {
-            "en": "Mind Over Magic"
+            "en": "Mind Over Magic",
+            "de": "Geist über Magie"
           },
           "rule": {
             "minimumLevel": 6
@@ -2486,14 +2744,16 @@
           "type": "text",
           "style": "requirement",
           "text": {
-            "en": "(Requires level 6+)"
+            "en": "(Requires level 6+)",
+            "de": "(Erfordert Stufe 6+)"
           }
         },
         {
           "id": "trigger",
           "type": "trigger",
           "text": {
-            "en": "When you <b><i>roll to study or use an arcanum</i></b>"
+            "en": "When you <b><i>roll to study or use an arcanum</i></b>",
+            "de": "Wenn du <b><i>würfelst, um ein Arkanum zu studieren oder zu nutzen</i></b>"
           }
         },
         {
@@ -2501,7 +2761,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "When you <b><i>roll to study or use an arcanum</i></b>, you can roll +INT instead of the stat you'd normally roll."
+            "en": "When you <b><i>roll to study or use an arcanum</i></b>, you can roll +INT instead of the stat you'd normally roll.",
+            "de": "Wenn du <b><i>würfelst, um ein Arkanum zu studieren oder zu nutzen</i></b>, kannst du +INT würfeln statt des Werts, den du normalerweise würfeln würdest."
           }
         }
       ],
@@ -2518,7 +2779,8 @@
         "page": 135
       },
       "name": {
-        "en": "Overchannel"
+        "en": "Overchannel",
+        "de": "Überladen"
       },
       "tags": [
         "playbook-move",
@@ -2529,7 +2791,8 @@
           "id": "taken",
           "type": "checkbox",
           "label": {
-            "en": "Overchannel"
+            "en": "Overchannel",
+            "de": "Überladen"
           },
           "rule": {
             "minimumLevel": 6,
@@ -2543,14 +2806,16 @@
           "type": "text",
           "style": "requirement",
           "text": {
-            "en": "(Requires level 6+ and Conduit of Power)"
+            "en": "(Requires level 6+ and Conduit of Power)",
+            "de": "(Erfordert Stufe 6+ und Kanal der Macht)"
           }
         },
         {
           "id": "trigger",
           "type": "trigger",
           "text": {
-            "en": "When you <b><i>would mark a Consequence from a major arcanum</i></b>"
+            "en": "When you <b><i>would mark a Consequence from a major arcanum</i></b>",
+            "de": "Wenn du <b><i>eine Konsequenz eines großen Arkanums ankreuzen würdest</i></b>"
           }
         },
         {
@@ -2558,7 +2823,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "When you <b><i>would mark a Consequence from a major arcanum</i></b>, you may mark a debility instead."
+            "en": "When you <b><i>would mark a Consequence from a major arcanum</i></b>, you may mark a debility instead.",
+            "de": "Wenn du <b><i>eine Konsequenz eines großen Arkanums ankreuzen würdest</i></b>, darfst du stattdessen eine Schwäche ankreuzen."
           }
         }
       ],
@@ -2576,7 +2842,8 @@
         "page": 135
       },
       "name": {
-        "en": "Proof Against Detection"
+        "en": "Proof Against Detection",
+        "de": "Gefeit gegen Entdeckung"
       },
       "tags": [
         "playbook-move",
@@ -2587,7 +2854,8 @@
           "id": "taken",
           "type": "checkbox",
           "label": {
-            "en": "Proof Against Detection"
+            "en": "Proof Against Detection",
+            "de": "Gefeit gegen Entdeckung"
           },
           "rule": {
             "minimumLevel": 6,
@@ -2601,14 +2869,16 @@
           "type": "text",
           "style": "requirement",
           "text": {
-            "en": "(Requires level 6+ and Safety First)"
+            "en": "(Requires level 6+ and Safety First)",
+            "de": "(Erfordert Stufe 6+ und Sicherheit zuerst)"
           }
         },
         {
           "id": "trigger",
           "type": "trigger",
           "text": {
-            "en": "When you <b><i>hold Protection</i></b>"
+            "en": "When you <b><i>hold Protection</i></b>",
+            "de": "Wenn du <b><i>Schutz hältst</i></b>"
           }
         },
         {
@@ -2616,7 +2886,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "When you <b><i>hold Protection</i></b>, you can't be scried upon or sensed by magical means, and have advantage to Defy Danger by being stealthy."
+            "en": "When you <b><i>hold Protection</i></b>, you can't be scried upon or sensed by magical means, and have advantage to Defy Danger by being stealthy.",
+            "de": "Wenn du <b><i>Schutz hältst</i></b>, kannst du weder ausgespäht noch mit magischen Mitteln wahrgenommen werden, und du hast Vorteil, der Gefahr durch Heimlichkeit zu trotzen."
           }
         }
       ],

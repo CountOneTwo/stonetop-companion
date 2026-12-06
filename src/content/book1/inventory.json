@@ -15,7 +15,8 @@
         "page": 142
       },
       "name": {
-        "en": "Inventory"
+        "en": "Inventory",
+        "de": "Inventar"
       },
       "tags": [
         "insert"
@@ -61,7 +62,8 @@
           "id": "undefined",
           "type": "track",
           "label": {
-            "en": "Undefined"
+            "en": "Undefined",
+            "de": "Unbestimmt"
           },
           "style": "boxes",
           "maximum": 9
@@ -124,14 +126,16 @@
           "type": "text",
           "style": "heading",
           "text": {
-            "en": "Possessions, items, loot"
+            "en": "Possessions, items, loot",
+            "de": "Besitztümer, Gegenstände, Beute"
           }
         },
         {
           "id": "possessions",
           "type": "choice",
           "label": {
-            "en": "Possessions, items, loot"
+            "en": "Possessions, items, loot",
+            "de": "Besitztümer, Gegenstände, Beute"
           },
           "pick": 8,
           "minimumPick": 0,
@@ -139,7 +143,8 @@
             {
               "id": "line-1",
               "label": {
-                "en": "___"
+                "en": "___",
+                "de": "___"
               },
               "blank": true,
               "load": 1
@@ -147,7 +152,8 @@
             {
               "id": "line-2",
               "label": {
-                "en": "___"
+                "en": "___",
+                "de": "___"
               },
               "blank": true,
               "load": 1
@@ -155,7 +161,8 @@
             {
               "id": "line-3",
               "label": {
-                "en": "___"
+                "en": "___",
+                "de": "___"
               },
               "blank": true,
               "load": 1
@@ -163,7 +170,8 @@
             {
               "id": "line-4",
               "label": {
-                "en": "___"
+                "en": "___",
+                "de": "___"
               },
               "blank": true,
               "load": 2
@@ -171,7 +179,8 @@
             {
               "id": "line-5",
               "label": {
-                "en": "___"
+                "en": "___",
+                "de": "___"
               },
               "blank": true,
               "load": 2
@@ -179,7 +188,8 @@
             {
               "id": "line-6",
               "label": {
-                "en": "___"
+                "en": "___",
+                "de": "___"
               },
               "blank": true,
               "load": 2
@@ -187,7 +197,8 @@
             {
               "id": "line-7",
               "label": {
-                "en": "___"
+                "en": "___",
+                "de": "___"
               },
               "blank": true,
               "load": 2
@@ -195,7 +206,8 @@
             {
               "id": "line-8",
               "label": {
-                "en": "___"
+                "en": "___",
+                "de": "___"
               },
               "blank": true,
               "load": 2
@@ -216,7 +228,8 @@
           "type": "text",
           "style": "heading",
           "text": {
-            "en": "Small items"
+            "en": "Small items",
+            "de": "Kleine Gegenstände"
           }
         },
         {
@@ -224,7 +237,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "Fit in a pocket, pouch, or boot."
+            "en": "Fit in a pocket, pouch, or boot.",
+            "de": "Passen in eine Tasche, einen Beutel oder einen Stiefel."
           }
         },
         {
@@ -239,7 +253,8 @@
           "id": "undefined-small",
           "type": "track",
           "label": {
-            "en": "Undefined small items"
+            "en": "Undefined small items",
+            "de": "<b>Unbestimmt</b> <i>kleine</i> Gegenstände"
           },
           "style": "boxes",
           "maximum": 6
@@ -256,7 +271,8 @@
           "id": "small-items",
           "type": "entry-list",
           "label": {
-            "en": "Small items"
+            "en": "Small items",
+            "de": "Kleine Gegenstände"
           },
           "entryIds": [
             "item/knife-or-dagger",
@@ -298,56 +314,64 @@
             {
               "id": "line-1",
               "label": {
-                "en": "___"
+                "en": "___",
+                "de": "___"
               },
               "blank": true
             },
             {
               "id": "line-2",
               "label": {
-                "en": "___"
+                "en": "___",
+                "de": "___"
               },
               "blank": true
             },
             {
               "id": "line-3",
               "label": {
-                "en": "___"
+                "en": "___",
+                "de": "___"
               },
               "blank": true
             },
             {
               "id": "line-4",
               "label": {
-                "en": "___"
+                "en": "___",
+                "de": "___"
               },
               "blank": true
             },
             {
               "id": "line-5",
               "label": {
-                "en": "___"
+                "en": "___",
+                "de": "___"
               },
               "blank": true
             },
             {
               "id": "line-6",
               "label": {
-                "en": "___"
+                "en": "___",
+                "de": "___"
               },
               "blank": true
             },
             {
               "id": "line-7",
               "label": {
-                "en": "___"
+                "en": "___",
+                "de": "___"
               },
               "blank": true
             },
             {
               "id": "line-8",
               "label": {
-                "en": "___"
+                "en": "___",
+                "de": "___"
               },
               "blank": true
             }
@@ -359,45 +383,52 @@
           "type": "text",
           "style": "heading",
           "text": {
-            "en": "Prosperity"
+            "en": "Prosperity",
+            "de": "Wohlstand"
           }
         },
         {
           "id": "prosperity",
           "type": "choice",
           "label": {
-            "en": "Prosperity"
+            "en": "Prosperity",
+            "de": "Wohlstand"
           },
           "pick": 1,
           "options": [
             {
               "id": "minus-1",
               "label": {
-                "en": "-1 Gear is <i>crude</i>"
+                "en": "-1 Gear is <i>crude</i>",
+                "de": "-1 Ausrüstung ist <i>roh</i>"
               }
             },
             {
               "id": "plus-0",
               "label": {
-                "en": "+0"
+                "en": "+0",
+                "de": "+0"
               }
             },
             {
               "id": "plus-1",
               "label": {
-                "en": "+1 <i>x</i>=1 piercing"
+                "en": "+1 <i>x</i>=1 piercing",
+                "de": "+1 <i>x</i>=1 durchdringend"
               }
             },
             {
               "id": "plus-2",
               "label": {
-                "en": "+2 <i>x</i>=2 piercing"
+                "en": "+2 <i>x</i>=2 piercing",
+                "de": "+2 <i>x</i>=2 durchdringend"
               }
             },
             {
               "id": "plus-3",
               "label": {
-                "en": "+3 <i>x</i>=3 piercing"
+                "en": "+3 <i>x</i>=3 piercing",
+                "de": "+3 <i>x</i>=3 durchdringend"
               }
             }
           ]
@@ -468,7 +499,8 @@
         "page": 142
       },
       "name": {
-        "en": "Supplies"
+        "en": "Supplies",
+        "de": "Vorräten"
       },
       "tags": [
         "inventory-item"
@@ -505,7 +537,8 @@
         "page": 142
       },
       "name": {
-        "en": "More supplies"
+        "en": "More supplies",
+        "de": "Weitere Vorräte"
       },
       "tags": [
         "inventory-item"
@@ -542,7 +575,8 @@
         "page": 142
       },
       "name": {
-        "en": "Even more supplies"
+        "en": "Even more supplies",
+        "de": "Noch mehr Vorräte"
       },
       "tags": [
         "inventory-item"
@@ -579,7 +613,8 @@
         "page": 142
       },
       "name": {
-        "en": "Mess kit"
+        "en": "Mess kit",
+        "de": "Kochgeschirr"
       },
       "tags": [
         "inventory-item"
@@ -590,7 +625,8 @@
           "type": "item",
           "load": 1,
           "details": {
-            "en": "(requires fire & water; makes Supplies last longer)"
+            "en": "(requires fire & water; makes Supplies last longer)",
+            "de": "(erfordert Feuer & Wasser; lässt Vorräte länger reichen)"
           }
         }
       ],
@@ -607,7 +643,8 @@
         "page": 142
       },
       "name": {
-        "en": "Bedroll"
+        "en": "Bedroll",
+        "de": "Schlafrolle"
       },
       "tags": [
         "inventory-item"
@@ -618,7 +655,8 @@
           "type": "item",
           "load": 1,
           "details": {
-            "en": "(recover 1d6 extra HP when you Make Camp)"
+            "en": "(recover 1d6 extra HP when you Make Camp)",
+            "de": "(erhalte 1d6 zusätzliche HP zurück, wenn du das Lager aufschlägst)"
           }
         }
       ],
@@ -635,7 +673,8 @@
         "page": 142
       },
       "name": {
-        "en": "Blanket"
+        "en": "Blanket",
+        "de": "Decke"
       },
       "tags": [
         "inventory-item"
@@ -646,7 +685,8 @@
           "type": "item",
           "load": 1,
           "details": {
-            "en": "(<i>warm</i>)"
+            "en": "(<i>warm</i>)",
+            "de": "(<i>warm</i>)"
           }
         }
       ],
@@ -663,7 +703,8 @@
         "page": 142
       },
       "name": {
-        "en": "Change of clothes"
+        "en": "Change of clothes",
+        "de": "Wechselkleidung"
       },
       "tags": [
         "inventory-item"
@@ -688,7 +729,8 @@
         "page": 142
       },
       "name": {
-        "en": "Rope"
+        "en": "Rope",
+        "de": "Seil"
       },
       "tags": [
         "inventory-item"
@@ -716,7 +758,8 @@
         "page": 142
       },
       "name": {
-        "en": "Shovel"
+        "en": "Shovel",
+        "de": "Schaufel"
       },
       "tags": [
         "inventory-item"
@@ -741,7 +784,8 @@
         "page": 142
       },
       "name": {
-        "en": "Sledge/litter/travois"
+        "en": "Sledge/litter/travois",
+        "de": "Schlitten/Trage/Schleppgestell"
       },
       "tags": [
         "inventory-item"
@@ -769,7 +813,8 @@
         "page": 142
       },
       "name": {
-        "en": "Snow-shoes"
+        "en": "Snow-shoes",
+        "de": "Schneeschuhe"
       },
       "tags": [
         "inventory-item"
@@ -794,7 +839,8 @@
         "page": 142
       },
       "name": {
-        "en": "Torch"
+        "en": "Torch",
+        "de": "Fackel"
       },
       "tags": [
         "inventory-item"
@@ -805,7 +851,8 @@
           "type": "item",
           "load": 1,
           "details": {
-            "en": "(lasts ~1 hour; <i>reach</i>, <i>area</i>, <i>dangerous</i>)"
+            "en": "(lasts ~1 hour; <i>reach</i>, <i>area</i>, <i>dangerous</i>)",
+            "de": "(hält ~1 Stunde; <i>Reichweite</i>, <i>Fläche</i>, <i>gefährlich</i>)"
           }
         }
       ],
@@ -822,7 +869,8 @@
         "page": 142
       },
       "name": {
-        "en": "Oil lamp"
+        "en": "Oil lamp",
+        "de": "Öllampe"
       },
       "tags": [
         "inventory-item"
@@ -859,7 +907,8 @@
         "page": 142
       },
       "name": {
-        "en": "Extra oil"
+        "en": "Extra oil",
+        "de": "Reserveöl"
       },
       "tags": [
         "inventory-item"
@@ -896,7 +945,8 @@
         "page": 142
       },
       "name": {
-        "en": "Firewood"
+        "en": "Firewood",
+        "de": "Brennholz"
       },
       "tags": [
         "inventory-item"
@@ -924,7 +974,8 @@
         "page": 142
       },
       "name": {
-        "en": "Hatchet"
+        "en": "Hatchet",
+        "de": "Handbeil"
       },
       "tags": [
         "inventory-item"
@@ -935,7 +986,8 @@
           "type": "item",
           "load": 1,
           "details": {
-            "en": "iron (<i>hand</i>, <i>thrown</i>, <i>x</i> piercing)"
+            "en": "iron (<i>hand</i>, <i>thrown</i>, <i>x</i> piercing)",
+            "de": "Eisen (<i>Hand</i>, <i>Wurfwaffe</i>, <i>x</i> durchdringend)"
           }
         }
       ],
@@ -952,7 +1004,8 @@
         "page": 142
       },
       "name": {
-        "en": "Mallet"
+        "en": "Mallet",
+        "de": "Schlegel"
       },
       "tags": [
         "inventory-item"
@@ -963,7 +1016,8 @@
           "type": "item",
           "load": 1,
           "details": {
-            "en": "iron and/or wood (<i>hand</i>)"
+            "en": "iron and/or wood (<i>hand</i>)",
+            "de": "Eisen und/oder Holz (<i>Hand</i>)"
           }
         }
       ],
@@ -980,7 +1034,8 @@
         "page": 142
       },
       "name": {
-        "en": "Mattock"
+        "en": "Mattock",
+        "de": "Breithacke"
       },
       "tags": [
         "inventory-item"
@@ -991,7 +1046,8 @@
           "type": "item",
           "load": 1,
           "details": {
-            "en": "iron (<i>close</i>, <i>x</i> piercing, <i>messy</i>, <i>awkward</i>)"
+            "en": "iron (<i>close</i>, <i>x</i> piercing, <i>messy</i>, <i>awkward</i>)",
+            "de": "Eisen (<i>nah</i>, <i>x</i> durchdringend, <i>blutig</i>, <i>unhandlich</i>)"
           }
         }
       ],
@@ -1008,7 +1064,8 @@
         "page": 142
       },
       "name": {
-        "en": "Maul"
+        "en": "Maul",
+        "de": "Vorschlaghammer"
       },
       "tags": [
         "inventory-item"
@@ -1019,7 +1076,8 @@
           "type": "item",
           "load": 2,
           "details": {
-            "en": "iron (<i>close</i>, <i>forceful</i>, <i>awkward</i>)"
+            "en": "iron (<i>close</i>, <i>forceful</i>, <i>awkward</i>)",
+            "de": "Eisen (<i>nah</i>, <i>wuchtig</i>, <i>unhandlich</i>)"
           }
         }
       ],
@@ -1036,7 +1094,8 @@
         "page": 142
       },
       "name": {
-        "en": "Staff"
+        "en": "Staff",
+        "de": "Stab"
       },
       "tags": [
         "inventory-item"
@@ -1047,7 +1106,8 @@
           "type": "item",
           "load": 1,
           "details": {
-            "en": "(<i>close</i>)"
+            "en": "(<i>close</i>)",
+            "de": "(<i>nah</i>)"
           }
         }
       ],
@@ -1064,7 +1124,8 @@
         "page": 142
       },
       "name": {
-        "en": "Spear"
+        "en": "Spear",
+        "de": "Speer"
       },
       "tags": [
         "inventory-item"
@@ -1075,7 +1136,8 @@
           "type": "item",
           "load": 1,
           "details": {
-            "en": "iron (<i>close</i>, <i>thrown</i>, <i>x</i> piercing)"
+            "en": "iron (<i>close</i>, <i>thrown</i>, <i>x</i> piercing)",
+            "de": "Eisen (<i>nah</i>, <i>Wurfwaffe</i>, <i>x</i> durchdringend)"
           }
         }
       ],
@@ -1092,7 +1154,8 @@
         "page": 142
       },
       "name": {
-        "en": "Long spear"
+        "en": "Long spear",
+        "de": "Langspeer"
       },
       "tags": [
         "inventory-item"
@@ -1103,7 +1166,8 @@
           "type": "item",
           "load": 2,
           "details": {
-            "en": "iron (<i>reach</i>, <i>x</i> piercing)"
+            "en": "iron (<i>reach</i>, <i>x</i> piercing)",
+            "de": "Eisen (<i>Reichweite</i>, <i>x</i> durchdringend)"
           }
         }
       ],
@@ -1120,7 +1184,8 @@
         "page": 142
       },
       "name": {
-        "en": "Bow & iron arrows"
+        "en": "Bow & iron arrows",
+        "de": "Bogen & Eisenpfeile"
       },
       "tags": [
         "inventory-item"
@@ -1157,7 +1222,8 @@
         "page": 142
       },
       "name": {
-        "en": "Extra arrows"
+        "en": "Extra arrows",
+        "de": "Reservepfeile"
       },
       "tags": [
         "inventory-item"
@@ -1194,7 +1260,8 @@
         "page": 142
       },
       "name": {
-        "en": "Javelins"
+        "en": "Javelins",
+        "de": "Wurfspeere"
       },
       "tags": [
         "inventory-item"
@@ -1231,7 +1298,8 @@
         "page": 142
       },
       "name": {
-        "en": "Shield"
+        "en": "Shield",
+        "de": "Schild"
       },
       "tags": [
         "inventory-item"
@@ -1242,7 +1310,8 @@
           "type": "item",
           "load": 2,
           "details": {
-            "en": "(+1 armor, +1 Readiness on a 7+ to Defend)"
+            "en": "(+1 armor, +1 Readiness on a 7+ to Defend)",
+            "de": "(+1 Rüstung, +1 Bereitschaft bei 7+ beim Verteidigen)"
           }
         }
       ],
@@ -1259,7 +1328,8 @@
         "page": 142
       },
       "name": {
-        "en": "Thick hides"
+        "en": "Thick hides",
+        "de": "Dicke Felle"
       },
       "tags": [
         "inventory-item"
@@ -1270,7 +1340,8 @@
           "type": "item",
           "load": 2,
           "details": {
-            "en": "(1 armor, <i>warm</i>)"
+            "en": "(1 armor, <i>warm</i>)",
+            "de": "(1 Rüstung, <i>warm</i>)"
           }
         }
       ],
@@ -1287,7 +1358,8 @@
         "page": 142
       },
       "name": {
-        "en": "Cloak"
+        "en": "Cloak",
+        "de": "Umhang"
       },
       "tags": [
         "inventory-item"
@@ -1298,7 +1370,8 @@
           "type": "item",
           "load": 1,
           "details": {
-            "en": "(<i>warm</i>)"
+            "en": "(<i>warm</i>)",
+            "de": "(<i>warm</i>)"
           }
         }
       ],
@@ -1326,7 +1399,8 @@
           "type": "item",
           "load": 0,
           "details": {
-            "en": "iron (<i>hand</i>)"
+            "en": "iron (<i>hand</i>)",
+            "de": "Eisen (<i>Hand</i>)"
           },
           "small": true
         }
@@ -1344,7 +1418,8 @@
         "page": 142
       },
       "name": {
-        "en": "Sling"
+        "en": "Sling",
+        "de": "Schleuder"
       },
       "tags": [
         "small-item"
@@ -1382,7 +1457,8 @@
         "page": 142
       },
       "name": {
-        "en": "Rushlight"
+        "en": "Rushlight",
+        "de": "Binsenlicht"
       },
       "tags": [
         "small-item"
@@ -1393,7 +1469,8 @@
           "type": "item",
           "load": 0,
           "details": {
-            "en": "(lasts ~15-30 minutes, <i>hand</i>, <i>crude</i>)"
+            "en": "(lasts ~15-30 minutes, <i>hand</i>, <i>crude</i>)",
+            "de": "(hält ~15-30 Minuten, <i>Hand</i>, <i>roh</i>)"
           },
           "small": true
         }
@@ -1411,7 +1488,8 @@
         "page": 142
       },
       "name": {
-        "en": "Tinderbox"
+        "en": "Tinderbox",
+        "de": "Zunderdose"
       },
       "tags": [
         "small-item"
@@ -1422,7 +1500,8 @@
           "type": "item",
           "load": 0,
           "details": {
-            "en": "(<i>slow</i>)"
+            "en": "(<i>slow</i>)",
+            "de": "(<i>langsam</i>)"
           },
           "small": true
         }
@@ -1440,7 +1519,8 @@
         "page": 142
       },
       "name": {
-        "en": "Needle & thread"
+        "en": "Needle & thread",
+        "de": "Nadel & Faden"
       },
       "tags": [
         "small-item"
@@ -1466,7 +1546,8 @@
         "page": 142
       },
       "name": {
-        "en": "Handful of coppers"
+        "en": "Handful of coppers",
+        "de": "Eine Handvoll Kupfermünzen"
       },
       "tags": [
         "small-item"
@@ -1492,7 +1573,8 @@
         "page": 142
       },
       "name": {
-        "en": "Whisky"
+        "en": "Whisky",
+        "de": "Whisky"
       },
       "tags": [
         "small-item"
@@ -1582,7 +1664,8 @@
         "page": 142
       },
       "name": {
-        "en": "Chalk"
+        "en": "Chalk",
+        "de": "Chalk"
       },
       "tags": [
         "small-item"
@@ -1608,7 +1691,8 @@
         "page": 142
       },
       "name": {
-        "en": "Charcoal"
+        "en": "Charcoal",
+        "de": "Charcoal"
       },
       "tags": [
         "small-item"
@@ -1634,7 +1718,8 @@
         "page": 142
       },
       "name": {
-        "en": "Clay jar"
+        "en": "Clay jar",
+        "de": "Clay jar"
       },
       "tags": [
         "small-item"
@@ -1660,7 +1745,8 @@
         "page": 142
       },
       "name": {
-        "en": "Cloth/rag"
+        "en": "Cloth/rag",
+        "de": "Cloth/rag"
       },
       "tags": [
         "small-item"
@@ -1686,7 +1772,8 @@
         "page": 142
       },
       "name": {
-        "en": "Comb"
+        "en": "Comb",
+        "de": "Comb"
       },
       "tags": [
         "small-item"
@@ -1712,7 +1799,8 @@
         "page": 142
       },
       "name": {
-        "en": "Cup"
+        "en": "Cup",
+        "de": "Cup"
       },
       "tags": [
         "small-item"
@@ -1738,7 +1826,8 @@
         "page": 142
       },
       "name": {
-        "en": "Extra socks"
+        "en": "Extra socks",
+        "de": "Extra socks"
       },
       "tags": [
         "small-item"
@@ -1764,7 +1853,8 @@
         "page": 142
       },
       "name": {
-        "en": "Gloves"
+        "en": "Gloves",
+        "de": "Gloves"
       },
       "tags": [
         "small-item"
@@ -1790,7 +1880,8 @@
         "page": 142
       },
       "name": {
-        "en": "Little box"
+        "en": "Little box",
+        "de": "Little box"
       },
       "tags": [
         "small-item"
@@ -1816,7 +1907,8 @@
         "page": 142
       },
       "name": {
-        "en": "Sack"
+        "en": "Sack",
+        "de": "Sack"
       },
       "tags": [
         "small-item"
@@ -1827,7 +1919,8 @@
           "type": "item",
           "load": 0,
           "details": {
-            "en": "(empty)"
+            "en": "(empty)",
+            "de": "(empty)"
           },
           "small": true
         }
@@ -1897,7 +1990,8 @@
         "page": 142
       },
       "name": {
-        "en": "Twine/cord"
+        "en": "Twine/cord",
+        "de": "Twine/cord"
       },
       "tags": [
         "small-item"
@@ -1923,7 +2017,8 @@
         "page": 142
       },
       "name": {
-        "en": "Waterskin"
+        "en": "Waterskin",
+        "de": "Waterskin"
       },
       "tags": [
         "small-item"
@@ -1949,7 +2044,8 @@
         "page": 142
       },
       "name": {
-        "en": "Whetstone"
+        "en": "Whetstone",
+        "de": "Whetstone"
       },
       "tags": [
         "small-item"
@@ -1975,7 +2071,8 @@
         "page": 142
       },
       "name": {
-        "en": "Whistle"
+        "en": "Whistle",
+        "de": "Whistle"
       },
       "tags": [
         "small-item"

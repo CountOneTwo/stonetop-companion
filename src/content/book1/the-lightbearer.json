@@ -15,7 +15,8 @@
         "page": 121
       },
       "name": {
-        "en": "The Lightbearer"
+        "en": "The Lightbearer",
+        "de": "Der Lichtträger"
       },
       "tags": [
         "playbook"
@@ -26,7 +27,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "<i>Imagine yourself and your kin in a cave lit by a single torch, entranced by shadow puppet stories. Imagine realizing there is a greater truth, and stepping out of the cave into the true Light of day. Would you not bring that Light back into the darkness, to set your people free?</i>"
+            "en": "<i>Imagine yourself and your kin in a cave lit by a single torch, entranced by shadow puppet stories. Imagine realizing there is a greater truth, and stepping out of the cave into the true Light of day. Would you not bring that Light back into the darkness, to set your people free?</i>",
+            "de": "<i>Stell dir dich und deine Sippe in einer Höhle vor, erhellt von einer einzigen Fackel, gebannt von Schattenspiel- geschichten. Stell dir vor, du erkennst, dass es eine größere Wahrheit gibt, und trittst aus der Höhle in das wahre Licht des Tages. Würdest du dieses Licht nicht zurück in die Dunkelheit tragen, um dein Volk zu befreien?</i>"
           }
         },
         {
@@ -34,21 +36,24 @@
           "type": "text",
           "style": "heading",
           "text": {
-            "en": "Background (Choose 1)"
+            "en": "Background (Choose 1)",
+            "de": "Hintergrund (Wähle 1)"
           }
         },
         {
           "id": "background",
           "type": "choice",
           "label": {
-            "en": "Background"
+            "en": "Background",
+            "de": "Hintergrund"
           },
           "pick": 1,
           "options": [
             {
               "id": "auspicious-birth",
               "label": {
-                "en": "Auspicious Birth"
+                "en": "Auspicious Birth",
+                "de": "Glückverheissende Geburt"
               },
               "details": [
                 {
@@ -56,7 +61,8 @@
                   "type": "text",
                   "style": "paragraph",
                   "text": {
-                    "en": "You were born in Stonetop, and that birth was marked by the God of Light. You were born during an eclipse, perhaps, or under the light of a bright new star? Maybe you bear a sun-shaped birthmark?"
+                    "en": "You were born in Stonetop, and that birth was marked by the God of Light. You were born during an eclipse, perhaps, or under the light of a bright new star? Maybe you bear a sun-shaped birthmark?",
+                    "de": "Du wurdest in Stonetop geboren, und der Gott des Lichts hat deine Geburt gezeichnet. Vielleicht wurdest du während einer Sonnenfinsternis geboren oder im Schein eines hellen neuen Sterns? Vielleicht trägst du ein sonnenförmiges Muttermal?"
                   }
                 },
                 {
@@ -64,7 +70,8 @@
                   "type": "text",
                   "style": "paragraph",
                   "text": {
-                    "en": "Whatever the sign, your connection to Helior was clear early on. You've a place of honor in Stonetop, though it'd be a lie to say you don't make some uneasy."
+                    "en": "Whatever the sign, your connection to Helior was clear early on. You've a place of honor in Stonetop, though it'd be a lie to say you don't make some uneasy.",
+                    "de": "Was auch immer das Zeichen war, deine Verbindung zu Helior war früh klar. Du hast einen Ehrenplatz in Stonetop, auch wenn es gelogen wäre zu sagen, dass du manchen nicht unheimlich bist."
                   }
                 },
                 {
@@ -72,7 +79,8 @@
                   "type": "text",
                   "style": "paragraph",
                   "text": {
-                    "en": "When <b><i>one of your moves has you mark a debility</i></b>, you may mark this background's circle instead, to no ill effect. Clear it when you Make Camp or Convalesce."
+                    "en": "When <b><i>one of your moves has you mark a debility</i></b>, you may mark this background's circle instead, to no ill effect. Clear it when you Make Camp or Convalesce.",
+                    "de": "Wenn <b><i>einer deiner Spielzüge dich eine Schwäche ankreuzen lässt</i></b>, darfst du stattdessen den Kreis dieses Hintergrunds ankreuzen, ohne Nachteil. Lösche ihn, wenn du ein Lager aufschlägst oder dich auskurierst."
                   }
                 }
               ]
@@ -80,7 +88,8 @@
             {
               "id": "itinerant-mystic",
               "label": {
-                "en": "Itinerant Mystic"
+                "en": "Itinerant Mystic",
+                "de": "Wandernder Mystiker"
               },
               "details": [
                 {
@@ -88,7 +97,8 @@
                   "type": "text",
                   "style": "paragraph",
                   "text": {
-                    "en": "They think of you as a self-important kook who comes through now and again, speaking in riddles and playing tricks with the light. Sure, they know there's something holy about you, but it's not like you're a priest or anything. Priests talk sense."
+                    "en": "They think of you as a self-important kook who comes through now and again, speaking in riddles and playing tricks with the light. Sure, they know there's something holy about you, but it's not like you're a priest or anything. Priests talk sense.",
+                    "de": "Man hält dich für einen eingebildeten Spinner, der ab und zu vorbeikommt, in Rätseln spricht und Streiche mit dem Licht spielt. Klar, man weiß, dass etwas Heiliges an dir ist, aber du bist ja kein Priester oder so. Priester reden vernünftig."
                   }
                 },
                 {
@@ -96,7 +106,8 @@
                   "type": "text",
                   "style": "paragraph",
                   "text": {
-                    "en": "When you <b><i>go off a-wandering</i></b>, hold 1 Enigma if you're gone for days, 2 if you're gone for weeks, or 3 if you're gone for months. At the very start of play, hold 3 Enigma. Spend Enigma 1-for-1 to:"
+                    "en": "When you <b><i>go off a-wandering</i></b>, hold 1 Enigma if you're gone for days, 2 if you're gone for weeks, or 3 if you're gone for months. At the very start of play, hold 3 Enigma. Spend Enigma 1-for-1 to:",
+                    "de": "Wenn du <b><i>auf Wanderschaft gehst</i></b>, halte 1 Rätsel, wenn du Tage fort bist, 2, wenn du Wochen fort bist, oder 3, wenn du Monate fort bist. Ganz zu Spielbeginn hältst du 3 Rätsel. Gib Rätsel 1 zu 1 aus, um:"
                   }
                 },
                 {
@@ -104,7 +115,8 @@
                   "type": "text",
                   "style": "bullet",
                   "text": {
-                    "en": "Return from your wandering exactly when and where you are needed, fully Outfitted"
+                    "en": "Return from your wandering exactly when and where you are needed, fully Outfitted",
+                    "de": "Genau dann und dort von deiner Wanderschaft zurückzukehren, wo du gebraucht wirst, vollständig ausgerüstet"
                   }
                 },
                 {
@@ -112,7 +124,8 @@
                   "type": "text",
                   "style": "bullet",
                   "text": {
-                    "en": "Know Things as if you rolled a 10+, drawing on what you learned while away"
+                    "en": "Know Things as if you rolled a 10+, drawing on what you learned while away",
+                    "de": "Dinge zu wissen, als hättest du 10+ gewürfelt, gestützt auf das, was du unterwegs gelernt hast"
                   }
                 },
                 {
@@ -120,7 +133,8 @@
                   "type": "text",
                   "style": "bullet",
                   "text": {
-                    "en": "Have What You Need to produce an oddly specific yet mundane item of Value 1 or less"
+                    "en": "Have What You Need to produce an oddly specific yet mundane item of Value 1 or less",
+                    "de": "Das Nötige dabeizuhaben, um einen seltsam spezifischen, aber alltäglichen Gegenstand mit Wert 1 oder weniger hervorzuholen"
                   }
                 }
               ]
@@ -128,7 +142,8 @@
             {
               "id": "soul-on-fire",
               "label": {
-                "en": "Soul on Fire"
+                "en": "Soul on Fire",
+                "de": "Seele in Flammen"
               },
               "details": [
                 {
@@ -136,7 +151,8 @@
                   "type": "text",
                   "style": "paragraph",
                   "text": {
-                    "en": "You once led a worldly life, full of fear and doubt, base pleasures and petty grudges. But something happened. Injury, illness, a brush with death. Or just a moment of such profound misery and selfloathing that you thought you could fall no further."
+                    "en": "You once led a worldly life, full of fear and doubt, base pleasures and petty grudges. But something happened. Injury, illness, a brush with death. Or just a moment of such profound misery and selfloathing that you thought you could fall no further.",
+                    "de": "Einst führtest du ein weltliches Leben voller Angst und Zweifel, niederer Freuden und kleinlichen Grolls. Doch dann geschah etwas. Eine Verletzung, eine Krankheit, eine Begegnung mit dem Tod. Oder nur ein Augenblick so tiefen Elends und Selbsthasses, dass du glaubtest, nicht tiefer fallen zu können."
                   }
                 },
                 {
@@ -144,7 +160,8 @@
                   "type": "text",
                   "style": "paragraph",
                   "text": {
-                    "en": "There, in the dark, Helior's light shined upon you, igniting in your soul, lifting you and filling you with a profound sense of purpose."
+                    "en": "There, in the dark, Helior's light shined upon you, igniting in your soul, lifting you and filling you with a profound sense of purpose.",
+                    "de": "Dort, im Dunkeln, schien Heliors Licht auf dich, entzündete sich in deiner Seele, richtete dich auf und erfüllte dich mit einem tiefen Gefühl der Bestimmung."
                   }
                 },
                 {
@@ -152,7 +169,8 @@
                   "type": "text",
                   "style": "paragraph",
                   "text": {
-                    "en": "When you <b><i>Persuade a group by preaching charity, mercy, and hope and roll a 7+</i></b>, aside from the usual effect, choose 1:"
+                    "en": "When you <b><i>Persuade a group by preaching charity, mercy, and hope and roll a 7+</i></b>, aside from the usual effect, choose 1:",
+                    "de": "Wenn du <b><i>eine Gruppe Überzeugst, indem du Nächstenliebe, Barmherzigkeit und Hoffnung predigst, und 7+ würfelst</i></b>, wähle zusätzlich zur üblichen Wirkung 1:"
                   }
                 },
                 {
@@ -160,7 +178,8 @@
                   "type": "text",
                   "style": "bullet",
                   "text": {
-                    "en": "Your name and your message spread"
+                    "en": "Your name and your message spread",
+                    "de": "Dein Name und deine Botschaft verbreiten sich"
                   }
                 },
                 {
@@ -168,7 +187,8 @@
                   "type": "text",
                   "style": "bullet",
                   "text": {
-                    "en": "Someone approaches you, now or later, eager to know more"
+                    "en": "Someone approaches you, now or later, eager to know more",
+                    "de": "Jemand kommt jetzt oder später auf dich zu und will mehr erfahren"
                   }
                 }
               ]
@@ -180,21 +200,24 @@
           "type": "text",
           "style": "heading",
           "text": {
-            "en": "Instinct (Choose 1)"
+            "en": "Instinct (Choose 1)",
+            "de": "Instinkt (Wähle 1)"
           }
         },
         {
           "id": "instinct",
           "type": "choice",
           "label": {
-            "en": "Instinct"
+            "en": "Instinct",
+            "de": "Instinkt"
           },
           "pick": 1,
           "options": [
             {
               "id": "charity",
               "label": {
-                "en": "Charity"
+                "en": "Charity",
+                "de": "Nächstenliebe"
               },
               "details": [
                 {
@@ -202,7 +225,8 @@
                   "type": "text",
                   "style": "paragraph",
                   "text": {
-                    "en": "To go without so that others are better off."
+                    "en": "To go without so that others are better off.",
+                    "de": "Zu verzichten, damit es anderen besser geht."
                   }
                 }
               ]
@@ -210,7 +234,8 @@
             {
               "id": "hope",
               "label": {
-                "en": "Hope"
+                "en": "Hope",
+                "de": "Hoffnung"
               },
               "details": [
                 {
@@ -218,7 +243,8 @@
                   "type": "text",
                   "style": "paragraph",
                   "text": {
-                    "en": "To inspire others in the face of adversity."
+                    "en": "To inspire others in the face of adversity.",
+                    "de": "Andere angesichts von Widrigkeiten zu ermutigen."
                   }
                 }
               ]
@@ -226,7 +252,8 @@
             {
               "id": "mercy",
               "label": {
-                "en": "Mercy"
+                "en": "Mercy",
+                "de": "Barmherzigkeit"
               },
               "details": [
                 {
@@ -234,7 +261,8 @@
                   "type": "text",
                   "style": "paragraph",
                   "text": {
-                    "en": "To bring relief or comfort, to give second chances."
+                    "en": "To bring relief or comfort, to give second chances.",
+                    "de": "Linderung oder Trost zu bringen, zweite Chancen zu geben."
                   }
                 }
               ]
@@ -242,7 +270,8 @@
             {
               "id": "praise",
               "label": {
-                "en": "Praise"
+                "en": "Praise",
+                "de": "Lobpreis"
               },
               "details": [
                 {
@@ -250,7 +279,8 @@
                   "type": "text",
                   "style": "paragraph",
                   "text": {
-                    "en": "To spread the glory and worship of Helior."
+                    "en": "To spread the glory and worship of Helior.",
+                    "de": "Den Ruhm und die Verehrung Heliors zu verbreiten."
                   }
                 }
               ]
@@ -258,7 +288,8 @@
             {
               "id": "righteousness",
               "label": {
-                "en": "Righteousness"
+                "en": "Righteousness",
+                "de": "Rechtschaffenheit"
               },
               "details": [
                 {
@@ -266,7 +297,8 @@
                   "type": "text",
                   "style": "paragraph",
                   "text": {
-                    "en": "To refuse to suffer an injustice or a lesser evil."
+                    "en": "To refuse to suffer an injustice or a lesser evil.",
+                    "de": "Kein Unrecht und kein kleineres Übel zu dulden."
                   }
                 }
               ]
@@ -274,7 +306,8 @@
             {
               "id": "write-in",
               "label": {
-                "en": "___"
+                "en": "___",
+                "de": "___"
               },
               "blank": true
             }
@@ -285,7 +318,8 @@
           "type": "text",
           "style": "heading",
           "text": {
-            "en": "Appearance"
+            "en": "Appearance",
+            "de": "Aussehen"
           }
         },
         {
@@ -293,33 +327,38 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "Choose 1 on each line, or make something up:"
+            "en": "Choose 1 on each line, or make something up:",
+            "de": "Wähle 1 pro Zeile oder denk dir etwas aus:"
           }
         },
         {
           "id": "appearance-1",
           "type": "choice",
           "label": {
-            "en": "Appearance"
+            "en": "Appearance",
+            "de": "Aussehen"
           },
           "pick": 1,
           "options": [
             {
               "id": "a-youthful-glow",
               "label": {
-                "en": "a youthful glow"
+                "en": "a youthful glow",
+                "de": "jugendliches Strahlen"
               }
             },
             {
               "id": "well-weathered",
               "label": {
-                "en": "well-weathered"
+                "en": "well-weathered",
+                "de": "wettergegerbt"
               }
             },
             {
               "id": "old-and-merry",
               "label": {
-                "en": "old & merry"
+                "en": "old & merry",
+                "de": "alt & fröhlich"
               }
             }
           ]
@@ -328,26 +367,30 @@
           "id": "appearance-2",
           "type": "choice",
           "label": {
-            "en": "Appearance"
+            "en": "Appearance",
+            "de": "Aussehen"
           },
           "pick": 1,
           "options": [
             {
               "id": "a-lilting-voice",
               "label": {
-                "en": "a lilting voice"
+                "en": "a lilting voice",
+                "de": "singende Stimme"
               }
             },
             {
               "id": "a-melodious-voice",
               "label": {
-                "en": "a melodious voice"
+                "en": "a melodious voice",
+                "de": "wohlklingende Stimme"
               }
             },
             {
               "id": "a-soft-voice",
               "label": {
-                "en": "a soft voice"
+                "en": "a soft voice",
+                "de": "sanfte Stimme"
               }
             }
           ]
@@ -356,38 +399,44 @@
           "id": "appearance-3",
           "type": "choice",
           "label": {
-            "en": "Appearance"
+            "en": "Appearance",
+            "de": "Aussehen"
           },
           "pick": 1,
           "options": [
             {
               "id": "beatific",
               "label": {
-                "en": "beatific"
+                "en": "beatific",
+                "de": "selig"
               }
             },
             {
               "id": "ethereal",
               "label": {
-                "en": "ethereal"
+                "en": "ethereal",
+                "de": "ätherisch"
               }
             },
             {
               "id": "intense",
               "label": {
-                "en": "intense"
+                "en": "intense",
+                "de": "eindringlich"
               }
             },
             {
               "id": "jovial",
               "label": {
-                "en": "jovial"
+                "en": "jovial",
+                "de": "jovial"
               }
             },
             {
               "id": "serene",
               "label": {
-                "en": "serene"
+                "en": "serene",
+                "de": "gelassen"
               }
             }
           ]
@@ -396,26 +445,30 @@
           "id": "appearance-4",
           "type": "choice",
           "label": {
-            "en": "Appearance"
+            "en": "Appearance",
+            "de": "Aussehen"
           },
           "pick": 1,
           "options": [
             {
               "id": "fine-robes",
               "label": {
-                "en": "fine robes"
+                "en": "fine robes",
+                "de": "feine Roben"
               }
             },
             {
               "id": "threadbare-cloak",
               "label": {
-                "en": "threadbare cloak"
+                "en": "threadbare cloak",
+                "de": "fadenscheiniger Umhang"
               }
             },
             {
               "id": "working-clothes",
               "label": {
-                "en": "working clothes"
+                "en": "working clothes",
+                "de": "Arbeitskleidung"
               }
             }
           ]
@@ -425,7 +478,8 @@
           "type": "text",
           "style": "heading",
           "text": {
-            "en": "Place of origin and name"
+            "en": "Place of origin and name",
+            "de": "Herkunft und Name"
           }
         },
         {
@@ -433,21 +487,24 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "Stonetop is your home, or close enough, but where are you (or your family) from originally? Pick 1 and a name to match (or make up something similar)."
+            "en": "Stonetop is your home, or close enough, but where are you (or your family) from originally? Pick 1 and a name to match (or make up something similar).",
+            "de": "Stonetop ist deine Heimat, oder fast, aber woher stammst du (oder deine Familie) ursprünglich? Wähle 1 und einen passenden Namen (oder erfinde etwas Ähnliches)."
           }
         },
         {
           "id": "origin",
           "type": "choice",
           "label": {
-            "en": "Place of origin and name"
+            "en": "Place of origin and name",
+            "de": "Herkunft und Name"
           },
           "pick": 1,
           "options": [
             {
               "id": "stonetop",
               "label": {
-                "en": "Stonetop"
+                "en": "Stonetop",
+                "de": "Stonetop"
               },
               "details": [
                 {
@@ -455,7 +512,8 @@
                   "type": "text",
                   "style": "paragraph",
                   "text": {
-                    "en": "Dai, Eirian, Eurig, Haf, Haul, Hefin, Hulwen, or Tesni"
+                    "en": "Dai, Eirian, Eurig, Haf, Haul, Hefin, Hulwen, or Tesni",
+                    "de": "Dai, Eirian, Eurig, Haf, Haul, Hefin, Hulwen oder Tesni"
                   }
                 }
               ]
@@ -463,7 +521,8 @@
             {
               "id": "barrier-pass",
               "label": {
-                "en": "Barrier Pass"
+                "en": "Barrier Pass",
+                "de": "Der Riegelpass"
               },
               "details": [
                 {
@@ -471,7 +530,8 @@
                   "type": "text",
                   "style": "paragraph",
                   "text": {
-                    "en": "Alaqa, Bat, Dinget, Ghoa, Oyuun, Sidurgu, Temur, or Toragana"
+                    "en": "Alaqa, Bat, Dinget, Ghoa, Oyuun, Sidurgu, Temur, or Toragana",
+                    "de": "Alaqa, Bat, Dinget, Ghoa, Oyuun, Sidurgu, Temur oder Toragana"
                   }
                 }
               ]
@@ -479,7 +539,8 @@
             {
               "id": "gordins-delve",
               "label": {
-                "en": "Gordin's Delve"
+                "en": "Gordin's Delve",
+                "de": "Gordins Grube"
               },
               "details": [
                 {
@@ -487,7 +548,8 @@
                   "type": "text",
                   "style": "paragraph",
                   "text": {
-                    "en": "Pick a name from any list"
+                    "en": "Pick a name from any list",
+                    "de": "Wähle einen Namen aus einer beliebigen Liste"
                   }
                 }
               ]
@@ -495,7 +557,8 @@
             {
               "id": "marshedge",
               "label": {
-                "en": "Marshedge"
+                "en": "Marshedge",
+                "de": "Marschrand"
               },
               "details": [
                 {
@@ -503,7 +566,8 @@
                   "type": "text",
                   "style": "paragraph",
                   "text": {
-                    "en": "Adfin, Callach, Conlad, Eadna, Fionntan, Niamh, Orlaith, or Sorsha"
+                    "en": "Adfin, Callach, Conlad, Eadna, Fionntan, Niamh, Orlaith, or Sorsha",
+                    "de": "Adfin, Callach, Conlad, Eadna, Fionntan, Niamh, Orlaith oder Sorsha"
                   }
                 }
               ]
@@ -511,7 +575,8 @@
             {
               "id": "lygos-or-some-other-point-south",
               "label": {
-                "en": "Lygos or some other point south"
+                "en": "Lygos or some other point south",
+                "de": "Lygos oder ein anderer Ort im Süden"
               },
               "details": [
                 {
@@ -519,7 +584,8 @@
                   "type": "text",
                   "style": "paragraph",
                   "text": {
-                    "en": "Arash, Azar, Hafiz, Murat, Roshan, Shideh, Zara, or Zohara"
+                    "en": "Arash, Azar, Hafiz, Murat, Roshan, Shideh, Zara, or Zohara",
+                    "de": "Arash, Azar, Hafiz, Murat, Roshan, Shideh, Zara oder Zohara"
                   }
                 }
               ]
@@ -530,14 +596,16 @@
           "id": "name",
           "type": "fill-in",
           "label": {
-            "en": "I am called..."
+            "en": "I am called...",
+            "de": "Man nennt mich …"
           }
         },
         {
           "id": "pronouns",
           "type": "choice",
           "label": {
-            "en": "Pronouns"
+            "en": "Pronouns",
+            "de": "Pronomen"
           },
           "pick": 1,
           "appExtra": true,
@@ -545,25 +613,29 @@
             {
               "id": "he",
               "label": {
-                "en": "he"
+                "en": "he",
+                "de": "er"
               }
             },
             {
               "id": "she",
               "label": {
-                "en": "she"
+                "en": "she",
+                "de": "sie"
               }
             },
             {
               "id": "they",
               "label": {
-                "en": "they"
+                "en": "they",
+                "de": "they"
               }
             },
             {
               "id": "write-in",
               "label": {
-                "en": "___"
+                "en": "___",
+                "de": "___"
               },
               "blank": true
             }
@@ -574,7 +646,8 @@
           "type": "text",
           "style": "heading",
           "text": {
-            "en": "Stats"
+            "en": "Stats",
+            "de": "Werte"
           }
         },
         {
@@ -582,7 +655,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "Assign these scores: +2, +1, +1, +0, +0, -1. When a debility is marked, you roll with disadvantage."
+            "en": "Assign these scores: +2, +1, +1, +0, +0, -1. When a debility is marked, you roll with disadvantage.",
+            "de": "Verteile diese Werte: +2, +1, +1, +0, +0, -1. Ist eine Schwächung angekreuzt, würfelst du mit Nachteil."
           }
         },
         {
@@ -602,7 +676,8 @@
             {
               "id": "weakened",
               "label": {
-                "en": "weakened"
+                "en": "weakened",
+                "de": "weakened"
               },
               "stats": [
                 "STR",
@@ -612,7 +687,8 @@
             {
               "id": "dazed",
               "label": {
-                "en": "dazed"
+                "en": "dazed",
+                "de": "dazed"
               },
               "stats": [
                 "INT",
@@ -622,7 +698,8 @@
             {
               "id": "miserable",
               "label": {
-                "en": "miserable"
+                "en": "miserable",
+                "de": "miserable"
               },
               "stats": [
                 "CON",
@@ -635,7 +712,8 @@
           "id": "hp",
           "type": "track",
           "label": {
-            "en": "HP"
+            "en": "HP",
+            "de": "HP"
           },
           "style": "number",
           "maximum": 18
@@ -644,7 +722,8 @@
           "id": "armor",
           "type": "track",
           "label": {
-            "en": "Armor"
+            "en": "Armor",
+            "de": "Armor"
           },
           "style": "number"
         },
@@ -652,7 +731,8 @@
           "id": "xp",
           "type": "track",
           "label": {
-            "en": "XP"
+            "en": "XP",
+            "de": "XP"
           },
           "style": "number"
         },
@@ -660,7 +740,8 @@
           "id": "level",
           "type": "track",
           "label": {
-            "en": "Level"
+            "en": "Level",
+            "de": "Level"
           },
           "style": "number"
         },
@@ -669,21 +750,24 @@
           "type": "text",
           "style": "heading",
           "text": {
-            "en": "Special possessions (Pick 2)"
+            "en": "Special possessions (Pick 2)",
+            "de": "Besondere Besitztümer (Wähle 2)"
           }
         },
         {
           "id": "special-possessions",
           "type": "choice",
           "label": {
-            "en": "Special possessions"
+            "en": "Special possessions",
+            "de": "Besondere Besitztümer"
           },
           "pick": 2,
           "options": [
             {
               "id": "apiary",
               "label": {
-                "en": "Apiary"
+                "en": "Apiary",
+                "de": "Bienenstand"
               },
               "details": [
                 {
@@ -691,7 +775,8 @@
                   "type": "text",
                   "style": "paragraph",
                   "text": {
-                    "en": "beeswax, candles (<i>close</i>, <i>area</i>, lasts ~1 hr), honey, ◇ bee smokers, ◇ hats & veils, etc."
+                    "en": "beeswax, candles (<i>close</i>, <i>area</i>, lasts ~1 hr), honey, ◇ bee smokers, ◇ hats & veils, etc.",
+                    "de": "Bienenwachs, Kerzen (<i>nah</i>, <i>Fläche</i>, brennt ~1 Std.), Honig, ◇ Bienenräucherer, ◇ Hüte & Schleier usw."
                   }
                 }
               ]
@@ -715,7 +800,8 @@
             {
               "id": "chandlery",
               "label": {
-                "en": "Chandlery"
+                "en": "Chandlery",
+                "de": "Kerzenzieherei"
               },
               "details": [
                 {
@@ -723,7 +809,8 @@
                   "type": "text",
                   "style": "paragraph",
                   "text": {
-                    "en": "beeswax, candles (<i>close</i>, <i>area</i>, lasts ~1 hr), wicks, scented herbs, soap, lye, ash, etc."
+                    "en": "beeswax, candles (<i>close</i>, <i>area</i>, lasts ~1 hr), wicks, scented herbs, soap, lye, ash, etc.",
+                    "de": "Bienenwachs, Kerzen (<i>nah</i>, <i>Fläche</i>, brennt ~1 Std.), Dochte, Duftkräuter, Seife, Lauge, Asche usw."
                   }
                 }
               ]
@@ -731,7 +818,8 @@
             {
               "id": "distillery",
               "label": {
-                "en": "Distillery"
+                "en": "Distillery",
+                "de": "Destille"
               },
               "details": [
                 {
@@ -739,7 +827,8 @@
                   "type": "text",
                   "style": "paragraph",
                   "text": {
-                    "en": "skins of fine whisky (◇◇ uses, grants advantage to Persuade), copper tubes, malt, ◇◇ firkins, stills, barrels, etc."
+                    "en": "skins of fine whisky (◇◇ uses, grants advantage to Persuade), copper tubes, malt, ◇◇ firkins, stills, barrels, etc.",
+                    "de": "Schläuche mit feinem Whisky (◇◇ Anwendungen, gewährt Vorteil beim Überzeugen), Kupferrohre, Malz, ◇◇ Fässchen, Brennkolben, Fässer usw."
                   }
                 }
               ]
@@ -747,7 +836,8 @@
             {
               "id": "glassworks",
               "label": {
-                "en": "Glassworks"
+                "en": "Glassworks",
+                "de": "Glashütte"
               },
               "details": [
                 {
@@ -755,7 +845,8 @@
                   "type": "text",
                   "style": "paragraph",
                   "text": {
-                    "en": "vials, charms, lenses, sand, marbles, bellows, crucible, ◇ lanterns (◇◇◇◇◇ hours, <i>close</i>, <i>area</i>), etc."
+                    "en": "vials, charms, lenses, sand, marbles, bellows, crucible, ◇ lanterns (◇◇◇◇◇ hours, <i>close</i>, <i>area</i>), etc.",
+                    "de": "Fläschchen, Amulette, Linsen, Sand, Murmeln, Blasebalg, Schmelztiegel, ◇ Laternen (◇◇◇◇◇ Stunden, <i>nah</i>, <i>Fläche</i>) usw."
                   }
                 }
               ]
@@ -779,7 +870,8 @@
             {
               "id": "luthiers-tools",
               "label": {
-                "en": "Luthier's tools"
+                "en": "Luthier's tools",
+                "de": "Lautenbauerwerkzeug"
               },
               "details": [
                 {
@@ -787,7 +879,8 @@
                   "type": "text",
                   "style": "paragraph",
                   "text": {
-                    "en": "chisels, files, catgut, various woods, stains, ◇ a lute, ◇ a fiddle, etc."
+                    "en": "chisels, files, catgut, various woods, stains, ◇ a lute, ◇ a fiddle, etc.",
+                    "de": "Meißel, Feilen, Darmsaiten, verschiedene Hölzer, Beizen, ◇ eine Laute, ◇ eine Fiedel usw."
                   }
                 },
                 {
@@ -795,7 +888,8 @@
                   "type": "text",
                   "style": "paragraph",
                   "text": {
-                    "en": "(discuss with GM)"
+                    "en": "(discuss with GM)",
+                    "de": "(mit der SL absprechen)"
                   }
                 }
               ]
@@ -808,7 +902,8 @@
           "type": "text",
           "style": "heading",
           "text": {
-            "en": "Moves"
+            "en": "Moves",
+            "de": "Spielzüge"
           }
         },
         {
@@ -816,7 +911,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "You start with Consecrated Flame and Invoke the Sun God, plus 1 more of your choice."
+            "en": "You start with Consecrated Flame and Invoke the Sun God, plus 1 more of your choice.",
+            "de": "Du beginnst mit Geweihte Flamme und Den Sonnengott anrufen sowie 1 weiteren deiner Wahl."
           }
         },
         {
@@ -832,7 +928,8 @@
           "id": "moves",
           "type": "entry-list",
           "label": {
-            "en": "Moves"
+            "en": "Moves",
+            "de": "Spielzüge"
           },
           "entryIds": [
             "move/the-lightbearer/a-candle-against-the-dark",
@@ -866,7 +963,8 @@
           "type": "text",
           "style": "heading",
           "text": {
-            "en": "Praise the day"
+            "en": "Praise the day",
+            "de": "Preiset den Tag"
           }
         },
         {
@@ -874,45 +972,52 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "You are the appointed servant of Helior the Daybringer, god of the sun and light, beacon of hope and mercy."
+            "en": "You are the appointed servant of Helior the Daybringer, god of the sun and light, beacon of hope and mercy.",
+            "de": "Du bist der erwählte Diener Heliors, des Tagbringers, Gott der Sonne und des Lichts, Leuchtfeuer der Hoffnung und Barmherzigkeit."
           }
         },
         {
           "id": "praise-the-day-1",
           "type": "choice",
           "label": {
-            "en": "The worship of Helior is…"
+            "en": "The worship of Helior is…",
+            "de": "Die Verehrung Heliors ist …"
           },
           "pick": 1,
           "options": [
             {
               "id": "ancient-widespread-and-well-known",
               "label": {
-                "en": "… ancient, widespread, and well-known"
+                "en": "… ancient, widespread, and well-known",
+                "de": "… uralt, weit verbreitet und wohlbekannt"
               }
             },
             {
               "id": "most-common-in-lygos-and-the-south",
               "label": {
-                "en": "… most common in Lygos and the south"
+                "en": "… most common in Lygos and the south",
+                "de": "… am häufigsten in Lygos und im Süden"
               }
             },
             {
               "id": "a-new-thing-still-unheard-of-by-many",
               "label": {
-                "en": "… a new thing, still unheard of by many"
+                "en": "… a new thing, still unheard of by many",
+                "de": "… etwas Neues, vielen noch unbekannt"
               }
             },
             {
               "id": "an-old-thing-forgotten-by-most",
               "label": {
-                "en": "… an old thing, forgotten by most"
+                "en": "… an old thing, forgotten by most",
+                "de": "… etwas Altes, von den meisten vergessen"
               }
             },
             {
               "id": "widely-persecuted",
               "label": {
-                "en": "… widely persecuted"
+                "en": "… widely persecuted",
+                "de": "… weithin verfolgt"
               }
             }
           ]
@@ -921,56 +1026,65 @@
           "id": "praise-the-day-2",
           "type": "choice",
           "label": {
-            "en": "He is worshipped through…"
+            "en": "He is worshipped through…",
+            "de": "Er wird verehrt durch …"
           },
           "pick": 2,
           "options": [
             {
               "id": "solemn-hymns",
               "label": {
-                "en": "… solemn hymns"
+                "en": "… solemn hymns",
+                "de": "… feierliche Hymnen"
               }
             },
             {
               "id": "serene-meditation",
               "label": {
-                "en": "… serene meditation"
+                "en": "… serene meditation",
+                "de": "… stille Meditation"
               }
             },
             {
               "id": "joyful-song",
               "label": {
-                "en": "… joyful song"
+                "en": "… joyful song",
+                "de": "… fröhlichen Gesang"
               }
             },
             {
               "id": "ascetic-denial",
               "label": {
-                "en": "… ascetic denial"
+                "en": "… ascetic denial",
+                "de": "… asketischen Verzicht"
               }
             },
             {
               "id": "fervent-dancing",
               "label": {
-                "en": "… fervent dancing"
+                "en": "… fervent dancing",
+                "de": "… inbrünstigen Tanz"
               }
             },
             {
               "id": "formal-ceremonies",
               "label": {
-                "en": "… formal ceremonies"
+                "en": "… formal ceremonies",
+                "de": "… förmliche Zeremonien"
               }
             },
             {
               "id": "drugs-and-intoxicants",
               "label": {
-                "en": "… drugs & intoxicants"
+                "en": "… drugs & intoxicants",
+                "de": "… Drogen & Rauschmittel"
               }
             },
             {
               "id": "pain-and-sacrifice",
               "label": {
-                "en": "… pain & sacrifice"
+                "en": "… pain & sacrifice",
+                "de": "… Schmerz & Opfer"
               }
             }
           ],
@@ -980,32 +1094,37 @@
           "id": "praise-the-day-3",
           "type": "choice",
           "label": {
-            "en": "In Stonetop's Pavilion of the Gods, Helior's shrine has…"
+            "en": "In Stonetop's Pavilion of the Gods, Helior's shrine has…",
+            "de": "Im Pavillon der Götter in Stonetop hat Heliors Schrein …"
           },
           "pick": 1,
           "options": [
             {
               "id": "the-place-of-highest-honor-even-if-tor-is-more-popular",
               "label": {
-                "en": "… the place of highest honor, even if Tor is more popular"
+                "en": "… the place of highest honor, even if Tor is more popular",
+                "de": "… den höchsten Ehrenplatz, auch wenn Tor beliebter ist"
               }
             },
             {
               "id": "been-well-tended-and-given-due-respect",
               "label": {
-                "en": "… been well-tended and given due respect"
+                "en": "… been well-tended and given due respect",
+                "de": "… gute Pflege und gebührenden Respekt erfahren"
               }
             },
             {
               "id": "recently-been-restored-established-perhaps-by-you",
               "label": {
-                "en": "… recently been restored/established, perhaps by you"
+                "en": "… recently been restored/established, perhaps by you",
+                "de": "… kürzlich eine Wiederherstellung/Gründung erlebt, vielleicht durch dich"
               }
             },
             {
               "id": "seen-better-days-for-certain",
               "label": {
-                "en": "… seen better days, for certain"
+                "en": "… seen better days, for certain",
+                "de": "… gewiss schon bessere Tage gesehen"
               }
             }
           ]
@@ -1014,80 +1133,93 @@
           "id": "praise-the-day-4",
           "type": "choice",
           "label": {
-            "en": "Your predecessor, the previous Lightbearer…"
+            "en": "Your predecessor, the previous Lightbearer…",
+            "de": "Dein Vorgänger, der vorige Lichtträger …"
           },
           "pick": 3,
           "options": [
             {
               "id": "lived-long-ago-a-figure-of-legend",
               "label": {
-                "en": "… lived long ago, a figure of legend"
+                "en": "… lived long ago, a figure of legend",
+                "de": "… lebte vor langer Zeit, eine Gestalt der Legende"
               }
             },
             {
               "id": "was-martyred-for-their-faith",
               "label": {
-                "en": "… was martyred for their faith"
+                "en": "… was martyred for their faith",
+                "de": "… starb als Märtyrer für seinen Glauben"
               }
             },
             {
               "id": "died-facing-a-mighty-sorcerer-or-demon",
               "label": {
-                "en": "… died facing a mighty sorcerer or demon"
+                "en": "… died facing a mighty sorcerer or demon",
+                "de": "… starb im Kampf gegen einen mächtigen Zauberer oder Dämon"
               }
             },
             {
               "id": "wrote-many-works-of-sublime-beauty",
               "label": {
-                "en": "… wrote many works of sublime beauty"
+                "en": "… wrote many works of sublime beauty",
+                "de": "… schrieb viele Werke von erhabener Schönheit"
               }
             },
             {
               "id": "faced-one-of-the-things-below",
               "label": {
-                "en": "… faced one of the Things Below"
+                "en": "… faced one of the Things Below",
+                "de": "… stellte sich einem der Dinge in der Tiefe"
               }
             },
             {
               "id": "died-in-their-bed-peacefully",
               "label": {
-                "en": "… died in their bed, peacefully"
+                "en": "… died in their bed, peacefully",
+                "de": "… starb friedlich in seinem Bett"
               }
             },
             {
               "id": "ascended-bodily-into-the-heavens",
               "label": {
-                "en": "… ascended bodily into the heavens"
+                "en": "… ascended bodily into the heavens",
+                "de": "… fuhr leibhaftig in den Himmel auf"
               }
             },
             {
               "id": "was-reincarnated-as-you-you-came-into-your-powers-choose-1",
               "label": {
-                "en": "… was reincarnated—as you You came into your powers… (choose 1)"
+                "en": "… was reincarnated—as you You came into your powers… (choose 1)",
+                "de": "… wurde wiedergeboren — als du Zu deinen Kräften kamst du … (wähle 1)"
               }
             },
             {
               "id": "through-years-of-study-and-devotion",
               "label": {
-                "en": "… through years of study and devotion"
+                "en": "… through years of study and devotion",
+                "de": "… durch Jahre des Studiums und der Hingabe"
               }
             },
             {
               "id": "when-your-predecessor-passed-them-on",
               "label": {
-                "en": "… when your predecessor passed them on"
+                "en": "… when your predecessor passed them on",
+                "de": "… als dein Vorgänger sie an dich weitergab"
               }
             },
             {
               "id": "suddenly-at-a-moment-of-great-need",
               "label": {
-                "en": "… suddenly, at a moment of great need."
+                "en": "… suddenly, at a moment of great need.",
+                "de": "… plötzlich, in einem Augenblick großer Not."
               }
             },
             {
               "id": "after-a-visitation-from-helior-or-one-of-his-servants",
               "label": {
-                "en": "… after a visitation from Helior or one of his servants"
+                "en": "… after a visitation from Helior or one of his servants",
+                "de": "… nach einer Heimsuchung durch Helior oder einen seiner Diener"
               }
             },
             {
@@ -1105,7 +1237,8 @@
           "type": "text",
           "style": "heading",
           "text": {
-            "en": "Introductions"
+            "en": "Introductions",
+            "de": "Vorstellungsrunde"
           }
         },
         {
@@ -1113,7 +1246,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "Wait here for everyone else. When everyone's ready, take turns introducing your characters. When <b><i>someone reveals something and you want to know more</i></b>, ask them about it. When <b><i>someone asks you a question</i></b>, answer it truthfully."
+            "en": "Wait here for everyone else. When everyone's ready, take turns introducing your characters. When <b><i>someone reveals something and you want to know more</i></b>, ask them about it. When <b><i>someone asks you a question</i></b>, answer it truthfully.",
+            "de": "Warte hier auf alle anderen. Wenn alle bereit sind, stellt eure Charaktere reihum vor. Wenn <b><i>jemand etwas offenbart und du mehr wissen willst</i></b>, frag danach. Wenn <b><i>dir jemand eine Frage stellt</i></b>, antworte wahrheitsgemäß."
           }
         },
         {
@@ -1122,7 +1256,8 @@
           "style": "step",
           "number": 1,
           "text": {
-            "en": "On your first turn, <b>introduce yourself</b> by name, pronouns, background, origin, and appearance."
+            "en": "On your first turn, <b>introduce yourself</b> by name, pronouns, background, origin, and appearance.",
+            "de": "Bei deinem ersten Zug <b>stell dich vor</b>: Name, Pronomen, Hintergrund, Herkunft und Aussehen."
           }
         },
         {
@@ -1131,7 +1266,8 @@
           "style": "step",
           "number": 2,
           "text": {
-            "en": "On your second turn, <b>describe your special possessions</b> and how you contribute to the village (beyond working the fields)."
+            "en": "On your second turn, <b>describe your special possessions</b> and how you contribute to the village (beyond working the fields).",
+            "de": "Bei deinem zweiten Zug <b>beschreibe deine besonderen Besitztümer</b> und wie du zum Dorf beiträgst (über die Feldarbeit hinaus)."
           }
         },
         {
@@ -1140,7 +1276,8 @@
           "style": "step",
           "number": 3,
           "text": {
-            "en": "On your third turn, <b>praise the day! Tell us of Helior</b>, his worship and his shrine. Tell us, too, of the prior Lightbearer and how you gained your powers."
+            "en": "On your third turn, <b>praise the day! Tell us of Helior</b>, his worship and his shrine. Tell us, too, of the prior Lightbearer and how you gained your powers.",
+            "de": "In deinem dritten Zug: <b>Preiset den Tag! Erzähl uns von Helior</b>, seiner Verehrung und seinem Schrein. Erzähl uns auch vom vorigen Lichtträger und wie du zu deinen Kräften kamst."
           }
         },
         {
@@ -1149,7 +1286,8 @@
           "style": "step",
           "number": 4,
           "text": {
-            "en": "On your next turn, <b>answer one of the following</b>, naming one or more NPCs who live in Stonetop."
+            "en": "On your next turn, <b>answer one of the following</b>, naming one or more NPCs who live in Stonetop.",
+            "de": "Bei deinem nächsten Zug <b>beantworte eine der folgenden Fragen</b> und nenne einen oder mehrere NSC, die in Stonetop leben."
           }
         },
         {
@@ -1157,7 +1295,8 @@
           "type": "text",
           "style": "question",
           "text": {
-            "en": "Who is your closest kin?"
+            "en": "Who is your closest kin?",
+            "de": "Wer ist dein engster Verwandter?"
           }
         },
         {
@@ -1165,7 +1304,8 @@
           "type": "text",
           "style": "question",
           "text": {
-            "en": "Who fans the flames of your heart?"
+            "en": "Who fans the flames of your heart?",
+            "de": "Wer entfacht die Flammen deines Herzens?"
           }
         },
         {
@@ -1173,7 +1313,8 @@
           "type": "text",
           "style": "question",
           "text": {
-            "en": "Whose kindness and generosity warm your soul?"
+            "en": "Whose kindness and generosity warm your soul?",
+            "de": "Wessen Güte und Großzügigkeit wärmen deine Seele?"
           }
         },
         {
@@ -1181,7 +1322,8 @@
           "type": "text",
           "style": "question",
           "text": {
-            "en": "Who needs Helior's light, badly?"
+            "en": "Who needs Helior's light, badly?",
+            "de": "Wer braucht Heliors Licht dringend?"
           }
         },
         {
@@ -1190,7 +1332,8 @@
           "style": "step",
           "number": 5,
           "text": {
-            "en": "Go around again. Answer another question from 4, or pass. When everyone has passed, go on."
+            "en": "Go around again. Answer another question from 4, or pass. When everyone has passed, go on.",
+            "de": "Noch eine Runde. Beantworte eine weitere Frage aus 4 oder passe. Wenn alle gepasst haben, geht weiter."
           }
         },
         {
@@ -1199,7 +1342,8 @@
           "style": "step",
           "number": 6,
           "text": {
-            "en": "On your next turn, <b>ask your fellow PCs one of these</b>. When others ask you, answer as you like."
+            "en": "On your next turn, <b>ask your fellow PCs one of these</b>. When others ask you, answer as you like.",
+            "de": "Bei deinem nächsten Zug <b>stell deinen Mit-SC eine dieser Fragen</b>. Wenn andere dich fragen, antworte, wie du magst."
           }
         },
         {
@@ -1207,7 +1351,8 @@
           "type": "text",
           "style": "question",
           "text": {
-            "en": "Which one of you is an old and dear friend?"
+            "en": "Which one of you is an old and dear friend?",
+            "de": "Wer von euch ist ein alter, lieber Freund?"
           }
         },
         {
@@ -1215,7 +1360,8 @@
           "type": "text",
           "style": "question",
           "text": {
-            "en": "Which one of you shares my faith?"
+            "en": "Which one of you shares my faith?",
+            "de": "Wer von euch teilt meinen Glauben?"
           }
         },
         {
@@ -1223,7 +1369,8 @@
           "type": "text",
           "style": "question",
           "text": {
-            "en": "Which one of you scoffs at mercy and hope?"
+            "en": "Which one of you scoffs at mercy and hope?",
+            "de": "Wer von euch spottet über Barmherzigkeit und Hoffnung?"
           }
         },
         {
@@ -1231,7 +1378,8 @@
           "type": "text",
           "style": "question",
           "text": {
-            "en": "Which one of you will need my guidance soon?"
+            "en": "Which one of you will need my guidance soon?",
+            "de": "Wer von euch wird bald meine Führung brauchen?"
           }
         },
         {
@@ -1240,7 +1388,8 @@
           "style": "step",
           "number": 7,
           "text": {
-            "en": "Go around again. Ask another question from 6, or pass. When everyone has passed, go on."
+            "en": "Go around again. Ask another question from 6, or pass. When everyone has passed, go on.",
+            "de": "Noch eine Runde. Stell eine weitere Frage aus 6 oder passe. Wenn alle gepasst haben, geht weiter."
           }
         },
         {
@@ -1249,7 +1398,8 @@
           "style": "step",
           "number": 8,
           "text": {
-            "en": "Add your home to the steading playbook. When everyone is done, let spring burst forth!"
+            "en": "Add your home to the steading playbook. When everyone is done, let spring burst forth!",
+            "de": "Trag dein Zuhause ins Siedlungs-Spielbuch ein. Wenn alle fertig sind, lasst den Frühling hereinbrechen!"
           }
         }
       ],
@@ -1289,7 +1439,8 @@
         "page": 122
       },
       "name": {
-        "en": "A Candle Against the Dark"
+        "en": "A Candle Against the Dark",
+        "de": "Eine Kerze gegen die Dunkelheit"
       },
       "tags": [
         "playbook-move",
@@ -1300,14 +1451,16 @@
           "id": "taken",
           "type": "checkbox",
           "label": {
-            "en": "A Candle Against the Dark"
+            "en": "A Candle Against the Dark",
+            "de": "Eine Kerze gegen die Dunkelheit"
           }
         },
         {
           "id": "trigger",
           "type": "trigger",
           "text": {
-            "en": "When you <b><i>wield a holy light but go otherwise unarmed</i></b>"
+            "en": "When you <b><i>wield a holy light but go otherwise unarmed</i></b>",
+            "de": "Wenn du <b><i>ein heiliges Licht führst, sonst aber unbewaffnet bist</i></b>"
           }
         },
         {
@@ -1315,7 +1468,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "When you <b><i>wield a holy light but go otherwise unarmed</i></b>, you have 2 Armor."
+            "en": "When you <b><i>wield a holy light but go otherwise unarmed</i></b>, you have 2 Armor.",
+            "de": "Wenn du <b><i>ein heiliges Licht führst, sonst aber unbewaffnet bist</i></b>, hast du 2 Rüstung."
           }
         }
       ],
@@ -1332,7 +1486,8 @@
         "page": 122
       },
       "name": {
-        "en": "Luminous Shield"
+        "en": "Luminous Shield",
+        "de": "Leuchtender Schild"
       },
       "tags": [
         "playbook-move",
@@ -1343,7 +1498,8 @@
           "id": "taken",
           "type": "checkbox",
           "label": {
-            "en": "Luminous Shield"
+            "en": "Luminous Shield",
+            "de": "Leuchtender Schild"
           },
           "rule": {
             "requires": [
@@ -1356,14 +1512,16 @@
           "type": "text",
           "style": "requirement",
           "text": {
-            "en": "(Requires A Candle Against the Dark)"
+            "en": "(Requires A Candle Against the Dark)",
+            "de": "(Erfordert Eine Kerze gegen die Dunkelheit)"
           }
         },
         {
           "id": "trigger",
           "type": "trigger",
           "text": {
-            "en": "When you <b><i>brandish a holy light to turn aside an attack against body, mind, or soul</i></b>"
+            "en": "When you <b><i>brandish a holy light to turn aside an attack against body, mind, or soul</i></b>",
+            "de": "Wenn du <b><i>ein heiliges Licht schwenkst, um einen Angriff gegen Körper, Geist oder Seele abzuwehren</i></b>"
           }
         },
         {
@@ -1371,7 +1529,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "When you <b><i>brandish a holy light to turn aside an attack against body, mind, or soul</i></b>, roll +CHA: <b>on a 10+</b>, the attack is deflected and, if the attacker is in range of your light, they are briefly blinded;"
+            "en": "When you <b><i>brandish a holy light to turn aside an attack against body, mind, or soul</i></b>, roll +CHA: <b>on a 10+</b>, the attack is deflected and, if the attacker is in range of your light, they are briefly blinded;",
+            "de": "Wenn du <b><i>ein heiliges Licht schwenkst, um einen Angriff gegen Körper, Geist oder Seele abzuwehren</i></b>, würfle +CHA: <b>bei 10+</b> wird der Angriff abgelenkt, und ist der Angreifer in Reichweite deines Lichts, wird er kurz geblendet;"
           }
         },
         {
@@ -1379,7 +1538,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "<b>on a 7-9</b>, the attack is deflected but your holy light flickers and dims, threatening to go out;"
+            "en": "<b>on a 7-9</b>, the attack is deflected but your holy light flickers and dims, threatening to go out;",
+            "de": "<b>bei 7–9</b> wird der Angriff abgelenkt, doch dein heiliges Licht flackert und wird schwächer und droht zu erlöschen;"
           }
         },
         {
@@ -1387,7 +1547,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "<b>on a 6-</b>, your light snuffs out and the attack is unimpeded."
+            "en": "<b>on a 6-</b>, your light snuffs out and the attack is unimpeded.",
+            "de": "<b>bei 6-</b> erlischt dein Licht, und der Angriff trifft ungehindert."
           }
         },
         {
@@ -1401,13 +1562,16 @@
           "id": "results",
           "type": "results",
           "strongHit": {
-            "en": "The attack is deflected and, if the attacker is in range of your light, they are briefly blinded"
+            "en": "The attack is deflected and, if the attacker is in range of your light, they are briefly blinded",
+            "de": "Wird der Angriff abgelenkt, und ist der Angreifer in Reichweite deines Lichts, wird er kurz geblendet"
           },
           "weakHit": {
-            "en": "The attack is deflected but your holy light flickers and dims, threatening to go out"
+            "en": "The attack is deflected but your holy light flickers and dims, threatening to go out",
+            "de": "Wird der Angriff abgelenkt, doch dein heiliges Licht flackert und wird schwächer und droht zu erlöschen"
           },
           "miss": {
-            "en": "Your light snuffs out and the attack is unimpeded."
+            "en": "Your light snuffs out and the attack is unimpeded.",
+            "de": "Erlischt dein Licht, und der Angriff trifft ungehindert."
           }
         }
       ],
@@ -1425,7 +1589,8 @@
         "page": 122
       },
       "name": {
-        "en": "All Is Illuminated"
+        "en": "All Is Illuminated",
+        "de": "Alles Ist Erleuchtet"
       },
       "tags": [
         "playbook-move",
@@ -1436,14 +1601,16 @@
           "id": "taken",
           "type": "checkbox",
           "label": {
-            "en": "All Is Illuminated"
+            "en": "All Is Illuminated",
+            "de": "Alles Ist Erleuchtet"
           }
         },
         {
           "id": "trigger",
           "type": "trigger",
           "text": {
-            "en": "When you <b><i>look closely on another and see their soul laid bare</i></b>"
+            "en": "When you <b><i>look closely on another and see their soul laid bare</i></b>",
+            "de": "Wenn du <b><i>einen anderen genau ansiehst und seine Seele entblößt siehst</i></b>"
           }
         },
         {
@@ -1451,7 +1618,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "When you <b><i>look closely on another and see their soul laid bare</i></b>, roll +WIS: <b>on a 10+</b>, ask their player 1 question from the list below, plus \"And what would make them feel loved, beautiful, or worthy?\"; <b>on a 7-9</b>, ask them 1 question from the list. In any case, they must answer truthfully."
+            "en": "When you <b><i>look closely on another and see their soul laid bare</i></b>, roll +WIS: <b>on a 10+</b>, ask their player 1 question from the list below, plus \"And what would make them feel loved, beautiful, or worthy?\"; <b>on a 7-9</b>, ask them 1 question from the list. In any case, they must answer truthfully.",
+            "de": "Wenn du <b><i>einen anderen genau ansiehst und seine Seele entblößt siehst</i></b>, würfle +WIS: <b>bei 10+</b> stelle seiner Spielerin 1 Frage aus der Liste unten sowie „Und wodurch würde er sich geliebt, schön oder wertvoll fühlen?“; <b>bei 7–9</b> stelle 1 Frage aus der Liste. In jedem Fall muss wahrheitsgemäß geantwortet werden."
           }
         },
         {
@@ -1459,7 +1627,8 @@
           "type": "text",
           "style": "question",
           "text": {
-            "en": "Of what are they most ashamed?"
+            "en": "Of what are they most ashamed?",
+            "de": "Wofür schämt er sich am meisten?"
           }
         },
         {
@@ -1467,7 +1636,8 @@
           "type": "text",
           "style": "question",
           "text": {
-            "en": "What do they most desire or covet?"
+            "en": "What do they most desire or covet?",
+            "de": "Was begehrt oder neidet er am meisten?"
           }
         },
         {
@@ -1475,7 +1645,8 @@
           "type": "text",
           "style": "question",
           "text": {
-            "en": "What hope have they abandoned?"
+            "en": "What hope have they abandoned?",
+            "de": "Welche Hoffnung hat er aufgegeben?"
           }
         },
         {
@@ -1483,7 +1654,8 @@
           "type": "text",
           "style": "question",
           "text": {
-            "en": "Who or what is most precious to them?"
+            "en": "Who or what is most precious to them?",
+            "de": "Wer oder was ist ihm am teuersten?"
           }
         },
         {
@@ -1497,23 +1669,29 @@
           "id": "results",
           "type": "results",
           "strongHit": {
-            "en": "Ask their player 1 question from the list below, plus \"And what would make them feel loved, beautiful, or worthy?\""
+            "en": "Ask their player 1 question from the list below, plus \"And what would make them feel loved, beautiful, or worthy?\"",
+            "de": "Stelle seiner Spielerin 1 Frage aus der Liste unten sowie „Und wodurch würde er sich geliebt, schön oder wertvoll fühlen?“"
           },
           "weakHit": {
-            "en": "Ask them 1 question from the list. In any case, they must answer truthfully."
+            "en": "Ask them 1 question from the list. In any case, they must answer truthfully.",
+            "de": "Stelle 1 Frage aus der Liste. In jedem Fall muss wahrheitsgemäß geantwortet werden."
           },
           "list": [
             {
-              "en": "Of what are they most ashamed?"
+              "en": "Of what are they most ashamed?",
+              "de": "Wofür schämt er sich am meisten?"
             },
             {
-              "en": "What do they most desire or covet?"
+              "en": "What do they most desire or covet?",
+              "de": "Was begehrt oder neidet er am meisten?"
             },
             {
-              "en": "What hope have they abandoned?"
+              "en": "What hope have they abandoned?",
+              "de": "Welche Hoffnung hat er aufgegeben?"
             },
             {
-              "en": "Who or what is most precious to them?"
+              "en": "Who or what is most precious to them?",
+              "de": "Wer oder was ist ihm am teuersten?"
             }
           ]
         }
@@ -1531,7 +1709,8 @@
         "page": 122
       },
       "name": {
-        "en": "And Behold a Pale Horse"
+        "en": "And Behold a Pale Horse",
+        "de": "Und Siehe, ein Fahles Pferd"
       },
       "tags": [
         "playbook-move",
@@ -1542,14 +1721,16 @@
           "id": "taken",
           "type": "checkbox",
           "label": {
-            "en": "And Behold a Pale Horse"
+            "en": "And Behold a Pale Horse",
+            "de": "Und Siehe, ein Fahles Pferd"
           }
         },
         {
           "id": "trigger",
           "type": "trigger",
           "text": {
-            "en": "When you <b><i>spend the night gazing into a flame</i></b>"
+            "en": "When you <b><i>spend the night gazing into a flame</i></b>",
+            "de": "Wenn du <b><i>die Nacht damit verbringst, in eine Flamme zu starren</i></b>"
           }
         },
         {
@@ -1557,7 +1738,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "When you <b><i>spend the night gazing into a flame</i></b>, ask the GM to reveal an impending doom or grim portent that will come to pass unless you intervene, and how you might yet do so."
+            "en": "When you <b><i>spend the night gazing into a flame</i></b>, ask the GM to reveal an impending doom or grim portent that will come to pass unless you intervene, and how you might yet do so.",
+            "de": "Wenn du <b><i>die Nacht damit verbringst, in eine Flamme zu starren</i></b>, bitte den SL, dir ein drohendes Verhängnis oder düsteres Omen zu offenbaren, das eintreten wird, wenn du nicht eingreifst, und wie du es noch tun könntest."
           }
         }
       ],
@@ -1574,7 +1756,8 @@
         "page": 122
       },
       "name": {
-        "en": "Consecrated Flame"
+        "en": "Consecrated Flame",
+        "de": "Geweihte Flamme"
       },
       "tags": [
         "playbook-move",
@@ -1585,7 +1768,8 @@
           "id": "taken",
           "type": "checkbox",
           "label": {
-            "en": "Consecrated Flame"
+            "en": "Consecrated Flame",
+            "de": "Geweihte Flamme"
           },
           "startsChecked": true
         },
@@ -1593,7 +1777,8 @@
           "id": "trigger",
           "type": "trigger",
           "text": {
-            "en": "When you <b><i>whisper words of consecration to a flame</i></b>"
+            "en": "When you <b><i>whisper words of consecration to a flame</i></b>",
+            "de": "Wenn du <b><i>einer Flamme Worte der Weihe zuflüsterst</i></b>"
           }
         },
         {
@@ -1601,7 +1786,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "When you <b><i>whisper words of consecration to a flame</i></b>, the flame casts a holy light. Holy light is uncomfortable for creatures of darkness to look upon, but does no true harm. The holy light lasts until the flame goes out or until you consecrate another flame, whichever comes first."
+            "en": "When you <b><i>whisper words of consecration to a flame</i></b>, the flame casts a holy light. Holy light is uncomfortable for creatures of darkness to look upon, but does no true harm. The holy light lasts until the flame goes out or until you consecrate another flame, whichever comes first.",
+            "de": "Wenn du <b><i>einer Flamme Worte der Weihe zuflüsterst</i></b>, wirft die Flamme ein heiliges Licht. Heiliges Licht ist Kreaturen der Dunkelheit unangenehm anzusehen, richtet aber keinen echten Schaden an. Das heilige Licht hält an, bis die Flamme erlischt oder du eine andere Flamme weihst, je nachdem, was zuerst eintritt."
           }
         }
       ],
@@ -1618,7 +1804,8 @@
         "page": 122
       },
       "name": {
-        "en": "Fire Within"
+        "en": "Fire Within",
+        "de": "Inneres Feuer"
       },
       "tags": [
         "playbook-move",
@@ -1629,14 +1816,16 @@
           "id": "taken",
           "type": "checkbox",
           "label": {
-            "en": "Fire Within"
+            "en": "Fire Within",
+            "de": "Inneres Feuer"
           }
         },
         {
           "id": "trigger",
           "type": "trigger",
           "text": {
-            "en": "When you <b><i>are in darkness</i></b>"
+            "en": "When you <b><i>are in darkness</i></b>",
+            "de": "Wenn du <b><i>in der Dunkelheit bist</i></b>"
           }
         },
         {
@@ -1644,7 +1833,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "When you <b><i>are in darkness</i></b>, you are able to see by the light of your inner fire. When you <b><i>take damage from cold or fire</i></b>, reduce that damage by 2."
+            "en": "When you <b><i>are in darkness</i></b>, you are able to see by the light of your inner fire. When you <b><i>take damage from cold or fire</i></b>, reduce that damage by 2.",
+            "de": "Wenn du <b><i>in der Dunkelheit bist</i></b>, kannst du im Licht deines inneren Feuers sehen. Wenn du <b><i>Schaden durch Kälte oder Feuer erleidest</i></b>, verringere diesen Schaden um 2."
           }
         }
       ],
@@ -1661,7 +1851,8 @@
         "page": 122
       },
       "name": {
-        "en": "Guiding Light"
+        "en": "Guiding Light",
+        "de": "Leitendes Licht"
       },
       "tags": [
         "playbook-move",
@@ -1672,14 +1863,16 @@
           "id": "taken",
           "type": "checkbox",
           "label": {
-            "en": "Guiding Light"
+            "en": "Guiding Light",
+            "de": "Leitendes Licht"
           }
         },
         {
           "id": "trigger",
           "type": "trigger",
           "text": {
-            "en": "When you <b><i>lead one or more NPCs through danger</i></b>"
+            "en": "When you <b><i>lead one or more NPCs through danger</i></b>",
+            "de": "Wenn du <b><i>einen oder mehrere NSC durch Gefahr führst</i></b>"
           }
         },
         {
@@ -1687,7 +1880,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "When you <b><i>lead one or more NPCs through danger</i></b>, roll +CHA: <b>on a 10+</b>, you all make it through (Helior be praised); <b>on a 7-9</b>, the GM will tell you what's required to get everyone through safely."
+            "en": "When you <b><i>lead one or more NPCs through danger</i></b>, roll +CHA: <b>on a 10+</b>, you all make it through (Helior be praised); <b>on a 7-9</b>, the GM will tell you what's required to get everyone through safely.",
+            "de": "Wenn du <b><i>einen oder mehrere NSC durch Gefahr führst</i></b>, würfle +CHA: <b>bei 10+</b> kommt ihr alle durch (gepriesen sei Helior); <b>bei 7–9</b> sagt dir der SL, was nötig ist, um alle sicher hindurchzubringen."
           }
         },
         {
@@ -1701,10 +1895,12 @@
           "id": "results",
           "type": "results",
           "strongHit": {
-            "en": "You all make it through (Helior be praised)"
+            "en": "You all make it through (Helior be praised)",
+            "de": "Kommt ihr alle durch (gepriesen sei Helior)"
           },
           "weakHit": {
-            "en": "The GM will tell you what's required to get everyone through safely."
+            "en": "The GM will tell you what's required to get everyone through safely.",
+            "de": "Sagt dir der SL, was nötig ist, um alle sicher hindurchzubringen."
           }
         }
       ],
@@ -1721,7 +1917,8 @@
         "page": 122
       },
       "name": {
-        "en": "Helior's Unblinking Eye"
+        "en": "Helior's Unblinking Eye",
+        "de": "Heliors Unblinzelndes Auge"
       },
       "tags": [
         "playbook-move",
@@ -1732,14 +1929,16 @@
           "id": "taken",
           "type": "checkbox",
           "label": {
-            "en": "Helior's Unblinking Eye"
+            "en": "Helior's Unblinking Eye",
+            "de": "Heliors Unblinzelndes Auge"
           }
         },
         {
           "id": "trigger",
           "type": "trigger",
           "text": {
-            "en": "When you <b><i>stare into the sun long enough to lose your vision</i></b>"
+            "en": "When you <b><i>stare into the sun long enough to lose your vision</i></b>",
+            "de": "Wenn du <b><i>so lange in die Sonne starrst, bis du dein Augenlicht verlierst</i></b>"
           }
         },
         {
@@ -1747,7 +1946,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "When you <b><i>stare into the sun long enough to lose your vision</i></b>, name a person or place that you know and roll +WIS: <b>on a 10+</b>, you briefly glimpse your subject as if from a great height, and choose 2 from the list below; <b>on a 7-9</b>, you briefly glimpse your subject as if from a great height, and choose 1:"
+            "en": "When you <b><i>stare into the sun long enough to lose your vision</i></b>, name a person or place that you know and roll +WIS: <b>on a 10+</b>, you briefly glimpse your subject as if from a great height, and choose 2 from the list below; <b>on a 7-9</b>, you briefly glimpse your subject as if from a great height, and choose 1:",
+            "de": "Wenn du <b><i>so lange in die Sonne starrst, bis du dein Augenlicht verlierst</i></b>, nenne eine Person oder einen Ort, die du kennst, und würfle +WIS: <b>bei 10+</b> erhaschst du kurz einen Blick auf dein Ziel wie aus großer Höhe und wählst 2 aus der Liste unten; <b>bei 7–9</b> erhaschst du kurz einen Blick auf dein Ziel wie aus großer Höhe und wählst 1:"
           }
         },
         {
@@ -1755,7 +1955,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "The glimpse lasts as long as you wish"
+            "en": "The glimpse lasts as long as you wish",
+            "de": "Der Blick dauert, solange du willst"
           }
         },
         {
@@ -1763,7 +1964,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "Your point of view shifts to very close range"
+            "en": "Your point of view shifts to very close range",
+            "de": "Dein Blickwinkel rückt ganz nah heran"
           }
         },
         {
@@ -1771,7 +1973,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "You recover your vision quickly"
+            "en": "You recover your vision quickly",
+            "de": "Du gewinnst dein Augenlicht schnell zurück"
           }
         },
         {
@@ -1785,10 +1988,12 @@
           "id": "results",
           "type": "results",
           "strongHit": {
-            "en": "You briefly glimpse your subject as if from a great height, and choose 2 from the list below"
+            "en": "You briefly glimpse your subject as if from a great height, and choose 2 from the list below",
+            "de": "Erhaschst du kurz einen Blick auf dein Ziel wie aus großer Höhe und wählst 2 aus der Liste unten"
           },
           "weakHit": {
-            "en": "You briefly glimpse your subject as if from a great height, and choose 1:\n• The glimpse lasts as long as you wish\n• Your point of view shifts to very close range\n• You recover your vision quickly"
+            "en": "You briefly glimpse your subject as if from a great height, and choose 1:\n• The glimpse lasts as long as you wish\n• Your point of view shifts to very close range\n• You recover your vision quickly",
+            "de": "Erhaschst du kurz einen Blick auf dein Ziel wie aus großer Höhe und wählst 1:\n• Der Blick dauert, solange du willst\n• Dein Blickwinkel rückt ganz nah heran\n• Du gewinnst dein Augenlicht schnell zurück"
           }
         }
       ],
@@ -1805,7 +2010,8 @@
         "page": 122
       },
       "name": {
-        "en": "Improved Stat"
+        "en": "Improved Stat",
+        "de": "Verbesserter Wert"
       },
       "tags": [
         "playbook-move",
@@ -1816,7 +2022,8 @@
           "id": "taken",
           "type": "checkbox",
           "label": {
-            "en": "Improved Stat"
+            "en": "Improved Stat",
+            "de": "Verbesserter Wert"
           },
           "timesTakeable": 3
         },
@@ -1825,7 +2032,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "Each time you take this move, increase one of your stats by 1 (to a max of +2)."
+            "en": "Each time you take this move, increase one of your stats by 1 (to a max of +2).",
+            "de": "Jedes Mal, wenn du diesen Spielzug nimmst, erhöhe einen deiner Werte um 1 (bis höchstens +2)."
           }
         }
       ],
@@ -1842,7 +2050,8 @@
         "page": 122
       },
       "name": {
-        "en": "Invoke the Sun God"
+        "en": "Invoke the Sun God",
+        "de": "Den Sonnengott Anrufen"
       },
       "tags": [
         "playbook-move",
@@ -1853,7 +2062,8 @@
           "id": "taken",
           "type": "checkbox",
           "label": {
-            "en": "Invoke the Sun God"
+            "en": "Invoke the Sun God",
+            "de": "Den Sonnengott Anrufen"
           },
           "startsChecked": true
         },
@@ -1861,7 +2071,8 @@
           "id": "trigger",
           "type": "trigger",
           "text": {
-            "en": "When you <b><i>imbue a holy light with Helior's power</i></b>"
+            "en": "When you <b><i>imbue a holy light with Helior's power</i></b>",
+            "de": "Wenn du <b><i>ein heiliges Licht mit Heliors Macht erfüllst</i></b>"
           }
         },
         {
@@ -1869,7 +2080,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "When you <b><i>imbue a holy light with Helior's power</i></b>, choose an Invocation you know and roll +WIS: <b>on a 10+</b>, it works as described but you must choose 1 consequence from the list below; <b>on a 7-9</b>, it works as described, but you and the GM each choose 1."
+            "en": "When you <b><i>imbue a holy light with Helior's power</i></b>, choose an Invocation you know and roll +WIS: <b>on a 10+</b>, it works as described but you must choose 1 consequence from the list below; <b>on a 7-9</b>, it works as described, but you and the GM each choose 1.",
+            "de": "Wenn du <b><i>ein heiliges Licht mit Heliors Macht erfüllst</i></b>, wähle eine Anrufung, die du kennst, und würfle +WIS: <b>bei 10+</b> wirkt sie wie beschrieben, doch du musst 1 Folge aus der Liste unten wählen; <b>bei 7–9</b> wirkt sie wie beschrieben, doch du und der SL wählt je 1."
           }
         },
         {
@@ -1877,7 +2089,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "The Invocation has its <i>reduced</i> effect"
+            "en": "The Invocation has its <i>reduced</i> effect",
+            "de": "Die Anrufung hat ihre <i>geminderte</i> Wirkung"
           }
         },
         {
@@ -1885,7 +2098,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "The effort taxes you; mark a debility"
+            "en": "The effort taxes you; mark a debility",
+            "de": "Die Anstrengung zehrt an dir; kreuze eine Schwäche an"
           }
         },
         {
@@ -1893,7 +2107,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "The light is snuffed out when the Invocation is complete, its fuel consumed"
+            "en": "The light is snuffed out when the Invocation is complete, its fuel consumed",
+            "de": "Das Licht erlischt, wenn die Anrufung vollendet ist, sein Brennstoff verbraucht"
           }
         },
         {
@@ -1901,7 +2116,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "You must bask in sunlight for an hour or so before using that Invocation again See the <b>Invocations</b> insert for details."
+            "en": "You must bask in sunlight for an hour or so before using that Invocation again See the <b>Invocations</b> insert for details.",
+            "de": "Du musst etwa eine Stunde im Sonnenlicht baden, bevor du diese Anrufung erneut nutzt Siehe das Beiblatt <b>Anrufungen</b> für Einzelheiten."
           }
         },
         {
@@ -1915,23 +2131,29 @@
           "id": "results",
           "type": "results",
           "strongHit": {
-            "en": "It works as described but you must choose 1 consequence from the list below"
+            "en": "It works as described but you must choose 1 consequence from the list below",
+            "de": "Wirkt sie wie beschrieben, doch du musst 1 Folge aus der Liste unten wählen"
           },
           "weakHit": {
-            "en": "It works as described, but you and the GM each choose 1."
+            "en": "It works as described, but you and the GM each choose 1.",
+            "de": "Wirkt sie wie beschrieben, doch du und der SL wählt je 1."
           },
           "list": [
             {
-              "en": "The Invocation has its <i>reduced</i> effect"
+              "en": "The Invocation has its <i>reduced</i> effect",
+              "de": "Die Anrufung hat ihre <i>geminderte</i> Wirkung"
             },
             {
-              "en": "The effort taxes you; mark a debility"
+              "en": "The effort taxes you; mark a debility",
+              "de": "Die Anstrengung zehrt an dir; kreuze eine Schwäche an"
             },
             {
-              "en": "The light is snuffed out when the Invocation is complete, its fuel consumed"
+              "en": "The light is snuffed out when the Invocation is complete, its fuel consumed",
+              "de": "Das Licht erlischt, wenn die Anrufung vollendet ist, sein Brennstoff verbraucht"
             },
             {
-              "en": "You must bask in sunlight for an hour or so before using that Invocation again See the <b>Invocations</b> insert for details."
+              "en": "You must bask in sunlight for an hour or so before using that Invocation again See the <b>Invocations</b> insert for details.",
+              "de": "Du musst etwa eine Stunde im Sonnenlicht baden, bevor du diese Anrufung erneut nutzt Siehe das Beiblatt <b>Anrufungen</b> für Einzelheiten."
             }
           ]
         }
@@ -1949,7 +2171,8 @@
         "page": 123
       },
       "name": {
-        "en": "Keep the Home-fires Burning"
+        "en": "Keep the Home-fires Burning",
+        "de": "Haltet die Herdfeuer am Brennen"
       },
       "tags": [
         "playbook-move",
@@ -1960,14 +2183,16 @@
           "id": "taken",
           "type": "checkbox",
           "label": {
-            "en": "Keep the Home-fires Burning"
+            "en": "Keep the Home-fires Burning",
+            "de": "Haltet die Herdfeuer am Brennen"
           }
         },
         {
           "id": "trigger",
           "type": "trigger",
           "text": {
-            "en": "When you <b><i>build a camp fire and sprinkle it with ash from your own hearth,</i></b>"
+            "en": "When you <b><i>build a camp fire and sprinkle it with ash from your own hearth,</i></b>",
+            "de": "Wenn du <b><i>ein Lagerfeuer entfachst und Asche aus deinem eigenen Herd hineinstreust,</i></b>"
           }
         },
         {
@@ -1975,7 +2200,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "When you <b><i>build a camp fire and sprinkle it with ash from your own hearth,</i></b> anyone who Makes Camp with you is free from nightmares or bad dreams and recovers (extra) HP equal to your CHA."
+            "en": "When you <b><i>build a camp fire and sprinkle it with ash from your own hearth,</i></b> anyone who Makes Camp with you is free from nightmares or bad dreams and recovers (extra) HP equal to your CHA.",
+            "de": "Wenn du <b><i>ein Lagerfeuer entfachst und Asche aus deinem eigenen Herd hineinstreust,</i></b> bleibt jeder, der mit dir das Lager aufschlägt, von Albträumen und bösen Träumen verschont und erhält (zusätzliche) HP in Höhe deines CHA."
           }
         }
       ],
@@ -1992,7 +2218,8 @@
         "page": 123
       },
       "name": {
-        "en": "Lamplighter"
+        "en": "Lamplighter",
+        "de": "Lampenanzünder"
       },
       "tags": [
         "playbook-move",
@@ -2003,14 +2230,16 @@
           "id": "taken",
           "type": "checkbox",
           "label": {
-            "en": "Lamplighter"
+            "en": "Lamplighter",
+            "de": "Lampenanzünder"
           }
         },
         {
           "id": "trigger",
           "type": "trigger",
           "text": {
-            "en": "When you <b><i>whisper to a flammable object</i></b>"
+            "en": "When you <b><i>whisper to a flammable object</i></b>",
+            "de": "Wenn du <b><i>einem brennbaren Gegenstand zuflüsterst</i></b>"
           }
         },
         {
@@ -2018,7 +2247,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "When you <b><i>whisper to a flammable object</i></b> (a torch, a wick, kindling, etc.), it ignites in moments."
+            "en": "When you <b><i>whisper to a flammable object</i></b> (a torch, a wick, kindling, etc.), it ignites in moments.",
+            "de": "Wenn du <b><i>einem brennbaren Gegenstand zuflüsterst</i></b> (einer Fackel, einem Docht, Anmachholz usw.), entzündet er sich binnen Augenblicken."
           }
         }
       ],
@@ -2035,7 +2265,8 @@
         "page": 123
       },
       "name": {
-        "en": "Piety"
+        "en": "Piety",
+        "de": "Frömmigkeit"
       },
       "tags": [
         "playbook-move",
@@ -2046,14 +2277,16 @@
           "id": "taken",
           "type": "checkbox",
           "label": {
-            "en": "Piety"
+            "en": "Piety",
+            "de": "Frömmigkeit"
           }
         },
         {
           "id": "trigger",
           "type": "trigger",
           "text": {
-            "en": "When you <b><i>spend at least an hour in proper worship to Helior,</i></b>"
+            "en": "When you <b><i>spend at least an hour in proper worship to Helior,</i></b>",
+            "de": "Wenn du <b><i>mindestens eine Stunde in rechter Andacht zu Helior verbringst,</i></b>"
           }
         },
         {
@@ -2061,14 +2294,16 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "When you <b><i>spend at least an hour in proper worship to Helior,</i></b> hold 1 Blessing. Other faithful PCs who partake in this worship also hold 1 Blessing. At any time, you can spend 1 Blessing to add +1 to a roll you just made in pursuit of a righteous cause."
+            "en": "When you <b><i>spend at least an hour in proper worship to Helior,</i></b> hold 1 Blessing. Other faithful PCs who partake in this worship also hold 1 Blessing. At any time, you can spend 1 Blessing to add +1 to a roll you just made in pursuit of a righteous cause.",
+            "de": "Wenn du <b><i>mindestens eine Stunde in rechter Andacht zu Helior verbringst,</i></b> halte 1 Segen. Andere gläubige SC, die an dieser Andacht teilnehmen, halten ebenfalls 1 Segen. Du kannst jederzeit 1 Segen ausgeben, um +1 auf einen gerade gemachten Wurf zu addieren, der einer gerechten Sache dient."
           }
         },
         {
           "id": "marks",
           "type": "track",
           "label": {
-            "en": "Piety"
+            "en": "Piety",
+            "de": "Frömmigkeit"
           },
           "style": "boxes",
           "maximum": 1
@@ -2087,7 +2322,8 @@
         "page": 123
       },
       "name": {
-        "en": "Purifying Flames"
+        "en": "Purifying Flames",
+        "de": "Läuternde Flammen"
       },
       "tags": [
         "playbook-move",
@@ -2098,14 +2334,16 @@
           "id": "taken",
           "type": "checkbox",
           "label": {
-            "en": "Purifying Flames"
+            "en": "Purifying Flames",
+            "de": "Läuternde Flammen"
           }
         },
         {
           "id": "trigger",
           "type": "trigger",
           "text": {
-            "en": "When you <b><i>wield a holy light against a creature of darkness</i></b>"
+            "en": "When you <b><i>wield a holy light against a creature of darkness</i></b>",
+            "de": "Wenn du <b><i>ein heiliges Licht gegen eine Kreatur der Dunkelheit führst</i></b>"
           }
         },
         {
@@ -2113,7 +2351,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "When you <b><i>wield a holy light against a creature of darkness</i></b>, it counts as a weapon (d10 damage, <i>hand</i>, <i>close</i>, <i>area</i>, 2 piercing) and you can choose to roll +WIS to Clash."
+            "en": "When you <b><i>wield a holy light against a creature of darkness</i></b>, it counts as a weapon (d10 damage, <i>hand</i>, <i>close</i>, <i>area</i>, 2 piercing) and you can choose to roll +WIS to Clash.",
+            "de": "Wenn du <b><i>ein heiliges Licht gegen eine Kreatur der Dunkelheit führst</i></b>, zählt es als Waffe (d10 Schaden, <i>Hand</i>, <i>nah</i>, <i>Fläche</i>, 2 durchdringend), und du kannst wählen, mit +WIS die Klingen zu kreuzen."
           }
         }
       ],
@@ -2130,7 +2369,8 @@
         "page": 123
       },
       "name": {
-        "en": "Radiant Countenance"
+        "en": "Radiant Countenance",
+        "de": "Strahlendes Antlitz"
       },
       "tags": [
         "playbook-move",
@@ -2141,14 +2381,16 @@
           "id": "taken",
           "type": "checkbox",
           "label": {
-            "en": "Radiant Countenance"
+            "en": "Radiant Countenance",
+            "de": "Strahlendes Antlitz"
           }
         },
         {
           "id": "trigger",
           "type": "trigger",
           "text": {
-            "en": "When you <b><i>give someone your fond attention</i></b>"
+            "en": "When you <b><i>give someone your fond attention</i></b>",
+            "de": "Wenn du <b><i>jemandem deine liebevolle Aufmerksamkeit schenkst</i></b>"
           }
         },
         {
@@ -2156,7 +2398,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "When you <b><i>give someone your fond attention</i></b>, you can then Persuade them with advantage. If they are a follower, you can instead choose to Strengthen Your Bond (as if you paid their cost)."
+            "en": "When you <b><i>give someone your fond attention</i></b>, you can then Persuade them with advantage. If they are a follower, you can instead choose to Strengthen Your Bond (as if you paid their cost).",
+            "de": "Wenn du <b><i>jemandem deine liebevolle Aufmerksamkeit schenkst</i></b>, kannst du ihn danach mit Vorteil Überzeugen. Ist er ein Gefolgsmann, kannst du stattdessen Die Bindung stärken (als hättest du seinen Preis bezahlt)."
           }
         }
       ],
@@ -2173,7 +2416,8 @@
         "page": 123
       },
       "name": {
-        "en": "Rise Like the Sun"
+        "en": "Rise Like the Sun",
+        "de": "Steig auf wie die Sonne"
       },
       "tags": [
         "playbook-move",
@@ -2184,14 +2428,16 @@
           "id": "taken",
           "type": "checkbox",
           "label": {
-            "en": "Rise Like the Sun"
+            "en": "Rise Like the Sun",
+            "de": "Steig auf wie die Sonne"
           }
         },
         {
           "id": "trigger",
           "type": "trigger",
           "text": {
-            "en": "When you <b><i>draw attention to yourself by word or deed</i></b>"
+            "en": "When you <b><i>draw attention to yourself by word or deed</i></b>",
+            "de": "Wenn du <b><i>durch Wort oder Tat Aufmerksamkeit auf dich ziehst</i></b>"
           }
         },
         {
@@ -2199,7 +2445,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "When you <b><i>draw attention to yourself by word or deed</i></b>, roll +CHA: <b>on a 10+</b>, everyone turns and looks, and you hold their gaze as long as you keep giving them reason to look; <b>on a 7-9</b>, everyone turns and looks."
+            "en": "When you <b><i>draw attention to yourself by word or deed</i></b>, roll +CHA: <b>on a 10+</b>, everyone turns and looks, and you hold their gaze as long as you keep giving them reason to look; <b>on a 7-9</b>, everyone turns and looks.",
+            "de": "Wenn du <b><i>durch Wort oder Tat Aufmerksamkeit auf dich ziehst</i></b>, würfle +CHA: <b>bei 10+</b> drehen sich alle um und schauen, und du hältst ihre Blicke, solange du ihnen Grund zum Hinsehen gibst; <b>bei 7–9</b> drehen sich alle um und schauen."
           }
         },
         {
@@ -2213,10 +2460,12 @@
           "id": "results",
           "type": "results",
           "strongHit": {
-            "en": "Everyone turns and looks, and you hold their gaze as long as you keep giving them reason to look"
+            "en": "Everyone turns and looks, and you hold their gaze as long as you keep giving them reason to look",
+            "de": "Drehen sich alle um und schauen, und du hältst ihre Blicke, solange du ihnen Grund zum Hinsehen gibst"
           },
           "weakHit": {
-            "en": "Everyone turns and looks."
+            "en": "Everyone turns and looks.",
+            "de": "Drehen sich alle um und schauen."
           }
         }
       ],
@@ -2233,7 +2482,8 @@
         "page": 123
       },
       "name": {
-        "en": "Spring's First Thaw"
+        "en": "Spring's First Thaw",
+        "de": "Das Erste Tauwetter des Frühlings"
       },
       "tags": [
         "playbook-move",
@@ -2244,14 +2494,16 @@
           "id": "taken",
           "type": "checkbox",
           "label": {
-            "en": "Spring's First Thaw"
+            "en": "Spring's First Thaw",
+            "de": "Das Erste Tauwetter des Frühlings"
           }
         },
         {
           "id": "trigger",
           "type": "trigger",
           "text": {
-            "en": "When you <b><i>spend time (an hour at least, maybe more) seeking to stir hope, kindness, or mercy in an NPC</i></b>"
+            "en": "When you <b><i>spend time (an hour at least, maybe more) seeking to stir hope, kindness, or mercy in an NPC</i></b>",
+            "de": "Wenn du <b><i>Zeit verbringst (mindestens eine Stunde, vielleicht mehr) und versuchst, Hoffnung, Güte oder Barmherzigkeit in einem NSC zu wecken</i></b>"
           }
         },
         {
@@ -2259,7 +2511,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "When you <b><i>spend time (an hour at least, maybe more) seeking to stir hope, kindness, or mercy in an NPC</i></b>, roll +CHA: <b>on a 10+</b>, you light a fire deep within them and affect a lasting change; <b>on a 7-9</b>, you kindle goodness in their heart for now, but they will eventually return to their old ways; <b>on a 6-</b>, their heart hardens and, whatever else the GM says, you can't use this move on them again."
+            "en": "When you <b><i>spend time (an hour at least, maybe more) seeking to stir hope, kindness, or mercy in an NPC</i></b>, roll +CHA: <b>on a 10+</b>, you light a fire deep within them and affect a lasting change; <b>on a 7-9</b>, you kindle goodness in their heart for now, but they will eventually return to their old ways; <b>on a 6-</b>, their heart hardens and, whatever else the GM says, you can't use this move on them again.",
+            "de": "Wenn du <b><i>Zeit verbringst (mindestens eine Stunde, vielleicht mehr) und versuchst, Hoffnung, Güte oder Barmherzigkeit in einem NSC zu wecken</i></b>, würfle +CHA: <b>bei 10+</b> entfachst du tief in ihm ein Feuer und bewirkst eine dauerhafte Veränderung; <b>bei 7–9</b> weckst du vorerst Güte in seinem Herzen, doch irgendwann fällt er in alte Gewohnheiten zurück; <b>bei 6-</b> verhärtet sich sein Herz, und was auch immer der SL sonst sagt, du kannst diesen Spielzug nicht noch einmal bei ihm einsetzen."
           }
         },
         {
@@ -2273,13 +2526,16 @@
           "id": "results",
           "type": "results",
           "strongHit": {
-            "en": "You light a fire deep within them and affect a lasting change"
+            "en": "You light a fire deep within them and affect a lasting change",
+            "de": "Entfachst du tief in ihm ein Feuer und bewirkst eine dauerhafte Veränderung"
           },
           "weakHit": {
-            "en": "You kindle goodness in their heart for now, but they will eventually return to their old ways"
+            "en": "You kindle goodness in their heart for now, but they will eventually return to their old ways",
+            "de": "Weckst du vorerst Güte in seinem Herzen, doch irgendwann fällt er in alte Gewohnheiten zurück"
           },
           "miss": {
-            "en": "Their heart hardens and, whatever else the GM says, you can't use this move on them again."
+            "en": "Their heart hardens and, whatever else the GM says, you can't use this move on them again.",
+            "de": "Verhärtet sich sein Herz, und was auch immer der SL sonst sagt, du kannst diesen Spielzug nicht noch einmal bei ihm einsetzen."
           }
         }
       ],
@@ -2296,7 +2552,8 @@
         "page": 123
       },
       "name": {
-        "en": "Burn Twice as Bright"
+        "en": "Burn Twice as Bright",
+        "de": "Doppelt So Hell Brennen"
       },
       "tags": [
         "playbook-move",
@@ -2307,7 +2564,8 @@
           "id": "taken",
           "type": "checkbox",
           "label": {
-            "en": "Burn Twice as Bright"
+            "en": "Burn Twice as Bright",
+            "de": "Doppelt So Hell Brennen"
           },
           "rule": {
             "minimumLevel": 6,
@@ -2321,14 +2579,16 @@
           "type": "text",
           "style": "requirement",
           "text": {
-            "en": "(Requires level 6+ and Invoke the Sun God)"
+            "en": "(Requires level 6+ and Invoke the Sun God)",
+            "de": "(Erfordert Stufe 6+ und Den Sonnengott anrufen)"
           }
         },
         {
           "id": "trigger",
           "type": "trigger",
           "text": {
-            "en": "When you <b><i>Invoke the Sun God</i></b>"
+            "en": "When you <b><i>Invoke the Sun God</i></b>",
+            "de": "Wenn du <b><i>den Sonnengott anrufst</i></b>"
           }
         },
         {
@@ -2336,7 +2596,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "When you <b><i>Invoke the Sun God</i></b>, you may mark a debility to use 2 Invocations at once. Roll once, and apply any consequences to both Invocations."
+            "en": "When you <b><i>Invoke the Sun God</i></b>, you may mark a debility to use 2 Invocations at once. Roll once, and apply any consequences to both Invocations.",
+            "de": "Wenn du <b><i>den Sonnengott anrufst</i></b>, darfst du eine Schwäche ankreuzen, um 2 Anrufungen gleichzeitig zu nutzen. Würfle einmal und wende alle Folgen auf beide Anrufungen an."
           }
         }
       ],
@@ -2354,7 +2615,8 @@
         "page": 123
       },
       "name": {
-        "en": "Empowered Invocations"
+        "en": "Empowered Invocations",
+        "de": "Verstärkte Anrufungen"
       },
       "tags": [
         "playbook-move",
@@ -2365,7 +2627,8 @@
           "id": "taken",
           "type": "checkbox",
           "label": {
-            "en": "Empowered Invocations"
+            "en": "Empowered Invocations",
+            "de": "Verstärkte Anrufungen"
           },
           "rule": {
             "minimumLevel": 6,
@@ -2379,7 +2642,8 @@
           "type": "text",
           "style": "requirement",
           "text": {
-            "en": "(Requires level 6+ and Invoke the Sun God)"
+            "en": "(Requires level 6+ and Invoke the Sun God)",
+            "de": "(Erfordert Stufe 6+ und Den Sonnengott anrufen)"
           }
         },
         {
@@ -2394,7 +2658,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "When you Invoke the Sun God, you can choose an extra consequence before you roll. If you do, the Invocation has its <i>empowered</i> effect."
+            "en": "When you Invoke the Sun God, you can choose an extra consequence before you roll. If you do, the Invocation has its <i>empowered</i> effect.",
+            "de": "Wenn du den Sonnengott anrufst, kannst du vor dem Wurf eine zusätzliche Folge wählen. Tust du das, hat die Anrufung ihre <i>verstärkte</i> Wirkung."
           }
         }
       ],
@@ -2412,7 +2677,8 @@
         "page": 123
       },
       "name": {
-        "en": "Glorious Servant"
+        "en": "Glorious Servant",
+        "de": "Glorreicher Diener"
       },
       "tags": [
         "playbook-move",
@@ -2423,7 +2689,8 @@
           "id": "taken",
           "type": "checkbox",
           "label": {
-            "en": "Glorious Servant"
+            "en": "Glorious Servant",
+            "de": "Glorreicher Diener"
           },
           "rule": {
             "minimumLevel": 6,
@@ -2437,14 +2704,16 @@
           "type": "text",
           "style": "requirement",
           "text": {
-            "en": "(Requires level 6+ and Invoke the Sun God)"
+            "en": "(Requires level 6+ and Invoke the Sun God)",
+            "de": "(Erfordert Stufe 6+ und Den Sonnengott anrufen)"
           }
         },
         {
           "id": "trigger",
           "type": "trigger",
           "text": {
-            "en": "When you <b><i>Invoke the Sun God and roll a 10+</i></b>"
+            "en": "When you <b><i>Invoke the Sun God and roll a 10+</i></b>",
+            "de": "Wenn du <b><i>den Sonnengott anrufst und 10+ würfelst</i></b>"
           }
         },
         {
@@ -2452,7 +2721,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "When you <b><i>Invoke the Sun God and roll a 10+</i></b>, you need not choose a consequence; <b>on a 7-9</b>, you choose a consequence but the GM does not."
+            "en": "When you <b><i>Invoke the Sun God and roll a 10+</i></b>, you need not choose a consequence; <b>on a 7-9</b>, you choose a consequence but the GM does not.",
+            "de": "Wenn du <b><i>den Sonnengott anrufst und 10+ würfelst</i></b>, musst du keine Folge wählen; <b>bei 7–9</b> wählst du eine Folge, der SL aber nicht."
           }
         }
       ],
@@ -2470,7 +2740,8 @@
         "page": 123
       },
       "name": {
-        "en": "Hungry Flames"
+        "en": "Hungry Flames",
+        "de": "Hungrige Flammen"
       },
       "tags": [
         "playbook-move",
@@ -2481,7 +2752,8 @@
           "id": "taken",
           "type": "checkbox",
           "label": {
-            "en": "Hungry Flames"
+            "en": "Hungry Flames",
+            "de": "Hungrige Flammen"
           },
           "rule": {
             "minimumLevel": 6,
@@ -2495,14 +2767,16 @@
           "type": "text",
           "style": "requirement",
           "text": {
-            "en": "(Requires level 6+ and Purifying Flames)"
+            "en": "(Requires level 6+ and Purifying Flames)",
+            "de": "(Erfordert Stufe 6+ und Läuternde Flammen)"
           }
         },
         {
           "id": "trigger",
           "type": "trigger",
           "text": {
-            "en": "When you <b><i>deal damage with a holy light</i></b>"
+            "en": "When you <b><i>deal damage with a holy light</i></b>",
+            "de": "Wenn du <b><i>mit einem heiligen Licht Schaden verursachst</i></b>"
           }
         },
         {
@@ -2510,7 +2784,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "When you <b><i>deal damage with a holy light</i></b>, you deal +1d6 damage and your target is engulfed in holy light and flames."
+            "en": "When you <b><i>deal damage with a holy light</i></b>, you deal +1d6 damage and your target is engulfed in holy light and flames.",
+            "de": "Wenn du <b><i>mit einem heiligen Licht Schaden verursachst</i></b>, verursachst du +1d6 Schaden, und dein Ziel wird von heiligem Licht und Flammen umhüllt."
           }
         }
       ],
@@ -2528,7 +2803,8 @@
         "page": 123
       },
       "name": {
-        "en": "Light, More Light"
+        "en": "Light, More Light",
+        "de": "Licht, Mehr Licht"
       },
       "tags": [
         "playbook-move",
@@ -2539,7 +2815,8 @@
           "id": "taken",
           "type": "checkbox",
           "label": {
-            "en": "Light, More Light"
+            "en": "Light, More Light",
+            "de": "Licht, Mehr Licht"
           },
           "rule": {
             "minimumLevel": 6,
@@ -2553,14 +2830,16 @@
           "type": "text",
           "style": "requirement",
           "text": {
-            "en": "(Requires level 6+ and Consecrated Flame)"
+            "en": "(Requires level 6+ and Consecrated Flame)",
+            "de": "(Erfordert Stufe 6+ und Geweihte Flamme)"
           }
         },
         {
           "id": "trigger",
           "type": "trigger",
           "text": {
-            "en": "When you <b><i>consecrate a flame</i></b>"
+            "en": "When you <b><i>consecrate a flame</i></b>",
+            "de": "Wenn du <b><i>eine Flamme weihst</i></b>"
           }
         },
         {
@@ -2568,7 +2847,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "When you <b><i>consecrate a flame</i></b>, it burns brighter than normal. A rushlight or candle illuminates to <i>reach</i> range, an oil lamp, lantern, or torch out to <i>near</i> range, and a bullseye lantern out to <i>far</i> range."
+            "en": "When you <b><i>consecrate a flame</i></b>, it burns brighter than normal. A rushlight or candle illuminates to <i>reach</i> range, an oil lamp, lantern, or torch out to <i>near</i> range, and a bullseye lantern out to <i>far</i> range.",
+            "de": "Wenn du <b><i>eine Flamme weihst</i></b>, brennt sie heller als gewöhnlich. Ein Binsenlicht oder eine Kerze leuchtet bis <i>Reichweite</i>, eine Öllampe, Laterne oder Fackel bis <i>kurz</i> und eine Blendlaterne bis <i>fern</i>."
           }
         }
       ],
@@ -2586,7 +2866,8 @@
         "page": 123
       },
       "name": {
-        "en": "Superior Stat"
+        "en": "Superior Stat",
+        "de": "Überragender Wert"
       },
       "tags": [
         "playbook-move",
@@ -2597,7 +2878,8 @@
           "id": "taken",
           "type": "checkbox",
           "label": {
-            "en": "Superior Stat"
+            "en": "Superior Stat",
+            "de": "Überragender Wert"
           },
           "rule": {
             "minimumLevel": 6
@@ -2608,7 +2890,8 @@
           "type": "text",
           "style": "requirement",
           "text": {
-            "en": "(Requires level 6+)"
+            "en": "(Requires level 6+)",
+            "de": "(Erfordert Stufe 6+)"
           }
         },
         {
@@ -2616,7 +2899,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "Increase one of your stats by +1 (to a max of +3)."
+            "en": "Increase one of your stats by +1 (to a max of +3).",
+            "de": "Erhöhe einen deiner Werte um +1 (bis höchstens +3)."
           }
         }
       ],
@@ -2633,7 +2917,8 @@
         "page": 123
       },
       "name": {
-        "en": "Wielder of the White Flame"
+        "en": "Wielder of the White Flame",
+        "de": "Träger der Weissen Flamme"
       },
       "tags": [
         "playbook-move",
@@ -2644,7 +2929,8 @@
           "id": "taken",
           "type": "checkbox",
           "label": {
-            "en": "Wielder of the White Flame"
+            "en": "Wielder of the White Flame",
+            "de": "Träger der Weissen Flamme"
           },
           "rule": {
             "minimumLevel": 6,
@@ -2658,14 +2944,16 @@
           "type": "text",
           "style": "requirement",
           "text": {
-            "en": "(Requires level 6+ and Invoke the Sun God)"
+            "en": "(Requires level 6+ and Invoke the Sun God)",
+            "de": "(Erfordert Stufe 6+ und Den Sonnengott anrufen)"
           }
         },
         {
           "id": "trigger",
           "type": "trigger",
           "text": {
-            "en": "When you <b><i>channel Helior's essence into an object you carry</i></b>"
+            "en": "When you <b><i>channel Helior's essence into an object you carry</i></b>",
+            "de": "Wenn du <b><i>Heliors Wesen in einen Gegenstand leitest, den du trägst</i></b>"
           }
         },
         {
@@ -2673,7 +2961,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "When you <b><i>channel Helior's essence into an object you carry</i></b>, roll +WIS: <b>on a 10+</b>, it ignites with a white flame that casts a holy light (<i>reach</i>, <i>area</i>) and burns neither you nor the object, and you may Invoke the Sun God right now as if you rolled a 10+; <b>on a 7-9</b>, it ignites with a white flame that casts a holy light (<i>reach</i>, <i>area</i>) and burns neither you nor the object."
+            "en": "When you <b><i>channel Helior's essence into an object you carry</i></b>, roll +WIS: <b>on a 10+</b>, it ignites with a white flame that casts a holy light (<i>reach</i>, <i>area</i>) and burns neither you nor the object, and you may Invoke the Sun God right now as if you rolled a 10+; <b>on a 7-9</b>, it ignites with a white flame that casts a holy light (<i>reach</i>, <i>area</i>) and burns neither you nor the object.",
+            "de": "Wenn du <b><i>Heliors Wesen in einen Gegenstand leitest, den du trägst</i></b>, würfle +WIS: <b>bei 10+</b> entzündet er sich mit einer weißen Flamme, die ein heiliges Licht wirft (<i>Reichweite</i>, <i>Fläche</i>) und weder dich noch den Gegenstand verbrennt, und du darfst sofort den Sonnengott anrufen, als hättest du 10+ gewürfelt; <b>bei 7–9</b> entzündet er sich mit einer weißen Flamme, die ein heiliges Licht wirft (<i>Reichweite</i>, <i>Fläche</i>) und weder dich noch den Gegenstand verbrennt."
           }
         },
         {
@@ -2687,10 +2976,12 @@
           "id": "results",
           "type": "results",
           "strongHit": {
-            "en": "It ignites with a white flame that casts a holy light (<i>reach</i>, <i>area</i>) and burns neither you nor the object, and you may Invoke the Sun God right now as if you rolled a 10+"
+            "en": "It ignites with a white flame that casts a holy light (<i>reach</i>, <i>area</i>) and burns neither you nor the object, and you may Invoke the Sun God right now as if you rolled a 10+",
+            "de": "Entzündet er sich mit einer weißen Flamme, die ein heiliges Licht wirft (<i>Reichweite</i>, <i>Fläche</i>) und weder dich noch den Gegenstand verbrennt, und du darfst sofort den Sonnengott anrufen, als hättest du 10+ gewürfelt"
           },
           "weakHit": {
-            "en": "It ignites with a white flame that casts a holy light (<i>reach</i>, <i>area</i>) and burns neither you nor the object."
+            "en": "It ignites with a white flame that casts a holy light (<i>reach</i>, <i>area</i>) and burns neither you nor the object.",
+            "de": "Entzündet er sich mit einer weißen Flamme, die ein heiliges Licht wirft (<i>Reichweite</i>, <i>Fläche</i>) und weder dich noch den Gegenstand verbrennt."
           }
         }
       ],

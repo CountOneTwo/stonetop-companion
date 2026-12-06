@@ -15,7 +15,8 @@
         "page": 210
       },
       "name": {
-        "en": "Defy Danger"
+        "en": "Defy Danger",
+        "de": "Gefahr Trotzen"
       },
       "tags": [
         "basic-move"
@@ -25,7 +26,8 @@
           "id": "trigger",
           "type": "trigger",
           "text": {
-            "en": "When <b><i>danger looms, the stakes are high, and you do something chancy</i></b>"
+            "en": "When <b><i>danger looms, the stakes are high, and you do something chancy</i></b>",
+            "de": "Wenn <b><i>Gefahr droht, viel auf dem Spiel steht und du etwas Riskantes tust</i></b>"
           }
         },
         {
@@ -33,7 +35,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "When <b><i>danger looms, the stakes are high, and you do something chancy</i></b>, check if another move applies. If not, roll..."
+            "en": "When <b><i>danger looms, the stakes are high, and you do something chancy</i></b>, check if another move applies. If not, roll...",
+            "de": "Wenn <b><i>Gefahr droht, viel auf dem Spiel steht und du etwas Riskantes tust</i></b>, prüfe, ob ein anderer Spielzug greift. Wenn nicht, würfle …"
           }
         },
         {
@@ -41,7 +44,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "+STR to power through or test your might"
+            "en": "+STR to power through or test your might",
+            "de": "+STR, um dich durchzukämpfen oder deine Kraft zu erproben"
           }
         },
         {
@@ -49,7 +53,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "+DEX to employ speed, agility, or finesse"
+            "en": "+DEX to employ speed, agility, or finesse",
+            "de": "+DEX, um Schnelligkeit, Gewandtheit oder Finesse einzusetzen"
           }
         },
         {
@@ -57,7 +62,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "+CON to endure or hold steady"
+            "en": "+CON to endure or hold steady",
+            "de": "+CON, um auszuharren oder standzuhalten"
           }
         },
         {
@@ -65,7 +71,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "+INT to apply expertise or enact a clever plan"
+            "en": "+INT to apply expertise or enact a clever plan",
+            "de": "+INT, um Fachwissen anzuwenden oder einen klugen Plan umzusetzen"
           }
         },
         {
@@ -73,7 +80,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "+WIS to exert willpower or rely on your senses"
+            "en": "+WIS to exert willpower or rely on your senses",
+            "de": "+WIS, um Willenskraft aufzubringen oder dich auf deine Sinne zu verlassen"
           }
         },
         {
@@ -81,7 +89,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "+CHA to charm, bluff, impress, or fit in"
+            "en": "+CHA to charm, bluff, impress, or fit in",
+            "de": "+CHA, um zu bezaubern, zu bluffen, zu beeindrucken oder dich einzufügen"
           }
         },
         {
@@ -89,7 +98,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "<b>On a 10+</b>, you pull it off as well as one could hope; <b>on a 7-9</b>, you can do it, but the GM will present a lesser success, a cost, or a consequence (and maybe a choice between them, or a chance to back down)."
+            "en": "<b>On a 10+</b>, you pull it off as well as one could hope; <b>on a 7-9</b>, you can do it, but the GM will present a lesser success, a cost, or a consequence (and maybe a choice between them, or a chance to back down).",
+            "de": "<b>Bei 10+</b> gelingt es dir so gut, wie man nur hoffen kann; <b>bei 7-9</b> schaffst du es, aber die SL bietet dir einen geringeren Erfolg, einen Preis oder eine Konsequenz an (und vielleicht die Wahl zwischen ihnen oder die Gelegenheit, einen Rückzieher zu machen)."
           }
         },
         {
@@ -108,10 +118,12 @@
           "id": "results",
           "type": "results",
           "strongHit": {
-            "en": "You pull it off as well as one could hope"
+            "en": "You pull it off as well as one could hope",
+            "de": "Gelingt es dir so gut, wie man nur hoffen kann"
           },
           "weakHit": {
-            "en": "You can do it, but the GM will present a lesser success, a cost, or a consequence (and maybe a choice between them, or a chance to back down)."
+            "en": "You can do it, but the GM will present a lesser success, a cost, or a consequence (and maybe a choice between them, or a chance to back down).",
+            "de": "Schaffst du es, aber die SL bietet dir einen geringeren Erfolg, einen Preis oder eine Konsequenz an (und vielleicht die Wahl zwischen ihnen oder die Gelegenheit, einen Rückzieher zu machen)."
           }
         }
       ],
@@ -126,7 +138,8 @@
         "page": 212
       },
       "name": {
-        "en": "Aid"
+        "en": "Aid",
+        "de": "Helfen"
       },
       "tags": [
         "basic-move"
@@ -136,7 +149,8 @@
           "id": "trigger",
           "type": "trigger",
           "text": {
-            "en": "When you <b><i>help someone who has not yet rolled</i></b>"
+            "en": "When you <b><i>help someone who has not yet rolled</i></b>",
+            "de": "Wenn du <b><i>jemandem hilfst, der noch nicht gewürfelt hat</i></b>"
           }
         },
         {
@@ -144,7 +158,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "When you <b><i>help someone who has not yet rolled</i></b>, the GM picks 1:"
+            "en": "When you <b><i>help someone who has not yet rolled</i></b>, the GM picks 1:",
+            "de": "Wenn du <b><i>jemandem hilfst, der noch nicht gewürfelt hat</i></b>, wählt die SL 1:"
           }
         },
         {
@@ -152,7 +167,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "They can accomplish more than they could alone"
+            "en": "They can accomplish more than they could alone",
+            "de": "Er kann mehr erreichen, als er allein könnte"
           }
         },
         {
@@ -160,7 +176,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "They gain advantage on their roll."
+            "en": "They gain advantage on their roll.",
+            "de": "Er hat Vorteil auf seinen Wurf."
           }
         },
         {
@@ -168,7 +185,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "Either way, you are exposed to any risk, cost, or consequence associated with their roll."
+            "en": "Either way, you are exposed to any risk, cost, or consequence associated with their roll.",
+            "de": "So oder so bist du jedem Risiko, jedem Preis und jeder Konsequenz ausgesetzt, die mit seinem Wurf verbunden sind."
           }
         }
       ],
@@ -183,7 +201,8 @@
         "page": 214
       },
       "name": {
-        "en": "Clash"
+        "en": "Clash",
+        "de": "Klingen Kreuzen"
       },
       "tags": [
         "basic-move"
@@ -193,7 +212,8 @@
           "id": "trigger",
           "type": "trigger",
           "text": {
-            "en": "When you <b><i>fight in melee or close quarters</i></b>"
+            "en": "When you <b><i>fight in melee or close quarters</i></b>",
+            "de": "Wenn du <b><i>im Nahkampf oder auf engem Raum kämpfst</i></b>"
           }
         },
         {
@@ -201,7 +221,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "When you <b><i>fight in melee or close quarters</i></b>, roll +STR: <b>on a 10+</b>, your maneuver works as expected (deal your damage) and pick 1:"
+            "en": "When you <b><i>fight in melee or close quarters</i></b>, roll +STR: <b>on a 10+</b>, your maneuver works as expected (deal your damage) and pick 1:",
+            "de": "Wenn du <b><i>im Nahkampf oder auf engem Raum kämpfst</i></b>, würfle +STR: <b>Bei 10+</b> gelingt dein Manöver wie erwartet (verursache deinen Schaden), und wähle 1:"
           }
         },
         {
@@ -209,7 +230,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "Avoid, prevent, or counter your enemy's attack"
+            "en": "Avoid, prevent, or counter your enemy's attack",
+            "de": "Weiche dem Angriff deines Gegners aus, verhindere oder kontere ihn"
           }
         },
         {
@@ -217,7 +239,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "Strike hard and fast, for 1d6 extra damage, but suffer your enemy's attack"
+            "en": "Strike hard and fast, for 1d6 extra damage, but suffer your enemy's attack",
+            "de": "Schlag hart und schnell zu, für 1d6 zusätzlichen Schaden, aber erleide den Angriff deines Gegners"
           }
         },
         {
@@ -225,7 +248,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "<b>On a 7-9</b>, your maneuver works, mostly (deal your damage), but you suffer your enemy's attack."
+            "en": "<b>On a 7-9</b>, your maneuver works, mostly (deal your damage), but you suffer your enemy's attack.",
+            "de": "<b>Bei 7-9</b> gelingt dein Manöver größtenteils (verursache deinen Schaden), aber du erleidest den Angriff deines Gegners."
           }
         },
         {
@@ -239,10 +263,12 @@
           "id": "results",
           "type": "results",
           "strongHit": {
-            "en": "Your maneuver works as expected (deal your damage) and pick 1:\n• Avoid, prevent, or counter your enemy's attack\n• Strike hard and fast, for 1d6 extra damage, but suffer your enemy's attack"
+            "en": "Your maneuver works as expected (deal your damage) and pick 1:\n• Avoid, prevent, or counter your enemy's attack\n• Strike hard and fast, for 1d6 extra damage, but suffer your enemy's attack",
+            "de": "Gelingt dein Manöver wie erwartet (verursache deinen Schaden), und wähle 1:\n• Weiche dem Angriff deines Gegners aus, verhindere oder kontere ihn\n• Schlag hart und schnell zu, für 1d6 zusätzlichen Schaden, aber erleide den Angriff deines Gegners"
           },
           "weakHit": {
-            "en": "Your maneuver works, mostly (deal your damage), but you suffer your enemy's attack."
+            "en": "Your maneuver works, mostly (deal your damage), but you suffer your enemy's attack.",
+            "de": "Gelingt dein Manöver größtenteils (verursache deinen Schaden), aber du erleidest den Angriff deines Gegners."
           }
         }
       ],
@@ -257,7 +283,8 @@
         "page": 216
       },
       "name": {
-        "en": "Defend"
+        "en": "Defend",
+        "de": "Verteidigst"
       },
       "tags": [
         "basic-move"
@@ -267,7 +294,8 @@
           "id": "trigger",
           "type": "trigger",
           "text": {
-            "en": "When you <b><i>take up a defensive stance</i></b> or <b><i>jump in to protect others</i></b>"
+            "en": "When you <b><i>take up a defensive stance</i></b> or <b><i>jump in to protect others</i></b>",
+            "de": "Wenn du <b><i>eine Verteidigungshaltung einnimmst</i></b> oder <b><i>einspringst, um andere zu schützen</i></b>"
           }
         },
         {
@@ -275,7 +303,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "When you <b><i>take up a defensive stance</i></b> or <b><i>jump in to protect others</i></b>, roll +CON: <b>on a 10+</b>, hold 3 Readiness (or 4 if you bear a shield); <b>on a 7-9</b>, hold 1 Readiness (or 2 with a shield)."
+            "en": "When you <b><i>take up a defensive stance</i></b> or <b><i>jump in to protect others</i></b>, roll +CON: <b>on a 10+</b>, hold 3 Readiness (or 4 if you bear a shield); <b>on a 7-9</b>, hold 1 Readiness (or 2 with a shield).",
+            "de": "Wenn du <b><i>eine Verteidigungshaltung einnimmst</i></b> oder <b><i>einspringst, um andere zu schützen</i></b>, würfle +CON: <b>Bei 10+</b> halte 3 Bereitschaft (oder 4, wenn du einen Schild trägst); <b>bei 7-9</b> halte 1 Bereitschaft (oder 2 mit Schild)."
           }
         },
         {
@@ -283,7 +312,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "You can spend Readiness 1-for-1 to:"
+            "en": "You can spend Readiness 1-for-1 to:",
+            "de": "Du kannst Bereitschaft 1 zu 1 ausgeben, um:"
           }
         },
         {
@@ -291,7 +321,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "Suffer an attack's damage/effects instead of your ward"
+            "en": "Suffer an attack's damage/effects instead of your ward",
+            "de": "den Schaden/die Wirkung eines Angriffs statt deines Schützlings zu erleiden"
           }
         },
         {
@@ -299,7 +330,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "Halve an attack's effect or damage"
+            "en": "Halve an attack's effect or damage",
+            "de": "die Wirkung oder den Schaden eines Angriffs zu halbieren"
           }
         },
         {
@@ -307,7 +339,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "Draw all attention from your ward to yourself"
+            "en": "Draw all attention from your ward to yourself",
+            "de": "alle Aufmerksamkeit von deinem Schützling auf dich zu lenken"
           }
         },
         {
@@ -315,7 +348,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "Strike back at an attacker (deal your damage, with disadvantage)"
+            "en": "Strike back at an attacker (deal your damage, with disadvantage)",
+            "de": "einen Angreifer zurückzuschlagen (verursache deinen Schaden, mit Nachteil)"
           }
         },
         {
@@ -323,7 +357,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "When you <b><i>go on the offense, cease to focus on defense, or the threat passes</i></b>, lose any Readiness that you hold."
+            "en": "When you <b><i>go on the offense, cease to focus on defense, or the threat passes</i></b>, lose any Readiness that you hold.",
+            "de": "Wenn du <b><i>in die Offensive gehst, dich nicht mehr auf die Verteidigung konzentrierst oder die Bedrohung vorüber ist</i></b>, verlierst du alle Bereitschaft, die du hältst."
           }
         },
         {
@@ -337,10 +372,12 @@
           "id": "results",
           "type": "results",
           "strongHit": {
-            "en": "Hold 3 Readiness (or 4 if you bear a shield)"
+            "en": "Hold 3 Readiness (or 4 if you bear a shield)",
+            "de": "Halte 3 Bereitschaft (oder 4, wenn du einen Schild trägst)"
           },
           "weakHit": {
-            "en": "Hold 1 Readiness (or 2 with a shield)."
+            "en": "Hold 1 Readiness (or 2 with a shield).",
+            "de": "Halte 1 Bereitschaft (oder 2 mit Schild)."
           }
         },
         {
@@ -355,23 +392,28 @@
           },
           "spendOptions": [
             {
-              "en": "Suffer an attack's damage/effects instead of your ward"
+              "en": "Suffer an attack's damage/effects instead of your ward",
+              "de": "den Schaden/die Wirkung eines Angriffs statt deines Schützlings zu erleiden"
             },
             {
-              "en": "Halve an attack's effect or damage"
+              "en": "Halve an attack's effect or damage",
+              "de": "die Wirkung oder den Schaden eines Angriffs zu halbieren"
             },
             {
-              "en": "Draw all attention from your ward to yourself"
+              "en": "Draw all attention from your ward to yourself",
+              "de": "alle Aufmerksamkeit von deinem Schützling auf dich zu lenken"
             },
             {
-              "en": "Strike back at an attacker (deal your damage, with disadvantage)"
+              "en": "Strike back at an attacker (deal your damage, with disadvantage)",
+              "de": "einen Angreifer zurückzuschlagen (verursache deinen Schaden, mit Nachteil)"
             }
           ],
           "gainNote": {
             "en": "10+: or 4 if you bear a shield; 7–9: or 2 with a shield"
           },
           "lostWhen": {
-            "en": "When you <b><i>go on the offense, cease to focus on defense, or the threat passes</i></b>, lose any Readiness that you hold."
+            "en": "When you <b><i>go on the offense, cease to focus on defense, or the threat passes</i></b>, lose any Readiness that you hold.",
+            "de": "Wenn du <b><i>in die Offensive gehst, dich nicht mehr auf die Verteidigung konzentrierst oder die Bedrohung vorüber ist</i></b>, verlierst du alle Bereitschaft, die du hältst."
           }
         }
       ],
@@ -386,7 +428,8 @@
         "page": 218
       },
       "name": {
-        "en": "Interfere"
+        "en": "Interfere",
+        "de": "Stören"
       },
       "tags": [
         "basic-move"
@@ -404,7 +447,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "When you try to foil another PC's action and neither of you back down, roll..."
+            "en": "When you try to foil another PC's action and neither of you back down, roll...",
+            "de": "Wenn du versuchst, die Handlung eines anderen SC zu vereiteln, und keiner von euch nachgibt, würfle …"
           }
         },
         {
@@ -412,7 +456,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "+STR to power through or test your might"
+            "en": "+STR to power through or test your might",
+            "de": "+STR, um dich durchzukämpfen oder deine Kraft zu erproben"
           }
         },
         {
@@ -420,7 +465,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "+DEX to employ speed, agility, or finesse"
+            "en": "+DEX to employ speed, agility, or finesse",
+            "de": "+DEX, um Schnelligkeit, Gewandtheit oder Finesse einzusetzen"
           }
         },
         {
@@ -428,7 +474,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "+CON to endure or hold steady"
+            "en": "+CON to endure or hold steady",
+            "de": "+CON, um auszuharren oder standzuhalten"
           }
         },
         {
@@ -436,7 +483,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "+INT to apply expertise or enact a clever plan"
+            "en": "+INT to apply expertise or enact a clever plan",
+            "de": "+INT, um Fachwissen anzuwenden oder einen klugen Plan umzusetzen"
           }
         },
         {
@@ -444,7 +492,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "+WIS to exert willpower or rely on your senses"
+            "en": "+WIS to exert willpower or rely on your senses",
+            "de": "+WIS, um Willenskraft aufzubringen oder dich auf deine Sinne zu verlassen"
           }
         },
         {
@@ -452,7 +501,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "+CHA to charm, bluff, impress, or fit in"
+            "en": "+CHA to charm, bluff, impress, or fit in",
+            "de": "+CHA, um zu bezaubern, zu bluffen, zu beeindrucken oder dich einzufügen"
           }
         },
         {
@@ -460,7 +510,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "<b>On a 10+</b>, they pick 1 from the list below; <b>on a 7-9</b>, they pick 1 from the list below but you are left off-balance, exposed, or otherwise vulnerable."
+            "en": "<b>On a 10+</b>, they pick 1 from the list below; <b>on a 7-9</b>, they pick 1 from the list below but you are left off-balance, exposed, or otherwise vulnerable.",
+            "de": "<b>Bei 10+</b> wählt der andere 1 aus der Liste unten; <b>bei 7-9</b> wählt er 1 aus der Liste unten, aber du bist aus dem Gleichgewicht, ungeschützt oder auf andere Weise verwundbar."
           }
         },
         {
@@ -468,7 +519,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "Do it anyway, but with disadvantage on their (next) roll"
+            "en": "Do it anyway, but with disadvantage on their (next) roll",
+            "de": "Es trotzdem tun, aber mit Nachteil auf seinen (nächsten) Wurf"
           }
         },
         {
@@ -495,14 +547,17 @@
           "id": "results",
           "type": "results",
           "strongHit": {
-            "en": "They pick 1 from the list below"
+            "en": "They pick 1 from the list below",
+            "de": "Wählt der andere 1 aus der Liste unten"
           },
           "weakHit": {
-            "en": "They pick 1 from the list below but you are left off-balance, exposed, or otherwise vulnerable."
+            "en": "They pick 1 from the list below but you are left off-balance, exposed, or otherwise vulnerable.",
+            "de": "Wählt er 1 aus der Liste unten, aber du bist aus dem Gleichgewicht, ungeschützt oder auf andere Weise verwundbar."
           },
           "list": [
             {
-              "en": "Do it anyway, but with disadvantage on their (next) roll"
+              "en": "Do it anyway, but with disadvantage on their (next) roll",
+              "de": "Es trotzdem tun, aber mit Nachteil auf seinen (nächsten) Wurf"
             },
             {
               "en": "Relent, change course, or otherwise allow their move to be foiled"
@@ -521,7 +576,8 @@
         "page": 220
       },
       "name": {
-        "en": "Know Things"
+        "en": "Know Things",
+        "de": "Dinge Wissen"
       },
       "tags": [
         "basic-move"
@@ -531,7 +587,8 @@
           "id": "trigger",
           "type": "trigger",
           "text": {
-            "en": "When you <b><i>consult your accumulated knowledge</i></b>"
+            "en": "When you <b><i>consult your accumulated knowledge</i></b>",
+            "de": "Wenn du <b><i>dein angesammeltes Wissen zurate ziehst</i></b>"
           }
         },
         {
@@ -539,7 +596,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "When you <b><i>consult your accumulated knowledge</i></b>, roll +INT: <b>on a 10+</b>, the GM will tell you something interesting and useful about the topic at hand; <b>on a 7-9</b>, the GM will tell you something interesting—it's on you to make it useful; <b>either way</b>, the GM might ask \"how do you know this?\""
+            "en": "When you <b><i>consult your accumulated knowledge</i></b>, roll +INT: <b>on a 10+</b>, the GM will tell you something interesting and useful about the topic at hand; <b>on a 7-9</b>, the GM will tell you something interesting—it's on you to make it useful; <b>either way</b>, the GM might ask \"how do you know this?\"",
+            "de": "Wenn du <b><i>dein angesammeltes Wissen zurate ziehst</i></b>, würfle +INT: <b>Bei 10+</b> sagt dir die SL etwas Interessantes und Nützliches über das anstehende Thema; <b>bei 7-9</b> sagt dir die SL etwas Interessantes – es liegt an dir, es nützlich zu machen; <b>in jedem Fall</b> fragt die SL vielleicht: „Woher weißt du das?“"
           }
         },
         {
@@ -553,13 +611,16 @@
           "id": "results",
           "type": "results",
           "strongHit": {
-            "en": "The GM will tell you something interesting and useful about the topic at hand"
+            "en": "The GM will tell you something interesting and useful about the topic at hand",
+            "de": "Sagt dir die SL etwas Interessantes und Nützliches über das anstehende Thema"
           },
           "weakHit": {
-            "en": "The GM will tell you something interesting—it's on you to make it useful"
+            "en": "The GM will tell you something interesting—it's on you to make it useful",
+            "de": "Sagt dir die SL etwas Interessantes – es liegt an dir, es nützlich zu machen"
           },
           "eitherWay": {
-            "en": "The GM might ask \"how do you know this?\""
+            "en": "The GM might ask \"how do you know this?\"",
+            "de": "Fragt die SL vielleicht: „Woher weißt du das?“"
           }
         }
       ],
@@ -574,7 +635,8 @@
         "page": 222
       },
       "name": {
-        "en": "Let Fly"
+        "en": "Let Fly",
+        "de": "Salve"
       },
       "tags": [
         "basic-move"
@@ -584,7 +646,8 @@
           "id": "trigger",
           "type": "trigger",
           "text": {
-            "en": "When you <b><i>take an easy shot with a ranged weapon</i></b>"
+            "en": "When you <b><i>take an easy shot with a ranged weapon</i></b>",
+            "de": "Wenn du <b><i>einen leichten Schuss mit einer Fernkampfwaffe abgibst</i></b>"
           }
         },
         {
@@ -592,7 +655,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "When you <b><i>take an easy shot with a ranged weapon</i></b>, deal your damage."
+            "en": "When you <b><i>take an easy shot with a ranged weapon</i></b>, deal your damage.",
+            "de": "Wenn du <b><i>einen leichten Schuss mit einer Fernkampfwaffe abgibst</i></b>, verursache deinen Schaden."
           }
         },
         {
@@ -600,7 +664,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "If <b><i>the shot is tricky or you're under pressure</i></b>, first roll +DEX: <b>on a 10+</b>, you have a clear shot, deal your damage; <b>on a 7-9</b>, pick 1:"
+            "en": "If <b><i>the shot is tricky or you're under pressure</i></b>, first roll +DEX: <b>on a 10+</b>, you have a clear shot, deal your damage; <b>on a 7-9</b>, pick 1:",
+            "de": "Wenn <b><i>der Schuss knifflig ist oder du unter Druck stehst</i></b>, würfle zuerst +DEX: <b>Bei 10+</b> hast du freies Schussfeld, verursache deinen Schaden; <b>bei 7-9</b> wähle 1:"
           }
         },
         {
@@ -608,7 +673,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "Deal your damage, but deplete your ammo (mark the next status by your weapon; don't pick this if your weapon lacks such statuses)"
+            "en": "Deal your damage, but deplete your ammo (mark the next status by your weapon; don't pick this if your weapon lacks such statuses)",
+            "de": "Verursache deinen Schaden, aber verbrauche deine Munition (kreuze den nächsten Status bei deiner Waffe an; wähle das nicht, wenn deine Waffe keine solchen Status hat)"
           }
         },
         {
@@ -616,7 +682,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "Hold steady and wait for a clear shot; when the moment arrives (GM's call), deal your damage"
+            "en": "Hold steady and wait for a clear shot; when the moment arrives (GM's call), deal your damage",
+            "de": "Halte ruhig und warte auf freies Schussfeld; wenn der Moment kommt (die SL entscheidet), verursache deinen Schaden"
           }
         },
         {
@@ -624,7 +691,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "Move to get a clear shot—exposing yourself to danger or giving up some advantage (GM says how)—then deal your damage"
+            "en": "Move to get a clear shot—exposing yourself to danger or giving up some advantage (GM says how)—then deal your damage",
+            "de": "Bewege dich, um freies Schussfeld zu bekommen – wobei du dich Gefahr aussetzt oder einen Vorteil aufgibst (die SL sagt, wie) –, dann verursache deinen Schaden"
           }
         },
         {
@@ -632,7 +700,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "Rush the shot and deal your damage, leading to a cost or complication of the GM's choice"
+            "en": "Rush the shot and deal your damage, leading to a cost or complication of the GM's choice",
+            "de": "Überstürze den Schuss und verursache deinen Schaden, was zu einem Preis oder einer Komplikation nach Wahl der SL führt"
           }
         },
         {
@@ -646,10 +715,12 @@
           "id": "results",
           "type": "results",
           "strongHit": {
-            "en": "You have a clear shot, deal your damage"
+            "en": "You have a clear shot, deal your damage",
+            "de": "Hast du freies Schussfeld, verursache deinen Schaden"
           },
           "weakHit": {
-            "en": "Pick 1:\n• Deal your damage, but deplete your ammo (mark the next status by your weapon; don't pick this if your weapon lacks such statuses)\n• Hold steady and wait for a clear shot; when the moment arrives (GM's call), deal your damage\n• Move to get a clear shot—exposing yourself to danger or giving up some advantage (GM says how)—then deal your damage\n• Rush the shot and deal your damage, leading to a cost or complication of the GM's choice"
+            "en": "Pick 1:\n• Deal your damage, but deplete your ammo (mark the next status by your weapon; don't pick this if your weapon lacks such statuses)\n• Hold steady and wait for a clear shot; when the moment arrives (GM's call), deal your damage\n• Move to get a clear shot—exposing yourself to danger or giving up some advantage (GM says how)—then deal your damage\n• Rush the shot and deal your damage, leading to a cost or complication of the GM's choice",
+            "de": "Wähle 1:\n• Verursache deinen Schaden, aber verbrauche deine Munition (kreuze den nächsten Status bei deiner Waffe an; wähle das nicht, wenn deine Waffe keine solchen Status hat)\n• Halte ruhig und warte auf freies Schussfeld; wenn der Moment kommt (die SL entscheidet), verursache deinen Schaden\n• Bewege dich, um freies Schussfeld zu bekommen – wobei du dich Gefahr aussetzt oder einen Vorteil aufgibst (die SL sagt, wie) –, dann verursache deinen Schaden\n• Überstürze den Schuss und verursache deinen Schaden, was zu einem Preis oder einer Komplikation nach Wahl der SL führt"
           }
         }
       ],
@@ -664,7 +735,8 @@
         "page": 224
       },
       "name": {
-        "en": "Persuade (vs. NPCs)"
+        "en": "Persuade (vs. NPCs)",
+        "de": "ÜBERZEUGEN (gegenüber NSC)"
       },
       "tags": [
         "basic-move"
@@ -674,7 +746,8 @@
           "id": "trigger",
           "type": "trigger",
           "text": {
-            "en": "When you <b><i>press or entice an NPC</i></b>"
+            "en": "When you <b><i>press or entice an NPC</i></b>",
+            "de": "Wenn du <b><i>einen NSC bedrängst oder lockst</i></b>"
           }
         },
         {
@@ -682,7 +755,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "When you <b><i>press or entice an NPC</i></b>, say what you want them to do (or not do). If they <b><i>have reason to resist</i></b>, roll +CHA: <b>on a 10+</b>, they either do as you want or reveal the easiest way to convince them; <b>on a 7-9</b>, they reveal something you can do to convince them, though it'll likely be costly, tricky, or distasteful."
+            "en": "When you <b><i>press or entice an NPC</i></b>, say what you want them to do (or not do). If they <b><i>have reason to resist</i></b>, roll +CHA: <b>on a 10+</b>, they either do as you want or reveal the easiest way to convince them; <b>on a 7-9</b>, they reveal something you can do to convince them, though it'll likely be costly, tricky, or distasteful.",
+            "de": "Wenn du <b><i>einen NSC bedrängst oder lockst</i></b>, sag, was er tun (oder lassen) soll. Wenn er <b><i>Grund hat, sich zu widersetzen</i></b>, würfle +CHA: <b>Bei 10+</b> tut er entweder, was du willst, oder verrät, wie man ihn am leichtesten überzeugen kann; <b>bei 7-9</b> verrät er etwas, womit du ihn überzeugen kannst, auch wenn es wahrscheinlich kostspielig, knifflig oder unangenehm ist."
           }
         },
         {
@@ -696,10 +770,12 @@
           "id": "results",
           "type": "results",
           "strongHit": {
-            "en": "They either do as you want or reveal the easiest way to convince them"
+            "en": "They either do as you want or reveal the easiest way to convince them",
+            "de": "Tut er entweder, was du willst, oder verrät, wie man ihn am leichtesten überzeugen kann"
           },
           "weakHit": {
-            "en": "They reveal something you can do to convince them, though it'll likely be costly, tricky, or distasteful."
+            "en": "They reveal something you can do to convince them, though it'll likely be costly, tricky, or distasteful.",
+            "de": "Verrät er etwas, womit du ihn überzeugen kannst, auch wenn es wahrscheinlich kostspielig, knifflig oder unangenehm ist."
           }
         }
       ],
@@ -714,7 +790,8 @@
         "page": 226
       },
       "name": {
-        "en": "Persuade (vs. PCs)"
+        "en": "Persuade (vs. PCs)",
+        "de": "ÜBERZEUGEN (gegenüber SC)"
       },
       "tags": [
         "basic-move"
@@ -724,7 +801,8 @@
           "id": "trigger",
           "type": "trigger",
           "text": {
-            "en": "When you <b><i>press or entice a PC and they resist</i></b>"
+            "en": "When you <b><i>press or entice a PC and they resist</i></b>",
+            "de": "Wenn du <b><i>einen SC bedrängst oder lockst und er sich widersetzt</i></b>"
           }
         },
         {
@@ -732,7 +810,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "When you <b><i>press or entice a PC and they resist</i></b>, ask their player: \"Could I possibly get you to do this, yes or no?\""
+            "en": "When you <b><i>press or entice a PC and they resist</i></b>, ask their player: \"Could I possibly get you to do this, yes or no?\"",
+            "de": "Wenn du <b><i>einen SC bedrängst oder lockst und er sich widersetzt</i></b>, frag seinen Spieler: „Könnte ich dich möglicherweise dazu bringen, das zu tun, ja oder nein?“"
           }
         },
         {
@@ -740,7 +819,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "If they say \"no,\" let it drop."
+            "en": "If they say \"no,\" let it drop.",
+            "de": "Sagt er „Nein“, lass es auf sich beruhen."
           }
         },
         {
@@ -748,7 +828,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "If they say \"yes,\" you can roll +CHA:"
+            "en": "If they say \"yes,\" you can roll +CHA:",
+            "de": "Sagt er „Ja“, kannst du +CHA würfeln:"
           }
         },
         {
@@ -756,7 +837,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "<b>on a 10+</b>, they mark XP if they do what you want, and if they don't, they must say how you could convince them; <b>on a 7-9</b>, they mark XP if they do what you want (but can refuse or make a counter-offer if they like)."
+            "en": "<b>on a 10+</b>, they mark XP if they do what you want, and if they don't, they must say how you could convince them; <b>on a 7-9</b>, they mark XP if they do what you want (but can refuse or make a counter-offer if they like).",
+            "de": "<b>Bei 10+</b> kreuzt er XP an, wenn er tut, was du willst, und wenn nicht, muss er sagen, wie du ihn überzeugen könntest; <b>bei 7-9</b> kreuzt er XP an, wenn er tut, was du willst (kann aber ablehnen oder ein Gegenangebot machen, wenn er möchte)."
           }
         },
         {
@@ -770,10 +852,12 @@
           "id": "results",
           "type": "results",
           "strongHit": {
-            "en": "They mark XP if they do what you want, and if they don't, they must say how you could convince them"
+            "en": "They mark XP if they do what you want, and if they don't, they must say how you could convince them",
+            "de": "Kreuzt er XP an, wenn er tut, was du willst, und wenn nicht, muss er sagen, wie du ihn überzeugen könntest"
           },
           "weakHit": {
-            "en": "They mark XP if they do what you want (but can refuse or make a counter-offer if they like)."
+            "en": "They mark XP if they do what you want (but can refuse or make a counter-offer if they like).",
+            "de": "Kreuzt er XP an, wenn er tut, was du willst (kann aber ablehnen oder ein Gegenangebot machen, wenn er möchte)."
           }
         }
       ],
@@ -788,7 +872,8 @@
         "page": 228
       },
       "name": {
-        "en": "Seek Insight"
+        "en": "Seek Insight",
+        "de": "Erkenntnis suchst"
       },
       "tags": [
         "basic-move"
@@ -798,7 +883,8 @@
           "id": "trigger",
           "type": "trigger",
           "text": {
-            "en": "When you <b><i>study a situation or person</i></b>"
+            "en": "When you <b><i>study a situation or person</i></b>",
+            "de": "Wenn du <b><i>eine Situation oder Person studierst</i></b>"
           }
         },
         {
@@ -806,7 +892,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "When you <b><i>study a situation or person</i></b>, looking to the GM for insight, roll +WIS: <b>on a 10+</b>, ask the GM 3 questions from the list below; <b>on a 7-9</b>, ask 1; <b>either way</b>, take advantage on your next move to act on the answers."
+            "en": "When you <b><i>study a situation or person</i></b>, looking to the GM for insight, roll +WIS: <b>on a 10+</b>, ask the GM 3 questions from the list below; <b>on a 7-9</b>, ask 1; <b>either way</b>, take advantage on your next move to act on the answers.",
+            "de": "Wenn du <b><i>eine Situation oder Person studierst</i></b> und dir von der SL Erkenntnis erhoffst, würfle +WIS: <b>Bei 10+</b> stelle der SL 3 Fragen aus der Liste unten; <b>bei 7-9</b> stelle 1; <b>in jedem Fall</b> hast du Vorteil auf deinen nächsten Spielzug, um nach den Antworten zu handeln."
           }
         },
         {
@@ -814,7 +901,8 @@
           "type": "text",
           "style": "question",
           "text": {
-            "en": "What happened here recently?"
+            "en": "What happened here recently?",
+            "de": "Was ist hier vor Kurzem geschehen?"
           }
         },
         {
@@ -822,7 +910,8 @@
           "type": "text",
           "style": "question",
           "text": {
-            "en": "What is about to happen?"
+            "en": "What is about to happen?",
+            "de": "Was wird gleich geschehen?"
           }
         },
         {
@@ -830,7 +919,8 @@
           "type": "text",
           "style": "question",
           "text": {
-            "en": "What should I be on the lookout for?"
+            "en": "What should I be on the lookout for?",
+            "de": "Wonach sollte ich Ausschau halten?"
           }
         },
         {
@@ -838,7 +928,8 @@
           "type": "text",
           "style": "question",
           "text": {
-            "en": "What here is useful or valuable to me?"
+            "en": "What here is useful or valuable to me?",
+            "de": "Was hier ist nützlich oder wertvoll für mich?"
           }
         },
         {
@@ -846,7 +937,8 @@
           "type": "text",
           "style": "question",
           "text": {
-            "en": "Who or what is really in control here?"
+            "en": "Who or what is really in control here?",
+            "de": "Wer oder was hat hier wirklich die Kontrolle?"
           }
         },
         {
@@ -854,7 +946,8 @@
           "type": "text",
           "style": "question",
           "text": {
-            "en": "What here is not what it appears to be?"
+            "en": "What here is not what it appears to be?",
+            "de": "Was hier ist nicht, wonach es aussieht?"
           }
         },
         {
@@ -868,32 +961,41 @@
           "id": "results",
           "type": "results",
           "strongHit": {
-            "en": "Ask the GM 3 questions from the list below"
+            "en": "Ask the GM 3 questions from the list below",
+            "de": "Stelle der SL 3 Fragen aus der Liste unten"
           },
           "weakHit": {
-            "en": "Ask 1"
+            "en": "Ask 1",
+            "de": "Stelle 1"
           },
           "eitherWay": {
-            "en": "Take advantage on your next move to act on the answers."
+            "en": "Take advantage on your next move to act on the answers.",
+            "de": "Hast du Vorteil auf deinen nächsten Spielzug, um nach den Antworten zu handeln."
           },
           "list": [
             {
-              "en": "What happened here recently?"
+              "en": "What happened here recently?",
+              "de": "Was ist hier vor Kurzem geschehen?"
             },
             {
-              "en": "What is about to happen?"
+              "en": "What is about to happen?",
+              "de": "Was wird gleich geschehen?"
             },
             {
-              "en": "What should I be on the lookout for?"
+              "en": "What should I be on the lookout for?",
+              "de": "Wonach sollte ich Ausschau halten?"
             },
             {
-              "en": "What here is useful or valuable to me?"
+              "en": "What here is useful or valuable to me?",
+              "de": "Was hier ist nützlich oder wertvoll für mich?"
             },
             {
-              "en": "Who or what is really in control here?"
+              "en": "Who or what is really in control here?",
+              "de": "Wer oder was hat hier wirklich die Kontrolle?"
             },
             {
-              "en": "What here is not what it appears to be?"
+              "en": "What here is not what it appears to be?",
+              "de": "Was hier ist nicht, wonach es aussieht?"
             }
           ]
         }

@@ -15,7 +15,8 @@
         "page": 105
       },
       "name": {
-        "en": "The Blessed"
+        "en": "The Blessed",
+        "de": "Der Gesegnete"
       },
       "tags": [
         "playbook"
@@ -26,7 +27,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "<i>Danu, the Great Mother, provides. We need only learn her secrets: the names by which the trees call each other; the mark made with redberry juice to ward off impure spirits; the language of the wolves. A thousand such secrets Danu keeps, to share with only her true children. Her Blessed.</i>"
+            "en": "<i>Danu, the Great Mother, provides. We need only learn her secrets: the names by which the trees call each other; the mark made with redberry juice to ward off impure spirits; the language of the wolves. A thousand such secrets Danu keeps, to share with only her true children. Her Blessed.</i>",
+            "de": "<i>Danu, die Große Mutter, sorgt für uns. Wir müssen nur ihre Geheimnisse lernen: die Namen, mit denen die Bäume einander rufen; das Zeichen aus Rotbeerensaft, das unreine Geister abwehrt; die Sprache der Wölfe. Tausend solcher Geheimnisse hütet Danu, um sie allein mit ihren wahren Kindern zu teilen. Mit ihren Gesegneten.</i>"
           }
         },
         {
@@ -34,21 +36,24 @@
           "type": "text",
           "style": "heading",
           "text": {
-            "en": "Background (Choose 1)"
+            "en": "Background (Choose 1)",
+            "de": "Hintergrund (Wähle 1)"
           }
         },
         {
           "id": "background",
           "type": "choice",
           "label": {
-            "en": "Background"
+            "en": "Background",
+            "de": "Hintergrund"
           },
           "pick": 1,
           "options": [
             {
               "id": "initiate",
               "label": {
-                "en": "Initiate"
+                "en": "Initiate",
+                "de": "Eingeweihter"
               },
               "details": [
                 {
@@ -56,7 +61,8 @@
                   "type": "text",
                   "style": "paragraph",
                   "text": {
-                    "en": "Stonetop has long been home to a sacred order, keepers of the old ways and speakers for Danu. You are one such initiate, the most gifted in generations. You gain the Rites of the Land move."
+                    "en": "Stonetop has long been home to a sacred order, keepers of the old ways and speakers for Danu. You are one such initiate, the most gifted in generations. You gain the Rites of the Land move.",
+                    "de": "Stonetop ist seit Langem Heimat eines heiligen Ordens, der die alten Wege hütet und für Danu spricht. Du bist einer dieser Eingeweihten – der begabteste seit Generationen. Du erhältst den Spielzug Riten des Landes."
                   }
                 },
                 {
@@ -64,7 +70,8 @@
                   "type": "text",
                   "style": "paragraph",
                   "text": {
-                    "en": "There are other initiates in Stonetop, serving the goddess and the village. They aid you as followers—see the Initiates of Danu insert. Who are they?"
+                    "en": "There are other initiates in Stonetop, serving the goddess and the village. They aid you as followers—see the Initiates of Danu insert. Who are they?",
+                    "de": "Es gibt weitere Eingeweihte in Stonetop, die der Göttin und dem Dorf dienen. Sie helfen dir als Gefolgsleute – siehe das Beiblatt Eingeweihte der Danu. Wer sind sie?"
                   }
                 },
                 {
@@ -72,21 +79,24 @@
                   "type": "text",
                   "style": "paragraph",
                   "text": {
-                    "en": "Choose 2 or 3:"
+                    "en": "Choose 2 or 3:",
+                    "de": "Wähle 2 oder 3:"
                   }
                 },
                 {
                   "id": "background/initiate",
                   "type": "choice",
                   "label": {
-                    "en": "Initiate"
+                    "en": "Initiate",
+                    "de": "Eingeweihter"
                   },
                   "pick": 3,
                   "options": [
                     {
                       "id": "enfys",
                       "label": {
-                        "en": "Enfys"
+                        "en": "Enfys",
+                        "de": "Enfys"
                       },
                       "details": [
                         {
@@ -94,7 +104,8 @@
                           "type": "text",
                           "style": "paragraph",
                           "text": {
-                            "en": "your acolyte, beloved by birds"
+                            "en": "your acolyte, beloved by birds",
+                            "de": "dein Novize, von den Vögeln geliebt"
                           }
                         }
                       ]
@@ -102,7 +113,8 @@
                     {
                       "id": "afon",
                       "label": {
-                        "en": "Afon"
+                        "en": "Afon",
+                        "de": "Afon"
                       },
                       "details": [
                         {
@@ -110,7 +122,8 @@
                           "type": "text",
                           "style": "paragraph",
                           "text": {
-                            "en": "strange and Fae-touched"
+                            "en": "strange and Fae-touched",
+                            "de": "seltsam und von den Fae berührt"
                           }
                         }
                       ]
@@ -118,7 +131,8 @@
                     {
                       "id": "gwendyl",
                       "label": {
-                        "en": "Gwendyl"
+                        "en": "Gwendyl",
+                        "de": "Gwendyl"
                       },
                       "details": [
                         {
@@ -126,7 +140,8 @@
                           "type": "text",
                           "style": "paragraph",
                           "text": {
-                            "en": "your mentor, a talented healer"
+                            "en": "your mentor, a talented healer",
+                            "de": "dein Mentor, ein begabter Heiler"
                           }
                         }
                       ]
@@ -134,7 +149,8 @@
                     {
                       "id": "olwin",
                       "label": {
-                        "en": "Olwin"
+                        "en": "Olwin",
+                        "de": "Olwin"
                       },
                       "details": [
                         {
@@ -142,7 +158,8 @@
                           "type": "text",
                           "style": "paragraph",
                           "text": {
-                            "en": "your anointed lover, seer of fates"
+                            "en": "your anointed lover, seer of fates",
+                            "de": "deine gesalbte Liebe, Seher der Schicksale"
                           }
                         }
                       ]
@@ -150,7 +167,8 @@
                     {
                       "id": "seren-the-eldest",
                       "label": {
-                        "en": "Seren the Eldest"
+                        "en": "Seren the Eldest",
+                        "de": "Seren die Älteste"
                       },
                       "details": [
                         {
@@ -158,7 +176,8 @@
                           "type": "text",
                           "style": "paragraph",
                           "text": {
-                            "en": "wise and hard as winter"
+                            "en": "wise and hard as winter",
+                            "de": "weise und hart wie der Winter"
                           }
                         }
                       ]
@@ -171,7 +190,8 @@
             {
               "id": "raised-by-wolves",
               "label": {
-                "en": "Raised by Wolves"
+                "en": "Raised by Wolves",
+                "de": "Von Wölfen Aufgezogen"
               },
               "details": [
                 {
@@ -179,7 +199,8 @@
                   "type": "text",
                   "style": "paragraph",
                   "text": {
-                    "en": "Maybe not by <i>wolves</i>, but you grew up in the wild. Beasts of land and air were your siblings. The sighing wind taught you language. The trees and rocks were your home. Were you one of the Forest Folk? Abandoned or orphaned? Lured into the Wood?"
+                    "en": "Maybe not by <i>wolves</i>, but you grew up in the wild. Beasts of land and air were your siblings. The sighing wind taught you language. The trees and rocks were your home. Were you one of the Forest Folk? Abandoned or orphaned? Lured into the Wood?",
+                    "de": "Vielleicht nicht von <i>Wölfen</i>, aber du bist in der Wildnis aufgewachsen. Die Tiere zu Land und in der Luft waren deine Geschwister. Der seufzende Wind lehrte dich die Sprache. Bäume und Felsen waren dein Zuhause. Gehörtest du zum Waldvolk (Forest Folk)? Wurdest du ausgesetzt oder verwaist? In den Wald gelockt?"
                   }
                 },
                 {
@@ -187,7 +208,8 @@
                   "type": "text",
                   "style": "paragraph",
                   "text": {
-                    "en": "Regardless, you get the Trackless Step move (go mark it now). Also, when you <b><i>Forage</i></b>, you have advantage."
+                    "en": "Regardless, you get the Trackless Step move (go mark it now). Also, when you <b><i>Forage</i></b>, you have advantage.",
+                    "de": "Wie auch immer, du erhältst den Spielzug Spurloser Schritt (kreuze ihn gleich an). Außerdem hast du Vorteil, wenn du <b><i>Nahrung suchst</i></b>."
                   }
                 },
                 {
@@ -195,7 +217,8 @@
                   "type": "text",
                   "style": "paragraph",
                   "text": {
-                    "en": "For some reason, you've made yourself known to Stonetop and perhaps you even call it home. But the ways of humans are still strange to you. Once per session, when <b><i>your wild ways offend or alienate you from someone</i></b>, mark XP."
+                    "en": "For some reason, you've made yourself known to Stonetop and perhaps you even call it home. But the ways of humans are still strange to you. Once per session, when <b><i>your wild ways offend or alienate you from someone</i></b>, mark XP.",
+                    "de": "Aus irgendeinem Grund hast du dich Stonetop zu erkennen gegeben und nennst es vielleicht sogar dein Zuhause. Doch die Wege der Menschen sind dir noch fremd. Einmal pro Sitzung, wenn <b><i>deine wilde Art jemanden vor den Kopf stößt oder dich jemandem entfremdet</i></b>, kreuze XP an."
                   }
                 }
               ]
@@ -203,7 +226,8 @@
             {
               "id": "vessel",
               "label": {
-                "en": "Vessel"
+                "en": "Vessel",
+                "de": "Gefäss"
               },
               "details": [
                 {
@@ -211,7 +235,8 @@
                   "type": "text",
                   "style": "paragraph",
                   "text": {
-                    "en": "A seed of Danu's power has taken root in your soul. Perhaps it has always been there and only recently sprouted. Or maybe it was planted in you during some portentous event."
+                    "en": "A seed of Danu's power has taken root in your soul. Perhaps it has always been there and only recently sprouted. Or maybe it was planted in you during some portentous event.",
+                    "de": "Ein Same von Danus Macht hat in deiner Seele Wurzeln geschlagen. Vielleicht war er immer schon da und ist erst kürzlich aufgegangen. Oder er wurde dir bei einem schicksalsträchtigen Ereignis eingepflanzt."
                   }
                 },
                 {
@@ -219,7 +244,8 @@
                   "type": "text",
                   "style": "paragraph",
                   "text": {
-                    "en": "Regardless, your dreams have been haunted by strange markings and symbols. You feel the mystic power in plants, stones, and soil. And you've felt the growing wrath of the Earth Mother as foul things begin to move about. Take the Danu's Grasp move (go mark it now)."
+                    "en": "Regardless, your dreams have been haunted by strange markings and symbols. You feel the mystic power in plants, stones, and soil. And you've felt the growing wrath of the Earth Mother as foul things begin to move about. Take the Danu's Grasp move (go mark it now).",
+                    "de": "Wie auch immer, deine Träume werden von seltsamen Zeichen und Symbolen heimgesucht. Du spürst die mystische Kraft in Pflanzen, Steinen und Erde. Und du hast den wachsenden Zorn der Erdmutter gespürt, während üble Dinge sich zu regen beginnen. Nimm den Spielzug Danus Griff (kreuze ihn gleich an)."
                   }
                 },
                 {
@@ -227,7 +253,8 @@
                   "type": "text",
                   "style": "paragraph",
                   "text": {
-                    "en": "Danu's power flows through you, but at great cost."
+                    "en": "Danu's power flows through you, but at great cost.",
+                    "de": "Danus Macht fließt durch dich, doch um einen hohen Preis."
                   }
                 },
                 {
@@ -235,7 +262,8 @@
                   "type": "text",
                   "style": "paragraph",
                   "text": {
-                    "en": "When you <b><i>would spend 1 Stock from your sacred pouch</i></b>, you may choose to lose 2d4 HP instead."
+                    "en": "When you <b><i>would spend 1 Stock from your sacred pouch</i></b>, you may choose to lose 2d4 HP instead.",
+                    "de": "Wenn du <b><i>1 Weihgut aus deinem geweihten Beutel ausgeben würdest</i></b>, kannst du stattdessen 2d4 HP verlieren."
                   }
                 }
               ]
@@ -247,21 +275,24 @@
           "type": "text",
           "style": "heading",
           "text": {
-            "en": "Instinct (Choose 1)"
+            "en": "Instinct (Choose 1)",
+            "de": "Instinkt (Wähle 1)"
           }
         },
         {
           "id": "instinct",
           "type": "choice",
           "label": {
-            "en": "Instinct"
+            "en": "Instinct",
+            "de": "Instinkt"
           },
           "pick": 1,
           "options": [
             {
               "id": "delight",
               "label": {
-                "en": "Delight"
+                "en": "Delight",
+                "de": "Entzücken"
               },
               "details": [
                 {
@@ -269,7 +300,8 @@
                   "type": "text",
                   "style": "paragraph",
                   "text": {
-                    "en": "To find beauty, in even the most ugly thing."
+                    "en": "To find beauty, in even the most ugly thing.",
+                    "de": "Schönheit zu finden, selbst im Hässlichsten."
                   }
                 }
               ]
@@ -277,7 +309,8 @@
             {
               "id": "detachment",
               "label": {
-                "en": "Detachment"
+                "en": "Detachment",
+                "de": "Distanz"
               },
               "details": [
                 {
@@ -285,7 +318,8 @@
                   "type": "text",
                   "style": "paragraph",
                   "text": {
-                    "en": "To remain unmoved, to be cold as winter."
+                    "en": "To remain unmoved, to be cold as winter.",
+                    "de": "Ungerührt zu bleiben, kalt zu sein wie der Winter."
                   }
                 }
               ]
@@ -293,7 +327,8 @@
             {
               "id": "nurture",
               "label": {
-                "en": "Nurture"
+                "en": "Nurture",
+                "de": "Hegen"
               },
               "details": [
                 {
@@ -301,7 +336,8 @@
                   "type": "text",
                   "style": "paragraph",
                   "text": {
-                    "en": "To help others grow, learn, or improve."
+                    "en": "To help others grow, learn, or improve.",
+                    "de": "Anderen zu helfen, zu wachsen, zu lernen oder sich zu bessern."
                   }
                 }
               ]
@@ -309,7 +345,8 @@
             {
               "id": "preservation",
               "label": {
-                "en": "Preservation"
+                "en": "Preservation",
+                "de": "Bewahrung"
               },
               "details": [
                 {
@@ -317,7 +354,8 @@
                   "type": "text",
                   "style": "paragraph",
                   "text": {
-                    "en": "To protect the natural world."
+                    "en": "To protect the natural world.",
+                    "de": "Die natürliche Welt zu schützen."
                   }
                 }
               ]
@@ -325,7 +363,8 @@
             {
               "id": "reverence",
               "label": {
-                "en": "Reverence"
+                "en": "Reverence",
+                "de": "Ehrfurcht"
               },
               "details": [
                 {
@@ -333,7 +372,8 @@
                   "type": "text",
                   "style": "paragraph",
                   "text": {
-                    "en": "To demand sacrifice to the spirits and Danu."
+                    "en": "To demand sacrifice to the spirits and Danu.",
+                    "de": "Opfer für die Geister und für Danu zu fordern."
                   }
                 }
               ]
@@ -341,7 +381,8 @@
             {
               "id": "write-in",
               "label": {
-                "en": "___"
+                "en": "___",
+                "de": "___"
               },
               "blank": true
             }
@@ -352,7 +393,8 @@
           "type": "text",
           "style": "heading",
           "text": {
-            "en": "Appearance"
+            "en": "Appearance",
+            "de": "Aussehen"
           }
         },
         {
@@ -360,33 +402,38 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "Choose 1 on each line, or make something up:"
+            "en": "Choose 1 on each line, or make something up:",
+            "de": "Wähle 1 pro Zeile oder denk dir etwas aus:"
           }
         },
         {
           "id": "appearance-1",
           "type": "choice",
           "label": {
-            "en": "Appearance"
+            "en": "Appearance",
+            "de": "Aussehen"
           },
           "pick": 1,
           "options": [
             {
               "id": "fresh-faced",
               "label": {
-                "en": "fresh-faced"
+                "en": "fresh-faced",
+                "de": "frisches Gesicht"
               }
             },
             {
               "id": "hale-and-hearty",
               "label": {
-                "en": "hale & hearty"
+                "en": "hale & hearty",
+                "de": "kernig & rüstig"
               }
             },
             {
               "id": "gray-and-wizened",
               "label": {
-                "en": "gray & wizened"
+                "en": "gray & wizened",
+                "de": "grau & verhutzelt"
               }
             }
           ]
@@ -395,26 +442,30 @@
           "id": "appearance-2",
           "type": "choice",
           "label": {
-            "en": "Appearance"
+            "en": "Appearance",
+            "de": "Aussehen"
           },
           "pick": 1,
           "options": [
             {
               "id": "imperious-voice",
               "label": {
-                "en": "imperious voice"
+                "en": "imperious voice",
+                "de": "gebieterische Stimme"
               }
             },
             {
               "id": "raspy-voice",
               "label": {
-                "en": "raspy voice"
+                "en": "raspy voice",
+                "de": "raue Stimme"
               }
             },
             {
               "id": "soothing-voice",
               "label": {
-                "en": "soothing voice"
+                "en": "soothing voice",
+                "de": "sanfte Stimme"
               }
             }
           ]
@@ -423,38 +474,44 @@
           "id": "appearance-3",
           "type": "choice",
           "label": {
-            "en": "Appearance"
+            "en": "Appearance",
+            "de": "Aussehen"
           },
           "pick": 1,
           "options": [
             {
               "id": "curvy",
               "label": {
-                "en": "curvy"
+                "en": "curvy",
+                "de": "rundlich"
               }
             },
             {
               "id": "strapping",
               "label": {
-                "en": "strapping"
+                "en": "strapping",
+                "de": "stämmig"
               }
             },
             {
               "id": "rail-thin",
               "label": {
-                "en": "rail-thin"
+                "en": "rail-thin",
+                "de": "spindeldürr"
               }
             },
             {
               "id": "solid",
               "label": {
-                "en": "solid"
+                "en": "solid",
+                "de": "kräftig"
               }
             },
             {
               "id": "willowy",
               "label": {
-                "en": "willowy"
+                "en": "willowy",
+                "de": "gertenschlank"
               }
             }
           ]
@@ -463,26 +520,30 @@
           "id": "appearance-4",
           "type": "choice",
           "label": {
-            "en": "Appearance"
+            "en": "Appearance",
+            "de": "Aussehen"
           },
           "pick": 1,
           "options": [
             {
               "id": "ceremonial-robes",
               "label": {
-                "en": "ceremonial robes"
+                "en": "ceremonial robes",
+                "de": "Zeremonialgewänder"
               }
             },
             {
               "id": "furs-leather",
               "label": {
-                "en": "furs, leather"
+                "en": "furs, leather",
+                "de": "Felle, Leder"
               }
             },
             {
               "id": "work-clothes",
               "label": {
-                "en": "work clothes"
+                "en": "work clothes",
+                "de": "Arbeitskleidung"
               }
             }
           ]
@@ -492,7 +553,8 @@
           "type": "text",
           "style": "heading",
           "text": {
-            "en": "Place of origin and name"
+            "en": "Place of origin and name",
+            "de": "Herkunft und Name"
           }
         },
         {
@@ -500,21 +562,24 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "Stonetop is your home, or close enough, but where are you (or your family) from originally? Pick 1 and a name to match (or make up something similar)."
+            "en": "Stonetop is your home, or close enough, but where are you (or your family) from originally? Pick 1 and a name to match (or make up something similar).",
+            "de": "Stonetop ist deine Heimat, oder fast, aber woher stammst du (oder deine Familie) ursprünglich? Wähle 1 und einen passenden Namen (oder erfinde etwas Ähnliches)."
           }
         },
         {
           "id": "origin",
           "type": "choice",
           "label": {
-            "en": "Place of origin and name"
+            "en": "Place of origin and name",
+            "de": "Herkunft und Name"
           },
           "pick": 1,
           "options": [
             {
               "id": "stonetop",
               "label": {
-                "en": "Stonetop"
+                "en": "Stonetop",
+                "de": "Stonetop"
               },
               "details": [
                 {
@@ -522,7 +587,8 @@
                   "type": "text",
                   "style": "paragraph",
                   "text": {
-                    "en": "Arwel, Blodwen, Brynmor, Celyn, Fflur, Gwynn, Tegwen, or Winned"
+                    "en": "Arwel, Blodwen, Brynmor, Celyn, Fflur, Gwynn, Tegwen, or Winned",
+                    "de": "Arwel, Blodwen, Brynmor, Celyn, Fflur, Gwynn, Tegwen oder Winned"
                   }
                 }
               ]
@@ -530,7 +596,8 @@
             {
               "id": "barrier-pass",
               "label": {
-                "en": "Barrier Pass"
+                "en": "Barrier Pass",
+                "de": "Der Riegelpass"
               },
               "details": [
                 {
@@ -538,7 +605,8 @@
                   "type": "text",
                   "style": "paragraph",
                   "text": {
-                    "en": "Alagh, Bora, Chambui, Enebish, Jalakai, Kamala, Sechen, or Todogen"
+                    "en": "Alagh, Bora, Chambui, Enebish, Jalakai, Kamala, Sechen, or Todogen",
+                    "de": "Alagh, Bora, Chambui, Enebish, Jalakai, Kamala, Sechen oder Todogen"
                   }
                 }
               ]
@@ -554,7 +622,8 @@
                   "type": "text",
                   "style": "paragraph",
                   "text": {
-                    "en": "Bejn, Decla, Franza, Irv, Ivet, Jak, Sibl, or Yez"
+                    "en": "Bejn, Decla, Franza, Irv, Ivet, Jak, Sibl, or Yez",
+                    "de": "Bejn, Decla, Franza, Irv, Ivet, Jak, Sibl oder Yez"
                   }
                 }
               ]
@@ -562,7 +631,8 @@
             {
               "id": "the-wild",
               "label": {
-                "en": "The Wild"
+                "en": "The Wild",
+                "de": "Die Wildnis"
               },
               "details": [
                 {
@@ -570,7 +640,8 @@
                   "type": "text",
                   "style": "paragraph",
                   "text": {
-                    "en": "mix and match 1-3 of these: Autumn, Badger, Big, Black, Bloody, Brave, Crow, Cub, Dark, Doe, Fang, Fierce, Flower, Gentle, Green, Grim, Hart, Leaf, Little, Lonely, Old, Owl, Pale, Pup, Quick, Quiet, Rain, Red, Sharp, Snake, Snow, Spring, Summer, Tall, Tree, Yellow, White, Wind, Winter, Wolf, Whisper"
+                    "en": "mix and match 1-3 of these: Autumn, Badger, Big, Black, Bloody, Brave, Crow, Cub, Dark, Doe, Fang, Fierce, Flower, Gentle, Green, Grim, Hart, Leaf, Little, Lonely, Old, Owl, Pale, Pup, Quick, Quiet, Rain, Red, Sharp, Snake, Snow, Spring, Summer, Tall, Tree, Yellow, White, Wind, Winter, Wolf, Whisper",
+                    "de": "kombiniere 1-3 hiervon nach Belieben: Herbst, Dachs, Groß, Schwarz, Blutig, Tapfer, Krähe, Junges, Dunkel, Ricke, Fang, Grimmig, Blume, Sanft, Grün, Düster, Hirsch, Blatt, Klein, Einsam, Alt, Eule, Bleich, Welpe, Flink, Still, Regen, Rot, Scharf, Schlange, Schnee, Frühling, Sommer, Lang, Baum, Gelb, Weiß, Wind, Winter, Wolf, Flüstern"
                   }
                 }
               ]
@@ -581,14 +652,16 @@
           "id": "name",
           "type": "fill-in",
           "label": {
-            "en": "I am called..."
+            "en": "I am called...",
+            "de": "Man nennt mich …"
           }
         },
         {
           "id": "pronouns",
           "type": "choice",
           "label": {
-            "en": "Pronouns"
+            "en": "Pronouns",
+            "de": "Pronomen"
           },
           "pick": 1,
           "appExtra": true,
@@ -596,25 +669,29 @@
             {
               "id": "he",
               "label": {
-                "en": "he"
+                "en": "he",
+                "de": "er"
               }
             },
             {
               "id": "she",
               "label": {
-                "en": "she"
+                "en": "she",
+                "de": "sie"
               }
             },
             {
               "id": "they",
               "label": {
-                "en": "they"
+                "en": "they",
+                "de": "they"
               }
             },
             {
               "id": "write-in",
               "label": {
-                "en": "___"
+                "en": "___",
+                "de": "___"
               },
               "blank": true
             }
@@ -625,7 +702,8 @@
           "type": "text",
           "style": "heading",
           "text": {
-            "en": "Stats"
+            "en": "Stats",
+            "de": "Werte"
           }
         },
         {
@@ -633,7 +711,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "Assign these scores: +2, +1, +1, +0, +0, -1. When a debility is marked, you roll with disadvantage."
+            "en": "Assign these scores: +2, +1, +1, +0, +0, -1. When a debility is marked, you roll with disadvantage.",
+            "de": "Verteile diese Werte: +2, +1, +1, +0, +0, -1. Ist eine Schwächung angekreuzt, würfelst du mit Nachteil."
           }
         },
         {
@@ -653,7 +732,8 @@
             {
               "id": "weakened",
               "label": {
-                "en": "weakened"
+                "en": "weakened",
+                "de": "weakened"
               },
               "stats": [
                 "STR",
@@ -663,7 +743,8 @@
             {
               "id": "dazed",
               "label": {
-                "en": "dazed"
+                "en": "dazed",
+                "de": "dazed"
               },
               "stats": [
                 "INT",
@@ -673,7 +754,8 @@
             {
               "id": "miserable",
               "label": {
-                "en": "miserable"
+                "en": "miserable",
+                "de": "miserable"
               },
               "stats": [
                 "CON",
@@ -686,7 +768,8 @@
           "id": "hp",
           "type": "track",
           "label": {
-            "en": "HP"
+            "en": "HP",
+            "de": "HP"
           },
           "style": "number",
           "maximum": 18
@@ -695,7 +778,8 @@
           "id": "armor",
           "type": "track",
           "label": {
-            "en": "Armor"
+            "en": "Armor",
+            "de": "Armor"
           },
           "style": "number"
         },
@@ -703,7 +787,8 @@
           "id": "xp",
           "type": "track",
           "label": {
-            "en": "XP"
+            "en": "XP",
+            "de": "XP"
           },
           "style": "number"
         },
@@ -711,7 +796,8 @@
           "id": "level",
           "type": "track",
           "label": {
-            "en": "Level"
+            "en": "Level",
+            "de": "Level"
           },
           "style": "number"
         },
@@ -720,14 +806,16 @@
           "type": "text",
           "style": "heading",
           "text": {
-            "en": "Special possessions (Pick 2, in addition to your sacred pouch)"
+            "en": "Special possessions (Pick 2, in addition to your sacred pouch)",
+            "de": "Besondere Besitztümer (Wähle 2, zusätzlich zu deinem geweihten Beutel)"
           }
         },
         {
           "id": "special-possessions",
           "type": "choice",
           "label": {
-            "en": "Special possessions"
+            "en": "Special possessions",
+            "de": "Besondere Besitztümer"
           },
           "pick": 2,
           "options": [
@@ -750,7 +838,8 @@
                   "type": "text",
                   "style": "paragraph",
                   "text": {
-                    "en": "Stock: ◇◇◇◇◇◇◇◇◇◇◇◇◇◇◇◇"
+                    "en": "Stock: ◇◇◇◇◇◇◇◇◇◇◇◇◇◇◇◇",
+                    "de": "Weihgut: ◇◇◇◇◇◇◇◇◇◇◇◇◇◇◇◇"
                   }
                 }
               ]
@@ -758,7 +847,8 @@
             {
               "id": "apiary",
               "label": {
-                "en": "Apiary"
+                "en": "Apiary",
+                "de": "Bienenstand"
               },
               "details": [
                 {
@@ -766,7 +856,8 @@
                   "type": "text",
                   "style": "paragraph",
                   "text": {
-                    "en": "beeswax, candles (<i>close</i>, <i>area</i>, lasts ~1 hr), honey, ◇ bee smokers, ◇ hat & veils, etc."
+                    "en": "beeswax, candles (<i>close</i>, <i>area</i>, lasts ~1 hr), honey, ◇ bee smokers, ◇ hat & veils, etc.",
+                    "de": "Bienenwachs, Kerzen (<i>nah</i>, <i>Fläche</i>, brennt ~1 Std.), Honig, ◇ Imkerpfeifen, ◇ Hüte & Schleier usw."
                   }
                 }
               ]
@@ -782,7 +873,8 @@
                   "type": "text",
                   "style": "paragraph",
                   "text": {
-                    "en": "Expend a use to produce something valuable to a spirit of the wild. Restore 1 use each season."
+                    "en": "Expend a use to produce something valuable to a spirit of the wild. Restore 1 use each season.",
+                    "de": "Verbrauche eine Anwendung, um etwas hervorzubringen, das einem Geist der Wildnis wertvoll ist. Stelle jede Jahreszeit 1 Anwendung wieder her."
                   }
                 }
               ]
@@ -790,7 +882,8 @@
             {
               "id": "goat-herd",
               "label": {
-                "en": "Goat herd"
+                "en": "Goat herd",
+                "de": "Ziegenherde"
               },
               "details": [
                 {
@@ -798,7 +891,8 @@
                   "type": "text",
                   "style": "paragraph",
                   "text": {
-                    "en": "milk, cheese, pelts, meat, blood, horn, wool, etc. Each season, 1 in 4 chance of having a bezoar (swallow it to cure poison)."
+                    "en": "milk, cheese, pelts, meat, blood, horn, wool, etc. Each season, 1 in 4 chance of having a bezoar (swallow it to cure poison).",
+                    "de": "Milch, Käse, Felle, Fleisch, Blut, Horn, Wolle usw. Jede Jahreszeit besteht eine Chance von 1 zu 4 auf einen Bezoar (verschluckt heilt er Vergiftungen)."
                   }
                 }
               ]
@@ -806,7 +900,8 @@
             {
               "id": "herb-garden",
               "label": {
-                "en": "Herb garden"
+                "en": "Herb garden",
+                "de": "Kräutergarten"
               },
               "details": [
                 {
@@ -814,7 +909,8 @@
                   "type": "text",
                   "style": "paragraph",
                   "text": {
-                    "en": "shears, mortars & pestles, herbs, seeds, remedies, mild poisons, ◇ spades, etc. Each spring, d4 uses of bendis root (<i>reach</i>, <i>area</i>, burns ~1 hr, fumes repel perversions of nature)."
+                    "en": "shears, mortars & pestles, herbs, seeds, remedies, mild poisons, ◇ spades, etc. Each spring, d4 uses of bendis root (<i>reach</i>, <i>area</i>, burns ~1 hr, fumes repel perversions of nature).",
+                    "de": "Scheren, Mörser & Stößel, Kräuter, Samen, Heilmittel, milde Gifte, ◇ Spaten usw. Jeden Frühling d4 Anwendungen Bendiswurzel (<i>Reichweite</i>, <i>Fläche</i>, brennt ~1 Std., die Dämpfe vertreiben Verkehrungen der Natur)."
                   }
                 }
               ]
@@ -822,7 +918,8 @@
             {
               "id": "mastiffs",
               "label": {
-                "en": "Mastiffs"
+                "en": "Mastiffs",
+                "de": "Doggen"
               },
               "details": [
                 {
@@ -838,7 +935,8 @@
                   "type": "text",
                   "style": "paragraph",
                   "text": {
-                    "en": "<b>Instinct</b> to bark & threaten; Cost: affection."
+                    "en": "<b>Instinct</b> to bark & threaten; Cost: affection.",
+                    "de": "<b>Instinkt</b>: bellen & drohen; Preis: Zuneigung."
                   }
                 },
                 {
@@ -846,7 +944,8 @@
                   "type": "text",
                   "style": "paragraph",
                   "text": {
-                    "en": "(discuss with GM)"
+                    "en": "(discuss with GM)",
+                    "de": "(mit der SL absprechen)"
                   }
                 }
               ]
@@ -859,7 +958,8 @@
           "type": "text",
           "style": "heading",
           "text": {
-            "en": "Moves"
+            "en": "Moves",
+            "de": "Spielzüge"
           }
         },
         {
@@ -867,7 +967,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "You start with Spirit Tongue, Call the Spirits, 1 from your Background, and 1 of your choice."
+            "en": "You start with Spirit Tongue, Call the Spirits, 1 from your Background, and 1 of your choice.",
+            "de": "Du startest mit Geisterzunge, Die Geister rufen, 1 Spielzug aus deinem Hintergrund und 1 nach Wahl."
           }
         },
         {
@@ -901,7 +1002,8 @@
           "id": "moves",
           "type": "entry-list",
           "label": {
-            "en": "Moves"
+            "en": "Moves",
+            "de": "Spielzüge"
           },
           "entryIds": [
             "move/the-blessed/amulets-and-talismans",
@@ -934,7 +1036,8 @@
           "type": "text",
           "style": "heading",
           "text": {
-            "en": "Sacred pouch"
+            "en": "Sacred pouch",
+            "de": "Geweihter Beutel"
           }
         },
         {
@@ -942,7 +1045,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "Your sacred pouch (<i>magical</i>) doesn't take up space in your inventory. It can hold up to 3 Stock (sacred herbs, powders, stones, pigments, chalks, clay, and so forth). Each time you gain an even-numbered level, your pouch can hold +1 Stock. When <b><i>anyone but you looks inside your sacred pouch and touches the materials therein</i></b>, the Stock is ruined."
+            "en": "Your sacred pouch (<i>magical</i>) doesn't take up space in your inventory. It can hold up to 3 Stock (sacred herbs, powders, stones, pigments, chalks, clay, and so forth). Each time you gain an even-numbered level, your pouch can hold +1 Stock. When <b><i>anyone but you looks inside your sacred pouch and touches the materials therein</i></b>, the Stock is ruined.",
+            "de": "Dein geweihter Beutel (<i>magisch</i>) nimmt keinen Platz in deinem Inventar ein. Er fasst bis zu 3 Weihgut (heilige Kräuter, Pulver, Steine, Pigmente, Kreiden, Ton und dergleichen). Jedes Mal, wenn du eine gerade Stufe erreichst, fasst dein Beutel +1 Weihgut. Wenn <b><i>irgendjemand außer dir in deinen geweihten Beutel schaut und die Materialien darin berührt</i></b>, ist das Weihgut verdorben."
           }
         },
         {
@@ -950,7 +1054,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "When you <b><i>have a few days of downtime in familiar terrain</i></b>, you may replenish your Stock."
+            "en": "When you <b><i>have a few days of downtime in familiar terrain</i></b>, you may replenish your Stock.",
+            "de": "Wenn du <b><i>ein paar Tage Ruhe in vertrautem Gelände hast</i></b>, kannst du dein Weihgut auffüllen."
           }
         },
         {
@@ -958,33 +1063,38 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "When you <b><i>Forage</i></b>, you can produce Stock instead of provisions."
+            "en": "When you <b><i>Forage</i></b>, you can produce Stock instead of provisions.",
+            "de": "Wenn du <b><i>Nahrung suchst</i></b>, kannst du statt Proviant Weihgut hervorbringen."
           }
         },
         {
           "id": "sacred-pouch-1-1",
           "type": "choice",
           "label": {
-            "en": "Your sacred pouch is..."
+            "en": "Your sacred pouch is...",
+            "de": "Dein geweihter Beutel ist …"
           },
           "pick": 1,
           "options": [
             {
               "id": "an-heirloom",
               "label": {
-                "en": "an heirloom"
+                "en": "an heirloom",
+                "de": "ein Erbstück eigens"
               }
             },
             {
               "id": "made-just-for-you",
               "label": {
-                "en": "made just for you"
+                "en": "made just for you",
+                "de": "für dich gefertigt deine"
               }
             },
             {
               "id": "your-own-work",
               "label": {
-                "en": "your own work"
+                "en": "your own work",
+                "de": "eigene Arbeit"
               }
             }
           ]
@@ -993,38 +1103,44 @@
           "id": "sacred-pouch-1-2",
           "type": "choice",
           "label": {
-            "en": "Your sacred pouch is..."
+            "en": "Your sacred pouch is...",
+            "de": "Dein geweihter Beutel ist …"
           },
           "pick": 1,
           "options": [
             {
               "id": "fur",
               "label": {
-                "en": "fur"
+                "en": "fur",
+                "de": "Fell"
               }
             },
             {
               "id": "drakescale",
               "label": {
-                "en": "drakescale"
+                "en": "drakescale",
+                "de": "Drakenschuppe"
               }
             },
             {
               "id": "leather",
               "label": {
-                "en": "leather"
+                "en": "leather",
+                "de": "Leder"
               }
             },
             {
               "id": "woven",
               "label": {
-                "en": "woven"
+                "en": "woven",
+                "de": "gewebt"
               }
             },
             {
               "id": "demonflesh",
               "label": {
-                "en": "demonflesh"
+                "en": "demonflesh",
+                "de": "Dämonenhaut"
               }
             }
           ]
@@ -1033,32 +1149,37 @@
           "id": "sacred-pouch-1-3",
           "type": "choice",
           "label": {
-            "en": "Your sacred pouch is..."
+            "en": "Your sacred pouch is...",
+            "de": "Dein geweihter Beutel ist …"
           },
           "pick": 1,
           "options": [
             {
               "id": "unadorned",
               "label": {
-                "en": "unadorned"
+                "en": "unadorned",
+                "de": "schmucklos"
               }
             },
             {
               "id": "beadwork",
               "label": {
-                "en": "beadwork"
+                "en": "beadwork",
+                "de": "Perlenstickerei"
               }
             },
             {
               "id": "rich-dyes",
               "label": {
-                "en": "rich dyes"
+                "en": "rich dyes",
+                "de": "satte Farben"
               }
             },
             {
               "id": "runes",
               "label": {
-                "en": "runes"
+                "en": "runes",
+                "de": "Runen"
               }
             }
           ]
@@ -1067,32 +1188,37 @@
           "id": "sacred-pouch-2",
           "type": "choice",
           "label": {
-            "en": "What remarkable trait does it possess?"
+            "en": "What remarkable trait does it possess?",
+            "de": "Welche bemerkenswerte Eigenschaft besitzt er?"
           },
           "pick": 1,
           "options": [
             {
               "id": "it-cannot-be-cut-torn-or-burned-by-any-natural-means",
               "label": {
-                "en": "It cannot be cut, torn, or burned by any natural means."
+                "en": "It cannot be cut, torn, or burned by any natural means.",
+                "de": "Er lässt sich mit natürlichen Mitteln weder zerschneiden noch zerreißen noch verbrennen."
               }
             },
             {
               "id": "unless-someone-is-specifically-searching-for-your-pouch-they-will-ignore-its-presence",
               "label": {
-                "en": "Unless someone is specifically searching for your pouch, they will ignore its presence."
+                "en": "Unless someone is specifically searching for your pouch, they will ignore its presence.",
+                "de": "Sofern nicht jemand gezielt nach deinem Beutel sucht, wird seine Anwesenheit übersehen."
               }
             },
             {
               "id": "so-long-as-the-pouch-is-sealed-nothing-within-can-be-detected-or-found-by-magic-nor-can-anything-within-escape-or-affect-the-outside-world",
               "label": {
-                "en": "So long as the pouch is sealed, nothing within can be detected or found by magic, nor can anything within escape or affect the outside world."
+                "en": "So long as the pouch is sealed, nothing within can be detected or found by magic, nor can anything within escape or affect the outside world.",
+                "de": "Solange der Beutel verschlossen ist, kann nichts darin durch Magie entdeckt oder gefunden werden, noch kann etwas darin entkommen oder auf die Außenwelt einwirken."
               }
             },
             {
               "id": "unnatural-and-unclean-creatures-cannot-bear-to-touch-it",
               "label": {
-                "en": "Unnatural and unclean creatures cannot bear to touch it."
+                "en": "Unnatural and unclean creatures cannot bear to touch it.",
+                "de": "Unnatürliche und unreine Kreaturen ertragen es nicht, ihn zu berühren."
               }
             }
           ]
@@ -1102,39 +1228,45 @@
           "type": "text",
           "style": "heading",
           "text": {
-            "en": "The Earth Mother"
+            "en": "The Earth Mother",
+            "de": "Die Erdmutter"
           }
         },
         {
           "id": "the-earth-mother-1",
           "type": "choice",
           "label": {
-            "en": "Danu has long been revered by all peoples, though not always worshipped or served by priests. In Stonetop's Pavilion of the Gods, Danu's shrine is..."
+            "en": "Danu has long been revered by all peoples, though not always worshipped or served by priests. In Stonetop's Pavilion of the Gods, Danu's shrine is...",
+            "de": "Danu wird seit Langem von allen Völkern verehrt, wenn auch nicht immer angebetet oder von Priestern bedient. In Stonetops Pavillon der Götter ist Danus Schrein …"
           },
           "pick": 1,
           "options": [
             {
               "id": "loved-well-used-dripping-with-offerings-and-petitions",
               "label": {
-                "en": "... loved, well-used, dripping with offerings and petitions."
+                "en": "... loved, well-used, dripping with offerings and petitions.",
+                "de": "… geliebt, viel besucht, überquellend von Opfergaben und Bitten."
               }
             },
             {
               "id": "little-more-than-a-token-of-respect-for-her-holy-places-are-anywhere-but-here",
               "label": {
-                "en": "... little more than a token of respect, for her holy places are anywhere but here."
+                "en": "... little more than a token of respect, for her holy places are anywhere but here.",
+                "de": "… kaum mehr als eine Geste der Achtung, denn ihre heiligen Orte liegen überall, nur nicht hier."
               }
             },
             {
               "id": "given-wide-berth-by-most-and-approached-only-with-care-and-propitiation",
               "label": {
-                "en": "... given wide berth by most, and approached only with care and propitiation."
+                "en": "... given wide berth by most, and approached only with care and propitiation.",
+                "de": "… wird von den meisten weiträumig gemieden und nur mit Vorsicht und Besänftigung aufgesucht."
               }
             },
             {
               "id": "neglected-and-all-but-forgotten-except-by-a-few",
               "label": {
-                "en": "... neglected and all but forgotten, except by a few."
+                "en": "... neglected and all but forgotten, except by a few.",
+                "de": "… vernachlässigt und so gut wie vergessen, bis auf wenige."
               }
             }
           ]
@@ -1143,56 +1275,65 @@
           "id": "the-earth-mother-2",
           "type": "choice",
           "label": {
-            "en": "What do the folk of Stonetop leave as offerings?"
+            "en": "What do the folk of Stonetop leave as offerings?",
+            "de": "Was lassen die Leute von Stonetop als Opfergaben zurück?"
           },
           "pick": 3,
           "options": [
             {
               "id": "fruits-of-harvest",
               "label": {
-                "en": "fruits of harvest"
+                "en": "fruits of harvest",
+                "de": "Früchte der Ernte"
               }
             },
             {
               "id": "figurines-effigies",
               "label": {
-                "en": "figurines/effigies"
+                "en": "figurines/effigies",
+                "de": "Figuren/Bildnisse"
               }
             },
             {
               "id": "whisky-spirits",
               "label": {
-                "en": "whisky/spirits"
+                "en": "whisky/spirits",
+                "de": "Whisky/Branntwein"
               }
             },
             {
               "id": "salt-crystals",
               "label": {
-                "en": "salt/crystals"
+                "en": "salt/crystals",
+                "de": "Salz/Kristalle"
               }
             },
             {
               "id": "pure-rain-water",
               "label": {
-                "en": "pure rain water"
+                "en": "pure rain water",
+                "de": "reines Regenwasser Nägel/Werkzeug"
               }
             },
             {
               "id": "metal-nails-tools",
               "label": {
-                "en": "metal nails/tools"
+                "en": "metal nails/tools",
+                "de": "aus Metall"
               }
             },
             {
               "id": "blood-burnt-flesh",
               "label": {
-                "en": "blood/burnt flesh"
+                "en": "blood/burnt flesh",
+                "de": "Blut/verbranntes Fleisch"
               }
             },
             {
               "id": "incense-sage-bark",
               "label": {
-                "en": "incense/sage bark"
+                "en": "incense/sage bark",
+                "de": "Weihrauch/Salbei Rinde"
               }
             }
           ],
@@ -1203,7 +1344,8 @@
           "type": "text",
           "style": "heading",
           "text": {
-            "en": "Introductions"
+            "en": "Introductions",
+            "de": "Vorstellungsrunde"
           }
         },
         {
@@ -1211,7 +1353,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "Wait here for everyone else. When everyone's ready, take turns introducing your characters. When <b><i>someone reveals something and you want to know more</i></b>, ask them about it. When <b><i>someone asks you a question</i></b>, answer it truthfully."
+            "en": "Wait here for everyone else. When everyone's ready, take turns introducing your characters. When <b><i>someone reveals something and you want to know more</i></b>, ask them about it. When <b><i>someone asks you a question</i></b>, answer it truthfully.",
+            "de": "Warte hier auf alle anderen. Wenn alle bereit sind, stellt eure Charaktere reihum vor. Wenn <b><i>jemand etwas offenbart und du mehr wissen willst</i></b>, frag danach. Wenn <b><i>dir jemand eine Frage stellt</i></b>, antworte wahrheitsgemäß."
           }
         },
         {
@@ -1220,7 +1363,8 @@
           "style": "step",
           "number": 1,
           "text": {
-            "en": "On your first turn, <b>introduce yourself</b> by name, pronouns, background, origin, and appearance."
+            "en": "On your first turn, <b>introduce yourself</b> by name, pronouns, background, origin, and appearance.",
+            "de": "Bei deinem ersten Zug <b>stell dich vor</b>: Name, Pronomen, Hintergrund, Herkunft und Aussehen."
           }
         },
         {
@@ -1229,7 +1373,8 @@
           "style": "step",
           "number": 2,
           "text": {
-            "en": "On your second turn, <b>describe your special possessions</b> and how you contribute to the village (beyond working the fields)."
+            "en": "On your second turn, <b>describe your special possessions</b> and how you contribute to the village (beyond working the fields).",
+            "de": "Bei deinem zweiten Zug <b>beschreibe deine besonderen Besitztümer</b> und wie du zum Dorf beiträgst (über die Feldarbeit hinaus)."
           }
         },
         {
@@ -1238,7 +1383,8 @@
           "style": "step",
           "number": 3,
           "text": {
-            "en": "On your third turn, <b>describe your sacred pouch</b> and its remarkable trait. Then, <b>tell us about Danu's shrine</b> in Stonetop and how she is worshipped."
+            "en": "On your third turn, <b>describe your sacred pouch</b> and its remarkable trait. Then, <b>tell us about Danu's shrine</b> in Stonetop and how she is worshipped.",
+            "de": "Bei deinem dritten Zug <b>beschreibe deinen geweihten Beutel</b> und seine bemerkenswerte Eigenschaft. Dann <b>erzähl uns von Danus Schrein</b> in Stonetop und davon, wie sie verehrt wird."
           }
         },
         {
@@ -1247,7 +1393,8 @@
           "style": "step",
           "number": 4,
           "text": {
-            "en": "On your next turn, <b>answer one of the following</b>, naming one or more NPCs who live in Stonetop."
+            "en": "On your next turn, <b>answer one of the following</b>, naming one or more NPCs who live in Stonetop.",
+            "de": "Bei deinem nächsten Zug <b>beantworte eine der folgenden Fragen</b> und nenne einen oder mehrere NSC, die in Stonetop leben."
           }
         },
         {
@@ -1255,7 +1402,8 @@
           "type": "text",
           "style": "question",
           "text": {
-            "en": "Who is your closest kin?"
+            "en": "Who is your closest kin?",
+            "de": "Wer ist dein engster Verwandter?"
           }
         },
         {
@@ -1263,7 +1411,8 @@
           "type": "text",
           "style": "question",
           "text": {
-            "en": "Whose heart & soul is entwined with yours?"
+            "en": "Whose heart & soul is entwined with yours?",
+            "de": "Wessen Herz und Seele ist mit deiner verwoben?"
           }
         },
         {
@@ -1271,7 +1420,8 @@
           "type": "text",
           "style": "question",
           "text": {
-            "en": "Who taught you the secret ways?"
+            "en": "Who taught you the secret ways?",
+            "de": "Wer hat dich die geheimen Wege gelehrt?"
           }
         },
         {
@@ -1279,7 +1429,8 @@
           "type": "text",
           "style": "question",
           "text": {
-            "en": "Who is beloved by the goddess, your charge to nurture/guide/protect/heal?"
+            "en": "Who is beloved by the goddess, your charge to nurture/guide/protect/heal?",
+            "de": "Wer ist der Göttin lieb und teuer und dir anvertraut, um ihn zu hegen/leiten/schützen/heilen?"
           }
         },
         {
@@ -1288,7 +1439,8 @@
           "style": "step",
           "number": 5,
           "text": {
-            "en": "Go around again. Answer another question from 4, or pass. When everyone has passed, go on."
+            "en": "Go around again. Answer another question from 4, or pass. When everyone has passed, go on.",
+            "de": "Noch eine Runde. Beantworte eine weitere Frage aus 4 oder passe. Wenn alle gepasst haben, geht weiter."
           }
         },
         {
@@ -1297,7 +1449,8 @@
           "style": "step",
           "number": 6,
           "text": {
-            "en": "On your next turn, <b>ask your fellow PCs one of these</b>. When others ask you, answer as you like."
+            "en": "On your next turn, <b>ask your fellow PCs one of these</b>. When others ask you, answer as you like.",
+            "de": "Bei deinem nächsten Zug <b>stell deinen Mit-SC eine dieser Fragen</b>. Wenn andere dich fragen, antworte, wie du magst."
           }
         },
         {
@@ -1305,7 +1458,8 @@
           "type": "text",
           "style": "question",
           "text": {
-            "en": "Which one of you do the spirits whisper of?"
+            "en": "Which one of you do the spirits whisper of?",
+            "de": "Von wem von euch flüstern die Geister?"
           }
         },
         {
@@ -1313,7 +1467,8 @@
           "type": "text",
           "style": "question",
           "text": {
-            "en": "Which one of you has joined me in a sacred rite?"
+            "en": "Which one of you has joined me in a sacred rite?",
+            "de": "Wer von euch hat mit mir einen heiligen Ritus begangen?"
           }
         },
         {
@@ -1321,7 +1476,8 @@
           "type": "text",
           "style": "question",
           "text": {
-            "en": "Which of you has made a blood-oath with me?"
+            "en": "Which of you has made a blood-oath with me?",
+            "de": "Wer von euch hat mit mir einen Bluteid geschworen?"
           }
         },
         {
@@ -1329,7 +1485,8 @@
           "type": "text",
           "style": "question",
           "text": {
-            "en": "Which one of you doubts the power of Danu?"
+            "en": "Which one of you doubts the power of Danu?",
+            "de": "Wer von euch zweifelt an Danus Macht?"
           }
         },
         {
@@ -1338,7 +1495,8 @@
           "style": "step",
           "number": 7,
           "text": {
-            "en": "Go around again. Ask another question from 6, or pass. When everyone has passed, go on."
+            "en": "Go around again. Ask another question from 6, or pass. When everyone has passed, go on.",
+            "de": "Noch eine Runde. Stell eine weitere Frage aus 6 oder passe. Wenn alle gepasst haben, geht weiter."
           }
         },
         {
@@ -1347,7 +1505,8 @@
           "style": "step",
           "number": 8,
           "text": {
-            "en": "Add your home to the steading playbook. When everyone is done, let spring burst forth!"
+            "en": "Add your home to the steading playbook. When everyone is done, let spring burst forth!",
+            "de": "Trag dein Zuhause ins Siedlungs-Spielbuch ein. Wenn alle fertig sind, lasst den Frühling hereinbrechen!"
           }
         }
       ],
@@ -1386,7 +1545,8 @@
         "page": 106
       },
       "name": {
-        "en": "Amulets & Talismans"
+        "en": "Amulets & Talismans",
+        "de": "Amulette & Talismane"
       },
       "tags": [
         "playbook-move",
@@ -1397,14 +1557,16 @@
           "id": "taken",
           "type": "checkbox",
           "label": {
-            "en": "Amulets & Talismans"
+            "en": "Amulets & Talismans",
+            "de": "Amulette & Talismane"
           }
         },
         {
           "id": "trigger",
           "type": "trigger",
           "text": {
-            "en": "When you <b><i>craft a protective charm for someone</i></b>"
+            "en": "When you <b><i>craft a protective charm for someone</i></b>",
+            "de": "Wenn du <b><i>für jemanden einen Schutztalisman fertigst</i></b>"
           }
         },
         {
@@ -1412,7 +1574,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "When you <b><i>craft a protective charm for someone</i></b>, spend 1 Stock and name a source of harm (fire, stabbing, etc.). When they <b><i>would suffer such harm while bearing your charm</i></b>, roll +INT: <b>on a 10+</b>, they ignore the harm entirely; <b>on a 7-9</b>, they suffer only half the damage or effect; <b>on a 6-</b>, they suffer the harm normally. One can benefit from only 1 charm at a time, and it loses its potency after 1 use."
+            "en": "When you <b><i>craft a protective charm for someone</i></b>, spend 1 Stock and name a source of harm (fire, stabbing, etc.). When they <b><i>would suffer such harm while bearing your charm</i></b>, roll +INT: <b>on a 10+</b>, they ignore the harm entirely; <b>on a 7-9</b>, they suffer only half the damage or effect; <b>on a 6-</b>, they suffer the harm normally. One can benefit from only 1 charm at a time, and it loses its potency after 1 use.",
+            "de": "Wenn du <b><i>für jemanden einen Schutztalisman fertigst</i></b>, gib 1 Weihgut aus und benenne eine Schadensquelle (Feuer, Stiche usw.). Wenn <b><i>die Person solchen Schaden erleiden würde, während sie deinen Talisman trägt</i></b>, würfle +INT: <b>bei 10+</b> ignoriert sie den Schaden völlig; <b>bei 7-9</b> erleidet sie nur den halben Schaden oder die halbe Wirkung; <b>bei 6-</b> erleidet sie den Schaden ganz normal. Man kann von jeweils nur 1 Talisman profitieren, und er verliert nach 1 Anwendung seine Kraft."
           }
         },
         {
@@ -1426,13 +1589,16 @@
           "id": "results",
           "type": "results",
           "strongHit": {
-            "en": "They ignore the harm entirely"
+            "en": "They ignore the harm entirely",
+            "de": "Ignoriert sie den Schaden völlig"
           },
           "weakHit": {
-            "en": "They suffer only half the damage or effect"
+            "en": "They suffer only half the damage or effect",
+            "de": "Erleidet sie nur den halben Schaden oder die halbe Wirkung"
           },
           "miss": {
-            "en": "They suffer the harm normally. One can benefit from only 1 charm at a time, and it loses its potency after 1 use."
+            "en": "They suffer the harm normally. One can benefit from only 1 charm at a time, and it loses its potency after 1 use.",
+            "de": "Erleidet sie den Schaden ganz normal. Man kann von jeweils nur 1 Talisman profitieren, und er verliert nach 1 Anwendung seine Kraft."
           }
         }
       ],
@@ -1449,7 +1615,8 @@
         "page": 106
       },
       "name": {
-        "en": "Barkskin"
+        "en": "Barkskin",
+        "de": "Borkenhaut"
       },
       "tags": [
         "playbook-move",
@@ -1460,14 +1627,16 @@
           "id": "taken",
           "type": "checkbox",
           "label": {
-            "en": "Barkskin"
+            "en": "Barkskin",
+            "de": "Borkenhaut"
           }
         },
         {
           "id": "trigger",
           "type": "trigger",
           "text": {
-            "en": "When you <b><i>are touching the earth</i></b>"
+            "en": "When you <b><i>are touching the earth</i></b>",
+            "de": "Solange du <b><i>die Erde berührst</i></b>"
           }
         },
         {
@@ -1475,7 +1644,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "When you <b><i>are touching the earth</i></b>, you have 2 armor. When you <b><i>mark another with 1 Stock</i></b>, they gain this benefit so long as the mark remains."
+            "en": "When you <b><i>are touching the earth</i></b>, you have 2 armor. When you <b><i>mark another with 1 Stock</i></b>, they gain this benefit so long as the mark remains.",
+            "de": "Solange du <b><i>die Erde berührst</i></b>, hast du 2 Rüstung. Wenn du <b><i>eine andere Person mit 1 Weihgut zeichnest</i></b>, erhält sie diesen Vorteil, solange das Zeichen bleibt."
           }
         }
       ],
@@ -1492,7 +1662,8 @@
         "page": 106
       },
       "name": {
-        "en": "Big Magic"
+        "en": "Big Magic",
+        "de": "Grosse Magie"
       },
       "tags": [
         "playbook-move",
@@ -1503,7 +1674,8 @@
           "id": "taken",
           "type": "checkbox",
           "label": {
-            "en": "Big Magic"
+            "en": "Big Magic",
+            "de": "Grosse Magie"
           },
           "timesTakeable": 2
         },
@@ -1512,7 +1684,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "Each time you take this move, choose an additional remarkable trait for your sacred pouch and increase your max Stock by 2."
+            "en": "Each time you take this move, choose an additional remarkable trait for your sacred pouch and increase your max Stock by 2.",
+            "de": "Jedes Mal, wenn du diesen Spielzug nimmst, wähle eine weitere bemerkenswerte Eigenschaft für deinen geweihten Beutel und erhöhe dein maximales Weihgut um 2."
           }
         }
       ],
@@ -1529,7 +1702,8 @@
         "page": 106
       },
       "name": {
-        "en": "Danu's Grasp"
+        "en": "Danu's Grasp",
+        "de": "Danus Griff"
       },
       "tags": [
         "playbook-move",
@@ -1540,14 +1714,16 @@
           "id": "taken",
           "type": "checkbox",
           "label": {
-            "en": "Danu's Grasp"
+            "en": "Danu's Grasp",
+            "de": "Danus Griff"
           }
         },
         {
           "id": "trigger",
           "type": "trigger",
           "text": {
-            "en": "When you <b><i>call on the world itself to bind a spirit or a perversion of nature</i></b>"
+            "en": "When you <b><i>call on the world itself to bind a spirit or a perversion of nature</i></b>",
+            "de": "Wenn du <b><i>die Welt selbst anrufst, um einen Geist oder eine Verkehrung der Natur zu binden</i></b>"
           }
         },
         {
@@ -1555,7 +1731,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "When you <b><i>call on the world itself to bind a spirit or a perversion of nature</i></b>, spend 1 Stock and roll +WIS:"
+            "en": "When you <b><i>call on the world itself to bind a spirit or a perversion of nature</i></b>, spend 1 Stock and roll +WIS:",
+            "de": "Wenn du <b><i>die Welt selbst anrufst, um einen Geist oder eine Verkehrung der Natur zu binden</i></b>, gib 1 Weihgut aus und würfle +WIS:"
           }
         },
         {
@@ -1563,7 +1740,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "<b>on a 7-9</b>, roots, vines, and earth pull at them, and they pick 1; <b>on a 10+</b>, as a 7-9, but both apply."
+            "en": "<b>on a 7-9</b>, roots, vines, and earth pull at them, and they pick 1; <b>on a 10+</b>, as a 7-9, but both apply.",
+            "de": "<b>bei 7-9</b> zerren Wurzeln, Ranken und Erde an ihnen, und sie wählen 1; <b>bei 10+</b> wie bei 7-9, doch beides trifft zu."
           }
         },
         {
@@ -1571,7 +1749,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "They're restrained, unable to act freely until your focus slips or they tear their way free"
+            "en": "They're restrained, unable to act freely until your focus slips or they tear their way free",
+            "de": "Sie sind gefesselt und können nicht frei handeln, bis deine Konzentration nachlässt oder sie sich losreißen"
           }
         },
         {
@@ -1579,7 +1758,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "They take 2d4 damage (ignores armor)"
+            "en": "They take 2d4 damage (ignores armor)",
+            "de": "Sie erleiden 2d4 Schaden (ignoriert Rüstung)"
           }
         },
         {
@@ -1587,7 +1767,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "If this brings them to 0 HP, they are pulled into the earth and bound in rune-etched stone."
+            "en": "If this brings them to 0 HP, they are pulled into the earth and bound in rune-etched stone.",
+            "de": "Bringt sie das auf 0 HP, werden sie in die Erde gezogen und in runenbeschriftetem Stein gebunden."
           }
         },
         {
@@ -1601,17 +1782,21 @@
           "id": "results",
           "type": "results",
           "strongHit": {
-            "en": "As a 7-9, but both apply."
+            "en": "As a 7-9, but both apply.",
+            "de": "Wie bei 7-9, doch beides trifft zu."
           },
           "weakHit": {
-            "en": "Roots, vines, and earth pull at them, and they pick 1"
+            "en": "Roots, vines, and earth pull at them, and they pick 1",
+            "de": "Zerren Wurzeln, Ranken und Erde an ihnen, und sie wählen 1"
           },
           "list": [
             {
-              "en": "They're restrained, unable to act freely until your focus slips or they tear their way free"
+              "en": "They're restrained, unable to act freely until your focus slips or they tear their way free",
+              "de": "Sie sind gefesselt und können nicht frei handeln, bis deine Konzentration nachlässt oder sie sich losreißen"
             },
             {
-              "en": "They take 2d4 damage (ignores armor)"
+              "en": "They take 2d4 damage (ignores armor)",
+              "de": "Sie erleiden 2d4 Schaden (ignoriert Rüstung)"
             }
           ]
         }
@@ -1629,7 +1814,8 @@
         "page": 106
       },
       "name": {
-        "en": "Healer's Arts"
+        "en": "Healer's Arts",
+        "de": "Heilkunst"
       },
       "tags": [
         "playbook-move",
@@ -1640,14 +1826,16 @@
           "id": "taken",
           "type": "checkbox",
           "label": {
-            "en": "Healer's Arts"
+            "en": "Healer's Arts",
+            "de": "Heilkunst"
           }
         },
         {
           "id": "trigger",
           "type": "trigger",
           "text": {
-            "en": "When <b><i>someone Recovers under your care</i></b>"
+            "en": "When <b><i>someone Recovers under your care</i></b>",
+            "de": "Wenn <b><i>jemand unter deiner Obhut Genest</i></b>"
           }
         },
         {
@@ -1655,7 +1843,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "When <b><i>someone Recovers under your care</i></b>, they recover (extra) HP equal to your WIS. If you <b><i>also spend 1 Stock</i></b>, they heal an extra 5 HP and their wounds/injuries are stabilized."
+            "en": "When <b><i>someone Recovers under your care</i></b>, they recover (extra) HP equal to your WIS. If you <b><i>also spend 1 Stock</i></b>, they heal an extra 5 HP and their wounds/injuries are stabilized.",
+            "de": "Wenn <b><i>jemand unter deiner Obhut Genest</i></b>, erhält er (zusätzlich) so viele HP zurück, wie deine WIS beträgt. Wenn du <b><i>außerdem 1 Weihgut ausgibst</i></b>, heilt er weitere 5 HP, und seine Wunden und Verletzungen sind stabilisiert."
           }
         }
       ],
@@ -1672,7 +1861,8 @@
         "page": 106
       },
       "name": {
-        "en": "Heed My Words"
+        "en": "Heed My Words",
+        "de": "Hört auf Meine Worte"
       },
       "tags": [
         "playbook-move",
@@ -1683,14 +1873,16 @@
           "id": "taken",
           "type": "checkbox",
           "label": {
-            "en": "Heed My Words"
+            "en": "Heed My Words",
+            "de": "Hört auf Meine Worte"
           }
         },
         {
           "id": "trigger",
           "type": "trigger",
           "text": {
-            "en": "When you <b><i>Persuade by talking sense or warning against foolishness,</i></b>"
+            "en": "When you <b><i>Persuade by talking sense or warning against foolishness,</i></b>",
+            "de": "Wenn du <b><i>Überzeugst, indem du zur Vernunft mahnst oder vor Torheit warnst,</i></b>"
           }
         },
         {
@@ -1698,7 +1890,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "When you <b><i>Persuade by talking sense or warning against foolishness,</i></b> you have advantage."
+            "en": "When you <b><i>Persuade by talking sense or warning against foolishness,</i></b> you have advantage.",
+            "de": "Wenn du <b><i>Überzeugst, indem du zur Vernunft mahnst oder vor Torheit warnst,</i></b> hast du Vorteil."
           }
         }
       ],
@@ -1715,7 +1908,8 @@
         "page": 106
       },
       "name": {
-        "en": "Improved Stat"
+        "en": "Improved Stat",
+        "de": "Verbesserter Wert"
       },
       "tags": [
         "playbook-move",
@@ -1726,7 +1920,8 @@
           "id": "taken",
           "type": "checkbox",
           "label": {
-            "en": "Improved Stat"
+            "en": "Improved Stat",
+            "de": "Verbesserter Wert"
           },
           "timesTakeable": 3
         },
@@ -1735,7 +1930,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "Each time you take this move, increase one of your stats by 1 (to a max of +2)."
+            "en": "Each time you take this move, increase one of your stats by 1 (to a max of +2).",
+            "de": "Jedes Mal, wenn du diesen Spielzug nimmst, erhöhe einen deiner Werte um 1 (bis höchstens +2)."
           }
         }
       ],
@@ -1752,7 +1948,8 @@
         "page": 106
       },
       "name": {
-        "en": "Into the Lion's Den"
+        "en": "Into the Lion's Den",
+        "de": "In die Höhle des Löwen"
       },
       "tags": [
         "playbook-move",
@@ -1763,14 +1960,16 @@
           "id": "taken",
           "type": "checkbox",
           "label": {
-            "en": "Into the Lion's Den"
+            "en": "Into the Lion's Den",
+            "de": "In die Höhle des Löwen"
           }
         },
         {
           "id": "trigger",
           "type": "trigger",
           "text": {
-            "en": "When you <b><i>approach a beast calmly and show no fear</i></b>"
+            "en": "When you <b><i>approach a beast calmly and show no fear</i></b>",
+            "de": "Wenn du <b><i>dich einem Tier ruhig näherst und keine Furcht zeigst</i></b>"
           }
         },
         {
@@ -1778,7 +1977,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "When you <b><i>approach a beast calmly and show no fear</i></b>, it will not harm you (though it may threaten you and test your nerve). When you <b><i>lay your hand gently upon a beast</i></b>, it calms to your touch."
+            "en": "When you <b><i>approach a beast calmly and show no fear</i></b>, it will not harm you (though it may threaten you and test your nerve). When you <b><i>lay your hand gently upon a beast</i></b>, it calms to your touch.",
+            "de": "Wenn du <b><i>dich einem Tier ruhig näherst und keine Furcht zeigst</i></b>, tut es dir nichts (es mag dich aber bedrohen und deinen Mut auf die Probe stellen). Wenn du <b><i>deine Hand sanft auf ein Tier legst</i></b>, beruhigt es sich unter deiner Berührung."
           }
         }
       ],
@@ -1795,7 +1995,8 @@
         "page": 106
       },
       "name": {
-        "en": "Lightning Rod"
+        "en": "Lightning Rod",
+        "de": "Blitzableiter"
       },
       "tags": [
         "playbook-move",
@@ -1806,14 +2007,16 @@
           "id": "taken",
           "type": "checkbox",
           "label": {
-            "en": "Lightning Rod"
+            "en": "Lightning Rod",
+            "de": "Blitzableiter"
           }
         },
         {
           "id": "trigger",
           "type": "trigger",
           "text": {
-            "en": "When you <b><i>Defend while touching the earth</i></b>"
+            "en": "When you <b><i>Defend while touching the earth</i></b>",
+            "de": "Wenn du <b><i>Verteidigst, während du die Erde berührst</i></b>"
           }
         },
         {
@@ -1821,7 +2024,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "When you <b><i>Defend while touching the earth</i></b>, you can spend 1 Readiness to intercept a nearby magical attack and redirect it harmlessly into the ground."
+            "en": "When you <b><i>Defend while touching the earth</i></b>, you can spend 1 Readiness to intercept a nearby magical attack and redirect it harmlessly into the ground.",
+            "de": "Wenn du <b><i>Verteidigst, während du die Erde berührst</i></b>, kannst du 1 Bereitschaft ausgeben, um einen nahen magischen Angriff abzufangen und harmlos in den Boden umzuleiten."
           }
         }
       ],
@@ -1838,7 +2042,8 @@
         "page": 106
       },
       "name": {
-        "en": "Rites of the Land"
+        "en": "Rites of the Land",
+        "de": "Riten des Landes"
       },
       "tags": [
         "playbook-move",
@@ -1849,7 +2054,8 @@
           "id": "taken",
           "type": "checkbox",
           "label": {
-            "en": "Rites of the Land"
+            "en": "Rites of the Land",
+            "de": "Riten des Landes"
           }
         },
         {
@@ -1857,7 +2063,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "Once per season, when you <b><i>oversee the sacred rites</i></b>, hold 1 Boon. If you also sacrifice 1 Surplus, hold 4 Boon instead. Spend Boon in lieu of Stock, 1-for-1."
+            "en": "Once per season, when you <b><i>oversee the sacred rites</i></b>, hold 1 Boon. If you also sacrifice 1 Surplus, hold 4 Boon instead. Spend Boon in lieu of Stock, 1-for-1.",
+            "de": "Einmal pro Jahreszeit, wenn du <b><i>die heiligen Riten leitest</i></b>, halte 1 Segen. Opferst du dabei auch 1 Überschuss, halte stattdessen 4 Segen. Gib Segen 1 zu 1 anstelle von Weihgut aus."
           }
         },
         {
@@ -1865,14 +2072,16 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "When you <b><i>publicly sacrifice something or someone much-loved</i></b>, either clear a steading debility or gain advantage when the steading next rolls +Fortunes."
+            "en": "When you <b><i>publicly sacrifice something or someone much-loved</i></b>, either clear a steading debility or gain advantage when the steading next rolls +Fortunes.",
+            "de": "Wenn du <b><i>öffentlich etwas oder jemanden opferst, das oder der innig geliebt wird</i></b>, lösche entweder eine Schwächung der Siedlung oder erhalte Vorteil, wenn die Siedlung das nächste Mal +Geschick würfelt."
           }
         },
         {
           "id": "marks",
           "type": "track",
           "label": {
-            "en": "Rites of the Land"
+            "en": "Rites of the Land",
+            "de": "Riten des Landes"
           },
           "style": "boxes",
           "maximum": 4
@@ -1891,7 +2100,8 @@
         "page": 106
       },
       "name": {
-        "en": "Spirit Tongue"
+        "en": "Spirit Tongue",
+        "de": "Geisterzunge"
       },
       "tags": [
         "playbook-move",
@@ -1902,7 +2112,8 @@
           "id": "taken",
           "type": "checkbox",
           "label": {
-            "en": "Spirit Tongue"
+            "en": "Spirit Tongue",
+            "de": "Geisterzunge"
           },
           "startsChecked": true
         },
@@ -1911,7 +2122,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "You can speak with beasts and spirits. You can always ask the GM, \"What spirits are active here?\" and get an honest answer."
+            "en": "You can speak with beasts and spirits. You can always ask the GM, \"What spirits are active here?\" and get an honest answer.",
+            "de": "Du kannst mit Tieren und Geistern sprechen. Du kannst die SL jederzeit fragen: „Welche Geister sind hier aktiv?“ und erhältst eine ehrliche Antwort."
           }
         }
       ],
@@ -1928,7 +2140,8 @@
         "page": 106
       },
       "name": {
-        "en": "Borrow Power"
+        "en": "Borrow Power",
+        "de": "Macht Borgen"
       },
       "tags": [
         "playbook-move",
@@ -1939,7 +2152,8 @@
           "id": "taken",
           "type": "checkbox",
           "label": {
-            "en": "Borrow Power"
+            "en": "Borrow Power",
+            "de": "Macht Borgen"
           },
           "rule": {
             "requires": [
@@ -1952,14 +2166,16 @@
           "type": "text",
           "style": "requirement",
           "text": {
-            "en": "(Requires Spirit Tongue)"
+            "en": "(Requires Spirit Tongue)",
+            "de": "(Erfordert Geisterzunge)"
           }
         },
         {
           "id": "trigger",
           "type": "trigger",
           "text": {
-            "en": "When <b><i>a spirit or beast loans you power</i></b>"
+            "en": "When <b><i>a spirit or beast loans you power</i></b>",
+            "de": "Wenn <b><i>ein Geist oder ein Tier dir Macht leiht</i></b>"
           }
         },
         {
@@ -1967,7 +2183,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "When <b><i>a spirit or beast loans you power</i></b>, ask the GM for one of its tags or moves. Store it in your pouch in place of 1 Stock. When you <b><i>use the borrowed tag or move</i></b>, roll +WIS: <b>on a 10+</b>, you do it and can use the power again; <b>on a 7-9</b>, you do it, but lose the power."
+            "en": "When <b><i>a spirit or beast loans you power</i></b>, ask the GM for one of its tags or moves. Store it in your pouch in place of 1 Stock. When you <b><i>use the borrowed tag or move</i></b>, roll +WIS: <b>on a 10+</b>, you do it and can use the power again; <b>on a 7-9</b>, you do it, but lose the power.",
+            "de": "Wenn <b><i>ein Geist oder ein Tier dir Macht leiht</i></b>, frag die SL nach einer seiner Eigenschaften oder einem seiner Spielzüge. Verwahre sie in deinem Beutel anstelle von 1 Weihgut. Wenn du <b><i>die geborgte Eigenschaft oder den geborgten Spielzug einsetzt</i></b>, würfle +WIS: <b>bei 10+</b> gelingt es dir, und du kannst die Macht erneut nutzen; <b>bei 7-9</b> gelingt es dir, doch du verlierst die Macht."
           }
         },
         {
@@ -1981,10 +2198,12 @@
           "id": "results",
           "type": "results",
           "strongHit": {
-            "en": "You do it and can use the power again"
+            "en": "You do it and can use the power again",
+            "de": "Gelingt es dir, und du kannst die Macht erneut nutzen"
           },
           "weakHit": {
-            "en": "You do it, but lose the power."
+            "en": "You do it, but lose the power.",
+            "de": "Gelingt es dir, doch du verlierst die Macht."
           }
         }
       ],
@@ -2002,7 +2221,8 @@
         "page": 106
       },
       "name": {
-        "en": "Call the Spirits"
+        "en": "Call the Spirits",
+        "de": "Die Geister Rufen"
       },
       "tags": [
         "playbook-move",
@@ -2013,7 +2233,8 @@
           "id": "taken",
           "type": "checkbox",
           "label": {
-            "en": "Call the Spirits"
+            "en": "Call the Spirits",
+            "de": "Die Geister Rufen"
           },
           "startsChecked": true,
           "rule": {
@@ -2027,14 +2248,16 @@
           "type": "text",
           "style": "requirement",
           "text": {
-            "en": "(Requires Spirit Tongue)"
+            "en": "(Requires Spirit Tongue)",
+            "de": "(Erfordert Geisterzunge)"
           }
         },
         {
           "id": "trigger",
           "type": "trigger",
           "text": {
-            "en": "When you <b><i>spend 1 Stock and perform a short rite</i></b>"
+            "en": "When you <b><i>spend 1 Stock and perform a short rite</i></b>",
+            "de": "Wenn du <b><i>1 Weihgut ausgibst und einen kurzen Ritus vollziehst</i></b>"
           }
         },
         {
@@ -2042,7 +2265,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "When you <b><i>spend 1 Stock and perform a short rite</i></b>, the spirit(s) of a place or object manifest and hear you out. What they do next is up to them."
+            "en": "When you <b><i>spend 1 Stock and perform a short rite</i></b>, the spirit(s) of a place or object manifest and hear you out. What they do next is up to them.",
+            "de": "Wenn du <b><i>1 Weihgut ausgibst und einen kurzen Ritus vollziehst</i></b>, erscheinen die Geister eines Ortes oder Gegenstands und hören dich an. Was sie danach tun, liegt bei ihnen."
           }
         }
       ],
@@ -2060,7 +2284,8 @@
         "page": 107
       },
       "name": {
-        "en": "Trackless Step"
+        "en": "Trackless Step",
+        "de": "Spurloser Schritt"
       },
       "tags": [
         "playbook-move",
@@ -2071,14 +2296,16 @@
           "id": "taken",
           "type": "checkbox",
           "label": {
-            "en": "Trackless Step"
+            "en": "Trackless Step",
+            "de": "Spurloser Schritt"
           }
         },
         {
           "id": "trigger",
           "type": "trigger",
           "text": {
-            "en": "When you <b><i>move through nature with care and patience</i></b>"
+            "en": "When you <b><i>move through nature with care and patience</i></b>",
+            "de": "Wenn du <b><i>dich achtsam und geduldig durch die Natur bewegst</i></b>"
           }
         },
         {
@@ -2086,7 +2313,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "When you <b><i>move through nature with care and patience</i></b>, you make no sound, leave no trace and can ignore any hindering or treacherous terrain (briars, mire, scree, etc.). When you <b><i>spend 1 Stock and mark others</i></b>, they each gain this benefit so long as the mark remains. 1 Stock can mark a number of individuals up to your level+INT."
+            "en": "When you <b><i>move through nature with care and patience</i></b>, you make no sound, leave no trace and can ignore any hindering or treacherous terrain (briars, mire, scree, etc.). When you <b><i>spend 1 Stock and mark others</i></b>, they each gain this benefit so long as the mark remains. 1 Stock can mark a number of individuals up to your level+INT.",
+            "de": "Wenn du <b><i>dich achtsam und geduldig durch die Natur bewegst</i></b>, machst du kein Geräusch, hinterlässt keine Spur und kannst jedes hinderliche oder tückische Gelände ignorieren (Dornen, Morast, Geröll usw.). Wenn du <b><i>1 Weihgut ausgibst und andere zeichnest</i></b>, erhält jeder von ihnen diesen Vorteil, solange das Zeichen bleibt. Mit 1 Weihgut kannst du so viele Personen zeichnen, wie deine Stufe+INT beträgt."
           }
         }
       ],
@@ -2103,7 +2331,8 @@
         "page": 107
       },
       "name": {
-        "en": "Veil"
+        "en": "Veil",
+        "de": "Schleier"
       },
       "tags": [
         "playbook-move",
@@ -2114,14 +2343,16 @@
           "id": "taken",
           "type": "checkbox",
           "label": {
-            "en": "Veil"
+            "en": "Veil",
+            "de": "Schleier"
           }
         },
         {
           "id": "trigger",
           "type": "trigger",
           "text": {
-            "en": "When you <b><i>wrap yourself or another in a subtle veil,</i></b>"
+            "en": "When you <b><i>wrap yourself or another in a subtle veil,</i></b>",
+            "de": "Wenn du <b><i>dich oder eine andere Person in einen feinen Schleier hüllst,</i></b>"
           }
         },
         {
@@ -2129,7 +2360,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "When you <b><i>wrap yourself or another in a subtle veil,</i></b> spend 1 Stock and choose 1:"
+            "en": "When you <b><i>wrap yourself or another in a subtle veil,</i></b> spend 1 Stock and choose 1:",
+            "de": "Wenn du <b><i>dich oder eine andere Person in einen feinen Schleier hüllst,</i></b> gib 1 Weihgut aus und wähle 1:"
           }
         },
         {
@@ -2137,7 +2369,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "A type of being you name (including \"people\") will tend to ignore your presence"
+            "en": "A type of being you name (including \"people\") will tend to ignore your presence",
+            "de": "Eine Art von Wesen, die du benennst (auch „Menschen“), neigt dazu, deine Anwesenheit zu übersehen"
           }
         },
         {
@@ -2167,10 +2400,12 @@
           "id": "results",
           "type": "results",
           "strongHit": {
-            "en": "The veil holds, and no one is the wiser"
+            "en": "The veil holds, and no one is the wiser",
+            "de": "Hält der Schleier, und niemand merkt etwas"
           },
           "weakHit": {
-            "en": "The veil holds, but there is further scrutiny or a complication (GM's choice)."
+            "en": "The veil holds, but there is further scrutiny or a complication (GM's choice).",
+            "de": "Hält der Schleier, doch es kommt zu weiterer Prüfung oder einer Komplikation (Wahl der SL)."
           }
         }
       ],
@@ -2187,7 +2422,8 @@
         "page": 107
       },
       "name": {
-        "en": "Wards & Bindings"
+        "en": "Wards & Bindings",
+        "de": "Bannzeichen & Bindungen"
       },
       "tags": [
         "playbook-move",
@@ -2198,14 +2434,16 @@
           "id": "taken",
           "type": "checkbox",
           "label": {
-            "en": "Wards & Bindings"
+            "en": "Wards & Bindings",
+            "de": "Bannzeichen & Bindungen"
           }
         },
         {
           "id": "trigger",
           "type": "trigger",
           "text": {
-            "en": "When you <b><i>mark a boundary with sacred signs</i></b>"
+            "en": "When you <b><i>mark a boundary with sacred signs</i></b>",
+            "de": "Wenn du <b><i>eine Grenze mit heiligen Zeichen markierst</i></b>"
           }
         },
         {
@@ -2213,7 +2451,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "When you <b><i>mark a boundary with sacred signs</i></b>, spend 1 Stock and describe who or what they affect (using no more words than your level). Also, choose whether the affected beings are repelled or trapped by the signs."
+            "en": "When you <b><i>mark a boundary with sacred signs</i></b>, spend 1 Stock and describe who or what they affect (using no more words than your level). Also, choose whether the affected beings are repelled or trapped by the signs.",
+            "de": "Wenn du <b><i>eine Grenze mit heiligen Zeichen markierst</i></b>, gib 1 Weihgut aus und beschreibe, wen oder was sie betreffen (mit nicht mehr Wörtern, als deine Stufe beträgt). Wähle außerdem, ob die betroffenen Wesen von den Zeichen abgewehrt oder eingeschlossen werden."
           }
         },
         {
@@ -2221,7 +2460,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "When y<b><i>our wards or bindings are first tested</i></b>, roll +INT: <b>on 10+</b>, they will hold as long as the signs remain unmarred (and the affected creature can do nothing to affect them directly); <b>on a 7-9</b>, they hold for now but may be overcome through might or will."
+            "en": "When y<b><i>our wards or bindings are first tested</i></b>, roll +INT: <b>on 10+</b>, they will hold as long as the signs remain unmarred (and the affected creature can do nothing to affect them directly); <b>on a 7-9</b>, they hold for now but may be overcome through might or will.",
+            "de": "Wenn d<b><i>eine Bannzeichen oder Bindungen zum ersten Mal auf die Probe gestellt werden</i></b>, würfle +INT: <b>bei 10+</b> halten sie, solange die Zeichen unversehrt bleiben (und das betroffene Wesen kann nichts tun, um sie unmittelbar zu beeinträchtigen); <b>bei 7-9</b> halten sie fürs Erste, können aber durch Kraft oder Willen überwunden werden."
           }
         },
         {
@@ -2235,7 +2475,8 @@
           "id": "results",
           "type": "results",
           "weakHit": {
-            "en": "They hold for now but may be overcome through might or will."
+            "en": "They hold for now but may be overcome through might or will.",
+            "de": "Halten sie fürs Erste, können aber durch Kraft oder Willen überwunden werden."
           }
         }
       ],
@@ -2252,7 +2493,8 @@
         "page": 107
       },
       "name": {
-        "en": "Wild Soul"
+        "en": "Wild Soul",
+        "de": "Wilde Seele"
       },
       "tags": [
         "playbook-move",
@@ -2263,7 +2505,8 @@
           "id": "taken",
           "type": "checkbox",
           "label": {
-            "en": "Wild Soul"
+            "en": "Wild Soul",
+            "de": "Wilde Seele"
           },
           "timesTakeable": 2,
           "rule": {
@@ -2276,7 +2519,8 @@
           "type": "text",
           "style": "requirement",
           "text": {
-            "en": "(Requires level 2+ and the Blessed)"
+            "en": "(Requires level 2+ and the Blessed)",
+            "de": "(Erfordert Stufe 2+ und den Gesegneten)"
           }
         },
         {
@@ -2284,7 +2528,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "Each time you take this move, gain a Ranger move of your choice for which you qualify. You can't pick Improved Stat or Superior Stat."
+            "en": "Each time you take this move, gain a Ranger move of your choice for which you qualify. You can't pick Improved Stat or Superior Stat.",
+            "de": "Jedes Mal, wenn du diesen Spielzug nimmst, erhalte einen Spielzug des Waldläufers deiner Wahl, für den du die Voraussetzungen erfüllst. Du kannst nicht Verbesserter Wert oder Überragender Wert wählen."
           }
         }
       ],
@@ -2301,7 +2546,8 @@
         "page": 107
       },
       "name": {
-        "en": "Nature's Wrath"
+        "en": "Nature's Wrath",
+        "de": "Zorn der Natur"
       },
       "tags": [
         "playbook-move",
@@ -2312,7 +2558,8 @@
           "id": "taken",
           "type": "checkbox",
           "label": {
-            "en": "Nature's Wrath"
+            "en": "Nature's Wrath",
+            "de": "Zorn der Natur"
           },
           "rule": {
             "minimumLevel": 6,
@@ -2326,7 +2573,8 @@
           "type": "text",
           "style": "requirement",
           "text": {
-            "en": "(Requires level 6+ and Danu's Grasp)"
+            "en": "(Requires level 6+ and Danu's Grasp)",
+            "de": "(Erfordert Stufe 6+ und Danus Griff)"
           }
         },
         {
@@ -2334,7 +2582,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "Danu's Grasp gains the <i>area</i> tag and can affect any creature. A mortal reduced to 0 HP is subdued or killed (your choice) rather than bound in stone."
+            "en": "Danu's Grasp gains the <i>area</i> tag and can affect any creature. A mortal reduced to 0 HP is subdued or killed (your choice) rather than bound in stone.",
+            "de": "Danus Griff erhält die Eigenschaft <i>Fläche</i> und kann jede Kreatur treffen. Ein Sterblicher, der auf 0 HP fällt, wird überwältigt oder getötet (deine Wahl), statt in Stein gebunden zu werden."
           }
         }
       ],
@@ -2352,7 +2601,8 @@
         "page": 107
       },
       "name": {
-        "en": "Potent Workings"
+        "en": "Potent Workings",
+        "de": "Mächtige Wirkungen"
       },
       "tags": [
         "playbook-move",
@@ -2363,7 +2613,8 @@
           "id": "taken",
           "type": "checkbox",
           "label": {
-            "en": "Potent Workings"
+            "en": "Potent Workings",
+            "de": "Mächtige Wirkungen"
           },
           "rule": {
             "minimumLevel": 6,
@@ -2377,14 +2628,16 @@
           "type": "text",
           "style": "requirement",
           "text": {
-            "en": "(Requires level 6+ and Amulets & Talismans)"
+            "en": "(Requires level 6+ and Amulets & Talismans)",
+            "de": "(Erfordert Stufe 6+ und Amulette & Talismane)"
           }
         },
         {
           "id": "trigger",
           "type": "trigger",
           "text": {
-            "en": "When you <b><i>craft a protective charm</i></b>"
+            "en": "When you <b><i>craft a protective charm</i></b>",
+            "de": "Wenn du <b><i>einen Schutztalisman fertigst</i></b>"
           }
         },
         {
@@ -2392,7 +2645,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "When you <b><i>craft a protective charm</i></b>, you may spend 1 additional Stock to choose 1:"
+            "en": "When you <b><i>craft a protective charm</i></b>, you may spend 1 additional Stock to choose 1:",
+            "de": "Wenn du <b><i>einen Schutztalisman fertigst</i></b>, kannst du 1 zusätzliches Weihgut ausgeben, um 1 zu wählen:"
           }
         },
         {
@@ -2400,7 +2654,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "Name an additional type of harm"
+            "en": "Name an additional type of harm",
+            "de": "Benenne eine weitere Art von Schaden"
           }
         },
         {
@@ -2408,7 +2663,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "On a 10+, the charm retains its potency"
+            "en": "On a 10+, the charm retains its potency",
+            "de": "Bei 10+ behält der Talisman seine Kraft"
           }
         }
       ],
@@ -2426,7 +2682,8 @@
         "page": 107
       },
       "name": {
-        "en": "Shared Souls"
+        "en": "Shared Souls",
+        "de": "Geteilte Seelen"
       },
       "tags": [
         "playbook-move",
@@ -2437,7 +2694,8 @@
           "id": "taken",
           "type": "checkbox",
           "label": {
-            "en": "Shared Souls"
+            "en": "Shared Souls",
+            "de": "Geteilte Seelen"
           },
           "rule": {
             "minimumLevel": 6,
@@ -2451,14 +2709,16 @@
           "type": "text",
           "style": "requirement",
           "text": {
-            "en": "(Requires level 6+ and Into the Lion's Den)"
+            "en": "(Requires level 6+ and Into the Lion's Den)",
+            "de": "(Erfordert Stufe 6+ und In die Höhle des Löwen)"
           }
         },
         {
           "id": "trigger",
           "type": "trigger",
           "text": {
-            "en": "When you <b><i>mark a beast with 1 Stock</i></b>"
+            "en": "When you <b><i>mark a beast with 1 Stock</i></b>",
+            "de": "Wenn du <b><i>ein Tier mit 1 Weihgut zeichnest</i></b>"
           }
         },
         {
@@ -2466,7 +2726,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "When you <b><i>mark a beast with 1 Stock</i></b>, you can direct its actions and perceive through its senses no matter the distance between you. Treat it as a follower with 3 Loyalty; when you spend its last Loyalty, the effect ends."
+            "en": "When you <b><i>mark a beast with 1 Stock</i></b>, you can direct its actions and perceive through its senses no matter the distance between you. Treat it as a follower with 3 Loyalty; when you spend its last Loyalty, the effect ends.",
+            "de": "Wenn du <b><i>ein Tier mit 1 Weihgut zeichnest</i></b>, kannst du sein Handeln lenken und durch seine Sinne wahrnehmen, ganz gleich, wie weit ihr voneinander entfernt seid. Behandle es als Gefolgsmann mit 3 Loyalität; gibst du seine letzte Loyalität aus, endet die Wirkung."
           }
         }
       ],
@@ -2484,7 +2745,8 @@
         "page": 107
       },
       "name": {
-        "en": "Suck the Poison Out"
+        "en": "Suck the Poison Out",
+        "de": "Das Gift Herausziehen"
       },
       "tags": [
         "playbook-move",
@@ -2495,7 +2757,8 @@
           "id": "taken",
           "type": "checkbox",
           "label": {
-            "en": "Suck the Poison Out"
+            "en": "Suck the Poison Out",
+            "de": "Das Gift Herausziehen"
           },
           "rule": {
             "minimumLevel": 6,
@@ -2509,14 +2772,16 @@
           "type": "text",
           "style": "requirement",
           "text": {
-            "en": "(Requires level 6+ and Healer's Arts)"
+            "en": "(Requires level 6+ and Healer's Arts)",
+            "de": "(Erfordert Stufe 6+ und Heilkunst)"
           }
         },
         {
           "id": "trigger",
           "type": "trigger",
           "text": {
-            "en": "When you <b><i>draw a malady from a patient's body, mind, or soul</i></b>"
+            "en": "When you <b><i>draw a malady from a patient's body, mind, or soul</i></b>",
+            "de": "Wenn du <b><i>ein Leiden aus Körper, Geist oder Seele eines Kranken ziehst</i></b>"
           }
         },
         {
@@ -2524,7 +2789,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "When you <b><i>draw a malady from a patient's body, mind, or soul</i></b>, spend 1 Stock and roll +WIS: <b>on a 10+</b>, you remove the malady and can safely discard it or store it in your sacred pouch (taking the space of 1 Stock) to study or inflict on another; <b>on a 7-9</b>, you remove it, but choose 1:"
+            "en": "When you <b><i>draw a malady from a patient's body, mind, or soul</i></b>, spend 1 Stock and roll +WIS: <b>on a 10+</b>, you remove the malady and can safely discard it or store it in your sacred pouch (taking the space of 1 Stock) to study or inflict on another; <b>on a 7-9</b>, you remove it, but choose 1:",
+            "de": "Wenn du <b><i>ein Leiden aus Körper, Geist oder Seele eines Kranken ziehst</i></b>, gib 1 Weihgut aus und würfle +WIS: <b>bei 10+</b> entfernst du das Leiden und kannst es gefahrlos verwerfen oder in deinem geweihten Beutel verwahren (es nimmt den Platz von 1 Weihgut ein), um es zu studieren oder einem anderen zuzufügen; <b>bei 7-9</b> entfernst du es, doch wähle 1:"
           }
         },
         {
@@ -2532,7 +2798,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "Your patient suffers lingering harm or trauma"
+            "en": "Your patient suffers lingering harm or trauma",
+            "de": "Dein Patient trägt bleibenden Schaden oder ein Trauma davon"
           }
         },
         {
@@ -2540,7 +2807,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "You suffer some of the malady's effects"
+            "en": "You suffer some of the malady's effects",
+            "de": "Du erleidest einen Teil der Wirkungen des Leidens"
           }
         },
         {
@@ -2548,7 +2816,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "It will be harmful and dangerous to discard"
+            "en": "It will be harmful and dangerous to discard",
+            "de": "Es zu verwerfen wird schädlich und gefährlich sein"
           }
         },
         {
@@ -2562,10 +2831,12 @@
           "id": "results",
           "type": "results",
           "strongHit": {
-            "en": "You remove the malady and can safely discard it or store it in your sacred pouch (taking the space of 1 Stock) to study or inflict on another"
+            "en": "You remove the malady and can safely discard it or store it in your sacred pouch (taking the space of 1 Stock) to study or inflict on another",
+            "de": "Entfernst du das Leiden und kannst es gefahrlos verwerfen oder in deinem geweihten Beutel verwahren (es nimmt den Platz von 1 Weihgut ein), um es zu studieren oder einem anderen zuzufügen"
           },
           "weakHit": {
-            "en": "You remove it, but choose 1:\n• Your patient suffers lingering harm or trauma\n• You suffer some of the malady's effects\n• It will be harmful and dangerous to discard"
+            "en": "You remove it, but choose 1:\n• Your patient suffers lingering harm or trauma\n• You suffer some of the malady's effects\n• It will be harmful and dangerous to discard",
+            "de": "Entfernst du es, doch wähle 1:\n• Dein Patient trägt bleibenden Schaden oder ein Trauma davon\n• Du erleidest einen Teil der Wirkungen des Leidens\n• Es zu verwerfen wird schädlich und gefährlich sein"
           }
         }
       ],
@@ -2583,7 +2854,8 @@
         "page": 107
       },
       "name": {
-        "en": "Superior Stat"
+        "en": "Superior Stat",
+        "de": "Überragender Wert"
       },
       "tags": [
         "playbook-move",
@@ -2594,7 +2866,8 @@
           "id": "taken",
           "type": "checkbox",
           "label": {
-            "en": "Superior Stat"
+            "en": "Superior Stat",
+            "de": "Überragender Wert"
           },
           "rule": {
             "minimumLevel": 6
@@ -2605,7 +2878,8 @@
           "type": "text",
           "style": "requirement",
           "text": {
-            "en": "(Requires level 6+)"
+            "en": "(Requires level 6+)",
+            "de": "(Erfordert Stufe 6+)"
           }
         },
         {
@@ -2613,7 +2887,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "Increase one of your stats by +1 (to a max of +3)."
+            "en": "Increase one of your stats by +1 (to a max of +3).",
+            "de": "Erhöhe einen deiner Werte um +1 (bis höchstens +3)."
           }
         }
       ],
@@ -2630,7 +2905,8 @@
         "page": 107
       },
       "name": {
-        "en": "Voice of the Earth Mother"
+        "en": "Voice of the Earth Mother",
+        "de": "Stimme der Erdmutter"
       },
       "tags": [
         "playbook-move",
@@ -2641,7 +2917,8 @@
           "id": "taken",
           "type": "checkbox",
           "label": {
-            "en": "Voice of the Earth Mother"
+            "en": "Voice of the Earth Mother",
+            "de": "Stimme der Erdmutter"
           },
           "rule": {
             "minimumLevel": 6,
@@ -2655,14 +2932,16 @@
           "type": "text",
           "style": "requirement",
           "text": {
-            "en": "(Requires level 6+ and Spirit Tongue)"
+            "en": "(Requires level 6+ and Spirit Tongue)",
+            "de": "(Erfordert Stufe 6+ und Geisterzunge)"
           }
         },
         {
           "id": "trigger",
           "type": "trigger",
           "text": {
-            "en": "When you <b><i>speak on behalf of Danu</i></b>"
+            "en": "When you <b><i>speak on behalf of Danu</i></b>",
+            "de": "Wenn du <b><i>im Namen Danus sprichst</i></b>"
           }
         },
         {
@@ -2670,7 +2949,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "When you <b><i>speak on behalf of Danu</i></b>, natural beasts and spirits of the wild respect your authority. All but the most headstrong will do as you command, even against their instincts."
+            "en": "When you <b><i>speak on behalf of Danu</i></b>, natural beasts and spirits of the wild respect your authority. All but the most headstrong will do as you command, even against their instincts.",
+            "de": "Wenn du <b><i>im Namen Danus sprichst</i></b>, achten natürliche Tiere und Geister der Wildnis deine Autorität. Alle bis auf die Eigensinnigsten tun, was du befiehlst, selbst gegen ihre Instinkte."
           }
         }
       ],

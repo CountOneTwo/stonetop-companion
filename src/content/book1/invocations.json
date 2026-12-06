@@ -15,7 +15,8 @@
         "page": 146
       },
       "name": {
-        "en": "Invocations"
+        "en": "Invocations",
+        "de": "Anrufungen"
       },
       "tags": [
         "insert"
@@ -34,7 +35,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "Each time you reach an even-numbered level, learn 1 new Invocation."
+            "en": "Each time you reach an even-numbered level, learn 1 new Invocation.",
+            "de": "Jedes Mal, wenn du eine gerade Stufe erreichst, lernst du 1 neue Anrufung."
           }
         },
         {
@@ -42,7 +44,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "While one Invocation is <i>ongoing</i>, you can't use another. You can end an Invocation whenever you wish, and it will end immediately if your holy light is extinguished."
+            "en": "While one Invocation is <i>ongoing</i>, you can't use another. You can end an Invocation whenever you wish, and it will end immediately if your holy light is extinguished.",
+            "de": "Solange eine Anrufung <i>anhaltend</i> ist, kannst du keine andere nutzen. Du kannst eine Anrufung beenden, wann immer du willst, und sie endet sofort, wenn dein heiliges Licht erlischt."
           }
         },
         {
@@ -50,7 +53,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "An invocation's range is equal to that of its light source."
+            "en": "An invocation's range is equal to that of its light source.",
+            "de": "Die Reichweite einer Anrufung entspricht der ihrer Lichtquelle."
           }
         },
         {
@@ -58,14 +62,16 @@
           "type": "text",
           "style": "heading",
           "text": {
-            "en": "Invocations"
+            "en": "Invocations",
+            "de": "Anrufungen"
           }
         },
         {
           "id": "moves",
           "type": "entry-list",
           "label": {
-            "en": "Invocations"
+            "en": "Invocations",
+            "de": "Anrufungen"
           },
           "entryIds": [
             "move/invocations/bath-of-healing-light",
@@ -103,7 +109,8 @@
         "page": 146
       },
       "name": {
-        "en": "Bath of Healing Light"
+        "en": "Bath of Healing Light",
+        "de": "Bad aus Heilendem Licht"
       },
       "tags": [
         "insert-move",
@@ -114,7 +121,8 @@
           "id": "taken",
           "type": "checkbox",
           "label": {
-            "en": "Bath of Healing Light"
+            "en": "Bath of Healing Light",
+            "de": "Bad aus Heilendem Licht"
           }
         },
         {
@@ -122,7 +130,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "Cup your hands around your light and focus it. Your patient... (pick 2):"
+            "en": "Cup your hands around your light and focus it. Your patient... (pick 2):",
+            "de": "Lege die Hände um dein Licht und bündle es. Dein Patient … (wähle 2):"
           }
         },
         {
@@ -130,7 +139,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "Regains 5 HP (can pick this twice)"
+            "en": "Regains 5 HP (can pick this twice)",
+            "de": "Erhält 5 HP zurück (kann zweimal gewählt werden)"
           }
         },
         {
@@ -138,7 +148,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "Clears a debility (can pick this twice)"
+            "en": "Clears a debility (can pick this twice)",
+            "de": "Löscht eine Schwächung (kann zweimal gewählt werden)"
           }
         },
         {
@@ -146,7 +157,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "Has one of their problematic wounds stabilized"
+            "en": "Has one of their problematic wounds stabilized",
+            "de": "Eine seiner heiklen Wunden wird stabilisiert"
           }
         },
         {
@@ -154,7 +166,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "Recovers from a minor condition (drunk, etc.)"
+            "en": "Recovers from a minor condition (drunk, etc.)",
+            "de": "Erholt sich von einem leichten Zustand (betrunken usw.)"
           }
         },
         {
@@ -162,7 +175,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "<b>Reduced</b>: pick only 1 (instead of 2)."
+            "en": "<b>Reduced</b>: pick only 1 (instead of 2).",
+            "de": "<b>Gemindert</b>: wähle nur 1 (statt 2)."
           }
         },
         {
@@ -170,7 +184,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "<b>Empowered</b>: add these to your possible choices:"
+            "en": "<b>Empowered</b>: add these to your possible choices:",
+            "de": "<b>Verstärkt</b>: füge diese Optionen deiner Auswahl hinzu:"
           }
         },
         {
@@ -178,7 +193,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "Regains 10 HP (can pick this twice)"
+            "en": "Regains 10 HP (can pick this twice)",
+            "de": "Erhält 10 HP zurück (kann zweimal gewählt werden)"
           }
         },
         {
@@ -186,7 +202,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "Fully recovers from a problematic wound"
+            "en": "Fully recovers from a problematic wound",
+            "de": "Erholt sich vollständig von einer heiklen Wunde"
           }
         },
         {
@@ -194,7 +211,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "Is cured of a dire affliction, poison, or disease"
+            "en": "Is cured of a dire affliction, poison, or disease",
+            "de": "Wird von einem schweren Leiden, Gift oder einer Krankheit geheilt"
           }
         }
       ],
@@ -211,7 +229,8 @@
         "page": 146
       },
       "name": {
-        "en": "Blinding Light"
+        "en": "Blinding Light",
+        "de": "Blendendes Licht"
       },
       "tags": [
         "insert-move",
@@ -222,7 +241,8 @@
           "id": "taken",
           "type": "checkbox",
           "label": {
-            "en": "Blinding Light"
+            "en": "Blinding Light",
+            "de": "Blendendes Licht"
           }
         },
         {
@@ -230,7 +250,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "(<i>ongoing</i>) Your light blazes. Any in range who look at it are temporarily blinded. Those not looking at it directly must avert their eyes. You are unaffected."
+            "en": "(<i>ongoing</i>) Your light blazes. Any in range who look at it are temporarily blinded. Those not looking at it directly must avert their eyes. You are unaffected.",
+            "de": "(<i>anhaltend</i>) Dein Licht lodert auf. Wer in Reichweite hineinsieht, ist vorübergehend geblendet. Wer nicht direkt hineinsieht, muss die Augen abwenden. Du selbst bleibst unberührt."
           }
         },
         {
@@ -238,7 +259,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "<b>Reduced</b>: the light flares only for a moment."
+            "en": "<b>Reduced</b>: the light flares only for a moment.",
+            "de": "<b>Gemindert</b>: das Licht flammt nur einen Augenblick lang auf."
           }
         },
         {
@@ -246,7 +268,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "<b>Empowered</b>: if you wish, your allies are unaffected."
+            "en": "<b>Empowered</b>: if you wish, your allies are unaffected.",
+            "de": "<b>Verstärkt</b>: wenn du willst, bleiben deine Verbündeten unberührt."
           }
         }
       ],
@@ -263,7 +286,8 @@
         "page": 146
       },
       "name": {
-        "en": "Cleansing Light"
+        "en": "Cleansing Light",
+        "de": "Reinigendes Licht"
       },
       "tags": [
         "insert-move",
@@ -274,7 +298,8 @@
           "id": "taken",
           "type": "checkbox",
           "label": {
-            "en": "Cleansing Light"
+            "en": "Cleansing Light",
+            "de": "Reinigendes Licht"
           }
         },
         {
@@ -282,7 +307,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "Your light flares, dispelling magical effects within range. Potent, lasting magics are merely suppressed, and slowly return to power once removed from your light."
+            "en": "Your light flares, dispelling magical effects within range. Potent, lasting magics are merely suppressed, and slowly return to power once removed from your light.",
+            "de": "Dein Licht flammt auf und bannt magische Effekte in Reichweite. Mächtige, dauerhafte Magie wird nur unterdrückt und kehrt langsam zu ihrer Kraft zurück, sobald sie deinem Licht entzogen ist."
           }
         },
         {
@@ -290,7 +316,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "<b>Reduced</b>: potent, lasting magics are unaffected; other magical effects are merely suppressed."
+            "en": "<b>Reduced</b>: potent, lasting magics are unaffected; other magical effects are merely suppressed.",
+            "de": "<b>Gemindert</b>: mächtige, dauerhafte Magie bleibt unberührt; andere magische Effekte werden nur unterdrückt."
           }
         },
         {
@@ -298,7 +325,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "<b>Empowered</b>: the invocation is <i>ongoing</i>; while it lasts, any magical effects created in or brought into range are dispelled/suppressed."
+            "en": "<b>Empowered</b>: the invocation is <i>ongoing</i>; while it lasts, any magical effects created in or brought into range are dispelled/suppressed.",
+            "de": "<b>Verstärkt</b>: die Anrufung ist <i>anhaltend</i>; solange sie währt, werden alle magischen Effekte, die in Reichweite entstehen oder hineingebracht werden, gebannt/unterdrückt."
           }
         }
       ],
@@ -315,7 +343,8 @@
         "page": 146
       },
       "name": {
-        "en": "Cold Light of Day"
+        "en": "Cold Light of Day",
+        "de": "Nüchternes Licht des Tages"
       },
       "tags": [
         "insert-move",
@@ -326,7 +355,8 @@
           "id": "taken",
           "type": "checkbox",
           "label": {
-            "en": "Cold Light of Day"
+            "en": "Cold Light of Day",
+            "de": "Nüchternes Licht des Tages"
           }
         },
         {
@@ -334,7 +364,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "(<i>ongoing</i>) All in your light appears as it really is, without the benefit of illusion, shapeshifting, or disguise."
+            "en": "(<i>ongoing</i>) All in your light appears as it really is, without the benefit of illusion, shapeshifting, or disguise.",
+            "de": "(<i>anhaltend</i>) Alles in deinem Licht erscheint, wie es wirklich ist, ohne den Schutz von Illusion, Gestaltwandel oder Verkleidung."
           }
         },
         {
@@ -342,7 +373,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "<b>Reduced</b>: it lasts only a few moments, just long enough to glimpse the truth."
+            "en": "<b>Reduced</b>: it lasts only a few moments, just long enough to glimpse the truth.",
+            "de": "<b>Gemindert</b>: es währt nur wenige Augenblicke, gerade lang genug, um einen Blick auf die Wahrheit zu erhaschen."
           }
         },
         {
@@ -350,7 +382,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "<b>Empowered</b>: illusions in the light are dispelled and shapeshifters in the light are momentarily stunned."
+            "en": "<b>Empowered</b>: illusions in the light are dispelled and shapeshifters in the light are momentarily stunned.",
+            "de": "<b>Verstärkt</b>: Illusionen im Licht werden gebannt, und Gestaltwandler im Licht sind einen Moment lang betäubt."
           }
         }
       ],
@@ -367,7 +400,8 @@
         "page": 146
       },
       "name": {
-        "en": "Dancing Light"
+        "en": "Dancing Light",
+        "de": "Tanzendes Licht"
       },
       "tags": [
         "insert-move",
@@ -378,7 +412,8 @@
           "id": "taken",
           "type": "checkbox",
           "label": {
-            "en": "Dancing Light"
+            "en": "Dancing Light",
+            "de": "Tanzendes Licht"
           }
         },
         {
@@ -386,7 +421,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "(<i>ongoing</i>) Your light takes to the air, floating as you direct it, untethered from its fuel. You can move it anywhere that you can see it, and even change its shape or color."
+            "en": "(<i>ongoing</i>) Your light takes to the air, floating as you direct it, untethered from its fuel. You can move it anywhere that you can see it, and even change its shape or color.",
+            "de": "(<i>anhaltend</i>) Dein Licht erhebt sich in die Luft und schwebt, wohin du es lenkst, losgelöst von seinem Brennstoff. Du kannst es überallhin bewegen, wo du es sehen kannst, und sogar seine Form oder Farbe ändern."
           }
         },
         {
@@ -394,7 +430,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "<b>Reduced</b>: it dims, reducing its range by one step."
+            "en": "<b>Reduced</b>: it dims, reducing its range by one step.",
+            "de": "<b>Gemindert</b>: es wird trüber, und seine Reichweite sinkt um eine Stufe."
           }
         },
         {
@@ -402,7 +439,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "<b>Empowered</b>: you can use another Invocation through the Dancing Light while it is <i>ongoing</i>."
+            "en": "<b>Empowered</b>: you can use another Invocation through the Dancing Light while it is <i>ongoing</i>.",
+            "de": "<b>Verstärkt</b>: du kannst durch das Tanzende Licht eine weitere Anrufung nutzen, solange es <i>anhaltend</i> ist."
           }
         }
       ],
@@ -419,7 +457,8 @@
         "page": 146
       },
       "name": {
-        "en": "Go Back to the Shadow"
+        "en": "Go Back to the Shadow",
+        "de": "Zurück in den Schatten"
       },
       "tags": [
         "insert-move",
@@ -430,7 +469,8 @@
           "id": "taken",
           "type": "checkbox",
           "label": {
-            "en": "Go Back to the Shadow"
+            "en": "Go Back to the Shadow",
+            "de": "Zurück in den Schatten"
           }
         },
         {
@@ -438,7 +478,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "Spirits of darkness in your light take 2d8 damage (ignores armor). Roll damage for each spirit separately. A spirit reduced to 0 HP is either banished from this world or back to whatever tethers it here."
+            "en": "Spirits of darkness in your light take 2d8 damage (ignores armor). Roll damage for each spirit separately. A spirit reduced to 0 HP is either banished from this world or back to whatever tethers it here.",
+            "de": "Geister der Dunkelheit in deinem Licht erleiden 2d8 Schaden (ignoriert Rüstung). Würfle den Schaden für jeden Geist einzeln. Ein Geist, der auf 0 HP sinkt, wird entweder aus dieser Welt verbannt oder zu dem zurückgeworfen, woran er hier verankert ist."
           }
         },
         {
@@ -446,7 +487,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "<b>Reduced</b>: affected spirits take only 1d8 damage."
+            "en": "<b>Reduced</b>: affected spirits take only 1d8 damage.",
+            "de": "<b>Gemindert</b>: betroffene Geister erleiden nur 1d8 Schaden."
           }
         },
         {
@@ -454,7 +496,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "<b>Empowered</b>: a spirit reduced to 0 HP is either utterly destroyed OR it's banished from the world and anything tethering it here is destroyed (GM's choice)."
+            "en": "<b>Empowered</b>: a spirit reduced to 0 HP is either utterly destroyed OR it's banished from the world and anything tethering it here is destroyed (GM's choice).",
+            "de": "<b>Verstärkt</b>: ein Geist, der auf 0 HP sinkt, wird entweder völlig vernichtet ODER aus der Welt verbannt, und alles, woran er hier verankert ist, wird zerstört (Wahl der SL)."
           }
         }
       ],
@@ -471,7 +514,8 @@
         "page": 146
       },
       "name": {
-        "en": "Hold Back the Darkness"
+        "en": "Hold Back the Darkness",
+        "de": "Die Dunkelheit Zurückhalten"
       },
       "tags": [
         "insert-move",
@@ -482,7 +526,8 @@
           "id": "taken",
           "type": "checkbox",
           "label": {
-            "en": "Hold Back the Darkness"
+            "en": "Hold Back the Darkness",
+            "de": "Die Dunkelheit Zurückhalten"
           }
         },
         {
@@ -490,7 +535,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "(<i>ongoing</i>) Spirits and creatures of darkness are repelled by your light and cannot approach. The cowardly or mindless flee outright. Those forced into range of your light deal damage with disadvantage."
+            "en": "(<i>ongoing</i>) Spirits and creatures of darkness are repelled by your light and cannot approach. The cowardly or mindless flee outright. Those forced into range of your light deal damage with disadvantage.",
+            "de": "(<i>anhaltend</i>) Geister und Kreaturen der Dunkelheit werden von deinem Licht abgestoßen und können sich nicht nähern. Die Feigen oder Geistlosen fliehen sofort. Wer in die Reichweite deines Lichts gezwungen wird, verursacht Schaden mit Nachteil."
           }
         },
         {
@@ -498,7 +544,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "<b>Reduced</b>: you must maintain an unbroken litany of prayers in order to maintain the effect."
+            "en": "<b>Reduced</b>: you must maintain an unbroken litany of prayers in order to maintain the effect.",
+            "de": "<b>Gemindert</b>: du musst eine ununterbrochene Litanei von Gebeten sprechen, um den Effekt aufrechtzuerhalten."
           }
         },
         {
@@ -506,7 +553,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "<b>Empowered</b>: affected entities that are forced into range of your light are vulnerable to mundane weapons, their supernatural defenses suppressed."
+            "en": "<b>Empowered</b>: affected entities that are forced into range of your light are vulnerable to mundane weapons, their supernatural defenses suppressed.",
+            "de": "<b>Verstärkt</b>: betroffene Wesen, die in die Reichweite deines Lichts gezwungen werden, sind für gewöhnliche Waffen verwundbar; ihre übernatürlichen Abwehrkräfte sind unterdrückt."
           }
         }
       ],
@@ -523,7 +571,8 @@
         "page": 146
       },
       "name": {
-        "en": "Moth to a Flame"
+        "en": "Moth to a Flame",
+        "de": "Wie die Motte zum Licht"
       },
       "tags": [
         "insert-move",
@@ -534,7 +583,8 @@
           "id": "taken",
           "type": "checkbox",
           "label": {
-            "en": "Moth to a Flame"
+            "en": "Moth to a Flame",
+            "de": "Wie die Motte zum Licht"
           }
         },
         {
@@ -542,7 +592,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "(<i>ongoing</i>) Name an individual or type of mortal creature. They gaze raptly at your light and will follow it, slowly. The effect ends if they take damage."
+            "en": "(<i>ongoing</i>) Name an individual or type of mortal creature. They gaze raptly at your light and will follow it, slowly. The effect ends if they take damage.",
+            "de": "(<i>anhaltend</i>) Nenne ein Individuum oder eine Art sterblicher Kreatur. Sie starren gebannt in dein Licht und folgen ihm, langsam. Der Effekt endet, wenn sie Schaden erleiden."
           }
         },
         {
@@ -550,7 +601,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "<b>Reduced</b>: it lasts only briefly OR only some of the named creatures are affected (GM's choice)."
+            "en": "<b>Reduced</b>: it lasts only briefly OR only some of the named creatures are affected (GM's choice).",
+            "de": "<b>Gemindert</b>: es währt nur kurz ODER nur einige der genannten Kreaturen sind betroffen (Wahl der SL)."
           }
         },
         {
@@ -558,7 +610,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "<b>Empowered</b>: the effect continues for a few moments after they first take damage. Taking damage a second time ends the effect immediately."
+            "en": "<b>Empowered</b>: the effect continues for a few moments after they first take damage. Taking damage a second time ends the effect immediately.",
+            "de": "<b>Verstärkt</b>: der Effekt hält noch einige Augenblicke an, nachdem sie erstmals Schaden erlitten haben. Erleiden sie ein zweites Mal Schaden, endet er sofort."
           }
         }
       ],
@@ -575,7 +628,8 @@
         "page": 146
       },
       "name": {
-        "en": "Terrible as the Dawn"
+        "en": "Terrible as the Dawn",
+        "de": "Schrecklich wie der Morgen"
       },
       "tags": [
         "insert-move",
@@ -586,7 +640,8 @@
           "id": "taken",
           "type": "checkbox",
           "label": {
-            "en": "Terrible as the Dawn"
+            "en": "Terrible as the Dawn",
+            "de": "Schrecklich wie der Morgen"
           }
         },
         {
@@ -594,7 +649,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "(<i>ongoing</i>) Name an individual or type of mortal creature. Your light fills them with dread, causing them to recoil and back away. The cowardly flee outright."
+            "en": "(<i>ongoing</i>) Name an individual or type of mortal creature. Your light fills them with dread, causing them to recoil and back away. The cowardly flee outright.",
+            "de": "(<i>anhaltend</i>) Nenne ein Individuum oder eine Art sterblicher Kreatur. Dein Licht erfüllt sie mit Grauen, sodass sie zurückschrecken und weichen. Die Feigen fliehen sofort."
           }
         },
         {
@@ -602,7 +658,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "<b>Reduced</b>: all mortal creatures but you are affected, including your allies."
+            "en": "<b>Reduced</b>: all mortal creatures but you are affected, including your allies.",
+            "de": "<b>Gemindert</b>: alle sterblichen Kreaturen außer dir sind betroffen, auch deine Verbündeten."
           }
         },
         {
@@ -610,7 +667,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "<b>Empowered</b>: even the brave must cower or flee."
+            "en": "<b>Empowered</b>: even the brave must cower or flee.",
+            "de": "<b>Verstärkt</b>: selbst die Tapferen müssen sich ducken oder fliehen."
           }
         }
       ],
@@ -627,7 +685,8 @@
         "page": 146
       },
       "name": {
-        "en": "Warmth of the Sun"
+        "en": "Warmth of the Sun",
+        "de": "Wärme der Sonne"
       },
       "tags": [
         "insert-move",
@@ -638,7 +697,8 @@
           "id": "taken",
           "type": "checkbox",
           "label": {
-            "en": "Warmth of the Sun"
+            "en": "Warmth of the Sun",
+            "de": "Wärme der Sonne"
           }
         },
         {
@@ -646,7 +706,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "(<i>ongoing</i>) While in your light, you and your allies are free of fear and doubt, and unharmed by extreme cold."
+            "en": "(<i>ongoing</i>) While in your light, you and your allies are free of fear and doubt, and unharmed by extreme cold.",
+            "de": "(<i>anhaltend</i>) Solange ihr in deinem Licht seid, sind du und deine Verbündeten frei von Furcht und Zweifel und bleiben von äußerster Kälte unversehrt."
           }
         },
         {
@@ -654,7 +715,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "<b>Reduced</b>: only one person in the light is protected."
+            "en": "<b>Reduced</b>: only one person in the light is protected.",
+            "de": "<b>Gemindert</b>: nur eine Person im Licht ist geschützt."
           }
         },
         {
@@ -662,7 +724,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "<b>Empowered</b>: the light also protects from necromantic and life-draining effects."
+            "en": "<b>Empowered</b>: the light also protects from necromantic and life-draining effects.",
+            "de": "<b>Verstärkt</b>: das Licht schützt auch vor nekromantischen und lebensraubenden Effekten."
           }
         }
       ],

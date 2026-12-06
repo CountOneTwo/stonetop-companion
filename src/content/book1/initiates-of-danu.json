@@ -15,7 +15,8 @@
         "page": 145
       },
       "name": {
-        "en": "Initiates of Danu"
+        "en": "Initiates of Danu",
+        "de": "Eingeweihte der Danu"
       },
       "tags": [
         "insert",
@@ -35,14 +36,16 @@
           "type": "text",
           "style": "heading",
           "text": {
-            "en": "Enfys, the acolyte"
+            "en": "Enfys, the acolyte",
+            "de": "Enfys, im Noviziat"
           }
         },
         {
           "id": "enfys/picked",
           "type": "checkbox",
           "label": {
-            "en": "Enfys, the acolyte"
+            "en": "Enfys, the acolyte",
+            "de": "Enfys, im Noviziat"
           }
         },
         {
@@ -50,7 +53,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "<i>Bird-wise</i>, <i>innocent</i>, <i>magical</i>, <i>well-informed</i>"
+            "en": "<i>Bird-wise</i>, <i>innocent</i>, <i>magical</i>, <i>well-informed</i>",
+            "de": "<i>Vogelkundig</i>, <i>unschuldig</i>, <i>magisch</i>, <i>gut unterrichtet</i>"
           }
         },
         {
@@ -65,7 +69,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "<b>Damage</b> bronze knife d4 (<i>hand</i>)"
+            "en": "<b>Damage</b> bronze knife d4 (<i>hand</i>)",
+            "de": "<b>Schaden</b> Bronzemesser d4 (<i>Hand</i>)"
           }
         },
         {
@@ -73,7 +78,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "<b>Instinct</b> to get distracted"
+            "en": "<b>Instinct</b> to get distracted",
+            "de": "<b>Instinkt</b> sich ablenken zu lassen"
           }
         },
         {
@@ -81,7 +87,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "<b>Moves</b>"
+            "en": "<b>Moves</b>",
+            "de": "<b>Spielzüge</b>"
           }
         },
         {
@@ -113,14 +120,16 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "<b>Cost</b> knowledge, secret lore"
+            "en": "<b>Cost</b> knowledge, secret lore",
+            "de": "<b>Preis</b> Wissen, geheime Lehren"
           }
         },
         {
           "id": "enfys/loyalty",
           "type": "track",
           "label": {
-            "en": "Loyalty"
+            "en": "Loyalty",
+            "de": "Loyalität"
           },
           "style": "boxes",
           "maximum": 3
@@ -129,7 +138,8 @@
           "id": "enfys/hp",
           "type": "track",
           "label": {
-            "en": "HP"
+            "en": "HP",
+            "de": "HP"
           },
           "style": "number",
           "maximum": 6
@@ -138,32 +148,37 @@
           "id": "enfys/pronouns",
           "type": "choice",
           "label": {
-            "en": "Pronouns"
+            "en": "Pronouns",
+            "de": "Pronomen"
           },
           "pick": 1,
           "options": [
             {
               "id": "he",
               "label": {
-                "en": "he"
+                "en": "he",
+                "de": "er"
               }
             },
             {
               "id": "she",
               "label": {
-                "en": "she"
+                "en": "she",
+                "de": "sie"
               }
             },
             {
               "id": "they",
               "label": {
-                "en": "they"
+                "en": "they",
+                "de": "they"
               }
             },
             {
               "id": "write-in",
               "label": {
-                "en": "___"
+                "en": "___",
+                "de": "___"
               },
               "blank": true
             }
@@ -180,19 +195,22 @@
             {
               "id": "just-a-child",
               "label": {
-                "en": "just a child"
+                "en": "just a child",
+                "de": "noch ein Kind an"
               }
             },
             {
               "id": "on-the-cusp",
               "label": {
-                "en": "on the cusp"
+                "en": "on the cusp",
+                "de": "der Schwelle"
               }
             },
             {
               "id": "a-young-adult",
               "label": {
-                "en": "a young adult"
+                "en": "a young adult",
+                "de": "jung erwachsen"
               }
             }
           ]
@@ -208,19 +226,22 @@
             {
               "id": "carefully-chosen",
               "label": {
-                "en": "carefully chosen"
+                "en": "carefully chosen",
+                "de": "sorgsam erwählt"
               }
             },
             {
               "id": "marked-by-danu",
               "label": {
-                "en": "marked by Danu"
+                "en": "marked by Danu",
+                "de": "von Danu gezeichnet"
               }
             },
             {
               "id": "orphaned",
               "label": {
-                "en": "orphaned"
+                "en": "orphaned",
+                "de": "verwaist"
               }
             }
           ]
@@ -236,25 +257,29 @@
             {
               "id": "carefree",
               "label": {
-                "en": "carefree"
+                "en": "carefree",
+                "de": "unbekümmert"
               }
             },
             {
               "id": "curious",
               "label": {
-                "en": "curious"
+                "en": "curious",
+                "de": "neugierig"
               }
             },
             {
               "id": "moody",
               "label": {
-                "en": "moody"
+                "en": "moody",
+                "de": "launisch"
               }
             },
             {
               "id": "secretive",
               "label": {
-                "en": "secretive"
+                "en": "secretive",
+                "de": "verschlossen"
               }
             }
           ]
@@ -264,14 +289,16 @@
           "type": "text",
           "style": "heading",
           "text": {
-            "en": "Afon, a fellow initiate"
+            "en": "Afon, a fellow initiate",
+            "de": "Afon, ebenfalls eingeweiht"
           }
         },
         {
           "id": "afon/picked",
           "type": "checkbox",
           "label": {
-            "en": "Afon, a fellow initiate"
+            "en": "Afon, a fellow initiate",
+            "de": "Afon, ebenfalls eingeweiht"
           }
         },
         {
@@ -279,7 +306,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "<i>Fae-wise</i>, <i>devious, magical, self-sufficient, stealthy</i>"
+            "en": "<i>Fae-wise</i>, <i>devious, magical, self-sufficient, stealthy</i>",
+            "de": "<i>Fae-kundig</i>, <i>verschlagen, magisch, selbstgenügsam, verstohlen</i>"
           }
         },
         {
@@ -294,7 +322,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "<b>Damage</b> bronze hatchet d6 (<i>hand</i>)"
+            "en": "<b>Damage</b> bronze hatchet d6 (<i>hand</i>)",
+            "de": "<b>Damage</b> Bronzebeil d6 (<i>Hand</i>)"
           }
         },
         {
@@ -302,7 +331,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "<b>Instinct</b> to act impulsively"
+            "en": "<b>Instinct</b> to act impulsively",
+            "de": "<b>Instinkt</b> impulsiv handeln"
           }
         },
         {
@@ -310,7 +340,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "<b>Moves</b>"
+            "en": "<b>Moves</b>",
+            "de": "<b>Spielzüge</b>"
           }
         },
         {
@@ -342,14 +373,16 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "<b>Cost</b> wonder, joy"
+            "en": "<b>Cost</b> wonder, joy",
+            "de": "<b>Preis</b> Staunen, Freude"
           }
         },
         {
           "id": "afon/loyalty",
           "type": "track",
           "label": {
-            "en": "Loyalty"
+            "en": "Loyalty",
+            "de": "Loyalität"
           },
           "style": "boxes",
           "maximum": 3
@@ -358,7 +391,8 @@
           "id": "afon/hp",
           "type": "track",
           "label": {
-            "en": "HP"
+            "en": "HP",
+            "de": "HP"
           },
           "style": "number",
           "maximum": 8
@@ -367,32 +401,37 @@
           "id": "afon/pronouns",
           "type": "choice",
           "label": {
-            "en": "Pronouns"
+            "en": "Pronouns",
+            "de": "Pronomen"
           },
           "pick": 1,
           "options": [
             {
               "id": "he",
               "label": {
-                "en": "he"
+                "en": "he",
+                "de": "er"
               }
             },
             {
               "id": "she",
               "label": {
-                "en": "she"
+                "en": "she",
+                "de": "sie"
               }
             },
             {
               "id": "they",
               "label": {
-                "en": "they"
+                "en": "they",
+                "de": "they"
               }
             },
             {
               "id": "write-in",
               "label": {
-                "en": "___"
+                "en": "___",
+                "de": "___"
               },
               "blank": true
             }
@@ -409,19 +448,22 @@
             {
               "id": "comes-and-goes",
               "label": {
-                "en": "comes and goes"
+                "en": "comes and goes",
+                "de": "kommt und geht"
               }
             },
             {
               "id": "in-the-wood",
               "label": {
-                "en": "in the Wood"
+                "en": "in the Wood",
+                "de": "im Wald eine Hütte"
               }
             },
             {
               "id": "a-hut-near-town",
               "label": {
-                "en": "a hut near town"
+                "en": "a hut near town",
+                "de": "nahe dem Dorf"
               }
             }
           ]
@@ -437,13 +479,15 @@
             {
               "id": "aloof",
               "label": {
-                "en": "aloof"
+                "en": "aloof",
+                "de": "unnahbar"
               }
             },
             {
               "id": "bawdy-and-lewd",
               "label": {
-                "en": "bawdy and lewd"
+                "en": "bawdy and lewd",
+                "de": "derb und anzüglich"
               }
             },
             {
@@ -487,14 +531,16 @@
           "type": "text",
           "style": "heading",
           "text": {
-            "en": "Gwendyl, your mentor"
+            "en": "Gwendyl, your mentor",
+            "de": "Gwendyl, dein Mentor"
           }
         },
         {
           "id": "gwendyl/picked",
           "type": "checkbox",
           "label": {
-            "en": "Gwendyl, your mentor"
+            "en": "Gwendyl, your mentor",
+            "de": "Gwendyl, dein Mentor"
           }
         },
         {
@@ -502,7 +548,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "<i>Herb-wise</i>, <i>gossipy</i>, <i>tireless</i>, <i>healer</i>, <i>magical</i>"
+            "en": "<i>Herb-wise</i>, <i>gossipy</i>, <i>tireless</i>, <i>healer</i>, <i>magical</i>",
+            "de": "<i>Kräuterkundig</i>, <i>klatschsüchtig</i>, <i>unermüdlich</i>, <i>heilkundig</i>, <i>magisch</i>"
           }
         },
         {
@@ -517,7 +564,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "<b>Damage</b> iron knife d6 (<i>hand</i>)"
+            "en": "<b>Damage</b> iron knife d6 (<i>hand</i>)",
+            "de": "<b>Schaden</b> Eisenmesser d6 (<i>Hand</i>)"
           }
         },
         {
@@ -525,7 +573,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "<b>Instinct</b> to take offense"
+            "en": "<b>Instinct</b> to take offense",
+            "de": "<b>Instinkt</b> schnell beleidigt sein"
           }
         },
         {
@@ -533,7 +582,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "<b>Moves</b>"
+            "en": "<b>Moves</b>",
+            "de": "<b>Spielzüge</b>"
           }
         },
         {
@@ -565,14 +615,16 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "<b>Cost</b> consideration, affection"
+            "en": "<b>Cost</b> consideration, affection",
+            "de": "<b>Preis</b> Rücksicht, Zuneigung"
           }
         },
         {
           "id": "gwendyl/loyalty",
           "type": "track",
           "label": {
-            "en": "Loyalty"
+            "en": "Loyalty",
+            "de": "Loyalität"
           },
           "style": "boxes",
           "maximum": 3
@@ -581,7 +633,8 @@
           "id": "gwendyl/hp",
           "type": "track",
           "label": {
-            "en": "HP"
+            "en": "HP",
+            "de": "HP"
           },
           "style": "number",
           "maximum": 6
@@ -590,32 +643,37 @@
           "id": "gwendyl/pronouns",
           "type": "choice",
           "label": {
-            "en": "Pronouns"
+            "en": "Pronouns",
+            "de": "Pronomen"
           },
           "pick": 1,
           "options": [
             {
               "id": "he",
               "label": {
-                "en": "he"
+                "en": "he",
+                "de": "er"
               }
             },
             {
               "id": "she",
               "label": {
-                "en": "she"
+                "en": "she",
+                "de": "sie"
               }
             },
             {
               "id": "they",
               "label": {
-                "en": "they"
+                "en": "they",
+                "de": "they"
               }
             },
             {
               "id": "write-in",
               "label": {
-                "en": "___"
+                "en": "___",
+                "de": "___"
               },
               "blank": true
             }
@@ -632,19 +690,22 @@
             {
               "id": "a-big-family",
               "label": {
-                "en": "a big family"
+                "en": "a big family",
+                "de": "eine große Familie"
               }
             },
             {
               "id": "has-taken-you-in",
               "label": {
-                "en": "has taken you in"
+                "en": "has taken you in",
+                "de": "hat dich aufgenommen"
               }
             },
             {
               "id": "lives-alone",
               "label": {
-                "en": "lives alone"
+                "en": "lives alone",
+                "de": "lebt allein"
               }
             }
           ]
@@ -660,19 +721,22 @@
             {
               "id": "blunt",
               "label": {
-                "en": "blunt"
+                "en": "blunt",
+                "de": "unverblümt"
               }
             },
             {
               "id": "demanding",
               "label": {
-                "en": "demanding"
+                "en": "demanding",
+                "de": "fordernd"
               }
             },
             {
               "id": "put-upon",
               "label": {
-                "en": "put upon"
+                "en": "put upon",
+                "de": "geplagt"
               }
             },
             {
@@ -716,14 +780,16 @@
           "type": "text",
           "style": "heading",
           "text": {
-            "en": "Olwin, your anointed lover"
+            "en": "Olwin, your anointed lover",
+            "de": "Olwin, deine gesalbte Liebe"
           }
         },
         {
           "id": "olwin/picked",
           "type": "checkbox",
           "label": {
-            "en": "Olwin, your anointed lover"
+            "en": "Olwin, your anointed lover",
+            "de": "Olwin, deine gesalbte Liebe"
           }
         },
         {
@@ -731,7 +797,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "<i>Fates-wise</i>, <i>beautiful</i>, <i>passionate</i>, <i>magical</i>"
+            "en": "<i>Fates-wise</i>, <i>beautiful</i>, <i>passionate</i>, <i>magical</i>",
+            "de": "<i>Schicksalskundig</i>, <i>schön</i>, <i>leidenschaftlich</i>, <i>magisch</i>"
           }
         },
         {
@@ -746,7 +813,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "<b>Damage</b> iron spear d6 (<i>close</i>, <i>thrown</i>)"
+            "en": "<b>Damage</b> iron spear d6 (<i>close</i>, <i>thrown</i>)",
+            "de": "<b>Damage</b> Eisenspeer d6 (<i>nah</i>, <i>Wurfwaffe</i>)"
           }
         },
         {
@@ -754,7 +822,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "<b>Instinct</b> to lack discretion"
+            "en": "<b>Instinct</b> to lack discretion",
+            "de": "<b>Instinkt</b> jede Zurückhaltung vermissen lassen"
           }
         },
         {
@@ -762,7 +831,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "<b>Moves</b>"
+            "en": "<b>Moves</b>",
+            "de": "<b>Spielzüge</b>"
           }
         },
         {
@@ -794,14 +864,16 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "<b>Cost</b> tenderness, respect"
+            "en": "<b>Cost</b> tenderness, respect",
+            "de": "<b>Preis</b> Zärtlichkeit, Achtung"
           }
         },
         {
           "id": "olwin/loyalty",
           "type": "track",
           "label": {
-            "en": "Loyalty"
+            "en": "Loyalty",
+            "de": "Loyalität"
           },
           "style": "boxes",
           "maximum": 3
@@ -810,7 +882,8 @@
           "id": "olwin/hp",
           "type": "track",
           "label": {
-            "en": "HP"
+            "en": "HP",
+            "de": "HP"
           },
           "style": "number",
           "maximum": 6
@@ -819,32 +892,37 @@
           "id": "olwin/pronouns",
           "type": "choice",
           "label": {
-            "en": "Pronouns"
+            "en": "Pronouns",
+            "de": "Pronomen"
           },
           "pick": 1,
           "options": [
             {
               "id": "he",
               "label": {
-                "en": "he"
+                "en": "he",
+                "de": "er"
               }
             },
             {
               "id": "she",
               "label": {
-                "en": "she"
+                "en": "she",
+                "de": "sie"
               }
             },
             {
               "id": "they",
               "label": {
-                "en": "they"
+                "en": "they",
+                "de": "they"
               }
             },
             {
               "id": "write-in",
               "label": {
-                "en": "___"
+                "en": "___",
+                "de": "___"
               },
               "blank": true
             }
@@ -861,25 +939,29 @@
             {
               "id": "betrothed",
               "label": {
-                "en": "betrothed"
+                "en": "betrothed",
+                "de": "verlobt"
               }
             },
             {
               "id": "true-love",
               "label": {
-                "en": "true love"
+                "en": "true love",
+                "de": "wahre Liebe"
               }
             },
             {
               "id": "ceremonial",
               "label": {
-                "en": "ceremonial"
+                "en": "ceremonial",
+                "de": "zeremoniell"
               }
             },
             {
               "id": "complicated",
               "label": {
-                "en": "complicated"
+                "en": "complicated",
+                "de": "kompliziert"
               }
             }
           ]
@@ -895,19 +977,22 @@
             {
               "id": "contary",
               "label": {
-                "en": "contary"
+                "en": "contary",
+                "de": "widerborstig"
               }
             },
             {
               "id": "dramatic",
               "label": {
-                "en": "dramatic"
+                "en": "dramatic",
+                "de": "dramatisch"
               }
             },
             {
               "id": "passionate",
               "label": {
-                "en": "passionate"
+                "en": "passionate",
+                "de": "leidenschaftlich"
               }
             },
             {
@@ -929,13 +1014,15 @@
             {
               "id": "blood",
               "label": {
-                "en": "blood"
+                "en": "blood",
+                "de": "Blut"
               }
             },
             {
               "id": "fire",
               "label": {
-                "en": "fire"
+                "en": "fire",
+                "de": "Feuer"
               }
             },
             {
@@ -951,14 +1038,16 @@
           "type": "text",
           "style": "heading",
           "text": {
-            "en": "Seren the Eldest"
+            "en": "Seren the Eldest",
+            "de": "Seren die Älteste"
           }
         },
         {
           "id": "seren/picked",
           "type": "checkbox",
           "label": {
-            "en": "Seren the Eldest"
+            "en": "Seren the Eldest",
+            "de": "Seren die Älteste"
           }
         },
         {
@@ -966,7 +1055,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "<i>Exceptional, story-wise, insightful, frail, magical</i>"
+            "en": "<i>Exceptional, story-wise, insightful, frail, magical</i>",
+            "de": "<i>Außergewöhnlich, geschichtenkundig, scharfsichtig, gebrechlich, magisch</i>"
           }
         },
         {
@@ -981,7 +1071,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "<b>Damage</b> walking stick d4 (<i>close</i>)"
+            "en": "<b>Damage</b> walking stick d4 (<i>close</i>)",
+            "de": "<b>Damage</b> Wanderstab d4 (<i>nah</i>)"
           }
         },
         {
@@ -989,7 +1080,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "<b>Instinct</b> to hew to tradition"
+            "en": "<b>Instinct</b> to hew to tradition",
+            "de": "<b>Instinkt</b> an der Tradition festhalten"
           }
         },
         {
@@ -997,7 +1089,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "<b>Moves</b>"
+            "en": "<b>Moves</b>",
+            "de": "<b>Spielzüge</b>"
           }
         },
         {
@@ -1029,14 +1122,16 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "<b>Cost</b> deference, good sense shown"
+            "en": "<b>Cost</b> deference, good sense shown",
+            "de": "<b>Preis</b> Ehrerbietung, bewiesene Vernunft"
           }
         },
         {
           "id": "seren/loyalty",
           "type": "track",
           "label": {
-            "en": "Loyalty"
+            "en": "Loyalty",
+            "de": "Loyalität"
           },
           "style": "boxes",
           "maximum": 3
@@ -1045,7 +1140,8 @@
           "id": "seren/hp",
           "type": "track",
           "label": {
-            "en": "HP"
+            "en": "HP",
+            "de": "HP"
           },
           "style": "number",
           "maximum": 3
@@ -1054,32 +1150,37 @@
           "id": "seren/pronouns",
           "type": "choice",
           "label": {
-            "en": "Pronouns"
+            "en": "Pronouns",
+            "de": "Pronomen"
           },
           "pick": 1,
           "options": [
             {
               "id": "he",
               "label": {
-                "en": "he"
+                "en": "he",
+                "de": "er"
               }
             },
             {
               "id": "she",
               "label": {
-                "en": "she"
+                "en": "she",
+                "de": "sie"
               }
             },
             {
               "id": "they",
               "label": {
-                "en": "they"
+                "en": "they",
+                "de": "they"
               }
             },
             {
               "id": "write-in",
               "label": {
-                "en": "___"
+                "en": "___",
+                "de": "___"
               },
               "blank": true
             }
@@ -1096,25 +1197,29 @@
             {
               "id": "dismissed",
               "label": {
-                "en": "dismissed"
+                "en": "dismissed",
+                "de": "abgetan"
               }
             },
             {
               "id": "pitied",
               "label": {
-                "en": "pitied"
+                "en": "pitied",
+                "de": "bemitleidet"
               }
             },
             {
               "id": "feared",
               "label": {
-                "en": "feared"
+                "en": "feared",
+                "de": "gefürchtet"
               }
             },
             {
               "id": "venerated",
               "label": {
-                "en": "venerated"
+                "en": "venerated",
+                "de": "verehrt"
               }
             }
           ]
@@ -1130,13 +1235,15 @@
             {
               "id": "cagey",
               "label": {
-                "en": "cagey"
+                "en": "cagey",
+                "de": "zugeknöpft"
               }
             },
             {
               "id": "friendly-but-firm",
               "label": {
-                "en": "friendly but firm"
+                "en": "friendly but firm",
+                "de": "freundlich, aber bestimmt"
               }
             },
             {
@@ -1170,7 +1277,8 @@
             {
               "id": "winter",
               "label": {
-                "en": "winter"
+                "en": "winter",
+                "de": "Winter"
               }
             }
           ]
@@ -1179,7 +1287,8 @@
           "id": "moves",
           "type": "entry-list",
           "label": {
-            "en": "Moves"
+            "en": "Moves",
+            "de": "Spielzüge"
           },
           "entryIds": [
             "move/initiates-of-danu/order-followers",
@@ -1201,7 +1310,8 @@
         "page": 145
       },
       "name": {
-        "en": "Order Followers"
+        "en": "Order Followers",
+        "de": "Gefolgsleuten Befehle erteilen"
       },
       "tags": [
         "insert-move",
@@ -1212,7 +1322,8 @@
           "id": "taken",
           "type": "checkbox",
           "label": {
-            "en": "Order Followers"
+            "en": "Order Followers",
+            "de": "Gefolgsleuten Befehle erteilen"
           },
           "startsChecked": true
         },
@@ -1220,7 +1331,8 @@
           "id": "trigger",
           "type": "trigger",
           "text": {
-            "en": "When you <b><i>direct them to make a move and they do so,</i></b>"
+            "en": "When you <b><i>direct them to make a move and they do so,</i></b>",
+            "de": "Wenn du <b><i>ihnen aufträgst, einen Spielzug zu machen, und sie es tun,</i></b>"
           }
         },
         {
@@ -1228,7 +1340,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "When you <b><i>direct them to make a move and they do so,</i></b> roll +1 instead of +STAT if any of their tags apply (or +2 if they're also <i>exceptional</i>). If no tags apply, roll +0. If any of their tags would get in the way, roll with disadvantage."
+            "en": "When you <b><i>direct them to make a move and they do so,</i></b> roll +1 instead of +STAT if any of their tags apply (or +2 if they're also <i>exceptional</i>). If no tags apply, roll +0. If any of their tags would get in the way, roll with disadvantage.",
+            "de": "Wenn du <b><i>ihnen aufträgst, einen Spielzug zu machen, und sie es tun,</i></b> würfle +1 statt +WERT, falls eines ihrer Merkmale zutrifft (oder +2, wenn sie zudem <i>außergewöhnlich</i> sind). Trifft kein Merkmal zu, würfle +0. Stünde eines ihrer Merkmale im Weg, würfle mit Nachteil."
           }
         },
         {
@@ -1236,7 +1349,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "When they <b><i>are without orders</i></b> or they <b><i>act on their own initiative</i></b>, the GM says what they do and how it goes."
+            "en": "When they <b><i>are without orders</i></b> or they <b><i>act on their own initiative</i></b>, the GM says what they do and how it goes.",
+            "de": "Wenn sie <b><i>ohne Befehle sind</i></b> oder <b><i>aus eigenem Antrieb handeln</i></b>, sagt die SL, was sie tun und wie es ausgeht."
           }
         }
       ],
@@ -1253,7 +1367,8 @@
         "page": 145
       },
       "name": {
-        "en": "Strengthen Your Bond"
+        "en": "Strengthen Your Bond",
+        "de": "Die Bindung stärken"
       },
       "tags": [
         "insert-move",
@@ -1264,7 +1379,8 @@
           "id": "taken",
           "type": "checkbox",
           "label": {
-            "en": "Strengthen Your Bond"
+            "en": "Strengthen Your Bond",
+            "de": "Die Bindung stärken"
           },
           "startsChecked": true
         },
@@ -1272,7 +1388,8 @@
           "id": "trigger",
           "type": "trigger",
           "text": {
-            "en": "When you <b><i>pay their cost</i></b>"
+            "en": "When you <b><i>pay their cost</i></b>",
+            "de": "Wenn du <b><i>ihren Preis zahlst</i></b>"
           }
         },
         {
@@ -1280,7 +1397,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "When you <b><i>pay their cost</i></b> and you haven't done so recently, they hold +1 Loyalty (max 3)."
+            "en": "When you <b><i>pay their cost</i></b> and you haven't done so recently, they hold +1 Loyalty (max 3).",
+            "de": "Wenn du <b><i>ihren Preis zahlst</i></b> und das nicht erst kürzlich getan hast, erhalten sie +1 Loyalität (max. 3)."
           }
         },
         {
@@ -1288,7 +1406,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "Spend their Loyalty 1-for-1 to have them:"
+            "en": "Spend their Loyalty 1-for-1 to have them:",
+            "de": "Gib ihre Loyalität 1-zu-1 aus, damit sie:"
           }
         },
         {
@@ -1296,7 +1415,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "Overcome their fear to do as you say"
+            "en": "Overcome their fear to do as you say",
+            "de": "seine Furcht überwindet, um zu tun, was du sagst"
           }
         },
         {
@@ -1304,7 +1424,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "Resist acting on their instinct/tags/traits"
+            "en": "Resist acting on their instinct/tags/traits",
+            "de": "Widerstehen, nach ihrem Instinkt/ihren Merkmalen/Eigenheiten zu handeln"
           }
         },
         {
@@ -1312,7 +1433,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "Do something they don't want to do (as long as it's not abhorrent or suicidal)"
+            "en": "Do something they don't want to do (as long as it's not abhorrent or suicidal)",
+            "de": "etwas tut, was er nicht tun will (solange es nicht abscheulich oder selbstmörderisch ist)"
           }
         }
       ],

@@ -30,11 +30,14 @@
   body.hide-rules .rule { display: none; }
   .app-extra { border-left: 3px dotted #4a7a4a; padding-left: 0.6rem; background: #eef6ee; }
   .hidden-part { border-left: 3px dashed #b07a3a; padding-left: 0.6rem; background: #fbf4ea; }
+  .en-fallback { text-decoration: underline wavy #c0504d; text-decoration-thickness: 1px; }
 </style>
 </head>
 <body>
 <header>
 <h1>Content preview</h1>
+<p><b>English</b> · <a href="content-preview-de.html">Deutsch</a></p>
+
 <p>What the converter made from the book text. Book text as printed; <span class="rule"><span class="rule-label">rule data</span>blue boxes</span> are what the converter read out of it for dice and rule checks; <span class="hidden-part">parts with an orange line</span> are hidden until the GM reveals them; <span class="app-extra">parts with a green line</span> are not in the book and were added by the app.
 <label><input type="checkbox" checked onchange="document.body.classList.toggle('hide-rules', !this.checked)"> show rule data</label></p>
 <p>Text from <i>Stonetop</i> by Jeremy Strandberg, licensed <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Converted from https://github.com/Bryan-Legend/stonetop-generator, version e89510ba112b452ff2b1b972e833b90891e92918.</p>

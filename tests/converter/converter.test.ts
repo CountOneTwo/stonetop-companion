@@ -4,6 +4,7 @@ import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import type { Block, ChoiceBlock, Entry, RepeatBlock, TrackBlock } from '../../src/core/model'
 import { convertBasicMoves } from '../../tools/converter/basicMoves'
+import * as convertModule from '../../tools/converter/convert'
 import { convertAll, readSourceFile } from '../../tools/converter/convert'
 import { basicMoveBoundaries, playbookCorrections } from '../../tools/converter/corrections'
 import { cleanInline, slug, titleCase } from '../../tools/converter/inline'
@@ -251,7 +252,7 @@ describe('all playbooks', () => {
     expect(block(entry(entries('the-fox'), 'move/the-fox/skill-at-arms'), 'text').text.en).toContain('roll +DEX to Clash')
     expect(entry(entries('the-fox'), 'move/the-fox/skill-at-arms').blocks.some((b) => b.type === 'roll')).toBe(false)
     // ◇ in front of an item is its load; "◇◇ | ◇" marks are separate rows.
-    expect(JSON.stringify(entries('the-heavy'))).toMatch(/"id":"sword","label":\{"en":"Sword"\},"load":1/)
+    expect(JSON.stringify(entries('the-heavy'))).toMatch(/"id":"sword","label":\{"en":"Sword"(,"de":"[^"]*")?\},"load":1/)
     const upWithPeople = entry(hero, 'move/the-would-be-hero/up-with-people').blocks.filter((b): b is TrackBlock => b.type === 'track')
     expect(upWithPeople.map((b) => [b.id, b.maximum])).toEqual([['marks-1', 2], ['marks-2', 1]])
   })
@@ -456,7 +457,7 @@ describe('inserts', () => {
   })
 
   it('ends the follower sheets\' Tags, Instinct and Cost lists and the Thrall\'s impulses with a write-in', () => {
-    const writeIn = { id: 'write-in', label: { en: '___' }, blank: true }
+    const writeIn = { id: 'write-in', label: { en: '___', de: '___' }, blank: true }
     const [crew] = entries('crew')
     for (const id of ['instinct', 'cost']) expect(block(crew, 'choice', id).options.at(-1), id).toEqual(writeIn)
     // The Crew prints 3 lines under Tags (Book I p. 144).
@@ -668,5 +669,33 @@ describe('GM content and monsters (step 1.2d)', () => {
     expect(monster('Hillfolk rider').source).toMatchObject({ book: 'II', page: 234 })
     // The Base archon's 1d12 tables come after a separator but belong to it (p. 302).
     expect(texts(monster('Base archon'))).toContain('1 To seek out and destroy')
+  })
+})
+
+describe('German (step 1.2e)', () => {
+  const { outputs } = convertAll(readSourceFile)
+  const file = (path: string): Entry[] => JSON.parse(outputs.get(path) ?? '{"entries":[]}').entries
+
+  it('attaches German to the same ids as English, from the lines the text was made from', () => {
+    const heavy = file('src/content/book1/the-heavy.json')
+    expect(heavy[0].name).toEqual({ en: 'The Heavy', de: 'Der Haudegen' })
+    const background = block(heavy[0], 'choice', 'background')
+    expect(background.label.de).toBe('Hintergrund')
+    expect(background.options[0].label).toEqual({ en: 'Sheriff', de: 'Sheriff' })
+    // A result band cut from a line keeps its piece of the German line, starting with a capital.
+    const results = background.options[0].details?.find((b) => b.type === 'results')
+    expect(results?.type === 'results' && results.weakHit?.de).toMatch(/^Müssen sie 1 wählen:\n• Tun, was du sagst/)
+  })
+
+  it('translates triggers and a monster label put back in front', () => {
+    const basic = file('src/content/book1/basic-moves.json')
+    expect(block(entry(basic, 'move/defy-danger'), 'trigger').text.de).toMatch(/^Wenn <b><i>Gefahr droht/)
+    const monsters = file('src/content/book2/monsters.json')
+    expect(block(monsters.find((e) => e.name.en === 'Auntie Sallow')!, 'text', 'instinct').text.de).toMatch(/^<b>Instinkt<\/b> /)
+  })
+
+  it('gives German to most texts, and falls back to English for the rest', () => {
+    const { translationCoverage } = convertModule
+    expect(translationCoverage.translated / translationCoverage.total).toBeGreaterThan(0.8)
   })
 })

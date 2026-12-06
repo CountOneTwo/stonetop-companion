@@ -15,7 +15,8 @@
         "page": 148
       },
       "name": {
-        "en": "Ghost"
+        "en": "Ghost",
+        "de": "Geist"
       },
       "tags": [
         "insert"
@@ -26,7 +27,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "When you <b><i>die but your soul lingers</i></b>, refusing to pass through the Last Door, you gain this insert, and choose 1 Consequence (see reverse)."
+            "en": "When you <b><i>die but your soul lingers</i></b>, refusing to pass through the Last Door, you gain this insert, and choose 1 Consequence (see reverse).",
+            "de": "Wenn du <b><i>stirbst, deine Seele aber verweilt</i></b> und sich weigert, durch die Letzte Tür zu treten, erhältst du dieses Beiblatt und wählst 1 Konsequenz (siehe Rückseite)."
           }
         },
         {
@@ -34,7 +36,8 @@
           "type": "text",
           "style": "heading",
           "text": {
-            "en": "Instinct"
+            "en": "Instinct",
+            "de": "Instinkt"
           }
         },
         {
@@ -42,21 +45,24 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "Lose the Instinct from your playbook, and replace it with one of these (your choice):"
+            "en": "Lose the Instinct from your playbook, and replace it with one of these (your choice):",
+            "de": "Verliere den Instinkt aus deinem Spielbuch und ersetze ihn durch einen dieser (deine Wahl):"
           }
         },
         {
           "id": "instinct",
           "type": "choice",
           "label": {
-            "en": "Instinct"
+            "en": "Instinct",
+            "de": "Instinkt"
           },
           "pick": 1,
           "options": [
             {
               "id": "denial",
               "label": {
-                "en": "Denial"
+                "en": "Denial",
+                "de": "Verleugnung"
               },
               "details": [
                 {
@@ -64,7 +70,8 @@
                   "type": "text",
                   "style": "paragraph",
                   "text": {
-                    "en": "To refuse to accept that you are dead."
+                    "en": "To refuse to accept that you are dead.",
+                    "de": "Dich zu weigern, hinzunehmen, dass du tot bist."
                   }
                 }
               ]
@@ -72,7 +79,8 @@
             {
               "id": "obsession",
               "label": {
-                "en": "Obsession"
+                "en": "Obsession",
+                "de": "Besessenheit"
               },
               "details": [
                 {
@@ -80,7 +88,8 @@
                   "type": "text",
                   "style": "paragraph",
                   "text": {
-                    "en": "To pursue your Terrible Purpose no matter what."
+                    "en": "To pursue your Terrible Purpose no matter what.",
+                    "de": "Deinen Schrecklichen Vorsatz zu verfolgen, koste es, was es wolle."
                   }
                 }
               ]
@@ -88,7 +97,8 @@
             {
               "id": "ennui",
               "label": {
-                "en": "Ennui"
+                "en": "Ennui",
+                "de": "Überdruss"
               },
               "details": [
                 {
@@ -96,7 +106,8 @@
                   "type": "text",
                   "style": "paragraph",
                   "text": {
-                    "en": "To bemoan your condition, to wish for release."
+                    "en": "To bemoan your condition, to wish for release.",
+                    "de": "Deinen Zustand zu beklagen, dir Erlösung zu wünschen."
                   }
                 }
               ]
@@ -108,7 +119,8 @@
           "type": "text",
           "style": "heading",
           "text": {
-            "en": "Moves"
+            "en": "Moves",
+            "de": "Spielzüge"
           }
         },
         {
@@ -116,14 +128,16 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "You gain all of the following:"
+            "en": "You gain all of the following:",
+            "de": "Du erhältst alle folgenden:"
           }
         },
         {
           "id": "moves",
           "type": "entry-list",
           "label": {
-            "en": "Moves"
+            "en": "Moves",
+            "de": "Spielzüge"
           },
           "entryIds": [
             "move/ghost/unliving",
@@ -136,7 +150,8 @@
           "type": "text",
           "style": "heading",
           "text": {
-            "en": "Terrible Purpose"
+            "en": "Terrible Purpose",
+            "de": "Schrecklicher Vorsatz"
           }
         },
         {
@@ -144,21 +159,24 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "Choose 1:"
+            "en": "Choose 1:",
+            "de": "Wähle 1:"
           }
         },
         {
           "id": "terrible-purpose",
           "type": "choice",
           "label": {
-            "en": "Terrible Purpose"
+            "en": "Terrible Purpose",
+            "de": "Schrecklicher Vorsatz"
           },
           "pick": 1,
           "options": [
             {
               "id": "longing",
               "label": {
-                "en": "Longing"
+                "en": "Longing",
+                "de": "Sehnsucht"
               },
               "details": [
                 {
@@ -166,7 +184,8 @@
                   "type": "text",
                   "style": "paragraph",
                   "text": {
-                    "en": "Name the person or persons you refuse to let go of."
+                    "en": "Name the person or persons you refuse to let go of.",
+                    "de": "Nenne die Person oder Personen, die du nicht loslassen willst."
                   }
                 },
                 {
@@ -174,7 +193,8 @@
                   "type": "text",
                   "style": "paragraph",
                   "text": {
-                    "en": "When you <b><i>spend the night watching them</i></b>, regain all your HP or clear all your debilities."
+                    "en": "When you <b><i>spend the night watching them</i></b>, regain all your HP or clear all your debilities.",
+                    "de": "Wenn du <b><i>die Nacht damit verbringst, über sie zu wachen</i></b>, gewinne alle HP zurück oder streiche alle deine Schwächungen."
                   }
                 },
                 {
@@ -182,7 +202,8 @@
                   "type": "text",
                   "style": "paragraph",
                   "text": {
-                    "en": "When they <b><i>genuinely return your affections</i></b>, free of fear or horror, either regain all your HP and clear your debilities, or clear a consequence (see reverse)."
+                    "en": "When they <b><i>genuinely return your affections</i></b>, free of fear or horror, either regain all your HP and clear your debilities, or clear a consequence (see reverse).",
+                    "de": "Wenn sie <b><i>deine Zuneigung aufrichtig erwidern</i></b>, frei von Furcht oder Grauen, gewinne entweder alle HP zurück und streiche deine Schwächungen, oder streiche eine Konsequenz (siehe Rückseite)."
                   }
                 },
                 {
@@ -190,7 +211,8 @@
                   "type": "text",
                   "style": "paragraph",
                   "text": {
-                    "en": "When <b><i>they rebuff you or recoil from you</i></b>, mark a consequence (see reverse)."
+                    "en": "When <b><i>they rebuff you or recoil from you</i></b>, mark a consequence (see reverse).",
+                    "de": "Wenn <b><i>sie dich zurückweisen oder vor dir zurückschrecken</i></b>, kreuze eine Konsequenz an (siehe Rückseite)."
                   }
                 },
                 {
@@ -198,7 +220,8 @@
                   "type": "text",
                   "style": "paragraph",
                   "text": {
-                    "en": "When they <b><i>die peacefully and pass through the Last Door</i></b>, so do you."
+                    "en": "When they <b><i>die peacefully and pass through the Last Door</i></b>, so do you.",
+                    "de": "Wenn sie <b><i>friedlich sterben und durch die Letzte Tür treten</i></b>, tust du es ebenfalls."
                   }
                 },
                 {
@@ -206,7 +229,8 @@
                   "type": "text",
                   "style": "paragraph",
                   "text": {
-                    "en": "Should they be <b><i>taken from you violently</i></b>, mark the Final Consequence (see reverse)."
+                    "en": "Should they be <b><i>taken from you violently</i></b>, mark the Final Consequence (see reverse).",
+                    "de": "Sollten sie <b><i>dir gewaltsam genommen werden</i></b>, kreuze die Letzte Konsequenz an (siehe Rückseite)."
                   }
                 }
               ]
@@ -214,7 +238,8 @@
             {
               "id": "vengeance",
               "label": {
-                "en": "Vengeance"
+                "en": "Vengeance",
+                "de": "Rache"
               },
               "details": [
                 {
@@ -222,7 +247,8 @@
                   "type": "text",
                   "style": "paragraph",
                   "text": {
-                    "en": "Name the person or persons who must pay."
+                    "en": "Name the person or persons who must pay.",
+                    "de": "Nenne die Person oder Personen, die bezahlen müssen."
                   }
                 },
                 {
@@ -230,7 +256,8 @@
                   "type": "text",
                   "style": "paragraph",
                   "text": {
-                    "en": "When you <b><i>spend the night wailing, howling, and raging in a lonely place</i></b>, regain all your HP or clear all your debilities."
+                    "en": "When you <b><i>spend the night wailing, howling, and raging in a lonely place</i></b>, regain all your HP or clear all your debilities.",
+                    "de": "Wenn du <b><i>die Nacht klagend, heulend und tobend an einem einsamen Ort verbringst</i></b>, gewinne alle HP zurück oder streiche alle deine Schwächungen."
                   }
                 },
                 {
@@ -238,7 +265,8 @@
                   "type": "text",
                   "style": "paragraph",
                   "text": {
-                    "en": "When you <b><i>make one of them pay and ensure that they know why</i></b>, either regain all your HP and clear your debilities, or clear a consequence (see reverse)."
+                    "en": "When you <b><i>make one of them pay and ensure that they know why</i></b>, either regain all your HP and clear your debilities, or clear a consequence (see reverse).",
+                    "de": "Wenn du <b><i>einen von ihnen bezahlen lässt und dafür sorgst, dass er weiß, warum</i></b>, gewinne entweder alle HP zurück und streiche deine Schwächungen, oder streiche eine Konsequenz (siehe Rückseite)."
                   }
                 },
                 {
@@ -246,7 +274,8 @@
                   "type": "text",
                   "style": "paragraph",
                   "text": {
-                    "en": "When they <b><i>defeat or escape you</i></b>, mark a consequence (see reverse)."
+                    "en": "When they <b><i>defeat or escape you</i></b>, mark a consequence (see reverse).",
+                    "de": "Wenn sie <b><i>dich besiegen oder dir entkommen</i></b>, kreuze eine Konsequenz an (siehe Rückseite)."
                   }
                 },
                 {
@@ -254,7 +283,8 @@
                   "type": "text",
                   "style": "paragraph",
                   "text": {
-                    "en": "When you <b><i>kill the last of them</i></b>, pass through the Last Door."
+                    "en": "When you <b><i>kill the last of them</i></b>, pass through the Last Door.",
+                    "de": "Wenn du <b><i>den Letzten von ihnen tötest</i></b>, trittst du durch die Letzte Tür."
                   }
                 },
                 {
@@ -262,7 +292,8 @@
                   "type": "text",
                   "style": "paragraph",
                   "text": {
-                    "en": "Should they <b><i>die before you're finished with them</i></b>, mark the Final Consequence (see reverse)."
+                    "en": "Should they <b><i>die before you're finished with them</i></b>, mark the Final Consequence (see reverse).",
+                    "de": "Sollten sie <b><i>sterben, bevor du mit ihnen fertig bist</i></b>, kreuze die Letzte Konsequenz an (siehe Rückseite)."
                   }
                 }
               ]
@@ -270,7 +301,8 @@
             {
               "id": "duty",
               "label": {
-                "en": "Duty"
+                "en": "Duty",
+                "de": "Pflicht"
               },
               "details": [
                 {
@@ -278,7 +310,8 @@
                   "type": "text",
                   "style": "paragraph",
                   "text": {
-                    "en": "Name the task you refuse to leave undone."
+                    "en": "Name the task you refuse to leave undone.",
+                    "de": "Nenne die Aufgabe, die du nicht unerledigt lassen willst."
                   }
                 },
                 {
@@ -286,7 +319,8 @@
                   "type": "text",
                   "style": "paragraph",
                   "text": {
-                    "en": "When you <b><i>spend the night working on your task</i></b>, regain all your HP or clear all your debilities."
+                    "en": "When you <b><i>spend the night working on your task</i></b>, regain all your HP or clear all your debilities.",
+                    "de": "Wenn du <b><i>die Nacht mit der Arbeit an deiner Aufgabe verbringst</i></b>, gewinne alle HP zurück oder streiche alle deine Schwächungen."
                   }
                 },
                 {
@@ -294,7 +328,8 @@
                   "type": "text",
                   "style": "paragraph",
                   "text": {
-                    "en": "When you <b><i>achieve a significant milestone towards your task</i></b>, either regain all your HP and clear your debilities, or clear a consequence (see reverse)."
+                    "en": "When you <b><i>achieve a significant milestone towards your task</i></b>, either regain all your HP and clear your debilities, or clear a consequence (see reverse).",
+                    "de": "Wenn du <b><i>einen bedeutenden Meilenstein auf dem Weg zu deiner Aufgabe erreichst</i></b>, gewinne entweder alle HP zurück und streiche deine Schwächungen, oder streiche eine Konsequenz (siehe Rückseite)."
                   }
                 },
                 {
@@ -302,7 +337,8 @@
                   "type": "text",
                   "style": "paragraph",
                   "text": {
-                    "en": "When you <b><i>fail to perform your task or suffer a material setback</i></b>, mark a consequence (see reverse)."
+                    "en": "When you <b><i>fail to perform your task or suffer a material setback</i></b>, mark a consequence (see reverse).",
+                    "de": "Wenn du <b><i>an deiner Aufgabe scheiterst oder einen spürbaren Rückschlag erleidest</i></b>, kreuze eine Konsequenz an (siehe Rückseite)."
                   }
                 },
                 {
@@ -310,7 +346,8 @@
                   "type": "text",
                   "style": "paragraph",
                   "text": {
-                    "en": "When the <b><i>task is finally complete</i></b>, pass through the Last Door."
+                    "en": "When the <b><i>task is finally complete</i></b>, pass through the Last Door.",
+                    "de": "Wenn die <b><i>Aufgabe endlich vollendet ist</i></b>, trittst du durch die Letzte Tür."
                   }
                 },
                 {
@@ -318,7 +355,8 @@
                   "type": "text",
                   "style": "paragraph",
                   "text": {
-                    "en": "Should the <b><i>task become impossible to perform</i></b>, mark the Final Consequence (see reverse)."
+                    "en": "Should the <b><i>task become impossible to perform</i></b>, mark the Final Consequence (see reverse).",
+                    "de": "Sollte die <b><i>Aufgabe unerfüllbar werden</i></b>, kreuze die Letzte Konsequenz an (siehe Rückseite)."
                   }
                 }
               ]
@@ -330,7 +368,8 @@
           "type": "text",
           "style": "heading",
           "text": {
-            "en": "Consequences"
+            "en": "Consequences",
+            "de": "Konsequenzen"
           }
         },
         {
@@ -338,7 +377,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "When you first take this insert, choose 1."
+            "en": "When you first take this insert, choose 1.",
+            "de": "Wenn du dieses Beiblatt zum ersten Mal nimmst, wähle 1."
           }
         },
         {
@@ -346,14 +386,16 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "Choose another whenever a move tells you to do so."
+            "en": "Choose another whenever a move tells you to do so.",
+            "de": "Wähle eine weitere, wann immer dich ein Spielzug dazu auffordert."
           }
         },
         {
           "id": "moves-2",
           "type": "entry-list",
           "label": {
-            "en": "Consequences"
+            "en": "Consequences",
+            "de": "Konsequenzen"
           },
           "entryIds": [
             "move/ghost/bodysnatcher",
@@ -371,7 +413,8 @@
           "type": "text",
           "style": "heading",
           "text": {
-            "en": "The Final Consequence"
+            "en": "The Final Consequence",
+            "de": "Die Letzte Konsequenz"
           }
         },
         {
@@ -379,7 +422,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "Your tenuous connection to humanity is lost and you become a monster under the GM's control."
+            "en": "Your tenuous connection to humanity is lost and you become a monster under the GM's control.",
+            "de": "Dein dünnes Band zur Menschlichkeit reißt, und du wirst zu einem Monster unter der Kontrolle der SL."
           }
         }
       ],
@@ -406,7 +450,8 @@
         "page": 148
       },
       "name": {
-        "en": "Unliving"
+        "en": "Unliving",
+        "de": "Unlebend"
       },
       "tags": [
         "insert-move",
@@ -417,7 +462,8 @@
           "id": "taken",
           "type": "checkbox",
           "label": {
-            "en": "Unliving"
+            "en": "Unliving",
+            "de": "Unlebend"
           },
           "startsChecked": true
         },
@@ -426,7 +472,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "You do not breathe. You need not eat nor drink nor sleep. You do not heal normally. You gain no benefit from magical healing, Make Camp, Recover or Convalesce."
+            "en": "You do not breathe. You need not eat nor drink nor sleep. You do not heal normally. You gain no benefit from magical healing, Make Camp, Recover or Convalesce.",
+            "de": "Du atmest nicht. Du musst weder essen noch trinken noch schlafen. Du heilst nicht auf gewöhnliche Weise. Magische Heilung, Lager aufschlagen, Genesen und Auskurieren nützen dir nichts."
           }
         }
       ],
@@ -443,7 +490,8 @@
         "page": 148
       },
       "name": {
-        "en": "Disembodied"
+        "en": "Disembodied",
+        "de": "Körperlos"
       },
       "tags": [
         "insert-move",
@@ -454,7 +502,8 @@
           "id": "taken",
           "type": "checkbox",
           "label": {
-            "en": "Disembodied"
+            "en": "Disembodied",
+            "de": "Körperlos"
           },
           "startsChecked": true
         },
@@ -463,7 +512,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "Your body is dead and gone, but you persist as a spirit. You can be harmed only by silver, salt, or that which harms spirits or ghosts."
+            "en": "Your body is dead and gone, but you persist as a spirit. You can be harmed only by silver, salt, or that which harms spirits or ghosts.",
+            "de": "Dein Leib ist tot und dahin, doch du bestehst als Geist fort. Dir können nur Silber, Salz oder das schaden, was Geistern oder Gespenstern schadet."
           }
         },
         {
@@ -471,7 +521,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "You normally go unseen, with the barest influence on the material world and a dim, distorted sense of reality. When you <b><i>manifest a ghostly presence in shadows or darkness</i></b>, the world becomes clear and pick 1. For each additional option you pick, lose 1d4 HP:"
+            "en": "You normally go unseen, with the barest influence on the material world and a dim, distorted sense of reality. When you <b><i>manifest a ghostly presence in shadows or darkness</i></b>, the world becomes clear and pick 1. For each additional option you pick, lose 1d4 HP:",
+            "de": "Für gewöhnlich bleibst du ungesehen, mit kaum Einfluss auf die stoffliche Welt und einer trüben, verzerrten Wahrnehmung der Wirklichkeit. Wenn du <b><i>in Schatten oder Dunkelheit eine geisterhafte Präsenz manifestierst</i></b>, wird die Welt klar, und du wählst 1. Verliere für jede weitere Option, die du wählst, 1d4 HP:"
           }
         },
         {
@@ -479,7 +530,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "You appear solid and whole, much as you did in life"
+            "en": "You appear solid and whole, much as you did in life",
+            "de": "Du erscheinst fest und ganz, fast so wie zu Lebzeiten"
           }
         },
         {
@@ -487,7 +539,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "You can speak clearly and intelligibly"
+            "en": "You can speak clearly and intelligibly",
+            "de": "Du kannst klar und verständlich sprechen"
           }
         },
         {
@@ -495,7 +548,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "Your touch (or ghostly weapons) can harm the living (ignores armor)"
+            "en": "Your touch (or ghostly weapons) can harm the living (ignores armor)",
+            "de": "Deine Berührung (oder geisterhafte Waffen) kann Lebenden schaden (ignoriert Rüstung)"
           }
         },
         {
@@ -503,7 +557,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "You remain manifest for as long as you concentrate; pain or shock or direct sunlight threaten your concentration, for sure."
+            "en": "You remain manifest for as long as you concentrate; pain or shock or direct sunlight threaten your concentration, for sure.",
+            "de": "Du bleibst manifestiert, solange du dich konzentrierst; Schmerz, Schreck oder direktes Sonnenlicht gefährden deine Konzentration ganz sicher."
           }
         }
       ],
@@ -520,7 +575,8 @@
         "page": 148
       },
       "name": {
-        "en": "Tethered"
+        "en": "Tethered",
+        "de": "Verankert"
       },
       "tags": [
         "insert-move",
@@ -531,7 +587,8 @@
           "id": "taken",
           "type": "checkbox",
           "label": {
-            "en": "Tethered"
+            "en": "Tethered",
+            "de": "Verankert"
           },
           "startsChecked": true
         },
@@ -540,7 +597,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "Choose something to which you are bound: your mortal remains, the place where you died, an object of personal significance, etc."
+            "en": "Choose something to which you are bound: your mortal remains, the place where you died, an object of personal significance, etc.",
+            "de": "Wähle etwas, an das du gebunden bist: deine sterblichen Überreste, der Ort, an dem du gestorben bist, ein Gegenstand von persönlicher Bedeutung usw."
           }
         },
         {
@@ -548,7 +606,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "When you <b><i>are reduced to 0 HP</i></b>, mark a consequence (see reverse) and your essence disperses until the next sunset. You reform near your tether with half your max HP. If your tether has been destroyed, mark the Final Consequence."
+            "en": "When you <b><i>are reduced to 0 HP</i></b>, mark a consequence (see reverse) and your essence disperses until the next sunset. You reform near your tether with half your max HP. If your tether has been destroyed, mark the Final Consequence.",
+            "de": "Wenn du <b><i>auf 0 HP sinkst</i></b>, kreuze eine Konsequenz an (siehe Rückseite), und dein Wesen zerstreut sich bis zum nächsten Sonnenuntergang. Du formst dich nahe deinem Anker mit der Hälfte deiner max. HP neu. Wurde dein Anker zerstört, kreuze die Letzte Konsequenz an."
           }
         }
       ],
@@ -565,7 +624,8 @@
         "page": 149
       },
       "name": {
-        "en": "Bodysnatcher"
+        "en": "Bodysnatcher",
+        "de": "Leibräuber"
       },
       "tags": [
         "insert-move",
@@ -576,14 +636,16 @@
           "id": "taken",
           "type": "checkbox",
           "label": {
-            "en": "Bodysnatcher"
+            "en": "Bodysnatcher",
+            "de": "Leibräuber"
           }
         },
         {
           "id": "trigger",
           "type": "trigger",
           "text": {
-            "en": "When you <b><i>possess an unconscious or willing person</i></b>"
+            "en": "When you <b><i>possess an unconscious or willing person</i></b>",
+            "de": "Wenn du <b><i>von einer bewusstlosen oder willigen Person Besitz ergreifst</i></b>"
           }
         },
         {
@@ -591,7 +653,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "When you <b><i>possess an unconscious or willing person</i></b>, lose 1d4 HP and control their actions. Use your stats and moves for any actions they take while under your control."
+            "en": "When you <b><i>possess an unconscious or willing person</i></b>, lose 1d4 HP and control their actions. Use your stats and moves for any actions they take while under your control.",
+            "de": "Wenn du <b><i>von einer bewusstlosen oder willigen Person Besitz ergreifst</i></b>, verliere 1d4 HP und lenke ihre Handlungen. Nutze deine Werte und Spielzüge für alle Handlungen, die sie unter deiner Kontrolle ausführt."
           }
         },
         {
@@ -599,7 +662,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "When you <b><i>force your host to do something contrary to their instinct or something that they find abhorrent</i></b>, roll +CHA: <b>on a 10+</b>, they do it anyway; <b>on a 7-9</b>, they pick 1:"
+            "en": "When you <b><i>force your host to do something contrary to their instinct or something that they find abhorrent</i></b>, roll +CHA: <b>on a 10+</b>, they do it anyway; <b>on a 7-9</b>, they pick 1:",
+            "de": "Wenn du <b><i>deinen Wirt zwingst, etwas gegen seinen Instinkt oder etwas für ihn Abscheuliches zu tun</i></b>, würfle +CHA: <b>bei 10+</b> tut er es trotzdem; <b>bei 7-9</b> wählt er 1:"
           }
         },
         {
@@ -607,7 +671,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "They resist that action, and you'll never be able to force them to do it or anything similar, but you otherwise remain in control"
+            "en": "They resist that action, and you'll never be able to force them to do it or anything similar, but you otherwise remain in control",
+            "de": "Er widersetzt sich dieser Handlung, und du wirst ihn nie zu ihr oder etwas Ähnlichem zwingen können, behältst aber ansonsten die Kontrolle"
           }
         },
         {
@@ -615,7 +680,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "They do it, but it costs you—lose 2d4 HP"
+            "en": "They do it, but it costs you—lose 2d4 HP",
+            "de": "Er tut es, aber es kostet dich etwas – verliere 2d4 HP"
           }
         },
         {
@@ -623,7 +689,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "<b>On a 6-</b>, they force you from their body and you mark a consequence. You'll never be able to possess them again."
+            "en": "<b>On a 6-</b>, they force you from their body and you mark a consequence. You'll never be able to possess them again.",
+            "de": "<b>Bei 6-</b> stößt er dich aus seinem Körper, und du kreuzt eine Konsequenz an. Du wirst nie wieder von ihm Besitz ergreifen können."
           }
         },
         {
@@ -631,7 +698,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "When <b><i>your host takes damage</i></b>, you lose an equal amount of HP. If your host dies while you still have HP, you can keep them alive until your possession ends."
+            "en": "When <b><i>your host takes damage</i></b>, you lose an equal amount of HP. If your host dies while you still have HP, you can keep them alive until your possession ends.",
+            "de": "Wenn <b><i>dein Wirt Schaden erleidet</i></b>, verlierst du ebenso viele HP. Stirbt dein Wirt, während du noch HP hast, kannst du ihn am Leben halten, bis deine Besessenheit endet."
           }
         },
         {
@@ -645,13 +713,16 @@
           "id": "results",
           "type": "results",
           "strongHit": {
-            "en": "They do it anyway"
+            "en": "They do it anyway",
+            "de": "Tut er es trotzdem"
           },
           "weakHit": {
-            "en": "They pick 1:\n• They resist that action, and you'll never be able to force them to do it or anything similar, but you otherwise remain in control\n• They do it, but it costs you—lose 2d4 HP"
+            "en": "They pick 1:\n• They resist that action, and you'll never be able to force them to do it or anything similar, but you otherwise remain in control\n• They do it, but it costs you—lose 2d4 HP",
+            "de": "Wählt sie 1:\n• Er widersetzt sich dieser Handlung, und du wirst ihn nie zu ihr oder etwas Ähnlichem zwingen können, behältst aber ansonsten die Kontrolle\n• Er tut es, aber es kostet dich etwas – verliere 2d4 HP"
           },
           "miss": {
-            "en": "They force you from their body and you mark a consequence. You'll never be able to possess them again."
+            "en": "They force you from their body and you mark a consequence. You'll never be able to possess them again.",
+            "de": "Stößt er dich aus seinem Körper, und du kreuzt eine Konsequenz an. Du wirst nie wieder von ihm Besitz ergreifen können."
           }
         }
       ],
@@ -668,7 +739,8 @@
         "page": 149
       },
       "name": {
-        "en": "Breakdown"
+        "en": "Breakdown",
+        "de": "Zusammenbruch"
       },
       "tags": [
         "insert-move",
@@ -679,7 +751,8 @@
           "id": "taken",
           "type": "checkbox",
           "label": {
-            "en": "Breakdown"
+            "en": "Breakdown",
+            "de": "Zusammenbruch"
           }
         },
         {
@@ -687,7 +760,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "You lash out in an unthinking, unfeeling rage that lasts until the next sunrise. Ask the GM what snippets you remember."
+            "en": "You lash out in an unthinking, unfeeling rage that lasts until the next sunrise. Ask the GM what snippets you remember.",
+            "de": "Du schlägst in blinder, gefühlloser Raserei um dich, die bis zum nächsten Sonnenaufgang anhält. Frag die SL, an welche Bruchstücke du dich erinnerst."
           }
         }
       ],
@@ -704,7 +778,8 @@
         "page": 149
       },
       "name": {
-        "en": "Unstable"
+        "en": "Unstable",
+        "de": "Labil"
       },
       "tags": [
         "insert-move",
@@ -715,7 +790,8 @@
           "id": "taken",
           "type": "checkbox",
           "label": {
-            "en": "Unstable"
+            "en": "Unstable",
+            "de": "Labil"
           },
           "rule": {
             "requires": [
@@ -728,7 +804,8 @@
           "type": "text",
           "style": "requirement",
           "text": {
-            "en": "(Requires Breakdown)"
+            "en": "(Requires Breakdown)",
+            "de": "(Erfordert Zusammenbruch)"
           }
         },
         {
@@ -736,7 +813,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "You are prone to episodes of unthinking, unfeeling rage (as per Breakdown). When you <b><i>roll a 6-</i></b>, the GM can choose to have you enter such a rage."
+            "en": "You are prone to episodes of unthinking, unfeeling rage (as per Breakdown). When you <b><i>roll a 6-</i></b>, the GM can choose to have you enter such a rage.",
+            "de": "Du neigst zu Anfällen blinder, gefühlloser Raserei (wie bei Zusammenbruch). Wenn du <b><i>eine 6- würfelst</i></b>, kann die SL entscheiden, dass du in eine solche Raserei verfällst."
           }
         }
       ],
@@ -754,7 +832,8 @@
         "page": 149
       },
       "name": {
-        "en": "Disturbing"
+        "en": "Disturbing",
+        "de": "Verstörend"
       },
       "tags": [
         "insert-move",
@@ -765,7 +844,8 @@
           "id": "taken",
           "type": "checkbox",
           "label": {
-            "en": "Disturbing"
+            "en": "Disturbing",
+            "de": "Verstörend"
           }
         },
         {
@@ -773,7 +853,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "Your presence (even unseen) disturbs beasts and children. The air around you is notably cooler, especially when you manifest. When you <b><i>use intimidation and your disturbing presence to Persuade</i></b>, you have advantage."
+            "en": "Your presence (even unseen) disturbs beasts and children. The air around you is notably cooler, especially when you manifest. When you <b><i>use intimidation and your disturbing presence to Persuade</i></b>, you have advantage.",
+            "de": "Deine Gegenwart (selbst ungesehen) verstört Tiere und Kinder. Die Luft um dich herum ist merklich kühler, besonders wenn du dich manifestierst. Wenn du <b><i>mit Einschüchterung und deiner verstörenden Gegenwart Überzeugen einsetzt</i></b>, hast du Vorteil."
           }
         }
       ],
@@ -790,7 +871,8 @@
         "page": 149
       },
       "name": {
-        "en": "Otherworldly"
+        "en": "Otherworldly",
+        "de": "Jenseitig"
       },
       "tags": [
         "insert-move",
@@ -801,14 +883,16 @@
           "id": "taken",
           "type": "checkbox",
           "label": {
-            "en": "Otherworldly"
+            "en": "Otherworldly",
+            "de": "Jenseitig"
           }
         },
         {
           "id": "trigger",
           "type": "trigger",
           "text": {
-            "en": "When you <b><i>manifest a ghostly form</i></b>"
+            "en": "When you <b><i>manifest a ghostly form</i></b>",
+            "de": "Wenn du <b><i>eine geisterhafte Gestalt manifestierst</i></b>"
           }
         },
         {
@@ -816,7 +900,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "When you <b><i>manifest a ghostly form</i></b>, strange things happen: statues weep, rocks bleed, plants wither, water pools on ceilings, etc."
+            "en": "When you <b><i>manifest a ghostly form</i></b>, strange things happen: statues weep, rocks bleed, plants wither, water pools on ceilings, etc.",
+            "de": "Wenn du <b><i>eine geisterhafte Gestalt manifestierst</i></b>, geschehen seltsame Dinge: Statuen weinen, Felsen bluten, Pflanzen welken, Wasser sammelt sich an Decken usw."
           }
         }
       ],
@@ -833,7 +918,8 @@
         "page": 149
       },
       "name": {
-        "en": "Poltergeist"
+        "en": "Poltergeist",
+        "de": "Poltergeist"
       },
       "tags": [
         "insert-move",
@@ -844,14 +930,16 @@
           "id": "taken",
           "type": "checkbox",
           "label": {
-            "en": "Poltergeist"
+            "en": "Poltergeist",
+            "de": "Poltergeist"
           }
         },
         {
           "id": "trigger",
           "type": "trigger",
           "text": {
-            "en": "When you <b><i>get angry</i></b>"
+            "en": "When you <b><i>get angry</i></b>",
+            "de": "Wenn du <b><i>zornig wirst</i></b>"
           }
         },
         {
@@ -859,7 +947,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "When you <b><i>get angry</i></b>, lose 1d4 HP and hold that much Fury. Spend Fury, 1-for-1, to:"
+            "en": "When you <b><i>get angry</i></b>, lose 1d4 HP and hold that much Fury. Spend Fury, 1-for-1, to:",
+            "de": "Wenn du <b><i>zornig wirst</i></b>, verliere 1d4 HP und halte ebenso viel Zorn. Gib Zorn 1 zu 1 aus, um:"
           }
         },
         {
@@ -867,7 +956,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "Shatter, break, or destroy a number of small mundane objects, or one big object."
+            "en": "Shatter, break, or destroy a number of small mundane objects, or one big object.",
+            "de": "Eine Anzahl kleiner gewöhnlicher Gegenstände oder einen großen Gegenstand zu zerschmettern, zu zerbrechen oder zu zerstören."
           }
         },
         {
@@ -875,7 +965,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "Hurl an object at someone and roll +DEX: <b>on a 10+</b>, deal your damage (<i>forceful</i>); <b>on a 7-9</b>, deal your damage (<i>forceful</i>) but lose 1d4 HP."
+            "en": "Hurl an object at someone and roll +DEX: <b>on a 10+</b>, deal your damage (<i>forceful</i>); <b>on a 7-9</b>, deal your damage (<i>forceful</i>) but lose 1d4 HP.",
+            "de": "Einen Gegenstand nach jemandem zu schleudern und +DEX zu würfeln: <b>bei 10+</b> verursache deinen Schaden (<i>wuchtig</i>); <b>bei 7-9</b> verursache deinen Schaden (<i>wuchtig</i>), aber verliere 1d4 HP."
           }
         },
         {
@@ -883,14 +974,16 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "Attack someone with telekinetic force and roll +INT: <b>on a 10+</b>, fling them to a place you can see and pin them there, spending 1 HP each time they make a committed effort to break free; <b>on a 7-9</b>, as 10+, but you also lose 1d4 HP."
+            "en": "Attack someone with telekinetic force and roll +INT: <b>on a 10+</b>, fling them to a place you can see and pin them there, spending 1 HP each time they make a committed effort to break free; <b>on a 7-9</b>, as 10+, but you also lose 1d4 HP.",
+            "de": "Jemanden mit telekinetischer Kraft anzugreifen und +INT zu würfeln: <b>bei 10+</b> schleudere ihn an einen Ort, den du sehen kannst, und halte ihn dort fest, wobei du jedes Mal 1 HP ausgibst, wenn er sich ernsthaft loszureißen versucht; <b>bei 7-9</b> wie bei 10+, aber du verlierst zusätzlich 1d4 HP."
           }
         },
         {
           "id": "marks",
           "type": "track",
           "label": {
-            "en": "Poltergeist"
+            "en": "Poltergeist",
+            "de": "Poltergeist"
           },
           "style": "boxes",
           "maximum": 4
@@ -909,7 +1002,8 @@
         "page": 149
       },
       "name": {
-        "en": "Quarry"
+        "en": "Quarry",
+        "de": "Beute"
       },
       "tags": [
         "insert-move",
@@ -920,7 +1014,8 @@
           "id": "taken",
           "type": "checkbox",
           "label": {
-            "en": "Quarry"
+            "en": "Quarry",
+            "de": "Beute"
           }
         },
         {
@@ -928,7 +1023,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "The Pale Hunter has caught your scent. Expect a visit, soon."
+            "en": "The Pale Hunter has caught your scent. Expect a visit, soon.",
+            "de": "Der Bleiche Jäger hat deine Witterung aufgenommen. Rechne bald mit einem Besuch."
           }
         }
       ],
@@ -945,7 +1041,8 @@
         "page": 149
       },
       "name": {
-        "en": "Specter"
+        "en": "Specter",
+        "de": "Erscheinung"
       },
       "tags": [
         "insert-move",
@@ -956,14 +1053,16 @@
           "id": "taken",
           "type": "checkbox",
           "label": {
-            "en": "Specter"
+            "en": "Specter",
+            "de": "Erscheinung"
           }
         },
         {
           "id": "trigger",
           "type": "trigger",
           "text": {
-            "en": "When you <b><i>terrify a living person, someone who is unconnected to your Terrible Purpose</i></b>"
+            "en": "When you <b><i>terrify a living person, someone who is unconnected to your Terrible Purpose</i></b>",
+            "de": "Wenn du <b><i>einen lebenden Menschen in Schrecken versetzt, der nichts mit deinem Schrecklichen Vorsatz zu tun hat</i></b>"
           }
         },
         {
@@ -971,7 +1070,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "When you <b><i>terrify a living person, someone who is unconnected to your Terrible Purpose</i></b>, regain 1d8 HP or clear a debility of your choice."
+            "en": "When you <b><i>terrify a living person, someone who is unconnected to your Terrible Purpose</i></b>, regain 1d8 HP or clear a debility of your choice.",
+            "de": "Wenn du <b><i>einen lebenden Menschen in Schrecken versetzt, der nichts mit deinem Schrecklichen Vorsatz zu tun hat</i></b>, gewinne 1d8 HP zurück oder streiche eine Schwächung deiner Wahl."
           }
         }
       ],

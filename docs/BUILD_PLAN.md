@@ -42,6 +42,9 @@
 > **1.2c status (2026-12-06):** done. The Inventory insert (`tools/converter/inventory.ts`): the insert as a page (load levels, Undefined, possessions, small items, Prosperity) and one entry per item (kind `item`: 28 items, 25 small items) with load, tags as printed and use boxes; the lines the extraction scrambled are fixed by hand against a photo of the page (`corrections.ts` → `inventoryLines`), plus the lines to write your own items on. The playbooks' special possessions go into the inventory (`addsToInventory`). All 82 arcana of Book II (`tools/converter/arcana.ts`, `src/content/book2/`): 18 major, 64 minor, each with its second side hidden; their named moves and the Codex's spells are move entries (rolls and results read), Consequences, unlock steps and tasks are boxes, "Blaze: ◇ …"-style lines and MARK n are tracks, a servant's numbers are a stat block.
 | 1.2d | Monsters, GM moves and principles | Preview |
 | 1.2e | German for everything (same ids as English) | Preview in German |
+
+> **1.2e status (2026-12-06):** done. German from the source project's machine translation, fetched with the English files and matched line for line (all 145 files have the same skeleton). Every converted text gets the German of the lines it came from (tools/converter/translate.ts): 82% of the texts; the rest stays English (the app falls back). German preview: content-preview-de.html, untranslated texts underlined. Questions: OPEN_QUESTIONS.md 4-6.
+
 | 1.3 | Hand corrections and rule data (pick N, requires, load, …) added where the source text doesn't say it in a structured way | The list of flagged spots is worked through |
 
 ## Phase 2: Character sheet

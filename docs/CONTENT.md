@@ -30,6 +30,7 @@
 - Each translation keeps the **same skeleton** as the English page (same slugs, same structure), so the converter can attach every translated text to the same ID as the English one. A character's ticks therefore stay the same when switching language.
 - Because this works the same for every language, adding another one later is mostly a matter of running the converter for it, plus translating the interface texts.
 - *(proposed)* Because the German text is machine-made, a tap on any text can show the English original.
+- **Built in step 1.2e (2026-12-06):** the German files are fetched with the English ones (`tools/converter/source/de/`, same paths); all 145 match their English file line for line. `tools/converter/translate.ts` pairs the lines and gives every converted text the German of the lines it was made from (whole lines, lines joined, pieces cut at bold parts or sentences, triggers, result bands, names). 82% of the texts get German; the rest stays English and the app falls back to it. A German preview page (`content-preview-de.html`) marks those. Open points in `OPEN_QUESTIONS.md`.
 
 ## 5. GM content and monsters (decided 2026-12-06, step 1.2d)
 - **GM agenda, basic GM moves and principles** (Book I, *Running the Game*): only the **basic version**, for a general idea of what each is about. The agenda is one entry (its 3 goals). Each of the 13 basic GM moves and each of the 13 principles is its own entry with only the **first paragraph** of its explanation; the longer explanations and the example quotes are left out.

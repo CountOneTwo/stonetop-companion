@@ -15,7 +15,8 @@
         "page": 462
       },
       "name": {
-        "en": "Order Followers"
+        "en": "Order Followers",
+        "de": "Gefolgsleuten Befehle erteilen"
       },
       "tags": [
         "follower-move"
@@ -25,7 +26,8 @@
           "id": "trigger",
           "type": "trigger",
           "text": {
-            "en": "When you <b><i>direct your follower to do something that would trigger a player move</i></b>"
+            "en": "When you <b><i>direct your follower to do something that would trigger a player move</i></b>",
+            "de": "Wenn du <b><i>deinen Gefolgsmann anweist, etwas zu tun, das einen Spielzug der Spieler auslösen würde</i></b>"
           }
         },
         {
@@ -33,7 +35,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "When you <b><i>direct your follower to do something that would trigger a player move</i></b>, and they do it, they trigger the move. If the move involves rolling, you roll for them. Instead of rolling +STAT, roll and…"
+            "en": "When you <b><i>direct your follower to do something that would trigger a player move</i></b>, and they do it, they trigger the move. If the move involves rolling, you roll for them. Instead of rolling +STAT, roll and…",
+            "de": "Wenn du <b><i>deinen Gefolgsmann anweist, etwas zu tun, das einen Spielzug der Spieler auslösen würde</i></b>, und er es tut, löst er den Spielzug aus. Erfordert der Spielzug einen Wurf, würfelst du für ihn. Statt +WERT zu würfeln, würfle und …"
           }
         },
         {
@@ -41,7 +44,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "if they have at least one appropriate tag or move, add +1, or +2 if they're also <i>exceptional</i>;"
+            "en": "if they have at least one appropriate tag or move, add +1, or +2 if they're also <i>exceptional</i>;",
+            "de": "hat er mindestens eine passende Eigenschaft oder einen passenden Spielzug, addiere +1, oder +2, wenn er zudem <i>außergewöhnlich</i> ist;"
           }
         },
         {
@@ -49,7 +53,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "if they have no relevant tag or move, add +0; and"
+            "en": "if they have no relevant tag or move, add +0; and",
+            "de": "hat er keine relevante Eigenschaft und keinen relevanten Spielzug, addiere +0; und"
           }
         },
         {
@@ -57,7 +62,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "if any of their tags would get in the way, roll with disadvantage."
+            "en": "if any of their tags would get in the way, roll with disadvantage.",
+            "de": "würde eine seiner Eigenschaften hinderlich sein, würfle mit Nachteil."
           }
         },
         {
@@ -65,7 +71,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "When a follower is without orders or they act on their own initiative, the GM says what they do and decides how it goes."
+            "en": "When a follower is without orders or they act on their own initiative, the GM says what they do and decides how it goes.",
+            "de": "Hat ein Gefolgsmann keine Befehle oder handelt er aus eigenem Antrieb, sagt die SL, was er tut, und entscheidet, wie es ausgeht."
           }
         }
       ],
@@ -80,7 +87,8 @@
         "page": 464
       },
       "name": {
-        "en": "Strengthen Your Bond"
+        "en": "Strengthen Your Bond",
+        "de": "Die Bindung stärken"
       },
       "tags": [
         "follower-move"
@@ -90,7 +98,8 @@
           "id": "trigger",
           "type": "trigger",
           "text": {
-            "en": "When you <b><i>pay your follower's cost</i></b>"
+            "en": "When you <b><i>pay your follower's cost</i></b>",
+            "de": "Wenn du <b><i>den Preis deines Gefolgsmanns zahlst</i></b>"
           }
         },
         {
@@ -98,7 +107,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "When you <b><i>pay your follower's cost</i></b>, and you haven't done so recently, they hold +1 Loyalty (max 3)."
+            "en": "When you <b><i>pay your follower's cost</i></b>, and you haven't done so recently, they hold +1 Loyalty (max 3).",
+            "de": "Wenn du <b><i>den Preis deines Gefolgsmanns zahlst</i></b> und das nicht erst kürzlich getan hast, hält er +1 Loyalität (max. 3)."
           }
         },
         {
@@ -106,7 +116,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "Spend your follower's Loyalty 1-for-1 to have them:"
+            "en": "Spend your follower's Loyalty 1-for-1 to have them:",
+            "de": "Gib die Loyalität deines Gefolgsmanns 1 zu 1 aus, damit er:"
           }
         },
         {
@@ -114,7 +125,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "Overcome their fear to do as you say"
+            "en": "Overcome their fear to do as you say",
+            "de": "seine Furcht überwindet, um zu tun, was du sagst"
           }
         },
         {
@@ -122,7 +134,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "Resist acting on their instinct/ tags/traits"
+            "en": "Resist acting on their instinct/ tags/traits",
+            "de": "widersteht, nach seinem Instinkt/seinen Eigenschaften/Merkmalen zu handeln"
           }
         },
         {
@@ -130,7 +143,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "Do something they don't want to do (as long as it's not abhorrent or suicidal)"
+            "en": "Do something they don't want to do (as long as it's not abhorrent or suicidal)",
+            "de": "etwas tut, was er nicht tun will (solange es nicht abscheulich oder selbstmörderisch ist)"
           }
         },
         {
@@ -138,7 +152,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "When a follower is without orders or they act on their own initiative, the GM says what they do and decides how it goes."
+            "en": "When a follower is without orders or they act on their own initiative, the GM says what they do and decides how it goes.",
+            "de": "Hat ein Gefolgsmann keine Befehle oder handelt er aus eigenem Antrieb, sagt die SL, was er tut, und entscheidet, wie es ausgeht."
           }
         }
       ],

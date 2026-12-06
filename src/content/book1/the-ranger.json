@@ -15,7 +15,8 @@
         "page": 129
       },
       "name": {
-        "en": "The Ranger"
+        "en": "The Ranger",
+        "de": "Der Waldläufer"
       },
       "tags": [
         "playbook"
@@ -26,7 +27,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "<i>Your true home is out there. Away from the Old Roads, in the wild places, where you've faced storm and beast alike. But unknown forces are at work beyond the Ringwall, and you fear for your kith and kin. These are strange times. Guide them, ranger, and keep them safe when darkness falls.</i>"
+            "en": "<i>Your true home is out there. Away from the Old Roads, in the wild places, where you've faced storm and beast alike. But unknown forces are at work beyond the Ringwall, and you fear for your kith and kin. These are strange times. Guide them, ranger, and keep them safe when darkness falls.</i>",
+            "de": "<i>Dein wahres Zuhause ist dort draußen. Fern der Alten Straßen, an den wilden Orten, wo du Sturm und Bestie gleichermaßen getrotzt hast. Doch jenseits des Ringwalls sind unbekannte Kräfte am Werk, und du fürchtest um die Deinen. Es sind seltsame Zeiten. Führe sie, Waldläufer, und halte sie sicher, wenn die Dunkelheit hereinbricht.</i>"
           }
         },
         {
@@ -34,21 +36,24 @@
           "type": "text",
           "style": "heading",
           "text": {
-            "en": "Background (Choose 1)"
+            "en": "Background (Choose 1)",
+            "de": "Hintergrund (Wähle 1)"
           }
         },
         {
           "id": "background",
           "type": "choice",
           "label": {
-            "en": "Background"
+            "en": "Background",
+            "de": "Hintergrund"
           },
           "pick": 1,
           "options": [
             {
               "id": "mighty-hunter",
               "label": {
-                "en": "Mighty Hunter"
+                "en": "Mighty Hunter",
+                "de": "Meisterjäger"
               },
               "details": [
                 {
@@ -56,7 +61,8 @@
                   "type": "text",
                   "style": "paragraph",
                   "text": {
-                    "en": "You are a hunter of the Great Wood, the best the town has seen in generations. You know every part of the Wood within a two-day march."
+                    "en": "You are a hunter of the Great Wood, the best the town has seen in generations. You know every part of the Wood within a two-day march.",
+                    "de": "Du bist ein Jäger des Großen Waldes (Great Wood), der beste, den der Ort seit Generationen gesehen hat. Du kennst jeden Teil des Waldes im Umkreis von zwei Tagesmärschen."
                   }
                 },
                 {
@@ -64,7 +70,8 @@
                   "type": "text",
                   "style": "paragraph",
                   "text": {
-                    "en": "You start with both the Expert Tracker move and the Stalker move. Go mark them now."
+                    "en": "You start with both the Expert Tracker move and the Stalker move. Go mark them now.",
+                    "de": "Du beginnst sowohl mit dem Spielzug Erfahrener Fährtenleser als auch mit dem Spielzug Pirscher. Kreuze sie gleich an."
                   }
                 }
               ]
@@ -72,7 +79,8 @@
             {
               "id": "wide-wanderer",
               "label": {
-                "en": "Wide Wanderer"
+                "en": "Wide Wanderer",
+                "de": "Weitgereister"
               },
               "details": [
                 {
@@ -80,7 +88,8 @@
                   "type": "text",
                   "style": "paragraph",
                   "text": {
-                    "en": "You have travelled much of the known world and perhaps parts beyond. Add each of the following to the Neighbors list in the Stonetop playbook, choosing 1 trait for each:"
+                    "en": "You have travelled much of the known world and perhaps parts beyond. Add each of the following to the Neighbors list in the Stonetop playbook, choosing 1 trait for each:",
+                    "de": "Du hast einen Großteil der bekannten Welt bereist und vielleicht auch Gegenden darüber hinaus. Füge der Nachbarn-Liste im Spielbuch von Stonetop jeden der Folgenden hinzu und wähle für jeden 1 Eigenschaft:"
                   }
                 },
                 {
@@ -88,7 +97,8 @@
                   "type": "text",
                   "style": "bullet",
                   "text": {
-                    "en": "<b>Ennis</b> (from Marshedge)"
+                    "en": "<b>Ennis</b> (from Marshedge)",
+                    "de": "<b>Ennis</b> (aus Marschrand (Marshedge))"
                   }
                 },
                 {
@@ -96,7 +106,8 @@
                   "type": "text",
                   "style": "bullet",
                   "text": {
-                    "en": "<b>Shahar</b> (from Gordin's Delve)"
+                    "en": "<b>Shahar</b> (from Gordin's Delve)",
+                    "de": "<b>Shahar</b> (aus Gordins Grube (Gordin's Delve))"
                   }
                 },
                 {
@@ -104,7 +115,8 @@
                   "type": "text",
                   "style": "bullet",
                   "text": {
-                    "en": "<b>Yannic</b> (from the Hillfolk)"
+                    "en": "<b>Yannic</b> (from the Hillfolk)",
+                    "de": "<b>Yannic</b> (vom Hügelvolk (Hillfolk))"
                   }
                 },
                 {
@@ -112,7 +124,8 @@
                   "type": "text",
                   "style": "bullet",
                   "text": {
-                    "en": "<b>Tovia</b> (from Lygos)"
+                    "en": "<b>Tovia</b> (from Lygos)",
+                    "de": "<b>Tovia</b> (aus Lygos)"
                   }
                 },
                 {
@@ -120,7 +133,8 @@
                   "type": "text",
                   "style": "bullet",
                   "text": {
-                    "en": "<b>Sasca</b> (from the northern Manmarch)"
+                    "en": "<b>Sasca</b> (from the northern Manmarch)",
+                    "de": "<b>Sasca</b> (aus dem nördlichen Manmarch)"
                   }
                 },
                 {
@@ -128,7 +142,8 @@
                   "type": "text",
                   "style": "paragraph",
                   "text": {
-                    "en": "You start with the Mental Map move. Mark it now."
+                    "en": "You start with the Mental Map move. Mark it now.",
+                    "de": "Du beginnst mit dem Spielzug Karte im Kopf. Kreuze ihn gleich an."
                   }
                 },
                 {
@@ -136,7 +151,8 @@
                   "type": "text",
                   "style": "paragraph",
                   "text": {
-                    "en": "When you <b><i>Know Things about the wider world</i></b>, you can roll +WIS instead of +INT."
+                    "en": "When you <b><i>Know Things about the wider world</i></b>, you can roll +WIS instead of +INT.",
+                    "de": "Wenn du <b><i>Dinge über die weite Welt weißt</i></b>, kannst du mit +WIS statt +INT würfeln."
                   }
                 },
                 {
@@ -144,7 +160,8 @@
                   "type": "text",
                   "style": "paragraph",
                   "text": {
-                    "en": "When you <b><i>arrive somewhere you've visited before</i></b> (your call), tell the GM when you were last here, and the GM will tell you how it's changed."
+                    "en": "When you <b><i>arrive somewhere you've visited before</i></b> (your call), tell the GM when you were last here, and the GM will tell you how it's changed.",
+                    "de": "Wenn du <b><i>irgendwo ankommst, wo du schon einmal warst</i></b> (deine Entscheidung), sag der SL, wann du zuletzt hier warst, und die SL sagt dir, wie es sich verändert hat."
                   }
                 }
               ]
@@ -152,7 +169,8 @@
             {
               "id": "beast-bonded",
               "label": {
-                "en": "Beast-bonded"
+                "en": "Beast-bonded",
+                "de": "Tierverbunden"
               },
               "details": [
                 {
@@ -160,7 +178,8 @@
                   "type": "text",
                   "style": "paragraph",
                   "text": {
-                    "en": "You grew up civilized, but your soul is bound to a beast of the wild. You're closer to it than to any man or woman. How did this bond come about? How long ago? Regardless, you start with the Animal Companion move. Go mark it now."
+                    "en": "You grew up civilized, but your soul is bound to a beast of the wild. You're closer to it than to any man or woman. How did this bond come about? How long ago? Regardless, you start with the Animal Companion move. Go mark it now.",
+                    "de": "Du bist zivilisiert aufgewachsen, doch deine Seele ist an ein Tier der Wildnis gebunden. Du stehst ihm näher als jedem Mann und jeder Frau. Wie kam dieses Band zustande? Vor wie langer Zeit? Wie auch immer: Du beginnst mit dem Spielzug Tiergefährte. Kreuze ihn gleich an."
                   }
                 },
                 {
@@ -168,7 +187,8 @@
                   "type": "text",
                   "style": "paragraph",
                   "text": {
-                    "en": "When you <b><i>focus on your animal companion for a few moments</i></b>, you can use any of the actions you've marked below, no matter the distance between you."
+                    "en": "When you <b><i>focus on your animal companion for a few moments</i></b>, you can use any of the actions you've marked below, no matter the distance between you.",
+                    "de": "Wenn du <b><i>dich einige Augenblicke auf deinen Tiergefährten konzentrierst</i></b>, kannst du jede der unten angekreuzten Aktionen nutzen, ganz gleich, wie weit ihr voneinander entfernt seid."
                   }
                 },
                 {
@@ -176,42 +196,48 @@
                   "type": "text",
                   "style": "paragraph",
                   "text": {
-                    "en": "Mark 1 action at 1st level, then another at 3rd, 5th, 7th, and 9th."
+                    "en": "Mark 1 action at 1st level, then another at 3rd, 5th, 7th, and 9th.",
+                    "de": "Kreuze 1 Aktion auf Stufe 1 an, dann je eine weitere auf Stufe 3, 5, 7 und 9."
                   }
                 },
                 {
                   "id": "background/beast-bonded/box-1",
                   "type": "checkbox",
                   "label": {
-                    "en": "Gauge its distance and direction from you"
+                    "en": "Gauge its distance and direction from you",
+                    "de": "Schätze seine Entfernung und Richtung von dir ein"
                   }
                 },
                 {
                   "id": "background/beast-bonded/box-2",
                   "type": "checkbox",
                   "label": {
-                    "en": "Call it back to your side"
+                    "en": "Call it back to your side",
+                    "de": "Rufe es an deine Seite zurück"
                   }
                 },
                 {
                   "id": "background/beast-bonded/box-3",
                   "type": "checkbox",
                   "label": {
-                    "en": "Sense its emotional state"
+                    "en": "Sense its emotional state",
+                    "de": "Spüre seinen Gefühlszustand"
                   }
                 },
                 {
                   "id": "background/beast-bonded/box-4",
                   "type": "checkbox",
                   "label": {
-                    "en": "Get a brief impression of what it senses"
+                    "en": "Get a brief impression of what it senses",
+                    "de": "Erhalte einen flüchtigen Eindruck dessen, was es wahrnimmt"
                   }
                 },
                 {
                   "id": "background/beast-bonded/box-5",
                   "type": "checkbox",
                   "label": {
-                    "en": "Lend it your strength—lose 1d6 HP, and it regains an equal amount"
+                    "en": "Lend it your strength—lose 1d6 HP, and it regains an equal amount",
+                    "de": "Leih ihm deine Kraft – verliere 1d6 HP, und es erhält ebenso viele zurück"
                   }
                 }
               ]
@@ -223,21 +249,24 @@
           "type": "text",
           "style": "heading",
           "text": {
-            "en": "Instinct (Choose 1)"
+            "en": "Instinct (Choose 1)",
+            "de": "Instinkt (Wähle 1)"
           }
         },
         {
           "id": "instinct",
           "type": "choice",
           "label": {
-            "en": "Instinct"
+            "en": "Instinct",
+            "de": "Instinkt"
           },
           "pick": 1,
           "options": [
             {
               "id": "adventure",
               "label": {
-                "en": "Adventure"
+                "en": "Adventure",
+                "de": "Abenteuer"
               },
               "details": [
                 {
@@ -245,7 +274,8 @@
                   "type": "text",
                   "style": "paragraph",
                   "text": {
-                    "en": "To test yourself, to experience new things."
+                    "en": "To test yourself, to experience new things.",
+                    "de": "Dich selbst auf die Probe zu stellen, Neues zu erleben."
                   }
                 }
               ]
@@ -253,7 +283,8 @@
             {
               "id": "independence",
               "label": {
-                "en": "Independence"
+                "en": "Independence",
+                "de": "Unabhängigkeit"
               },
               "details": [
                 {
@@ -261,7 +292,8 @@
                   "type": "text",
                   "style": "paragraph",
                   "text": {
-                    "en": "To refuse help and push others away."
+                    "en": "To refuse help and push others away.",
+                    "de": "Hilfe abzulehnen und andere wegzustoßen."
                   }
                 }
               ]
@@ -269,7 +301,8 @@
             {
               "id": "stewardship",
               "label": {
-                "en": "Stewardship"
+                "en": "Stewardship",
+                "de": "Obhut"
               },
               "details": [
                 {
@@ -277,7 +310,8 @@
                   "type": "text",
                   "style": "paragraph",
                   "text": {
-                    "en": "To value beasts and natural places over people."
+                    "en": "To value beasts and natural places over people.",
+                    "de": "Tiere und wilde Orte über Menschen zu stellen."
                   }
                 }
               ]
@@ -285,7 +319,8 @@
             {
               "id": "tenacity",
               "label": {
-                "en": "Tenacity"
+                "en": "Tenacity",
+                "de": "Beharrlichkeit"
               },
               "details": [
                 {
@@ -293,7 +328,8 @@
                   "type": "text",
                   "style": "paragraph",
                   "text": {
-                    "en": "To be stubborn, to persist."
+                    "en": "To be stubborn, to persist.",
+                    "de": "Stur zu sein, nicht lockerzulassen."
                   }
                 }
               ]
@@ -301,7 +337,8 @@
             {
               "id": "wonder",
               "label": {
-                "en": "Wonder"
+                "en": "Wonder",
+                "de": "Staunen"
               },
               "details": [
                 {
@@ -309,7 +346,8 @@
                   "type": "text",
                   "style": "paragraph",
                   "text": {
-                    "en": "To marvel at beauty, magnificence, splendor."
+                    "en": "To marvel at beauty, magnificence, splendor.",
+                    "de": "Schönheit, Pracht und Herrlichkeit zu bewundern."
                   }
                 }
               ]
@@ -317,7 +355,8 @@
             {
               "id": "write-in",
               "label": {
-                "en": "___"
+                "en": "___",
+                "de": "___"
               },
               "blank": true
             }
@@ -328,7 +367,8 @@
           "type": "text",
           "style": "heading",
           "text": {
-            "en": "Appearance"
+            "en": "Appearance",
+            "de": "Aussehen"
           }
         },
         {
@@ -336,33 +376,38 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "Choose 1 on each line, or make something up:"
+            "en": "Choose 1 on each line, or make something up:",
+            "de": "Wähle 1 pro Zeile oder denk dir etwas aus:"
           }
         },
         {
           "id": "appearance-1",
           "type": "choice",
           "label": {
-            "en": "Appearance"
+            "en": "Appearance",
+            "de": "Aussehen"
           },
           "pick": 1,
           "options": [
             {
               "id": "fledgling",
               "label": {
-                "en": "fledgling"
+                "en": "fledgling",
+                "de": "Grünschnabel"
               }
             },
             {
               "id": "prime-specimen",
               "label": {
-                "en": "prime specimen"
+                "en": "prime specimen",
+                "de": "Prachtexemplar in"
               }
             },
             {
               "id": "long-in-the-tooth",
               "label": {
-                "en": "long in the tooth"
+                "en": "long in the tooth",
+                "de": "die Jahre gekommen"
               }
             }
           ]
@@ -371,26 +416,30 @@
           "id": "appearance-2",
           "type": "choice",
           "label": {
-            "en": "Appearance"
+            "en": "Appearance",
+            "de": "Aussehen"
           },
           "pick": 1,
           "options": [
             {
               "id": "barking-voice",
               "label": {
-                "en": "barking voice"
+                "en": "barking voice",
+                "de": "bellende Stimme"
               }
             },
             {
               "id": "growling-voice",
               "label": {
-                "en": "growling voice"
+                "en": "growling voice",
+                "de": "knurrende Stimme"
               }
             },
             {
               "id": "sing-song-voice",
               "label": {
-                "en": "sing-song voice"
+                "en": "sing-song voice",
+                "de": "singende Stimme"
               }
             }
           ]
@@ -399,26 +448,30 @@
           "id": "appearance-3",
           "type": "choice",
           "label": {
-            "en": "Appearance"
+            "en": "Appearance",
+            "de": "Aussehen"
           },
           "pick": 1,
           "options": [
             {
               "id": "compact-and-sturdy",
               "label": {
-                "en": "compact & sturdy"
+                "en": "compact & sturdy",
+                "de": "kompakt & stämmig"
               }
             },
             {
               "id": "long-and-lean",
               "label": {
-                "en": "long & lean"
+                "en": "long & lean",
+                "de": "lang & hager"
               }
             },
             {
               "id": "wolfish",
               "label": {
-                "en": "wolfish"
+                "en": "wolfish",
+                "de": "wölfisch"
               }
             }
           ]
@@ -427,26 +480,30 @@
           "id": "appearance-4",
           "type": "choice",
           "label": {
-            "en": "Appearance"
+            "en": "Appearance",
+            "de": "Aussehen"
           },
           "pick": 1,
           "options": [
             {
               "id": "shaggy",
               "label": {
-                "en": "shaggy"
+                "en": "shaggy",
+                "de": "zottelig"
               }
             },
             {
               "id": "threadbare",
               "label": {
-                "en": "threadbare"
+                "en": "threadbare",
+                "de": "abgewetzt"
               }
             },
             {
               "id": "well-groomed",
               "label": {
-                "en": "well-groomed"
+                "en": "well-groomed",
+                "de": "gepflegt"
               }
             }
           ]
@@ -456,7 +513,8 @@
           "type": "text",
           "style": "heading",
           "text": {
-            "en": "Place of origin and name"
+            "en": "Place of origin and name",
+            "de": "Herkunft und Name"
           }
         },
         {
@@ -464,21 +522,24 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "Stonetop is your home, or close enough, but where are you (or your family) from originally? Pick 1 and a name to match (or make up something similar)."
+            "en": "Stonetop is your home, or close enough, but where are you (or your family) from originally? Pick 1 and a name to match (or make up something similar).",
+            "de": "Stonetop ist deine Heimat, oder fast, aber woher stammst du (oder deine Familie) ursprünglich? Wähle 1 und einen passenden Namen (oder erfinde etwas Ähnliches)."
           }
         },
         {
           "id": "origin",
           "type": "choice",
           "label": {
-            "en": "Place of origin and name"
+            "en": "Place of origin and name",
+            "de": "Herkunft und Name"
           },
           "pick": 1,
           "options": [
             {
               "id": "stonetop",
               "label": {
-                "en": "Stonetop"
+                "en": "Stonetop",
+                "de": "Stonetop"
               },
               "details": [
                 {
@@ -486,7 +547,8 @@
                   "type": "text",
                   "style": "paragraph",
                   "text": {
-                    "en": "Aran, Bledyn, Branwen, Deryn, Ifur, Meinir, Rhys or Teagan"
+                    "en": "Aran, Bledyn, Branwen, Deryn, Ifur, Meinir, Rhys or Teagan",
+                    "de": "Aran, Bledyn, Branwen, Deryn, Ifur, Meinir, Rhys oder Teagan"
                   }
                 }
               ]
@@ -494,7 +556,8 @@
             {
               "id": "barrier-pass",
               "label": {
-                "en": "Barrier Pass"
+                "en": "Barrier Pass",
+                "de": "Der Riegelpass"
               },
               "details": [
                 {
@@ -502,7 +565,8 @@
                   "type": "text",
                   "style": "paragraph",
                   "text": {
-                    "en": "Anarba, Arslan, Bolormaa, Cirina, Nergui, Nomolun, Saran, or Shigi-Qutuqu"
+                    "en": "Anarba, Arslan, Bolormaa, Cirina, Nergui, Nomolun, Saran, or Shigi-Qutuqu",
+                    "de": "Anarba, Arslan, Bolormaa, Cirina, Nergui, Nomolun, Saran oder Shigi-Qutuqu"
                   }
                 }
               ]
@@ -510,7 +574,8 @@
             {
               "id": "marshedge",
               "label": {
-                "en": "Marshedge"
+                "en": "Marshedge",
+                "de": "Marschrand"
               },
               "details": [
                 {
@@ -518,7 +583,8 @@
                   "type": "text",
                   "style": "paragraph",
                   "text": {
-                    "en": "Asling, Conar, Enna, Flannan, Macha, Mave, Proinsias, or Rowen"
+                    "en": "Asling, Conar, Enna, Flannan, Macha, Mave, Proinsias, or Rowen",
+                    "de": "Asling, Conar, Enna, Flannan, Macha, Mave, Proinsias oder Rowen"
                   }
                 }
               ]
@@ -542,7 +608,8 @@
             {
               "id": "the-manmarch",
               "label": {
-                "en": "The Manmarch"
+                "en": "The Manmarch",
+                "de": "Die Manmarch"
               },
               "details": [
                 {
@@ -550,7 +617,8 @@
                   "type": "text",
                   "style": "paragraph",
                   "text": {
-                    "en": "Alfher, Bertrim, Dagmar, Elfrida, Hramn, Meike, Swanhilde, or Wulfrim"
+                    "en": "Alfher, Bertrim, Dagmar, Elfrida, Hramn, Meike, Swanhilde, or Wulfrim",
+                    "de": "Alfher, Bertrim, Dagmar, Elfrida, Hramn, Meike, Swanhilde oder Wulfrim"
                   }
                 }
               ]
@@ -558,7 +626,8 @@
             {
               "id": "lygos-or-some-other-point-south",
               "label": {
-                "en": "Lygos or some other point south:"
+                "en": "Lygos or some other point south:",
+                "de": "Lygos oder ein anderer Ort im Süden:"
               },
               "details": [
                 {
@@ -566,7 +635,8 @@
                   "type": "text",
                   "style": "paragraph",
                   "text": {
-                    "en": "Ari, Boriz, Dimitra, Gorhan, Nitza, Selen, Todora, or Vasil"
+                    "en": "Ari, Boriz, Dimitra, Gorhan, Nitza, Selen, Todora, or Vasil",
+                    "de": "Ari, Boriz, Dimitra, Gorhan, Nitza, Selen, Todora oder Vasil"
                   }
                 }
               ]
@@ -577,14 +647,16 @@
           "id": "name",
           "type": "fill-in",
           "label": {
-            "en": "I am called..."
+            "en": "I am called...",
+            "de": "Man nennt mich …"
           }
         },
         {
           "id": "pronouns",
           "type": "choice",
           "label": {
-            "en": "Pronouns"
+            "en": "Pronouns",
+            "de": "Pronomen"
           },
           "pick": 1,
           "appExtra": true,
@@ -592,25 +664,29 @@
             {
               "id": "he",
               "label": {
-                "en": "he"
+                "en": "he",
+                "de": "er"
               }
             },
             {
               "id": "she",
               "label": {
-                "en": "she"
+                "en": "she",
+                "de": "sie"
               }
             },
             {
               "id": "they",
               "label": {
-                "en": "they"
+                "en": "they",
+                "de": "they"
               }
             },
             {
               "id": "write-in",
               "label": {
-                "en": "___"
+                "en": "___",
+                "de": "___"
               },
               "blank": true
             }
@@ -621,7 +697,8 @@
           "type": "text",
           "style": "heading",
           "text": {
-            "en": "Stats"
+            "en": "Stats",
+            "de": "Werte"
           }
         },
         {
@@ -629,7 +706,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "Assign these scores: +2, +1, +1, +0, +0, -1. When a debility is marked, you roll with disadvantage."
+            "en": "Assign these scores: +2, +1, +1, +0, +0, -1. When a debility is marked, you roll with disadvantage.",
+            "de": "Verteile diese Werte: +2, +1, +1, +0, +0, -1. Ist eine Schwächung angekreuzt, würfelst du mit Nachteil."
           }
         },
         {
@@ -649,7 +727,8 @@
             {
               "id": "weakened",
               "label": {
-                "en": "weakened"
+                "en": "weakened",
+                "de": "weakened"
               },
               "stats": [
                 "STR",
@@ -659,7 +738,8 @@
             {
               "id": "dazed",
               "label": {
-                "en": "dazed"
+                "en": "dazed",
+                "de": "dazed"
               },
               "stats": [
                 "INT",
@@ -669,7 +749,8 @@
             {
               "id": "miserable",
               "label": {
-                "en": "miserable"
+                "en": "miserable",
+                "de": "miserable"
               },
               "stats": [
                 "CON",
@@ -682,7 +763,8 @@
           "id": "hp",
           "type": "track",
           "label": {
-            "en": "HP"
+            "en": "HP",
+            "de": "HP"
           },
           "style": "number",
           "maximum": 18
@@ -691,7 +773,8 @@
           "id": "armor",
           "type": "track",
           "label": {
-            "en": "Armor"
+            "en": "Armor",
+            "de": "Armor"
           },
           "style": "number"
         },
@@ -699,7 +782,8 @@
           "id": "xp",
           "type": "track",
           "label": {
-            "en": "XP"
+            "en": "XP",
+            "de": "XP"
           },
           "style": "number"
         },
@@ -707,7 +791,8 @@
           "id": "level",
           "type": "track",
           "label": {
-            "en": "Level"
+            "en": "Level",
+            "de": "Level"
           },
           "style": "number"
         },
@@ -716,21 +801,24 @@
           "type": "text",
           "style": "heading",
           "text": {
-            "en": "Special possessions (Pick 2, in addition to your composite bow)"
+            "en": "Special possessions (Pick 2, in addition to your composite bow)",
+            "de": "Besondere Besitztümer (Wähle 2, zusätzlich zu deinem Kompositbogen)"
           }
         },
         {
           "id": "special-possessions",
           "type": "choice",
           "label": {
-            "en": "Special possessions"
+            "en": "Special possessions",
+            "de": "Besondere Besitztümer"
           },
           "pick": 2,
           "options": [
             {
               "id": "composite-bow",
               "label": {
-                "en": "Composite bow"
+                "en": "Composite bow",
+                "de": "Kompositbogen"
               },
               "details": [
                 {
@@ -746,7 +834,8 @@
                   "type": "text",
                   "style": "paragraph",
                   "text": {
-                    "en": "◇ low ammo, all out)◇"
+                    "en": "◇ low ammo, all out)◇",
+                    "de": "◇ Munition knapp, aufgebraucht)◇"
                   }
                 }
               ]
@@ -754,7 +843,8 @@
             {
               "id": "distillery",
               "label": {
-                "en": "Distillery"
+                "en": "Distillery",
+                "de": "Destille"
               },
               "details": [
                 {
@@ -762,7 +852,8 @@
                   "type": "text",
                   "style": "paragraph",
                   "text": {
-                    "en": "skins of fine whisky (◇◇ uses, grants advantage to Persuade), copper tubes, malt, ◇◇ firkins, stills, barrels, etc."
+                    "en": "skins of fine whisky (◇◇ uses, grants advantage to Persuade), copper tubes, malt, ◇◇ firkins, stills, barrels, etc.",
+                    "de": "Schläuche mit feinem Whisky (◇◇ Anwendungen, gewährt Vorteil beim Überzeugen), Kupferrohre, Malz, ◇◇ Fässchen, Brennkolben, Fässer usw."
                   }
                 }
               ]
@@ -786,7 +877,8 @@
             {
               "id": "husbandry-tools",
               "label": {
-                "en": "Husbandry tools"
+                "en": "Husbandry tools",
+                "de": "Viehzuchtgerät"
               },
               "details": [
                 {
@@ -794,7 +886,8 @@
                   "type": "text",
                   "style": "paragraph",
                   "text": {
-                    "en": "brushes, muzzles, collars, feed, ◇ whips, ◇ bridles, etc. Gain advantage to Persuade domestic beasts (livestock, dogs, etc.)."
+                    "en": "brushes, muzzles, collars, feed, ◇ whips, ◇ bridles, etc. Gain advantage to Persuade domestic beasts (livestock, dogs, etc.).",
+                    "de": "Bürsten, Maulkörbe, Halsbänder, Futter, ◇ Peitschen, ◇ Zaumzeug usw. Erhalte Vorteil beim Überzeugen von Haustieren (Vieh, Hunde usw.)."
                   }
                 }
               ]
@@ -802,7 +895,8 @@
             {
               "id": "hounds",
               "label": {
-                "en": "Hounds"
+                "en": "Hounds",
+                "de": "Jagdhunde"
               },
               "details": [
                 {
@@ -818,7 +912,8 @@
                   "type": "text",
                   "style": "paragraph",
                   "text": {
-                    "en": "<b>Instinct</b> to give chase; Cost: training."
+                    "en": "<b>Instinct</b> to give chase; Cost: training.",
+                    "de": "<b>Instinkt</b> hinterherzujagen; Preis: Ausbildung."
                   }
                 }
               ]
@@ -842,7 +937,8 @@
             {
               "id": "trapping-gear",
               "label": {
-                "en": "Trapping gear"
+                "en": "Trapping gear",
+                "de": "Fallenstellergerät"
               },
               "details": [
                 {
@@ -850,7 +946,8 @@
                   "type": "text",
                   "style": "paragraph",
                   "text": {
-                    "en": "snares, pelts, musk, bait, etc. When you <b><i>Forage</i></b>, get +1 use of provisions."
+                    "en": "snares, pelts, musk, bait, etc. When you <b><i>Forage</i></b>, get +1 use of provisions.",
+                    "de": "Schlingen, Felle, Moschus, Köder usw. Wenn du <b><i>Nahrung suchst</i></b>, erhalte +1 Anwendung Proviant."
                   }
                 }
               ]
@@ -858,7 +955,8 @@
             {
               "id": "write-in",
               "label": {
-                "en": "___"
+                "en": "___",
+                "de": "___"
               },
               "details": [
                 {
@@ -866,7 +964,8 @@
                   "type": "text",
                   "style": "paragraph",
                   "text": {
-                    "en": "(discuss with GM)"
+                    "en": "(discuss with GM)",
+                    "de": "(mit der SL absprechen)"
                   }
                 }
               ],
@@ -880,7 +979,8 @@
           "type": "text",
           "style": "heading",
           "text": {
-            "en": "Moves"
+            "en": "Moves",
+            "de": "Spielzüge"
           }
         },
         {
@@ -888,7 +988,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "You start with Home on the Range, any moves from your Background, plus 1 of your choice."
+            "en": "You start with Home on the Range, any moves from your Background, plus 1 of your choice.",
+            "de": "Du beginnst mit Zu Hause in der Wildnis, allen Spielzügen aus deinem Hintergrund und 1 weiteren deiner Wahl."
           }
         },
         {
@@ -922,7 +1023,8 @@
           "id": "moves",
           "type": "entry-list",
           "label": {
-            "en": "Moves"
+            "en": "Moves",
+            "de": "Spielzüge"
           },
           "entryIds": [
             "move/the-ranger/a-safe-place",
@@ -960,39 +1062,45 @@
           "type": "text",
           "style": "heading",
           "text": {
-            "en": "Something wicked this way comes"
+            "en": "Something wicked this way comes",
+            "de": "Etwas Böses naht"
           }
         },
         {
           "id": "something-wicked-this-way-comes-1",
           "type": "choice",
           "label": {
-            "en": "You know firsthand that trouble is out there, and like it or not, one of these days the folk of Stonetop are going to have to face it. What is it that you're so worried about?"
+            "en": "You know firsthand that trouble is out there, and like it or not, one of these days the folk of Stonetop are going to have to face it. What is it that you're so worried about?",
+            "de": "Du weißt aus erster Hand, dass dort draußen Ärger lauert, und ob es ihnen passt oder nicht: Eines Tages werden die Leute von Stonetop sich ihm stellen müssen. Was ist es, das dir solche Sorgen macht?"
           },
           "pick": 1,
           "options": [
             {
               "id": "a-dark-unwholesome-presence-lurking-in-the-great-wood",
               "label": {
-                "en": "A dark, unwholesome presence lurking in the Great Wood"
+                "en": "A dark, unwholesome presence lurking in the Great Wood",
+                "de": "Eine dunkle, unheilvolle Präsenz, die im Großen Wald lauert"
               }
             },
             {
               "id": "a-strange-furtive-figure-seen-near-the-ruined-tower",
               "label": {
-                "en": "A strange, furtive figure seen near the Ruined Tower"
+                "en": "A strange, furtive figure seen near the Ruined Tower",
+                "de": "Eine seltsame, verstohlene Gestalt, die nahe dem Verfallenen Turm (Ruined Tower) gesehen wurde"
               }
             },
             {
               "id": "something-big-and-savage-stalking-the-northern-foothills",
               "label": {
-                "en": "Something big & savage stalking the northern foothills"
+                "en": "Something big & savage stalking the northern foothills",
+                "de": "Etwas Großes & Wildes, das durch das nördliche Vorgebirge streift"
               }
             },
             {
               "id": "whatevers-made-the-lizard-like-suarachan-of-ferriers-fen-so-bold",
               "label": {
-                "en": "Whatever's made the lizard-like suarachan of Ferrier's Fen so bold"
+                "en": "Whatever's made the lizard-like suarachan of Ferrier's Fen so bold",
+                "de": "Was auch immer die echsenartigen Suarachan aus Ferriers Fenn (Ferrier's Fen) so dreist gemacht hat"
               }
             },
             {
@@ -1015,50 +1123,58 @@
           "id": "something-wicked-this-way-comes-2",
           "type": "choice",
           "label": {
-            "en": "Something wicked this way comes"
+            "en": "Something wicked this way comes",
+            "de": "Etwas Böses naht"
           },
           "pick": 7,
           "options": [
             {
               "id": "what-exactly-do-you-think-it-is",
               "label": {
-                "en": "What, exactly, do you think it is?"
+                "en": "What, exactly, do you think it is?",
+                "de": "Was genau, glaubst du, ist es?"
               }
             },
             {
               "id": "what-did-you-see-and-how-close-did-you-have-to-get-to-see-it",
               "label": {
-                "en": "What did you see, and how close did you have to get to see it?"
+                "en": "What did you see, and how close did you have to get to see it?",
+                "de": "Was hast du gesehen, und wie nah musstest du heran, um es zu sehen?"
               }
             },
             {
               "id": "whom-or-what-have-you-lost-to-it",
               "label": {
-                "en": "Whom or what have you lost to it?"
+                "en": "Whom or what have you lost to it?",
+                "de": "Wen oder was hast du an es verloren?"
               }
             },
             {
               "id": "what-did-it-leave-behind",
               "label": {
-                "en": "What did it leave behind?"
+                "en": "What did it leave behind?",
+                "de": "Was hat es zurückgelassen?"
               }
             },
             {
               "id": "what-do-you-think-it-wants",
               "label": {
-                "en": "What do you think it wants?"
+                "en": "What do you think it wants?",
+                "de": "Was, glaubst du, will es?"
               }
             },
             {
               "id": "who-refuses-to-believe-you",
               "label": {
-                "en": "Who refuses to believe you?"
+                "en": "Who refuses to believe you?",
+                "de": "Wer weigert sich, dir zu glauben?"
               }
             },
             {
               "id": "who-can-tell-you-more-if-you-can-only-convince-them",
               "label": {
-                "en": "Who can tell you more, if you can only convince them?"
+                "en": "Who can tell you more, if you can only convince them?",
+                "de": "Wer kann dir mehr erzählen, wenn du ihn nur überzeugen kannst?"
               }
             }
           ],
@@ -1069,7 +1185,8 @@
           "type": "text",
           "style": "heading",
           "text": {
-            "en": "Introductions"
+            "en": "Introductions",
+            "de": "Vorstellungsrunde"
           }
         },
         {
@@ -1077,7 +1194,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "Wait here for everyone else. When everyone's ready, take turns introducing your characters. When <b><i>someone reveals something and you want to know more</i></b>, ask them about it. When <b><i>someone asks you a question</i></b>, answer it truthfully."
+            "en": "Wait here for everyone else. When everyone's ready, take turns introducing your characters. When <b><i>someone reveals something and you want to know more</i></b>, ask them about it. When <b><i>someone asks you a question</i></b>, answer it truthfully.",
+            "de": "Warte hier auf alle anderen. Wenn alle bereit sind, stellt eure Charaktere reihum vor. Wenn <b><i>jemand etwas offenbart und du mehr wissen willst</i></b>, frag danach. Wenn <b><i>dir jemand eine Frage stellt</i></b>, antworte wahrheitsgemäß."
           }
         },
         {
@@ -1086,7 +1204,8 @@
           "style": "step",
           "number": 1,
           "text": {
-            "en": "On your first turn, <b>introduce yourself</b> by name, pronouns, background, origin, and appearance."
+            "en": "On your first turn, <b>introduce yourself</b> by name, pronouns, background, origin, and appearance.",
+            "de": "Bei deinem ersten Zug <b>stell dich vor</b>: Name, Pronomen, Hintergrund, Herkunft und Aussehen."
           }
         },
         {
@@ -1095,7 +1214,8 @@
           "style": "step",
           "number": 2,
           "text": {
-            "en": "On your second turn, <b>describe your special possessions</b> and how you contribute to the village (beyond working the fields)."
+            "en": "On your second turn, <b>describe your special possessions</b> and how you contribute to the village (beyond working the fields).",
+            "de": "Bei deinem zweiten Zug <b>beschreibe deine besonderen Besitztümer</b> und wie du zum Dorf beiträgst (über die Feldarbeit hinaus)."
           }
         },
         {
@@ -1104,7 +1224,8 @@
           "style": "step",
           "number": 3,
           "text": {
-            "en": "On your third turn, <b>tell us what you're worried about</b> (see \"Something wicked this way comes\")."
+            "en": "On your third turn, <b>tell us what you're worried about</b> (see \"Something wicked this way comes\").",
+            "de": "Bei deinem dritten Zug <b>erzähl uns, was dir Sorgen macht</b> (siehe „Etwas Böses naht“)."
           }
         },
         {
@@ -1113,7 +1234,8 @@
           "style": "step",
           "number": 4,
           "text": {
-            "en": "On your next turn, <b>answer one of the following</b>, naming one or more NPCs who live in Stonetop."
+            "en": "On your next turn, <b>answer one of the following</b>, naming one or more NPCs who live in Stonetop.",
+            "de": "Bei deinem nächsten Zug <b>beantworte eine der folgenden Fragen</b> und nenne einen oder mehrere NSC, die in Stonetop leben."
           }
         },
         {
@@ -1121,7 +1243,8 @@
           "type": "text",
           "style": "question",
           "text": {
-            "en": "Who is your closest kin?"
+            "en": "Who is your closest kin?",
+            "de": "Wer ist dein engster Verwandter?"
           }
         },
         {
@@ -1129,7 +1252,8 @@
           "type": "text",
           "style": "question",
           "text": {
-            "en": "To whom do you always return home?"
+            "en": "To whom do you always return home?",
+            "de": "Zu wem kehrst du immer heim?"
           }
         },
         {
@@ -1137,7 +1261,8 @@
           "type": "text",
           "style": "question",
           "text": {
-            "en": "Who would be lost without you?"
+            "en": "Who would be lost without you?",
+            "de": "Wer wäre ohne dich verloren?"
           }
         },
         {
@@ -1145,7 +1270,8 @@
           "type": "text",
           "style": "question",
           "text": {
-            "en": "Who has much to learn from you?"
+            "en": "Who has much to learn from you?",
+            "de": "Wer kann viel von dir lernen?"
           }
         },
         {
@@ -1154,7 +1280,8 @@
           "style": "step",
           "number": 5,
           "text": {
-            "en": "Go around again. Answer another question from 4, or pass. When everyone has passed, go on."
+            "en": "Go around again. Answer another question from 4, or pass. When everyone has passed, go on.",
+            "de": "Noch eine Runde. Beantworte eine weitere Frage aus 4 oder passe. Wenn alle gepasst haben, geht weiter."
           }
         },
         {
@@ -1163,7 +1290,8 @@
           "style": "step",
           "number": 6,
           "text": {
-            "en": "On your next turn, <b>ask your fellow PCs one of these</b>. When others ask you, answer as you like."
+            "en": "On your next turn, <b>ask your fellow PCs one of these</b>. When others ask you, answer as you like.",
+            "de": "Bei deinem nächsten Zug <b>stell deinen Mit-SC eine dieser Fragen</b>. Wenn andere dich fragen, antworte, wie du magst."
           }
         },
         {
@@ -1171,7 +1299,8 @@
           "type": "text",
           "style": "question",
           "text": {
-            "en": "Which one of you fears the wider world?"
+            "en": "Which one of you fears the wider world?",
+            "de": "Wer von euch fürchtet die weite Welt?"
           }
         },
         {
@@ -1179,7 +1308,8 @@
           "type": "text",
           "style": "question",
           "text": {
-            "en": "Which one of you has shown me great beauty?"
+            "en": "Which one of you has shown me great beauty?",
+            "de": "Wer von euch hat mir große Schönheit gezeigt?"
           }
         },
         {
@@ -1187,7 +1317,8 @@
           "type": "text",
           "style": "question",
           "text": {
-            "en": "Which one of you have I caught sometimes staring out at the horizon?"
+            "en": "Which one of you have I caught sometimes staring out at the horizon?",
+            "de": "Wen von euch habe ich manchmal dabei ertappt, zum Horizont hinauszustarren?"
           }
         },
         {
@@ -1195,7 +1326,8 @@
           "type": "text",
           "style": "question",
           "text": {
-            "en": "Which one of you lacked the stomach to put something out of its misery?"
+            "en": "Which one of you lacked the stomach to put something out of its misery?",
+            "de": "Wem von euch fehlte der Mumm, etwas von seinem Elend zu erlösen?"
           }
         },
         {
@@ -1204,7 +1336,8 @@
           "style": "step",
           "number": 7,
           "text": {
-            "en": "Go around again. Ask another question from 6, or pass. When everyone has passed, go on."
+            "en": "Go around again. Ask another question from 6, or pass. When everyone has passed, go on.",
+            "de": "Noch eine Runde. Stell eine weitere Frage aus 6 oder passe. Wenn alle gepasst haben, geht weiter."
           }
         },
         {
@@ -1213,7 +1346,8 @@
           "style": "step",
           "number": 8,
           "text": {
-            "en": "Add your home to the steading playbook. When everyone is done, let spring burst forth!"
+            "en": "Add your home to the steading playbook. When everyone is done, let spring burst forth!",
+            "de": "Trag dein Zuhause ins Siedlungs-Spielbuch ein. Wenn alle fertig sind, lasst den Frühling hereinbrechen!"
           }
         }
       ],
@@ -1257,7 +1391,8 @@
         "page": 130
       },
       "name": {
-        "en": "A Safe Place"
+        "en": "A Safe Place",
+        "de": "Ein Sicherer Ort"
       },
       "tags": [
         "playbook-move",
@@ -1268,14 +1403,16 @@
           "id": "taken",
           "type": "checkbox",
           "label": {
-            "en": "A Safe Place"
+            "en": "A Safe Place",
+            "de": "Ein Sicherer Ort"
           }
         },
         {
           "id": "trigger",
           "type": "trigger",
           "text": {
-            "en": "When you <b><i>select and prepare the party's camp site</i></b>"
+            "en": "When you <b><i>select and prepare the party's camp site</i></b>",
+            "de": "Wenn du <b><i>den Lagerplatz der Gruppe auswählst und vorbereitest</i></b>"
           }
         },
         {
@@ -1283,7 +1420,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "When you <b><i>select and prepare the party's camp site</i></b>, hold 1 Precaution, or 2 Precaution if you are wellversed with this area and its dangers."
+            "en": "When you <b><i>select and prepare the party's camp site</i></b>, hold 1 Precaution, or 2 Precaution if you are wellversed with this area and its dangers.",
+            "de": "Wenn du <b><i>den Lagerplatz der Gruppe auswählst und vorbereitest</i></b>, halte 1 Vorkehrung, oder 2 Vorkehrungen, wenn du dich mit dieser Gegend und ihren Gefahren bestens auskennst."
           }
         },
         {
@@ -1291,14 +1429,16 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "If trouble finds your camp site, you can spend 1 Precaution to reveal a simple defense, warning, or trick that you prepared in advance. If you do, tell us how you knew to make that specific preparation."
+            "en": "If trouble finds your camp site, you can spend 1 Precaution to reveal a simple defense, warning, or trick that you prepared in advance. If you do, tell us how you knew to make that specific preparation.",
+            "de": "Findet Ärger euren Lagerplatz, kannst du 1 Vorkehrung ausgeben, um eine einfache Verteidigung, Warnung oder Finte zu enthüllen, die du im Voraus vorbereitet hast. Wenn du das tust, erzähl uns, woher du wusstest, genau diese Vorbereitung zu treffen."
           }
         },
         {
           "id": "marks",
           "type": "track",
           "label": {
-            "en": "A Safe Place"
+            "en": "A Safe Place",
+            "de": "Ein Sicherer Ort"
           },
           "style": "boxes",
           "maximum": 2
@@ -1317,7 +1457,8 @@
         "page": 130
       },
       "name": {
-        "en": "Animal Companion"
+        "en": "Animal Companion",
+        "de": "Tiergefährte"
       },
       "tags": [
         "playbook-move",
@@ -1328,7 +1469,8 @@
           "id": "taken",
           "type": "checkbox",
           "label": {
-            "en": "Animal Companion"
+            "en": "Animal Companion",
+            "de": "Tiergefährte"
           }
         },
         {
@@ -1336,7 +1478,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "You are accompanied by a beast of uncommon loyalty and cleverness. See the Animal Companion insert for details."
+            "en": "You are accompanied by a beast of uncommon loyalty and cleverness. See the Animal Companion insert for details.",
+            "de": "Dich begleitet ein Tier von ungewöhnlicher Treue und Klugheit. Einzelheiten stehen im Beiblatt Tiergefährte."
           }
         }
       ],
@@ -1353,7 +1496,8 @@
         "page": 130
       },
       "name": {
-        "en": "Magnificent Specimen"
+        "en": "Magnificent Specimen",
+        "de": "Prachtexemplar"
       },
       "tags": [
         "playbook-move",
@@ -1364,7 +1508,8 @@
           "id": "taken",
           "type": "checkbox",
           "label": {
-            "en": "Magnificent Specimen"
+            "en": "Magnificent Specimen",
+            "de": "Prachtexemplar"
           },
           "timesTakeable": 2,
           "rule": {
@@ -1378,7 +1523,8 @@
           "type": "text",
           "style": "requirement",
           "text": {
-            "en": "(Requires Animal Companion)"
+            "en": "(Requires Animal Companion)",
+            "de": "(Erfordert Tiergefährte)"
           }
         },
         {
@@ -1386,7 +1532,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "Each time you take this move, your companion gains 2 additional options of your choice."
+            "en": "Each time you take this move, your companion gains 2 additional options of your choice.",
+            "de": "Jedes Mal, wenn du diesen Spielzug nimmst, erhält dein Gefährte 2 zusätzliche Optionen deiner Wahl."
           }
         }
       ],
@@ -1404,7 +1551,8 @@
         "page": 130
       },
       "name": {
-        "en": "Big Game Hunter"
+        "en": "Big Game Hunter",
+        "de": "Grosswildjäger"
       },
       "tags": [
         "playbook-move",
@@ -1415,14 +1563,16 @@
           "id": "taken",
           "type": "checkbox",
           "label": {
-            "en": "Big Game Hunter"
+            "en": "Big Game Hunter",
+            "de": "Grosswildjäger"
           }
         },
         {
           "id": "trigger",
           "type": "trigger",
           "text": {
-            "en": "When you <b><i>strike at the weak spot of a</i> large <i>or</i> huge <i>creature</i></b>"
+            "en": "When you <b><i>strike at the weak spot of a</i> large <i>or</i> huge <i>creature</i></b>",
+            "de": "Wenn du <b><i>die Schwachstelle einer</i> großen <i>oder</i> riesigen <i>Kreatur triffst</i></b>"
           }
         },
         {
@@ -1430,7 +1580,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "When you <b><i>strike at the weak spot of a</i> large <i>or</i> huge <i>creature</i></b>, you deal +2 damage."
+            "en": "When you <b><i>strike at the weak spot of a</i> large <i>or</i> huge <i>creature</i></b>, you deal +2 damage.",
+            "de": "Wenn du <b><i>die Schwachstelle einer</i> großen <i>oder</i> riesigen <i>Kreatur triffst</i></b>, verursachst du +2 Schaden."
           }
         }
       ],
@@ -1447,7 +1598,8 @@
         "page": 130
       },
       "name": {
-        "en": "Blot Out the Sun"
+        "en": "Blot Out the Sun",
+        "de": "Die Sonne Verdunkeln"
       },
       "tags": [
         "playbook-move",
@@ -1458,14 +1610,16 @@
           "id": "taken",
           "type": "checkbox",
           "label": {
-            "en": "Blot Out the Sun"
+            "en": "Blot Out the Sun",
+            "de": "Die Sonne Verdunkeln"
           }
         },
         {
           "id": "trigger",
           "type": "trigger",
           "text": {
-            "en": "When you <b><i>Let Fly with a bow</i></b>"
+            "en": "When you <b><i>Let Fly with a bow</i></b>",
+            "de": "Wenn du <b><i>mit einem Bogen eine Salve abgibst</i></b>"
           }
         },
         {
@@ -1473,7 +1627,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "When you <b><i>Let Fly with a bow</i></b>, you can deplete your ammunition (mark the next ammo status after your weapon) before you roll. If you do, choose 1:"
+            "en": "When you <b><i>Let Fly with a bow</i></b>, you can deplete your ammunition (mark the next ammo status after your weapon) before you roll. If you do, choose 1:",
+            "de": "Wenn du <b><i>mit einem Bogen eine Salve abgibst</i></b>, kannst du vor dem Wurf deine Munition erschöpfen (kreuze den nächsten Munitionsstatus hinter deiner Waffe an). Wenn du das tust, wähle 1:"
           }
         },
         {
@@ -1481,7 +1636,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "Gain advantage on your damage roll"
+            "en": "Gain advantage on your damage roll",
+            "de": "Erhalte Vorteil auf deinen Schadenswurf"
           }
         },
         {
@@ -1489,7 +1645,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "Add the <i>area</i> tag to your attack; roll damage separately for each target"
+            "en": "Add the <i>area</i> tag to your attack; roll damage separately for each target",
+            "de": "Füge deinem Angriff den Tag <i>Fläche</i> hinzu; würfle den Schaden für jedes Ziel einzeln"
           }
         }
       ],
@@ -1506,7 +1663,8 @@
         "page": 130
       },
       "name": {
-        "en": "Call the Shot"
+        "en": "Call the Shot",
+        "de": "Der Gezielte Schuss"
       },
       "tags": [
         "playbook-move",
@@ -1517,14 +1675,16 @@
           "id": "taken",
           "type": "checkbox",
           "label": {
-            "en": "Call the Shot"
+            "en": "Call the Shot",
+            "de": "Der Gezielte Schuss"
           }
         },
         {
           "id": "trigger",
           "type": "trigger",
           "text": {
-            "en": "When you <b><i>take your time and calmly line up the perfect shot</i></b>"
+            "en": "When you <b><i>take your time and calmly line up the perfect shot</i></b>",
+            "de": "Wenn du <b><i>dir Zeit nimmst und in aller Ruhe den perfekten Schuss anlegst</i></b>"
           }
         },
         {
@@ -1532,7 +1692,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "When you <b><i>take your time and calmly line up the perfect shot</i></b>, either deal your damage or roll +DEX:"
+            "en": "When you <b><i>take your time and calmly line up the perfect shot</i></b>, either deal your damage or roll +DEX:",
+            "de": "Wenn du <b><i>dir Zeit nimmst und in aller Ruhe den perfekten Schuss anlegst</i></b>, verursache entweder deinen Schaden oder würfle +DEX:"
           }
         },
         {
@@ -1540,7 +1701,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "<b>on a 10+</b>, deal your damage and pick 2; <b>on a 7-9</b>, deal your damage and pick 1."
+            "en": "<b>on a 10+</b>, deal your damage and pick 2; <b>on a 7-9</b>, deal your damage and pick 1.",
+            "de": "<b>Bei 10+</b> verursache deinen Schaden und wähle 2; <b>bei 7-9</b> verursache deinen Schaden und wähle 1."
           }
         },
         {
@@ -1548,7 +1710,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "Ignore armor or deal +1d4 damage (your call)"
+            "en": "Ignore armor or deal +1d4 damage (your call)",
+            "de": "Ignoriere Rüstung oder verursache +1d4 Schaden (deine Wahl)"
           }
         },
         {
@@ -1556,7 +1719,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "Stun, hobble, or hinder them"
+            "en": "Stun, hobble, or hinder them",
+            "de": "Betäube sie, lähme sie oder behindere sie"
           }
         },
         {
@@ -1564,7 +1728,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "Make them trip or drop what they're holding"
+            "en": "Make them trip or drop what they're holding",
+            "de": "Bring sie zum Stolpern oder dazu, fallen zu lassen, was sie halten"
           }
         },
         {
@@ -1572,7 +1737,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "Do no harm; don't deal your damage after all"
+            "en": "Do no harm; don't deal your damage after all",
+            "de": "Richte keinen Schaden an; verursache deinen Schaden doch nicht"
           }
         },
         {
@@ -1586,23 +1752,29 @@
           "id": "results",
           "type": "results",
           "strongHit": {
-            "en": "Deal your damage and pick 2"
+            "en": "Deal your damage and pick 2",
+            "de": "Verursache deinen Schaden und wähle 2"
           },
           "weakHit": {
-            "en": "Deal your damage and pick 1."
+            "en": "Deal your damage and pick 1.",
+            "de": "Verursache deinen Schaden und wähle 1."
           },
           "list": [
             {
-              "en": "Ignore armor or deal +1d4 damage (your call)"
+              "en": "Ignore armor or deal +1d4 damage (your call)",
+              "de": "Ignoriere Rüstung oder verursache +1d4 Schaden (deine Wahl)"
             },
             {
-              "en": "Stun, hobble, or hinder them"
+              "en": "Stun, hobble, or hinder them",
+              "de": "Betäube sie, lähme sie oder behindere sie"
             },
             {
-              "en": "Make them trip or drop what they're holding"
+              "en": "Make them trip or drop what they're holding",
+              "de": "Bring sie zum Stolpern oder dazu, fallen zu lassen, was sie halten"
             },
             {
-              "en": "Do no harm; don't deal your damage after all"
+              "en": "Do no harm; don't deal your damage after all",
+              "de": "Richte keinen Schaden an; verursache deinen Schaden doch nicht"
             }
           ]
         }
@@ -1620,7 +1792,8 @@
         "page": 130
       },
       "name": {
-        "en": "Expert Tracker"
+        "en": "Expert Tracker",
+        "de": "Erfahrener Fährtenleser"
       },
       "tags": [
         "playbook-move",
@@ -1631,14 +1804,16 @@
           "id": "taken",
           "type": "checkbox",
           "label": {
-            "en": "Expert Tracker"
+            "en": "Expert Tracker",
+            "de": "Erfahrener Fährtenleser"
           }
         },
         {
           "id": "trigger",
           "type": "trigger",
           "text": {
-            "en": "When you <b><i>Seek Insight by searching for or studying the signs left by passing creatures</i></b>"
+            "en": "When you <b><i>Seek Insight by searching for or studying the signs left by passing creatures</i></b>",
+            "de": "Wenn du <b><i>Erkenntnis suchst, indem du die Zeichen vorbeigezogener Kreaturen suchst oder untersuchst</i></b>"
           }
         },
         {
@@ -1646,7 +1821,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "When you <b><i>Seek Insight by searching for or studying the signs left by passing creatures</i></b>, you can ask \"What happened here recently?\" for free, even on a 6-."
+            "en": "When you <b><i>Seek Insight by searching for or studying the signs left by passing creatures</i></b>, you can ask \"What happened here recently?\" for free, even on a 6-.",
+            "de": "Wenn du <b><i>Erkenntnis suchst, indem du die Zeichen vorbeigezogener Kreaturen suchst oder untersuchst</i></b>, kannst du gratis fragen: „Was ist hier kürzlich geschehen?“, sogar bei 6-."
           }
         },
         {
@@ -1654,7 +1830,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "When you <b><i>follow a creature's trail</i></b>, roll +WIS: <b>on a 7+</b> you follow it to a significant change in terrain or activity; <b>on a 10+</b>, you can ask the GM a reasonable question about your quarry and get a useful answer."
+            "en": "When you <b><i>follow a creature's trail</i></b>, roll +WIS: <b>on a 7+</b> you follow it to a significant change in terrain or activity; <b>on a 10+</b>, you can ask the GM a reasonable question about your quarry and get a useful answer.",
+            "de": "Wenn du <b><i>der Fährte einer Kreatur folgst</i></b>, würfle +WIS: <b>Bei 7+</b> folgst du ihr bis zu einer deutlichen Veränderung von Gelände oder Aktivität; <b>bei 10+</b> kannst du der SL eine vernünftige Frage über deine Beute stellen und bekommst eine nützliche Antwort."
           }
         },
         {
@@ -1668,10 +1845,12 @@
           "id": "results",
           "type": "results",
           "strongHit": {
-            "en": "You follow it to a significant change in terrain or activity\nYou can ask the GM a reasonable question about your quarry and get a useful answer."
+            "en": "You follow it to a significant change in terrain or activity\nYou can ask the GM a reasonable question about your quarry and get a useful answer.",
+            "de": "Folgst du ihr bis zu einer deutlichen Veränderung von Gelände oder Aktivität\nKannst du der SL eine vernünftige Frage über deine Beute stellen und bekommst eine nützliche Antwort."
           },
           "weakHit": {
-            "en": "You follow it to a significant change in terrain or activity"
+            "en": "You follow it to a significant change in terrain or activity",
+            "de": "Folgst du ihr bis zu einer deutlichen Veränderung von Gelände oder Aktivität"
           }
         }
       ],
@@ -1688,7 +1867,8 @@
         "page": 130
       },
       "name": {
-        "en": "Home on the Range"
+        "en": "Home on the Range",
+        "de": "Zu Hause in der Wildnis"
       },
       "tags": [
         "playbook-move",
@@ -1699,7 +1879,8 @@
           "id": "taken",
           "type": "checkbox",
           "label": {
-            "en": "Home on the Range"
+            "en": "Home on the Range",
+            "de": "Zu Hause in der Wildnis"
           },
           "startsChecked": true
         },
@@ -1707,7 +1888,8 @@
           "id": "trigger",
           "type": "trigger",
           "text": {
-            "en": "When <b><i>a journey requires you to Defy Danger or Struggle as One</i></b>"
+            "en": "When <b><i>a journey requires you to Defy Danger or Struggle as One</i></b>",
+            "de": "Wenn <b><i>eine Reise von dir verlangt, Gefahr zu trotzen oder gemeinsam zu bestehen</i></b>"
           }
         },
         {
@@ -1715,7 +1897,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "When <b><i>a journey requires you to Defy Danger or Struggle as One</i></b>, treat a 6- as a 7-9."
+            "en": "When <b><i>a journey requires you to Defy Danger or Struggle as One</i></b>, treat a 6- as a 7-9.",
+            "de": "Wenn <b><i>eine Reise von dir verlangt, Gefahr zu trotzen oder gemeinsam zu bestehen</i></b>, behandle eine 6- wie eine 7-9."
           }
         }
       ],
@@ -1732,7 +1915,8 @@
         "page": 130
       },
       "name": {
-        "en": "Improved Stat"
+        "en": "Improved Stat",
+        "de": "Verbesserter Wert"
       },
       "tags": [
         "playbook-move",
@@ -1743,7 +1927,8 @@
           "id": "taken",
           "type": "checkbox",
           "label": {
-            "en": "Improved Stat"
+            "en": "Improved Stat",
+            "de": "Verbesserter Wert"
           },
           "timesTakeable": 3
         },
@@ -1752,7 +1937,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "Each time you take this move, increase one of your stats by 1 (to a max of +2)."
+            "en": "Each time you take this move, increase one of your stats by 1 (to a max of +2).",
+            "de": "Jedes Mal, wenn du diesen Spielzug nimmst, erhöhe einen deiner Werte um 1 (bis höchstens +2)."
           }
         }
       ],
@@ -1769,7 +1955,8 @@
         "page": 130
       },
       "name": {
-        "en": "Mental Map"
+        "en": "Mental Map",
+        "de": "Karte im Kopf"
       },
       "tags": [
         "playbook-move",
@@ -1780,7 +1967,8 @@
           "id": "taken",
           "type": "checkbox",
           "label": {
-            "en": "Mental Map"
+            "en": "Mental Map",
+            "de": "Karte im Kopf"
           }
         },
         {
@@ -1788,7 +1976,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "You can always retrace your steps and can accurately gauge distances and directions. You might not know the way forward but can always find your way back."
+            "en": "You can always retrace your steps and can accurately gauge distances and directions. You might not know the way forward but can always find your way back.",
+            "de": "Du kannst deine Schritte stets zurückverfolgen und Entfernungen und Richtungen genau abschätzen. Du kennst vielleicht nicht den Weg nach vorn, findest aber immer zurück."
           }
         },
         {
@@ -1796,7 +1985,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "When you <b><i>think back on a place you've been</i></b>, you can Seek Insight retroactively, as if you were still there."
+            "en": "When you <b><i>think back on a place you've been</i></b>, you can Seek Insight retroactively, as if you were still there.",
+            "de": "Wenn du <b><i>an einen Ort zurückdenkst, an dem du gewesen bist</i></b>, kannst du rückwirkend Erkenntnis suchen, als wärst du noch dort."
           }
         }
       ],
@@ -1813,7 +2003,8 @@
         "page": 130
       },
       "name": {
-        "en": "Naturalist"
+        "en": "Naturalist",
+        "de": "Naturkundiger"
       },
       "tags": [
         "playbook-move",
@@ -1824,14 +2015,16 @@
           "id": "taken",
           "type": "checkbox",
           "label": {
-            "en": "Naturalist"
+            "en": "Naturalist",
+            "de": "Naturkundiger"
           }
         },
         {
           "id": "trigger",
           "type": "trigger",
           "text": {
-            "en": "When you <b><i>Know Things about beasts, natural environs, or spirits of the wild</i></b>"
+            "en": "When you <b><i>Know Things about beasts, natural environs, or spirits of the wild</i></b>",
+            "de": "Wenn du <b><i>Dinge über Tiere, natürliche Umgebungen oder Geister der Wildnis weißt</i></b>"
           }
         },
         {
@@ -1839,7 +2032,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "When you <b><i>Know Things about beasts, natural environs, or spirits of the wild</i></b>, you have advantage."
+            "en": "When you <b><i>Know Things about beasts, natural environs, or spirits of the wild</i></b>, you have advantage.",
+            "de": "Wenn du <b><i>Dinge über Tiere, natürliche Umgebungen oder Geister der Wildnis weißt</i></b>, hast du Vorteil."
           }
         }
       ],
@@ -1856,7 +2050,8 @@
         "page": 130
       },
       "name": {
-        "en": "On the Hoof"
+        "en": "On the Hoof",
+        "de": "Auf dem Marsch"
       },
       "tags": [
         "playbook-move",
@@ -1867,14 +2062,16 @@
           "id": "taken",
           "type": "checkbox",
           "label": {
-            "en": "On the Hoof"
+            "en": "On the Hoof",
+            "de": "Auf dem Marsch"
           }
         },
         {
           "id": "trigger",
           "type": "trigger",
           "text": {
-            "en": "When you <b><i>travel through the wilderness</i></b>"
+            "en": "When you <b><i>travel through the wilderness</i></b>",
+            "de": "Wenn du <b><i>durch die Wildnis reist</i></b>"
           }
         },
         {
@@ -1882,7 +2079,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "When you <b><i>travel through the wilderness</i></b>, you can procure 1d6 uses of ◇ provisions each day (roll with disadvantage in winter or barren terrain). Provisions can substitute for supplies when you Make Camp."
+            "en": "When you <b><i>travel through the wilderness</i></b>, you can procure 1d6 uses of ◇ provisions each day (roll with disadvantage in winter or barren terrain). Provisions can substitute for supplies when you Make Camp.",
+            "de": "Wenn du <b><i>durch die Wildnis reist</i></b>, kannst du jeden Tag 1d6 Anwendungen ◇ Proviant beschaffen (würfle im Winter oder in kargem Gelände mit Nachteil). Proviant kann Vorräte ersetzen, wenn du das Lager aufschlägst."
           }
         }
       ],
@@ -1899,7 +2097,8 @@
         "page": 130
       },
       "name": {
-        "en": "Pack Horse"
+        "en": "Pack Horse",
+        "de": "Packpferd"
       },
       "tags": [
         "playbook-move",
@@ -1910,7 +2109,8 @@
           "id": "taken",
           "type": "checkbox",
           "label": {
-            "en": "Pack Horse"
+            "en": "Pack Horse",
+            "de": "Packpferd"
           }
         },
         {
@@ -1918,7 +2118,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "You can carry up to 4 ◇ with a light load, 7 ◇ with a normal load, and 10 ◇ with a heavy load."
+            "en": "You can carry up to 4 ◇ with a light load, 7 ◇ with a normal load, and 10 ◇ with a heavy load.",
+            "de": "Du kannst bis zu 4 ◇ bei leichter Last, 7 ◇ bei normaler Last und 10 ◇ bei schwerer Last tragen."
           }
         }
       ],
@@ -1935,7 +2136,8 @@
         "page": 130
       },
       "name": {
-        "en": "Pathfinder"
+        "en": "Pathfinder",
+        "de": "Pfadfinder"
       },
       "tags": [
         "playbook-move",
@@ -1946,14 +2148,16 @@
           "id": "taken",
           "type": "checkbox",
           "label": {
-            "en": "Pathfinder"
+            "en": "Pathfinder",
+            "de": "Pfadfinder"
           }
         },
         {
           "id": "trigger",
           "type": "trigger",
           "text": {
-            "en": "When you <b><i>lead your people to Pull Together or Deploy beyond sight of home</i></b>"
+            "en": "When you <b><i>lead your people to Pull Together or Deploy beyond sight of home</i></b>",
+            "de": "Wenn du <b><i>deine Leute beim Zusammenhalten oder Ausrücken jenseits der Sichtweite der Heimat anführst</i></b>"
           }
         },
         {
@@ -1961,7 +2165,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "When you <b><i>lead your people to Pull Together or Deploy beyond sight of home</i></b>, you have advantage."
+            "en": "When you <b><i>lead your people to Pull Together or Deploy beyond sight of home</i></b>, you have advantage.",
+            "de": "Wenn du <b><i>deine Leute beim Zusammenhalten oder Ausrücken jenseits der Sichtweite der Heimat anführst</i></b>, hast du Vorteil."
           }
         }
       ],
@@ -1978,7 +2183,8 @@
         "page": 131
       },
       "name": {
-        "en": "Predator"
+        "en": "Predator",
+        "de": "Raubtier"
       },
       "tags": [
         "playbook-move",
@@ -1989,14 +2195,16 @@
           "id": "taken",
           "type": "checkbox",
           "label": {
-            "en": "Predator"
+            "en": "Predator",
+            "de": "Raubtier"
           }
         },
         {
           "id": "trigger",
           "type": "trigger",
           "text": {
-            "en": "When you <b><i>Seek Insight</i></b>"
+            "en": "When you <b><i>Seek Insight</i></b>",
+            "de": "Wenn du <b><i>Erkenntnis suchst</i></b>"
           }
         },
         {
@@ -2004,7 +2212,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "When you <b><i>Seek Insight</i></b>, add the following to the list of questions you can ask. When <b><i>acting on the answer to either question</i></b>, deal an extra 1d4 damage."
+            "en": "When you <b><i>Seek Insight</i></b>, add the following to the list of questions you can ask. When <b><i>acting on the answer to either question</i></b>, deal an extra 1d4 damage.",
+            "de": "Wenn du <b><i>Erkenntnis suchst</i></b>, füge der Liste der Fragen, die du stellen kannst, die folgenden hinzu. Wenn du <b><i>nach der Antwort auf eine der beiden Fragen handelst</i></b>, verursache zusätzlich 1d4 Schaden."
           }
         },
         {
@@ -2012,7 +2221,8 @@
           "type": "text",
           "style": "question",
           "text": {
-            "en": "Who or what here is the easiest prey?"
+            "en": "Who or what here is the easiest prey?",
+            "de": "Wer oder was hier ist die leichteste Beute?"
           }
         },
         {
@@ -2020,7 +2230,8 @@
           "type": "text",
           "style": "question",
           "text": {
-            "en": "How is ________ weak or vulnerable?"
+            "en": "How is ________ weak or vulnerable?",
+            "de": "Wodurch ist ________ schwach oder verwundbar?"
           }
         }
       ],
@@ -2037,7 +2248,8 @@
         "page": 131
       },
       "name": {
-        "en": "Sniff Out Corruption"
+        "en": "Sniff Out Corruption",
+        "de": "Verderbnis Wittern"
       },
       "tags": [
         "playbook-move",
@@ -2048,14 +2260,16 @@
           "id": "taken",
           "type": "checkbox",
           "label": {
-            "en": "Sniff Out Corruption"
+            "en": "Sniff Out Corruption",
+            "de": "Verderbnis Wittern"
           }
         },
         {
           "id": "trigger",
           "type": "trigger",
           "text": {
-            "en": "When you <b><i>Seek Insight</i></b>"
+            "en": "When you <b><i>Seek Insight</i></b>",
+            "de": "Wenn du <b><i>Erkenntnis suchst</i></b>"
           }
         },
         {
@@ -2063,7 +2277,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "When you <b><i>Seek Insight</i></b>, you can ask, \"What here stinks of the unnatural?\" for free, even on a 6-."
+            "en": "When you <b><i>Seek Insight</i></b>, you can ask, \"What here stinks of the unnatural?\" for free, even on a 6-.",
+            "de": "Wenn du <b><i>Erkenntnis suchst</i></b>, kannst du gratis fragen: „Was hier stinkt nach Unnatürlichem?“, sogar bei 6-."
           }
         }
       ],
@@ -2080,7 +2295,8 @@
         "page": 131
       },
       "name": {
-        "en": "Stalker"
+        "en": "Stalker",
+        "de": "Pirscher"
       },
       "tags": [
         "playbook-move",
@@ -2091,14 +2307,16 @@
           "id": "taken",
           "type": "checkbox",
           "label": {
-            "en": "Stalker"
+            "en": "Stalker",
+            "de": "Pirscher"
           }
         },
         {
           "id": "trigger",
           "type": "trigger",
           "text": {
-            "en": "When <b><i>you carry a normal or light load and move with care</i></b>"
+            "en": "When <b><i>you carry a normal or light load and move with care</i></b>",
+            "de": "Wenn <b><i>du eine normale oder leichte Last trägst und dich achtsam bewegst</i></b>"
           }
         },
         {
@@ -2106,7 +2324,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "When <b><i>you carry a normal or light load and move with care</i></b>, you make no noise and leave no sign of your passing. When you <b><i>hide yourself in a natural environment</i></b>, you remain unseen until you draw attention to yourself, move positions, or attack."
+            "en": "When <b><i>you carry a normal or light load and move with care</i></b>, you make no noise and leave no sign of your passing. When you <b><i>hide yourself in a natural environment</i></b>, you remain unseen until you draw attention to yourself, move positions, or attack.",
+            "de": "Wenn <b><i>du eine normale oder leichte Last trägst und dich achtsam bewegst</i></b>, machst du keinen Lärm und hinterlässt keine Spur deines Weges. Wenn du <b><i>dich in natürlicher Umgebung verbirgst</i></b>, bleibst du unentdeckt, bis du Aufmerksamkeit auf dich ziehst, die Position wechselst oder angreifst."
           }
         }
       ],
@@ -2123,7 +2342,8 @@
         "page": 131
       },
       "name": {
-        "en": "Survivalist"
+        "en": "Survivalist",
+        "de": "Überlebenskünstler"
       },
       "tags": [
         "playbook-move",
@@ -2134,14 +2354,16 @@
           "id": "taken",
           "type": "checkbox",
           "label": {
-            "en": "Survivalist"
+            "en": "Survivalist",
+            "de": "Überlebenskünstler"
           }
         },
         {
           "id": "trigger",
           "type": "trigger",
           "text": {
-            "en": "When you <b><i>Forage</i></b>"
+            "en": "When you <b><i>Forage</i></b>",
+            "de": "Wenn du <b><i>Nahrung suchst</i></b>"
           }
         },
         {
@@ -2149,7 +2371,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "When you <b><i>Forage</i></b>, pick 1 extra choice (even on a 6-, pick 1) and add \"Find or fashion some useful item or supply (GM can veto)\" to the list of options."
+            "en": "When you <b><i>Forage</i></b>, pick 1 extra choice (even on a 6-, pick 1) and add \"Find or fashion some useful item or supply (GM can veto)\" to the list of options.",
+            "de": "Wenn du <b><i>Nahrung suchst</i></b>, wähle 1 zusätzliche Option (sogar bei 6- wähle 1) und füge der Optionsliste „Finde oder fertige einen nützlichen Gegenstand oder Vorrat (die SL kann ein Veto einlegen)“ hinzu."
           }
         }
       ],
@@ -2166,7 +2389,8 @@
         "page": 131
       },
       "name": {
-        "en": "Warden of the Wild"
+        "en": "Warden of the Wild",
+        "de": "Hüter der Wildnis"
       },
       "tags": [
         "playbook-move",
@@ -2177,14 +2401,16 @@
           "id": "taken",
           "type": "checkbox",
           "label": {
-            "en": "Warden of the Wild"
+            "en": "Warden of the Wild",
+            "de": "Hüter der Wildnis"
           }
         },
         {
           "id": "trigger",
           "type": "trigger",
           "text": {
-            "en": "When you <b><i>defeat a perversion of nature</i></b>"
+            "en": "When you <b><i>defeat a perversion of nature</i></b>",
+            "de": "Wenn du <b><i>eine Perversion der Natur besiegst</i></b>"
           }
         },
         {
@@ -2192,7 +2418,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "When you <b><i>defeat a perversion of nature</i></b>, you can ask the GM 2 of the following and get a useful answer:"
+            "en": "When you <b><i>defeat a perversion of nature</i></b>, you can ask the GM 2 of the following and get a useful answer:",
+            "de": "Wenn du <b><i>eine Perversion der Natur besiegst</i></b>, kannst du der SL 2 der folgenden Fragen stellen und bekommst eine nützliche Antwort:"
           }
         },
         {
@@ -2200,7 +2427,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "Will it come back? If so, how can I stop it?"
+            "en": "Will it come back? If so, how can I stop it?",
+            "de": "Kommt es wieder? Falls ja, wie kann ich es aufhalten?"
           }
         },
         {
@@ -2208,7 +2436,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "Will its taint spread? If so, how can I contain it?"
+            "en": "Will its taint spread? If so, how can I contain it?",
+            "de": "Breitet sich sein Makel aus? Falls ja, wie kann ich ihn eindämmen?"
           }
         },
         {
@@ -2216,7 +2445,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "What useful (but grisly) bits can I harvest?"
+            "en": "What useful (but grisly) bits can I harvest?",
+            "de": "Welche nützlichen (aber schaurigen) Teile kann ich ernten?"
           }
         },
         {
@@ -2224,7 +2454,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "What else can I learn about it or its ilk?"
+            "en": "What else can I learn about it or its ilk?",
+            "de": "Was kann ich sonst über es oder seinesgleichen erfahren?"
           }
         }
       ],
@@ -2241,7 +2472,8 @@
         "page": 131
       },
       "name": {
-        "en": "Wild Speech"
+        "en": "Wild Speech",
+        "de": "Sprache der Wildnis"
       },
       "tags": [
         "playbook-move",
@@ -2252,7 +2484,8 @@
           "id": "taken",
           "type": "checkbox",
           "label": {
-            "en": "Wild Speech"
+            "en": "Wild Speech",
+            "de": "Sprache der Wildnis"
           }
         },
         {
@@ -2260,7 +2493,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "The grunts, barks, chirps, and calls of natural beasts are as a language to you. You can understand their intentions and communicate basic ideas. When you <b><i>Persuade a beast</i></b>, you can choose to roll +WIS."
+            "en": "The grunts, barks, chirps, and calls of natural beasts are as a language to you. You can understand their intentions and communicate basic ideas. When you <b><i>Persuade a beast</i></b>, you can choose to roll +WIS.",
+            "de": "Das Grunzen, Bellen, Zwitschern und Rufen natürlicher Tiere ist für dich wie eine Sprache. Du verstehst ihre Absichten und kannst einfache Gedanken mitteilen. Wenn du <b><i>ein Tier überzeugst</i></b>, kannst du wählen, mit +WIS zu würfeln."
           }
         }
       ],
@@ -2277,7 +2511,8 @@
         "page": 131
       },
       "name": {
-        "en": "Worldly"
+        "en": "Worldly",
+        "de": "Weltgewandt"
       },
       "tags": [
         "playbook-move",
@@ -2288,7 +2523,8 @@
           "id": "taken",
           "type": "checkbox",
           "label": {
-            "en": "Worldly"
+            "en": "Worldly",
+            "de": "Weltgewandt"
           },
           "timesTakeable": 2,
           "rule": {
@@ -2301,7 +2537,8 @@
           "type": "text",
           "style": "requirement",
           "text": {
-            "en": "(Requires level 2+ and the Ranger)"
+            "en": "(Requires level 2+ and the Ranger)",
+            "de": "(Erfordert Stufe 2+ und den Waldläufer)"
           }
         },
         {
@@ -2309,7 +2546,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "Take a move from the Blessed, Fox, Heavy, Marshal, or Seeker playbooks, for which you otherwise qualify. You can pick from a different playbook each time. You can't pick Improved Stat or Superior Stat."
+            "en": "Take a move from the Blessed, Fox, Heavy, Marshal, or Seeker playbooks, for which you otherwise qualify. You can pick from a different playbook each time. You can't pick Improved Stat or Superior Stat.",
+            "de": "Nimm einen Spielzug aus den Spielbüchern des Gesegneten, des Fuchses, des Haudegens, des Marschalls oder des Suchers, für den du dich sonst qualifizierst. Du kannst jedes Mal aus einem anderen Spielbuch wählen. Verbesserter Wert und Überragender Wert kannst du nicht wählen."
           }
         }
       ],
@@ -2326,7 +2564,8 @@
         "page": 131
       },
       "name": {
-        "en": "Alpha"
+        "en": "Alpha",
+        "de": "Alphatier"
       },
       "tags": [
         "playbook-move",
@@ -2337,7 +2576,8 @@
           "id": "taken",
           "type": "checkbox",
           "label": {
-            "en": "Alpha"
+            "en": "Alpha",
+            "de": "Alphatier"
           },
           "rule": {
             "minimumLevel": 6,
@@ -2352,14 +2592,16 @@
           "type": "text",
           "style": "requirement",
           "text": {
-            "en": "(Requires level 6+, and Wild Speech or Spirit Tongue)"
+            "en": "(Requires level 6+, and Wild Speech or Spirit Tongue)",
+            "de": "(Erfordert Stufe 6+ sowie Sprache der Wildnis oder Geisterzunge)"
           }
         },
         {
           "id": "trigger",
           "type": "trigger",
           "text": {
-            "en": "When you <b><i>assert dominance over another (beast, spirit, Fae, or person)</i></b>"
+            "en": "When you <b><i>assert dominance over another (beast, spirit, Fae, or person)</i></b>",
+            "de": "Wenn du <b><i>Dominanz über ein anderes Wesen behauptest (Tier, Geist, Fae oder Person)</i></b>"
           }
         },
         {
@@ -2367,7 +2609,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "When you <b><i>assert dominance over another (beast, spirit, Fae, or person)</i></b>, roll +WIS: <b>on a 7+</b>, they must pick 1 from the list below; <b>on a 10+</b>, you also have advantage on your next roll against them."
+            "en": "When you <b><i>assert dominance over another (beast, spirit, Fae, or person)</i></b>, roll +WIS: <b>on a 7+</b>, they must pick 1 from the list below; <b>on a 10+</b>, you also have advantage on your next roll against them.",
+            "de": "Wenn du <b><i>Dominanz über ein anderes Wesen behauptest (Tier, Geist, Fae oder Person)</i></b>, würfle +WIS: <b>Bei 7+</b> muss es 1 aus der Liste unten wählen; <b>bei 10+</b> hast du außerdem Vorteil auf deinen nächsten Wurf gegen es."
           }
         },
         {
@@ -2375,7 +2618,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "Accept your authority, at least for now"
+            "en": "Accept your authority, at least for now",
+            "de": "Deine Autorität akzeptieren, zumindest fürs Erste"
           }
         },
         {
@@ -2383,7 +2627,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "Slink away or flee, then avoid you"
+            "en": "Slink away or flee, then avoid you",
+            "de": "Davonschleichen oder fliehen und dich dann meiden"
           }
         },
         {
@@ -2391,7 +2636,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "Fight you for dominance"
+            "en": "Fight you for dominance",
+            "de": "Mit dir um die Vorherrschaft kämpfen"
           }
         },
         {
@@ -2405,20 +2651,25 @@
           "id": "results",
           "type": "results",
           "strongHit": {
-            "en": "They must pick 1 from the list below\nYou also have advantage on your next roll against them."
+            "en": "They must pick 1 from the list below\nYou also have advantage on your next roll against them.",
+            "de": "Muss es 1 aus der Liste unten wählen\nHast du außerdem Vorteil auf deinen nächsten Wurf gegen es."
           },
           "weakHit": {
-            "en": "They must pick 1 from the list below"
+            "en": "They must pick 1 from the list below",
+            "de": "Muss es 1 aus der Liste unten wählen"
           },
           "list": [
             {
-              "en": "Accept your authority, at least for now"
+              "en": "Accept your authority, at least for now",
+              "de": "Deine Autorität akzeptieren, zumindest fürs Erste"
             },
             {
-              "en": "Slink away or flee, then avoid you"
+              "en": "Slink away or flee, then avoid you",
+              "de": "Davonschleichen oder fliehen und dich dann meiden"
             },
             {
-              "en": "Fight you for dominance"
+              "en": "Fight you for dominance",
+              "de": "Mit dir um die Vorherrschaft kämpfen"
             }
           ]
         }
@@ -2438,7 +2689,8 @@
         "page": 131
       },
       "name": {
-        "en": "Beast of Legend"
+        "en": "Beast of Legend",
+        "de": "Tier der Legende"
       },
       "tags": [
         "playbook-move",
@@ -2449,7 +2701,8 @@
           "id": "taken",
           "type": "checkbox",
           "label": {
-            "en": "Beast of Legend"
+            "en": "Beast of Legend",
+            "de": "Tier der Legende"
           },
           "timesTakeable": 2,
           "rule": {
@@ -2464,7 +2717,8 @@
           "type": "text",
           "style": "requirement",
           "text": {
-            "en": "(Requires level 6+ and Magnificent Specimen)"
+            "en": "(Requires level 6+ and Magnificent Specimen)",
+            "de": "(Erfordert Stufe 6+ und Prachtexemplar)"
           }
         },
         {
@@ -2472,7 +2726,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "Each time you take this move, pick 1:"
+            "en": "Each time you take this move, pick 1:",
+            "de": "Jedes Mal, wenn du diesen Spielzug nimmst, wähle 1:"
           }
         },
         {
@@ -2480,7 +2735,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "They are <i>exceptional</i> (and roll +2 instead of +1)"
+            "en": "They are <i>exceptional</i> (and roll +2 instead of +1)",
+            "de": "Sie sind <i>außergewöhnlich</i> (und würfeln +2 statt +1)"
           }
         },
         {
@@ -2488,7 +2744,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "They get +4 HP and +1 armor"
+            "en": "They get +4 HP and +1 armor",
+            "de": "Es erhält +4 HP und +1 Rüstung"
           }
         },
         {
@@ -2496,7 +2753,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "They develop some unique ability or trait"
+            "en": "They develop some unique ability or trait",
+            "de": "Es entwickelt eine einzigartige Fähigkeit oder Eigenheit"
           }
         }
       ],
@@ -2514,7 +2772,8 @@
         "page": 131
       },
       "name": {
-        "en": "Constant Vigilance"
+        "en": "Constant Vigilance",
+        "de": "Ständige Wachsamkeit"
       },
       "tags": [
         "playbook-move",
@@ -2525,7 +2784,8 @@
           "id": "taken",
           "type": "checkbox",
           "label": {
-            "en": "Constant Vigilance"
+            "en": "Constant Vigilance",
+            "de": "Ständige Wachsamkeit"
           },
           "rule": {
             "minimumLevel": 6
@@ -2536,7 +2796,8 @@
           "type": "text",
           "style": "requirement",
           "text": {
-            "en": "(Requires level 6+)"
+            "en": "(Requires level 6+)",
+            "de": "(Erfordert Stufe 6+)"
           }
         },
         {
@@ -2544,7 +2805,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "Unless you're <i>dazed</i>, you're never caught off guard—not even when asleep or if you roll a 6-. When you <b><i>intercept a sudden threat</i></b> (to yourself or an ally), you have advantage on whatever move you make."
+            "en": "Unless you're <i>dazed</i>, you're never caught off guard—not even when asleep or if you roll a 6-. When you <b><i>intercept a sudden threat</i></b> (to yourself or an ally), you have advantage on whatever move you make.",
+            "de": "Solange du nicht <i>benommen</i> bist, wirst du nie überrascht – nicht einmal im Schlaf oder bei einer 6-. Wenn du <b><i>eine plötzliche Bedrohung abfängst</i></b> (gegen dich oder einen Verbündeten), hast du Vorteil auf den Spielzug, den du machst."
           }
         }
       ],
@@ -2561,7 +2823,8 @@
         "page": 131
       },
       "name": {
-        "en": "Giant Slayer"
+        "en": "Giant Slayer",
+        "de": "Riesentöter"
       },
       "tags": [
         "playbook-move",
@@ -2572,7 +2835,8 @@
           "id": "taken",
           "type": "checkbox",
           "label": {
-            "en": "Giant Slayer"
+            "en": "Giant Slayer",
+            "de": "Riesentöter"
           },
           "rule": {
             "minimumLevel": 6,
@@ -2586,14 +2850,16 @@
           "type": "text",
           "style": "requirement",
           "text": {
-            "en": "(Requires level 6+ and Big Game Hunter)"
+            "en": "(Requires level 6+ and Big Game Hunter)",
+            "de": "(Erfordert Stufe 6+ und Großwildjäger)"
           }
         },
         {
           "id": "trigger",
           "type": "trigger",
           "text": {
-            "en": "When you <b><i>strike at a weak spot of a</i> large <i>or</i> huge <i>creature</i></b>"
+            "en": "When you <b><i>strike at a weak spot of a</i> large <i>or</i> huge <i>creature</i></b>",
+            "de": "Wenn du <b><i>die Schwachstelle einer</i> großen <i>oder</i> riesigen <i>Kreatur triffst</i></b>"
           }
         },
         {
@@ -2601,7 +2867,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "When you <b><i>strike at a weak spot of a</i> large <i>or</i> huge <i>creature</i></b>, you deal another +2 damage (+4 total)."
+            "en": "When you <b><i>strike at a weak spot of a</i> large <i>or</i> huge <i>creature</i></b>, you deal another +2 damage (+4 total).",
+            "de": "Wenn du <b><i>die Schwachstelle einer</i> großen <i>oder</i> riesigen <i>Kreatur triffst</i></b>, verursachst du weitere +2 Schaden (+4 insgesamt)."
           }
         }
       ],
@@ -2619,7 +2886,8 @@
         "page": 131
       },
       "name": {
-        "en": "Superior Stat"
+        "en": "Superior Stat",
+        "de": "Überragender Wert"
       },
       "tags": [
         "playbook-move",
@@ -2630,7 +2898,8 @@
           "id": "taken",
           "type": "checkbox",
           "label": {
-            "en": "Superior Stat"
+            "en": "Superior Stat",
+            "de": "Überragender Wert"
           },
           "rule": {
             "minimumLevel": 6
@@ -2641,7 +2910,8 @@
           "type": "text",
           "style": "requirement",
           "text": {
-            "en": "(Requires level 6+)"
+            "en": "(Requires level 6+)",
+            "de": "(Erfordert Stufe 6+)"
           }
         },
         {
@@ -2649,7 +2919,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "Increase one of your stats by +1 (to a max of +3)."
+            "en": "Increase one of your stats by +1 (to a max of +3).",
+            "de": "Erhöhe einen deiner Werte um +1 (bis höchstens +3)."
           }
         }
       ],
@@ -2666,7 +2937,8 @@
         "page": 131
       },
       "name": {
-        "en": "Trailblazer"
+        "en": "Trailblazer",
+        "de": "Wegbereiter"
       },
       "tags": [
         "playbook-move",
@@ -2677,7 +2949,8 @@
           "id": "taken",
           "type": "checkbox",
           "label": {
-            "en": "Trailblazer"
+            "en": "Trailblazer",
+            "de": "Wegbereiter"
           },
           "rule": {
             "minimumLevel": 6,
@@ -2689,14 +2962,16 @@
           "type": "text",
           "style": "requirement",
           "text": {
-            "en": "(Requires level 6+; replaces Home on the Range)"
+            "en": "(Requires level 6+; replaces Home on the Range)",
+            "de": "(Erfordert Stufe 6+; ersetzt Zu Hause in der Wildnis)"
           }
         },
         {
           "id": "trigger",
           "type": "trigger",
           "text": {
-            "en": "When <b><i>a journey causes you to Defy Danger or Struggle as One</i></b>"
+            "en": "When <b><i>a journey causes you to Defy Danger or Struggle as One</i></b>",
+            "de": "Wenn <b><i>eine Reise dich dazu bringt, Gefahr zu trotzen oder gemeinsam zu bestehen</i></b>"
           }
         },
         {
@@ -2704,7 +2979,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "When <b><i>a journey causes you to Defy Danger or Struggle as One</i></b>, on a 10+ you also learn or discover something interesting and useful—ask the GM what."
+            "en": "When <b><i>a journey causes you to Defy Danger or Struggle as One</i></b>, on a 10+ you also learn or discover something interesting and useful—ask the GM what.",
+            "de": "Wenn <b><i>eine Reise dich dazu bringt, Gefahr zu trotzen oder gemeinsam zu bestehen</i></b>, erfährst oder entdeckst du bei 10+ zusätzlich etwas Interessantes und Nützliches – frag die SL, was."
           }
         }
       ],
@@ -2722,7 +2998,8 @@
         "page": 131
       },
       "name": {
-        "en": "Walk It Off"
+        "en": "Walk It Off",
+        "de": "Abschütteln"
       },
       "tags": [
         "playbook-move",
@@ -2733,7 +3010,8 @@
           "id": "taken",
           "type": "checkbox",
           "label": {
-            "en": "Walk It Off"
+            "en": "Walk It Off",
+            "de": "Abschütteln"
           },
           "rule": {
             "minimumLevel": 6
@@ -2744,14 +3022,16 @@
           "type": "text",
           "style": "requirement",
           "text": {
-            "en": "(Requires level 6+)"
+            "en": "(Requires level 6+)",
+            "de": "(Erfordert Stufe 6+)"
           }
         },
         {
           "id": "trigger",
           "type": "trigger",
           "text": {
-            "en": "When you'd <b><i>mark a debility</i></b>"
+            "en": "When you'd <b><i>mark a debility</i></b>",
+            "de": "Wenn du <b><i>eine Schwächung ankreuzen müsstest</i></b>"
           }
         },
         {
@@ -2759,14 +3039,16 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "When you'd <b><i>mark a debility</i></b>, you can mark this move instead to no ill effect. Clear it as you would a debility."
+            "en": "When you'd <b><i>mark a debility</i></b>, you can mark this move instead to no ill effect. Clear it as you would a debility.",
+            "de": "Wenn du <b><i>eine Schwächung ankreuzen müsstest</i></b>, kannst du stattdessen ohne üble Folgen diesen Spielzug ankreuzen. Lösche ihn, wie du eine Schwächung löschen würdest."
           }
         },
         {
           "id": "marks",
           "type": "track",
           "label": {
-            "en": "Walk It Off"
+            "en": "Walk It Off",
+            "de": "Abschütteln"
           },
           "style": "boxes",
           "maximum": 1

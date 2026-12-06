@@ -15,7 +15,8 @@
         "page": 147
       },
       "name": {
-        "en": "Followers"
+        "en": "Followers",
+        "de": "Gefolgsleute"
       },
       "tags": [
         "insert",
@@ -26,17 +27,20 @@
           "id": "followers",
           "type": "repeat",
           "label": {
-            "en": "Followers"
+            "en": "Followers",
+            "de": "Gefolgsleute"
           },
           "itemLabel": {
-            "en": "Follower"
+            "en": "Follower",
+            "de": "Gefolgsmann"
           },
           "blocks": [
             {
               "id": "name",
               "type": "fill-in",
               "label": {
-                "en": "Name"
+                "en": "Name",
+                "de": "Name"
               },
               "multiline": false
             },
@@ -44,7 +48,8 @@
               "id": "hp",
               "type": "track",
               "label": {
-                "en": "HP"
+                "en": "HP",
+                "de": "HP"
               },
               "style": "number"
             },
@@ -52,14 +57,16 @@
               "id": "tags",
               "type": "fill-in",
               "label": {
-                "en": "Tags"
+                "en": "Tags",
+                "de": "Eigenschaften"
               }
             },
             {
               "id": "exceptional",
               "type": "checkbox",
               "label": {
-                "en": "<i>exceptional</i>"
+                "en": "<i>exceptional</i>",
+                "de": "<i>außergewöhnlich</i>"
               }
             },
             {
@@ -81,7 +88,8 @@
               "id": "armor",
               "type": "fill-in",
               "label": {
-                "en": "Armor"
+                "en": "Armor",
+                "de": "Armor"
               },
               "multiline": false
             },
@@ -89,7 +97,8 @@
               "id": "damage",
               "type": "fill-in",
               "label": {
-                "en": "Damage"
+                "en": "Damage",
+                "de": "Damage"
               },
               "multiline": false
             },
@@ -97,7 +106,8 @@
               "id": "instinct",
               "type": "fill-in",
               "label": {
-                "en": "Instinct"
+                "en": "Instinct",
+                "de": "Instinkt"
               },
               "multiline": false
             },
@@ -105,7 +115,8 @@
               "id": "moves",
               "type": "fill-in",
               "label": {
-                "en": "Moves"
+                "en": "Moves",
+                "de": "Spielzüge"
               },
               "multiline": true
             },
@@ -113,7 +124,8 @@
               "id": "cost",
               "type": "fill-in",
               "label": {
-                "en": "Cost"
+                "en": "Cost",
+                "de": "Preis"
               },
               "multiline": false
             },
@@ -121,7 +133,8 @@
               "id": "loyalty",
               "type": "track",
               "label": {
-                "en": "Loyalty"
+                "en": "Loyalty",
+                "de": "Loyalität"
               },
               "style": "boxes",
               "maximum": 3
@@ -130,7 +143,8 @@
               "id": "gear",
               "type": "fill-in",
               "label": {
-                "en": "Gear"
+                "en": "Gear",
+                "de": "Ausrüstung"
               },
               "multiline": true
             },
@@ -138,7 +152,8 @@
               "id": "notes",
               "type": "fill-in",
               "label": {
-                "en": "Notes"
+                "en": "Notes",
+                "de": "Notizen"
               },
               "multiline": true
             }
@@ -149,7 +164,8 @@
           "type": "text",
           "style": "heading",
           "text": {
-            "en": "Player's Agenda"
+            "en": "Player's Agenda",
+            "de": "Agenda der Spieler"
           }
         },
         {
@@ -157,7 +173,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "Portray a compelling character"
+            "en": "Portray a compelling character",
+            "de": "Stelle einen fesselnden Charakter dar"
           }
         },
         {
@@ -165,7 +182,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "Engage with the fictional world"
+            "en": "Engage with the fictional world",
+            "de": "Lass dich auf die fiktive Welt ein"
           }
         },
         {
@@ -173,7 +191,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "Play to find out what happens"
+            "en": "Play to find out what happens",
+            "de": "Spielt, um herauszufinden, was passiert"
           }
         },
         {
@@ -181,7 +200,8 @@
           "type": "text",
           "style": "heading",
           "text": {
-            "en": "Player's Principles"
+            "en": "Player's Principles",
+            "de": "Prinzipien der Spieler"
           }
         },
         {
@@ -189,7 +209,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "Begin and end with the fiction"
+            "en": "Begin and end with the fiction",
+            "de": "Beginne und ende mit der Fiktion"
           }
         },
         {
@@ -197,7 +218,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "Connect with the other PCs"
+            "en": "Connect with the other PCs",
+            "de": "Knüpfe Verbindungen zu den anderen SC"
           }
         },
         {
@@ -205,7 +227,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "Show us what's important to you"
+            "en": "Show us what's important to you",
+            "de": "Zeig uns, was dir wichtig ist"
           }
         },
         {
@@ -213,7 +236,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "Have goals and pursue them"
+            "en": "Have goals and pursue them",
+            "de": "Hab Ziele und verfolge sie"
           }
         },
         {
@@ -221,7 +245,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "Be bold, take risks"
+            "en": "Be bold, take risks",
+            "de": "Sei kühn, geh Risiken ein"
           }
         },
         {
@@ -229,7 +254,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "Embrace difficulty, setback, and failure"
+            "en": "Embrace difficulty, setback, and failure",
+            "de": "Nimm Schwierigkeiten, Rückschläge und Scheitern an"
           }
         },
         {
@@ -237,7 +263,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "Participate in worldbuilding"
+            "en": "Participate in worldbuilding",
+            "de": "Gestalte die Welt mit"
           }
         },
         {
@@ -245,7 +272,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "Build on what others have said"
+            "en": "Build on what others have said",
+            "de": "Baue auf dem auf, was andere gesagt haben"
           }
         },
         {
@@ -253,7 +281,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "Give others a chance to shine"
+            "en": "Give others a chance to shine",
+            "de": "Gib anderen die Gelegenheit zu glänzen"
           }
         },
         {
@@ -261,7 +290,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "Participate in the conversation"
+            "en": "Participate in the conversation",
+            "de": "Beteilige dich am Gespräch"
           }
         },
         {
@@ -269,7 +299,8 @@
           "type": "text",
           "style": "heading",
           "text": {
-            "en": "When in doubt..."
+            "en": "When in doubt...",
+            "de": "Im Zweifel …"
           }
         },
         {
@@ -277,7 +308,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "Visualize the situation"
+            "en": "Visualize the situation",
+            "de": "Stell dir die Lage bildlich vor"
           }
         },
         {
@@ -285,7 +317,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "Ask the GM for clarification"
+            "en": "Ask the GM for clarification",
+            "de": "Bitte die SL um Klärung"
           }
         },
         {
@@ -293,7 +326,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "What do you want? What's your goal?"
+            "en": "What do you want? What's your goal?",
+            "de": "Was willst du? Was ist dein Ziel?"
           }
         },
         {
@@ -301,7 +335,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "Consider your strengths and weaknesses"
+            "en": "Consider your strengths and weaknesses",
+            "de": "Bedenke deine Stärken und Schwächen"
           }
         },
         {
@@ -309,7 +344,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "Look to others for ideas"
+            "en": "Look to others for ideas",
+            "de": "Hol dir Ideen von den anderen"
           }
         },
         {
@@ -317,7 +353,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "Go with the obvious choice, the interesting choice, the meaningful choice... not always the \"right\" choice (remember, you get XP on a miss!)"
+            "en": "Go with the obvious choice, the interesting choice, the meaningful choice... not always the \"right\" choice (remember, you get XP on a miss!)",
+            "de": "Triff die naheliegende Wahl, die interessante Wahl, die bedeutsame Wahl … nicht immer die „richtige“ Wahl (denk dran: Bei einem Fehlschlag bekommst du XP!)"
           }
         },
         {
@@ -325,7 +362,8 @@
           "type": "text",
           "style": "heading",
           "text": {
-            "en": "Triggering moves"
+            "en": "Triggering moves",
+            "de": "Spielzüge auslösen"
           }
         },
         {
@@ -333,7 +371,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "If you want to do it, then do it in the fiction."
+            "en": "If you want to do it, then do it in the fiction.",
+            "de": "Wenn du es tun willst, dann tu es in der Fiktion."
           }
         },
         {
@@ -341,7 +380,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "Tell us how you do it, what it looks like."
+            "en": "Tell us how you do it, what it looks like.",
+            "de": "Erzähl uns, wie du es tust, wie es aussieht."
           }
         },
         {
@@ -349,7 +389,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "Be specific."
+            "en": "Be specific.",
+            "de": "Sei konkret."
           }
         },
         {
@@ -357,7 +398,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "But remember: if you do it in the fiction, then you have to do it. \"I rush past the hagr to grab the glowing sword\" and the GM says that's Defy Danger with DEX. It's okay to say, \"Oh, really? I guess I don't do that.\" But if you want to rush past the hagr, make with the dice."
+            "en": "But remember: if you do it in the fiction, then you have to do it. \"I rush past the hagr to grab the glowing sword\" and the GM says that's Defy Danger with DEX. It's okay to say, \"Oh, really? I guess I don't do that.\" But if you want to rush past the hagr, make with the dice.",
+            "de": "Aber denk dran: Wenn du es in der Fiktion tust, dann musst du es auch tun. „Ich stürme am Hagr vorbei, um das glühende Schwert zu packen“ – und die SL sagt, das ist Gefahr trotzen mit DEX. Es ist in Ordnung zu sagen: „Oh, wirklich? Dann lasse ich das wohl lieber.“ Aber wenn du am Hagr vorbeistürmen willst, dann her mit den Würfeln."
           }
         },
         {
@@ -365,7 +407,8 @@
           "type": "text",
           "style": "heading",
           "text": {
-            "en": "Hold and spend"
+            "en": "Hold and spend",
+            "de": "Vorrat halten und ausgeben"
           }
         },
         {
@@ -373,7 +416,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "When a move says, \"hold X Currency (until/ while/so long as __),\" then note the Currency you hold and spend it as described by the move. Spending held Currency usually means you just do it, no roll required."
+            "en": "When a move says, \"hold X Currency (until/ while/so long as __),\" then note the Currency you hold and spend it as described by the move. Spending held Currency usually means you just do it, no roll required.",
+            "de": "Wenn ein Spielzug sagt: „halte X [Ressource] (bis/während/solange __)“, dann notiere die Ressource, die du hältst, und gib sie so aus, wie der Spielzug es beschreibt. Gehaltene Ressourcen auszugeben heißt meist, dass du es einfach tust, ganz ohne Wurf."
           }
         },
         {
@@ -381,7 +425,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "Sometimes, though, spending held Currency will allow you to trigger a move (and thus roll) when otherwise you just couldn't have done it."
+            "en": "Sometimes, though, spending held Currency will allow you to trigger a move (and thus roll) when otherwise you just couldn't have done it.",
+            "de": "Manchmal aber erlaubt es dir das Ausgeben einer gehaltenen Ressource, einen Spielzug auszulösen (und damit zu würfeln), wo du es sonst schlicht nicht gekonnt hättest."
           }
         }
       ],

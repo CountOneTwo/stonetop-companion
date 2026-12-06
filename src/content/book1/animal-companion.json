@@ -15,7 +15,8 @@
         "page": 143
       },
       "name": {
-        "en": "Animal Companion"
+        "en": "Animal Companion",
+        "de": "Tiergefährte"
       },
       "tags": [
         "insert",
@@ -34,14 +35,16 @@
           "id": "name",
           "type": "fill-in",
           "label": {
-            "en": "Name"
+            "en": "Name",
+            "de": "Name"
           }
         },
         {
           "id": "hp",
           "type": "track",
           "label": {
-            "en": "HP"
+            "en": "HP",
+            "de": "HP"
           },
           "style": "number"
         },
@@ -73,7 +76,8 @@
                   "type": "text",
                   "style": "paragraph",
                   "text": {
-                    "en": "<b>HP</b> 5; <b>Armor</b> 1 (size); <b>Damage</b> d4 (<i>hand</i>)"
+                    "en": "<b>HP</b> 5; <b>Armor</b> 1 (size); <b>Damage</b> d4 (<i>hand</i>)",
+                    "de": "<b>HP</b> 5; <b>Rüstung</b> 1 (Größe); <b>Schaden</b> d4 (<i>Hand</i>)"
                   }
                 },
                 {
@@ -94,25 +98,29 @@
                     {
                       "id": "improved-damage-die-d6",
                       "label": {
-                        "en": "Improved damage die (d6)"
+                        "en": "Improved damage die (d6)",
+                        "de": "Besserer Schadenswürfel (d6)"
                       }
                     },
                     {
                       "id": "4-hp",
                       "label": {
-                        "en": "+4 HP"
+                        "en": "+4 HP",
+                        "de": "+4 HP"
                       }
                     },
                     {
                       "id": "1-armor-agility",
                       "label": {
-                        "en": "+1 armor (agility)"
+                        "en": "+1 armor (agility)",
+                        "de": "+1 Rüstung (Gewandtheit)"
                       }
                     },
                     {
                       "id": "attack-bird",
                       "label": {
-                        "en": "<i>attack-bird</i>"
+                        "en": "<i>attack-bird</i>",
+                        "de": "<i>Angriffsvogel</i>"
                       }
                     },
                     {
@@ -124,13 +132,15 @@
                     {
                       "id": "clever",
                       "label": {
-                        "en": "<i>clever</i>"
+                        "en": "<i>clever</i>",
+                        "de": "<i>clever</i>"
                       }
                     },
                     {
                       "id": "fast",
                       "label": {
-                        "en": "<i>fast</i>"
+                        "en": "<i>fast</i>",
+                        "de": "<i>fast</i>"
                       }
                     },
                     {
@@ -148,7 +158,8 @@
                     {
                       "id": "stealthy",
                       "label": {
-                        "en": "<i>stealthy</i>"
+                        "en": "<i>stealthy</i>",
+                        "de": "<i>stealthy</i>"
                       }
                     },
                     {
@@ -160,7 +171,8 @@
                     {
                       "id": "tiny",
                       "label": {
-                        "en": "<i>tiny</i>"
+                        "en": "<i>tiny</i>",
+                        "de": "<i>winzig</i>"
                       },
                       "startsChecked": true
                     },
@@ -173,7 +185,8 @@
                     {
                       "id": "write-in",
                       "label": {
-                        "en": "___"
+                        "en": "___",
+                        "de": "___"
                       },
                       "blank": true
                     }
@@ -194,7 +207,8 @@
                   "type": "text",
                   "style": "paragraph",
                   "text": {
-                    "en": "<b>HP</b> 5; <b>Armor</b> 1 (size); <b>Damage</b> d4 (<i>hand</i>)"
+                    "en": "<b>HP</b> 5; <b>Armor</b> 1 (size); <b>Damage</b> d4 (<i>hand</i>)",
+                    "de": "<b>HP</b> 5; <b>Rüstung</b> 1 (Größe); <b>Schaden</b> d4 (<i>Hand</i>)"
                   }
                 },
                 {
@@ -215,19 +229,22 @@
                     {
                       "id": "4-hp",
                       "label": {
-                        "en": "+4 HP"
+                        "en": "+4 HP",
+                        "de": "+4 HP"
                       }
                     },
                     {
                       "id": "1-armor-agility",
                       "label": {
-                        "en": "+1 armor (agility)"
+                        "en": "+1 armor (agility)",
+                        "de": "+1 Rüstung (Gewandtheit)"
                       }
                     },
                     {
                       "id": "agile",
                       "label": {
-                        "en": "<i>agile</i>"
+                        "en": "<i>agile</i>",
+                        "de": "<i>agile</i>"
                       }
                     },
                     {
@@ -257,7 +274,8 @@
                     {
                       "id": "clever",
                       "label": {
-                        "en": "<i>clever</i>"
+                        "en": "<i>clever</i>",
+                        "de": "<i>clever</i>"
                       }
                     },
                     {
@@ -275,31 +293,36 @@
                     {
                       "id": "keen-eared",
                       "label": {
-                        "en": "<i>keen-eared</i>"
+                        "en": "<i>keen-eared</i>",
+                        "de": "<i>keen-eared</i>"
                       }
                     },
                     {
                       "id": "keen-eyed",
                       "label": {
-                        "en": "<i>keen-eyed</i>"
+                        "en": "<i>keen-eyed</i>",
+                        "de": "<i>keen-eyed</i>"
                       }
                     },
                     {
                       "id": "keen-nosed",
                       "label": {
-                        "en": "<i>keen-nosed</i>"
+                        "en": "<i>keen-nosed</i>",
+                        "de": "<i>keen-nosed</i>"
                       }
                     },
                     {
                       "id": "quick",
                       "label": {
-                        "en": "<i>quick</i>"
+                        "en": "<i>quick</i>",
+                        "de": "<i>quick</i>"
                       }
                     },
                     {
                       "id": "stealthy",
                       "label": {
-                        "en": "<i>stealthy</i>"
+                        "en": "<i>stealthy</i>",
+                        "de": "<i>stealthy</i>"
                       }
                     },
                     {
@@ -311,7 +334,8 @@
                     {
                       "id": "tiny",
                       "label": {
-                        "en": "<i>tiny</i>"
+                        "en": "<i>tiny</i>",
+                        "de": "<i>winzig</i>"
                       },
                       "startsChecked": true
                     },
@@ -324,7 +348,8 @@
                     {
                       "id": "write-in",
                       "label": {
-                        "en": "___"
+                        "en": "___",
+                        "de": "___"
                       },
                       "blank": true
                     }
@@ -345,7 +370,8 @@
                   "type": "text",
                   "style": "paragraph",
                   "text": {
-                    "en": "<b>HP</b> 12; <b>Armor</b> 0; <b>Damage</b> d6 (<i>hand</i>)"
+                    "en": "<b>HP</b> 12; <b>Armor</b> 0; <b>Damage</b> d6 (<i>hand</i>)",
+                    "de": "<b>HP</b> 12; <b>Rüstung</b> 0; <b>Schaden</b> d6 (<i>Hand</i>)"
                   }
                 },
                 {
@@ -372,13 +398,15 @@
                     {
                       "id": "damage-is-2-damage-forceful",
                       "label": {
-                        "en": "Damage is +2 damage, <i>forceful</i>"
+                        "en": "Damage is +2 damage, <i>forceful</i>",
+                        "de": "Schaden ist +2 Schaden, <i>wuchtig</i>"
                       }
                     },
                     {
                       "id": "damage-is-messy-1-piercing",
                       "label": {
-                        "en": "Damage is <i>messy</i>, 1 piercing"
+                        "en": "Damage is <i>messy</i>, 1 piercing",
+                        "de": "Schaden ist <i>blutig</i>, 1 durchdringend"
                       }
                     },
                     {
@@ -396,56 +424,65 @@
                     {
                       "id": "fearless",
                       "label": {
-                        "en": "<i>fearless</i>"
+                        "en": "<i>fearless</i>",
+                        "de": "<i>fearless</i>"
                       }
                     },
                     {
                       "id": "gluttonous",
                       "label": {
-                        "en": "<i>gluttonous</i>"
+                        "en": "<i>gluttonous</i>",
+                        "de": "<i>gluttonous</i>"
                       }
                     },
                     {
                       "id": "keen-nosed",
                       "label": {
-                        "en": "<i>keen-nosed</i>"
+                        "en": "<i>keen-nosed</i>",
+                        "de": "<i>keen-nosed</i>"
                       }
                     },
                     {
                       "id": "powerful",
                       "label": {
-                        "en": "<i>powerful</i>"
+                        "en": "<i>powerful</i>",
+                        "de": "<i>powerful</i>"
                       }
                     },
                     {
                       "id": "protective",
                       "label": {
-                        "en": "<i>protective</i>"
+                        "en": "<i>protective</i>",
+                        "de": "<i>protective</i>"
                       }
                     },
                     {
                       "id": "quick",
                       "label": {
-                        "en": "<i>quick</i>"
+                        "en": "<i>quick</i>",
+                        "de": "<i>quick</i>"
                       }
                     },
                     {
                       "id": "terrifying",
                       "label": {
-                        "en": "<i>terrifying</i>"
+                        "en": "<i>terrifying</i>",
+                        "de": "<i>terrifying</i>"
                       }
                     },
                     {
                       "id": "tough",
                       "label": {
-                        "en": "<i>tough</i>"
+                        "en": "<i>tough</i>",
+                        "de": "<i>tough</i>"
                       },
                       "startsChecked": true
                     },
                     {
                       "id": "write-in",
                       "label": {
-                        "en": "___"
+                        "en": "___",
+                        "de": "___"
                       },
                       "blank": true
                     }
@@ -466,7 +503,8 @@
                   "type": "text",
                   "style": "paragraph",
                   "text": {
-                    "en": "<b>HP</b> 8; <b>Armor</b> 0; <b>Damage</b> d8 (<i>hand, grabby</i>)"
+                    "en": "<b>HP</b> 8; <b>Armor</b> 0; <b>Damage</b> d8 (<i>hand, grabby</i>)",
+                    "de": "<b>HP</b> 8; <b>Rüstung</b> 0; <b>Schaden</b> d8 (<i>Hand, packend</i>)"
                   }
                 },
                 {
@@ -487,7 +525,8 @@
                     {
                       "id": "4-hp",
                       "label": {
-                        "en": "+4 HP"
+                        "en": "+4 HP",
+                        "de": "+4 HP"
                       }
                     },
                     {
@@ -499,13 +538,15 @@
                     {
                       "id": "damage-is-messy-1-piercing",
                       "label": {
-                        "en": "Damage is <i>messy</i>, 1 piercing"
+                        "en": "Damage is <i>messy</i>, 1 piercing",
+                        "de": "Schaden ist <i>blutig</i>, 1 durchdringend"
                       }
                     },
                     {
                       "id": "agile",
                       "label": {
-                        "en": "<i>agile</i>"
+                        "en": "<i>agile</i>",
+                        "de": "<i>agile</i>"
                       }
                     },
                     {
@@ -517,80 +558,93 @@
                     {
                       "id": "clever",
                       "label": {
-                        "en": "<i>clever</i>"
+                        "en": "<i>clever</i>",
+                        "de": "<i>clever</i>"
                       }
                     },
                     {
                       "id": "enduring",
                       "label": {
-                        "en": "<i>enduring</i>"
+                        "en": "<i>enduring</i>",
+                        "de": "<i>enduring</i>"
                       }
                     },
                     {
                       "id": "fast",
                       "label": {
-                        "en": "<i>fast</i>"
+                        "en": "<i>fast</i>",
+                        "de": "<i>fast</i>"
                       }
                     },
                     {
                       "id": "fierce",
                       "label": {
-                        "en": "<i>fierce</i>"
+                        "en": "<i>fierce</i>",
+                        "de": "<i>fierce</i>"
                       },
                       "startsChecked": true
                     },
                     {
                       "id": "keen-eared",
                       "label": {
-                        "en": "<i>keen-eared</i>"
+                        "en": "<i>keen-eared</i>",
+                        "de": "<i>keen-eared</i>"
                       }
                     },
                     {
                       "id": "keen-eyed",
                       "label": {
-                        "en": "<i>keen-eyed</i>"
+                        "en": "<i>keen-eyed</i>",
+                        "de": "<i>keen-eyed</i>"
                       }
                     },
                     {
                       "id": "pack-hunter",
                       "label": {
-                        "en": "<i>pack-hunter</i>"
+                        "en": "<i>pack-hunter</i>",
+                        "de": "<i>pack-hunter</i>"
                       }
                     },
                     {
                       "id": "keen-nosed",
                       "label": {
-                        "en": "<i>keen-nosed</i>"
+                        "en": "<i>keen-nosed</i>",
+                        "de": "<i>keen-nosed</i>"
                       }
                     },
                     {
                       "id": "patient",
                       "label": {
-                        "en": "<i>patient</i>"
+                        "en": "<i>patient</i>",
+                        "de": "<i>patient</i>"
                       }
                     },
                     {
                       "id": "powerful",
                       "label": {
-                        "en": "<i>powerful</i>"
+                        "en": "<i>powerful</i>",
+                        "de": "<i>powerful</i>"
                       }
                     },
                     {
                       "id": "stealthy",
                       "label": {
-                        "en": "<i>stealthy</i>"
+                        "en": "<i>stealthy</i>",
+                        "de": "<i>stealthy</i>"
                       }
                     },
                     {
                       "id": "terrifying",
                       "label": {
-                        "en": "<i>terrifying</i>"
+                        "en": "<i>terrifying</i>",
+                        "de": "<i>terrifying</i>"
                       }
                     },
                     {
                       "id": "write-in",
                       "label": {
-                        "en": "___"
+                        "en": "___",
+                        "de": "___"
                       },
                       "blank": true
                     }
@@ -611,7 +665,8 @@
                   "type": "text",
                   "style": "paragraph",
                   "text": {
-                    "en": "<b>HP</b> 12; <b>Armor</b> 0; <b>Damage</b> d6+1 (<i>hand</i>, <i>close</i>)"
+                    "en": "<b>HP</b> 12; <b>Armor</b> 0; <b>Damage</b> d6+1 (<i>hand</i>, <i>close</i>)",
+                    "de": "<b>HP</b> 12; <b>Rüstung</b> 0; <b>Schaden</b> d6+1 (<i>Hand</i>, <i>nah</i>)"
                   }
                 },
                 {
@@ -632,7 +687,8 @@
                     {
                       "id": "4-hp",
                       "label": {
-                        "en": "+4 HP"
+                        "en": "+4 HP",
+                        "de": "+4 HP"
                       }
                     },
                     {
@@ -644,74 +700,86 @@
                     {
                       "id": "damage-is-2-damage-forceful",
                       "label": {
-                        "en": "Damage is +2 damage, <i>forceful</i>"
+                        "en": "Damage is +2 damage, <i>forceful</i>",
+                        "de": "Schaden ist +2 Schaden, <i>wuchtig</i>"
                       }
                     },
                     {
                       "id": "aggressive",
                       "label": {
-                        "en": "<i>aggressive</i>"
+                        "en": "<i>aggressive</i>",
+                        "de": "<i>aggressive</i>"
                       }
                     },
                     {
                       "id": "agile",
                       "label": {
-                        "en": "<i>agile</i>"
+                        "en": "<i>agile</i>",
+                        "de": "<i>agile</i>"
                       }
                     },
                     {
                       "id": "beautiful",
                       "label": {
-                        "en": "<i>beautiful</i>"
+                        "en": "<i>beautiful</i>",
+                        "de": "<i>beautiful</i>"
                       }
                     },
                     {
                       "id": "calm",
                       "label": {
-                        "en": "<i>calm</i>"
+                        "en": "<i>calm</i>",
+                        "de": "<i>calm</i>"
                       }
                     },
                     {
                       "id": "clever",
                       "label": {
-                        "en": "<i>clever</i>"
+                        "en": "<i>clever</i>",
+                        "de": "<i>clever</i>"
                       }
                     },
                     {
                       "id": "hardy",
                       "label": {
-                        "en": "<i>hardy</i>"
+                        "en": "<i>hardy</i>",
+                        "de": "<i>hardy</i>"
                       }
                     },
                     {
                       "id": "keen-nosed",
                       "label": {
-                        "en": "<i>keen-nosed</i>"
+                        "en": "<i>keen-nosed</i>",
+                        "de": "<i>keen-nosed</i>"
                       }
                     },
                     {
                       "id": "large",
                       "label": {
-                        "en": "<i>large</i>"
+                        "en": "<i>large</i>",
+                        "de": "<i>large</i>"
                       },
                       "startsChecked": true
                     },
                     {
                       "id": "powerful",
                       "label": {
-                        "en": "<i>powerful</i>"
+                        "en": "<i>powerful</i>",
+                        "de": "<i>powerful</i>"
                       }
                     },
                     {
                       "id": "swift",
                       "label": {
-                        "en": "<i>swift</i>"
+                        "en": "<i>swift</i>",
+                        "de": "<i>swift</i>"
                       }
                     },
                     {
                       "id": "write-in",
                       "label": {
-                        "en": "___"
+                        "en": "___",
+                        "de": "___"
                       },
                       "blank": true
                     }
@@ -727,63 +795,73 @@
           "type": "text",
           "style": "heading",
           "text": {
-            "en": "Instinct"
+            "en": "Instinct",
+            "de": "Instinkt"
           }
         },
         {
           "id": "instinct",
           "type": "choice",
           "label": {
-            "en": "Instinct"
+            "en": "Instinct",
+            "de": "Instinkt"
           },
           "pick": 1,
           "options": [
             {
               "id": "to-bully-and-threaten",
               "label": {
-                "en": "To bully and threaten"
+                "en": "To bully and threaten",
+                "de": "Einschüchtern und drohen"
               }
             },
             {
               "id": "to-make-mischief",
               "label": {
-                "en": "To make mischief"
+                "en": "To make mischief",
+                "de": "Unfug stiften"
               }
             },
             {
               "id": "to-fill-its-belly",
               "label": {
-                "en": "To fill its belly"
+                "en": "To fill its belly",
+                "de": "Sich den Bauch vollschlagen"
               }
             },
             {
               "id": "to-startle-and-panic",
               "label": {
-                "en": "To startle and panic"
+                "en": "To startle and panic",
+                "de": "Aufschrecken und in Panik geraten"
               }
             },
             {
               "id": "to-get-distracted",
               "label": {
-                "en": "To get distracted"
+                "en": "To get distracted",
+                "de": "Sich ablenken lassen Außer"
               }
             },
             {
               "id": "to-run-rampant",
               "label": {
-                "en": "To run rampant"
+                "en": "To run rampant",
+                "de": "Rand und Band geraten"
               }
             },
             {
               "id": "to-give-chase",
               "label": {
-                "en": "To give chase"
+                "en": "To give chase",
+                "de": "Hinterherjagen"
               }
             },
             {
               "id": "write-in",
               "label": {
-                "en": "___"
+                "en": "___",
+                "de": "___"
               },
               "blank": true
             }
@@ -794,14 +872,16 @@
           "type": "text",
           "style": "heading",
           "text": {
-            "en": "Cost"
+            "en": "Cost",
+            "de": "Preis"
           }
         },
         {
           "id": "loyalty",
           "type": "track",
           "label": {
-            "en": "Loyalty"
+            "en": "Loyalty",
+            "de": "Loyalität"
           },
           "style": "boxes",
           "maximum": 3
@@ -810,32 +890,37 @@
           "id": "cost",
           "type": "choice",
           "label": {
-            "en": "Cost"
+            "en": "Cost",
+            "de": "Preis"
           },
           "pick": 1,
           "options": [
             {
               "id": "play-grooming-training-affection",
               "label": {
-                "en": "Play, grooming, training, affection"
+                "en": "Play, grooming, training, affection",
+                "de": "Spiel, Fellpflege, Abrichten, Zuneigung"
               }
             },
             {
               "id": "time-off-on-its-own-free-to-roam",
               "label": {
-                "en": "Time off on its own, free to roam"
+                "en": "Time off on its own, free to roam",
+                "de": "Zeit für sich, frei umherstreifen"
               }
             },
             {
               "id": "cozy-quarters-comfort-ample-food",
               "label": {
-                "en": "Cozy quarters, comfort, ample food"
+                "en": "Cozy quarters, comfort, ample food",
+                "de": "Behagliches Quartier, Komfort, reichlich Futter"
               }
             },
             {
               "id": "write-in",
               "label": {
-                "en": "___"
+                "en": "___",
+                "de": "___"
               },
               "blank": true
             }
@@ -852,13 +937,15 @@
             {
               "id": "they-are-exceptional-see-order-followers-below",
               "label": {
-                "en": "They are <i>exceptional</i> (see Order Followers below)"
+                "en": "They are <i>exceptional</i> (see Order Followers below)",
+                "de": "Es ist <i>außergewöhnlich</i> (siehe Gefolgsleuten Befehle erteilen unten)"
               }
             },
             {
               "id": "they-get-4-hp-and-1-armor",
               "label": {
-                "en": "They get +4 HP and +1 armor"
+                "en": "They get +4 HP and +1 armor",
+                "de": "Es erhält +4 HP und +1 Rüstung"
               },
               "alsoTicks": {
                 "options": [
@@ -876,7 +963,8 @@
             {
               "id": "they-develop-a-unique-ability-or-trait",
               "label": {
-                "en": "They develop a unique ability or trait"
+                "en": "They develop a unique ability or trait",
+                "de": "Es entwickelt eine einzigartige Fähigkeit oder Eigenheit"
               }
             }
           ],
@@ -886,7 +974,8 @@
           "id": "moves",
           "type": "entry-list",
           "label": {
-            "en": "Moves"
+            "en": "Moves",
+            "de": "Spielzüge"
           },
           "entryIds": [
             "move/animal-companion/order-followers",
@@ -910,7 +999,8 @@
         "page": 143
       },
       "name": {
-        "en": "Order Followers"
+        "en": "Order Followers",
+        "de": "Gefolgsleuten Befehle erteilen"
       },
       "tags": [
         "insert-move",
@@ -921,7 +1011,8 @@
           "id": "taken",
           "type": "checkbox",
           "label": {
-            "en": "Order Followers"
+            "en": "Order Followers",
+            "de": "Gefolgsleuten Befehle erteilen"
           },
           "startsChecked": true
         },
@@ -929,7 +1020,8 @@
           "id": "trigger",
           "type": "trigger",
           "text": {
-            "en": "When you <b><i>direct them to make a move and they do so,</i></b>"
+            "en": "When you <b><i>direct them to make a move and they do so,</i></b>",
+            "de": "Wenn du <b><i>ihnen aufträgst, einen Spielzug zu machen, und sie es tun,</i></b>"
           }
         },
         {
@@ -937,7 +1029,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "When you <b><i>direct them to make a move and they do so,</i></b> roll +1 instead of +STAT if any of their tags apply (or +2 if they're also <i>exceptional</i>). If no tags apply, roll +0. If any of their tags would get in the way, roll with disadvantage."
+            "en": "When you <b><i>direct them to make a move and they do so,</i></b> roll +1 instead of +STAT if any of their tags apply (or +2 if they're also <i>exceptional</i>). If no tags apply, roll +0. If any of their tags would get in the way, roll with disadvantage.",
+            "de": "Wenn du <b><i>ihnen aufträgst, einen Spielzug zu machen, und sie es tun,</i></b> würfle +1 statt +WERT, falls eines ihrer Merkmale zutrifft (oder +2, wenn sie zudem <i>außergewöhnlich</i> sind). Trifft kein Merkmal zu, würfle +0. Stünde eines ihrer Merkmale im Weg, würfle mit Nachteil."
           }
         },
         {
@@ -945,7 +1038,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "When they <b><i>are without orders</i></b> or they <b><i>act on their own initiative</i></b>, the GM says what they do and how it goes."
+            "en": "When they <b><i>are without orders</i></b> or they <b><i>act on their own initiative</i></b>, the GM says what they do and how it goes.",
+            "de": "Wenn sie <b><i>ohne Befehle sind</i></b> oder <b><i>aus eigenem Antrieb handeln</i></b>, sagt die SL, was sie tun und wie es ausgeht."
           }
         }
       ],
@@ -962,7 +1056,8 @@
         "page": 143
       },
       "name": {
-        "en": "Strengthen Your Bond"
+        "en": "Strengthen Your Bond",
+        "de": "Die Bindung stärken"
       },
       "tags": [
         "insert-move",
@@ -973,7 +1068,8 @@
           "id": "taken",
           "type": "checkbox",
           "label": {
-            "en": "Strengthen Your Bond"
+            "en": "Strengthen Your Bond",
+            "de": "Die Bindung stärken"
           },
           "startsChecked": true
         },
@@ -981,7 +1077,8 @@
           "id": "trigger",
           "type": "trigger",
           "text": {
-            "en": "When you <b><i>pay their cost</i></b>"
+            "en": "When you <b><i>pay their cost</i></b>",
+            "de": "Wenn du <b><i>ihren Preis zahlst</i></b>"
           }
         },
         {
@@ -989,7 +1086,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "When you <b><i>pay their cost</i></b> and you haven't done so recently, they hold +1 Loyalty (max 3)."
+            "en": "When you <b><i>pay their cost</i></b> and you haven't done so recently, they hold +1 Loyalty (max 3).",
+            "de": "Wenn du <b><i>ihren Preis zahlst</i></b> und das nicht erst kürzlich getan hast, erhalten sie +1 Loyalität (max. 3)."
           }
         },
         {
@@ -997,7 +1095,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "Spend their Loyalty 1-for-1 to have them:"
+            "en": "Spend their Loyalty 1-for-1 to have them:",
+            "de": "Gib ihre Loyalität 1-zu-1 aus, damit sie:"
           }
         },
         {
@@ -1005,7 +1104,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "Overcome their fear to do as you say"
+            "en": "Overcome their fear to do as you say",
+            "de": "seine Furcht überwindet, um zu tun, was du sagst"
           }
         },
         {
@@ -1013,7 +1113,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "Resist acting on their instinct/tags/traits"
+            "en": "Resist acting on their instinct/tags/traits",
+            "de": "Widerstehen, nach ihrem Instinkt/ihren Merkmalen/Eigenheiten zu handeln"
           }
         },
         {
@@ -1021,7 +1122,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "Do something they don't want to do (as long as it's not abhorrent or suicidal)"
+            "en": "Do something they don't want to do (as long as it's not abhorrent or suicidal)",
+            "de": "etwas tut, was er nicht tun will (solange es nicht abscheulich oder selbstmörderisch ist)"
           }
         }
       ],
@@ -1038,7 +1140,8 @@
         "page": 143
       },
       "name": {
-        "en": "Loyal to the End"
+        "en": "Loyal to the End",
+        "de": "Treu bis zuletzt"
       },
       "tags": [
         "insert-move",
@@ -1049,7 +1152,8 @@
           "id": "taken",
           "type": "checkbox",
           "label": {
-            "en": "Loyal to the End"
+            "en": "Loyal to the End",
+            "de": "Treu bis zuletzt"
           },
           "startsChecked": true
         },
@@ -1057,7 +1161,8 @@
           "id": "trigger",
           "type": "trigger",
           "text": {
-            "en": "When <b><i>your companion is at 0 HP</i></b>"
+            "en": "When <b><i>your companion is at 0 HP</i></b>",
+            "de": "Wenn <b><i>dein Gefährte auf 0 HP ist</i></b>"
           }
         },
         {
@@ -1065,7 +1170,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "When <b><i>your companion is at 0 HP</i></b>, roll +0, with advantage if it holds Loyalty: <b>on a 10+</b>, it'll be fine once it regains any HP; <b>on a 7-9</b>, it gets the <i>injured</i> tag; <b>on a 6-</b>, it's injured and will die soon unless someone saves it."
+            "en": "When <b><i>your companion is at 0 HP</i></b>, roll +0, with advantage if it holds Loyalty: <b>on a 10+</b>, it'll be fine once it regains any HP; <b>on a 7-9</b>, it gets the <i>injured</i> tag; <b>on a 6-</b>, it's injured and will die soon unless someone saves it.",
+            "de": "Wenn <b><i>dein Gefährte auf 0 HP ist</i></b>, würfle +0, mit Vorteil, falls er Loyalität hält: <b>bei 10+</b> kommt er wieder auf die Beine, sobald er HP zurückerhält; <b>bei 7-9</b> erhält er das Merkmal <i>verletzt</i>; <b>bei 6-</b> ist er verletzt und wird bald sterben, wenn ihn niemand rettet."
           }
         }
       ],

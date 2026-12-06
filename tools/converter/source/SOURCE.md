@@ -21,3 +21,6 @@ One marker per line: `TAG<tab>payload`. Lines starting with `#` are comments; th
 | `HR`, `PB`, `PAGE n` | Layout only: separator, column break, page number |
 
 Inline text uses `<b>` and `<i>`. Escapes: `\`, `\t`, `\n`, `\<`. The full format is in the source project's `extracted/README.md`.
+
+## German (`de/`)
+The same files in German, from the source project's `i18n/corpus/de/` at the same version: a machine translation made by that project, with the English file's skeleton line for line (same markers, same order). Also CC BY-SA 4.0. Fetched by `npm run content:fetch`; used by `../translate.ts`.
