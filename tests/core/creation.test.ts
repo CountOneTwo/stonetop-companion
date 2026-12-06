@@ -1,7 +1,7 @@
 // Character creation step by step (CHARACTER_SHEET.md 3): steps from the playbook, what's open, pick for me.
 import { describe, expect, it } from 'vitest'
 import type { BlockValue, Entry, StartingMovesBlock } from '../../src/core/model'
-import { creationSteps, namesIn, pickForMe, stepGaps, type CreationStep } from '../../src/core/creation'
+import { creationSteps, namesIn, pickForMe, stepGaps, suggestedInserts, type CreationStep } from '../../src/core/creation'
 import { statWarnings } from '../../src/core/ruleChecks'
 import { isTaken } from '../../src/core/ruleChecks'
 
@@ -22,7 +22,7 @@ const applied = (values: Record<string, BlockValue>, s: CreationStep, playbook =
 
 describe('character creation', () => {
   it('takes its steps from the playbook’s headings, in book order', () => {
-    expect(steps.map((s) => s.title?.en)).toEqual(['Background', 'Instinct', 'Appearance', 'Place of origin and name', 'Stats', 'Special possessions', 'Moves', 'A history of violence', 'Introductions'])
+    expect(steps.map((s) => s.title?.en)).toEqual(['Background', 'Instinct', 'Appearance', 'Place of origin and name', 'Stats', 'Special possessions', 'Moves', 'A history of violence', 'Inserts', 'Introductions'])
     expect(steps[0].blocks[0].type).toBe('text') // the playbook's opening words come with the first step
     expect(steps.flatMap((s) => s.blocks).some((b) => b.type === 'track')).toBe(false)
   })
@@ -66,6 +66,19 @@ describe('character creation', () => {
   it('reads a list of names, nothing else', () => {
     expect(namesIn('Aerona, Arthfael, Cadmor, Esyllt, Pedr, Rhonwen, Terrwen, or Trystan')).toHaveLength(8)
     expect(namesIn('Pick a name from the list below.')).toEqual([])
+  })
+  it('suggests the inserts the playbook or a taken move brings, until attached', () => {
+    const ranger = entryOf('playbook/the-ranger')!
+    const inserts = creationSteps(ranger).find((s) => s.id === 'inserts')!
+    expect(suggestedInserts(ranger, {}, entryOf)).toEqual([])
+    const bonded = applied({ 'playbook/the-ranger#background': ['beast-bonded'] }, creationSteps(ranger).find((s) => s.title?.en === 'Moves')!, ranger)
+    expect(suggestedInserts(ranger, bonded, entryOf)).toEqual([{ insertId: 'insert/animal-companion', from: 'move/the-ranger/animal-companion' }])
+    expect(stepGaps(inserts, ranger, bonded, entryOf, []).map((g) => g.ids)).toEqual([['insert/animal-companion']])
+    expect(stepGaps(inserts, ranger, bonded, entryOf, ['insert/animal-companion'])).toEqual([])
+    expect(suggestedInserts(entryOf('playbook/the-blessed')!, {}, entryOf).map((s) => s.insertId)).toEqual(['insert/initiates-of-danu'])
+    const lightbearer = entryOf('playbook/the-lightbearer')!
+    const started = applied({}, creationSteps(lightbearer).find((s) => s.title?.en === 'Moves')!, lightbearer)
+    expect(suggestedInserts(lightbearer, started, entryOf).map((s) => s.insertId)).toEqual(['insert/invocations'])
   })
   it('the background’s moves count as starting moves', () => {
     const ranger = entryOf('playbook/the-ranger')!

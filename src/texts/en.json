@@ -310,5 +310,15 @@
   "rollAsk.damage.disadvantage": "Die rolled twice, the higher dropped",
   "rollAsk.damage.normal": "Die rolled once",
   "rollAsk.damage.advantage": "Die rolled twice, the lower dropped",
-  "moves.fromBackground": "From background"
+  "moves.fromBackground": "From background",
+  "creation.gap.insert": "Not attached yet: {names} (from the move {label})",
+  "creation.inserts.lead": "Some playbooks and moves come with an insert of their own. Attach it here, then fill it in below.",
+  "creation.inserts.suggested": "What your playbook and moves bring",
+  "creation.inserts.attach": "Attach",
+  "creation.inserts.attached": "✓ Attached",
+  "creation.inserts.none": "Nothing your playbook or moves bring needs an insert.",
+  "creation.inserts.other": "Other inserts (e.g. after Death's Door):",
+  "creation.gap.insertPlaybook": "Not attached yet: {names} (from your playbook)",
+  "creation.inserts.fromMove": "from the move {name}",
+  "creation.inserts.fromPlaybook": "from your playbook"
 }

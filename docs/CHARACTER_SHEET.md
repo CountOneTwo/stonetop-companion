@@ -19,6 +19,7 @@
 
 ## 3. Character creation
 - **Guided step-by-step flow** (decided 2026-12-05): pick a playbook, then walk through its creation steps one screen at a time. **Built 2026-12-06 (step 4.2)**: the steps are the playbook's headings; Back/Next, Pick for me, saved as you go, Leave the guide (`OPEN_QUESTIONS.md` 61–62).
+  - **Inserts step (added 2026-12-06, the user)**: the app's own step right before Introductions. It suggests the inserts the playbook or a taken move brings (the Ranger's Animal Companion move → Animal Companion; the Marshal's Crew move → Crew; the Lightbearer's Invoke the Sun God → Invocations; the Blessed → Initiates of Danu), each with "from the move …" and an Attach button; any other insert from a list; each attached insert is shown below in book form to fill in right there. Pick for me attaches the suggested ones. The Inventory isn't offered (every character has it). Removing an insert stays on the Inserts tab.
 - *(proposed)* The steps follow the playbook's own numbered creation steps from the book, so they come from the content files, not from code (FEATURES N4).
 - *(proposed)* Back/forward between steps; a half-finished character is saved and can be continued later.
 - *(proposed)* After creation, the normal sheet is fully editable, so nothing chosen in the flow is locked.

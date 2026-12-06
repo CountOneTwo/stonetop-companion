@@ -8,6 +8,8 @@
 //     your choice).
 // The starting moves are checked from the playbook's starting-moves data: the moves everyone starts
 // with, the background's moves, one of each "A OR B", and the number of your own choice.
+// One step is the app's own (decided 2026-12-06, the user): "Inserts", right before the
+// introductions: the inserts the playbook or a taken move brings, to attach with a tap.
 import type { Random } from './dice'
 import type { Block, BlockValue, CheckboxBlock, ChoiceBlock, Entry, FillInBlock, LocalizedText, StartingMovesBlock, StatKey } from './model'
 import { isTaken, unmetRequirements } from './ruleChecks'
@@ -29,8 +31,36 @@ const plain = (html: string) => html.replace(/<[^>]+>/g, '')
 /** "Background (Choose 1)", "Background Choose 1.", "Special possessions (Pick 2, in addition…)" → the name. */
 const bareHeading = (text: string) => plain(text).replace(/\s*\(.*$/, '').replace(/\s+(Choose|Pick|Wähle)\b.*$/i, '').trim()
 
-/** The playbook's creation steps: one per heading. Tracks (HP, XP, level) aren't part of creation. */
+/** The id of the app's own step for attaching inserts. */
+export const insertsStepId = 'inserts'
+
+/**
+ * The inserts a playbook or a move brings (Book I): the Ranger's Animal Companion move ("see the Animal
+ * Companion insert"), the Marshal's Crew move, the Lightbearer's Invoke the Sun God ("see the
+ * Invocations insert"), and the Blessed's initiates ("see the Initiates of Danu insert"). The
+ * Inventory isn't here: every character has it.
+ */
+const insertSources: { insertId: string; from: string }[] = [
+  { insertId: 'insert/animal-companion', from: 'move/the-ranger/animal-companion' },
+  { insertId: 'insert/crew', from: 'move/the-marshal/crew' },
+  { insertId: 'insert/invocations', from: 'move/the-lightbearer/invoke-the-sun-god' },
+  { insertId: 'insert/initiates-of-danu', from: 'playbook/the-blessed' },
+]
+
+/** The inserts this character's playbook or taken moves bring, and what brings each (a move or the playbook). */
+export function suggestedInserts(playbook: Entry, values: Values, entryOf: EntryOf): { insertId: string; from: string }[] {
+  return insertSources.filter(({ from }) => from === playbook.id || (from.startsWith('move/') && isTaken(entryOf(from), values, playbook)))
+}
+
+/** The playbook's creation steps: one per heading, and the inserts step before the introductions. Tracks (HP, XP, level) aren't part of creation. */
 export function creationSteps(playbook: Entry): CreationStep[] {
+  const steps = headingSteps(playbook)
+  const at = steps.findIndex((s) => s.title?.en === 'Introductions')
+  steps.splice(at < 0 ? steps.length : at, 0, { id: insertsStepId, title: { en: 'Inserts', de: 'Beiblätter' }, blocks: [] })
+  return steps
+}
+
+function headingSteps(playbook: Entry): CreationStep[] {
   const steps: CreationStep[] = []
   let lead: Block[] = []
   for (const block of playbook.blocks) {
@@ -54,9 +84,14 @@ const neededPicks = (playbook: Entry, choice: ChoiceBlock, values: Values) => pi
 const statKeys: StatKey[] = ['STR', 'DEX', 'INT', 'WIS', 'CON', 'CHA']
 const boxOf = (entry: Entry | undefined) => (entry?.blocks[0]?.type === 'checkbox' ? (entry.blocks[0] as CheckboxBlock) : undefined)
 
-/** What is still open in a step: picks short of the count, stats without a score, no name, starting moves. */
-export function stepGaps(step: CreationStep, playbook: Entry, values: Values, entryOf: EntryOf): Gap[] {
+/** What is still open in a step: picks short of the count, stats without a score, no name, starting moves, inserts not attached. */
+export function stepGaps(step: CreationStep, playbook: Entry, values: Values, entryOf: EntryOf, insertIds?: string[]): Gap[] {
   const gaps: Gap[] = []
+  if (step.id === insertsStepId && insertIds) {
+    for (const { insertId, from } of suggestedInserts(playbook, values, entryOf)) {
+      if (!insertIds.includes(insertId)) gaps.push({ key: from.startsWith('move/') ? 'creation.gap.insert' : 'creation.gap.insertPlaybook', ids: [insertId], label: entryOf(from)?.name })
+    }
+  }
   for (const block of step.blocks) {
     if (block.type === 'choice') {
       const choice = withExtraPicks(block, values, entryOf)

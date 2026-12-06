@@ -310,5 +310,15 @@
   "rollAsk.damage.disadvantage": "Würfel zweimal, der höhere fällt weg",
   "rollAsk.damage.normal": "Würfel einmal",
   "rollAsk.damage.advantage": "Würfel zweimal, der niedrigere fällt weg",
-  "moves.fromBackground": "Aus dem Hintergrund"
+  "moves.fromBackground": "Aus dem Hintergrund",
+  "creation.gap.insert": "Noch nicht angehängt: {names} (durch den Spielzug {label})",
+  "creation.inserts.lead": "Manche Spielbücher und Spielzüge bringen ein eigenes Beiblatt mit. Häng es hier an und fülle es darunter aus.",
+  "creation.inserts.suggested": "Was dein Spielbuch und deine Spielzüge mitbringen",
+  "creation.inserts.attach": "Anhängen",
+  "creation.inserts.attached": "✓ Angehängt",
+  "creation.inserts.none": "Nichts aus deinem Spielbuch oder deinen Spielzügen braucht ein Beiblatt.",
+  "creation.inserts.other": "Andere Beiblätter (z. B. nach An der Schwelle des Todes):",
+  "creation.gap.insertPlaybook": "Noch nicht angehängt: {names} (durch dein Spielbuch)",
+  "creation.inserts.fromMove": "durch den Spielzug {name}",
+  "creation.inserts.fromPlaybook": "durch dein Spielbuch"
 }

@@ -5,11 +5,13 @@
   reminder, never a block), and the buttons Back, 🎲 Pick for me (random picks for what is still open
   in this step), Next; on the last step Finish. The step reached is saved with the character, so a
   half-made character opens where it was left. "Leave the guide" shows the full sheet at once; nothing
-  picked here is locked.
+  picked here is locked. The app's own Inserts step (before the introductions) attaches the inserts the
+  playbook or a move brings; Pick for me attaches them all.
 -->
 <script lang="ts">
-  import { setCreationStep } from '../../../core/characters'
-  import { creationSteps, pickForMe, stepGaps, type Gap } from '../../../core/creation'
+  import { addInsert, setCreationStep } from '../../../core/characters'
+  import { creationSteps, insertsStepId, pickForMe, stepGaps, suggestedInserts, type Gap } from '../../../core/creation'
+  import InsertsStep from './InsertsStep.svelte'
   import { fairRandom } from '../../../core/dice'
   import { textIn } from '../../../core/model'
   import { getEntry } from '../../../content/library'
@@ -23,7 +25,7 @@
   const steps = $derived(playbook ? creationSteps(playbook) : [])
   const at = $derived(Math.min(Math.max(session.character.creationStep ?? 0, 0), Math.max(steps.length - 1, 0)))
   const step = $derived(steps[at])
-  const gaps = $derived(playbook && step ? stepGaps(step, playbook, session.values, session.entry) : [])
+  const gaps = $derived(playbook && step ? stepGaps(step, playbook, session.values, session.entry, session.character.insertIds) : [])
   const stepTitle = (n: number) => (steps[n]?.title ? textIn(steps[n].title!, bookLanguage()) : t('creation.start'))
   let nothingLeft = $state(false)
 
@@ -34,6 +36,12 @@
   }
   function pick() {
     if (!playbook || !step) return
+    if (step.id === insertsStepId) {
+      const missing = suggestedInserts(playbook, session.values, session.entry).filter((s) => !session.character.insertIds.includes(s.insertId))
+      nothingLeft = missing.length === 0
+      for (const { insertId } of missing) session.apply(addInsert(session.character, insertId))
+      return
+    }
     const changes = pickForMe(step, playbook, session.values, session.entry, fairRandom)
     nothingLeft = changes.length === 0
     for (const [reference, value] of changes) session.set(reference, value)
@@ -69,7 +77,9 @@
     </header>
 
     {#key step.id}
-      <div class="step"><BlockList blocks={step.blocks} entryId={playbook.id} /></div>
+      <div class="step">
+        {#if step.id === insertsStepId}<InsertsStep {session} {playbook} />{:else}<BlockList blocks={step.blocks} entryId={playbook.id} />{/if}
+      </div>
     {/key}
 
     {#if gaps.length}
