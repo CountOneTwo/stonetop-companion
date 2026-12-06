@@ -1,6 +1,7 @@
 <!--
   One box of a move that lets you take another playbook's move (Seasoned Warrior, Versatile; decided
-  2026-12-06): the move picked for it, or a button to choose one. The list offers, by playbook, only
+  2026-12-06), drawn indented under that move: a line saying where it comes from (with Change and
+  Remove) and the picked move's full card, or a button to choose one. The list offers, by playbook, only
   the moves the character otherwise qualifies for (core/borrowedMoves.ts), with a search box and the
   text of the move marked. Picking ticks that move, so it counts as taken and shows on the Moves tab.
 -->
@@ -13,6 +14,7 @@
   import { bookLanguage } from '../../texts/language.svelte'
   import { t } from '../../texts/texts'
   import Dialog from './Dialog.svelte'
+  import EntryCard from './EntryCard.svelte'
   import SearchBox from './SearchBox.svelte'
   import { useSheet } from './sheetContext'
   import TextView from './TextView.svelte'
@@ -52,10 +54,9 @@
 </script>
 
 <div class="slot">
-  <span class="which">{t('borrow.slot', { n: slot + 1 })}</span>
+  <span class="which">{t('borrow.slot', { n: slot + 1, via: name(sheet.entry(entryId)) })}</span>
   {#if picked}
-    <strong>{name(picked)}</strong>
-    <span class="from">({name(playbookOf(picked))})</span>
+    <span class="from">{t('borrow.from', { playbook: name(playbookOf(picked)) })}</span>
     {#if !sheet.readonly}
       <button type="button" class="quiet" onclick={begin}>{t('borrow.change')}</button>
       <button type="button" class="quiet" onclick={() => take(undefined)}>{t('borrow.remove')}</button>
@@ -64,6 +65,7 @@
     <button type="button" class="choose" onclick={begin}>{t('borrow.choose')}</button>
   {/if}
 </div>
+{#if picked}<EntryCard entry={picked} />{/if}
 
 <Dialog title={t('borrow.title')} bind:open confirmLabel={t('borrow.take')} confirmDisabled={!choice} onconfirm={() => take(choice)}>
   <SearchBox bind:value={search} label={t('moves.search')} />
@@ -90,7 +92,7 @@
     flex-wrap: wrap;
     align-items: baseline;
     gap: 0 var(--space-2);
-    margin: 0 0 var(--space-1) var(--space-4);
+    margin: 0 0 var(--space-1);
   }
   .which,
   .from {

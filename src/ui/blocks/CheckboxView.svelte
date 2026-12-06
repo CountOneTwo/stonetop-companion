@@ -1,6 +1,7 @@
 <!--
   A box to tick, e.g. a move taken. A move that can be taken several times shows one box per time.
-  A move that lets you take another playbook's move (Seasoned Warrior) offers one pick per box ticked.
+  A move that lets you take another playbook's move (Seasoned Warrior): unticking a box clears the
+  move picked for it (the picks are drawn under the move by MoveList).
 -->
 <script lang="ts">
   import type { CheckboxBlock } from '../../core/model'
@@ -10,7 +11,6 @@
   import { bookLanguage } from '../../texts/language.svelte'
   import BlankLine from './BlankLine.svelte'
   import BookText from './BookText.svelte'
-  import BorrowSlot from './BorrowSlot.svelte'
   import { useSheet } from './sheetContext'
   import Tick from './Tick.svelte'
 
@@ -38,11 +38,6 @@
     <BlankLine reference={blankTextReference(reference)} label={textIn(block.label, bookLanguage())} />
   {/if}
 </div>
-{#if block.borrows && sheet.playbookId}
-  {#each { length: ticked } as _, slot (slot)}
-    <BorrowSlot {block} {entryId} {slot} />
-  {/each}
-{/if}
 
 <style>
   .checkbox {

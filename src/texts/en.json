@@ -149,12 +149,12 @@
   "settings.about": "About",
   "settings.source": "Text taken from the open-source project",
   "settings.code": "The app's code on GitHub",
-  "moves.borrowed": "Moves from other playbooks",
-  "borrow.slot": "Move {n}:",
+  "borrow.slot": "{via}, move {n}",
   "borrow.choose": "Choose a move …",
   "borrow.change": "Change",
   "borrow.remove": "Remove",
   "borrow.title": "Take a move from another playbook",
   "borrow.take": "Take this move",
-  "borrow.none": "No move you qualify for (or none that matches the search)."
+  "borrow.none": "No move you qualify for (or none that matches the search).",
+  "borrow.from": "from {playbook}"
 }

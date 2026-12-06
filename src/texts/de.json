@@ -149,12 +149,12 @@
   "settings.about": "Über die App",
   "settings.source": "Text aus dem Open-Source-Projekt",
   "settings.code": "Der Code der App auf GitHub",
-  "moves.borrowed": "Spielzüge aus anderen Spielbüchern",
-  "borrow.slot": "Spielzug {n}:",
+  "borrow.slot": "{via}, Spielzug {n}",
   "borrow.choose": "Spielzug wählen …",
   "borrow.change": "Ändern",
   "borrow.remove": "Entfernen",
   "borrow.title": "Spielzug aus einem anderen Spielbuch nehmen",
   "borrow.take": "Diesen Spielzug nehmen",
-  "borrow.none": "Kein Spielzug, für den du die Voraussetzungen erfüllst (oder keiner passt zur Suche)."
+  "borrow.none": "Kein Spielzug, für den du die Voraussetzungen erfüllst (oder keiner passt zur Suche).",
+  "borrow.from": "aus {playbook}"
 }

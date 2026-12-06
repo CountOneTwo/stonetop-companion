@@ -5,14 +5,13 @@
   character too; new moves can still be taken there by switching it off, or on the Playbook tab).
   A search box on top filters every category shown (decided 2026-12-06). The own moves, taken and
   untaken each, are laid out like the Playbook tab (MoveList: level groups, A–Z, needs-another
-  indented). Moves taken from other playbooks (Seasoned Warrior, Versatile) have a category of their
-  own after the playbook's. Rolling from a move comes in step 3.3.
+  indented; a move taken from another playbook under the move it was taken with). Rolling from a move
+  comes in step 3.3.
 -->
 <script lang="ts">
   import type { Character, CheckboxBlock, Entry } from '../../../core/model'
   import { textIn } from '../../../core/model'
   import { timesTicked, valueReference } from '../../../core/sheet'
-  import { borrowedMoves } from '../../../core/borrowedMoves'
   import { matchesSearch } from '../../../core/moveOrder'
   import { getEntry } from '../../../content/library'
   import { bookLanguage } from '../../../texts/language.svelte'
@@ -26,13 +25,7 @@
 
   let { character }: { character: Character } = $props()
   const sheet = useSheet()
-  const categories = $derived.by(() => {
-    const all = moveCategories(character)
-    const borrowed = borrowedMoves(getEntry(character.playbookId), sheet.values, getEntry).map((b) => b.move.id)
-    if (!borrowed.length) return all
-    const at = all.findIndex((c) => c.id === character.playbookId) + 1
-    return [...all.slice(0, at), { id: 'borrowed', title: { textKey: 'moves.borrowed' }, entryIds: borrowed, own: true }, ...all.slice(at)]
-  })
+  const categories = $derived(moveCategories(character))
   const prefKey = $derived(`moves-hidden/${character.id}`)
   let hidden: string[] = $state([])
   $effect(() => {
