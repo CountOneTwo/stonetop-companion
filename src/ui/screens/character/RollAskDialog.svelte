@@ -3,6 +3,9 @@
   rolled, and three buttons that each roll at once: Disadvantage, Normal, Advantage. Normal has the
   focus, so Enter rolls normally. A marked debility is said here: it already counts as disadvantage,
   and advantage cancels it (Book I, Advantage/Disadvantage). Escape, Cancel or a tap outside rolls nothing.
+  It opens centred on the spot tapped (decided 2026-12-06, the user: less travel for the eye and
+  the finger), moved inwards as far as needed to stay whole on the screen; opened by keyboard, on
+  the button pressed.
 -->
 <script lang="ts">
   import type { Edge } from '../../../core/dice'
@@ -15,16 +18,40 @@
 
   let dialog: HTMLDialogElement | undefined = $state()
   let normal: HTMLButtonElement | undefined = $state()
+  /** Where the screen was last tapped or clicked, and when. */
+  let lastTap = { x: 0, y: 0, at: 0 }
+  const margin = 8
   const signed = (value: number) => (value >= 0 ? `+${value}` : `${value}`)
 
   $effect(() => {
     if (!dialog) return
     if (dice.asking && !dialog.open) {
+      const anchor = anchorPoint()
       dialog.showModal()
+      place(dialog, anchor)
       normal?.focus()
     }
     if (!dice.asking && dialog.open) dialog.close()
   })
+
+  /** The spot to open on: the tap that just happened, else the focused button, else the middle. */
+  function anchorPoint(): { x: number; y: number } {
+    if (Date.now() - lastTap.at < 1500) return lastTap
+    const focused = document.activeElement
+    if (focused instanceof HTMLElement && focused !== document.body) {
+      const r = focused.getBoundingClientRect()
+      return { x: r.left + r.width / 2, y: r.top + r.height / 2 }
+    }
+    return { x: window.innerWidth / 2, y: window.innerHeight / 2 }
+  }
+  /** Centres the window on the spot, kept whole on the screen. */
+  function place(element: HTMLDialogElement, { x, y }: { x: number; y: number }) {
+    const { width, height } = element.getBoundingClientRect()
+    const left = Math.min(Math.max(x - width / 2, margin), Math.max(margin, window.innerWidth - width - margin))
+    const top = Math.min(Math.max(y - height / 2, margin), Math.max(margin, window.innerHeight - height - margin))
+    element.style.left = `${left}px`
+    element.style.top = `${top}px`
+  }
 
   const request = $derived(dice.asking)
   const title = $derived.by(() => {
@@ -41,6 +68,8 @@
     { edge: 1, key: 'advantage' },
   ]
 </script>
+
+<svelte:window onpointerdown={(event) => (lastTap = { x: event.clientX, y: event.clientY, at: Date.now() })} />
 
 <dialog
   bind:this={dialog}
@@ -74,6 +103,11 @@
 
 <style>
   .ask {
+    position: fixed;
+    inset: auto;
+    margin: 0;
+    max-height: calc(100vh - 16px);
+    overflow-y: auto;
     border: none;
     border-radius: var(--radius);
     padding: var(--space-4);
