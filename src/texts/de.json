@@ -83,5 +83,13 @@
   "backup.all": "Alles sichern",
   "backup.reminder": "Deine Charaktere gibt es nur in diesem Browser. Seit einer Weile wurde nichts exportiert: Jetzt eine Sicherungsdatei speichern?",
   "backup.now": "Sicherung speichern",
-  "backup.later": "Später"
+  "backup.later": "Später",
+  "common.done": "Fertig",
+  "settings.title": "Einstellungen",
+  "settings.language": "Sprache",
+  "settings.germanNote": "Der deutsche Spieltext ist eine Maschinenübersetzung (aus dem Quellprojekt). Wo es noch keine gibt, steht der englische Text. „EN“ oben in der Leiste zeigt den ganzen Spieltext im englischen Original.",
+  "settings.showOriginal": "Spieltext im englischen Original zeigen",
+  "settings.about": "Über die App",
+  "settings.source": "Text aus dem Open-Source-Projekt",
+  "settings.code": "Der Code der App auf GitHub"
 }

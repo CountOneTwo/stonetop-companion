@@ -29,7 +29,7 @@
 - The source project has **English plus 20 languages** (cs, da, de, es, fi, fr, hu, it, ja, ko, nb, nl, pl, pt-BR, ru, sv, tr, uk, zh-Hans, zh-Hant) in `i18n/corpus/<code>/`. English is the human-written original; the others are machine translations.
 - Each translation keeps the **same skeleton** as the English page (same slugs, same structure), so the converter can attach every translated text to the same ID as the English one. A character's ticks therefore stay the same when switching language.
 - Because this works the same for every language, adding another one later is mostly a matter of running the converter for it, plus translating the interface texts.
-- *(proposed)* Because the German text is machine-made, a tap on any text can show the English original.
+- Because the German text is machine-made, the English original can be shown: built in step 2.4 as an **EN** button in the top bar that switches all game text to English and back (a tap on a single text would clash with ticking boxes; `OPEN_QUESTIONS.md` 16).
 - **Built in step 1.2e (2026-12-06):** the German files are fetched with the English ones (`tools/converter/source/de/`, same paths); all 145 match their English file line for line. `tools/converter/translate.ts` pairs the lines and gives every converted text the German of the lines it was made from (whole lines, lines joined, pieces cut at bold parts or sentences, triggers, result bands, names). 82% of the texts get German; the rest stays English and the app falls back to it. A German preview page (`content-preview-de.html`) marks those. Open points in `OPEN_QUESTIONS.md`.
 
 ## 5. GM content and monsters (decided 2026-12-06, step 1.2d)

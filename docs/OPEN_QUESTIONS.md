@@ -23,3 +23,4 @@
 13. **Tab icons**: the phone tabs use simple symbols (📖 ♥ ⚔ 🎒 🗂 ✎) until the visual design pass. *Default as listed.*
 14. **Backup reminder timing**: after 14 days without an export (if anything changed), "Later" waits 3 days. *Default as listed.*
 15. **What a backup holds**: "Back up all" saves all characters (with their notes) in one file, but not the campaigns themselves (their names and roles); on import you pick the campaign. A full campaign file is step 6.6. *Default as listed.*
+16. **"Show English original"**: `CONTENT.md` 4 proposed "a tap on any text shows the English original". Tapping text clashes with ticking boxes and options, so it's one **EN** button in the top bar that switches all game text to English at once (and back). *Default as listed.* Per-text instead (e.g. a long press)?

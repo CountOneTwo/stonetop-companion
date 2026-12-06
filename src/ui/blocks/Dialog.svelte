@@ -11,9 +11,10 @@
     open = $bindable(false),
     confirmLabel,
     confirmDisabled = false,
+    hideCancel = false,
     onconfirm,
     children,
-  }: { title: string; open?: boolean; confirmLabel: string; confirmDisabled?: boolean; onconfirm: () => void; children: Snippet } = $props()
+  }: { title: string; open?: boolean; confirmLabel: string; confirmDisabled?: boolean; hideCancel?: boolean; onconfirm: () => void; children: Snippet } = $props()
 
   let dialog: HTMLDialogElement | undefined = $state()
 
@@ -42,7 +43,7 @@
     <h2>{title}</h2>
     <div class="body">{@render children()}</div>
     <div class="actions">
-      <button type="button" class="quiet" onclick={() => (open = false)}>{t('common.cancel')}</button>
+      {#if !hideCancel}<button type="button" class="quiet" onclick={() => (open = false)}>{t('common.cancel')}</button>{/if}
       <button type="submit" class="primary" disabled={confirmDisabled}>{confirmLabel}</button>
     </div>
   </form>

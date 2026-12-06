@@ -3,9 +3,9 @@
 > **Status:** Agreed v0.2 (2026-12-05). Updated with the interface decisions (`INTERFACE.md`). The order in which v1 gets built. Each step ends with something you can **see and check** before the next step starts (guideline G9), and with one git commit, pushed to GitHub.
 > **⛔ Gate** = a checkpoint where we decide whether to continue as planned.
 
-> **Where we stopped (2026-12-06):** step 1.2d done (86 automated tests pass, 0 spots to check). The GM's agenda, 13 basic GM moves and 13 principles, each with only the start of its explanation (Book I); 181 monsters from 39 Book II chapters, each its own entry, tagged with region and type, damage read as rule data, several instincts kept with their moves, player moves printed with a monster read as moves. Checked against the book PDFs: the source's icon names were mapped to the book's 13 monster types, plus a missing name, a missing icon and two monsters printed without instinct or moves (`ACCURACY.md`). The other GM move lists (exploration, threat, homefront, danger) come later (`CONTENT.md` 5). Before that: 1.2c (gear, arcana, Inventory insert), 1.2b (special, expedition, homefront and follower moves; inserts; follower sheets). Next: step 1.2e (German for everything).
+> **Where we stopped (2026-12-06):** phases 1 and 2 done (109 automated tests pass, 0 spots to check). The app has campaigns and characters on the start screen; a character is fully clickable in book form and in six tabs (phone tabs, PC columns), saved on every change; characters move between devices by file, with a backup reminder; English and German with "EN" for the English original. Built on my own from 1.2e onwards, with every open question and the default chosen in `OPEN_QUESTIONS.md` (16 so far). Next: phase 3 (dice and moves), step 3.1.
 > **Gate 1 passed (2026-12-05):** convert automatically, with self-checks and a "Report a problem" function (`ACCURACY.md`).
-> **Next:** step 1.2e (German for everything, same ids as English).
+> **Next:** step 3.1 (dice: stat rolls, result bands, advantage/disadvantage, roll history, damage die).
 
 ---
 
@@ -65,6 +65,8 @@
 
 > **2.3 status (2026-12-06):** built. ⇩ on a character card saves it as a file (`<name>.stonetop.json`, plain JSON with its own session notes, never GM notes); "Back up all" saves every character in one file. "Import file" reads either kind into a campaign (with several campaigns you choose; with none, one is made). A character already on the device is replaced only if you say so, otherwise it comes in as a copy with new ids. Other or damaged files are refused with a reason; files from a newer app version too. A backup reminder appears on the start screen when something changed and nothing was exported for 14 days ("Later" hides it for 3 days). File rules in `src/core/characterFile.ts`, with tests. Checked in the browser: exported Brannoc, deleted him, imported the file: back with everything. Questions: `OPEN_QUESTIONS.md` 14–15.
 | 2.4 | Language switch (English / German) and "show English original" | Switch language: text changes, ticks stay |
+
+> **2.4 status (2026-12-06):** built. ⚙ in the top bar of every screen opens the settings: language (English / Deutsch, one setting for the whole app, remembered on the device; the first time it follows the browser), a note that the German game text is machine-made, and about & attribution. In German, an **EN** button in the top bar shows all game text in its English original while the interface stays German (tap again to go back). Interface texts switch at once (`src/texts/language.svelte.ts`). Checked in the browser: on a character with ticks, switched to English and back: the text changed, the ticks stayed; EN showed the English book text. Questions: `OPEN_QUESTIONS.md` 16.
 
 ## Phase 3: Dice and moves
 | # | Step | You can check |

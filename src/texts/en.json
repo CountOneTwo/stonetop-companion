@@ -83,5 +83,13 @@
   "backup.all": "Back up all",
   "backup.reminder": "Your characters live only in this browser. Nothing has been exported for a while: save a backup file now?",
   "backup.now": "Save backup",
-  "backup.later": "Later"
+  "backup.later": "Later",
+  "common.done": "Done",
+  "settings.title": "Settings",
+  "settings.language": "Language",
+  "settings.germanNote": "The German game text is a machine translation (by the source project). Where there is none yet, the English text is shown. \"EN\" in the top bar shows all game text in its English original.",
+  "settings.showOriginal": "Show the game text in its English original",
+  "settings.about": "About",
+  "settings.source": "Text taken from the open-source project",
+  "settings.code": "The app's code on GitHub"
 }
