@@ -1,6 +1,8 @@
 <!--
   The roll result (INTERFACE.md A3, DICE.md; step 3.1): on a phone a panel at the bottom of the screen,
-  on a PC or tablet a card in the middle of the screen (decided 2026-12-06; a tap beside it closes it), with the dice
+  on a PC or tablet a card in the middle of the screen (decided 2026-12-06; a tap beside it closes it), with the dice.
+  A tap anywhere on the card closes it too, except on its buttons (history, ⚑, Mark XP, the damage
+  card's); no × (decided 2026-12-06, the user). Escape closes it as well. With
   (the dropped one greyed out), the modifier, the total and the band; why there was an edge (debility,
   the switch, both cancelling). On a miss, "Mark XP" (tap again to undo). It stays until closed or the
   next roll. Rolled from a move (step 3.3): the move's name and what the book says for the band
@@ -80,7 +82,8 @@
 
 {#if dice.result || dice.showHistory}
   {#if wide || placed}<button type="button" class="shade" tabindex="-1" aria-label={t('dice.close')} onclick={() => dice.close()}></button>{/if}
-  <aside bind:this={panel} class="panel" class:wide class:placed aria-live="polite" aria-label={t('dice.panel')}>
+  <!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_noninteractive_element_interactions (Escape closes it from the keyboard) -->
+  <aside onclick={(event) => !(event.target as HTMLElement).closest('button, a, input, select, label') && dice.close()} bind:this={panel} class="panel" class:wide class:placed aria-live="polite" aria-label={t('dice.panel')}>
     <div class="top">
       {#if dice.showHistory}
         <strong>{t('dice.history')}</strong>
@@ -90,7 +93,6 @@
         <button type="button" class="quiet" onclick={() => (dice.showHistory = true)}>{t('dice.history')}</button>
         <button type="button" class="close" title={t('report.button')} aria-label={t('report.button')} onclick={() => dice.result && reports.open(moveOf(dice.result), dice.result.kind === 'stat' ? `roll result: ${dice.result.band}${dice.result.stat ? ` (${dice.result.stat})` : ''}` : `damage roll ${dice.result.die}`)}>⚑</button>
       {/if}
-      <button type="button" class="close" aria-label={t('dice.close')} title={t('dice.close')} onclick={() => dice.close()}>×</button>
     </div>
 
     {#if dice.showHistory}
@@ -153,6 +155,7 @@
 
 <style>
   .panel {
+    cursor: pointer;
     position: fixed;
     left: 0;
     right: 0;
