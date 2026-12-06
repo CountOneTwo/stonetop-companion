@@ -14,6 +14,8 @@ export type DamageBonus = {
   key: string
   /** Where it comes from: "Payback", "Clash: strike hard", "Sword". */
   name: LocalizedText
+  /** A shorter name where room is tight (a phone): "Strike hard". */
+  short?: LocalizedText
   /** A bonus die (4 for +1d4), or a flat bonus. */
   sides?: number
   flat?: number
@@ -61,7 +63,7 @@ export function damageBonuses(
   const clash = entryOf('move/clash')
   if (clash) {
     const strike = JSON.stringify(clash.blocks).match(/"en":"(Strike hard and fast[^"]*)"(?:,"de":"([^"]*)")?/)
-    out.push({ key: 'clash', name: { en: `${clash.name.en}: strike hard`, de: `${clash.name.de ?? clash.name.en}: hart zuschlagen` }, sides: 6, when: strike ? { en: plain(strike[1]), ...(strike[2] ? { de: plain(strike[2]) } : {}) } : undefined })
+    out.push({ key: 'clash', name: { en: `${clash.name.en}: strike hard`, de: `${clash.name.de ?? clash.name.en}: hart zuschlagen` }, short: { en: 'Strike hard', de: 'Hart zuschlagen' }, sides: 6, when: strike ? { en: plain(strike[1]), ...(strike[2] ? { de: plain(strike[2]) } : {}) } : undefined })
   }
   // Taken moves: their box ticked (or printed ticked on the character's own sheet).
   const own = [playbook, ...inserts].filter((e): e is Entry => !!e)

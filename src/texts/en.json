@@ -322,5 +322,6 @@
   "statRaise.none": "No stat can be raised: each is at {max} already or has no score yet.",
   "sheet.less": "{name} −1",
   "sheet.more": "{name} +1",
-  "damage.followUp": "Roll your damage"
+  "damage.followUp": "Roll your damage",
+  "damage.otherShort": "Other"
 }
