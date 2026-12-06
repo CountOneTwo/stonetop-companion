@@ -3,7 +3,7 @@
 > **Status:** Agreed v0.2 (2026-12-05). Updated with the interface decisions (`INTERFACE.md`). The order in which v1 gets built. Each step ends with something you can **see and check** before the next step starts (guideline G9), and with one git commit, pushed to GitHub.
 > **⛔ Gate** = a checkpoint where we decide whether to continue as planned.
 
-> **Where we stopped (2026-12-06):** phases 1 and 2 done (109 automated tests pass, 0 spots to check). The app has campaigns and characters on the start screen; a character is fully clickable in book form and in six tabs (phone tabs, PC columns), saved on every change; characters move between devices by file, with a backup reminder; English and German with "EN" for the English original. Built on my own from 1.2e onwards, with every open question and the default chosen in `OPEN_QUESTIONS.md` (16 so far). Next: phase 3 (dice and moves), step 3.1.
+> **Where we stopped (2026-12-06, later):** phases 1 and 2 done, plus the user's answers to the open questions (114 automated tests pass, 0 spots to check). Since the answers: the introduction questions are fields to write in, each Appearance line has a write-in, no pronouns on the playbooks, stats start empty (pick from the scores still free), "Only taken moves" on the Moves tab, the exploration/homefront/threat GM move lists, and German for every text (own translation where the source had none). Answers and new questions in `OPEN_QUESTIONS.md`. Next: phase 3 (dice and moves), step 3.1.
 > **Gate 1 passed (2026-12-05):** convert automatically, with self-checks and a "Report a problem" function (`ACCURACY.md`).
 > **Next:** step 3.1 (dice: stat rolls, result bands, advantage/disadvantage, roll history, damage die).
 

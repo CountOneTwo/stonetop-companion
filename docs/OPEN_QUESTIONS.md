@@ -1,26 +1,30 @@
 # Open questions
 
-> Questions that came up while building on my own (2026-12-06, steps 1.2e onwards). Each has the default I went with, so the work could go on; answer them when convenient, one topic at a time.
+> Questions that came up while building on my own (2026-12-06, steps 1.2e onwards). Each has the default I went with, so the work could go on; answer them when convenient, one topic at a time. Answered ones stay listed with the answer and what was done.
 
-## Content (step 1.2d, monsters and GM)
-1. **Worked-example monsters**: Book II's GM-advice sidebars have 11 example monsters printed in capitals (The Nightingale, Livrothos, Yaarowslow, …). *Default: left out.* Should they be in the bestiary too?
-2. **Monster types beyond the spot checks**: the source's icon names were mapped to the book's 13 types and checked for about a dozen monsters. *Default: the mapping is trusted for the rest (~170).* Check more by eye?
-3. **The other GM move lists** (exploration, threat, homefront, danger moves): decided "later". When?
+## Answered (2026-12-06)
+1. **Worked-example monsters** (the 11 in Book II's GM-advice sidebars): **no**, left out.
+2. **Monster types beyond the spot checks**: asked back whether many will be wrong. Answer: unlikely. The type comes from the icon, not from each monster: there are 12 icon files, and each icon was checked against the printed book, so every monster with that icon gets the same, checked type. The weak spot is the one icon file the source uses for two printed icons (corrupted/Fomoraij and emanation), told apart by the "emanation" tag: 3 corrupted and 4 emanations. *Still open:* check those 7 by eye?
+3. **The other GM move lists**: **done now**. Exploration (7) and homefront (10) moves like the basic GM moves; threat moves as one entry per threat type (8), typed from the book since the source lacks that chapter. Danger moves come with the Book II dangers (`CONTENT.md` 5).
+4. **German coverage**: **own translation for the rest**, done: 1457 texts in `tools/converter/germanByHand.json`, German now 100%. The interface itself was already fully in both languages (97 texts each); the page reference ("Buch I, S. 142") was still English and is fixed.
+5. **Capitals in German names**: fine for now (title case).
+6. **"they" in German**: no. **Pronouns removed** from the playbooks (the book has none there). Followers keep theirs (printed in the book).
+7. **Start values**: **stats start empty**. An empty stat offers the scores still free to give (from "Assign these scores"); a given one has − / + and × to clear. HP full and level 1 stay.
+8. **Look**: no, keep until the design pass.
+9. **A campaign you run looks the same until phase 6**: yes.
+10. **New character without the guided flow until 4.2**: yes.
+11. **Inventory on every character**: yes.
+12. **Moves tab start**: good like that, plus **an option to show only taken moves**: done, "Only taken moves" on the Moves tab, remembered per character.
+13. **Tab icons**: yes, until the design pass.
+14. **Backup reminder timing**: fine for now.
+15. **What a backup holds**: enough for now; the full campaign file must come later (step 6.6).
+16. **One EN button**: fine like this.
+17. **Write-in fields** ("I'm not seeing any custom text entry fields"): partly forgotten. The free fields were there (name, Storm-marked line, Instinct write-in), but the **introduction questions** ("Who is your closest kin?") were plain text, though the book prints them with a box and room to write; and Appearance ("or make something up") had no write-in. Both fixed: each question is a field (on the Playbook and Story tabs), each Appearance line has a write-in option.
 
-## German (step 1.2e)
-4. **Coverage**: 82% of the texts get German from the source's translation; the rest (mostly pieces cut out of a line in ways the German doesn't follow, e.g. some hold texts and tall-tale lines) stay English, marked with a red underline on the German preview. *Default: English is shown where German is missing.* Good enough, or should the rest be filled in (by hand, or by machine)?
-5. **Capitals in German names**: names printed in capitals ("GEFAHR TROTZEN") are turned into title case, so every word but small ones gets a capital ("Gefahr Trotzen", "Bluterkalteten Schwerts"); proper German would be "Gefahr trotzen". *Default: title case.* Fix with a list of hand corrections, or leave?
-6. **Words the app adds** (Pronouns → "Pronomen", they → "they"; HP stays "HP" as in the source's German): *Default as listed in `tools/converter/translate.ts` (`ownWords`).* Should "they" have a German form (e.g. "dey", or leave it to the write-in line)?
-
-## Character sheet (steps 2.1 onwards)
-7. **Start values**: a new character starts with HP at its playbook's maximum, level 1, XP 0, all stats at +0. *Default as listed.* Should stats start empty until assigned (that's the guided creation, step 4.2)?
-8. **Look**: the sheet uses the first draft colors and system font; no book-like font yet. *Default: keep until a visual design pass (7.1).* Want a more "paper" look earlier?
-
-9. **A campaign you run**: the role is stored and shown, but a campaign you run looks the same as one you play in until the GM side (phase 6). *Default: as is.*
-10. **New character without the guided flow**: until step 4.2, "New character" asks only for a name and playbook and opens the empty sheet. *Default: as is.*
-11. **Inventory on every character**: the Inventory insert isn't attached by hand; every character has it, shown on the Gear tab (and it isn't offered under "+ Add insert"). *Default as listed.*
-12. **Moves tab start**: a new character shows its playbook's and inserts' moves plus the basic moves; special, expedition, homefront and follower moves start hidden (one tap shows them). *Default as listed.* Show all at first?
-13. **Tab icons**: the phone tabs use simple symbols (📖 ♥ ⚔ 🎒 🗂 ✎) until the visual design pass. *Default as listed.*
-14. **Backup reminder timing**: after 14 days without an export (if anything changed), "Later" waits 3 days. *Default as listed.*
-15. **What a backup holds**: "Back up all" saves all characters (with their notes) in one file, but not the campaigns themselves (their names and roles); on import you pick the campaign. A full campaign file is step 6.6. *Default as listed.*
-16. **"Show English original"**: `CONTENT.md` 4 proposed "a tap on any text shows the English original". Tapping text clashes with ticking boxes and options, so it's one **EN** button in the top bar that switches all game text to English at once (and back). *Default as listed.* Per-text instead (e.g. a long press)?
+## New (2026-12-06, while answering the above)
+18. **Debility names in German**: the source's German keeps *weakened*, *dazed*, *miserable* in English everywhere, also inside sentences. *Default: kept as the source has them (my translations follow that).* Translate them (geschwächt, benommen, elend) everywhere?
+19. **Source German pairs that were shifted**: in the Would-be Hero's "destined" lists the source's German was off by one ("water" → "die Fae", "war" → "Krieg Wasser"). *Default: corrected by hand (`translate.ts`, `corrected`).* There may be more such slips in the machine translation that I haven't spotted; the German preview page shows all of it if you want to skim.
+20. **Introduction questions: one field each.** The book has a box per question; a filled-in answer counts as the box ticked, so there is no separate box. *Default as described.*
+21. **Clearing stats**: × next to a given stat empties it again. *Default as described.* Also a "clear all" button?
+22. **"Only taken moves"** applies to the Moves tab only; the Playbook tab still shows every move, as the book does (that's where you take new ones). *Default as described.*
+23. **The Rabble's text**: the book says "rather than by of any sort of common purpose" (a typo); I wrote "rather than by any sort of". *Default: typo fixed, noted in `threatMoves.ts`.*
