@@ -5,17 +5,32 @@
   drawn once: the box with the name as its heading. A choice's own question or lead-in ("What do the
   folk of Stonetop leave as offerings?", "rites of...") is drawn above it where it adds something
   (choiceLabelsDrawn). `owner`: the name of the option these blocks belong to, if any.
+  Boxes that are one "pick 2–3" (the Initiates of Danu) get the count above the first, as a choice
+  does, and once enough are marked, the followers not marked fold away (decided 2026-12-06).
 -->
 <script lang="ts">
   import type { Block } from '../../core/model'
-  import { choiceLabelsDrawn, isDrawnInBookForm } from '../../core/sheet'
+  import { choiceLabelsDrawn, isDrawnInBookForm, isFolded, pickGroups } from '../../core/sheet'
   import { t } from '../../texts/texts'
   import BlockView from './BlockView.svelte'
   import BookText from './BookText.svelte'
   import CheckboxView from './CheckboxView.svelte'
+  import PickGroupBar from './PickGroupBar.svelte'
+  import { useSheet } from './sheetContext'
 
   let { blocks, entryId, prefix = '', owner = '' }: { blocks: Block[]; entryId: string; prefix?: string; owner?: string } = $props()
-  const drawn = $derived(blocks.filter(isDrawnInBookForm))
+  const sheet = useSheet()
+  const groups = $derived(pickGroups(blocks, entryId, sheet.values, sheet.readonly))
+  const drawn = $derived(blocks.filter((b) => isDrawnInBookForm(b) && !isFolded(b, groups)))
+  /** The first box of each group (or the heading drawn with it), where the count goes. */
+  const barAt = $derived.by(() => {
+    const at = new Map<string, string>()
+    drawn.forEach((block, index) => {
+      if (block.type !== 'checkbox' || !block.pickGroup || [...at.values()].includes(block.pickGroup.id)) return
+      at.set(isNamedBox(index) ? drawn[index - 1].id : block.id, block.pickGroup.id)
+    })
+    return at
+  })
   const labelled = $derived(choiceLabelsDrawn(drawn, owner))
   const isNameOfNext = (block: Block, index: number): boolean => {
     const next = drawn[index + 1]
@@ -25,6 +40,7 @@
 </script>
 
 {#each drawn as block, index (block.id)}
+  {#if barAt.has(block.id)}<PickGroupBar group={groups.get(barAt.get(block.id)!)!} />{/if}
   {#if isNameOfNext(block, index)}
     <!-- drawn with the box after it -->
   {:else if block.type === 'checkbox' && isNamedBox(index) && !block.hidden}

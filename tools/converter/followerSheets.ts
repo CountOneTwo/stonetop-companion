@@ -7,7 +7,7 @@
 //   - the moves printed at the bottom (Order Followers, …) → the insert's own moves.
 // Lines that hold several options are split: tag-only lines by word, others by a hand correction
 // (corrections.ts → splitOptionLines), flagged until checked against the book.
-import type { Block, CheckboxBlock, ChoiceBlock, ChoiceOption, Entry, RepeatBlock, StatsBlock } from '../../src/core/model'
+import type { Block, CheckboxBlock, ChoiceBlock, ChoiceOption, Entry, RepeatBlock, StatsBlock, TextBlock } from '../../src/core/model'
 import type { PlaybookCorrections } from './corrections'
 import { FlagList, type Flag } from './flags'
 import { cleanInline, english, plainText, slug, titleCase } from './inline'
@@ -382,11 +382,16 @@ function convertInitiates(markers: Marker[], blocks: Block[], uniqueId: UniqueId
     else if (followers.length) followers.at(-1)!.lines.push(m)
     else if (m.tag === 'P') blocks.push({ id: uniqueId('text'), type: 'text', style: 'paragraph', text: english(html(m)) })
   }
+  // "you chose 2 or 3 of the following": the boxes are one "pick 2–3" (decided 2026-12-06).
+  const intro = blocks.find((b): b is TextBlock => b.type === 'text' && /\b\d or \d\b/.test(plainText(b.text.en)))
+  const howMany = intro ? /\b(\d) or (\d)\b/.exec(plainText(intro.text.en)) : null
+  if (!howMany) flags.add('Initiates of Danu: no "N or M" found for how many to pick.', undefined, insertId)
+  const pickGroup = howMany ? { id: 'fellow-initiates', pick: Number(howMany[2]), minimumPick: Number(howMany[1]) } : undefined
   for (const follower of followers) {
     const id = slug(follower.name.split(/[,\s]/)[0])
     blocks.push({ id: uniqueId(`heading/${id}`), type: 'text', style: 'heading', text: english(follower.name) })
     // The box next to each name: "Mark those you picked and treat them as followers" (2 or 3 of them).
-    blocks.push({ id: uniqueId(`${id}/picked`), type: 'checkbox', label: english(follower.name) })
+    blocks.push({ id: uniqueId(`${id}/picked`), type: 'checkbox', label: english(follower.name), ...(pickGroup ? { pickGroup } : {}) })
     const stats: StatsBlock = { id: uniqueId(`${id}/stats`), type: 'stats' }
     let maxHp: number | undefined
     const moves: string[] = []

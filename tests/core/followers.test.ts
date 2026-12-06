@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest'
 import type { ChoiceBlock, Entry } from '../../src/core/model'
 import { followerCards, isFollowerSheet } from '../../src/core/followers'
 import { carriedThings, followersCarry, totalLoad } from '../../src/core/load'
-import { withExtraPicks } from '../../src/core/sheet'
+import { isFolded, pickGroups, withExtraPicks } from '../../src/core/sheet'
 
 const files = import.meta.glob<{ entries: Entry[] }>('../../src/content/book1/*.json', { eager: true, import: 'default' })
 const all = Object.values(files).flatMap((f) => f.entries)
@@ -75,5 +75,24 @@ describe('Magnificent Specimen', () => {
     expect(withExtraPicks(traits, {}, entryOf).pick).toBe(traits.pick)
     expect(withExtraPicks(traits, { [`move/the-ranger/magnificent-specimen#${box.id}`]: 1 }, entryOf).pick).toBe(traits.pick + 2)
     expect(withExtraPicks(traits, { [`move/the-ranger/magnificent-specimen#${box.id}`]: 2 }, entryOf).pick).toBe(traits.pick + 4)
+  })
+})
+
+describe('picking 2 or 3 Initiates', () => {
+  const initiates = get('insert/initiates-of-danu')
+  const id = initiates.id
+  const shown = (values: Record<string, true | number>) => {
+    const groups = pickGroups(initiates.blocks, id, values)
+    return ['enfys', 'afon', 'gwendyl', 'olwin', 'seren'].filter((name) => !initiates.blocks.some((b) => b.id.startsWith(name + '/') && isFolded(b, groups)))
+  }
+  it('folds the others away once 3 are marked, or 2 when the player settles on 2', () => {
+    expect(shown({ [`${id}#afon/picked`]: true, [`${id}#seren/picked`]: true })).toHaveLength(5)
+    expect(shown({ [`${id}#afon/picked`]: true, [`${id}#seren/picked`]: true, [`${id}#enfys/picked`]: true })).toEqual(['enfys', 'afon', 'seren'])
+    expect(shown({ [`${id}#afon/picked`]: true, [`${id}#seren/picked`]: true, [`${id}#fellow-initiates:count`]: 2 })).toEqual(['afon', 'seren'])
+  })
+  it('folds the heading away too', () => {
+    const groups = pickGroups(initiates.blocks, id, { [`${id}#afon/picked`]: true, [`${id}#seren/picked`]: true, [`${id}#fellow-initiates:count`]: 2 })
+    expect(isFolded(initiates.blocks.find((b) => b.id === 'heading/enfys')!, groups)).toBe(true)
+    expect(isFolded(initiates.blocks.find((b) => b.id === 'heading/afon')!, groups)).toBe(false)
   })
 })

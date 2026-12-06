@@ -523,7 +523,7 @@ describe('inserts', () => {
     const [initiates] = entries('initiates-of-danu')
     for (const id of ['enfys', 'afon', 'gwendyl', 'olwin', 'seren']) {
       expect(block(initiates, 'choice', `${id}/pronouns`).options.map((o) => o.id), id).toEqual(['he', 'she', 'they', 'write-in'])
-      expect(block(initiates, 'checkbox', `${id}/picked`), id).toBeDefined()
+      expect(block(initiates, 'checkbox', `${id}/picked`).pickGroup, id).toEqual({ id: 'fellow-initiates', pick: 3, minimumPick: 2 })
     }
   })
 

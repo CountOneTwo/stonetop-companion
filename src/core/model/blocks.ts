@@ -98,6 +98,8 @@ export type CheckboxBlock = BlockBase & {
   timesTakeable?: number
   /** The label has a blank (written ___) the player fills in, e.g. "(at level ___)". */
   blank?: boolean
+  /** One of several boxes that together are a "pick 2–3" (the Initiates of Danu): see `pickGroups`. */
+  pickGroup?: { id: string; pick: number; minimumPick?: number }
 }
 
 /** One option of a choice block. */

@@ -86,7 +86,7 @@ export function pickCountReference(reference: string): string {
  */
 export function pickCounts(choice: ChoiceBlock): number[] {
   if (choice.minimumPick === undefined) return []
-  if (choice.options.every((option) => option.blank && option.label.en.trim() === '___')) return []
+  if (choice.options.length && choice.options.every((option) => option.blank && option.label.en.trim() === '___')) return []
   const from = Math.max(choice.minimumPick, 1)
   return from < choice.pick ? Array.from({ length: choice.pick - from + 1 }, (_, i) => from + i) : []
 }
@@ -262,4 +262,36 @@ export function keyNumbers(playbook: Entry | undefined, values: Record<string, B
     return block && playbook ? trackValue(values[valueReference(playbook.id, block.id)], block) : undefined
   }
   return { level: read('level') ?? 1, hp: read('hp'), maximumHp: track('hp')?.maximum }
+}
+
+/**
+ * Boxes that together are one "pick 2–3" (the Initiates of Danu: a box per follower, "you chose 2 or 3",
+ * decided 2026-12-06): the same as a choice, once as many are marked as the player settled on, the
+ * followers not marked fold away. Per group: how many are marked, the count settled on (stored at
+ * `entry#group:count`), the numbers to settle on, and the id prefixes of the followers that fold away.
+ */
+export type PickGroup = { id: string; reference: string; picked: number; count: number; counts: number[]; minimumPick?: number; pick: number; folded: string[] }
+export function pickGroups(blocks: Block[], entryId: string, values: Record<string, BlockValue>, readonly = false): Map<string, PickGroup> {
+  const groups = new Map<string, PickGroup>()
+  const boxes = blocks.filter((b): b is CheckboxBlock & { pickGroup: NonNullable<CheckboxBlock['pickGroup']> } => b.type === 'checkbox' && !!b.pickGroup)
+  for (const box of boxes) {
+    const { id, pick, minimumPick } = box.pickGroup
+    const reference = pickCountReference(valueReference(entryId, id))
+    const asChoice = { type: 'choice', id, label: box.label, pick, minimumPick, options: [] } as ChoiceBlock
+    const group = groups.get(id) ?? { id, reference, picked: 0, count: pickCount(values[reference], asChoice), counts: pickCounts(asChoice), minimumPick, pick, folded: [] }
+    groups.set(id, group)
+    if (timesTicked(values[valueReference(entryId, box.id)], box.startsChecked) > 0) group.picked++
+  }
+  for (const group of groups.values()) {
+    if (readonly || group.picked < group.count) continue
+    group.folded = boxes
+      .filter((box) => box.pickGroup.id === group.id && timesTicked(values[valueReference(entryId, box.id)], box.startsChecked) === 0)
+      .map((box) => box.id.replace(/[^/]+$/, ''))
+  }
+  return groups
+}
+
+/** Whether a block belongs to a follower folded away by `pickGroups` ("afon/hp", "heading/afon"). */
+export function isFolded(block: Block, groups: Map<string, PickGroup>): boolean {
+  return [...groups.values()].some((group) => group.folded.some((prefix) => block.id.startsWith(prefix) || block.id === `heading/${prefix.slice(0, -1)}`))
 }

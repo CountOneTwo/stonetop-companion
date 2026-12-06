@@ -73,6 +73,8 @@
     - **The Crew's gear is theirs**: what is picked on the Crew's inventory no longer counts toward the character's load; it adds up to the Crew's own load (with level), and their armor counts a shield or hides they carry.
     - **Crew individuals as picks**: the book prints lists of names, tags and traits to choose from. Each individual is now a form to add as often as needed: 1 name, 1 tag, traits, each list with a line to write your own. *Default:* the book says "one or more" traits; the app asks for at least 1 and stops at 3.
 
+48. **Initiates of Danu: pick 2 or 3** (2026-12-06, later): the insert says you chose 2 or 3 fellow initiates. Their boxes now work like any "pick 2–3": the count stands above the first (tap 2 or 3), and once that many are marked, the others fold away with everything under them; untick one and they come back. *Default:* until you tap a number, the others fold away after 3, as with other "pick 2–3" choices.
+
 ## Still open (my questions from the first round, not yet answered)
 - **Introduction questions: one field each.** A filled-in answer counts as the box ticked, so there is no separate box. *Default as described.*
 - **"Only taken moves"** applies to the Moves tab only; the Playbook tab still shows every move (untaken greyed out, see 28), as the book does (that's where you take new ones). *Default as described.*

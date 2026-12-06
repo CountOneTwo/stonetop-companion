@@ -47,6 +47,11 @@
           "label": {
             "en": "Enfys, the acolyte",
             "de": "Enfys, im Noviziat"
+          },
+          "pickGroup": {
+            "id": "fellow-initiates",
+            "pick": 3,
+            "minimumPick": 2
           }
         },
         {
@@ -306,6 +311,11 @@
           "label": {
             "en": "Afon, a fellow initiate",
             "de": "Afon, ebenfalls eingeweiht"
+          },
+          "pickGroup": {
+            "id": "fellow-initiates",
+            "pick": 3,
+            "minimumPick": 2
           }
         },
         {
@@ -558,6 +568,11 @@
           "label": {
             "en": "Gwendyl, your mentor",
             "de": "Gwendyl, dein Mentor"
+          },
+          "pickGroup": {
+            "id": "fellow-initiates",
+            "pick": 3,
+            "minimumPick": 2
           }
         },
         {
@@ -817,6 +832,11 @@
           "label": {
             "en": "Olwin, your anointed lover",
             "de": "Olwin, deine gesalbte Liebe"
+          },
+          "pickGroup": {
+            "id": "fellow-initiates",
+            "pick": 3,
+            "minimumPick": 2
           }
         },
         {
@@ -1083,6 +1103,11 @@
           "label": {
             "en": "Seren the Eldest",
             "de": "Seren die Älteste"
+          },
+          "pickGroup": {
+            "id": "fellow-initiates",
+            "pick": 3,
+            "minimumPick": 2
           }
         },
         {
