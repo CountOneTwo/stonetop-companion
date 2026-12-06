@@ -28,7 +28,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "Ranger, you are accompanied by a beast, with whom you have bonded deeply and communicate without words. Treat it as a follower."
+            "en": "Ranger, you are accompanied by a beast, with whom you have bonded deeply and communicate without words. Treat it as a follower.",
+            "de": "Waldläufer, du wirst von einem Tier begleitet, mit dem du tief verbunden bist und dich ohne Worte verständigst. Behandle es als Gefolgsmann."
           }
         },
         {
@@ -53,21 +54,24 @@
           "type": "text",
           "style": "heading",
           "text": {
-            "en": "Type"
+            "en": "Type",
+            "de": "Art"
           }
         },
         {
           "id": "type",
           "type": "choice",
           "label": {
-            "en": "Type"
+            "en": "Type",
+            "de": "Art"
           },
           "pick": 1,
           "options": [
             {
               "id": "bird-falcon-eagle-owl-buzzard-magpie",
               "label": {
-                "en": "Bird (falcon, eagle, owl, buzzard, magpie, ___)"
+                "en": "Bird (falcon, eagle, owl, buzzard, magpie, ___)",
+                "de": "Vogel (Falke, Adler, Eule, Bussard, Elster, ___)"
               },
               "blank": true,
               "details": [
@@ -91,7 +95,8 @@
                   "id": "bird-falcon-eagle-owl-buzzard-magpie-traits",
                   "type": "choice",
                   "label": {
-                    "en": "Pick 4 more"
+                    "en": "Pick 4 more",
+                    "de": "Wähle 4 weitere"
                   },
                   "pick": 5,
                   "options": [
@@ -126,7 +131,8 @@
                     {
                       "id": "cautious",
                       "label": {
-                        "en": "<i>cautious</i>"
+                        "en": "<i>cautious</i>",
+                        "de": "<i>vorsichtig</i>"
                       }
                     },
                     {
@@ -146,13 +152,15 @@
                     {
                       "id": "mimic",
                       "label": {
-                        "en": "<i>mimic</i>"
+                        "en": "<i>mimic</i>",
+                        "de": "<i>Nachahmer</i>"
                       }
                     },
                     {
                       "id": "sharp-eyed",
                       "label": {
-                        "en": "<i>sharp-eyed</i>"
+                        "en": "<i>sharp-eyed</i>",
+                        "de": "<i>scharfäugig</i>"
                       }
                     },
                     {
@@ -165,7 +173,8 @@
                     {
                       "id": "thieving",
                       "label": {
-                        "en": "<i>thieving</i>"
+                        "en": "<i>thieving</i>",
+                        "de": "<i>diebisch</i>"
                       }
                     },
                     {
@@ -179,7 +188,8 @@
                     {
                       "id": "tireless",
                       "label": {
-                        "en": "<i>tireless</i>"
+                        "en": "<i>tireless</i>",
+                        "de": "<i>unermüdlich</i>"
                       }
                     },
                     {
@@ -198,7 +208,8 @@
             {
               "id": "critter-cat-fox-possum-raccoon-weasel",
               "label": {
-                "en": "Critter (cat, fox, possum, raccoon, weasel, ___)"
+                "en": "Critter (cat, fox, possum, raccoon, weasel, ___)",
+                "de": "Kleintier (Katze, Fuchs, Opossum, Waschbär, Wiesel, ___)"
               },
               "blank": true,
               "details": [
@@ -222,7 +233,8 @@
                   "id": "critter-cat-fox-possum-raccoon-weasel-traits",
                   "type": "choice",
                   "label": {
-                    "en": "Pick 5 more"
+                    "en": "Pick 5 more",
+                    "de": "Wähle 5 weitere"
                   },
                   "pick": 6,
                   "options": [
@@ -250,25 +262,29 @@
                     {
                       "id": "adorable",
                       "label": {
-                        "en": "<i>adorable</i>"
+                        "en": "<i>adorable</i>",
+                        "de": "<i>niedlich</i>"
                       }
                     },
                     {
                       "id": "annoying",
                       "label": {
-                        "en": "<i>annoying</i>"
+                        "en": "<i>annoying</i>",
+                        "de": "<i>nervig</i>"
                       }
                     },
                     {
                       "id": "burrowing",
                       "label": {
-                        "en": "<i>burrowing</i>"
+                        "en": "<i>burrowing</i>",
+                        "de": "<i>grabend</i>"
                       }
                     },
                     {
                       "id": "cautious",
                       "label": {
-                        "en": "<i>cautious</i>"
+                        "en": "<i>cautious</i>",
+                        "de": "<i>vorsichtig</i>"
                       }
                     },
                     {
@@ -281,13 +297,15 @@
                     {
                       "id": "climber",
                       "label": {
-                        "en": "<i>climber</i>"
+                        "en": "<i>climber</i>",
+                        "de": "<i>Kletterer</i>"
                       }
                     },
                     {
                       "id": "dextrous",
                       "label": {
-                        "en": "<i>dextrous</i>"
+                        "en": "<i>dextrous</i>",
+                        "de": "<i>geschickt</i>"
                       }
                     },
                     {
@@ -328,7 +346,8 @@
                     {
                       "id": "stinky",
                       "label": {
-                        "en": "<i>stinky</i>"
+                        "en": "<i>stinky</i>",
+                        "de": "<i>stinkend</i>"
                       }
                     },
                     {
@@ -342,7 +361,8 @@
                     {
                       "id": "thieving",
                       "label": {
-                        "en": "<i>thieving</i>"
+                        "en": "<i>thieving</i>",
+                        "de": "<i>diebisch</i>"
                       }
                     },
                     {
@@ -361,7 +381,8 @@
             {
               "id": "brute-bear-boar-wolverine-aurochs-drake",
               "label": {
-                "en": "Brute (bear, boar, wolverine, aurochs, drake, ___)"
+                "en": "Brute (bear, boar, wolverine, aurochs, drake, ___)",
+                "de": "Wüterich (Bär, Keiler, Vielfraß, Auerochse, Drache, ___)"
               },
               "blank": true,
               "details": [
@@ -385,14 +406,16 @@
                   "id": "brute-bear-boar-wolverine-aurochs-drake-traits",
                   "type": "choice",
                   "label": {
-                    "en": "Pick 3 more"
+                    "en": "Pick 3 more",
+                    "de": "Wähle 3 weitere"
                   },
                   "pick": 4,
                   "options": [
                     {
                       "id": "1-armor-hide-scales-etc",
                       "label": {
-                        "en": "+1 armor (hide, scales, etc.)"
+                        "en": "+1 armor (hide, scales, etc.)",
+                        "de": "+1 Rüstung (Fell, Schuppen usw.)"
                       }
                     },
                     {
@@ -412,13 +435,15 @@
                     {
                       "id": "large-4-hp-1-damage-close",
                       "label": {
-                        "en": "<i>large</i> (+4 HP, +1 damage, +<i>close</i>)"
+                        "en": "<i>large</i> (+4 HP, +1 damage, +<i>close</i>)",
+                        "de": "<i>groß</i> (+4 HP, +1 Schaden, +<i>nah</i>)"
                       }
                     },
                     {
                       "id": "easy-going",
                       "label": {
-                        "en": "<i>easy-going</i>"
+                        "en": "<i>easy-going</i>",
+                        "de": "<i>gelassen</i>"
                       }
                     },
                     {
@@ -494,7 +519,8 @@
             {
               "id": "predator-hound-wolf-cougar-drake",
               "label": {
-                "en": "Predator (hound, wolf, cougar, drake, ___)"
+                "en": "Predator (hound, wolf, cougar, drake, ___)",
+                "de": "Raubtier (Hund, Wolf, Puma, Drache, ___)"
               },
               "blank": true,
               "details": [
@@ -518,7 +544,8 @@
                   "id": "predator-hound-wolf-cougar-drake-traits",
                   "type": "choice",
                   "label": {
-                    "en": "Pick 3 more"
+                    "en": "Pick 3 more",
+                    "de": "Wähle 3 weitere"
                   },
                   "pick": 4,
                   "options": [
@@ -532,7 +559,8 @@
                     {
                       "id": "1-armor-hide",
                       "label": {
-                        "en": "+1 armor (hide)"
+                        "en": "+1 armor (hide)",
+                        "de": "+1 Rüstung (Fell)"
                       }
                     },
                     {
@@ -552,7 +580,8 @@
                     {
                       "id": "climber",
                       "label": {
-                        "en": "<i>climber</i>"
+                        "en": "<i>climber</i>",
+                        "de": "<i>Kletterer</i>"
                       }
                     },
                     {
@@ -656,7 +685,8 @@
             {
               "id": "steed-horse-mule",
               "label": {
-                "en": "Steed (horse, mule, ___)"
+                "en": "Steed (horse, mule, ___)",
+                "de": "Reittier (Pferd, Maultier, ___)"
               },
               "blank": true,
               "details": [
@@ -680,7 +710,8 @@
                   "id": "steed-horse-mule-traits",
                   "type": "choice",
                   "label": {
-                    "en": "Pick 4 more"
+                    "en": "Pick 4 more",
+                    "de": "Wähle 4 weitere"
                   },
                   "pick": 5,
                   "options": [
@@ -694,7 +725,8 @@
                     {
                       "id": "1-armor-hide",
                       "label": {
-                        "en": "+1 armor (hide)"
+                        "en": "+1 armor (hide)",
+                        "de": "+1 Rüstung (Fell)"
                       }
                     },
                     {
@@ -930,7 +962,8 @@
           "id": "each-time-you-take-beast-of-legend-pick-1",
           "type": "choice",
           "label": {
-            "en": "Each time you take Beast of Legend, pick 1"
+            "en": "Each time you take Beast of Legend, pick 1",
+            "de": "Jedes Mal, wenn du Tier der Legende nimmst, wähle 1"
           },
           "pick": 2,
           "options": [
@@ -956,7 +989,8 @@
                   "steed-horse-mule-traits/write-in"
                 ],
                 "writes": {
-                  "en": "+4 HP, +1 armor"
+                  "en": "+4 HP, +1 armor",
+                  "de": "+4 HP, +1 Rüstung"
                 }
               }
             },

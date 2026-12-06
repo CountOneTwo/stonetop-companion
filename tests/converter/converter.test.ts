@@ -666,7 +666,7 @@ describe('GM content and monsters (step 1.2d)', () => {
     expect(block(blush, 'stats')).toMatchObject({ baseHp: 12, armor: 4, damage: [{ dice: 'd8', advantage: 'disadvantage', tags: ['hand'], label: { en: 'fiery touch' } }] })
     expect(block(blush, 'text', 'hp-armor').text.en).toBe('<b>HP</b> 12; <b>Armor</b> 4 (resilience), 0 vs. iron')
     const bear = monster('The Bear of Winter')
-    expect(block(bear, 'stats').damage).toEqual([{ dice: 'd12', bonus: 5, label: { en: 'bite or maul' }, tags: ['close', 'hand', 'reach', 'forceful', 'grabby', 'messy'], piercing: 1 }])
+    expect(block(bear, 'stats').damage).toEqual([{ dice: 'd12', bonus: 5, label: { en: 'bite or maul', de: 'Biss oder Prankenhieb' }, tags: ['close', 'hand', 'reach', 'forceful', 'grabby', 'messy'], piercing: 1 }])
     expect(block(bear, 'text', 'instinct').text.en).toBe('<b>Instinct</b> to protect his status and holdings')
     expect(block(monster('Cougar'), 'stats').baseHp).toBe(12) // "HP 12," with a comma
     // A broken instinct line (The Whitefang Mountains): "…cleanse the world of the | Howling Curse".
@@ -714,8 +714,16 @@ describe('German (step 1.2e)', () => {
     expect(block(monsters.find((e) => e.name.en === 'Auntie Sallow')!, 'text', 'instinct').text.de).toMatch(/^<b>Instinkt<\/b> /)
   })
 
-  it('gives German to most texts, and falls back to English for the rest', () => {
+  it('gives German to every text: from the source, or translated by hand where it has none', () => {
     const { translationCoverage } = convertModule
-    expect(translationCoverage.translated / translationCoverage.total).toBeGreaterThan(0.8)
+    expect(translationCoverage.missed).toEqual([])
+    expect(translationCoverage.translated).toBe(translationCoverage.total)
+  })
+
+  it('corrects the source pairs that are shifted by one (the Would-be Hero, "destined")', () => {
+    const hero = file('src/content/book1/the-would-be-hero.json')
+    const labels = JSON.stringify(hero)
+    expect(labels).toContain('{"en":"water","de":"Wasser"}')
+    expect(labels).toContain('{"en":"the Fae","de":"die Fae"}')
   })
 })

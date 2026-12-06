@@ -851,10 +851,12 @@
             "de": "Kannst du ihn zu einem fairen Preis bekommen oder verkaufen"
           },
           "weakHit": {
-            "en": "When you're trying to buy, the GM picks 1:\n• You can get it, but it'll cost more than usual\n• ___ has it, but they aren't keen to give it up\n• You can get something close, but not quite right\nWhen you're looking to sell, you can sell it now but you won't get its full worth."
+            "en": "When you're trying to buy, the GM picks 1:\n• You can get it, but it'll cost more than usual\n• ___ has it, but they aren't keen to give it up\n• You can get something close, but not quite right\nWhen you're looking to sell, you can sell it now but you won't get its full worth.",
+            "de": "Wenn du kaufen willst, wählt die SL 1:\n• Du kannst es bekommen, aber es kostet mehr als üblich\n• ___ hat es, will es aber nicht hergeben\n• Du kannst etwas Ähnliches bekommen, aber nicht ganz das Richtige\nWenn du verkaufen willst, kannst du es jetzt verkaufen, bekommst aber nicht den vollen Wert."
           },
           "miss": {
-            "en": "Don't mark XP. If you want to acquire/sell it, you'll need to travel to ___ or wait until next season, and then try again."
+            "en": "Don't mark XP. If you want to acquire/sell it, you'll need to travel to ___ or wait until next season, and then try again.",
+            "de": "Kreuze keine XP an. Wenn du es erwerben/verkaufen willst, musst du nach ___ reisen oder bis zur nächsten Jahreszeit warten und es dann erneut versuchen."
           }
         }
       ],

@@ -28,7 +28,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "Marshal, your Crew is a half-dozen strong by default. Treat them as a follower with the <i>group</i> tag. All starting values here are subject to change in play."
+            "en": "Marshal, your Crew is a half-dozen strong by default. Treat them as a follower with the <i>group</i> tag. All starting values here are subject to change in play.",
+            "de": "Marschall, dein Trupp ist standardmäßig ein halbes Dutzend stark. Behandle ihn als Gefolgsmann mit der Eigenschaft <i>Gruppe</i>. Alle Startwerte hier können sich im Spiel ändern."
           }
         },
         {
@@ -61,7 +62,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "Your crew starts with <i>group</i>, a tag granted by your background, plus 2 more of your choice."
+            "en": "Your crew starts with <i>group</i>, a tag granted by your background, plus 2 more of your choice.",
+            "de": "Dein Trupp beginnt mit <i>Gruppe</i>, einer Eigenschaft durch deinen Hintergrund, und 2 weiteren deiner Wahl."
           }
         },
         {
@@ -76,37 +78,43 @@
             {
               "id": "archers",
               "label": {
-                "en": "<i>archers</i>"
+                "en": "<i>archers</i>",
+                "de": "<i>Bogenschützen</i>"
               }
             },
             {
               "id": "athletic",
               "label": {
-                "en": "<i>athletic</i>"
+                "en": "<i>athletic</i>",
+                "de": "<i>sportlich</i>"
               }
             },
             {
               "id": "brave",
               "label": {
-                "en": "<i>brave</i>"
+                "en": "<i>brave</i>",
+                "de": "<i>mutig</i>"
               }
             },
             {
               "id": "cunning",
               "label": {
-                "en": "<i>cunning</i>"
+                "en": "<i>cunning</i>",
+                "de": "<i>gerissen</i>"
               }
             },
             {
               "id": "devoted",
               "label": {
-                "en": "<i>devoted</i>"
+                "en": "<i>devoted</i>",
+                "de": "<i>ergeben</i>"
               }
             },
             {
               "id": "group",
               "label": {
-                "en": "<i>group</i>"
+                "en": "<i>group</i>",
+                "de": "<i>Gruppe</i>"
               },
               "startsChecked": true
             },
@@ -120,13 +128,15 @@
             {
               "id": "intimidating",
               "label": {
-                "en": "<i>intimidating</i>"
+                "en": "<i>intimidating</i>",
+                "de": "<i>einschüchternd</i>"
               }
             },
             {
               "id": "observant",
               "label": {
-                "en": "<i>observant</i>"
+                "en": "<i>observant</i>",
+                "de": "<i>aufmerksam</i>"
               }
             },
             {
@@ -139,7 +149,8 @@
             {
               "id": "respected",
               "label": {
-                "en": "<i>respected</i>"
+                "en": "<i>respected</i>",
+                "de": "<i>angesehen</i>"
               }
             },
             {
@@ -152,7 +163,8 @@
             {
               "id": "warriors",
               "label": {
-                "en": "<i>warriors</i>"
+                "en": "<i>warriors</i>",
+                "de": "<i>Krieger</i>"
               }
             },
             {
@@ -199,7 +211,8 @@
           "type": "text",
           "style": "requirement",
           "text": {
-            "en": "(requires Heroes to the Last)"
+            "en": "(requires Heroes to the Last)",
+            "de": "(erfordert Helden bis zuletzt)"
           }
         },
         {
@@ -359,7 +372,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "3 ◇ or fewer is a light load; 4-6 ◇ is a normal load; 7-9 ◇ is a heavy load."
+            "en": "3 ◇ or fewer is a light load; 4-6 ◇ is a normal load; 7-9 ◇ is a heavy load.",
+            "de": "3 ◇ oder weniger ist leichte Last; 4–6 ◇ ist normale Last; 7–9 ◇ ist schwere Last."
           }
         },
         {
@@ -390,7 +404,8 @@
             {
               "id": "bow-and-iron-arrows-near-x-piercing-low-ammo-all-out",
               "label": {
-                "en": "<b>Bow & iron arrows</b> (<i>near</i>, <i>x</i> piercing, ○ low ammo, ○ all out)"
+                "en": "<b>Bow & iron arrows</b> (<i>near</i>, <i>x</i> piercing, ○ low ammo, ○ all out)",
+                "de": "<b>Bogen & Eisenpfeile</b> (<i>kurz</i>, <i>x</i> durchdringend, ○ Munition knapp, ○ aufgebraucht)"
               },
               "load": 1,
               "details": [
@@ -398,7 +413,8 @@
                   "id": "bow-and-iron-arrows-near-x-piercing-low-ammo-all-out-uses",
                   "type": "track",
                   "label": {
-                    "en": "Ammo"
+                    "en": "Ammo",
+                    "de": "Munition"
                   },
                   "style": "boxes",
                   "maximum": 2
@@ -441,7 +457,8 @@
                   "id": "supplies-4-prosperity-uses-per-crew-member-uses",
                   "type": "track",
                   "label": {
-                    "en": "Uses"
+                    "en": "Uses",
+                    "de": "Anwendungen"
                   },
                   "style": "boxes",
                   "maximum": 36
@@ -510,7 +527,8 @@
           "type": "text",
           "style": "heading",
           "text": {
-            "en": "Individuals"
+            "en": "Individuals",
+            "de": "Einzelne"
           }
         },
         {
@@ -518,7 +536,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "When one stands out, give them a name, a tag, and one or more traits."
+            "en": "When one stands out, give them a name, a tag, and one or more traits.",
+            "de": "Wenn einer hervorsticht, gib ihm einen Namen, eine Eigenschaft und einen oder mehrere Wesenszüge."
           }
         },
         {

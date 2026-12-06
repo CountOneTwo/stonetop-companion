@@ -27,7 +27,8 @@
           "type": "item",
           "load": 1,
           "details": {
-            "en": "<i>close</i>, <i>magical</i>, <i>awkward</i>"
+            "en": "<i>close</i>, <i>magical</i>, <i>awkward</i>",
+            "de": "<i>nah</i>, <i>magisch</i>, <i>unhandlich</i>"
           }
         },
         {
@@ -155,7 +156,8 @@
           "id": "marks",
           "type": "track",
           "label": {
-            "en": "Marks"
+            "en": "Marks",
+            "de": "Male"
           },
           "style": "boxes",
           "maximum": 4
@@ -324,7 +326,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "◇"
+            "en": "◇",
+            "de": "◇"
           },
           "hidden": true
         }
@@ -659,7 +662,8 @@
           "id": "marks",
           "type": "track",
           "label": {
-            "en": "Marks"
+            "en": "Marks",
+            "de": "Male"
           },
           "style": "boxes",
           "maximum": 3
@@ -1037,7 +1041,8 @@
           "type": "item",
           "load": 1,
           "details": {
-            "en": "<i>close</i>, +1 damage, 1 piercing, <i>messy</i>, <i>magical</i>"
+            "en": "<i>close</i>, +1 damage, 1 piercing, <i>messy</i>, <i>magical</i>",
+            "de": "<i>nah</i>, +1 Schaden, 1 durchdringend, <i>blutig</i>, <i>magisch</i>"
           }
         },
         {
@@ -1089,7 +1094,8 @@
           "id": "marks",
           "type": "track",
           "label": {
-            "en": "Marks"
+            "en": "Marks",
+            "de": "Male"
           },
           "style": "boxes",
           "maximum": 5
@@ -1445,7 +1451,8 @@
           "id": "hold",
           "type": "hold",
           "name": {
-            "en": "Speed"
+            "en": "Speed",
+            "de": "Tempo"
           },
           "gain": {
             "strongHit": 3,
@@ -1480,7 +1487,8 @@
           "type": "item",
           "load": 1,
           "details": {
-            "en": "1 armor, <i>warm</i>, <i>magical</i>"
+            "en": "1 armor, <i>warm</i>, <i>magical</i>",
+            "de": "1 Rüstung, <i>warm</i>, <i>magisch</i>"
           }
         },
         {
@@ -1541,7 +1549,8 @@
           "id": "marks",
           "type": "track",
           "label": {
-            "en": "Marks"
+            "en": "Marks",
+            "de": "Male"
           },
           "style": "boxes",
           "maximum": 3
@@ -1934,7 +1943,8 @@
           "id": "hold",
           "type": "hold",
           "name": {
-            "en": "Guise"
+            "en": "Guise",
+            "de": "Maske"
           },
           "gain": {
             "strongHit": 3,
@@ -1986,7 +1996,8 @@
           "type": "item",
           "load": 1,
           "details": {
-            "en": "<i>crude</i>, <i>slow</i>, <i>magical</i>"
+            "en": "<i>crude</i>, <i>slow</i>, <i>magical</i>",
+            "de": "<i>roh</i>, <i>langsam</i>, <i>magisch</i>"
           }
         },
         {
@@ -2011,7 +2022,8 @@
           "id": "casting-penalty",
           "type": "track",
           "label": {
-            "en": "Casting penalty"
+            "en": "Casting penalty",
+            "de": "Zauberabzug"
           },
           "style": "boxes",
           "maximum": 5
@@ -2032,7 +2044,8 @@
           "id": "marks",
           "type": "track",
           "label": {
-            "en": "Marks"
+            "en": "Marks",
+            "de": "Male"
           },
           "style": "boxes",
           "maximum": 4
@@ -2699,7 +2712,8 @@
           "id": "marks",
           "type": "track",
           "label": {
-            "en": "Marks"
+            "en": "Marks",
+            "de": "Male"
           },
           "style": "boxes",
           "maximum": 3
@@ -3260,7 +3274,8 @@
           "id": "marks",
           "type": "track",
           "label": {
-            "en": "Marks"
+            "en": "Marks",
+            "de": "Male"
           },
           "style": "boxes",
           "maximum": 3
@@ -3697,7 +3712,8 @@
           "type": "item",
           "load": 2,
           "details": {
-            "en": "<i>slow</i>, <i>indestructible</i>"
+            "en": "<i>slow</i>, <i>indestructible</i>",
+            "de": "<i>langsam</i>, <i>unzerstörbar</i>"
           }
         },
         {
@@ -4095,7 +4111,8 @@
           "type": "item",
           "load": 1,
           "details": {
-            "en": "<i>magical</i>, <i>awkward</i>"
+            "en": "<i>magical</i>, <i>awkward</i>",
+            "de": "<i>magisch</i>, <i>unhandlich</i>"
           }
         },
         {
@@ -4238,7 +4255,8 @@
           "id": "marks",
           "type": "track",
           "label": {
-            "en": "Marks"
+            "en": "Marks",
+            "de": "Male"
           },
           "style": "boxes",
           "maximum": 3
@@ -4465,7 +4483,8 @@
           "id": "hold",
           "type": "hold",
           "name": {
-            "en": "Power"
+            "en": "Power",
+            "de": "Macht"
           },
           "gain": {
             "strongHit": 3,
@@ -4755,7 +4774,8 @@
           "id": "marks",
           "type": "track",
           "label": {
-            "en": "Marks"
+            "en": "Marks",
+            "de": "Male"
           },
           "style": "boxes",
           "maximum": 4
@@ -5247,7 +5267,8 @@
           "id": "marks",
           "type": "track",
           "label": {
-            "en": "Marks"
+            "en": "Marks",
+            "de": "Male"
           },
           "style": "boxes",
           "maximum": 3
@@ -5785,7 +5806,8 @@
           "id": "marks",
           "type": "track",
           "label": {
-            "en": "Marks"
+            "en": "Marks",
+            "de": "Male"
           },
           "style": "boxes",
           "maximum": 3
@@ -6103,10 +6125,12 @@
             "de": "Gehen sie, sofort"
           },
           "weakHit": {
-            "en": "They go, but take their time and likely do some harm on their way\n); otherwise, this batch breaks free of your control and are no longer followers."
+            "en": "They go, but take their time and likely do some harm on their way\n); otherwise, this batch breaks free of your control and are no longer followers.",
+            "de": "Sie gehen, lassen sich aber Zeit und richten auf dem Weg wahrscheinlich Schaden an\n); andernfalls entzieht sich dieser Trupp deiner Kontrolle und sind keine Gefolgsleute mehr."
           },
           "miss": {
-            "en": "Spend their Loyalty or mark a consequence and they'll eventually go (as"
+            "en": "Spend their Loyalty or mark a consequence and they'll eventually go (as",
+            "de": "Gib ihre Loyalität aus oder kreuze eine Konsequenz an, und sie gehen irgendwann (wie"
           },
           "hidden": true
         },
@@ -6250,7 +6274,8 @@
           "type": "item",
           "load": 2,
           "details": {
-            "en": "2 armor, <i>magical</i>"
+            "en": "2 armor, <i>magical</i>",
+            "de": "2 Rüstung, <i>magisch</i>"
           }
         },
         {
@@ -6324,7 +6349,8 @@
           "id": "marks",
           "type": "track",
           "label": {
-            "en": "Marks"
+            "en": "Marks",
+            "de": "Male"
           },
           "style": "boxes",
           "maximum": 5
@@ -6696,7 +6722,8 @@
           "type": "item",
           "load": 2,
           "details": {
-            "en": "<i></i> +1 armor, <i>close</i>, <i>forceful</i>, <i>magical</i>,"
+            "en": "<i></i> +1 armor, <i>close</i>, <i>forceful</i>, <i>magical</i>,",
+            "de": "<i></i> +1 Rüstung, <i>nah</i>, <i>wuchtig</i>, <i>magisch</i>,"
           }
         },
         {
@@ -6757,7 +6784,8 @@
           "id": "marks",
           "type": "track",
           "label": {
-            "en": "Marks"
+            "en": "Marks",
+            "de": "Male"
           },
           "style": "boxes",
           "maximum": 5
@@ -7021,7 +7049,8 @@
           "type": "item",
           "load": 1,
           "details": {
-            "en": "<i>close</i>, <i>magical</i>, <i>awkward</i>"
+            "en": "<i>close</i>, <i>magical</i>, <i>awkward</i>",
+            "de": "<i>nah</i>, <i>magisch</i>, <i>unhandlich</i>"
           }
         },
         {
@@ -7163,7 +7192,8 @@
           "id": "marks",
           "type": "track",
           "label": {
-            "en": "Marks"
+            "en": "Marks",
+            "de": "Male"
           },
           "style": "boxes",
           "maximum": 3
@@ -7541,7 +7571,8 @@
           "id": "marks",
           "type": "track",
           "label": {
-            "en": "Marks"
+            "en": "Marks",
+            "de": "Male"
           },
           "style": "boxes",
           "maximum": 3
@@ -7791,7 +7822,8 @@
           "id": "hold",
           "type": "hold",
           "name": {
-            "en": "Fury"
+            "en": "Fury",
+            "de": "Zorn"
           },
           "gain": {
             "strongHit": 3,
@@ -7897,7 +7929,8 @@
           "type": "item",
           "load": 2,
           "details": {
-            "en": "<i>reach</i>, <i>magical</i>"
+            "en": "<i>reach</i>, <i>magical</i>",
+            "de": "<i>Reichweite</i>, <i>magisch</i>"
           }
         },
         {
@@ -8456,7 +8489,8 @@
           "id": "marks",
           "type": "track",
           "label": {
-            "en": "Marks"
+            "en": "Marks",
+            "de": "Male"
           },
           "style": "boxes",
           "maximum": 5

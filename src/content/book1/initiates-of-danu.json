@@ -28,7 +28,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "Blessed, if you took the Initiate background, then you chose 2 or 3 of the following as your fellow initiates. Mark those you picked and treat them as followers. Cross off the others."
+            "en": "Blessed, if you took the Initiate background, then you chose 2 or 3 of the following as your fellow initiates. Mark those you picked and treat them as followers. Cross off the others.",
+            "de": "Gesegneter, wenn du den Hintergrund Eingeweihte gewählt hast, dann hast du 2 oder 3 der folgenden als deine Mit-Eingeweihten gewählt. Markiere die gewählten und behandle sie als Gefolgsleute. Streiche die anderen."
           }
         },
         {
@@ -96,7 +97,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "Speak with birds"
+            "en": "Speak with birds",
+            "de": "Mit Vögeln sprechen"
           }
         },
         {
@@ -104,7 +106,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "Ask a difficult question"
+            "en": "Ask a difficult question",
+            "de": "Eine schwierige Frage stellen"
           }
         },
         {
@@ -112,7 +115,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "Wander off"
+            "en": "Wander off",
+            "de": "Davonwandern"
           }
         },
         {
@@ -188,7 +192,8 @@
           "id": "enfys/line-2",
           "type": "choice",
           "label": {
-            "en": "Pick 1 on each line"
+            "en": "Pick 1 on each line",
+            "de": "Wähle 1 pro Zeile"
           },
           "pick": 1,
           "options": [
@@ -219,7 +224,8 @@
           "id": "enfys/line-3",
           "type": "choice",
           "label": {
-            "en": "Pick 1 on each line"
+            "en": "Pick 1 on each line",
+            "de": "Wähle 1 pro Zeile"
           },
           "pick": 1,
           "options": [
@@ -250,7 +256,8 @@
           "id": "enfys/line-4",
           "type": "choice",
           "label": {
-            "en": "Pick 1 on each line"
+            "en": "Pick 1 on each line",
+            "de": "Wähle 1 pro Zeile"
           },
           "pick": 1,
           "options": [
@@ -349,7 +356,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "Weave a minor glamor"
+            "en": "Weave a minor glamor",
+            "de": "Einen kleinen Zauber weben"
           }
         },
         {
@@ -357,7 +365,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "Appear or disappear unexpectedly"
+            "en": "Appear or disappear unexpectedly",
+            "de": "Unerwartet erscheinen oder verschwinden"
           }
         },
         {
@@ -365,7 +374,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "Speak an uncomfortable truth"
+            "en": "Speak an uncomfortable truth",
+            "de": "Eine unbequeme Wahrheit aussprechen"
           }
         },
         {
@@ -441,7 +451,8 @@
           "id": "afon/line-2",
           "type": "choice",
           "label": {
-            "en": "Pick 1 on each line"
+            "en": "Pick 1 on each line",
+            "de": "Wähle 1 pro Zeile"
           },
           "pick": 1,
           "options": [
@@ -472,7 +483,8 @@
           "id": "afon/line-3",
           "type": "choice",
           "label": {
-            "en": "Pick 1 on each line"
+            "en": "Pick 1 on each line",
+            "de": "Wähle 1 pro Zeile"
           },
           "pick": 1,
           "options": [
@@ -493,7 +505,8 @@
             {
               "id": "unnerving",
               "label": {
-                "en": "unnerving"
+                "en": "unnerving",
+                "de": "verstörend"
               }
             }
           ]
@@ -502,26 +515,30 @@
           "id": "afon/line-4",
           "type": "choice",
           "label": {
-            "en": "rites of..."
+            "en": "rites of...",
+            "de": "Riten der …"
           },
           "pick": 1,
           "options": [
             {
               "id": "ecstasy",
               "label": {
-                "en": "ecstasy"
+                "en": "ecstasy",
+                "de": "Ekstase"
               }
             },
             {
               "id": "intoxication",
               "label": {
-                "en": "intoxication"
+                "en": "intoxication",
+                "de": "Rausch"
               }
             },
             {
               "id": "moonlight",
               "label": {
-                "en": "moonlight"
+                "en": "moonlight",
+                "de": "Mondlicht"
               }
             }
           ]
@@ -591,7 +608,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "Tend to the sick, injured, women in labor"
+            "en": "Tend to the sick, injured, women in labor",
+            "de": "Kranke, Verletzte und Gebärende versorgen"
           }
         },
         {
@@ -599,7 +617,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "Weave a talisman of fertility or good luck"
+            "en": "Weave a talisman of fertility or good luck",
+            "de": "Einen Talisman für Fruchtbarkeit oder Glück weben"
           }
         },
         {
@@ -607,7 +626,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "Point out a flaw in a person or plan"
+            "en": "Point out a flaw in a person or plan",
+            "de": "Auf einen Fehler in einer Person oder einem Plan hinweisen"
           }
         },
         {
@@ -683,7 +703,8 @@
           "id": "gwendyl/line-2",
           "type": "choice",
           "label": {
-            "en": "Pick 1 on each line"
+            "en": "Pick 1 on each line",
+            "de": "Wähle 1 pro Zeile"
           },
           "pick": 1,
           "options": [
@@ -714,7 +735,8 @@
           "id": "gwendyl/line-3",
           "type": "choice",
           "label": {
-            "en": "Pick 1 on each line"
+            "en": "Pick 1 on each line",
+            "de": "Wähle 1 pro Zeile"
           },
           "pick": 1,
           "options": [
@@ -742,7 +764,8 @@
             {
               "id": "suffers-no-fools",
               "label": {
-                "en": "suffers no fools"
+                "en": "suffers no fools",
+                "de": "duldet keine Narren"
               }
             }
           ]
@@ -751,26 +774,30 @@
           "id": "gwendyl/line-4",
           "type": "choice",
           "label": {
-            "en": "rites of..."
+            "en": "rites of...",
+            "de": "Riten der …"
           },
           "pick": 1,
           "options": [
             {
               "id": "earth-and-soil",
               "label": {
-                "en": "earth & soil"
+                "en": "earth & soil",
+                "de": "Erde & Boden"
               }
             },
             {
               "id": "mourning",
               "label": {
-                "en": "mourning"
+                "en": "mourning",
+                "de": "Trauer"
               }
             },
             {
               "id": "petition",
               "label": {
-                "en": "petition"
+                "en": "petition",
+                "de": "Bittgebet"
               }
             }
           ]
@@ -840,7 +867,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "Perform a divination"
+            "en": "Perform a divination",
+            "de": "Eine Weissagung durchführen"
           }
         },
         {
@@ -848,7 +876,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "Speak a (dire) prophecy"
+            "en": "Speak a (dire) prophecy",
+            "de": "Eine (unheilvolle) Prophezeiung aussprechen"
           }
         },
         {
@@ -856,7 +885,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "Make a big deal about something"
+            "en": "Make a big deal about something",
+            "de": "Um etwas viel Aufhebens machen"
           }
         },
         {
@@ -932,7 +962,8 @@
           "id": "olwin/line-2",
           "type": "choice",
           "label": {
-            "en": "Pick 1 on each line"
+            "en": "Pick 1 on each line",
+            "de": "Wähle 1 pro Zeile"
           },
           "pick": 1,
           "options": [
@@ -970,7 +1001,8 @@
           "id": "olwin/line-3",
           "type": "choice",
           "label": {
-            "en": "Pick 1 on each line"
+            "en": "Pick 1 on each line",
+            "de": "Wähle 1 pro Zeile"
           },
           "pick": 1,
           "options": [
@@ -998,7 +1030,8 @@
             {
               "id": "tormented",
               "label": {
-                "en": "tormented"
+                "en": "tormented",
+                "de": "gequält"
               }
             }
           ]
@@ -1007,7 +1040,8 @@
           "id": "olwin/line-4",
           "type": "choice",
           "label": {
-            "en": "rites of..."
+            "en": "rites of...",
+            "de": "Riten der …"
           },
           "pick": 1,
           "options": [
@@ -1028,7 +1062,8 @@
             {
               "id": "sacred-union",
               "label": {
-                "en": "sacred union"
+                "en": "sacred union",
+                "de": "heilige Vereinigung"
               }
             }
           ]
@@ -1098,7 +1133,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "Consult the spirits, or abjure them"
+            "en": "Consult the spirits, or abjure them",
+            "de": "Die Geister befragen oder sie bannen"
           }
         },
         {
@@ -1106,7 +1142,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "Spin a tale to make a point"
+            "en": "Spin a tale to make a point",
+            "de": "Eine Geschichte erzählen, um etwas klarzumachen"
           }
         },
         {
@@ -1114,7 +1151,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "Use shame and guilt as leverage"
+            "en": "Use shame and guilt as leverage",
+            "de": "Scham und Schuld als Druckmittel nutzen"
           }
         },
         {
@@ -1190,7 +1228,8 @@
           "id": "seren/line-2",
           "type": "choice",
           "label": {
-            "en": "Pick 1 on each line"
+            "en": "Pick 1 on each line",
+            "de": "Wähle 1 pro Zeile"
           },
           "pick": 1,
           "options": [
@@ -1228,7 +1267,8 @@
           "id": "seren/line-3",
           "type": "choice",
           "label": {
-            "en": "Pick 1 on each line"
+            "en": "Pick 1 on each line",
+            "de": "Wähle 1 pro Zeile"
           },
           "pick": 1,
           "options": [
@@ -1249,7 +1289,8 @@
             {
               "id": "imperious",
               "label": {
-                "en": "imperious"
+                "en": "imperious",
+                "de": "gebieterisch"
               }
             }
           ]
@@ -1258,20 +1299,23 @@
           "id": "seren/line-4",
           "type": "choice",
           "label": {
-            "en": "rites of..."
+            "en": "rites of...",
+            "de": "Riten der …"
           },
           "pick": 1,
           "options": [
             {
               "id": "iron",
               "label": {
-                "en": "iron"
+                "en": "iron",
+                "de": "Eisen"
               }
             },
             {
               "id": "secret-naming",
               "label": {
-                "en": "secret naming"
+                "en": "secret naming",
+                "de": "geheime Namensgebung"
               }
             },
             {

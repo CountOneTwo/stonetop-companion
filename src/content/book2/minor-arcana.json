@@ -62,21 +62,24 @@
           "id": "unlock-1",
           "type": "checkbox",
           "label": {
-            "en": "you must have some talent for magic."
+            "en": "you must have some talent for magic.",
+            "de": "du musst eine gewisse Begabung für Magie haben."
           }
         },
         {
           "id": "unlock-2",
           "type": "checkbox",
           "label": {
-            "en": "it will take weeks of repeated exposure and study."
+            "en": "it will take weeks of repeated exposure and study.",
+            "de": "es braucht Wochen wiederholter Beschäftigung und Studien."
           }
         },
         {
           "id": "unlock-3",
           "type": "checkbox",
           "label": {
-            "en": "you risk lasting harm to your physique and health."
+            "en": "you risk lasting harm to your physique and health.",
+            "de": "du riskierst bleibende Schäden an Körper und Gesundheit."
           }
         },
         {
@@ -217,35 +220,40 @@
           "id": "unlock-1",
           "type": "checkbox",
           "label": {
-            "en": "carefully clean away the corrosion with proper chemics, without destroying the runes as you do so."
+            "en": "carefully clean away the corrosion with proper chemics, without destroying the runes as you do so.",
+            "de": "entferne die Korrosion vorsichtig mit den richtigen Chemikalien, ohne dabei die Runen zu zerstören."
           }
         },
         {
           "id": "unlock-2",
           "type": "checkbox",
           "label": {
-            "en": "decipher the runes and how they are meant to be charged."
+            "en": "decipher the runes and how they are meant to be charged.",
+            "de": "entziffere die Runen und wie sie aufgeladen werden sollen."
           }
         },
         {
           "id": "unlock-3",
           "type": "checkbox",
           "label": {
-            "en": "infuse the restored spearhead with lightning."
+            "en": "infuse the restored spearhead with lightning.",
+            "de": "lade die wiederhergestellte Speerspitze mit Blitzen auf."
           }
         },
         {
           "id": "unlock-4",
           "type": "checkbox",
           "label": {
-            "en": "mount the spearhead on a shaft of birchwood."
+            "en": "mount the spearhead on a shaft of birchwood.",
+            "de": "setze die Speerspitze auf einen Schaft aus Birkenholz."
           }
         },
         {
           "id": "unlock-5",
           "type": "checkbox",
           "label": {
-            "en": "soak the spearhead in your own blood, to claim its power as yours."
+            "en": "soak the spearhead in your own blood, to claim its power as yours.",
+            "de": "tränke die Speerspitze mit deinem eigenen Blut, um ihre Macht zu deiner zu machen."
           }
         },
         {
@@ -263,7 +271,8 @@
           "type": "item",
           "load": 1,
           "details": {
-            "en": "<i>close</i>, <i>thrown, magical,</i> +1 damage"
+            "en": "<i>close</i>, <i>thrown, magical,</i> +1 damage",
+            "de": "<i>nah</i>, <i>Wurf</i>, <i>magisch</i>, +1 Schaden"
           },
           "hidden": true
         },
@@ -346,28 +355,32 @@
           "id": "unlock-1",
           "type": "checkbox",
           "label": {
-            "en": "master your fear, forcing yourself to grasp it and take it inside of you."
+            "en": "master your fear, forcing yourself to grasp it and take it inside of you.",
+            "de": "bezwinge deine Angst, zwinge dich, es zu ergreifen und in dich aufzunehmen."
           }
         },
         {
           "id": "unlock-2",
           "type": "checkbox",
           "label": {
-            "en": "hold tight as it wracks your body and soul, attempting to unmake you (2d6 damage, <i>messy</i>, ignores armor)."
+            "en": "hold tight as it wracks your body and soul, attempting to unmake you (2d6 damage, <i>messy</i>, ignores armor).",
+            "de": "halte fest, während es deinen Körper und deine Seele quält und dich aufzulösen versucht (2d6 Schaden, <i>blutig</i>, ignoriert Rüstung)."
           }
         },
         {
           "id": "unlock-3",
           "type": "checkbox",
           "label": {
-            "en": "spend weeks in isolation, wrapping your mind around the dread word that now lives in your head."
+            "en": "spend weeks in isolation, wrapping your mind around the dread word that now lives in your head.",
+            "de": "verbringe Wochen in Abgeschiedenheit, um das schreckliche Wort zu begreifen, das jetzt in deinem Kopf lebt."
           }
         },
         {
           "id": "unlock-4",
           "type": "checkbox",
           "label": {
-            "en": "risk corrupting your locale and destroying your possessions or anything else nearby as you practice speaking the dread word aloud."
+            "en": "risk corrupting your locale and destroying your possessions or anything else nearby as you practice speaking the dread word aloud.",
+            "de": "riskiere, deine Umgebung zu verderben und deinen Besitz oder alles andere in der Nähe zu zerstören, während du übst, das schreckliche Wort laut auszusprechen."
           }
         },
         {
@@ -420,7 +433,8 @@
             "de": "Wähle 1 und die SL wählt eine weitere"
           },
           "miss": {
-            "en": "Pick 1 in addition to whatever else the GM says; <b>regardless</b>, if the item you destroyed was <i>indestructible</i>, pick 1 more."
+            "en": "Pick 1 in addition to whatever else the GM says; <b>regardless</b>, if the item you destroyed was <i>indestructible</i>, pick 1 more.",
+            "de": "Wähle 1 zusätzlich zu dem, was die SL sonst sagt; <b>auf jeden Fall</b> wähle 1 weitere, wenn der zerstörte Gegenstand <i>unzerstörbar</i> war."
           },
           "hidden": true
         },
@@ -523,21 +537,24 @@
           "id": "unlock-1",
           "type": "checkbox",
           "label": {
-            "en": "befriend the spirit of life and vitality that dwells within."
+            "en": "befriend the spirit of life and vitality that dwells within.",
+            "de": "freunde dich mit dem Geist des Lebens und der Lebenskraft an, der darin wohnt."
           }
         },
         {
           "id": "unlock-2",
           "type": "checkbox",
           "label": {
-            "en": "learn from a Fae how to pour years of your life into the basin."
+            "en": "learn from a Fae how to pour years of your life into the basin.",
+            "de": "lerne von einem Fae, wie man Jahre seines Lebens in das Becken gießt."
           }
         },
         {
           "id": "unlock-3",
           "type": "checkbox",
           "label": {
-            "en": "fill the basin with a few years of your life."
+            "en": "fill the basin with a few years of your life.",
+            "de": "fülle das Becken mit ein paar Jahren deines Lebens."
           }
         },
         {
@@ -733,21 +750,24 @@
           "id": "unlock-1",
           "type": "checkbox",
           "label": {
-            "en": "repair the body, taking a full season for an <i>exceptional</i> smith (Value 3)."
+            "en": "repair the body, taking a full season for an <i>exceptional</i> smith (Value 3).",
+            "de": "repariere den Körper, was einen <i>außergewöhnlichen</i> Schmied (Wert 3) eine ganze Jahreszeit kostet."
           }
         },
         {
           "id": "unlock-2",
           "type": "checkbox",
           "label": {
-            "en": "spend a few weeks repairing the runes, risking a mistake that makes them ineffective or unstable."
+            "en": "spend a few weeks repairing the runes, risking a mistake that makes them ineffective or unstable.",
+            "de": "verbringe ein paar Wochen damit, die Runen zu reparieren, und riskiere einen Fehler, der sie unwirksam oder instabil macht."
           }
         },
         {
           "id": "unlock-3",
           "type": "checkbox",
           "label": {
-            "en": "convince your own hearth's spirit to inhabit the stove and animate the construct."
+            "en": "convince your own hearth's spirit to inhabit the stove and animate the construct.",
+            "de": "überzeuge den Geist deines eigenen Herdes, den Ofen zu bewohnen und das Konstrukt zu beleben."
           }
         },
         {
@@ -764,7 +784,8 @@
           "id": "readiness",
           "type": "track",
           "label": {
-            "en": "Readiness"
+            "en": "Readiness",
+            "de": "Bereitschaft"
           },
           "style": "boxes",
           "maximum": 4,
@@ -937,14 +958,16 @@
           "id": "unlock-1",
           "type": "checkbox",
           "label": {
-            "en": "hunt a beast by moonlight, alone, while wearing the pelt."
+            "en": "hunt a beast by moonlight, alone, while wearing the pelt.",
+            "de": "jage ein Tier bei Mondlicht, allein, während du das Fell trägst."
           }
         },
         {
           "id": "unlock-2",
           "type": "checkbox",
           "label": {
-            "en": "tear out its liver with your bare hands or teeth and eat it, raw."
+            "en": "tear out its liver with your bare hands or teeth and eat it, raw.",
+            "de": "reiß ihm mit bloßen Händen oder Zähnen die Leber heraus und iss sie roh."
           }
         },
         {
@@ -1126,21 +1149,24 @@
           "id": "unlock-1",
           "type": "checkbox",
           "label": {
-            "en": "decipher the Green Lords' glyphs."
+            "en": "decipher the Green Lords' glyphs.",
+            "de": "entziffere die Glyphen der Grünen Herren."
           }
         },
         {
           "id": "unlock-2",
           "type": "checkbox",
           "label": {
-            "en": "spend a few weeks studying and pondering them."
+            "en": "spend a few weeks studying and pondering them.",
+            "de": "verbringe ein paar Wochen damit, sie zu studieren und darüber nachzusinnen."
           }
         },
         {
           "id": "unlock-3",
           "type": "checkbox",
           "label": {
-            "en": "experiment on a beast of at least <i>small</i> size, like a goat, pig, or hound. You risk killing, crippling, or horribly mutating the beast, and possibly driving it mad."
+            "en": "experiment on a beast of at least <i>small</i> size, like a goat, pig, or hound. You risk killing, crippling, or horribly mutating the beast, and possibly driving it mad.",
+            "de": "experimentiere an einem Tier von mindestens <i>kleiner</i> Größe, etwa einer Ziege, einem Schwein oder einem Hund. Du riskierst, das Tier zu töten, zu verkrüppeln oder schrecklich zu verwandeln und es womöglich in den Wahnsinn zu treiben."
           }
         },
         {
@@ -1271,21 +1297,24 @@
           "id": "unlock-1",
           "type": "checkbox",
           "label": {
-            "en": "decipher the Rime Lord glyphs embossed upon the beads."
+            "en": "decipher the Rime Lord glyphs embossed upon the beads.",
+            "de": "entziffere die Glyphen der Reifherren, die in die Perlen geprägt sind."
           }
         },
         {
           "id": "unlock-2",
           "type": "checkbox",
           "label": {
-            "en": "learn the meditative chants that accompany the beads (from a trove of knowledge or someone who knows)."
+            "en": "learn the meditative chants that accompany the beads (from a trove of knowledge or someone who knows).",
+            "de": "lerne die meditativen Gesänge, die zu den Perlen gehören (aus einem Wissensschatz oder von jemandem, der sie kennt)."
           }
         },
         {
           "id": "unlock-3",
           "type": "checkbox",
           "label": {
-            "en": "spend a season in isolation, naked and fasting, meditating with the prayer beads, risking illness, accident, and misadventure."
+            "en": "spend a season in isolation, naked and fasting, meditating with the prayer beads, risking illness, accident, and misadventure.",
+            "de": "verbringe eine Jahreszeit in Abgeschiedenheit, nackt und fastend, und meditiere mit den Gebetsperlen, wobei du Krankheit, Unfälle und Missgeschicke riskierst."
           }
         },
         {
@@ -1302,7 +1331,8 @@
           "id": "preparation",
           "type": "track",
           "label": {
-            "en": "Preparation"
+            "en": "Preparation",
+            "de": "Vorbereitung"
           },
           "style": "boxes",
           "maximum": 3,
@@ -1437,35 +1467,40 @@
           "id": "unlock-1",
           "type": "checkbox",
           "label": {
-            "en": "extract the tablet from the muck."
+            "en": "extract the tablet from the muck.",
+            "de": "hole die Tafel aus dem Schlamm."
           }
         },
         {
           "id": "unlock-2",
           "type": "checkbox",
           "label": {
-            "en": "carefully clean it."
+            "en": "carefully clean it.",
+            "de": "reinige sie vorsichtig."
           }
         },
         {
           "id": "unlock-3",
           "type": "checkbox",
           "label": {
-            "en": "decipher the Maker-runes."
+            "en": "decipher the Maker-runes.",
+            "de": "entziffere die Erbauer-Runen."
           }
         },
         {
           "id": "unlock-4",
           "type": "checkbox",
           "label": {
-            "en": "study the runes for a few weeks."
+            "en": "study the runes for a few weeks.",
+            "de": "studiere die Runen ein paar Wochen lang."
           }
         },
         {
           "id": "unlock-5",
           "type": "checkbox",
           "label": {
-            "en": "practice casting the spell, at the risk of harming the nearby soil or waking something dangerous from the earth."
+            "en": "practice casting the spell, at the risk of harming the nearby soil or waking something dangerous from the earth.",
+            "de": "übe, den Zauber zu wirken, auf die Gefahr hin, den Boden in der Nähe zu schädigen oder etwas Gefährliches aus der Erde zu wecken."
           }
         },
         {
@@ -1576,7 +1611,8 @@
           "type": "item",
           "load": 1,
           "details": {
-            "en": "<i>crude</i>, <i>magical</i>"
+            "en": "<i>crude</i>, <i>magical</i>",
+            "de": "<i>roh</i>, <i>magisch</i>"
           }
         },
         {
@@ -1628,7 +1664,8 @@
           "id": "marks",
           "type": "track",
           "label": {
-            "en": "Marks"
+            "en": "Marks",
+            "de": "Male"
           },
           "style": "boxes",
           "maximum": 3
@@ -1837,21 +1874,24 @@
           "id": "unlock-1",
           "type": "checkbox",
           "label": {
-            "en": "wear it continuously for seven days and seven nights."
+            "en": "wear it continuously for seven days and seven nights.",
+            "de": "trage es ununterbrochen sieben Tage und sieben Nächte lang."
           }
         },
         {
           "id": "unlock-2",
           "type": "checkbox",
           "label": {
-            "en": "stalk a warm-blooded beast on a moonless night, smearing its blood on the fur."
+            "en": "stalk a warm-blooded beast on a moonless night, smearing its blood on the fur.",
+            "de": "pirsche einem warmblütigen Tier in einer mondlosen Nacht nach und schmiere sein Blut auf das Fell."
           }
         },
         {
           "id": "unlock-3",
           "type": "checkbox",
           "label": {
-            "en": "suffer (or self-inflict) a grievous wound while wearing the fur, drenching it in your own fresh blood."
+            "en": "suffer (or self-inflict) a grievous wound while wearing the fur, drenching it in your own fresh blood.",
+            "de": "erleide (oder füge dir selbst zu) eine schwere Wunde, während du das Fell trägst, und tränke es mit deinem eigenen frischen Blut."
           }
         },
         {
@@ -1868,7 +1908,8 @@
           "id": "charges",
           "type": "track",
           "label": {
-            "en": "Charges"
+            "en": "Charges",
+            "de": "Ladungen"
           },
           "style": "boxes",
           "maximum": 4,
@@ -1963,21 +2004,24 @@
           "id": "unlock-1",
           "type": "checkbox",
           "label": {
-            "en": "be marked by fire, losing yourself to the panic or pain of burning."
+            "en": "be marked by fire, losing yourself to the panic or pain of burning.",
+            "de": "werde vom Feuer gezeichnet und verliere dich in der Panik oder dem Schmerz des Verbrennens."
           }
         },
         {
           "id": "unlock-2",
           "type": "checkbox",
           "label": {
-            "en": "then, spend weeks in meditation upon the rug and studying the now-clear runes."
+            "en": "then, spend weeks in meditation upon the rug and studying the now-clear runes.",
+            "de": "verbringe dann Wochen in Meditation auf dem Teppich und studiere die nun klaren Runen."
           }
         },
         {
           "id": "unlock-3",
           "type": "checkbox",
           "label": {
-            "en": "allow yourself to be burned by a terrible flame, refusing to cry out and mastering your fear."
+            "en": "allow yourself to be burned by a terrible flame, refusing to cry out and mastering your fear.",
+            "de": "lass dich von einer schrecklichen Flamme verbrennen, ohne aufzuschreien, und bezwinge deine Angst."
           }
         },
         {
@@ -1994,7 +2038,8 @@
           "id": "heat",
           "type": "track",
           "label": {
-            "en": "Heat"
+            "en": "Heat",
+            "de": "Hitze"
           },
           "style": "boxes",
           "maximum": 6,
@@ -2073,7 +2118,8 @@
           "type": "item",
           "load": 1,
           "details": {
-            "en": "if stowed; <i>magical</i>"
+            "en": "if stowed; <i>magical</i>",
+            "de": "wenn verstaut; <i>magisch</i>"
           }
         },
         {
@@ -2081,7 +2127,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "This stiff, leathery mask looks a bit like melted wax. A large pearlescent sphere is embedded in the forehead. It seems to whisper as you move to put it on."
+            "en": "This stiff, leathery mask looks a bit like melted wax. A large pearlescent sphere is embedded in the forehead. It seems to whisper as you move to put it on.",
+            "de": "Diese steife, lederne Maske sieht ein wenig aus wie geschmolzenes Wachs. In die Stirn ist eine große, perlmuttartige Kugel eingelassen. Sie scheint zu flüstern, wenn du sie aufsetzen willst."
           }
         },
         {
@@ -2097,28 +2144,32 @@
           "id": "unlock-1",
           "type": "checkbox",
           "label": {
-            "en": "don the mask while alone, and wear it unseen for a night and a day."
+            "en": "don the mask while alone, and wear it unseen for a night and a day.",
+            "de": "setze die Maske auf, wenn du allein bist, und trage sie ungesehen eine Nacht und einen Tag lang."
           }
         },
         {
           "id": "unlock-2",
           "type": "checkbox",
           "label": {
-            "en": "watch someone unnoticed for a few hours, while you wear the mask."
+            "en": "watch someone unnoticed for a few hours, while you wear the mask.",
+            "de": "beobachte jemanden ein paar Stunden lang unbemerkt, während du die Maske trägst."
           }
         },
         {
           "id": "unlock-3",
           "type": "checkbox",
           "label": {
-            "en": "tell the mask a secret, something no one else knows about you (tell the GM and other players what it is)."
+            "en": "tell the mask a secret, something no one else knows about you (tell the GM and other players what it is).",
+            "de": "erzähle der Maske ein Geheimnis, etwas, das sonst niemand über dich weiß (sag der SL und den anderen Spielern, was es ist)."
           }
         },
         {
           "id": "unlock-4",
           "type": "checkbox",
           "label": {
-            "en": "tell the mask another person's secret, something that you've promised never to tell (tell the GM and other players what it is)."
+            "en": "tell the mask another person's secret, something that you've promised never to tell (tell the GM and other players what it is).",
+            "de": "erzähle der Maske das Geheimnis einer anderen Person, etwas, das du versprochen hast, nie zu erzählen (sag der SL und den anderen Spielern, was es ist)."
           }
         },
         {
@@ -2135,7 +2186,8 @@
           "id": "ken",
           "type": "track",
           "label": {
-            "en": "Ken"
+            "en": "Ken",
+            "de": "Kunde"
           },
           "style": "boxes",
           "maximum": 3,
@@ -2229,7 +2281,8 @@
           "id": "rule-1/hold",
           "type": "hold",
           "name": {
-            "en": "Ken"
+            "en": "Ken",
+            "de": "Kunde"
           },
           "gain": {
             "strongHit": 3,
@@ -2350,28 +2403,32 @@
           "id": "unlock-1",
           "type": "checkbox",
           "label": {
-            "en": "first dig up and clean the sphere."
+            "en": "first dig up and clean the sphere.",
+            "de": "grabe zuerst die Kugel aus und reinige sie."
           }
         },
         {
           "id": "unlock-2",
           "type": "checkbox",
           "label": {
-            "en": "spend weeks studying the glyphs."
+            "en": "spend weeks studying the glyphs.",
+            "de": "verbringe Wochen damit, die Glyphen zu studieren."
           }
         },
         {
           "id": "unlock-3",
           "type": "checkbox",
           "label": {
-            "en": "acquire some fresh ffyrnig root."
+            "en": "acquire some fresh ffyrnig root.",
+            "de": "besorge frische Ffyrnig-Wurzel."
           }
         },
         {
           "id": "unlock-4",
           "type": "checkbox",
           "label": {
-            "en": "acquire the bile of a wild boar."
+            "en": "acquire the bile of a wild boar.",
+            "de": "besorge die Galle eines Wildschweins."
           }
         },
         {
@@ -2387,7 +2444,8 @@
           "id": "unlock-5",
           "type": "checkbox",
           "label": {
-            "en": "you risk getting the recipe wrong, and lethally so."
+            "en": "you risk getting the recipe wrong, and lethally so.",
+            "de": "du riskierst, das Rezept falsch hinzubekommen, und zwar tödlich falsch."
           }
         },
         {
@@ -2493,7 +2551,8 @@
           "type": "item",
           "load": 1,
           "details": {
-            "en": "<i>close</i>, <i>crude</i>"
+            "en": "<i>close</i>, <i>crude</i>",
+            "de": "<i>nah</i>, <i>roh</i>"
           }
         },
         {
@@ -2518,21 +2577,24 @@
           "id": "unlock-1",
           "type": "checkbox",
           "label": {
-            "en": "restore the blade, which requires access to a smithy, a few weeks of work, and no small amount of skill."
+            "en": "restore the blade, which requires access to a smithy, a few weeks of work, and no small amount of skill.",
+            "de": "stelle die Klinge wieder her, wofür du Zugang zu einer Schmiede, ein paar Wochen Arbeit und nicht wenig Geschick brauchst."
           }
         },
         {
           "id": "unlock-2",
           "type": "checkbox",
           "label": {
-            "en": "commune with the spirit of fire within the steel (<b>Instinct</b> to seek glory), and convince it that you are worthy to wield the blade."
+            "en": "commune with the spirit of fire within the steel (<b>Instinct</b> to seek glory), and convince it that you are worthy to wield the blade.",
+            "de": "halte Zwiesprache mit dem Feuergeist im Stahl (<b>Instinkt</b>: Ruhm zu suchen) und überzeuge ihn, dass du würdig bist, die Klinge zu führen."
           }
         },
         {
           "id": "unlock-3",
           "type": "checkbox",
           "label": {
-            "en": "acquire a scabbard that can withstand the fire and heat of a forge."
+            "en": "acquire a scabbard that can withstand the fire and heat of a forge.",
+            "de": "besorge eine Scheide, die dem Feuer und der Hitze einer Schmiede standhält."
           }
         },
         {
@@ -2550,7 +2612,8 @@
           "type": "item",
           "load": 1,
           "details": {
-            "en": "<i>close</i>, <i>beautiful</i>, +1 damage, 1 piercing"
+            "en": "<i>close</i>, <i>beautiful</i>, +1 damage, 1 piercing",
+            "de": "<i>nah</i>, <i>schön</i>, +1 Schaden, 1 durchdringend"
           },
           "hidden": true
         },
@@ -2558,7 +2621,8 @@
           "id": "blaze",
           "type": "track",
           "label": {
-            "en": "Blaze"
+            "en": "Blaze",
+            "de": "Lodern"
           },
           "style": "boxes",
           "maximum": 5,
@@ -2693,21 +2757,24 @@
           "id": "unlock-1",
           "type": "checkbox",
           "label": {
-            "en": "learn the name of the bound spirit."
+            "en": "learn the name of the bound spirit.",
+            "de": "finde den Namen des gebundenen Geistes heraus."
           }
         },
         {
           "id": "unlock-2",
           "type": "checkbox",
           "label": {
-            "en": "decipher the word of command, embroidered in ancient Maker-script."
+            "en": "decipher the word of command, embroidered in ancient Maker-script.",
+            "de": "entziffere das Befehlswort, das in uralter Erbauer-Schrift eingestickt ist."
           }
         },
         {
           "id": "unlock-3",
           "type": "checkbox",
           "label": {
-            "en": "bend the spirit to your will, risking its (destructive) escape."
+            "en": "bend the spirit to your will, risking its (destructive) escape.",
+            "de": "beuge den Geist deinem Willen und riskiere dabei seine (zerstörerische) Flucht."
           }
         },
         {
@@ -2907,21 +2974,24 @@
           "id": "unlock-1",
           "type": "checkbox",
           "label": {
-            "en": "learn the secrets of its making (from a Fae, a spirit of the wild, or perhaps a favored servant of Danu)."
+            "en": "learn the secrets of its making (from a Fae, a spirit of the wild, or perhaps a favored servant of Danu).",
+            "de": "erfahre die Geheimnisse seiner Herstellung (von einem Fae, einem Geist der Wildnis oder vielleicht einem bevorzugten Diener der Danu)."
           }
         },
         {
           "id": "unlock-2",
           "type": "checkbox",
           "label": {
-            "en": "tan the leaf with a mix of lime-water, crow guano, the brain of a cave bear, and your own blood."
+            "en": "tan the leaf with a mix of lime-water, crow guano, the brain of a cave bear, and your own blood.",
+            "de": "gerbe das Blatt mit einer Mischung aus Kalkwasser, Krähenkot, dem Hirn eines Höhlenbären und deinem eigenen Blut."
           }
         },
         {
           "id": "unlock-3",
           "type": "checkbox",
           "label": {
-            "en": "have it fitted to your exact measurements by a tailor of <i>exceptional</i> skill."
+            "en": "have it fitted to your exact measurements by a tailor of <i>exceptional</i> skill.",
+            "de": "lass es von einem Schneider von <i>außergewöhnlichem</i> Können genau auf dich anpassen."
           }
         },
         {
@@ -3062,28 +3132,32 @@
           "id": "unlock-1",
           "type": "checkbox",
           "label": {
-            "en": "need a skilled carpetenter, good timber (Value 2), a new sail (Value 1), and a season spent on repairs."
+            "en": "need a skilled carpetenter, good timber (Value 2), a new sail (Value 1), and a season spent on repairs.",
+            "de": "brauchst einen geschickten Zimmermann, gutes Bauholz (Wert 2), ein neues Segel (Wert 1) und eine Jahreszeit für die Reparaturen."
           }
         },
         {
           "id": "unlock-2",
           "type": "checkbox",
           "label": {
-            "en": "risk damaging it further, and/or having it/the aetherium float away."
+            "en": "risk damaging it further, and/or having it/the aetherium float away.",
+            "de": "riskierst, es weiter zu beschädigen, und/oder dass es/das Ätherium davonschwebt."
           }
         },
         {
           "id": "unlock-3",
           "type": "checkbox",
           "label": {
-            "en": "must attune to the aetherium, so as to control how much it hovers."
+            "en": "must attune to the aetherium, so as to control how much it hovers.",
+            "de": "musst dich auf das Ätherium einstimmen, um zu steuern, wie stark es schwebt."
           }
         },
         {
           "id": "unlock-4",
           "type": "checkbox",
           "label": {
-            "en": "and another must spend a season learning to sail the thing, risking injury and damage to the craft."
+            "en": "and another must spend a season learning to sail the thing, risking injury and damage to the craft.",
+            "de": "und ein weiterer muss eine Jahreszeit damit verbringen, das Ding segeln zu lernen, und riskiert dabei Verletzungen und Schäden am Gefährt."
           }
         },
         {
@@ -3194,21 +3268,24 @@
           "id": "unlock-1",
           "type": "checkbox",
           "label": {
-            "en": "learn the name of the sorcerer whose hand this was."
+            "en": "learn the name of the sorcerer whose hand this was.",
+            "de": "finde den Namen des Zauberers heraus, dem diese Hand gehörte."
           }
         },
         {
           "id": "unlock-2",
           "type": "checkbox",
           "label": {
-            "en": "learn the words of power and the process below."
+            "en": "learn the words of power and the process below.",
+            "de": "lerne die Worte der Macht und den Ablauf unten."
           }
         },
         {
           "id": "unlock-3",
           "type": "checkbox",
           "label": {
-            "en": "on three seperate nights, soak a different piece of red crystal (Value 1) in a bowl of your own fresh blood (5 HP, mark a debility), chanting words of power throughout the night, and then set the still-dripping crystal in one of the rings that adorn the hand."
+            "en": "on three seperate nights, soak a different piece of red crystal (Value 1) in a bowl of your own fresh blood (5 HP, mark a debility), chanting words of power throughout the night, and then set the still-dripping crystal in one of the rings that adorn the hand.",
+            "de": "tränke in drei verschiedenen Nächten je ein anderes Stück roten Kristalls (Wert 1) in einer Schale deines eigenen frischen Blutes (5 HP, kreuze eine Schwäche an), sprich die ganze Nacht Worte der Macht und setze den noch tropfenden Kristall dann in einen der Ringe, die die Hand schmücken."
           }
         },
         {
@@ -3330,21 +3407,24 @@
           "id": "unlock-1",
           "type": "checkbox",
           "label": {
-            "en": "wear the ring continuously for 40 days, witnessing the sunrise each day."
+            "en": "wear the ring continuously for 40 days, witnessing the sunrise each day.",
+            "de": "trage den Ring 40 Tage lang ununterbrochen und sieh jeden Tag den Sonnenaufgang."
           }
         },
         {
           "id": "unlock-2",
           "type": "checkbox",
           "label": {
-            "en": "perform an act of charity while wearing the ring, one that changes the recipient's life."
+            "en": "perform an act of charity while wearing the ring, one that changes the recipient's life.",
+            "de": "vollbringe, während du den Ring trägst, eine wohltätige Tat, die das Leben des Empfängers verändert."
           }
         },
         {
           "id": "unlock-3",
           "type": "checkbox",
           "label": {
-            "en": "participate in the devout and proper worship of Helior."
+            "en": "participate in the devout and proper worship of Helior.",
+            "de": "nimm an der frommen und rechten Verehrung Heliors teil."
           }
         },
         {
@@ -3361,7 +3441,8 @@
           "id": "daylight",
           "type": "track",
           "label": {
-            "en": "Daylight"
+            "en": "Daylight",
+            "de": "Tageslicht"
           },
           "style": "boxes",
           "maximum": 3,
@@ -3430,7 +3511,8 @@
           "type": "item",
           "load": 1,
           "details": {
-            "en": "<i>beautiful, magical</i>"
+            "en": "<i>beautiful, magical</i>",
+            "de": "<i>schön</i>, <i>magisch</i>"
           }
         },
         {
@@ -3455,28 +3537,32 @@
           "id": "unlock-1",
           "type": "checkbox",
           "label": {
-            "en": "fill it with whisky or a similarly potent spirit."
+            "en": "fill it with whisky or a similarly potent spirit.",
+            "de": "fülle sie mit Whisky oder einem ähnlich starken Branntwein."
           }
         },
         {
           "id": "unlock-2",
           "type": "checkbox",
           "label": {
-            "en": "drink the contents in a single pull (mark <i>dazed</i>)."
+            "en": "drink the contents in a single pull (mark <i>dazed</i>).",
+            "de": "trink den Inhalt in einem Zug aus (kreuze <i>dazed</i> an)."
           }
         },
         {
           "id": "unlock-3",
           "type": "checkbox",
           "label": {
-            "en": "risk blacking out, acting the fool, or at least marking more debilties."
+            "en": "risk blacking out, acting the fool, or at least marking more debilties.",
+            "de": "riskiere, das Bewusstsein zu verlieren, dich zum Narren zu machen oder zumindest weitere Schwächen anzukreuzen."
           }
         },
         {
           "id": "unlock-4",
           "type": "checkbox",
           "label": {
-            "en": "survive the storm you summon as a result (see reverse)."
+            "en": "survive the storm you summon as a result (see reverse).",
+            "de": "überlebe den Sturm, den du dadurch heraufbeschwörst (siehe Rückseite)."
           }
         },
         {
@@ -3637,21 +3723,24 @@
           "id": "unlock-1",
           "type": "checkbox",
           "label": {
-            "en": "decipher the script, written in a form of the Rime Lords' alphabet."
+            "en": "decipher the script, written in a form of the Rime Lords' alphabet.",
+            "de": "entziffere die Schrift, die in einer Form des Alphabets der Reifherren geschrieben ist."
           }
         },
         {
           "id": "unlock-2",
           "type": "checkbox",
           "label": {
-            "en": "spend months studying the text and practicing the techniques therein."
+            "en": "spend months studying the text and practicing the techniques therein.",
+            "de": "verbringe Monate damit, den Text zu studieren und die darin beschriebenen Techniken zu üben."
           }
         },
         {
           "id": "unlock-3",
           "type": "checkbox",
           "label": {
-            "en": "risk permanently damaging your health as you master them."
+            "en": "risk permanently damaging your health as you master them.",
+            "de": "riskiere, deiner Gesundheit dauerhaft zu schaden, während du sie meisterst."
           }
         },
         {
@@ -3821,28 +3910,32 @@
           "id": "unlock-1",
           "type": "checkbox",
           "label": {
-            "en": "wash its surface with your own fresh blood (lose 1d10 HP and mark a debility)."
+            "en": "wash its surface with your own fresh blood (lose 1d10 HP and mark a debility).",
+            "de": "wasche seine Oberfläche mit deinem eigenen frischen Blut (verliere 1d10 HP und kreuze eine Schwäche an)."
           }
         },
         {
           "id": "unlock-2",
           "type": "checkbox",
           "label": {
-            "en": "commune with the spirit of the haughty Green Lord to whom this jar is bound."
+            "en": "commune with the spirit of the haughty Green Lord to whom this jar is bound.",
+            "de": "halte Zwiesprache mit dem Geist des hochmütigen Grünen Herrn, an den dieses Gefäß gebunden ist."
           }
         },
         {
           "id": "unlock-3",
           "type": "checkbox",
           "label": {
-            "en": "learn to use the red crystals to torment the Green Lord's spirit."
+            "en": "learn to use the red crystals to torment the Green Lord's spirit.",
+            "de": "lerne, die roten Kristalle zu nutzen, um den Geist des Grünen Herrn zu quälen."
           }
         },
         {
           "id": "unlock-4",
           "type": "checkbox",
           "label": {
-            "en": "convince the bound Green Lord spirit to change your form."
+            "en": "convince the bound Green Lord spirit to change your form.",
+            "de": "überzeuge den gebundenen Geist des Grünen Herrn, deine Gestalt zu verändern."
           }
         },
         {
@@ -3868,7 +3961,8 @@
           "id": "ire",
           "type": "track",
           "label": {
-            "en": "Ire"
+            "en": "Ire",
+            "de": "Groll"
           },
           "style": "boxes",
           "maximum": 9,
@@ -4027,28 +4121,32 @@
           "id": "unlock-1",
           "type": "checkbox",
           "label": {
-            "en": "you must translate the letter."
+            "en": "you must translate the letter.",
+            "de": "du musst den Brief übersetzen."
           }
         },
         {
           "id": "unlock-2",
           "type": "checkbox",
           "label": {
-            "en": "it'll take a few weeks of dedicated study."
+            "en": "it'll take a few weeks of dedicated study.",
+            "de": "es braucht ein paar Wochen eifrigen Studiums."
           }
         },
         {
           "id": "unlock-3",
           "type": "checkbox",
           "label": {
-            "en": "you'll use up one of the aetherium ingots (or another source of aetherium)."
+            "en": "you'll use up one of the aetherium ingots (or another source of aetherium).",
+            "de": "du verbrauchst einen der Ätherium-Barren (oder eine andere Ätherium-Quelle)."
           }
         },
         {
           "id": "unlock-4",
           "type": "checkbox",
           "label": {
-            "en": "you risk electrocuting yourself and/or using up the other ingot."
+            "en": "you risk electrocuting yourself and/or using up the other ingot.",
+            "de": "du riskierst, dir einen Stromschlag zu versetzen und/oder den anderen Barren zu verbrauchen."
           }
         },
         {
@@ -4092,10 +4190,12 @@
           "id": "rule-1/results",
           "type": "results",
           "strongHit": {
-            "en": "You absorb the power and gain 1d8 HP (even if this puts you above your max HP); <b>but</b>"
+            "en": "You absorb the power and gain 1d8 HP (even if this puts you above your max HP); <b>but</b>",
+            "de": "Du nimmst die Kraft auf und erhältst 1d8 HP (selbst wenn du damit über deine max. HP kommst); <b>aber</b>"
           },
           "weakHit": {
-            "en": "You absorb the power and gain 1d8 HP (even if this puts you above your max HP); <b>but</b>\nThe aetherium is drained and crumbles into a chalky mass of verdigris."
+            "en": "You absorb the power and gain 1d8 HP (even if this puts you above your max HP); <b>but</b>\nThe aetherium is drained and crumbles into a chalky mass of verdigris.",
+            "de": "Du nimmst die Kraft auf und erhältst 1d8 HP (selbst wenn du damit über deine max. HP kommst); <b>aber</b>\nDas Ätherium ist erschöpft und zerfällt zu einer kreidigen Masse aus Grünspan."
           },
           "hidden": true
         },
@@ -4162,7 +4262,8 @@
           "type": "item",
           "load": 1,
           "details": {
-            "en": "<i>beautiful</i>, <i>fragile</i>"
+            "en": "<i>beautiful</i>, <i>fragile</i>",
+            "de": "<i>schön</i>, <i>zerbrechlich</i>"
           }
         },
         {
@@ -4187,35 +4288,40 @@
           "id": "unlock-1",
           "type": "checkbox",
           "label": {
-            "en": "have some talent for magic."
+            "en": "have some talent for magic.",
+            "de": "eine gewisse Begabung für Magie haben."
           }
         },
         {
           "id": "unlock-2",
           "type": "checkbox",
           "label": {
-            "en": "decipher the Rime Lord glyphs."
+            "en": "decipher the Rime Lord glyphs.",
+            "de": "entziffere die Glyphen der Reifherren."
           }
         },
         {
           "id": "unlock-3",
           "type": "checkbox",
           "label": {
-            "en": "spend a few months practicing the meditative techniques it describes."
+            "en": "spend a few months practicing the meditative techniques it describes.",
+            "de": "verbringe ein paar Monate damit, die darin beschriebenen Meditationstechniken zu üben."
           }
         },
         {
           "id": "unlock-4",
           "type": "checkbox",
           "label": {
-            "en": "describe and name the tiny spiritconstruct that you wish to create:"
+            "en": "describe and name the tiny spiritconstruct that you wish to create:",
+            "de": "beschreibe und benenne das winzige Geisterkonstrukt, das du erschaffen willst:"
           }
         },
         {
           "id": "unlock-5",
           "type": "checkbox",
           "label": {
-            "en": "permanently sacrifice 2 HP to invest the tulpa with \"life.\""
+            "en": "permanently sacrifice 2 HP to invest the tulpa with \"life.\"",
+            "de": "opfere dauerhaft 2 HP, um der Tulpa „Leben“ einzuhauchen."
           }
         },
         {
@@ -4469,21 +4575,24 @@
           "id": "unlock-1",
           "type": "checkbox",
           "label": {
-            "en": "grasp it firmly and deliver a solid, mighty blow, rolling +CON: <b>on a 10+</b>, you've got it; <b>on a 7-9</b>, mark a debility and you'll need to try again; <b>on a 6-</b>, ask the GM what goes terribly wrong."
+            "en": "grasp it firmly and deliver a solid, mighty blow, rolling +CON: <b>on a 10+</b>, you've got it; <b>on a 7-9</b>, mark a debility and you'll need to try again; <b>on a 6-</b>, ask the GM what goes terribly wrong.",
+            "de": "ergreife ihn fest und führe einen kräftigen, mächtigen Schlag, würfle +CON: <b>bei 10+</b> hast du es geschafft; <b>bei 7–9</b> kreuze eine Schwäche an und du musst es erneut versuchen; <b>bei 6-</b> frag die SL, was furchtbar schiefgeht."
           }
         },
         {
           "id": "unlock-2",
           "type": "checkbox",
           "label": {
-            "en": "spend a week or so learning to control the ringing chime."
+            "en": "spend a week or so learning to control the ringing chime.",
+            "de": "verbringe etwa eine Woche damit, den klingenden Ton beherrschen zu lernen."
           }
         },
         {
           "id": "unlock-3",
           "type": "checkbox",
           "label": {
-            "en": "you risk permanent harm to your hearing and major damage to anything nearby while you practice."
+            "en": "you risk permanent harm to your hearing and major damage to anything nearby while you practice.",
+            "de": "du riskierst bleibende Schäden an deinem Gehör und große Schäden an allem in der Nähe, während du übst."
           }
         },
         {
@@ -4614,14 +4723,16 @@
           "id": "unlock-1",
           "type": "checkbox",
           "label": {
-            "en": "wearing it for three days and three long, long nights, suffering through the nightmares."
+            "en": "wearing it for three days and three long, long nights, suffering through the nightmares.",
+            "de": "indem du es drei Tage und drei lange, lange Nächte trägst und die Albträume durchstehst."
           }
         },
         {
           "id": "unlock-2",
           "type": "checkbox",
           "label": {
-            "en": "bringing to heel the slavering wraiths that are tethered to it."
+            "en": "bringing to heel the slavering wraiths that are tethered to it.",
+            "de": "indem du die geifernden Gespenster bändigst, die daran gebunden sind."
           }
         },
         {
@@ -4831,28 +4942,32 @@
           "id": "unlock-1",
           "type": "checkbox",
           "label": {
-            "en": "personally extract a large ◇ hunk of crystal (Value 1) from the vein."
+            "en": "personally extract a large ◇ hunk of crystal (Value 1) from the vein.",
+            "de": "brich selbst einen großen ◇ Brocken Kristall (Wert 1) aus der Ader."
           }
         },
         {
           "id": "unlock-2",
           "type": "checkbox",
           "label": {
-            "en": "have a gemcutter shape and polish it into a perfect sphere (a Value 1 job)."
+            "en": "have a gemcutter shape and polish it into a perfect sphere (a Value 1 job).",
+            "de": "lass ihn von einem Edelsteinschleifer zu einer vollkommenen Kugel schleifen und polieren (ein Auftrag von Wert 1)."
           }
         },
         {
           "id": "unlock-3",
           "type": "checkbox",
           "label": {
-            "en": "learn the sacred words for imbuing a moonstone with light and then calling that light forth."
+            "en": "learn the sacred words for imbuing a moonstone with light and then calling that light forth.",
+            "de": "lerne die heiligen Worte, um einen Mondstein mit Licht zu erfüllen und dieses Licht dann hervorzurufen."
           }
         },
         {
           "id": "unlock-4",
           "type": "checkbox",
           "label": {
-            "en": "spend three nights under the full moon, speaking the sacred words, risking a mistake that ruins the moonstone or at least wastes your efforts this month."
+            "en": "spend three nights under the full moon, speaking the sacred words, risking a mistake that ruins the moonstone or at least wastes your efforts this month.",
+            "de": "verbringe drei Nächte unter dem Vollmond und sprich die heiligen Worte, wobei du einen Fehler riskierst, der den Mondstein ruiniert oder zumindest deine Mühen dieses Monats zunichtemacht."
           }
         },
         {
@@ -4870,7 +4985,8 @@
           "type": "item",
           "load": 1,
           "details": {
-            "en": "<i>beautiful, magical</i>, <i>fragile</i>,"
+            "en": "<i>beautiful, magical</i>, <i>fragile</i>,",
+            "de": "<i>schön</i>, <i>magisch</i>, <i>zerbrechlich</i>,"
           },
           "hidden": true
         },
@@ -4964,21 +5080,24 @@
           "id": "unlock-1",
           "type": "checkbox",
           "label": {
-            "en": "follow the twisting paths in silence, until you spy the White Hart."
+            "en": "follow the twisting paths in silence, until you spy the White Hart.",
+            "de": "folge den gewundenen Pfaden schweigend, bis du den Weißen Hirsch erblickst."
           }
         },
         {
           "id": "unlock-2",
           "type": "checkbox",
           "label": {
-            "en": "chase the Hart for miles and miles, until it leads you to the Tree of Nerth."
+            "en": "chase the Hart for miles and miles, until it leads you to the Tree of Nerth.",
+            "de": "jage den Hirsch meilenweit, bis er dich zum Baum von Nerth führt."
           }
         },
         {
           "id": "unlock-3",
           "type": "checkbox",
           "label": {
-            "en": "wrestle the strange serpent that lives in the tree (<i>Book II</i>, page 371), crushing the life from it and eating its still-warm heart."
+            "en": "wrestle the strange serpent that lives in the tree (<i>Book II</i>, page 371), crushing the life from it and eating its still-warm heart.",
+            "de": "ringe mit der seltsamen Schlange, die im Baum lebt (<i>Buch II</i>, Seite 371), drück ihr das Leben aus dem Leib und iss ihr noch warmes Herz."
           }
         },
         {
@@ -5004,7 +5123,8 @@
           "id": "vitality",
           "type": "track",
           "label": {
-            "en": "Vitality"
+            "en": "Vitality",
+            "de": "Lebenskraft"
           },
           "style": "boxes",
           "maximum": 3,
@@ -5149,14 +5269,16 @@
           "id": "unlock-1",
           "type": "checkbox",
           "label": {
-            "en": "need help from a Fae poet, or perhaps one of the Forest Folk; or..."
+            "en": "need help from a Fae poet, or perhaps one of the Forest Folk; or...",
+            "de": "brauchst die Hilfe eines Fae-Dichters oder vielleicht eines vom Waldvolk; oder …"
           }
         },
         {
           "id": "unlock-2",
           "type": "checkbox",
           "label": {
-            "en": "risk getting the recipe wrong, poisoning or cursing whoever drinks the wine you brew."
+            "en": "risk getting the recipe wrong, poisoning or cursing whoever drinks the wine you brew.",
+            "de": "riskierst, das Rezept falsch hinzubekommen, und vergiftest oder verfluchst jeden, der den Wein trinkt, den du braust."
           }
         },
         {
@@ -5173,7 +5295,8 @@
           "id": "lost-memories",
           "type": "track",
           "label": {
-            "en": "Lost memories"
+            "en": "Lost memories",
+            "de": "Verlorene Erinnerungen"
           },
           "style": "boxes",
           "maximum": 6,
@@ -5308,35 +5431,40 @@
           "id": "unlock-1",
           "type": "checkbox",
           "label": {
-            "en": "translate the archaic dialect."
+            "en": "translate the archaic dialect.",
+            "de": "übersetze den altertümlichen Dialekt."
           }
         },
         {
           "id": "unlock-2",
           "type": "checkbox",
           "label": {
-            "en": "find a portal (other than the one depicted in the missive)."
+            "en": "find a portal (other than the one depicted in the missive).",
+            "de": "finde ein Portal (ein anderes als das in der Botschaft abgebildete)."
           }
         },
         {
           "id": "unlock-3",
           "type": "checkbox",
           "label": {
-            "en": "determine how to \"invoke the axiom of local contagion.\""
+            "en": "determine how to \"invoke the axiom of local contagion.\"",
+            "de": "finde heraus, wie man „das Axiom der örtlichen Ansteckung anruft“."
           }
         },
         {
           "id": "unlock-4",
           "type": "checkbox",
           "label": {
-            "en": "acquire a pouch of powdered cinnabar ◇ (1d4+8 uses, Value 2)."
+            "en": "acquire a pouch of powdered cinnabar ◇ (1d4+8 uses, Value 2).",
+            "de": "besorge einen Beutel Zinnoberpulver ◇ (1d4+8 Anwendungen, Wert 2)."
           }
         },
         {
           "id": "unlock-5",
           "type": "checkbox",
           "label": {
-            "en": "attempt casting the spell the first time, and risk miscasting it."
+            "en": "attempt casting the spell the first time, and risk miscasting it.",
+            "de": "versuche zum ersten Mal, den Zauber zu wirken, und riskiere, dass er misslingt."
           }
         },
         {
@@ -5481,14 +5609,16 @@
           "id": "unlock-1",
           "type": "checkbox",
           "label": {
-            "en": "it'll take days of careful transcription, haunted by morose shades."
+            "en": "it'll take days of careful transcription, haunted by morose shades.",
+            "de": "es braucht Tage sorgfältigen Abschreibens, heimgesucht von trübsinnigen Schatten."
           }
         },
         {
           "id": "unlock-2",
           "type": "checkbox",
           "label": {
-            "en": "you risk succumbing to the ennui of the place."
+            "en": "you risk succumbing to the ennui of the place.",
+            "de": "du riskierst, der Schwermut des Ortes zu erliegen."
           }
         },
         {
@@ -5662,28 +5792,32 @@
           "id": "unlock-1",
           "type": "checkbox",
           "label": {
-            "en": "commune with the chthonic spirit that dwells within (<b>Instinct</b> to hoard secrets)."
+            "en": "commune with the chthonic spirit that dwells within (<b>Instinct</b> to hoard secrets).",
+            "de": "halte Zwiesprache mit dem chthonischen Geist, der darin wohnt (<b>Instinkt</b>: Geheimnisse zu horten)."
           }
         },
         {
           "id": "unlock-2",
           "type": "checkbox",
           "label": {
-            "en": "convince it to teach you both the secret recipe and song required to make its magic work."
+            "en": "convince it to teach you both the secret recipe and song required to make its magic work.",
+            "de": "überzeuge ihn, dich sowohl das geheime Rezept als auch das Lied zu lehren, die für seine Magie nötig sind."
           }
         },
         {
           "id": "unlock-3",
           "type": "checkbox",
           "label": {
-            "en": "acquire the reagents required for the recipe (Value 1)."
+            "en": "acquire the reagents required for the recipe (Value 1).",
+            "de": "besorge die für das Rezept nötigen Zutaten (Wert 1)."
           }
         },
         {
           "id": "unlock-4",
           "type": "checkbox",
           "label": {
-            "en": "manage to sing the secret song for a day and night, without pause."
+            "en": "manage to sing the secret song for a day and night, without pause.",
+            "de": "schaffe es, das geheime Lied einen Tag und eine Nacht ohne Pause zu singen."
           }
         },
         {
@@ -5700,7 +5834,8 @@
           "id": "uses",
           "type": "track",
           "label": {
-            "en": "Uses"
+            "en": "Uses",
+            "de": "Anwendungen"
           },
           "style": "boxes",
           "maximum": 3,
@@ -5805,21 +5940,24 @@
           "id": "unlock-1",
           "type": "checkbox",
           "label": {
-            "en": "find and reveal the hidden runes that anchor the magic."
+            "en": "find and reveal the hidden runes that anchor the magic.",
+            "de": "finde und enthülle die verborgenen Runen, die die Magie verankern."
           }
         },
         {
           "id": "unlock-2",
           "type": "checkbox",
           "label": {
-            "en": "spend a few hours copying them, risking an error."
+            "en": "spend a few hours copying them, risking an error.",
+            "de": "verbringe ein paar Stunden damit, sie abzuschreiben, und riskiere einen Fehler."
           }
         },
         {
           "id": "unlock-3",
           "type": "checkbox",
           "label": {
-            "en": "spend weeks tracing the runes on objects, until they gleam silver and vanish."
+            "en": "spend weeks tracing the runes on objects, until they gleam silver and vanish.",
+            "de": "verbringe Wochen damit, die Runen auf Gegenstände nachzuzeichnen, bis sie silbern glänzen und verschwinden."
           }
         },
         {
@@ -5966,21 +6104,24 @@
           "id": "unlock-1",
           "type": "checkbox",
           "label": {
-            "en": "consult with a disciple of the Rime Lords (or one of their troves of lore) to learn the recipe and mantra that makes the lamp work."
+            "en": "consult with a disciple of the Rime Lords (or one of their troves of lore) to learn the recipe and mantra that makes the lamp work.",
+            "de": "befrage einen Jünger der Reifherren (oder einen ihrer Wissensschätze), um das Rezept und das Mantra zu lernen, die die Lampe zum Leuchten bringen."
           }
         },
         {
           "id": "unlock-2",
           "type": "checkbox",
           "label": {
-            "en": "acquire the special ingredients for the clarified mammoth-butter to be burned in the lamp (Value 1)."
+            "en": "acquire the special ingredients for the clarified mammoth-butter to be burned in the lamp (Value 1).",
+            "de": "besorge die besonderen Zutaten für die geklärte Mammutbutter, die in der Lampe verbrannt wird (Wert 1)."
           }
         },
         {
           "id": "unlock-3",
           "type": "checkbox",
           "label": {
-            "en": "risk drawing the attention of one or more wraiths when you first light the lamp and utter the incantation."
+            "en": "risk drawing the attention of one or more wraiths when you first light the lamp and utter the incantation.",
+            "de": "riskiere, die Aufmerksamkeit eines oder mehrerer Gespenster auf dich zu ziehen, wenn du die Lampe zum ersten Mal anzündest und die Beschwörung sprichst."
           }
         },
         {
@@ -6142,35 +6283,40 @@
           "id": "unlock-1",
           "type": "checkbox",
           "label": {
-            "en": "roll +INT to open the box: <b>on a 10+</b>, it takes a few days of fiddling; <b>on a 7-9</b>, it takes a few obsessive weeks; <b>on a 6-</b>, it's beyond you."
+            "en": "roll +INT to open the box: <b>on a 10+</b>, it takes a few days of fiddling; <b>on a 7-9</b>, it takes a few obsessive weeks; <b>on a 6-</b>, it's beyond you.",
+            "de": "würfle +INT, um die Schachtel zu öffnen: <b>bei 10+</b> braucht es ein paar Tage Tüftelei; <b>bei 7–9</b> ein paar besessene Wochen; <b>bei 6-</b> übersteigt es deine Fähigkeiten."
           }
         },
         {
           "id": "unlock-2",
           "type": "checkbox",
           "label": {
-            "en": "spend a season deciphering the symbols etched along the inside."
+            "en": "spend a season deciphering the symbols etched along the inside.",
+            "de": "verbringe eine Jahreszeit damit, die Symbole zu entziffern, die innen eingeätzt sind."
           }
         },
         {
           "id": "unlock-3",
           "type": "checkbox",
           "label": {
-            "en": "risk never being able to decipher the symbols, and/or developing some mental quirk as you do so."
+            "en": "risk never being able to decipher the symbols, and/or developing some mental quirk as you do so.",
+            "de": "riskiere, die Symbole nie entziffern zu können, und/oder dabei eine geistige Marotte zu entwickeln."
           }
         },
         {
           "id": "unlock-4",
           "type": "checkbox",
           "label": {
-            "en": "commune with a primordial spirit and learn the Silent Words from it."
+            "en": "commune with a primordial spirit and learn the Silent Words from it.",
+            "de": "halte Zwiesprache mit einem urzeitlichen Geist und lerne von ihm die Stillen Worte."
           }
         },
         {
           "id": "unlock-5",
           "type": "checkbox",
           "label": {
-            "en": "spend a few weeks practicing the spell, risking all sorts of harm and collateral damage."
+            "en": "spend a few weeks practicing the spell, risking all sorts of harm and collateral damage.",
+            "de": "verbringe ein paar Wochen damit, den Zauber zu üben, und riskiere allerlei Schaden und Kollateralschäden."
           }
         },
         {
@@ -6380,14 +6526,16 @@
           "id": "unlock-1",
           "type": "checkbox",
           "label": {
-            "en": "purify yourself in fresh, clean water."
+            "en": "purify yourself in fresh, clean water.",
+            "de": "reinige dich in frischem, klarem Wasser."
           }
         },
         {
           "id": "unlock-2",
           "type": "checkbox",
           "label": {
-            "en": "calm your mind, gaze upon the sigil, and roll +WIS: <b>on a 10+</b>, the sigil becomes clear; <b>on a 7-9</b>, the sigil will become clear after a few more days in contemplation;"
+            "en": "calm your mind, gaze upon the sigil, and roll +WIS: <b>on a 10+</b>, the sigil becomes clear; <b>on a 7-9</b>, the sigil will become clear after a few more days in contemplation;",
+            "de": "beruhige deinen Geist, betrachte das Siegel und würfle +WIS: <b>bei 10+</b> wird das Siegel klar; <b>bei 7–9</b> wird das Siegel nach ein paar weiteren Tagen der Betrachtung klar;"
           }
         },
         {
@@ -6403,7 +6551,8 @@
           "id": "unlock-3",
           "type": "checkbox",
           "label": {
-            "en": "spend a few days memorizing and practicing the sigil."
+            "en": "spend a few days memorizing and practicing the sigil.",
+            "de": "verbringe ein paar Tage damit, das Siegel auswendig zu lernen und zu üben."
           }
         },
         {
@@ -6525,21 +6674,24 @@
           "id": "unlock-1",
           "type": "checkbox",
           "label": {
-            "en": "imbibe a prodigious, dangerous quantity of alcohol."
+            "en": "imbibe a prodigious, dangerous quantity of alcohol.",
+            "de": "trink eine gewaltige, gefährliche Menge Alkohol."
           }
         },
         {
           "id": "unlock-2",
           "type": "checkbox",
           "label": {
-            "en": "while thoroughly drunk, commune with the tethered spirits (<b>Instinct</b> to be genuinely, awkwardly caring and giving) and win their friendship."
+            "en": "while thoroughly drunk, commune with the tethered spirits (<b>Instinct</b> to be genuinely, awkwardly caring and giving) and win their friendship.",
+            "de": "halte im Vollrausch Zwiesprache mit den gebundenen Geistern (<b>Instinkt</b>: aufrichtig und unbeholfen fürsorglich und großzügig zu sein) und gewinne ihre Freundschaft."
           }
         },
         {
           "id": "unlock-3",
           "type": "checkbox",
           "label": {
-            "en": "feed the satchel 1 Surplus of freshly harvested foodstuffs (which shouldn't possibly fit, but does)."
+            "en": "feed the satchel 1 Surplus of freshly harvested foodstuffs (which shouldn't possibly fit, but does).",
+            "de": "füttere den Ranzen mit 1 Überschuss frisch geernteter Lebensmittel (die unmöglich hineinpassen sollten, es aber tun)."
           }
         },
         {
@@ -6710,28 +6862,32 @@
           "id": "unlock-1",
           "type": "checkbox",
           "label": {
-            "en": "decipher the meaning of the runes, and identify the missing ones."
+            "en": "decipher the meaning of the runes, and identify the missing ones.",
+            "de": "entschlüssele die Bedeutung der Runen und finde die fehlenden heraus."
           }
         },
         {
           "id": "unlock-2",
           "type": "checkbox",
           "label": {
-            "en": "finish the etchings, risking an error that will make the next step fail."
+            "en": "finish the etchings, risking an error that will make the next step fail.",
+            "de": "vollende die Ätzungen und riskiere einen Fehler, der den nächsten Schritt scheitern lässt."
           }
         },
         {
           "id": "unlock-3",
           "type": "checkbox",
           "label": {
-            "en": "heat the iron red-hot and let yourself be branded (lose 3d6 HP), the runes fading from the iron and searing themselves upon your soul."
+            "en": "heat the iron red-hot and let yourself be branded (lose 3d6 HP), the runes fading from the iron and searing themselves upon your soul.",
+            "de": "erhitze das Eisen rotglühend und lass dich brandmarken (verliere 3d6 HP); die Runen verblassen vom Eisen und brennen sich in deine Seele."
           }
         },
         {
           "id": "unlock-4",
           "type": "checkbox",
           "label": {
-            "en": "allow the wound to heal and scar, without the aid of any magic."
+            "en": "allow the wound to heal and scar, without the aid of any magic.",
+            "de": "lass die Wunde ohne jede Magie heilen und vernarben."
           }
         },
         {
@@ -6815,10 +6971,12 @@
           "id": "rule-1/results",
           "type": "results",
           "strongHit": {
-            "en": "Your hands blaze like white-hot iron (see below); <b>but</b>\nFirst pick 1; <b>and</b>"
+            "en": "Your hands blaze like white-hot iron (see below); <b>but</b>\nFirst pick 1; <b>and</b>",
+            "de": "Deine Hände lodern wie weißglühendes Eisen (siehe unten); <b>aber</b>\nWähle zuerst 1; <b>und</b>"
           },
           "weakHit": {
-            "en": "Your hands blaze like white-hot iron (see below); <b>but</b>\nFirst pick 2:\n• It takes minutes of intense focus\n• It burns your life force; lose 2d4 HP\n• The pain is terrible; mark a debility"
+            "en": "Your hands blaze like white-hot iron (see below); <b>but</b>\nFirst pick 2:\n• It takes minutes of intense focus\n• It burns your life force; lose 2d4 HP\n• The pain is terrible; mark a debility",
+            "de": "Deine Hände lodern wie weißglühendes Eisen (siehe unten); <b>aber</b>\nWähle zuerst 2:\n• Es braucht Minuten intensiver Konzentration\n• Es verbrennt deine Lebenskraft; verliere 2d4 HP\n• Der Schmerz ist furchtbar; kreuze eine Schwäche an"
           },
           "miss": {
             "en": "Whatever else the GM says, you cannot do this again until you Convalesce.",
@@ -6915,21 +7073,24 @@
           "id": "unlock-1",
           "type": "checkbox",
           "label": {
-            "en": "you must spend a few days studying the runes and memorizing their sequence."
+            "en": "you must spend a few days studying the runes and memorizing their sequence.",
+            "de": "du musst ein paar Tage damit verbringen, die Runen zu studieren und ihre Reihenfolge auswendig zu lernen."
           }
         },
         {
           "id": "unlock-2",
           "type": "checkbox",
           "label": {
-            "en": "you must meditate for a few weeks on the magic that infuses them."
+            "en": "you must meditate for a few weeks on the magic that infuses them.",
+            "de": "du musst ein paar Wochen über die Magie meditieren, die sie durchdringt."
           }
         },
         {
           "id": "unlock-3",
           "type": "checkbox",
           "label": {
-            "en": "you risk triggering the spell contained in the runes, and collapsing the entire structure."
+            "en": "you risk triggering the spell contained in the runes, and collapsing the entire structure.",
+            "de": "du riskierst, den in den Runen enthaltenen Zauber auszulösen und das ganze Bauwerk zum Einsturz zu bringen."
           }
         },
         {
@@ -7051,28 +7212,32 @@
           "id": "unlock-1",
           "type": "checkbox",
           "label": {
-            "en": "you must carefully restore the runes over a few weeks of work."
+            "en": "you must carefully restore the runes over a few weeks of work.",
+            "de": "du musst die Runen in ein paar Wochen Arbeit sorgfältig wiederherstellen."
           }
         },
         {
           "id": "unlock-2",
           "type": "checkbox",
           "label": {
-            "en": "you risk ruining them as you work."
+            "en": "you risk ruining them as you work.",
+            "de": "du riskierst, sie bei der Arbeit zu ruinieren."
           }
         },
         {
           "id": "unlock-3",
           "type": "checkbox",
           "label": {
-            "en": "you must decipher the old writings, which are similar to Stone Lord runes."
+            "en": "you must decipher the old writings, which are similar to Stone Lord runes.",
+            "de": "du musst die alten Schriften entziffern, die den Runen der Steinherren ähneln."
           }
         },
         {
           "id": "unlock-4",
           "type": "checkbox",
           "label": {
-            "en": "it will then take a few days of study."
+            "en": "it will then take a few days of study.",
+            "de": "danach braucht es ein paar Tage Studium."
           }
         },
         {
@@ -7224,28 +7389,32 @@
           "id": "unlock-1",
           "type": "checkbox",
           "label": {
-            "en": "spend a season wearing the ring and contemplating the glyph."
+            "en": "spend a season wearing the ring and contemplating the glyph.",
+            "de": "verbringe eine Jahreszeit damit, den Ring zu tragen und die Glyphe zu betrachten."
           }
         },
         {
           "id": "unlock-2",
           "type": "checkbox",
           "label": {
-            "en": "get used to the headaches & nausea that come from wearing the ring."
+            "en": "get used to the headaches & nausea that come from wearing the ring.",
+            "de": "gewöhne dich an die Kopfschmerzen und die Übelkeit, die das Tragen des Rings mit sich bringt."
           }
         },
         {
           "id": "unlock-3",
           "type": "checkbox",
           "label": {
-            "en": "spend 1 of your follower's Loyalty to charge the ring."
+            "en": "spend 1 of your follower's Loyalty to charge the ring.",
+            "de": "gib 1 Loyalität deines Gefolgsmanns aus, um den Ring aufzuladen."
           }
         },
         {
           "id": "unlock-4",
           "type": "checkbox",
           "label": {
-            "en": "attempt to influence one of your followers with the ring, at the risk of failing to ever master its power and/or alienating your follower(s)."
+            "en": "attempt to influence one of your followers with the ring, at the risk of failing to ever master its power and/or alienating your follower(s).",
+            "de": "versuche, einen deiner Gefolgsleute mit dem Ring zu beeinflussen, auf die Gefahr hin, seine Macht nie zu meistern und/oder deine Gefolgsleute zu verprellen."
           }
         },
         {
@@ -7388,14 +7557,16 @@
           "id": "unlock-1",
           "type": "checkbox",
           "label": {
-            "en": "you must first decipher the notes, which will take a few weeks of effort."
+            "en": "you must first decipher the notes, which will take a few weeks of effort.",
+            "de": "du musst zuerst die Noten entziffern, was ein paar Wochen Mühe kostet."
           }
         },
         {
           "id": "unlock-2",
           "type": "checkbox",
           "label": {
-            "en": "the first time you use the flute, you risk getting the music wrong and aggravating the dool spirit."
+            "en": "the first time you use the flute, you risk getting the music wrong and aggravating the dool spirit.",
+            "de": "wenn du die Flöte zum ersten Mal benutzt, riskierst du, die Musik falsch zu spielen und den Dool-Geist zu verärgern."
           }
         },
         {
@@ -7595,28 +7766,32 @@
           "id": "unlock-1",
           "type": "checkbox",
           "label": {
-            "en": "figure out the shape of the missing and damaged runes."
+            "en": "figure out the shape of the missing and damaged runes.",
+            "de": "finde die Form der fehlenden und beschädigten Runen heraus."
           }
         },
         {
           "id": "unlock-2",
           "type": "checkbox",
           "label": {
-            "en": "replace the bands with new ones of rune-embossed aetherium."
+            "en": "replace the bands with new ones of rune-embossed aetherium.",
+            "de": "ersetze die Bänder durch neue aus runengeprägtem Ätherium."
           }
         },
         {
           "id": "unlock-3",
           "type": "checkbox",
           "label": {
-            "en": "hold fast as lightning courses through the staff, attuning to its magic (you risk serious burns or at least flinching and letting go)."
+            "en": "hold fast as lightning courses through the staff, attuning to its magic (you risk serious burns or at least flinching and letting go).",
+            "de": "halte fest, während Blitze durch den Stab fahren und du dich auf seine Magie einstimmst (du riskierst schwere Verbrennungen oder zumindest zurückzuzucken und loszulassen)."
           }
         },
         {
           "id": "unlock-4",
           "type": "checkbox",
           "label": {
-            "en": "spend a few days practicing with the charged-up staff."
+            "en": "spend a few days practicing with the charged-up staff.",
+            "de": "verbringe ein paar Tage damit, mit dem aufgeladenen Stab zu üben."
           }
         },
         {
@@ -7633,7 +7808,8 @@
           "id": "charge",
           "type": "track",
           "label": {
-            "en": "Charge"
+            "en": "Charge",
+            "de": "Ladung"
           },
           "style": "boxes",
           "maximum": 3,
@@ -7759,28 +7935,32 @@
           "id": "unlock-1",
           "type": "checkbox",
           "label": {
-            "en": "be proficient with some art or craft (pottery, weaving, smithing, etc.)."
+            "en": "be proficient with some art or craft (pottery, weaving, smithing, etc.).",
+            "de": "eine Kunst oder ein Handwerk beherrschen (Töpferei, Weberei, Schmiedekunst usw.)."
           }
         },
         {
           "id": "unlock-2",
           "type": "checkbox",
           "label": {
-            "en": "find an Ustrina able and willing to teach you the Sublime Words."
+            "en": "find an Ustrina able and willing to teach you the Sublime Words.",
+            "de": "finde einen Ustrina, der fähig und bereit ist, dich die Erhabenen Worte zu lehren."
           }
         },
         {
           "id": "unlock-3",
           "type": "checkbox",
           "label": {
-            "en": "spend a season studying with the Ustrina, practicing the Words."
+            "en": "spend a season studying with the Ustrina, practicing the Words.",
+            "de": "verbringe eine Jahreszeit damit, beim Ustrina zu lernen und die Worte zu üben."
           }
         },
         {
           "id": "unlock-4",
           "type": "checkbox",
           "label": {
-            "en": "risk never mastering the Words, or permanently harming your voice."
+            "en": "risk never mastering the Words, or permanently harming your voice.",
+            "de": "riskiere, die Worte nie zu meistern oder deiner Stimme dauerhaft zu schaden."
           }
         },
         {
@@ -7937,7 +8117,8 @@
           "type": "item",
           "load": 1,
           "details": {
-            "en": "<i>crude, magical</i>"
+            "en": "<i>crude, magical</i>",
+            "de": "<i>roh</i>, <i>magisch</i>"
           }
         },
         {
@@ -7962,21 +8143,24 @@
           "id": "unlock-1",
           "type": "checkbox",
           "label": {
-            "en": "restore the shrine, while suffering the abuse of its angry little god."
+            "en": "restore the shrine, while suffering the abuse of its angry little god.",
+            "de": "stelle den Schrein wieder her und ertrage dabei die Schmähungen seines zornigen kleinen Gottes."
           }
         },
         {
           "id": "unlock-2",
           "type": "checkbox",
           "label": {
-            "en": "extract the idol from the stone and rubble in which it's embedded, at the risk of damaging/insulting it."
+            "en": "extract the idol from the stone and rubble in which it's embedded, at the risk of damaging/insulting it.",
+            "de": "befreie das Götzenbild aus dem Stein und Schutt, in dem es steckt, auf die Gefahr hin, es zu beschädigen/zu beleidigen."
           }
         },
         {
           "id": "unlock-3",
           "type": "checkbox",
           "label": {
-            "en": "trick the idol into accepting an offering that puts it in your lasting debt. A Surplus worth of food and/or whisky ought to be enough."
+            "en": "trick the idol into accepting an offering that puts it in your lasting debt. A Surplus worth of food and/or whisky ought to be enough.",
+            "de": "bring das Götzenbild mit einer List dazu, eine Opfergabe anzunehmen, die es dauerhaft in deine Schuld stellt. Ein Überschuss an Essen und/oder Whisky sollte genügen."
           }
         },
         {
@@ -8129,7 +8313,8 @@
           "type": "item",
           "load": 1,
           "details": {
-            "en": "<i>magical, crude</i>"
+            "en": "<i>magical, crude</i>",
+            "de": "<i>magisch</i>, <i>roh</i>"
           }
         },
         {
@@ -8154,28 +8339,32 @@
           "id": "unlock-1",
           "type": "checkbox",
           "label": {
-            "en": "find a Fae who can hear the broom's song in its entirety."
+            "en": "find a Fae who can hear the broom's song in its entirety.",
+            "de": "finde einen Fae, der das Lied des Besens in seiner Gesamtheit hören kann."
           }
         },
         {
           "id": "unlock-2",
           "type": "checkbox",
           "label": {
-            "en": "convince them to teach you the broom's song in full."
+            "en": "convince them to teach you the broom's song in full.",
+            "de": "überzeuge ihn, dich das ganze Lied des Besens zu lehren."
           }
         },
         {
           "id": "unlock-3",
           "type": "checkbox",
           "label": {
-            "en": "use the broom at least once a day for a whole season, singing the lullaby as you do."
+            "en": "use the broom at least once a day for a whole season, singing the lullaby as you do.",
+            "de": "benutze den Besen eine ganze Jahreszeit lang mindestens einmal am Tag und singe dabei das Wiegenlied."
           }
         },
         {
           "id": "unlock-4",
           "type": "checkbox",
           "label": {
-            "en": "risk falling into a lasting, timeless sleep as you practice the lullaby."
+            "en": "risk falling into a lasting, timeless sleep as you practice the lullaby.",
+            "de": "riskiere, in einen langen, zeitlosen Schlaf zu fallen, während du das Wiegenlied übst."
           }
         },
         {
@@ -8229,10 +8418,12 @@
           "id": "rule-1/results",
           "type": "results",
           "strongHit": {
-            "en": "Those who see and hear you stop to watch and listen, at least for a bit, entranced or confused or bemused as fits their nature and the circumstances. They snap out of it if harmed or threatened. <b>Also,</b>\nYou can hold their attention for the length of the lullaby, as long as no one is harmed or threatened."
+            "en": "Those who see and hear you stop to watch and listen, at least for a bit, entranced or confused or bemused as fits their nature and the circumstances. They snap out of it if harmed or threatened. <b>Also,</b>\nYou can hold their attention for the length of the lullaby, as long as no one is harmed or threatened.",
+            "de": "Wer dich sieht und hört, hält inne, um zuzusehen und zuzuhören, zumindest eine Weile, gebannt, verwirrt oder belustigt, wie es zu seinem Wesen und den Umständen passt. Sie kommen wieder zu sich, wenn ihnen Schaden zugefügt oder gedroht wird. <b>Außerdem</b>\nDu kannst ihre Aufmerksamkeit für die Dauer des Wiegenlieds halten, solange niemandem Schaden zugefügt oder gedroht wird."
           },
           "weakHit": {
-            "en": "Those who see and hear you stop to watch and listen, at least for a bit, entranced or confused or bemused as fits their nature and the circumstances. They snap out of it if harmed or threatened. <b>Also,</b>"
+            "en": "Those who see and hear you stop to watch and listen, at least for a bit, entranced or confused or bemused as fits their nature and the circumstances. They snap out of it if harmed or threatened. <b>Also,</b>",
+            "de": "Wer dich sieht und hört, hält inne, um zuzusehen und zuzuhören, zumindest eine Weile, gebannt, verwirrt oder belustigt, wie es zu seinem Wesen und den Umständen passt. Sie kommen wieder zu sich, wenn ihnen Schaden zugefügt oder gedroht wird. <b>Außerdem</b>"
           },
           "hidden": true
         },
@@ -8339,21 +8530,24 @@
           "id": "unlock-1",
           "type": "checkbox",
           "label": {
-            "en": "wear it ceaselessly for a lunar cycle, answering its questions honestly."
+            "en": "wear it ceaselessly for a lunar cycle, answering its questions honestly.",
+            "de": "trage es einen Mondzyklus lang ununterbrochen und beantworte seine Fragen ehrlich."
           }
         },
         {
           "id": "unlock-2",
           "type": "checkbox",
           "label": {
-            "en": "hold yourself underwater until you risk drowning."
+            "en": "hold yourself underwater until you risk drowning.",
+            "de": "halte dich unter Wasser, bis du zu ertrinken drohst."
           }
         },
         {
           "id": "unlock-3",
           "type": "checkbox",
           "label": {
-            "en": "drown another person, and offer their last gasps to the pendant."
+            "en": "drown another person, and offer their last gasps to the pendant.",
+            "de": "ertränke eine andere Person und biete ihre letzten Atemzüge dem Anhänger dar."
           }
         },
         {
@@ -8370,7 +8564,8 @@
           "id": "breath",
           "type": "track",
           "label": {
-            "en": "Breath"
+            "en": "Breath",
+            "de": "Atem"
           },
           "style": "boxes",
           "maximum": 3,
@@ -8515,21 +8710,24 @@
           "id": "unlock-1",
           "type": "checkbox",
           "label": {
-            "en": "master your fear and force yourself to touch it."
+            "en": "master your fear and force yourself to touch it.",
+            "de": "bezwinge deine Angst und zwinge dich, es zu berühren."
           }
         },
         {
           "id": "unlock-2",
           "type": "checkbox",
           "label": {
-            "en": "hold tight as it wracks your mind and soul, refusing to let go."
+            "en": "hold tight as it wracks your mind and soul, refusing to let go.",
+            "de": "halte fest, während es deinen Geist und deine Seele quält, und lass nicht los."
           }
         },
         {
           "id": "unlock-3",
           "type": "checkbox",
           "label": {
-            "en": "spend a few weeks dealing with terrible migraines and flashes of color, learning to calm and control your mind's new eye."
+            "en": "spend a few weeks dealing with terrible migraines and flashes of color, learning to calm and control your mind's new eye.",
+            "de": "verbringe ein paar Wochen mit furchtbaren Migränen und Farbblitzen und lerne, das neue Auge deines Geistes zu beruhigen und zu beherrschen."
           }
         },
         {
@@ -8691,14 +8889,16 @@
           "id": "unlock-1",
           "type": "checkbox",
           "label": {
-            "en": "it takes a few hours of careful work."
+            "en": "it takes a few hours of careful work.",
+            "de": "es braucht ein paar Stunden sorgfältiger Arbeit."
           }
         },
         {
           "id": "unlock-2",
           "type": "checkbox",
           "label": {
-            "en": "you risk a transcription error, but to what effect?"
+            "en": "you risk a transcription error, but to what effect?",
+            "de": "du riskierst einen Abschreibfehler, aber mit welcher Wirkung?"
           }
         },
         {
@@ -8781,21 +8981,24 @@
           "id": "unlock-1",
           "type": "checkbox",
           "label": {
-            "en": "learn the name of the Thing Below that once corrupted this place."
+            "en": "learn the name of the Thing Below that once corrupted this place.",
+            "de": "finde den Namen des Dings in der Tiefe heraus, das diesen Ort einst verdorben hat."
           }
         },
         {
           "id": "unlock-2",
           "type": "checkbox",
           "label": {
-            "en": "stay here in absolute darkness for at least a full day, despite the nightmares and hallucinations that try your soul."
+            "en": "stay here in absolute darkness for at least a full day, despite the nightmares and hallucinations that try your soul.",
+            "de": "bleib mindestens einen ganzen Tag lang in völliger Dunkelheit hier, trotz der Albträume und Halluzinationen, die deine Seele prüfen."
           }
         },
         {
           "id": "unlock-3",
           "type": "checkbox",
           "label": {
-            "en": "bring a still-living, warm-blooded being to the cave and spill its life's blood on the stones while intoning the name of the Thing Below that once touched this unholy place."
+            "en": "bring a still-living, warm-blooded being to the cave and spill its life's blood on the stones while intoning the name of the Thing Below that once touched this unholy place.",
+            "de": "bring ein noch lebendes, warmblütiges Wesen in die Höhle und vergieße sein Lebensblut auf den Steinen, während du den Namen des Dings in der Tiefe anstimmst, das diesen unheiligen Ort einst berührt hat."
           }
         },
         {
@@ -8923,14 +9126,16 @@
           "id": "unlock-1",
           "type": "checkbox",
           "label": {
-            "en": "must learn the name of the shade whose skull this was; or…"
+            "en": "must learn the name of the shade whose skull this was; or…",
+            "de": "musst den Namen des Schattens herausfinden, dem dieser Schädel gehörte; oder …"
           }
         },
         {
           "id": "unlock-2",
           "type": "checkbox",
           "label": {
-            "en": "use the Blessed's Call the Spirits move to call up the shade."
+            "en": "use the Blessed's Call the Spirits move to call up the shade.",
+            "de": "nutze den Spielzug „Die Geister rufen“ des Gesegneten, um den Schatten herbeizurufen."
           }
         },
         {
@@ -9041,49 +9246,56 @@
           "id": "unlock-1",
           "type": "checkbox",
           "label": {
-            "en": "find the standing stones that mark the start of the path."
+            "en": "find the standing stones that mark the start of the path.",
+            "de": "finde die Menhire, die den Anfang des Pfades markieren."
           }
         },
         {
           "id": "unlock-2",
           "type": "checkbox",
           "label": {
-            "en": "follow the map to the waterfall."
+            "en": "follow the map to the waterfall.",
+            "de": "folge der Karte zum Wasserfall."
           }
         },
         {
           "id": "unlock-3",
           "type": "checkbox",
           "label": {
-            "en": "enter the Fae domain beyond."
+            "en": "enter the Fae domain beyond.",
+            "de": "betritt das Fae-Reich dahinter."
           }
         },
         {
           "id": "unlock-4",
           "type": "checkbox",
           "label": {
-            "en": "navigate the sword-tree forest."
+            "en": "navigate the sword-tree forest.",
+            "de": "finde deinen Weg durch den Schwertbaumwald."
           }
         },
         {
           "id": "unlock-5",
           "type": "checkbox",
           "label": {
-            "en": "risk falling under the soporific spell of the silver tree."
+            "en": "risk falling under the soporific spell of the silver tree.",
+            "de": "riskiere, dem einschläfernden Zauber des Silberbaums zu verfallen."
           }
         },
         {
           "id": "unlock-6",
           "type": "checkbox",
           "label": {
-            "en": "claim a branch from the silver tree."
+            "en": "claim a branch from the silver tree.",
+            "de": "nimm einen Zweig vom Silberbaum."
           }
         },
         {
           "id": "unlock-7",
           "type": "checkbox",
           "label": {
-            "en": "make it home again."
+            "en": "make it home again.",
+            "de": "schaffe es wieder nach Hause."
           }
         },
         {
@@ -9110,7 +9322,8 @@
           "id": "state",
           "type": "track",
           "label": {
-            "en": "fresh, fading, bare"
+            "en": "fresh, fading, bare",
+            "de": "frisch, welkend, kahl"
           },
           "style": "boxes",
           "maximum": 3,
@@ -9121,7 +9334,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "A few feet long, laden with white flowers and jingling golden fruits. Surprisingly sturdy, and stays fresh indefinitely unless its powers are used. Only one such branch can leave the Fae domain at a time."
+            "en": "A few feet long, laden with white flowers and jingling golden fruits. Surprisingly sturdy, and stays fresh indefinitely unless its powers are used. Only one such branch can leave the Fae domain at a time.",
+            "de": "Ein paar Fuß lang, beladen mit weißen Blüten und klingelnden goldenen Früchten. Überraschend robust und bleibt unbegrenzt frisch, solange seine Kräfte nicht genutzt werden. Nur ein solcher Zweig kann das Fae-Reich zur gleichen Zeit verlassen."
           },
           "hidden": true
         },
@@ -9291,21 +9505,24 @@
           "id": "unlock-1",
           "type": "checkbox",
           "label": {
-            "en": "convincing one of the shades to reveal how it was captured."
+            "en": "convincing one of the shades to reveal how it was captured.",
+            "de": "indem du einen der Schatten überzeugst zu verraten, wie er gefangen wurde."
           }
         },
         {
           "id": "unlock-2",
           "type": "checkbox",
           "label": {
-            "en": "convincing a shade to reveal what happens when a lock is opened."
+            "en": "convincing a shade to reveal what happens when a lock is opened.",
+            "de": "indem du einen Schatten überzeugst zu verraten, was geschieht, wenn ein Schloss geöffnet wird."
           }
         },
         {
           "id": "unlock-3",
           "type": "checkbox",
           "label": {
-            "en": "finding a way to open the locks."
+            "en": "finding a way to open the locks.",
+            "de": "indem du einen Weg findest, die Schlösser zu öffnen."
           }
         },
         {
@@ -9322,7 +9539,8 @@
           "id": "disturbance",
           "type": "track",
           "label": {
-            "en": "Disturbance"
+            "en": "Disturbance",
+            "de": "Störung"
           },
           "style": "boxes",
           "maximum": 7,
@@ -9467,21 +9685,24 @@
           "id": "unlock-1",
           "type": "checkbox",
           "label": {
-            "en": "lie down in the moss and let its tendrils fuse with your skin."
+            "en": "lie down in the moss and let its tendrils fuse with your skin.",
+            "de": "leg dich ins Moos und lass seine Ranken mit deiner Haut verwachsen."
           }
         },
         {
           "id": "unlock-2",
           "type": "checkbox",
           "label": {
-            "en": "let your consciousness drift into the forest itself, at the risk of losing yourself or drawing the ire of hostile spirits."
+            "en": "let your consciousness drift into the forest itself, at the risk of losing yourself or drawing the ire of hostile spirits.",
+            "de": "lass dein Bewusstsein in den Wald selbst treiben, auf die Gefahr hin, dich zu verlieren oder den Zorn feindseliger Geister auf dich zu ziehen."
           }
         },
         {
           "id": "unlock-3",
           "type": "checkbox",
           "label": {
-            "en": "spend weeks visiting the moss, setting your mind adrift, learning to perceive the world through the forest's senses."
+            "en": "spend weeks visiting the moss, setting your mind adrift, learning to perceive the world through the forest's senses.",
+            "de": "besuche das Moos wochenlang, lass deinen Geist treiben und lerne, die Welt durch die Sinne des Waldes wahrzunehmen."
           }
         },
         {
@@ -9652,14 +9873,16 @@
           "id": "unlock-1",
           "type": "checkbox",
           "label": {
-            "en": "find a way to communicate with it."
+            "en": "find a way to communicate with it.",
+            "de": "finde einen Weg, dich mit ihm zu verständigen."
           }
         },
         {
           "id": "unlock-2",
           "type": "checkbox",
           "label": {
-            "en": "convince it that you will use its mark only to condemn the guilty."
+            "en": "convince it that you will use its mark only to condemn the guilty.",
+            "de": "überzeuge ihn, dass du sein Mal nur nutzen wirst, um die Schuldigen zu verurteilen."
           }
         },
         {
@@ -9790,28 +10013,32 @@
           "id": "unlock-1",
           "type": "checkbox",
           "label": {
-            "en": "acquire a glove of aetherium, properly attuned to the bow."
+            "en": "acquire a glove of aetherium, properly attuned to the bow.",
+            "de": "besorge einen Handschuh aus Ätherium, richtig auf den Bogen eingestimmt."
           }
         },
         {
           "id": "unlock-2",
           "type": "checkbox",
           "label": {
-            "en": "learn the secret word that activates the bow."
+            "en": "learn the secret word that activates the bow.",
+            "de": "lerne das geheime Wort, das den Bogen weckt."
           }
         },
         {
           "id": "unlock-3",
           "type": "checkbox",
           "label": {
-            "en": "charge the bow with lightning, risking harm to the bow or yourself."
+            "en": "charge the bow with lightning, risking harm to the bow or yourself.",
+            "de": "lade den Bogen mit Blitzen auf und riskiere dabei Schaden am Bogen oder an dir selbst."
           }
         },
         {
           "id": "unlock-4",
           "type": "checkbox",
           "label": {
-            "en": "spend a few weeks practicing, risking all manner of collateral damage in the process."
+            "en": "spend a few weeks practicing, risking all manner of collateral damage in the process.",
+            "de": "verbringe ein paar Wochen mit Üben und riskiere dabei allerlei Kollateralschäden."
           }
         },
         {
@@ -9907,7 +10134,8 @@
           "type": "item",
           "load": 2,
           "details": {
-            "en": "<i>cumbersome</i>, <i>magical</i>"
+            "en": "<i>cumbersome</i>, <i>magical</i>",
+            "de": "<i>sperrig</i>, <i>magisch</i>"
           }
         },
         {
@@ -9932,28 +10160,32 @@
           "id": "unlock-1",
           "type": "checkbox",
           "label": {
-            "en": "you must first dig up & clean the plate."
+            "en": "you must first dig up & clean the plate.",
+            "de": "du musst die Platte zuerst ausgraben und reinigen."
           }
         },
         {
           "id": "unlock-2",
           "type": "checkbox",
           "label": {
-            "en": "you must decipher the Maker-runes."
+            "en": "you must decipher the Maker-runes.",
+            "de": "du musst die Erbauer-Runen entziffern."
           }
         },
         {
           "id": "unlock-3",
           "type": "checkbox",
           "label": {
-            "en": "it'll take a few weeks of study."
+            "en": "it'll take a few weeks of study.",
+            "de": "es braucht ein paar Wochen Studium."
           }
         },
         {
           "id": "unlock-4",
           "type": "checkbox",
           "label": {
-            "en": "you risk harm to your voice, your hearing, and/or your neighbors as you practice."
+            "en": "you risk harm to your voice, your hearing, and/or your neighbors as you practice.",
+            "de": "du riskierst Schäden an deiner Stimme, deinem Gehör und/oder deinen Nachbarn, während du übst."
           }
         },
         {
@@ -10221,28 +10453,32 @@
           "id": "unlock-1",
           "type": "checkbox",
           "label": {
-            "en": "thoroughly scrub the rust from the cauldron."
+            "en": "thoroughly scrub the rust from the cauldron.",
+            "de": "schrubbe den Rost gründlich vom Kessel."
           }
         },
         {
           "id": "unlock-2",
           "type": "checkbox",
           "label": {
-            "en": "spend seven nights sleeping in the cauldron, dreaming foul dreams, marking a debility each time."
+            "en": "spend seven nights sleeping in the cauldron, dreaming foul dreams, marking a debility each time.",
+            "de": "verbringe sieben Nächte schlafend im Kessel, träume üble Träume und kreuze jedes Mal eine Schwäche an."
           }
         },
         {
           "id": "unlock-3",
           "type": "checkbox",
           "label": {
-            "en": "boil the bones of a beast that you honestly loved or valued, mixing in some of your fresh blood."
+            "en": "boil the bones of a beast that you honestly loved or valued, mixing in some of your fresh blood.",
+            "de": "koche die Knochen eines Tiers, das du aufrichtig geliebt oder geschätzt hast, und mische etwas von deinem frischen Blut darunter."
           }
         },
         {
           "id": "unlock-4",
           "type": "checkbox",
           "label": {
-            "en": "bring the wretched thing that arises under your control."
+            "en": "bring the wretched thing that arises under your control.",
+            "de": "bring das elende Ding, das daraus entsteht, unter deine Kontrolle."
           }
         },
         {
@@ -10426,7 +10662,8 @@
           "type": "item",
           "load": 1,
           "details": {
-            "en": "<i>beautiful, magical, fireproof</i>"
+            "en": "<i>beautiful, magical, fireproof</i>",
+            "de": "<i>schön</i>, <i>magisch</i>, <i>feuerfest</i>"
           }
         },
         {
@@ -10451,28 +10688,32 @@
           "id": "unlock-1",
           "type": "checkbox",
           "label": {
-            "en": "risk your sense of self as you commune with this spirit of the void."
+            "en": "risk your sense of self as you commune with this spirit of the void.",
+            "de": "riskiere dein Selbstgefühl, während du mit diesem Geist der Leere Zwiesprache hältst."
           }
         },
         {
           "id": "unlock-2",
           "type": "checkbox",
           "label": {
-            "en": "learn the Words of Being, which will force the spirit to manifest."
+            "en": "learn the Words of Being, which will force the spirit to manifest.",
+            "de": "lerne die Worte des Seins, die den Geist zwingen, zu erscheinen."
           }
         },
         {
           "id": "unlock-3",
           "type": "checkbox",
           "label": {
-            "en": "learn the Words of Unbeing, which will send the spirit home."
+            "en": "learn the Words of Unbeing, which will send the spirit home.",
+            "de": "lerne die Worte des Nichtseins, die den Geist nach Hause schicken."
           }
         },
         {
           "id": "unlock-4",
           "type": "checkbox",
           "label": {
-            "en": "convince the spirit to manifest and then successfully dismiss it."
+            "en": "convince the spirit to manifest and then successfully dismiss it.",
+            "de": "überzeuge den Geist zu erscheinen und entlasse ihn dann erfolgreich."
           }
         },
         {
@@ -10644,14 +10885,16 @@
           "id": "unlock-1",
           "type": "checkbox",
           "label": {
-            "en": "spend a week or so experimenting at the pool, then roll +INT: <b>on a 10+</b>, you figure it out; <b>on a 7-9</b>, no luck; <b>on a 6-</b>, you are interrupted by danger; or..."
+            "en": "spend a week or so experimenting at the pool, then roll +INT: <b>on a 10+</b>, you figure it out; <b>on a 7-9</b>, no luck; <b>on a 6-</b>, you are interrupted by danger; or...",
+            "de": "verbringe etwa eine Woche damit, am Teich zu experimentieren, und würfle dann +INT: <b>bei 10+</b> findest du es heraus; <b>bei 7–9</b> kein Glück; <b>bei 6-</b> wirst du von einer Gefahr unterbrochen; oder …"
           }
         },
         {
           "id": "unlock-2",
           "type": "checkbox",
           "label": {
-            "en": "get a firsthand account of the pool's powers in use."
+            "en": "get a firsthand account of the pool's powers in use.",
+            "de": "verschaffe dir einen Augenzeugenbericht von den Kräften des Teichs in Aktion."
           }
         },
         {
@@ -10668,7 +10911,8 @@
           "id": "strain",
           "type": "track",
           "label": {
-            "en": "Strain"
+            "en": "Strain",
+            "de": "Anspannung"
           },
           "style": "boxes",
           "maximum": 7,
@@ -10763,28 +11007,32 @@
           "id": "unlock-1",
           "type": "checkbox",
           "label": {
-            "en": "determine the scroll's origin and be able to read the author's language."
+            "en": "determine the scroll's origin and be able to read the author's language.",
+            "de": "finde den Ursprung der Schriftrolle heraus und lerne, die Sprache des Verfassers zu lesen."
           }
         },
         {
           "id": "unlock-2",
           "type": "checkbox",
           "label": {
-            "en": "break the cipher in which the recipe is encoded."
+            "en": "break the cipher in which the recipe is encoded.",
+            "de": "knacke die Verschlüsselung, in der das Rezept verborgen ist."
           }
         },
         {
           "id": "unlock-3",
           "type": "checkbox",
           "label": {
-            "en": "acquire the recipe's unusual and unsavory ingredients (Value 1)."
+            "en": "acquire the recipe's unusual and unsavory ingredients (Value 1).",
+            "de": "besorge die ungewöhnlichen und widerwärtigen Zutaten des Rezepts (Wert 1)."
           }
         },
         {
           "id": "unlock-4",
           "type": "checkbox",
           "label": {
-            "en": "spend a few days practicing the incantation, risking a mistake on your first attempt, with potentially disastrous results."
+            "en": "spend a few days practicing the incantation, risking a mistake on your first attempt, with potentially disastrous results.",
+            "de": "verbringe ein paar Tage damit, die Beschwörung zu üben, und riskiere beim ersten Versuch einen Fehler mit womöglich verheerenden Folgen."
           }
         },
         {
@@ -10801,7 +11049,8 @@
           "id": "uses",
           "type": "track",
           "label": {
-            "en": "Uses"
+            "en": "Uses",
+            "de": "Anwendungen"
           },
           "style": "boxes",
           "maximum": 5,
@@ -10956,21 +11205,24 @@
           "id": "unlock-1",
           "type": "checkbox",
           "label": {
-            "en": "find one who knows its workings, and get them to teach you; or…"
+            "en": "find one who knows its workings, and get them to teach you; or…",
+            "de": "finde jemanden, der seine Funktionsweise kennt, und bring ihn dazu, sie dir beizubringen; oder …"
           }
         },
         {
           "id": "unlock-2",
           "type": "checkbox",
           "label": {
-            "en": "fill the botttle with spring-water and hallucinogenic mushrooms, and let it steep in the dark for a fortnight."
+            "en": "fill the botttle with spring-water and hallucinogenic mushrooms, and let it steep in the dark for a fortnight.",
+            "de": "fülle die Flasche mit Quellwasser und halluzinogenen Pilzen und lass sie vierzehn Tage im Dunkeln ziehen."
           }
         },
         {
           "id": "unlock-3",
           "type": "checkbox",
           "label": {
-            "en": "drink the contents and risk learning nothing as you suffer through the sickness and the nightmares."
+            "en": "drink the contents and risk learning nothing as you suffer through the sickness and the nightmares.",
+            "de": "trink den Inhalt und riskiere, nichts zu erfahren, während du die Übelkeit und die Albträume durchstehst."
           }
         },
         {
@@ -10987,7 +11239,8 @@
           "id": "sway",
           "type": "track",
           "label": {
-            "en": "Sway"
+            "en": "Sway",
+            "de": "Einfluss"
           },
           "style": "boxes",
           "maximum": 3,

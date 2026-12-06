@@ -384,7 +384,8 @@
           "id": "hold",
           "type": "hold",
           "name": {
-            "en": "Readiness"
+            "en": "Readiness",
+            "de": "Bereitschaft"
           },
           "gain": {
             "strongHit": 3,
@@ -409,7 +410,8 @@
             }
           ],
           "gainNote": {
-            "en": "10+: or 4 if you bear a shield; 7–9: or 2 with a shield"
+            "en": "10+: or 4 if you bear a shield; 7–9: or 2 with a shield",
+            "de": "10+: oder 4, wenn du einen Schild trägst; 7–9: oder 2 mit Schild"
           },
           "lostWhen": {
             "en": "When you <b><i>go on the offense, cease to focus on defense, or the threat passes</i></b>, lose any Readiness that you hold.",
@@ -439,7 +441,8 @@
           "id": "trigger",
           "type": "trigger",
           "text": {
-            "en": "When you try to foil another PC's action and neither of you back down"
+            "en": "When you try to foil another PC's action and neither of you back down",
+            "de": "Wenn du die Handlung eines anderen SC vereiteln willst und keiner von euch nachgibt"
           }
         },
         {
@@ -528,7 +531,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "Relent, change course, or otherwise allow their move to be foiled"
+            "en": "Relent, change course, or otherwise allow their move to be foiled",
+            "de": "Gib nach, ändere den Kurs oder lass sonst zu, dass dein Spielzug vereitelt wird"
           }
         },
         {
@@ -560,7 +564,8 @@
               "de": "Es trotzdem tun, aber mit Nachteil auf seinen (nächsten) Wurf"
             },
             {
-              "en": "Relent, change course, or otherwise allow their move to be foiled"
+              "en": "Relent, change course, or otherwise allow their move to be foiled",
+              "de": "Gib nach, ändere den Kurs oder lass sonst zu, dass dein Spielzug vereitelt wird"
             }
           ]
         }

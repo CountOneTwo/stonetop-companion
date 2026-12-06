@@ -159,7 +159,8 @@
                     {
                       "id": "you-must-make-amends-for-a-terrible-mistake",
                       "label": {
-                        "en": "You must make amends for a terrible mistake"
+                        "en": "You must make amends for a terrible mistake",
+                        "de": "Du musst einen schrecklichen Fehler wiedergutmachen"
                       }
                     }
                   ]
@@ -169,7 +170,8 @@
                   "type": "text",
                   "style": "paragraph",
                   "text": {
-                    "en": "You always have the option of Burning Brightly; you can spend 2 XP after you roll to add +1, even if you don't have enough XP to level."
+                    "en": "You always have the option of Burning Brightly; you can spend 2 XP after you roll to add +1, even if you don't have enough XP to level.",
+                    "de": "Du kannst jederzeit Hell brennen; du kannst nach dem Wurf 2 XP ausgeben, um +1 zu addieren, auch wenn du nicht genug XP für einen Stufenaufstieg hast."
                   }
                 }
               ]
@@ -203,14 +205,14 @@
                       "id": "anointed",
                       "label": {
                         "en": "anointed",
-                        "de": "gesalbt bei"
+                        "de": "gesalbt"
                       }
                     },
                     {
                       "id": "marked-at-birth",
                       "label": {
                         "en": "marked at birth",
-                        "de": "der Geburt gezeichnet"
+                        "de": "bei der Geburt gezeichnet"
                       }
                     },
                     {
@@ -329,35 +331,35 @@
                       "id": "war",
                       "label": {
                         "en": "war",
-                        "de": "Krieg Wasser"
+                        "de": "Krieg"
                       }
                     },
                     {
                       "id": "water",
                       "label": {
                         "en": "water",
-                        "de": "die Fae"
+                        "de": "Wasser"
                       }
                     },
                     {
                       "id": "the-fae",
                       "label": {
                         "en": "the Fae",
-                        "de": "die Götter"
+                        "de": "die Fae"
                       }
                     },
                     {
                       "id": "the-gods",
                       "label": {
                         "en": "the gods",
-                        "de": "die"
+                        "de": "die Götter"
                       }
                     },
                     {
                       "id": "the-makers",
                       "label": {
                         "en": "the Makers",
-                        "de": "Erbauer"
+                        "de": "die Erbauer"
                       }
                     },
                     {
@@ -784,7 +786,8 @@
             {
               "id": "steplands-hillfolk",
               "label": {
-                "en": "Steplands (Hillfolk)"
+                "en": "Steplands (Hillfolk)",
+                "de": "Stufenland (Hügelvolk)"
               },
               "details": [
                 {
@@ -1041,7 +1044,8 @@
             {
               "id": "smithy-or-access-to-it",
               "label": {
-                "en": "Smithy (or access to it)"
+                "en": "Smithy (or access to it)",
+                "de": "Schmiede (oder Zugang zu einer)"
               },
               "details": [
                 {
@@ -1049,7 +1053,8 @@
                   "type": "text",
                   "style": "paragraph",
                   "text": {
-                    "en": "iron goods, ingots, thick gloves, ◇ tongs, ◇ bellows, an anvil, etc."
+                    "en": "iron goods, ingots, thick gloves, ◇ tongs, ◇ bellows, an anvil, etc.",
+                    "de": "Eisenwaren, Barren, dicke Handschuhe, ◇ Zange, ◇ Blasebalg, ein Amboss usw."
                   }
                 }
               ]
@@ -1137,7 +1142,8 @@
             {
               "id": "tannery-or-access-to-it",
               "label": {
-                "en": "Tannery (or access to it)"
+                "en": "Tannery (or access to it)",
+                "de": "Gerberei (oder Zugang zu einer)"
               },
               "details": [
                 {
@@ -1145,7 +1151,8 @@
                   "type": "text",
                   "style": "paragraph",
                   "text": {
-                    "en": "lime, acid, salts, thick gloves, ◇ a boiled leather cuirass (1 armor), etc."
+                    "en": "lime, acid, salts, thick gloves, ◇ a boiled leather cuirass (1 armor), etc.",
+                    "de": "Kalk, Säure, Salze, dicke Handschuhe, ◇ ein Kürass aus gekochtem Leder (1 Rüstung) usw."
                   }
                 },
                 {
@@ -1298,7 +1305,8 @@
             {
               "id": "what-you-must-do",
               "label": {
-                "en": "What you must do"
+                "en": "What you must do",
+                "de": "Was du tun musst"
               }
             }
           ],
@@ -1308,7 +1316,8 @@
           "id": "fear-and-anger-2",
           "type": "choice",
           "label": {
-            "en": "What makes you burn with righteous anger?"
+            "en": "What makes you burn with righteous anger?",
+            "de": "Was entfacht deinen gerechten Zorn?"
           },
           "pick": 3,
           "options": [
@@ -2513,7 +2522,8 @@
           "id": "trigger",
           "type": "trigger",
           "text": {
-            "en": "When you <b><i>converse with someone</i></b>"
+            "en": "When you <b><i>converse with someone</i></b>",
+            "de": "Wenn du <b><i>dich mit jemandem unterhältst</i></b>"
           }
         },
         {
@@ -2521,7 +2531,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "When you <b><i>converse with someone</i></b> (PC or NPC) you can hold 2 Rapport with them. If you do, they hold 1 Rapport with you. During the conversation, either of you can spend 1 Rapport to ask the other player one of the following and get an honest answer."
+            "en": "When you <b><i>converse with someone</i></b> (PC or NPC) you can hold 2 Rapport with them. If you do, they hold 1 Rapport with you. During the conversation, either of you can spend 1 Rapport to ask the other player one of the following and get an honest answer.",
+            "de": "Wenn du <b><i>dich mit jemandem unterhältst</i></b> (SC oder NSC), kannst du 2 Vertrauen bei ihm halten. Tust du das, hält er 1 Vertrauen bei dir. Während des Gesprächs kann jeder von euch 1 Vertrauen ausgeben, um dem anderen Spieler eine der folgenden Fragen zu stellen und eine ehrliche Antwort zu bekommen."
           }
         },
         {
@@ -2665,7 +2676,8 @@
         "page": 139
       },
       "name": {
-        "en": "A Force to Be Reckoned With"
+        "en": "A Force to Be Reckoned With",
+        "de": "Eine Macht, mit der man rechnen muss"
       },
       "tags": [
         "playbook-move",
@@ -2677,7 +2689,8 @@
           "id": "taken",
           "type": "checkbox",
           "label": {
-            "en": "A Force to Be Reckoned With"
+            "en": "A Force to Be Reckoned With",
+            "de": "Eine Macht, mit der man rechnen muss"
           },
           "rule": {
             "minimumLevel": 6,
@@ -2726,7 +2739,8 @@
         "page": 139
       },
       "name": {
-        "en": "Big Damn Hero"
+        "en": "Big Damn Hero",
+        "de": "Verdammt großer Held"
       },
       "tags": [
         "playbook-move",
@@ -2738,7 +2752,8 @@
           "id": "taken",
           "type": "checkbox",
           "label": {
-            "en": "Big Damn Hero"
+            "en": "Big Damn Hero",
+            "de": "Verdammt großer Held"
           },
           "rule": {
             "minimumLevel": 6,
@@ -2847,7 +2862,8 @@
         "page": 139
       },
       "name": {
-        "en": "Undaunted"
+        "en": "Undaunted",
+        "de": "Unerschrocken"
       },
       "tags": [
         "playbook-move",
@@ -2859,7 +2875,8 @@
           "id": "taken",
           "type": "checkbox",
           "label": {
-            "en": "Undaunted"
+            "en": "Undaunted",
+            "de": "Unerschrocken"
           },
           "rule": {
             "minimumLevel": 6,
@@ -2907,7 +2924,8 @@
         "page": 139
       },
       "name": {
-        "en": "Voice of Experience"
+        "en": "Voice of Experience",
+        "de": "Stimme der Erfahrung"
       },
       "tags": [
         "playbook-move",
@@ -2919,7 +2937,8 @@
           "id": "taken",
           "type": "checkbox",
           "label": {
-            "en": "Voice of Experience"
+            "en": "Voice of Experience",
+            "de": "Stimme der Erfahrung"
           },
           "rule": {
             "minimumLevel": 6,

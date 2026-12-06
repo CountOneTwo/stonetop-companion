@@ -614,7 +614,8 @@
             {
               "id": "the-steplands-hillfolk",
               "label": {
-                "en": "The Steplands (Hillfolk)"
+                "en": "The Steplands (Hillfolk)",
+                "de": "Das Stufenland (Hügelvolk)"
               },
               "details": [
                 {
@@ -835,7 +836,8 @@
             {
               "id": "books-and-scrolls-uses",
               "label": {
-                "en": "Books & scrolls (◇◇◇◇◇ uses)"
+                "en": "Books & scrolls (◇◇◇◇◇ uses)",
+                "de": "Bücher & Schriftrollen (◇◇◇◇◇ Anwendungen)"
               },
               "details": [
                 {
@@ -843,7 +845,8 @@
                   "type": "text",
                   "style": "paragraph",
                   "text": {
-                    "en": "expend a use to consult your collection and turn a Know Things roll you just made into a 10+."
+                    "en": "expend a use to consult your collection and turn a Know Things roll you just made into a 10+.",
+                    "de": "verbrauche eine Anwendung, um deine Sammlung zu befragen und einen gerade gemachten Wurf auf Dinge wissen in eine 10+ zu verwandeln."
                   }
                 }
               ]

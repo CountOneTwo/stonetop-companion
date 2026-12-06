@@ -775,7 +775,8 @@
             {
               "id": "books-and-scrolls-uses",
               "label": {
-                "en": "Books & scrolls (◇◇◇◇◇ uses)"
+                "en": "Books & scrolls (◇◇◇◇◇ uses)",
+                "de": "Bücher & Schriftrollen (◇◇◇◇◇ Anwendungen)"
               },
               "details": [
                 {
@@ -783,7 +784,8 @@
                   "type": "text",
                   "style": "paragraph",
                   "text": {
-                    "en": "expend a use to consult your collection and turn a Know Things roll you just made into a 10+."
+                    "en": "expend a use to consult your collection and turn a Know Things roll you just made into a 10+.",
+                    "de": "verbrauche eine Anwendung, um deine Sammlung zu befragen und einen gerade gemachten Wurf auf Dinge wissen in eine 10+ zu verwandeln."
                   }
                 }
               ]
@@ -845,7 +847,8 @@
             {
               "id": "holy-relics-uses",
               "label": {
-                "en": "Holy relics (◇◇◇ uses)"
+                "en": "Holy relics (◇◇◇ uses)",
+                "de": "Heilige Reliquien (◇◇◇ Anwendungen)"
               },
               "details": [
                 {
@@ -853,7 +856,8 @@
                   "type": "text",
                   "style": "paragraph",
                   "text": {
-                    "en": "if you have one in inventory when you Invoke the Sun God, you can mark a use in lieu of choosing a consequence."
+                    "en": "if you have one in inventory when you Invoke the Sun God, you can mark a use in lieu of choosing a consequence.",
+                    "de": "wenn du eine im Inventar hast, während du den Sonnengott anrufst, kannst du eine Anwendung markieren, statt eine Konsequenz zu wählen."
                   }
                 }
               ]
@@ -1216,7 +1220,8 @@
             {
               "id": "when-you-first-laid-eyes-upon-the",
               "label": {
-                "en": "… when you first laid eyes upon the ___"
+                "en": "… when you first laid eyes upon the ___",
+                "de": "… als du zum ersten Mal ___ erblicktest"
               },
               "blank": true
             }
@@ -2641,7 +2646,8 @@
           "id": "trigger",
           "type": "trigger",
           "text": {
-            "en": "When you Invoke the Sun God"
+            "en": "When you Invoke the Sun God",
+            "de": "Wenn du den Sonnengott anrufst"
           }
         },
         {

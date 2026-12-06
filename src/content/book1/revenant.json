@@ -1030,21 +1030,24 @@
           "id": "box-4",
           "type": "checkbox",
           "label": {
-            "en": "bone & marrow"
+            "en": "bone & marrow",
+            "de": "Knochen & Mark"
           }
         },
         {
           "id": "box-5",
           "type": "checkbox",
           "label": {
-            "en": "rotting meat"
+            "en": "rotting meat",
+            "de": "verrottendes Fleisch"
           }
         },
         {
           "id": "box-6",
           "type": "checkbox",
           "label": {
-            "en": "eyes"
+            "en": "eyes",
+            "de": "Augen"
           }
         }
       ],

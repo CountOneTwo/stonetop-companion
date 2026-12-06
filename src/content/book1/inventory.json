@@ -27,33 +27,38 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "When you <b><i>Outfit</i></b>, mark a number of ◇ below, on specific items or Undefined."
+            "en": "When you <b><i>Outfit</i></b>, mark a number of ◇ below, on specific items or Undefined.",
+            "de": "Wenn du dich <b><i>ausrüstest</i></b>, markiere unten eine Anzahl ◇, bei bestimmten Gegenständen oder unter Unbestimmt."
           }
         },
         {
           "id": "load",
           "type": "choice",
           "label": {
-            "en": "Load"
+            "en": "Load",
+            "de": "Last"
           },
           "pick": 1,
           "options": [
             {
               "id": "light-load",
               "label": {
-                "en": "<b>light load</b> (<i>quick & quiet</i>), mark up to 3 ◇"
+                "en": "<b>light load</b> (<i>quick & quiet</i>), mark up to 3 ◇",
+                "de": "<b>leichte Last</b> (<i>schnell & leise</i>), markiere bis zu 3 ◇"
               }
             },
             {
               "id": "normal-load",
               "label": {
-                "en": "<b>normal load</b>, mark 4-6 ◇"
+                "en": "<b>normal load</b>, mark 4-6 ◇",
+                "de": "<b>normale Last</b>, markiere 4–6 ◇"
               }
             },
             {
               "id": "heavy-load",
               "label": {
-                "en": "<b>heavy load</b> (<i>noisy, slow, hot, quick to tire</i>), mark 7-9 ◇"
+                "en": "<b>heavy load</b> (<i>noisy, slow, hot, quick to tire</i>), mark 7-9 ◇",
+                "de": "<b>schwere Last</b> (<i>laut, langsam, heiß, schnell erschöpft</i>), markiere 7–9 ◇"
               }
             }
           ]
@@ -73,7 +78,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "When you <b><i>Have What You Need</i></b>, move ◇ from here to ◇ below."
+            "en": "When you <b><i>Have What You Need</i></b>, move ◇ from here to ◇ below.",
+            "de": "Wenn du <b><i>das Nötige dabeihast</i></b>, verschiebe ◇ von hier zu ◇ unten."
           }
         },
         {
@@ -81,14 +87,16 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "Use supplies to Recover, Make Camp, or have extra <i>small</i> items."
+            "en": "Use supplies to Recover, Make Camp, or have extra <i>small</i> items.",
+            "de": "Verwende Vorräte, um zu genesen, ein Lager aufzuschlagen oder zusätzliche <i>kleine</i> Gegenstände zu haben."
           }
         },
         {
           "id": "items",
           "type": "entry-list",
           "label": {
-            "en": "Items"
+            "en": "Items",
+            "de": "Gegenstände"
           },
           "entryIds": [
             "item/supplies",
@@ -219,7 +227,8 @@
           "id": "other-things",
           "type": "fill-in",
           "label": {
-            "en": "Other things (animals, kits, stashed items, etc.)"
+            "en": "Other things (animals, kits, stashed items, etc.)",
+            "de": "Andere Dinge (Tiere, Ausrüstungssätze, verstaute Gegenstände usw.)"
           },
           "multiline": true
         },
@@ -246,7 +255,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "When you <b><i>Outfit</i></b>, mark □ below equal to 4+Prosperity."
+            "en": "When you <b><i>Outfit</i></b>, mark □ below equal to 4+Prosperity.",
+            "de": "Wenn du dich <b><i>ausrüstest</i></b>, markiere unten □ in Höhe von 4+Wohlstand."
           }
         },
         {
@@ -264,7 +274,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "When you <b><i>Have What You Need</i></b>, move □ from here to items below, or expend supplies to mark an additional □."
+            "en": "When you <b><i>Have What You Need</i></b>, move □ from here to items below, or expend supplies to mark an additional □.",
+            "de": "Wenn du <b><i>das Nötige dabeihast</i></b>, verschiebe □ von hier zu Gegenständen unten oder verbrauche Vorräte, um ein zusätzliches □ zu markieren."
           }
         },
         {
@@ -306,7 +317,8 @@
           "id": "other-small-items",
           "type": "choice",
           "label": {
-            "en": "Other small items"
+            "en": "Other small items",
+            "de": "Andere kleine Gegenstände"
           },
           "pick": 8,
           "minimumPick": 0,
@@ -511,14 +523,16 @@
           "type": "item",
           "load": 1,
           "details": {
-            "en": "(4+Prosperity uses ○○○○○○)"
+            "en": "(4+Prosperity uses ○○○○○○)",
+            "de": "(4+Wohlstand Anwendungen ○○○○○○)"
           }
         },
         {
           "id": "uses",
           "type": "track",
           "label": {
-            "en": "Uses"
+            "en": "Uses",
+            "de": "Anwendungen"
           },
           "style": "boxes",
           "maximum": 6
@@ -549,14 +563,16 @@
           "type": "item",
           "load": 1,
           "details": {
-            "en": "(4+Prosperity uses ○○○○○○)"
+            "en": "(4+Prosperity uses ○○○○○○)",
+            "de": "(4+Wohlstand Anwendungen ○○○○○○)"
           }
         },
         {
           "id": "uses",
           "type": "track",
           "label": {
-            "en": "Uses"
+            "en": "Uses",
+            "de": "Anwendungen"
           },
           "style": "boxes",
           "maximum": 6
@@ -587,14 +603,16 @@
           "type": "item",
           "load": 1,
           "details": {
-            "en": "(4+Prosperity uses ○○○○○○)"
+            "en": "(4+Prosperity uses ○○○○○○)",
+            "de": "(4+Wohlstand Anwendungen ○○○○○○)"
           }
         },
         {
           "id": "uses",
           "type": "track",
           "label": {
-            "en": "Uses"
+            "en": "Uses",
+            "de": "Anwendungen"
           },
           "style": "boxes",
           "maximum": 6
@@ -741,7 +759,8 @@
           "type": "item",
           "load": 1,
           "details": {
-            "en": "~25 ft"
+            "en": "~25 ft",
+            "de": "~8 m"
           }
         }
       ],
@@ -796,7 +815,8 @@
           "type": "item",
           "load": 2,
           "details": {
-            "en": "roll-out"
+            "en": "roll-out",
+            "de": "Rolle"
           }
         }
       ],
@@ -881,14 +901,16 @@
           "type": "item",
           "load": 1,
           "details": {
-            "en": "(○○○ hours, <i>close</i>, <i>area</i>, <i>crude</i>)"
+            "en": "(○○○ hours, <i>close</i>, <i>area</i>, <i>crude</i>)",
+            "de": "(○○○ Stunden, <i>nah</i>, <i>Fläche</i>, <i>roh</i>)"
           }
         },
         {
           "id": "uses",
           "type": "track",
           "label": {
-            "en": "Hours"
+            "en": "Hours",
+            "de": "Stunden"
           },
           "style": "boxes",
           "maximum": 3
@@ -919,14 +941,16 @@
           "type": "item",
           "load": 1,
           "details": {
-            "en": "(○○○○○ hours, for lamp/lantern, useless as a weapon)"
+            "en": "(○○○○○ hours, for lamp/lantern, useless as a weapon)",
+            "de": "(○○○○○ Stunden, für Lampe/Laterne, als Waffe nutzlos)"
           }
         },
         {
           "id": "uses",
           "type": "track",
           "label": {
-            "en": "Hours"
+            "en": "Hours",
+            "de": "Stunden"
           },
           "style": "boxes",
           "maximum": 5
@@ -957,7 +981,8 @@
           "type": "item",
           "load": 2,
           "details": {
-            "en": "(enough to last 1 full night, <i>reach</i>, <i>area</i>)"
+            "en": "(enough to last 1 full night, <i>reach</i>, <i>area</i>)",
+            "de": "(reicht für 1 ganze Nacht, <i>Reichweite</i>, <i>Fläche</i>)"
           }
         }
       ],
@@ -1196,14 +1221,16 @@
           "type": "item",
           "load": 1,
           "details": {
-            "en": "(<i>near</i>, <i>x</i> piercing, ○ low ammo, ○ all out)"
+            "en": "(<i>near</i>, <i>x</i> piercing, ○ low ammo, ○ all out)",
+            "de": "(<i>kurz</i>, <i>x</i> durchdringend, ○ Munition knapp, ○ aufgebraucht)"
           }
         },
         {
           "id": "uses",
           "type": "track",
           "label": {
-            "en": "Ammo"
+            "en": "Ammo",
+            "de": "Munition"
           },
           "style": "boxes",
           "maximum": 2
@@ -1234,14 +1261,16 @@
           "type": "item",
           "load": 1,
           "details": {
-            "en": "(<i>x</i> piercing, ○ plenty left, ○ low ammo, ○ all out)"
+            "en": "(<i>x</i> piercing, ○ plenty left, ○ low ammo, ○ all out)",
+            "de": "(<i>x</i> durchdringend, ○ reichlich übrig, ○ Munition knapp, ○ aufgebraucht)"
           }
         },
         {
           "id": "uses",
           "type": "track",
           "label": {
-            "en": "Ammo"
+            "en": "Ammo",
+            "de": "Munition"
           },
           "style": "boxes",
           "maximum": 3
@@ -1272,14 +1301,16 @@
           "type": "item",
           "load": 1,
           "details": {
-            "en": "a few, iron (<i>thrown</i>, <i>x</i> piercing, +1 damage, ○ all out)"
+            "en": "a few, iron (<i>thrown</i>, <i>x</i> piercing, +1 damage, ○ all out)",
+            "de": "ein paar, Eisen (<i>Wurf</i>, <i>x</i> durchdringend, +1 Schaden, ○ aufgebraucht)"
           }
         },
         {
           "id": "uses",
           "type": "track",
           "label": {
-            "en": "Ammo"
+            "en": "Ammo",
+            "de": "Munition"
           },
           "style": "boxes",
           "maximum": 1
@@ -1388,7 +1419,8 @@
         "page": 142
       },
       "name": {
-        "en": "Knife or dagger"
+        "en": "Knife or dagger",
+        "de": "Messer oder Dolch"
       },
       "tags": [
         "small-item"
@@ -1430,7 +1462,8 @@
           "type": "item",
           "load": 0,
           "details": {
-            "en": "(<i>near</i>, <i>reload</i>, <i>awkward</i>, ○ low ammo, ○ all out)"
+            "en": "(<i>near</i>, <i>reload</i>, <i>awkward</i>, ○ low ammo, ○ all out)",
+            "de": "(<i>kurz</i>, <i>nachladen</i>, <i>unhandlich</i>, ○ Munition knapp, ○ aufgebraucht)"
           },
           "small": true
         },
@@ -1438,7 +1471,8 @@
           "id": "uses",
           "type": "track",
           "label": {
-            "en": "Ammo"
+            "en": "Ammo",
+            "de": "Munition"
           },
           "style": "boxes",
           "maximum": 2
@@ -1585,7 +1619,8 @@
           "type": "item",
           "load": 0,
           "details": {
-            "en": "skin (○○ uses)"
+            "en": "skin (○○ uses)",
+            "de": "Schlauch (○○ Anwendungen)"
           },
           "small": true
         },
@@ -1593,7 +1628,8 @@
           "id": "uses",
           "type": "track",
           "label": {
-            "en": "Uses"
+            "en": "Uses",
+            "de": "Anwendungen"
           },
           "style": "boxes",
           "maximum": 2
@@ -1612,7 +1648,8 @@
         "page": 142
       },
       "name": {
-        "en": "Awl"
+        "en": "Awl",
+        "de": "Ahle"
       },
       "tags": [
         "small-item"
@@ -1638,7 +1675,8 @@
         "page": 142
       },
       "name": {
-        "en": "Bowstring"
+        "en": "Bowstring",
+        "de": "Bogensehne"
       },
       "tags": [
         "small-item"
@@ -1938,7 +1976,8 @@
         "page": 142
       },
       "name": {
-        "en": "Sawdust"
+        "en": "Sawdust",
+        "de": "Sägemehl"
       },
       "tags": [
         "small-item"
@@ -1964,7 +2003,8 @@
         "page": 142
       },
       "name": {
-        "en": "Tallow"
+        "en": "Tallow",
+        "de": "Talg"
       },
       "tags": [
         "small-item"

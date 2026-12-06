@@ -73,14 +73,16 @@
               "id": "group",
               "type": "checkbox",
               "label": {
-                "en": "<i>group</i>"
+                "en": "<i>group</i>",
+                "de": "<i>Gruppe</i>"
               }
             },
             {
               "id": "max-hp",
               "type": "track",
               "label": {
-                "en": "Max. HP"
+                "en": "Max. HP",
+                "de": "Max. HP"
               },
               "style": "number"
             },

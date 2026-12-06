@@ -70,7 +70,8 @@
         "page": 180
       },
       "name": {
-        "en": "Announce trouble (future or offscreen)"
+        "en": "Announce trouble (future or offscreen)",
+        "de": "Ärger ankündigen (zukünftig oder außerhalb des Geschehens)"
       },
       "tags": [
         "gm-move"
@@ -403,7 +404,8 @@
         "page": 187
       },
       "name": {
-        "en": "Offer an opportunity (with or without a cost)"
+        "en": "Offer an opportunity (with or without a cost)",
+        "de": "Eine Gelegenheit bieten (mit oder ohne Preis)"
       },
       "tags": [
         "gm-move"
@@ -1393,7 +1395,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "Afflictions aren’t people or monsters or tangible things. They’re behaviors, circumstances, or conditions that make people suffer, bring them into conflict, or just make them worry and fret."
+            "en": "Afflictions aren’t people or monsters or tangible things. They’re behaviors, circumstances, or conditions that make people suffer, bring them into conflict, or just make them worry and fret.",
+            "de": "Plagen sind keine Menschen, Ungeheuer oder greifbaren Dinge. Sie sind Verhaltensweisen, Umstände oder Zustände, die Menschen leiden lassen, sie in Konflikt bringen oder ihnen einfach Sorgen und Kummer bereiten."
           }
         },
         {
@@ -1410,7 +1413,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "Spread to others/suck others in"
+            "en": "Spread to others/suck others in",
+            "de": "Sich auf andere ausbreiten/andere hineinziehen"
           }
         },
         {
@@ -1418,7 +1422,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "Mutate, take on a new form/aspect"
+            "en": "Mutate, take on a new form/aspect",
+            "de": "Mutieren, eine neue Gestalt/einen neuen Aspekt annehmen"
           }
         },
         {
@@ -1426,7 +1431,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "Eat away at something/someone"
+            "en": "Eat away at something/someone",
+            "de": "An etwas/jemandem nagen"
           }
         },
         {
@@ -1434,7 +1440,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "Strip someone of honor/dignity"
+            "en": "Strip someone of honor/dignity",
+            "de": "Jemandem Ehre/Würde rauben"
           }
         },
         {
@@ -1442,7 +1449,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "Drive someone to desperation"
+            "en": "Drive someone to desperation",
+            "de": "Jemanden zur Verzweiflung treiben"
           }
         },
         {
@@ -1450,7 +1458,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "Justify selfishness, neglect"
+            "en": "Justify selfishness, neglect",
+            "de": "Selbstsucht und Vernachlässigung rechtfertigen"
           }
         },
         {
@@ -1458,7 +1467,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "Drive a wedge between people"
+            "en": "Drive a wedge between people",
+            "de": "Einen Keil zwischen Menschen treiben"
           }
         },
         {
@@ -1466,7 +1476,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "Cause delusion, stubbornness, foolishness"
+            "en": "Cause delusion, stubbornness, foolishness",
+            "de": "Wahn, Sturheit, Torheit hervorrufen"
           }
         },
         {
@@ -1474,7 +1485,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "Sow panic or despair"
+            "en": "Sow panic or despair",
+            "de": "Panik oder Verzweiflung säen"
           }
         },
         {
@@ -1482,7 +1494,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "Trigger shortages, hoarding"
+            "en": "Trigger shortages, hoarding",
+            "de": "Knappheit und Hamsterei auslösen"
           }
         },
         {
@@ -1490,7 +1503,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "Prompt violence, hatred, blame"
+            "en": "Prompt violence, hatred, blame",
+            "de": "Gewalt, Hass, Schuldzuweisungen hervorrufen"
           }
         }
       ]
@@ -1504,7 +1518,8 @@
         "page": 284
       },
       "name": {
-        "en": "Beast"
+        "en": "Beast",
+        "de": "Bestie"
       },
       "tags": [
         "threat-move"
@@ -1516,7 +1531,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "Beasts are monsters, animals, or NPCs driven by basic need and instinct."
+            "en": "Beasts are monsters, animals, or NPCs driven by basic need and instinct.",
+            "de": "Bestien sind Ungeheuer, Tiere oder NSC, die von Grundbedürfnissen und Trieben getrieben werden."
           }
         },
         {
@@ -1524,7 +1540,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "Show up where it’s not wanted"
+            "en": "Show up where it’s not wanted",
+            "de": "Auftauchen, wo es nicht erwünscht ist"
           }
         },
         {
@@ -1532,7 +1549,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "Stalk or pursue prey"
+            "en": "Stalk or pursue prey",
+            "de": "Beute verfolgen oder ihr auflauern"
           }
         },
         {
@@ -1540,7 +1558,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "Protect its home or family"
+            "en": "Protect its home or family",
+            "de": "Sein Zuhause oder seine Familie schützen"
           }
         },
         {
@@ -1548,7 +1567,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "Make a show of strength, aggression"
+            "en": "Make a show of strength, aggression",
+            "de": "Stärke, Angriffslust zur Schau stellen"
           }
         },
         {
@@ -1556,7 +1576,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "Build or expand a nest/den/lair"
+            "en": "Build or expand a nest/den/lair",
+            "de": "Ein Nest/einen Bau/einen Hort bauen oder erweitern"
           }
         },
         {
@@ -1564,7 +1585,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "Modify its environment"
+            "en": "Modify its environment",
+            "de": "Seine Umgebung verändern"
           }
         },
         {
@@ -1572,7 +1594,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "Flee or panic or rage"
+            "en": "Flee or panic or rage",
+            "de": "Fliehen, in Panik geraten oder rasen"
           }
         },
         {
@@ -1580,7 +1603,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "Consume something (or someone)"
+            "en": "Consume something (or someone)",
+            "de": "Etwas (oder jemanden) verschlingen"
           }
         },
         {
@@ -1588,7 +1612,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "Grow or diminish, in size or numbers"
+            "en": "Grow or diminish, in size or numbers",
+            "de": "Wachsen oder schrumpfen, an Größe oder Zahl"
           }
         }
       ]
@@ -1602,7 +1627,8 @@
         "page": 285
       },
       "name": {
-        "en": "Institution"
+        "en": "Institution",
+        "de": "Institution"
       },
       "tags": [
         "threat-move"
@@ -1614,7 +1640,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "Institutions are people, groups, or positions that have power within a community (or multiple communities)."
+            "en": "Institutions are people, groups, or positions that have power within a community (or multiple communities).",
+            "de": "Institutionen sind Menschen, Gruppen oder Ämter, die Macht in einer Gemeinschaft (oder mehreren Gemeinschaften) haben."
           }
         },
         {
@@ -1622,7 +1649,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "Sway public opinion"
+            "en": "Sway public opinion",
+            "de": "Die öffentliche Meinung beeinflussen"
           }
         },
         {
@@ -1630,7 +1658,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "Put someone in their place"
+            "en": "Put someone in their place",
+            "de": "Jemanden in seine Schranken weisen"
           }
         },
         {
@@ -1638,7 +1667,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "Change a rule, law, or custom"
+            "en": "Change a rule, law, or custom",
+            "de": "Eine Regel, ein Gesetz oder einen Brauch ändern"
           }
         },
         {
@@ -1646,7 +1676,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "Acquire leverage, resources, influence"
+            "en": "Acquire leverage, resources, influence",
+            "de": "Druckmittel, Mittel, Einfluss erlangen"
           }
         },
         {
@@ -1654,7 +1685,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "Denounce something or someone"
+            "en": "Denounce something or someone",
+            "de": "Etwas oder jemanden anprangern"
           }
         },
         {
@@ -1662,7 +1694,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "Support a course of action"
+            "en": "Support a course of action",
+            "de": "Einen Weg unterstützen"
           }
         },
         {
@@ -1670,7 +1703,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "Recruit new members or minions"
+            "en": "Recruit new members or minions",
+            "de": "Neue Mitglieder oder Handlanger anwerben"
           }
         },
         {
@@ -1678,7 +1712,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "Squabble amongst themselves"
+            "en": "Squabble amongst themselves",
+            "de": "Untereinander zanken"
           }
         },
         {
@@ -1686,7 +1721,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "Change leadership"
+            "en": "Change leadership",
+            "de": "Die Führung wechseln"
           }
         },
         {
@@ -1694,7 +1730,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "Negotiate a deal or treaty"
+            "en": "Negotiate a deal or treaty",
+            "de": "Einen Handel oder Vertrag aushandeln"
           }
         },
         {
@@ -1702,7 +1739,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "Send someone else to do their dirty work"
+            "en": "Send someone else to do their dirty work",
+            "de": "Jemand anderen die Drecksarbeit machen lassen"
           }
         }
       ]
@@ -1716,7 +1754,8 @@
         "page": 285
       },
       "name": {
-        "en": "MacGuffin"
+        "en": "MacGuffin",
+        "de": "MacGuffin"
       },
       "tags": [
         "threat-move"
@@ -1728,7 +1767,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "MacGuffins are things—objects, places, even secrets—that stir up conflict."
+            "en": "MacGuffins are things—objects, places, even secrets—that stir up conflict.",
+            "de": "MacGuffins sind Dinge – Gegenstände, Orte, sogar Geheimnisse –, die Konflikte schüren."
           }
         },
         {
@@ -1736,7 +1776,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "Reveal a secret"
+            "en": "Reveal a secret",
+            "de": "Ein Geheimnis enthüllen"
           }
         },
         {
@@ -1753,7 +1794,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "Point to something else"
+            "en": "Point to something else",
+            "de": "Auf etwas anderes hinweisen"
           }
         },
         {
@@ -1761,7 +1803,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "Generate envy/fear/discord"
+            "en": "Generate envy/fear/discord",
+            "de": "Neid/Angst/Zwietracht erzeugen"
           }
         },
         {
@@ -1769,7 +1812,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "Weigh heavily, become a burden"
+            "en": "Weigh heavily, become a burden",
+            "de": "Schwer lasten, zur Bürde werden"
           }
         },
         {
@@ -1777,7 +1821,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "Be the target of theft"
+            "en": "Be the target of theft",
+            "de": "Ziel eines Diebstahls werden"
           }
         },
         {
@@ -1785,7 +1830,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "Go missing"
+            "en": "Go missing",
+            "de": "Verschwinden"
           }
         },
         {
@@ -1793,7 +1839,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "Perform its function, heedlessly"
+            "en": "Perform its function, heedlessly",
+            "de": "Seine Funktion erfüllen, rücksichtslos"
           }
         },
         {
@@ -1801,7 +1848,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "Fail at the worst possible moment"
+            "en": "Fail at the worst possible moment",
+            "de": "Im schlechtesten Moment versagen"
           }
         },
         {
@@ -1809,7 +1857,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "Leave its mark on someone or thing"
+            "en": "Leave its mark on someone or thing",
+            "de": "Seine Spuren an jemandem oder etwas hinterlassen"
           }
         },
         {
@@ -1817,7 +1866,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "Become something greater, or lesser"
+            "en": "Become something greater, or lesser",
+            "de": "Zu etwas Größerem oder Geringerem werden"
           }
         }
       ]
@@ -1831,7 +1881,8 @@
         "page": 286
       },
       "name": {
-        "en": "Magical entity"
+        "en": "Magical entity",
+        "de": "Magisches Wesen"
       },
       "tags": [
         "threat-move"
@@ -1843,7 +1894,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "Magical entities include spirits, many Fae, the Things Below, even gods or their agents. They are beings that live and breathe magic and power, for whom mundane concerns like food and shelter are alien or superfluous."
+            "en": "Magical entities include spirits, many Fae, the Things Below, even gods or their agents. They are beings that live and breathe magic and power, for whom mundane concerns like food and shelter are alien or superfluous.",
+            "de": "Zu den magischen Wesen gehören Geister, viele Fae, die Dinge in der Tiefe, sogar Götter oder ihre Diener. Es sind Wesen, die Magie und Macht leben und atmen und denen weltliche Sorgen wie Nahrung und Obdach fremd oder überflüssig sind."
           }
         },
         {
@@ -1851,7 +1903,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "Spy on someone, unseen/from afar"
+            "en": "Spy on someone, unseen/from afar",
+            "de": "Jemanden ausspionieren, ungesehen/aus der Ferne"
           }
         },
         {
@@ -1859,7 +1912,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "Sense powerful longings/emotions"
+            "en": "Sense powerful longings/emotions",
+            "de": "Starke Sehnsüchte/Gefühle spüren"
           }
         },
         {
@@ -1867,7 +1921,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "Appear in glimpses, dreams, visions"
+            "en": "Appear in glimpses, dreams, visions",
+            "de": "In flüchtigen Blicken, Träumen, Visionen erscheinen"
           }
         },
         {
@@ -1875,7 +1930,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "Offer service, secrets, power"
+            "en": "Offer service, secrets, power",
+            "de": "Dienste, Geheimnisse, Macht anbieten"
           }
         },
         {
@@ -1883,7 +1939,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "Demand an oath or sacrifice"
+            "en": "Demand an oath or sacrifice",
+            "de": "Einen Eid oder ein Opfer fordern"
           }
         },
         {
@@ -1891,7 +1948,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "Lay a curse"
+            "en": "Lay a curse",
+            "de": "Einen Fluch aussprechen"
           }
         },
         {
@@ -1899,7 +1957,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "Twist a bargain to its favor"
+            "en": "Twist a bargain to its favor",
+            "de": "Einen Handel zu seinen Gunsten verdrehen"
           }
         },
         {
@@ -1907,7 +1966,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "Send forth minions to do its bidding"
+            "en": "Send forth minions to do its bidding",
+            "de": "Handlanger aussenden, die seinen Willen ausführen"
           }
         },
         {
@@ -1915,7 +1975,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "Shape its environs, per its nature"
+            "en": "Shape its environs, per its nature",
+            "de": "Seine Umgebung nach seinem Wesen formen"
           }
         },
         {
@@ -1923,7 +1984,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "Pursue alien goals"
+            "en": "Pursue alien goals",
+            "de": "Fremdartige Ziele verfolgen"
           }
         },
         {
@@ -1931,7 +1993,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "Foster rivalries with similar powers"
+            "en": "Foster rivalries with similar powers",
+            "de": "Rivalitäten mit ähnlichen Mächten pflegen"
           }
         },
         {
@@ -1939,7 +2002,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "Grow or diminish in strength"
+            "en": "Grow or diminish in strength",
+            "de": "An Stärke wachsen oder schwinden"
           }
         }
       ]
@@ -1953,7 +2017,8 @@
         "page": 286
       },
       "name": {
-        "en": "Rabble"
+        "en": "Rabble",
+        "de": "Pöbel"
       },
       "tags": [
         "threat-move"
@@ -1965,7 +2030,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "A rabble is a group, with or without a leader, united by emotion, blood, or circumstance rather than by any sort of common purpose or goal."
+            "en": "A rabble is a group, with or without a leader, united by emotion, blood, or circumstance rather than by any sort of common purpose or goal.",
+            "de": "Ein Pöbel ist eine Gruppe, mit oder ohne Anführer, die durch Gefühle, Blut oder Umstände verbunden ist statt durch irgendein gemeinsames Ziel."
           }
         },
         {
@@ -1973,7 +2039,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "Grow or gather in numbers"
+            "en": "Grow or gather in numbers",
+            "de": "Wachsen oder sich in Scharen sammeln"
           }
         },
         {
@@ -1981,7 +2048,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "Claim territory or resources"
+            "en": "Claim territory or resources",
+            "de": "Gebiet oder Mittel beanspruchen"
           }
         },
         {
@@ -1989,7 +2057,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "Fall under a (new) leader’s sway"
+            "en": "Fall under a (new) leader’s sway",
+            "de": "Unter den Einfluss eines (neuen) Anführers geraten"
           }
         },
         {
@@ -1997,7 +2066,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "Undergo internal turmoil"
+            "en": "Undergo internal turmoil",
+            "de": "Innere Unruhen durchmachen"
           }
         },
         {
@@ -2005,7 +2075,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "Make a show of strength/numbers"
+            "en": "Make a show of strength/numbers",
+            "de": "Stärke/Zahl zur Schau stellen"
           }
         },
         {
@@ -2013,7 +2084,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "Declare an enemy or an alliance"
+            "en": "Declare an enemy or an alliance",
+            "de": "Einen Feind oder ein Bündnis erklären"
           }
         },
         {
@@ -2021,7 +2093,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "Turn on one of their own"
+            "en": "Turn on one of their own",
+            "de": "Sich gegen einen der eigenen Leute wenden"
           }
         },
         {
@@ -2029,7 +2102,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "Overwhelm a position or a weaker group"
+            "en": "Overwhelm a position or a weaker group",
+            "de": "Eine Stellung oder eine schwächere Gruppe überrennen"
           }
         },
         {
@@ -2037,7 +2111,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "Despoil, loot, pillage, burn"
+            "en": "Despoil, loot, pillage, burn",
+            "de": "Verwüsten, plündern, brandschatzen"
           }
         },
         {
@@ -2045,7 +2120,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "Refuse to be controlled/contained"
+            "en": "Refuse to be controlled/contained",
+            "de": "Sich nicht kontrollieren/eindämmen lassen"
           }
         },
         {
@@ -2053,7 +2129,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "Disperse, scatter, flee"
+            "en": "Disperse, scatter, flee",
+            "de": "Sich zerstreuen, auseinanderlaufen, fliehen"
           }
         }
       ]
@@ -2067,7 +2144,8 @@
         "page": 287
       },
       "name": {
-        "en": "Villain"
+        "en": "Villain",
+        "de": "Schurke"
       },
       "tags": [
         "threat-move"
@@ -2079,7 +2157,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "Villains are just the worst. They are individuals with the ruthlessness, drive, and power to make life awful for any number of other people."
+            "en": "Villains are just the worst. They are individuals with the ruthlessness, drive, and power to make life awful for any number of other people.",
+            "de": "Schurken sind einfach die Schlimmsten. Sie sind Einzelne mit der Skrupellosigkeit, dem Antrieb und der Macht, beliebig vielen anderen das Leben zur Hölle zu machen."
           }
         },
         {
@@ -2087,7 +2166,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "Grasp power, recklessly"
+            "en": "Grasp power, recklessly",
+            "de": "Nach Macht greifen, rücksichtslos"
           }
         },
         {
@@ -2095,7 +2175,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "Gain followers or allies"
+            "en": "Gain followers or allies",
+            "de": "Anhänger oder Verbündete gewinnen"
           }
         },
         {
@@ -2103,7 +2184,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "Find someone’s weakness"
+            "en": "Find someone’s weakness",
+            "de": "Die Schwäche von jemandem finden"
           }
         },
         {
@@ -2111,7 +2193,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "Make an offer, with strings attached"
+            "en": "Make an offer, with strings attached",
+            "de": "Ein Angebot machen, mit Bedingungen"
           }
         },
         {
@@ -2119,7 +2202,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "Demand concessions, obedience, or respect"
+            "en": "Demand concessions, obedience, or respect",
+            "de": "Zugeständnisse, Gehorsam oder Respekt fordern"
           }
         },
         {
@@ -2127,7 +2211,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "Make threats, veiled or not"
+            "en": "Make threats, veiled or not",
+            "de": "Drohen, verhohlen oder offen"
           }
         },
         {
@@ -2135,7 +2220,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "Outmaneuver their enemies"
+            "en": "Outmaneuver their enemies",
+            "de": "Ihre Feinde ausmanövrieren"
           }
         },
         {
@@ -2143,7 +2229,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "Attack cautiously, holding reserves"
+            "en": "Attack cautiously, holding reserves",
+            "de": "Vorsichtig angreifen, mit Reserven"
           }
         },
         {
@@ -2151,7 +2238,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "Attack ruthlessly, with little warning"
+            "en": "Attack ruthlessly, with little warning",
+            "de": "Skrupellos angreifen, kaum vorgewarnt"
           }
         },
         {
@@ -2159,7 +2247,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "Reveal preparations made in advance"
+            "en": "Reveal preparations made in advance",
+            "de": "Im Voraus getroffene Vorbereitungen enthüllen"
           }
         },
         {
@@ -2167,7 +2256,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "Sacrifice another to advance a goal"
+            "en": "Sacrifice another to advance a goal",
+            "de": "Einen anderen opfern, um ein Ziel voranzubringen"
           }
         },
         {
@@ -2175,7 +2265,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "Betray an ally or a trust"
+            "en": "Betray an ally or a trust",
+            "de": "Einen Verbündeten oder ein Vertrauen verraten"
           }
         },
         {
@@ -2183,7 +2274,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "Take a prisoner"
+            "en": "Take a prisoner",
+            "de": "Einen Gefangenen nehmen"
           }
         },
         {
@@ -2191,7 +2283,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "Do the unthinkable"
+            "en": "Do the unthinkable",
+            "de": "Das Undenkbare tun"
           }
         }
       ]
@@ -2205,7 +2298,8 @@
         "page": 287
       },
       "name": {
-        "en": "Wildcard"
+        "en": "Wildcard",
+        "de": "Unbekannte Größe"
       },
       "tags": [
         "threat-move"
@@ -2217,7 +2311,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "Wildcards are individuals who cause trouble because they’re a mystery. Or because the PCs care about them but can’t trust them. Or because they’re opposed to the PCs, but aren’t necessarily bad people."
+            "en": "Wildcards are individuals who cause trouble because they’re a mystery. Or because the PCs care about them but can’t trust them. Or because they’re opposed to the PCs, but aren’t necessarily bad people.",
+            "de": "Unbekannte Größen sind Einzelne, die Ärger machen, weil sie ein Rätsel sind. Oder weil die SC sie mögen, ihnen aber nicht trauen können. Oder weil sie gegen die SC stehen, aber nicht unbedingt schlechte Menschen sind."
           }
         },
         {
@@ -2225,7 +2320,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "Aggressively pursue their instinct"
+            "en": "Aggressively pursue their instinct",
+            "de": "Ihren Instinkt aggressiv verfolgen"
           }
         },
         {
@@ -2233,7 +2329,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "Show their worth, or lack thereof"
+            "en": "Show their worth, or lack thereof",
+            "de": "Ihren Wert zeigen, oder dass sie keinen haben"
           }
         },
         {
@@ -2241,7 +2338,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "Display the contents of their heart"
+            "en": "Display the contents of their heart",
+            "de": "Zeigen, was in ihrem Herzen ist"
           }
         },
         {
@@ -2249,7 +2347,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "Provide advice/aid, wanted or not"
+            "en": "Provide advice/aid, wanted or not",
+            "de": "Rat/Hilfe geben, erwünscht oder nicht"
           }
         },
         {
@@ -2257,7 +2356,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "Reveal a secret, or keep one closely"
+            "en": "Reveal a secret, or keep one closely",
+            "de": "Ein Geheimnis enthüllen oder eines streng hüten"
           }
         },
         {
@@ -2265,7 +2365,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "Draw attention to themselves/others"
+            "en": "Draw attention to themselves/others",
+            "de": "Aufmerksamkeit auf sich/andere lenken"
           }
         },
         {
@@ -2273,7 +2374,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "Appear unannounced"
+            "en": "Appear unannounced",
+            "de": "Unangekündigt erscheinen"
           }
         },
         {
@@ -2281,7 +2383,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "Act strangely (for them)"
+            "en": "Act strangely (for them)",
+            "de": "Sich seltsam verhalten (für sie)"
           }
         },
         {
@@ -2289,7 +2392,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "Bear witness"
+            "en": "Bear witness",
+            "de": "Zeuge sein"
           }
         },
         {
@@ -2297,7 +2401,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "Tell stories (true or not)"
+            "en": "Tell stories (true or not)",
+            "de": "Geschichten erzählen (wahr oder nicht)"
           }
         },
         {
@@ -2305,7 +2410,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "Make/keep/break/demand a promise"
+            "en": "Make/keep/break/demand a promise",
+            "de": "Ein Versprechen geben/halten/brechen/fordern"
           }
         },
         {
@@ -2313,7 +2419,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "Force an issue or a confrontation"
+            "en": "Force an issue or a confrontation",
+            "de": "Eine Sache oder Konfrontation erzwingen"
           }
         },
         {
@@ -2321,7 +2428,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "Stand resolute and refuse to budge"
+            "en": "Stand resolute and refuse to budge",
+            "de": "Entschlossen bleiben und nicht nachgeben"
           }
         }
       ]

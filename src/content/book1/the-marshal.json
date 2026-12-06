@@ -539,7 +539,8 @@
             {
               "id": "steplands-hillfolk",
               "label": {
-                "en": "Steplands (Hillfolk)"
+                "en": "Steplands (Hillfolk)",
+                "de": "Stufenland (Hügelvolk)"
               },
               "details": [
                 {
@@ -778,7 +779,8 @@
             {
               "id": "personal-symbol-a-flag-crest-marking-etc",
               "label": {
-                "en": "Personal symbol (a flag, crest, marking, etc.)"
+                "en": "Personal symbol (a flag, crest, marking, etc.)",
+                "de": "Persönliches Symbol (eine Flagge, ein Wappen, ein Zeichen usw.)"
               },
               "details": [
                 {
@@ -786,7 +788,8 @@
                   "type": "text",
                   "style": "paragraph",
                   "text": {
-                    "en": "when you <b><i>display or reveal it in a dramatic fashion</i></b>, your crew holds +1 Loyalty (max 3)."
+                    "en": "when you <b><i>display or reveal it in a dramatic fashion</i></b>, your crew holds +1 Loyalty (max 3).",
+                    "de": "wenn du <b><i>es auf dramatische Weise zeigst oder enthüllst</i></b>, hält dein Trupp +1 Loyalität (max. 3)."
                   }
                 }
               ]
@@ -1926,7 +1929,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "When you <b><i>order an ally to overcome fear, pain, doubt, or delusion</i></b>, roll +CHA: <b>on a 10+</b>, they do it;"
+            "en": "When you <b><i>order an ally to overcome fear, pain, doubt, or delusion</i></b>, roll +CHA: <b>on a 10+</b>, they do it;",
+            "de": "Wenn du <b><i>einem Verbündeten befiehlst, Angst, Schmerz, Zweifel oder Wahn zu überwinden</i></b>, würfle +CHA: <b>bei 10+</b> tut er es;"
           }
         },
         {
@@ -1953,7 +1957,8 @@
             "de": "Tut er es"
           },
           "weakHit": {
-            "en": "A PC gets advantage to do it; an NPC will do it, but they'll need time, they'll resent you, or they'll feel humiliated (GM decides)."
+            "en": "A PC gets advantage to do it; an NPC will do it, but they'll need time, they'll resent you, or they'll feel humiliated (GM decides).",
+            "de": "Ein SC hat Vorteil darauf; ein NSC tut es, braucht aber Zeit, nimmt es dir übel oder fühlt sich gedemütigt (die SL entscheidet)."
           }
         }
       ],

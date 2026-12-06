@@ -646,7 +646,8 @@
             {
               "id": "the-steplands-hillfolk",
               "label": {
-                "en": "The Steplands (Hillfolk)"
+                "en": "The Steplands (Hillfolk)",
+                "de": "Das Stufenland (Hügelvolk)"
               },
               "details": [
                 {
@@ -813,7 +814,8 @@
             {
               "id": "sacred-pouch-magical",
               "label": {
-                "en": "Sacred pouch (magical)"
+                "en": "Sacred pouch (magical)",
+                "de": "Heiliger Beutel (magisch)"
               },
               "details": [
                 {
@@ -821,7 +823,8 @@
                   "type": "text",
                   "style": "paragraph",
                   "text": {
-                    "en": "see back page."
+                    "en": "see back page.",
+                    "de": "siehe Rückseite."
                   }
                 },
                 {
@@ -856,7 +859,8 @@
             {
               "id": "collected-offerings-uses",
               "label": {
-                "en": "Collected offerings (◇◇◇ uses)"
+                "en": "Collected offerings (◇◇◇ uses)",
+                "de": "Gesammelte Opfergaben (◇◇◇ Anwendungen)"
               },
               "details": [
                 {
@@ -918,7 +922,8 @@
                   "type": "text",
                   "style": "paragraph",
                   "text": {
-                    "en": "2-3 followers (<i>alert</i>, <i>keen-nosed</i>, <i>fierce</i>, <i>overprotective</i>); HP 6; Damage d6 (<i>hand</i>, <i>grabby</i>);"
+                    "en": "2-3 followers (<i>alert</i>, <i>keen-nosed</i>, <i>fierce</i>, <i>overprotective</i>); HP 6; Damage d6 (<i>hand</i>, <i>grabby</i>);",
+                    "de": "2–3 Gefolgsleute (<i>wachsam</i>, <i>spürnasig</i>, <i>wild</i>, <i>überfürsorglich</i>); HP 6; Schaden d6 (<i>Hand</i>, <i>packend</i>);"
                   }
                 },
                 {
@@ -2369,7 +2374,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "People will perceive you as someone else, though you must wear something of an individual's in order to impersonate them"
+            "en": "People will perceive you as someone else, though you must wear something of an individual's in order to impersonate them",
+            "de": "Andere halten dich für jemand anderen, doch du musst etwas tragen, das einer bestimmten Person gehört, um sie nachzuahmen"
           }
         },
         {
@@ -2377,7 +2383,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "When <b><i>your deception comes under scrutiny</i></b>, roll +INT: <b>on a 10+</b>, the veil holds, and no one is the wiser; <b>on a 7-9</b>, the veil holds, but there is further scrutiny or a complication (GM's choice)."
+            "en": "When <b><i>your deception comes under scrutiny</i></b>, roll +INT: <b>on a 10+</b>, the veil holds, and no one is the wiser; <b>on a 7-9</b>, the veil holds, but there is further scrutiny or a complication (GM's choice).",
+            "de": "Wenn <b><i>deine Täuschung genauer geprüft wird</i></b>, würfle +INT: <b>bei 10+</b> hält der Schleier, und niemand merkt etwas; <b>bei 7–9</b> hält der Schleier, aber es folgt weitere Prüfung oder eine Komplikation (nach Wahl der SL)."
           }
         },
         {

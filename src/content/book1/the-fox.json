@@ -854,7 +854,8 @@
             {
               "id": "hidden-stash-uses",
               "label": {
-                "en": "Hidden stash (◇◇◇ uses)"
+                "en": "Hidden stash (◇◇◇ uses)",
+                "de": "Geheimes Versteck (◇◇◇ Anwendungen)"
               },
               "details": [
                 {
@@ -862,7 +863,8 @@
                   "type": "text",
                   "style": "paragraph",
                   "text": {
-                    "en": "each use produces valuables worth a purse of silvers (Value 2)"
+                    "en": "each use produces valuables worth a purse of silvers (Value 2)",
+                    "de": "jede Anwendung bringt Wertsachen im Wert eines Beutels Silber (Wert 2)"
                   }
                 }
               ]
@@ -906,7 +908,8 @@
             {
               "id": "tannery-or-access-to-it",
               "label": {
-                "en": "Tannery (or access to it)"
+                "en": "Tannery (or access to it)",
+                "de": "Gerberei (oder Zugang zu einer)"
               },
               "details": [
                 {
@@ -914,7 +917,8 @@
                   "type": "text",
                   "style": "paragraph",
                   "text": {
-                    "en": "lime, acid, salts, thick gloves, ◇ a boiled leather cuirass (1 armor), etc."
+                    "en": "lime, acid, salts, thick gloves, ◇ a boiled leather cuirass (1 armor), etc.",
+                    "de": "Kalk, Säure, Salze, dicke Handschuhe, ◇ ein Kürass aus gekochtem Leder (1 Rüstung) usw."
                   }
                 }
               ]
@@ -1054,7 +1058,8 @@
             "de": "Räuberpistolen"
           },
           "itemLabel": {
-            "en": "Tall tale"
+            "en": "Tall tale",
+            "de": "Seemannsgarn"
           },
           "blocks": [
             {
@@ -1184,7 +1189,8 @@
                 {
                   "id": "running-for-your-life-from",
                   "label": {
-                    "en": "… running for your life from ___"
+                    "en": "… running for your life from ___",
+                    "de": "… wie du um dein Leben vor ___ gerannt bist"
                   },
                   "blank": true
                 },
@@ -1219,7 +1225,8 @@
                 {
                   "id": "getting-to-fight-them-for-you",
                   "label": {
-                    "en": "… getting ___ to fight them for you"
+                    "en": "… getting ___ to fight them for you",
+                    "de": "… wie du ___ dazu gebracht hast, für dich gegen sie zu kämpfen"
                   },
                   "blank": true
                 },
@@ -1240,7 +1247,8 @@
                 {
                   "id": "getting-to-know-that-fine-looking-fellow-lady-person-couple",
                   "label": {
-                    "en": "… getting to know that fine-looking fellow/lady/person/couple"
+                    "en": "… getting to know that fine-looking fellow/lady/person/couple",
+                    "de": "… wie du diesen gutaussehenden Kerl/diese Dame/diese Person/dieses Paar kennengelernt hast"
                   }
                 }
               ],
@@ -1250,7 +1258,8 @@
               "id": "tall-tales-3",
               "type": "choice",
               "label": {
-                "en": "But all you've got left to show for it is…"
+                "en": "But all you've got left to show for it is…",
+                "de": "Aber alles, was dir davon geblieben ist, ist …"
               },
               "pick": 5,
               "options": [
@@ -1296,7 +1305,8 @@
               "id": "the-tale",
               "type": "fill-in",
               "label": {
-                "en": "The tale"
+                "en": "The tale",
+                "de": "Die Geschichte"
               },
               "multiline": true
             }
@@ -2552,7 +2562,8 @@
           "id": "hold",
           "type": "hold",
           "name": {
-            "en": "Nerve"
+            "en": "Nerve",
+            "de": "Nerven"
           },
           "gain": {
             "strongHit": 3,
@@ -2769,7 +2780,8 @@
           "id": "trigger",
           "type": "trigger",
           "text": {
-            "en": "When you <b><i>Ambush with a</i> hand <i>weapon</i></b>"
+            "en": "When you <b><i>Ambush with a</i> hand <i>weapon</i></b>",
+            "de": "Wenn du <b><i>mit einer</i> Hand<i>-Waffe aus dem Hinterhalt angreifst</i></b>"
           }
         },
         {

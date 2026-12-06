@@ -610,7 +610,8 @@
             {
               "id": "the-steplands-hillfolk",
               "label": {
-                "en": "The Steplands (Hillfolk)"
+                "en": "The Steplands (Hillfolk)",
+                "de": "Das Stufenland (Hügelvolk)"
               },
               "details": [
                 {
@@ -849,7 +850,8 @@
             {
               "id": "smithy-or-access-to-it",
               "label": {
-                "en": "Smithy (or access to it)"
+                "en": "Smithy (or access to it)",
+                "de": "Schmiede (oder Zugang zu einer)"
               },
               "details": [
                 {
@@ -857,7 +859,8 @@
                   "type": "text",
                   "style": "paragraph",
                   "text": {
-                    "en": "iron goods, ingots, thick gloves, ◇ tongs, ◇ bellows, an anvil, etc."
+                    "en": "iron goods, ingots, thick gloves, ◇ tongs, ◇ bellows, an anvil, etc.",
+                    "de": "Eisenwaren, Barren, dicke Handschuhe, ◇ Zange, ◇ Blasebalg, ein Amboss usw."
                   }
                 }
               ]
@@ -965,7 +968,8 @@
                     {
                       "id": "mace-or-flail",
                       "label": {
-                        "en": "Mace or flail"
+                        "en": "Mace or flail",
+                        "de": "Streitkolben oder Flegel"
                       },
                       "load": 1,
                       "details": [

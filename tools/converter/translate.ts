@@ -9,7 +9,11 @@
 //   4. it is a name made from a bold part ("BATTLE JOY" → "Battle Joy", German in the same casing).
 // A text that can't be matched keeps English only; the app shows English then (textIn falls back).
 // The German is machine-made (by the source project); the app can show the English original.
+// What the source has no German for is translated by hand (by Claude, 2026-12-06, asked by the user):
+// germanByHand.json, English → German, used before the source's lines. A few source pairs that are
+// shifted by one are corrected in `corrected`.
 import type { Entry, LocalizedText } from '../../src/core/model'
+import germanByHand from './germanByHand.json'
 import { cleanInline, plainText, titleCase } from './inline'
 import { parseSource } from './markers'
 
@@ -25,6 +29,22 @@ const ownWords: Record<string, string> = {
   Moves: 'Spielzüge',
   'Your agenda': 'Deine Agenda',
 }
+
+/**
+ * Source pairs that are wrong: in the Would-be Hero's "destined" lists the German is shifted by one
+ * ("water" → "die Fae", "the Fae" → "die Götter", "war" → "Krieg Wasser").
+ */
+const corrected: Record<string, string> = {
+  anointed: 'gesalbt',
+  'marked at birth': 'bei der Geburt gezeichnet',
+  war: 'Krieg',
+  water: 'Wasser',
+  'the Fae': 'die Fae',
+  'the gods': 'die Götter',
+  'the Makers': 'die Erbauer',
+}
+
+const byHand: Record<string, string> = germanByHand
 
 /** German small words that stay lower case inside a name made from capitals. */
 const smallGermanWords = new Set(['und', 'oder', 'der', 'die', 'das', 'des', 'dem', 'den', 'von', 'vom', 'mit', 'zu', 'zum', 'zur', 'im', 'in', 'am', 'an', 'auf', 'für', 'aus', 'ein', 'eine', 'einer', 'eines', 'einem', 'einen', 'ohne', 'gegen', 'über', 'unter', 'wie', 'als', 'bei', 'nach', 'vor', 'vs.'])
@@ -165,6 +185,8 @@ export class Translator {
   /** The German for an English text, or undefined. */
   german(english: string): string | undefined {
     if (english in ownWords) return ownWords[english]
+    if (Object.hasOwn(corrected, english)) return corrected[english]
+    if (Object.hasOwn(byHand, english)) return byHand[english]
     // Several lines ("…pick 1:\n• Avoid…\n• Strike hard…"): each line on its own.
     if (english.includes('\n')) {
       const lines = english.split('\n').map((line) => {

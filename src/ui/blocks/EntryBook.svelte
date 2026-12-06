@@ -6,9 +6,12 @@
   import type { Entry } from '../../core/model'
   import BlockList from './BlockList.svelte'
   import BookText from './BookText.svelte'
+  import { t } from '../../texts/texts'
 
   let { entry, spread = false }: { entry: Entry; spread?: boolean } = $props()
-  const page = $derived(entry.source.type === 'book' ? `Book ${entry.source.book}${entry.source.page ? `, p. ${entry.source.page}` : ''}` : '')
+  const page = $derived(
+    entry.source.type !== 'book' ? '' : entry.source.page ? t('source.bookPage', { book: entry.source.book, page: entry.source.page }) : t('source.book', { book: entry.source.book }),
+  )
 </script>
 
 <article class="book" class:spread>
