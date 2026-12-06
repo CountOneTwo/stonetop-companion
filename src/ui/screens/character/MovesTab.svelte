@@ -3,7 +3,8 @@
   shows or hides each category (remembered per character on this device). The character's own
   moves: taken first, untaken greyed out; "Only taken moves" hides the untaken ones (remembered per
   character too; new moves can still be taken there by switching it off, or on the Playbook tab).
-  A search box on top filters every category shown (decided 2026-12-06). The own moves, taken and
+  A search box on top filters every category; while searching, hidden categories are searched too,
+  marked "hidden" with a button to show them (step 3.2, OPEN_QUESTIONS 52). The own moves, taken and
   untaken each, are laid out like the Playbook tab (MoveList: level groups, A–Z, needs-another
   indented; a move taken from another playbook under the move it was taken with). Rolling from a move
   comes in step 3.3.
@@ -52,6 +53,8 @@
     return box ? timesTicked(sheet.values[valueReference(entry.id, box.id)], box.startsChecked) > 0 : false
   }
   let search = $state('')
+  /** The categories listed: the ones shown, and while searching every one (hidden ones marked). */
+  const listed = $derived(categories.filter((c) => !hidden.includes(c.id) || search.trim() !== ''))
   /** A category's moves that match the search; the character's own: taken, then (unless taken only) untaken. */
   function split(category: MoveCategory): { taken: Entry[]; rest: Entry[] } {
     const entries = category.entryIds.map(getEntry).filter((e) => e !== undefined).filter((e) => matchesSearch(e, search, bookLanguage()))
@@ -75,11 +78,17 @@
 
 <SearchBox bind:value={search} label={t('moves.search')} />
 
-{#each categories.filter((c) => !hidden.includes(c.id)) as category (category.id)}
+{#each listed as category (category.id)}
   {@const { taken, rest } = split(category)}
   {#if taken.length || rest.length}
   <section>
-    <h3>{titleOf(category)}</h3>
+    <h3>
+      {titleOf(category)}
+      {#if hidden.includes(category.id)}
+        <span class="hidden-note">{t('moves.hiddenCategory')}</span>
+        <button type="button" class="show" onclick={() => toggle(category.id)}>{t('moves.showCategory')}</button>
+      {/if}
+    </h3>
     {#if category.own}
       {#if taken.length}<MoveList entries={taken} headings={false} />{/if}
       {#if rest.length}<div class="rest"><MoveList entries={rest} dimUntaken /></div>{/if}
@@ -94,7 +103,7 @@
   {/if}
 {/each}
 
-{#if search.trim() && categories.filter((c) => !hidden.includes(c.id)).every((c) => { const { taken, rest } = split(c); return !taken.length && !rest.length })}
+{#if search.trim() && listed.every((c) => { const { taken, rest } = split(c); return !taken.length && !rest.length })}
   <p class="none">{t('moves.noMatch')}</p>
 {/if}
 
@@ -127,6 +136,21 @@
     color: var(--color-accent);
     border-bottom: 1px solid var(--color-line);
     margin: var(--space-4) 0 var(--space-2);
+  }
+  .hidden-note {
+    font-size: var(--font-size-small);
+    font-weight: normal;
+    color: var(--color-muted);
+    margin-left: var(--space-2);
+  }
+  .show {
+    font: inherit;
+    font-size: var(--font-size-small);
+    border: none;
+    background: none;
+    color: var(--color-accent);
+    text-decoration: underline;
+    cursor: pointer;
   }
   .none {
     color: var(--color-muted);

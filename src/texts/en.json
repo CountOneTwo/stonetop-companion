@@ -192,5 +192,7 @@
   "damage.addLead": "Extra damage you can add, when it applies to this attack (tap to add; it stays until you tap it again):",
   "damage.other": "Other (the GM’s call, an arcanum …):",
   "damage.with": "With:",
-  "damage.edge": "Damage roll:"
+  "damage.edge": "Damage roll:",
+  "moves.hiddenCategory": "(hidden)",
+  "moves.showCategory": "Show"
 }

@@ -192,5 +192,7 @@
   "damage.addLead": "Zusätzlicher Schaden, den du dazunehmen kannst, wenn er für diesen Angriff gilt (antippen zum Dazunehmen; bleibt, bis du ihn wieder antippst):",
   "damage.other": "Sonstiges (Entscheid der SL, ein Arkanum …):",
   "damage.with": "Mit:",
-  "damage.edge": "Schadenswurf:"
+  "damage.edge": "Schadenswurf:",
+  "moves.hiddenCategory": "(ausgeblendet)",
+  "moves.showCategory": "Einblenden"
 }

@@ -90,3 +90,9 @@
 ## New (2026-12-06, second round)
 24. **A playbook move list with picks**: hiding applies to "pick N" choices. The playbook's move list itself isn't a "pick N" (you take moves as you level), so all moves stay visible there. *Default as described.*
 25. **Playbook tab without inserts**: on a PC, Playbook and Inserts can be shown side by side as two columns. *Default as described.*
+
+## Decided while working alone (2026-12-06 afternoon, for the review)
+Choices I made without asking, each easy to change. Tell me which to reverse.
+
+52. **Two advantage switches, both kept** (your request): the stat/move switch and the damage switch stay as set after a roll; one shared switch would carry a move roll's advantage (Aid) into the damage roll, which the book grants separately (pp. 111, 130, 230).
+53. **Step 3.2, search reaches hidden categories**: the Moves tab already had category boxes, search and greyed-out untaken moves. What was missing: a search skipped hidden categories, so Death's Door wasn't found with Special moves hidden. Now a search looks through every category; hidden ones show "(hidden)" and a **Show** button. Clearing the search hides them again.
