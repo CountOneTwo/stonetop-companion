@@ -27,7 +27,8 @@ export class CharacterSession implements SheetContext {
 
   /** Changes one value (the name field also renames the character) and saves it. */
   set = (reference: string, value: BlockValue | undefined): void => {
-    this.apply(setValueKeepingName(this.character, reference, value))
+    // A value from a screen's reactive state (a list of tags) is stored as plain data.
+    this.apply(setValueKeepingName(this.character, reference, value === undefined ? undefined : ($state.snapshot(value) as BlockValue)))
   }
 
   /** Takes the results of rules from core/characters.ts: shows the new character and saves each change in order. */

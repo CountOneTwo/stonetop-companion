@@ -60,7 +60,8 @@
     query = ''
   }
 
-  const item = $derived<CustomItem>({ name, tags, ...(uses ? { uses } : {}), ...(freeLoad ? { load } : {}) })
+  // A plain copy: the chips' list is reactive, and the database can't store that.
+  const item = $derived<CustomItem>({ name, tags: [...tags], ...(uses ? { uses } : {}), ...(freeLoad ? { load } : {}) })
   const picked = $derived(pickedOptions(sheet.values[reference], block).includes(option.id))
 
   function save() {
