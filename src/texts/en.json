@@ -324,8 +324,6 @@
   "sheet.more": "{name} +1",
   "damage.followUp": "Roll your damage",
   "damage.otherShort": "Other",
-  "damage.weapon": "Weapon",
-  "damage.weaponLead": "The weapon this attack is made with (tap to pick; its +damage and piercing go into the roll):",
   "damage.piercingX": "x piercing",
   "damage.piercingNoProsperity": "Its piercing is x: tick the Prosperity on the Inventory (Gear tab) to know x.",
   "damage.piercingNote": "Piercing {count}: the target’s armor counts {count} less against this damage."

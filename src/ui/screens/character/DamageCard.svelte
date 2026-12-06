@@ -9,7 +9,8 @@
   Layout (decided 2026-12-06, the user, from a sketch): the big roll button on the left half, the extra
   damage as a stack of buttons on the right, "Other" under them; on a phone shorter names.
   Weapon (decided 2026-12-06, the user missed an "x piercing" bow on the damage roll): the weapons
-  carried, as a row to pick the one the attack is made with; its "+N damage" goes into the roll and
+  carried, in the list on the right under the extra damage (the user: not a row of its own), to pick
+  the one the attack is made with (one at a time); its "+N damage" goes into the roll and
   its piercing (x from the Prosperity ticked on the Inventory) is shown with the result.
   `inline`: drawn inside a move's roll result (Clash, Let Fly … on a hit), to roll the damage right there.
 -->
@@ -39,7 +40,7 @@
     if (!now) dice.weapon = undefined
     else if (JSON.stringify(now) !== JSON.stringify(picked)) dice.weapon = now
   })
-  const weaponNote = (w: Weapon) => [w.bonus ? amount(w.bonus) : '', w.piercing === undefined ? '' : w.piercing === 'x' ? t('damage.piercingX') : w.piercing ? t('sheet.piercing', { count: w.piercing }) : ''].filter(Boolean).join(', ')
+  const pierceNote = (w: Weapon) => (w.piercing === undefined ? '' : w.piercing === 'x' ? t('damage.piercingX') : w.piercing ? t('sheet.piercing', { count: w.piercing }) : '')
   const other: DamageBonus[] = [
     { key: 'other/d4', name: { en: '+1d4', de: '+1d4' }, sides: 4 },
     { key: 'other/d6', name: { en: '+1d6', de: '+1d6' }, sides: 6 },
@@ -70,6 +71,14 @@
               <span class="short">{textIn(bonus.short ?? bonus.name, bookLanguage())}</span>
             </button>
           {/each}
+          {#each weapons as weapon (weapon.key)}
+            {@const picked = dice.weapon?.key === weapon.key}
+            {@const note = pierceNote(weapon)}
+            <button type="button" class="bonus weapon" class:chosen={picked} aria-pressed={picked} title={weapon.tags ? textIn(weapon.tags, bookLanguage()) : ''} onclick={() => dice.toggleWeapon(weapon)}>
+              <span class="amount">{weapon.bonus ? amount(weapon.bonus) : '⚔'}</span>
+              <span class="name">{textIn(weapon.name, bookLanguage())}{#if note}<span class="pierce">{note}</span>{/if}</span>
+            </button>
+          {/each}
         </div>
         <div class="other" role="group" aria-label={t('damage.other')}>
           <span class="other-label">{t('damage.otherShort')}</span>
@@ -79,17 +88,8 @@
         </div>
       </div>
     </div>
-    {#if weapons.length}
-      <div class="weapons" role="group" aria-label={t('damage.weaponLead')}>
-        <span class="other-label">{t('damage.weapon')}</span>
-        {#each weapons as weapon (weapon.key)}
-          {@const note = weaponNote(weapon)}
-          <button type="button" class="small" class:chosen={dice.weapon?.key === weapon.key} aria-pressed={dice.weapon?.key === weapon.key} onclick={() => dice.toggleWeapon(weapon)}>
-            {textIn(weapon.name, bookLanguage())}{#if note}<span class="note">{note}</span>{/if}
-          </button>
-        {/each}
-      </div>
-      {#if dice.weapon?.tags}<p class="when"><strong>{textIn(dice.weapon.name, bookLanguage())}:</strong> {textIn(dice.weapon.tags, bookLanguage())}</p>{/if}
+    {#if dice.weapon}
+      {#if dice.weapon.tags}<p class="when"><strong>{textIn(dice.weapon.name, bookLanguage())}:</strong> {textIn(dice.weapon.tags, bookLanguage())}</p>{/if}
       {#if dice.weapon?.piercing === 'x'}<p class="when">{t('damage.piercingNoProsperity')}</p>{/if}
     {/if}
     {#each dice.bonuses.filter((b) => b.when) as bonus (bonus.key)}
@@ -201,18 +201,13 @@
     font-size: var(--font-size-small);
     color: var(--color-muted);
   }
-  .weapons {
+  .weapon .name {
     display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: var(--space-1);
-    margin-top: var(--space-2);
-    font-size: var(--font-size-small);
-    color: var(--color-muted);
+    flex-direction: column;
   }
-  .note {
-    margin-left: 0.35em;
-    opacity: 0.8;
+  .pierce {
+    font-size: var(--font-size-small);
+    font-weight: 700;
   }
   .other-label {
     width: 100%;
