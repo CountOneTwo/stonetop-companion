@@ -167,7 +167,7 @@
   "follower.cost": "Cost",
   "follower.noCost": "not picked yet (on the insert)",
   "follower.costWhy": "Pay it (if you haven’t recently) and they hold +1 Loyalty, max 3.",
-  "dice.next": "Next roll",
+  "dice.next": "Your rolls:",
   "dice.disadvantage": "Disadvantage",
   "dice.normal": "Normal",
   "dice.advantage": "Advantage",
@@ -189,7 +189,8 @@
   "dice.noHistory": "No rolls yet.",
   "damage.title": "Damage",
   "damage.roll": "Roll damage",
-  "damage.addLead": "Extra damage you can add, when it applies to this attack (tap, then roll):",
+  "damage.addLead": "Extra damage you can add, when it applies to this attack (tap to add; it stays until you tap it again):",
   "damage.other": "Other (the GM’s call, an arcanum …):",
-  "damage.with": "With:"
+  "damage.with": "With:",
+  "damage.edge": "Damage roll:"
 }

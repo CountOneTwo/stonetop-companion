@@ -1,9 +1,10 @@
 <!--
   Rolling damage (decided 2026-12-06, after the user found the first version fiddly): a card on the
-  Sheet tab with one big button for the damage die, the "Next roll" switch right there, and the extra
+  Sheet tab with one big button for the damage die, its own advantage switch (damage advantage is
+  granted apart from a move roll's, Book I p. 230), and the extra
   damage this character can add, each named after where it comes from (Clash's strike hard, a move
   taken, the playbook, a weapon's "+1 damage"; core/damage.ts). Tap the ones that apply to this
-  attack, then roll; the sentence saying when each applies is shown under it once picked. "Other"
+  attack, then roll (they stay picked until untapped, like the switch); the sentence saying when each applies is shown under it once picked. "Other"
   covers what the app can't know (the GM's call, an arcanum).
 -->
 <script lang="ts">
@@ -43,12 +44,12 @@
     <h4>{t('damage.title')}</h4>
     <button type="button" class="roll" onclick={() => dice.damage(die)}>
       🎲 {t('damage.roll')} <strong>{summary}</strong>
-      {#if dice.next !== 0}<span class="edge">· {t(dice.next === 1 ? 'dice.advantage' : 'dice.disadvantage')}</span>{/if}
+      {#if dice.damageEdge !== 0}<span class="edge">· {t(dice.damageEdge === 1 ? 'dice.advantage' : 'dice.disadvantage')}</span>{/if}
     </button>
-    <div class="next" role="group" aria-label={t('dice.next')}>
-      <span>{t('dice.next')}</span>
+    <div class="next" role="group" aria-label={t('damage.edge')}>
+      <span>{t('damage.edge')}</span>
       {#each edges as option (option.edge)}
-        <button type="button" class:chosen={dice.next === option.edge} aria-pressed={dice.next === option.edge} onclick={() => (dice.next = option.edge)}>{t(option.key)}</button>
+        <button type="button" class:chosen={dice.damageEdge === option.edge} aria-pressed={dice.damageEdge === option.edge} onclick={() => (dice.damageEdge = option.edge)}>{t(option.key)}</button>
       {/each}
     </div>
 

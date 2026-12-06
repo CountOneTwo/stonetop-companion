@@ -50,7 +50,8 @@
       </div>
       <XpTrack {playbook} />
     {:else if !isTile(block)}
-      <BlockView {block} entryId={playbook.id} />
+      <!-- The damage die and base HP: the damage card and the HP tile say it already. -->
+      <BlockView block={block.type === 'stats' ? { ...block, damageDie: undefined, baseHp: undefined } : block} entryId={playbook.id} />
     {/if}
   {/each}
   {#if !tiles.length}<XpTrack {playbook} />{/if}

@@ -19,8 +19,9 @@ Two sources, handled separately (decided 2026-12-05):
 | Source | Applies to | In the app |
 |---|---|---|
 | **Debilities** | Specific stats: *weakened* → STR, DEX; *dazed* → INT, WIS; *miserable* → CON, CHA (from the playbook's stat block) | Each debility checkbox sits **under the two stats it affects**; a ticked one colors that pair and gives those rolls disadvantage automatically |
-| **Situational** (Aid, Interfere, a move, the GM's call) | One roll, whatever is rolled next | The **"Next roll" switch** (disadvantage / normal / advantage); resets to normal after the roll |
+| **Situational** (Aid, Interfere, a move, the GM's call) | One roll, whatever is rolled next | The **"Next roll" switch** (disadvantage / normal / advantage); stays as set until changed; damage rolls have their own switch |
 
+- **Changed 2026-12-06 (the user): the switch stays as set** after a roll, until changed (people can keep track of it); the same for the extra damage picked. **Two switches, not one:** one under the stats for stat and move rolls, one on the damage card for damage rolls, because the book grants them separately (Aid gives advantage on a move roll; some moves give "advantage on your damage roll", pp. 111, 130, 230), so one shared switch would carry a move roll's advantage into the damage roll.
 - Both combine by the rules: debility disadvantage + switch advantage → they cancel, and the result says why ("advantage and disadvantage cancel out").
 - Moves that suspend debilities (e.g. Battle Joy) aren't tracked automatically; the player can set the switch to compensate. Decided 2026-12-05: the switch is enough, no extra toggle.
 

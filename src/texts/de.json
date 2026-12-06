@@ -167,7 +167,7 @@
   "follower.cost": "Preis",
   "follower.noCost": "noch nicht gewählt (im Beiblatt)",
   "follower.costWhy": "Zahlst du ihn (und hast es nicht erst kürzlich getan), erhalten sie +1 Loyalität, höchstens 3.",
-  "dice.next": "Nächster Wurf",
+  "dice.next": "Deine Würfe:",
   "dice.disadvantage": "Nachteil",
   "dice.normal": "Normal",
   "dice.advantage": "Vorteil",
@@ -189,7 +189,8 @@
   "dice.noHistory": "Noch keine Würfe.",
   "damage.title": "Schaden",
   "damage.roll": "Schaden würfeln",
-  "damage.addLead": "Zusätzlicher Schaden, den du dazunehmen kannst, wenn er für diesen Angriff gilt (antippen, dann würfeln):",
+  "damage.addLead": "Zusätzlicher Schaden, den du dazunehmen kannst, wenn er für diesen Angriff gilt (antippen zum Dazunehmen; bleibt, bis du ihn wieder antippst):",
   "damage.other": "Sonstiges (Entscheid der SL, ein Arkanum …):",
-  "damage.with": "Mit:"
+  "damage.with": "Mit:",
+  "damage.edge": "Schadenswurf:"
 }

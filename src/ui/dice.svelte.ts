@@ -1,5 +1,6 @@
-// The dice on screen (DICE.md, step 3.1): the "Next roll" switch, the bonus dice picked for the next
-// damage roll, the result shown in the panel, and each character's last 50 rolls, kept on this device
+// The dice on screen (DICE.md, step 3.1): the advantage switches (one for stat/move rolls, one for
+// damage rolls: the book grants them separately, p. 230), the extra damage picked, both kept after a
+// roll until changed (decided 2026-12-06), the result shown in the panel, and each character's last 50 rolls, kept on this device
 // only (decided 2026-12-06: not in the exported character file).
 import type { DamageBonus } from '../core/damage'
 import { addToHistory, fairRandom, rollDamage, rollStat, type Edge, type RollResult } from '../core/dice'
@@ -9,9 +10,11 @@ import { loadPref, savePref } from './devicePrefs'
 const historyKey = (characterId: string) => `rolls/${characterId}`
 
 class Dice {
-  /** The "Next roll" switch: resets to normal after a roll. */
+  /** Advantage/disadvantage for stat and move rolls: stays until changed. */
   next: Edge = $state(0)
-  /** Bonuses picked for the next damage roll (Payback +1d4, a sword's +1): reset after the roll. */
+  /** Advantage/disadvantage for damage rolls ("advantage on your damage roll"): stays until changed. */
+  damageEdge: Edge = $state(0)
+  /** Extra damage picked (Payback +1d4, a sword's +1): stays until untapped. */
   bonuses: DamageBonus[] = $state([])
   /** The roll shown in the panel. */
   result: RollResult | undefined = $state()
@@ -30,6 +33,7 @@ class Dice {
     this.result = undefined
     this.showHistory = false
     this.next = 0
+    this.damageEdge = 0
     this.bonuses = []
   }
 
@@ -39,7 +43,6 @@ class Dice {
     this.xpMarked = false
     this.history = addToHistory(this.history, roll)
     savePref(historyKey(this.characterId), this.history)
-    this.next = 0
   }
 
   stat(stat: string, modifier: number, debility: boolean): void {
@@ -49,10 +52,9 @@ class Dice {
   damage(die: string): void {
     const sides = this.bonuses.flatMap((b) => (b.sides ? [b.sides] : []))
     const flat = this.bonuses.reduce((sum, b) => sum + (b.flat ?? 0), 0)
-    const roll = rollDamage(die, this.next, sides, fairRandom, flat)
+    const roll = rollDamage(die, this.damageEdge, sides, fairRandom, flat)
     if (!roll) return
     const sources = this.bonuses.map((b) => b.name)
-    this.bonuses = []
     this.keep({ ...roll, ...(sources.length ? { sources } : {}), at: nowText() })
   }
 

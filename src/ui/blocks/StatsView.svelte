@@ -3,8 +3,8 @@
   underneath (INTERFACE.md A3), the scores to assign, damage die and base HP.
   For a follower or monster: its numbers (HP, armor, damage) as printed.
   On a character (step 3.1, DICE.md): tap a stat's number to roll 2d6 + it (a marked debility gives
-  disadvantage); the "Next roll" switch (disadvantage / normal / advantage) applies to the next roll,
-  a damage roll too (the damage card on the Sheet tab, DamageCard).
+  disadvantage); the switch under them (disadvantage / normal / advantage) applies to stat and move
+  rolls and stays until changed; damage has its own on the damage card (DamageCard).
 -->
 <script lang="ts">
   import { textIn, type StatKey, type StatsBlock } from '../../core/model'
@@ -114,6 +114,7 @@
   {/if}
 {/if}
 
+{#if block.damageDie || block.baseHp !== undefined || block.armor !== undefined}
 <dl class="facts">
   {#if block.damageDie}
     <div>
@@ -126,6 +127,7 @@
   {#if block.baseHp !== undefined}<div><dt>{t('sheet.baseHp')}</dt><dd>{block.baseHp}</dd></div>{/if}
   {#if block.armor !== undefined}<div><dt>{t('sheet.armor')}</dt><dd>{block.armor}</dd></div>{/if}
 </dl>
+{/if}
 {#if block.damage?.length}
   <ul class="damage">
     {#each block.damage as roll, index (index)}
