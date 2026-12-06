@@ -2759,7 +2759,8 @@
           "label": {
             "en": "learn the name of the bound spirit.",
             "de": "finde den Namen des gebundenen Geistes heraus."
-          }
+          },
+          "blank": true
         },
         {
           "id": "unlock-2",
@@ -3270,7 +3271,8 @@
           "label": {
             "en": "learn the name of the sorcerer whose hand this was.",
             "de": "finde den Namen des Zauberers heraus, dem diese Hand gehörte."
-          }
+          },
+          "blank": true
         },
         {
           "id": "unlock-2",
@@ -4314,7 +4316,8 @@
           "label": {
             "en": "describe and name the tiny spiritconstruct that you wish to create:",
             "de": "beschreibe und benenne das winzige Geisterkonstrukt, das du erschaffen willst:"
-          }
+          },
+          "blank": true
         },
         {
           "id": "unlock-5",
@@ -8983,7 +8986,8 @@
           "label": {
             "en": "learn the name of the Thing Below that once corrupted this place.",
             "de": "finde den Namen des Dings in der Tiefe heraus, das diesen Ort einst verdorben hat."
-          }
+          },
+          "blank": true
         },
         {
           "id": "unlock-2",
@@ -9128,7 +9132,8 @@
           "label": {
             "en": "must learn the name of the shade whose skull this was; or…",
             "de": "musst den Namen des Schattens herausfinden, dem dieser Schädel gehörte; oder …"
-          }
+          },
+          "blank": true
         },
         {
           "id": "unlock-2",

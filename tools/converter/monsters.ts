@@ -43,10 +43,15 @@ const monsterTypes: Record<string, string> = {
   primordial: 'spirit-construct', fae: 'fae', undead: 'undead', aberration: 'corrupted', 'beast-large': 'maker',
   sea: 'thing-below', hunter: 'unknown-origin',
 }
-/** "aberration" is the tree (corrupted/Fomoraij, p. 142) or the waves (emanation, p. 437): the emanations are tagged so. */
-function typeOf(icon: string, tags: string): string | undefined {
-  if (icon === 'aberration' && /\bemanation\b/i.test(plainText(tags))) return 'emanation'
-  return monsterTypes[icon]
+/**
+ * "aberration" is the tree (corrupted/Fomoraij, p. 142) or the waves (emanation, p. 437): the emanations are tagged so.
+ * A monster tagged "either corrupted or emanation" (the Servants of Daagon, p. 56) gets both types (decided 2026-12-06).
+ */
+function typesOf(icon: string, tags: string): string[] {
+  const words = plainText(tags)
+  if (icon === 'aberration' && /\beither corrupted or emanation\b/i.test(words)) return ['corrupted', 'emanation']
+  if (icon === 'aberration' && /\bemanation\b/i.test(words)) return ['emanation']
+  return monsterTypes[icon] ? [monsterTypes[icon]] : []
 }
 /** Icons the book also puts on hazards with HP (the Lightning sconce): not monsters. */
 const notMonsters = new Set(['danger'])
@@ -120,8 +125,9 @@ export function convertMonsters(text: string, file: string, corrections: Monster
       }
     }
     const id = `monster/${slug(name)}`
-    const type = icon ? typeOf(icon, tagLines.join(' ')) : corrections.types?.[name]
-    if (!type) flags.add(icon ? `unknown monster icon "${icon}"` : 'no icon, so no type: add it to the corrections (monsters.types)', m.line, id)
+    const fixedType = corrections.types?.[name]
+    const types = icon ? typesOf(icon, tagLines.join(' ')) : fixedType ? [fixedType] : []
+    if (!types.length) flags.add(icon ? `unknown monster icon "${icon}"` : 'no icon, so no type: add it to the corrections (monsters.types)', m.line, id)
 
     // The stat lines up to the first move, joined and split again at the labels.
     let k = i
@@ -255,7 +261,7 @@ export function convertMonsters(text: string, file: string, corrections: Monster
       kind: 'monster',
       source: { type: 'book', book: 'II', page: monsterPage },
       name: english(name),
-      tags: ['monster', `region/${regionSlug}`, ...(type ? [`type/${type}`] : []), ...monsterTags],
+      tags: ['monster', `region/${regionSlug}`, ...types.map((type) => `type/${type}`), ...monsterTags],
       blocks,
       links: [],
     })

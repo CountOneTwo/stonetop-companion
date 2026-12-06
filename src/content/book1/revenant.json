@@ -181,9 +181,8 @@
               "details": [
                 {
                   "id": "terrible-purpose/longing/text-1",
-                  "type": "text",
-                  "style": "paragraph",
-                  "text": {
+                  "type": "fill-in",
+                  "label": {
                     "en": "Name the person or persons you refuse to let go of.",
                     "de": "Nenne die Person oder Personen, die du nicht loslassen willst."
                   }
@@ -244,9 +243,8 @@
               "details": [
                 {
                   "id": "terrible-purpose/vengeance/text-1",
-                  "type": "text",
-                  "style": "paragraph",
-                  "text": {
+                  "type": "fill-in",
+                  "label": {
                     "en": "Name the person or persons who must pay.",
                     "de": "Nenne die Person oder Personen, die bezahlen müssen."
                   }
@@ -307,9 +305,8 @@
               "details": [
                 {
                   "id": "terrible-purpose/duty/text-1",
-                  "type": "text",
-                  "style": "paragraph",
-                  "text": {
+                  "type": "fill-in",
+                  "label": {
                     "en": "Name the task you refuse to leave undone.",
                     "de": "Nenne die Aufgabe, die du nicht unerledigt lassen willst."
                   }

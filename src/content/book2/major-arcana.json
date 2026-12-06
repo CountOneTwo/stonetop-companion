@@ -7663,7 +7663,8 @@
             "en": "Name an NPC who is present and whose regard you value. They are terrified of the power you wield and grow distant.",
             "de": "Nenne einen anwesenden NSC, an dessen Wertschätzung dir liegt. Er ist entsetzt über die Macht, die du führst, und geht auf Abstand."
           },
-          "hidden": true
+          "hidden": true,
+          "blank": true
         },
         {
           "id": "consequence-4",

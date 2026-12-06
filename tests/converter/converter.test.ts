@@ -649,7 +649,8 @@ describe('GM content and monsters (step 1.2d)', () => {
     expect(new Set(monsters.map((e) => e.id)).size).toBe(monsters.length)
     for (const e of monsters) {
       expect(e.tags.filter((t) => t.startsWith('region/')), e.id).toHaveLength(1)
-      expect(e.tags.filter((t) => t.startsWith('type/')), e.id).toHaveLength(1)
+      // One type each; two only for "either corrupted or emanation" (the Servants of Daagon)
+      expect(e.tags.filter((t) => t.startsWith('type/')), e.id).toHaveLength(e.id === 'monster/servants-of-daagon' ? 2 : 1)
     }
     expect(monster('Auntie Sallow').tags).toEqual(expect.arrayContaining(['region/fae', 'type/fae', 'solitary', 'large']))
     // The source's icon names checked against the printed icons (Book I p. 392).
@@ -657,6 +658,8 @@ describe('GM content and monsters (step 1.2d)', () => {
     expect(monster('Gingkara').tags).toContain('type/spirit-construct')
     expect(monster('The Pale Hunter').tags).toContain('type/unknown-origin')
     expect(monster('Hand of Daagon').tags).toContain('type/emanation')
+    // "either corrupted or emanation": in both categories (decided 2026-12-06)
+    expect(monster('Servants of Daagon').tags).toEqual(expect.arrayContaining(['type/corrupted', 'type/emanation']))
     expect(monster('"Typical" Fomoraij').tags).toContain('type/corrupted')
     expect(monster('The Quiet Twins').tags).toContain('type/undead')
   })
@@ -732,6 +735,17 @@ describe('German (step 1.2e)', () => {
     const labels = JSON.stringify(hero)
     expect(labels).toContain('{"en":"water","de":"Wasser"}')
     expect(labels).toContain('{"en":"the Fae","de":"die Fae"}')
+  })
+
+  it('gives a field where you name something that stays (Terrible Purpose, arcanum boxes), not in moves', () => {
+    for (const name of ['ghost', 'revenant']) {
+      const text = JSON.stringify(file(`src/content/book1/${name}.json`))
+      expect(text).toContain('"type":"fill-in","label":{"en":"Name the person or persons who must pay."')
+      expect(text).toContain('"type":"fill-in","label":{"en":"Name the task you refuse to leave undone."')
+    }
+    const storm = JSON.stringify(file('src/content/book2/major-arcana.json')) + JSON.stringify(file('src/content/book2/minor-arcana.json'))
+    expect(storm).toMatch(/"id":"consequence-3","type":"checkbox","label":\{"en":"Name an NPC[^}]*\}[^{}]*"blank":true/)
+    expect(JSON.stringify(file('src/content/book1/the-blessed.json'))).not.toContain('"type":"fill-in","label":{"en":"Name an additional')
   })
 
   it('splits the German of two offerings the source glued together (the Blessed)', () => {
