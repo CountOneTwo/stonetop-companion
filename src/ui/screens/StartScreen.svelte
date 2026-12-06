@@ -141,10 +141,16 @@
         <header>
           <h2>{campaign.name}</h2>
           <span class="role">{t(`campaign.role.${campaign.role}`)}</span>
-          {#if campaign.role === 'run'}<button type="button" class="overview" onclick={() => go({ screen: 'campaign', campaignId: campaign.id })}>{t('campaign.openOverview')} ›</button>{/if}
           <button type="button" class="icon" title={t('campaign.edit')} aria-label={t('campaign.edit')} onclick={() => openCampaignDialog(campaign)}>✎</button>
           <button type="button" class="icon" title={t('campaign.delete')} aria-label={t('campaign.delete')} onclick={() => removeCampaign(campaign, characters.length)}>🗑</button>
         </header>
+        {#if campaign.role === 'run'}
+          <!-- The way into running the game (decided 2026-12-06, the user: a clearer button than "Players overview"). -->
+          <button type="button" class="gm-screen" onclick={() => go({ screen: 'campaign', campaignId: campaign.id })}>
+            <span class="gm-title">🎲 {t('campaign.openGmScreen')} ›</span>
+            <span class="gm-sub">{t('campaign.gmScreenHint')}</span>
+          </button>
+        {/if}
         <div class="cards">
           {#each characters as character (character.id)}
             <CharacterCard {character} onduplicate={() => duplicate(character)} ondelete={() => remove(character)} onexport={() => exportCharacters([character], false)} />
@@ -316,15 +322,29 @@
     flex-wrap: wrap;
     gap: var(--space-2);
   }
-  .overview {
+  .gm-screen {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+    width: 100%;
+    margin-bottom: var(--space-2);
+    padding: var(--space-3) var(--space-4);
     font: inherit;
-    font-size: var(--font-size-small);
-    padding: 2px var(--space-3);
-    border-radius: var(--radius-small);
+    text-align: left;
+    border-radius: var(--radius);
     background: var(--color-accent);
     color: var(--color-on-accent);
     border: 1px solid var(--color-accent);
     cursor: pointer;
+  }
+  .gm-title {
+    font-size: var(--font-size-large);
+    font-weight: 700;
+  }
+  .gm-sub {
+    font-size: var(--font-size-small);
+    opacity: 0.85;
   }
   .library-line {
     display: flex;

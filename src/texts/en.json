@@ -488,8 +488,7 @@
   "library.category.small": "Small item",
   "library.category.minor": "Minor arcanum",
   "library.category.major": "Major arcanum",
-  "campaign.overview": "Players overview",
-  "campaign.openOverview": "Players overview",
+  "campaign.overview": "GM screen",
   "campaign.players": "Players",
   "campaign.importPlayer": "Import character file",
   "campaign.noPlayers": "No characters yet. Ask your players for their character file (⇩ next to their character on the start screen) and import it here.",
@@ -512,5 +511,7 @@
   "gmReference.gm-move": "GM moves",
   "gmReference.exploration-gm-move": "Exploration GM moves",
   "gmReference.homefront-gm-move": "Homefront GM moves",
-  "gmReference.threat-move": "Threat moves"
+  "gmReference.threat-move": "Threat moves",
+  "campaign.openGmScreen": "Open GM screen",
+  "campaign.gmScreenHint": "Your players at a glance (HP, debilities, weapons) and the GM reference"
 }

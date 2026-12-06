@@ -488,8 +488,7 @@
   "library.category.small": "Kleiner Gegenstand",
   "library.category.minor": "Kleines Arkanum",
   "library.category.major": "Großes Arkanum",
-  "campaign.overview": "Spielerübersicht",
-  "campaign.openOverview": "Spielerübersicht",
+  "campaign.overview": "SL-Bildschirm",
   "campaign.players": "Spieler",
   "campaign.importPlayer": "Charakterdatei importieren",
   "campaign.noPlayers": "Noch keine Charaktere. Bitte deine Spieler um ihre Charakterdatei (⇩ neben ihrem Charakter auf dem Startbildschirm) und importiere sie hier.",
@@ -512,5 +511,7 @@
   "gmReference.gm-move": "SL-Spielzüge",
   "gmReference.exploration-gm-move": "Erkundungs-SL-Spielzüge",
   "gmReference.homefront-gm-move": "Heimat-SL-Spielzüge",
-  "gmReference.threat-move": "Bedrohungs-Spielzüge"
+  "gmReference.threat-move": "Bedrohungs-Spielzüge",
+  "campaign.openGmScreen": "SL-Bildschirm öffnen",
+  "campaign.gmScreenHint": "Deine Spieler auf einen Blick (HP, Schwächungen, Waffen) und das SL-Nachschlagewerk"
 }
