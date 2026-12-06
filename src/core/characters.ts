@@ -28,6 +28,44 @@ export function createCharacter(campaignId: string, name: string, playbookId: st
   }
 }
 
+/** The playbook's own name field ("I am called…"), which always shows the character's name. */
+export function nameFieldReference(character: Pick<Character, 'playbookId'>): string {
+  return `${character.playbookId}#name`
+}
+
+/** Creates a new character and writes its name into the playbook's name field too. */
+export function newCharacter(campaignId: string, name: string, playbookId: string): Character {
+  const character = createCharacter(campaignId, name, playbookId)
+  return { ...character, values: { [nameFieldReference(character)]: name } }
+}
+
+/**
+ * Copies a character: everything ticked, filled in and carried, under a new id and name
+ * (INTERFACE.md A1, "duplicate"). Carried items get new ids too, so the copies stay apart.
+ */
+export function duplicateCharacter(character: Character, name: string): Character {
+  const now = nowText()
+  return {
+    ...structuredClone(character),
+    id: newId(),
+    name,
+    values: { ...structuredClone(character.values), [nameFieldReference(character)]: name },
+    inventory: character.inventory.map((item) => ({ ...item, id: newId() })),
+    createdAt: now,
+    updatedAt: now,
+  }
+}
+
+/**
+ * Sets a value. Writing into the playbook's name field also renames the character, so the name
+ * on the start screen and on the sheet stay the same. Returns every change made.
+ */
+export function setValueKeepingName(character: Character, reference: string, value: BlockValue | undefined): CharacterChange[] {
+  const first = setBlockValue(character, reference, value)
+  if (reference !== nameFieldReference(character) || typeof value !== 'string' || !value.trim() || value === character.name) return [first]
+  return [first, renameCharacter(first.character, value.trim())]
+}
+
 /** Builds the change record and the updated character in one go. */
 function recordChange(
   before: Character,

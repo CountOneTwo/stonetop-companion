@@ -2,6 +2,7 @@
 
 Which screen is open is kept in the address after `#` (`../router.svelte.ts`), so the back button and reloading work.
 
-- `StartScreen.svelte`: the start screen (`docs/INTERFACE.md` A1).
+- `StartScreen.svelte`: the start screen (`docs/INTERFACE.md` A1): campaigns with their characters (`start/CharacterCard.svelte`), new / edit / duplicate / delete, the playbooks to look at.
+- `CharacterScreen.svelte`: a character (`#/character/<id>`); it changes and saves the character through `../characterSession.svelte.ts`.
 - `PlaybookScreen.svelte`: a playbook to look at, read-only (`#/playbook/<id>`).
 - `TopBar.svelte`: the bar at the top of every screen.

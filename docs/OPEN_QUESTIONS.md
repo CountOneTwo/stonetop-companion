@@ -16,3 +16,5 @@
 7. **Start values**: a new character starts with HP at its playbook's maximum, level 1, XP 0, all stats at +0. *Default as listed.* Should stats start empty until assigned (that's the guided creation, step 4.2)?
 8. **Look**: the sheet uses the first draft colors and system font; no book-like font yet. *Default: keep until a visual design pass (7.1).* Want a more "paper" look earlier?
 
+9. **A campaign you run**: the role is stored and shown, but a campaign you run looks the same as one you play in until the GM side (phase 6). *Default: as is.*
+10. **New character without the guided flow**: until step 4.2, "New character" asks only for a name and playbook and opens the empty sheet. *Default: as is.*

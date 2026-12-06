@@ -1,0 +1,116 @@
+<!--
+  A small window over the screen for a short form (new campaign, new character, …).
+  Closes with Cancel, Escape or a tap outside.
+-->
+<script lang="ts">
+  import type { Snippet } from 'svelte'
+  import { t } from '../../texts/texts'
+
+  let {
+    title,
+    open = $bindable(false),
+    confirmLabel,
+    confirmDisabled = false,
+    onconfirm,
+    children,
+  }: { title: string; open?: boolean; confirmLabel: string; confirmDisabled?: boolean; onconfirm: () => void; children: Snippet } = $props()
+
+  let dialog: HTMLDialogElement | undefined = $state()
+
+  $effect(() => {
+    if (!dialog) return
+    if (open && !dialog.open) dialog.showModal()
+    if (!open && dialog.open) dialog.close()
+  })
+</script>
+
+<dialog
+  bind:this={dialog}
+  onclose={() => (open = false)}
+  onclick={(event) => event.target === dialog && (open = false)}
+>
+  <form
+    method="dialog"
+    onsubmit={(event) => {
+      event.preventDefault()
+      if (!confirmDisabled) {
+        onconfirm()
+        open = false
+      }
+    }}
+  >
+    <h2>{title}</h2>
+    <div class="body">{@render children()}</div>
+    <div class="actions">
+      <button type="button" class="quiet" onclick={() => (open = false)}>{t('common.cancel')}</button>
+      <button type="submit" class="primary" disabled={confirmDisabled}>{confirmLabel}</button>
+    </div>
+  </form>
+</dialog>
+
+<style>
+  dialog {
+    border: none;
+    border-radius: var(--radius);
+    padding: 0;
+    width: min(26rem, calc(100vw - 2rem));
+    background: var(--color-card);
+    color: var(--color-ink);
+  }
+  dialog::backdrop {
+    background: rgb(0 0 0 / 0.35);
+  }
+  form {
+    padding: var(--space-4);
+  }
+  h2 {
+    margin: 0 0 var(--space-3);
+    font-size: var(--font-size-large);
+  }
+  .body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+  .body :global(label) {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+    font-weight: 600;
+  }
+  .body :global(input[type='text']),
+  .body :global(select) {
+    font: inherit;
+    font-weight: normal;
+    padding: var(--space-2);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-small);
+    background: var(--color-card);
+  }
+  .actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: var(--space-2);
+    margin-top: var(--space-4);
+  }
+  button {
+    font: inherit;
+    padding: var(--space-2) var(--space-4);
+    border-radius: var(--radius-small);
+    cursor: pointer;
+  }
+  .primary {
+    background: var(--color-accent);
+    color: var(--color-card);
+    border: 1px solid var(--color-accent);
+  }
+  .primary:disabled {
+    opacity: 0.5;
+    cursor: default;
+  }
+  .quiet {
+    background: none;
+    border: 1px solid var(--color-line);
+    color: var(--color-ink);
+  }
+</style>

@@ -4,11 +4,14 @@ import {
   addInsert,
   addInventoryItem,
   createCharacter,
+  duplicateCharacter,
+  newCharacter,
   removeInsert,
   removeInventoryItem,
   renameCharacter,
   setBlockValue,
   setLastTab,
+  setValueKeepingName,
   updateInventoryItem,
 } from '../../src/core/characters'
 
@@ -155,5 +158,37 @@ describe('last open tab', () => {
   it('remembers the tab', () => {
     const character = createCharacter(campaignId, 'Brannoc', 'playbook/the-heavy')
     expect(setLastTab(character, 'moves').character.lastTab).toBe('moves')
+  })
+})
+
+describe('new, duplicated and renamed characters (step 2.2)', () => {
+  it('a new character has its name in the playbook name field', () => {
+    const character = newCharacter(campaignId, 'Brannoc', 'playbook/the-heavy')
+    expect(character.values['playbook/the-heavy#name']).toBe('Brannoc')
+  })
+
+  it('a duplicate copies everything under a new id and name', () => {
+    let character = newCharacter(campaignId, 'Brannoc', 'playbook/the-heavy')
+    character = setBlockValue(character, 'playbook/the-heavy#hp', 12).character
+    character = addInventoryItem(character, 'item/battleaxe').character
+    const copy = duplicateCharacter(character, 'Brannoc (copy)')
+    expect(copy.id).not.toBe(character.id)
+    expect(copy.name).toBe('Brannoc (copy)')
+    expect(copy.values['playbook/the-heavy#hp']).toBe(12)
+    expect(copy.values['playbook/the-heavy#name']).toBe('Brannoc (copy)')
+    expect(copy.inventory[0].entryId).toBe('item/battleaxe')
+    expect(copy.inventory[0].id).not.toBe(character.inventory[0].id)
+    // Changing the copy leaves the original alone.
+    copy.values['playbook/the-heavy#hp'] = 3
+    expect(character.values['playbook/the-heavy#hp']).toBe(12)
+  })
+
+  it('writing in the name field renames the character; other fields do not', () => {
+    const character = newCharacter(campaignId, 'Brannoc', 'playbook/the-heavy')
+    const changes = setValueKeepingName(character, 'playbook/the-heavy#name', 'Brannoc the Bold')
+    expect(changes).toHaveLength(2)
+    expect(changes[1].character.name).toBe('Brannoc the Bold')
+    expect(setValueKeepingName(character, 'playbook/the-heavy#hp', 3)).toHaveLength(1)
+    expect(setValueKeepingName(character, 'playbook/the-heavy#name', '')).toHaveLength(1)
   })
 })
