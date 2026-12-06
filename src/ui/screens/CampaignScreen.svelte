@@ -27,7 +27,9 @@
   import RollAskDialog from './character/RollAskDialog.svelte'
   import { provideSheet } from '../blocks/sheetContext'
   import { entriesOfKind, getEntry } from '../../content/library'
-  import { changeOpponent, inOrder, quickOpponent } from '../../core/opponents'
+  import { changeOpponent, copyOpponent, inOrder, quickOpponent } from '../../core/opponents'
+  import { tablesOf } from '../../core/monsterOptions'
+  import MonsterPicks from './campaign/MonsterPicks.svelte'
   import { textIn, type Entry } from '../../core/model'
   import { bookLanguage } from '../../texts/language.svelte'
   import { dice } from '../dice.svelte'
@@ -83,6 +85,7 @@
   let monsterQuery = $state('')
   let monsterPicked: Entry | undefined = $state.raw()
   let monsterCount = $state(1)
+  let monsterPicks: Record<string, string[]> = $state({})
   const lang = $derived(bookLanguage())
   const monsterList = $derived.by(() => {
     const q = monsterQuery.trim().toLowerCase()
@@ -93,11 +96,12 @@
     monsterQuery = ''
     monsterPicked = undefined
     monsterCount = 1
+    monsterPicks = {}
     monsterOpen = true
   }
   const count = (n: number) => Math.max(1, Math.min(20, Math.round(n) || 1))
   async function addMonsters() {
-    if (monsterPicked) await fight.add(monsterPicked, count(monsterCount))
+    if (monsterPicked) await fight.add(monsterPicked, count(monsterCount), $state.snapshot(monsterPicks))
   }
 
   let quickOpen = $state(false)
@@ -166,7 +170,7 @@
     {#if opponents.length}
       <div class="grid">
         {#each opponents as opponent (opponent.id)}
-          <OpponentCard {opponent} onchange={(change) => fight.set(changeOpponent(fight.opponents, opponent.id, change))} onremove={() => fight.set(fight.opponents.filter((o) => o.id !== opponent.id))} />
+          <OpponentCard {opponent} onchange={(change) => fight.set(changeOpponent(fight.opponents, opponent.id, change))} onremove={() => fight.set(fight.opponents.filter((o) => o.id !== opponent.id))} oncopy={() => fight.set(copyOpponent(fight.opponents, opponent.id))} onsetup={(next) => fight.set(fight.opponents.map((o) => (o.id === next.id ? next : o)))} />
         {/each}
       </div>
     {:else}
@@ -185,12 +189,16 @@
   <input class="search" type="search" bind:value={monsterQuery} placeholder={t('fight.searchMonster')} aria-label={t('fight.searchMonster')} />
   <ul class="monsters" role="listbox" aria-label={t('fight.monsters')}>
     {#each monsterList as { entry } (entry.id)}
-      <li><button type="button" role="option" aria-selected={monsterPicked?.id === entry.id} class:on={monsterPicked?.id === entry.id} onclick={() => (monsterPicked = entry)}><BookText text={entry.name} /></button></li>
+      <li><button type="button" role="option" aria-selected={monsterPicked?.id === entry.id} class:on={monsterPicked?.id === entry.id} onclick={() => { monsterPicked = entry; monsterPicks = {} }}><BookText text={entry.name} /></button></li>
     {:else}
       <li class="empty">{t('finder.none')}</li>
     {/each}
   </ul>
   <label class="field">{t('fight.count')} <input type="number" min="1" max="20" bind:value={monsterCount} /></label>
+  {#if monsterPicked && tablesOf(monsterPicked).length}
+    <p class="picks-hint">{t('fight.picksAdd')}</p>
+    {#key monsterPicked.id}<MonsterPicks entry={monsterPicked} bind:picks={monsterPicks} />{/key}
+  {/if}
 </Dialog>
 
 <Dialog title={t('fight.addOwn')} bind:open={quickOpen} confirmLabel={t('fight.add')} confirmDisabled={!quickName.trim()} onconfirm={addQuick}>
@@ -257,6 +265,11 @@
     color: var(--color-muted);
     cursor: pointer;
     text-decoration: underline;
+  }
+  .picks-hint {
+    font-size: var(--font-size-small);
+    color: var(--color-muted);
+    margin: var(--space-3) 0 var(--space-1);
   }
   .search {
     font: inherit;

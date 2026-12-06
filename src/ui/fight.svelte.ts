@@ -34,9 +34,9 @@ class Fight {
     await saveCampaign(database, this.campaign)
   }
 
-  /** Adds `count` of a monster. */
-  add(entry: Entry, count: number): Promise<void> {
-    return this.set(addOpponents(this.opponents, entry, count))
+  /** Adds `count` of a monster, with what was picked for them. */
+  add(entry: Entry, count: number, picks: Record<string, string[]> = {}): Promise<void> {
+    return this.set(addOpponents(this.opponents, entry, count, picks))
   }
 }
 

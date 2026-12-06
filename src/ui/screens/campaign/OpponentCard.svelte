@@ -3,6 +3,9 @@
   under the players): name (with its number), HP − / +, armor, its attacks (a tap rolls the damage in
   the dice panel), a note; the name unfolds the monster's full text. At 0 HP it is struck through
   (the overview puts it below the ones still standing). ✕ takes it out of the fight.
+  Set up and copied (GM_SCREEN.md 4a, the user): the instinct always shows, the moves by their first
+  line, ▸ unfolds them in full with the special qualities and traits; ⚙ sets it up (the book's picks,
+  numbers, attacks, moves), ⧉ copies it with its setup.
 -->
 <script lang="ts">
   import { germanTag } from '../../../core/customItems'
@@ -14,8 +17,13 @@
   import BookText from '../../blocks/BookText.svelte'
   import EntryCard from '../../blocks/EntryCard.svelte'
   import { dice } from '../../dice.svelte'
+  import OpponentSetup from './OpponentSetup.svelte'
 
-  let { opponent, onchange, onremove }: { opponent: Opponent; onchange: (change: Partial<Omit<Opponent, 'id'>>) => void; onremove: () => void } = $props()
+  let { opponent, onchange, onremove, oncopy, onsetup }: { opponent: Opponent; onchange: (change: Partial<Omit<Opponent, 'id'>>) => void; onremove: () => void; oncopy: () => void; onsetup: (next: Opponent) => void } = $props()
+  let setupOpen = $state(false)
+  let more = $state(false)
+  const moves = $derived(opponent.moves ?? [])
+  const traits = $derived(opponent.traits ?? [])
   const entry = $derived(opponent.entryId ? getEntry(opponent.entryId) : undefined)
   const down = $derived(opponent.hp <= 0)
   let open = $state(false)
@@ -37,7 +45,11 @@
     {:else}
       <span class="name plain">{name}</span>
     {/if}
-    <button type="button" class="remove" aria-label={t('fight.remove', { name })} title={t('fight.remove', { name })} onclick={onremove}>✕</button>
+    <span class="tools">
+      <button type="button" class="remove" aria-label={t('fight.setUp', { name })} title={t('fight.setUp', { name })} onclick={() => (setupOpen = true)}>⚙</button>
+      <button type="button" class="remove" aria-label={t('fight.copy', { name })} title={t('fight.copy', { name })} onclick={oncopy}>⧉</button>
+      <button type="button" class="remove" aria-label={t('fight.remove', { name })} title={t('fight.remove', { name })} onclick={onremove}>✕</button>
+    </span>
   </header>
 
   <div class="hp">
@@ -49,6 +61,10 @@
   <dl class="numbers">
     <div><dt>{t('sheet.armor')}</dt><dd>{opponent.armor}</dd></div>
   </dl>
+
+  {#if opponent.instinct?.length}
+    <p class="instinct"><span class="lab">{t('fight.instinct')}</span> {#each opponent.instinct as text, i (i)}{#if i}; {/if}<BookText {text} />{/each}</p>
+  {/if}
 
   {#if opponent.damage.length}
     <div class="attacks">
@@ -63,10 +79,26 @@
     </div>
   {/if}
 
+  {#if moves.length || traits.length}
+    <div class="moves" class:more>
+      <ul>
+        {#each moves as text, i (i)}<li><BookText {text} /></li>{/each}
+      </ul>
+      {#if more && traits.length}
+        <ul class="traits">
+          {#each traits as text, i (i)}<li><BookText {text} /></li>{/each}
+        </ul>
+      {/if}
+      <button type="button" class="more" aria-expanded={more} onclick={() => (more = !more)}>{more ? `▾ ${t('fight.less')}` : `▸ ${t('fight.more')}`}</button>
+    </div>
+  {/if}
+
   <input class="note" type="text" value={opponent.note} placeholder={t('fight.note')} aria-label={t('fight.note')} onchange={(event) => onchange({ note: event.currentTarget.value })} />
 
   {#if open && entry}<div class="full"><EntryCard {entry} /></div>{/if}
 </article>
+
+<OpponentSetup {opponent} {entry} bind:open={setupOpen} onsave={onsetup} />
 
 <style>
   .card {
@@ -113,6 +145,41 @@
     font: inherit;
     cursor: pointer;
     padding: 0 var(--space-1);
+  }
+  .tools {
+    display: flex;
+    flex-shrink: 0;
+  }
+  .instinct {
+    margin: 0;
+    font-style: italic;
+  }
+  .instinct .lab {
+    font-style: normal;
+  }
+  .moves ul {
+    margin: 0;
+    padding-left: 1.1rem;
+    font-size: var(--font-size-small);
+  }
+  .moves:not(.more) li {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .moves .traits {
+    margin-top: var(--space-1);
+    list-style: '✦ ';
+    color: var(--color-muted);
+  }
+  .more {
+    border: none;
+    background: none;
+    padding: 0;
+    font: inherit;
+    font-size: var(--font-size-small);
+    color: var(--color-accent);
+    cursor: pointer;
   }
   .muted,
   .of,
