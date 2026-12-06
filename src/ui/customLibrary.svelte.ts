@@ -1,0 +1,40 @@
+// Your library on this device (step 5.4): the custom entries, loaded once when the app starts and kept
+// in step with the database and the shared lookup (content/library.ts), so a custom arcanum can be
+// held, searched and shown like a book one. `version` changes with every change, for screens that
+// keep something worked out from all entries (the finder's index).
+import type { Entry } from '../core/model'
+import { customEntries } from '../content/library'
+import { deleteLibraryEntry, listLibraryEntries, saveLibraryEntry } from '../storage/libraryStore'
+import { database } from './database'
+
+export const customLibrary = $state<{ entries: Entry[]; version: number }>({ entries: [], version: 0 })
+
+function refresh(): void {
+  customLibrary.entries = [...customEntries.values()]
+  customLibrary.version++
+}
+
+/** Loads the library; the app waits for it before drawing (a failure leaves it empty). */
+export async function loadCustomLibrary(): Promise<void> {
+  try {
+    for (const entry of await listLibraryEntries(database)) customEntries.set(entry.id, entry)
+  } catch {
+    // Without the database the app still shows the books.
+  }
+  refresh()
+}
+
+/** Saves a new or changed custom entry. */
+export async function saveCustom(entry: Entry): Promise<void> {
+  const plain = $state.snapshot(entry) as Entry
+  await saveLibraryEntry(database, plain)
+  customEntries.set(plain.id, plain)
+  refresh()
+}
+
+/** Deletes a custom entry (characters that use it keep their ticks; the entry just isn't shown). */
+export async function deleteCustom(id: string): Promise<void> {
+  await deleteLibraryEntry(database, id)
+  customEntries.delete(id)
+  refresh()
+}

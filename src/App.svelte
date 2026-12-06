@@ -7,6 +7,8 @@
   import CharacterScreen from './ui/screens/CharacterScreen.svelte'
   import PlaybookScreen from './ui/screens/PlaybookScreen.svelte'
   import StartScreen from './ui/screens/StartScreen.svelte'
+  import LibraryScreen from './ui/screens/LibraryScreen.svelte'
+  import EntryEditor from './ui/screens/library/EntryEditor.svelte'
   import ReportDialogs from './ui/screens/ReportDialogs.svelte'
 </script>
 
@@ -14,6 +16,10 @@
   {#key router.route.playbookId}<PlaybookScreen playbookId={router.route.playbookId} />{/key}
 {:else if router.route.screen === 'character'}
   {#key router.route.characterId}<CharacterScreen characterId={router.route.characterId} />{/key}
+{:else if router.route.screen === 'library'}
+  <LibraryScreen />
+{:else if router.route.screen === 'entry'}
+  {#key router.route.entryId}<EntryEditor entryId={router.route.entryId} />{/key}
 {:else}
   <StartScreen />
 {/if}

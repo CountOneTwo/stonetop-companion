@@ -3,6 +3,9 @@
 import { CharacterFileError, exportFileName, makeCharacterFile, prepareImport, readCharacterFile } from '../core/characterFile'
 import { nowText } from '../core/ids'
 import type { Character, Note } from '../core/model'
+import { customEntriesUsed } from '../core/libraryEntries'
+import { getEntry } from '../content/library'
+import { takeInEntries } from './libraryFiles'
 import { loadCharacter, saveCharacter } from '../storage/characterStore'
 import { listCharacterNotes, saveNote } from '../storage/noteStore'
 import { t } from '../texts/texts'
@@ -15,7 +18,7 @@ export const lastBackupPref = 'last-backup'
 export const backupSnoozePref = 'backup-snoozed-until'
 
 /** Hands a text to the browser as a file download. */
-function download(fileName: string, text: string): void {
+export function download(fileName: string, text: string): void {
   const url = URL.createObjectURL(new Blob([text], { type: 'application/json' }))
   const link = document.createElement('a')
   link.href = url
@@ -26,11 +29,11 @@ function download(fileName: string, text: string): void {
   setTimeout(() => URL.revokeObjectURL(url), 1000)
 }
 
-/** Exports characters with their own notes. Exporting all of them counts as a backup. */
+/** Exports characters with their own notes and the custom entries they use. Exporting all of them counts as a backup. */
 export async function exportCharacters(characters: Character[], isBackup: boolean): Promise<void> {
   const notes: Note[] = (await Promise.all(characters.map((c) => listCharacterNotes(database, c.id)))).flat()
   const name = isBackup ? `backup-${nowText().slice(0, 10)}` : characters.length === 1 ? characters[0].name : 'characters'
-  download(exportFileName(name), makeCharacterFile(characters, notes))
+  download(exportFileName(name), makeCharacterFile(characters, notes, customEntriesUsed(characters, getEntry)))
   if (isBackup) savePref(lastBackupPref, nowText())
 }
 
@@ -46,6 +49,8 @@ export async function importCharacters(file: File, campaignId: string): Promise<
   } catch (error) {
     return { error: t(`import.error.${error instanceof CharacterFileError ? error.reason : 'damaged'}`) }
   }
+  // The custom entries they use first, so they show at once (one that differs from yours: asks).
+  if (content.library.length) await takeInEntries(content.library)
   for (const incoming of content.characters) {
     const existing = await loadCharacter(database, incoming.id)
     const asCopy = existing !== undefined && !confirm(t('import.replaceConfirm', { name: existing.name }))

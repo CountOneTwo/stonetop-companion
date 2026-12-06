@@ -1,0 +1,227 @@
+// Your library: custom entries made from a template or copied from a book entry, edited block by block,
+// and passed on as a file (step 5.4, GEAR.md 3, DATA_MODEL.md 4). Decided 2026-12-06 (the user):
+//   - templates for an item, a minor or major arcanum and a move; "Copy and change" on any book entry;
+//   - a block editor (text, headings, boxes, tracks, item tags, a roll's stats and results; any block can
+//     be marked hidden for the GM);
+//   - a text is written once and shows in both languages until a translation is added.
+// A custom entry has the same structure as a book entry of its kind, `source: { type: 'custom' }`,
+// and an id "<kind>/custom-<uuid>" (as the item editor's "Keep in my library" already makes).
+import { newId, nowText } from './ids'
+import type { Block, BlockValue, Character, Entry, EntryKind, LocalizedText, StatKey } from './model'
+
+/** What "+ New" offers. */
+export type TemplateKind = 'item' | 'minor-arcanum' | 'major-arcanum' | 'move'
+export const templateKinds: TemplateKind[] = ['item', 'minor-arcanum', 'major-arcanum', 'move']
+
+const kindOf: Record<TemplateKind, EntryKind> = { item: 'item', 'minor-arcanum': 'arcanum', 'major-arcanum': 'arcanum', move: 'move' }
+
+/** A new custom id for an entry of this kind. */
+export const customId = (kind: EntryKind) => `${kind}/custom-${newId()}`
+
+/** The same text in both languages until translated: only `en` is set. */
+const one = (text: string): LocalizedText => ({ en: text })
+
+/**
+ * A new entry from its kind's template: the blocks that kind normally has, with placeholder words to
+ * overwrite. `name` and the placeholders are in the language the app is set to.
+ */
+export function newFromTemplate(template: TemplateKind, name: string, words: TemplateWords): Entry {
+  const kind = kindOf[template]
+  const base = { id: customId(kind), kind, source: { type: 'custom' as const }, name: one(name), links: [] }
+  if (template === 'item') {
+    return { ...base, tags: ['inventory-item'], blocks: [{ id: 'item', type: 'item', load: 1, details: one('') }, { id: 'text', type: 'text', style: 'paragraph', text: one(words.description) }] }
+  }
+  if (template === 'move') {
+    return {
+      ...base,
+      tags: [],
+      blocks: [
+        { id: 'taken', type: 'checkbox', label: one(name) },
+        { id: 'text-1', type: 'text', style: 'paragraph', text: one(words.trigger) },
+        { id: 'roll', type: 'roll', stats: ['STR'] },
+        { id: 'results', type: 'results', strongHit: one(words.strongHit), weakHit: one(words.weakHit), miss: one(words.miss) },
+      ],
+    }
+  }
+  if (template === 'minor-arcanum') {
+    // The unknown side (what it looks like, how to unlock it), then the true side, hidden.
+    return {
+      ...base,
+      tags: ['minor-arcanum'],
+      blocks: [
+        { id: 'heading/unknown', type: 'text', style: 'heading', text: one(words.looksLike) },
+        { id: 'item', type: 'item', load: 1, details: one(words.magical) },
+        { id: 'text', type: 'text', style: 'paragraph', text: one(words.description) },
+        { id: 'text-2', type: 'text', style: 'paragraph', text: one(words.toUnlock) },
+        { id: 'unlock-1', type: 'checkbox', label: one(words.step) },
+        { id: 'unlock-2', type: 'checkbox', label: one(words.step) },
+        { id: 'heading/true-name', type: 'text', style: 'heading', text: one(name), hidden: true },
+        { id: 'text-3', type: 'text', style: 'paragraph', text: one(words.power), hidden: true },
+      ],
+    }
+  }
+  // A major arcanum: its front (what it does, MARK boxes), then its mysteries and consequences, hidden.
+  return {
+    ...base,
+    tags: ['major-arcanum'],
+    blocks: [
+      { id: 'item', type: 'item', load: 1, details: one(words.magical) },
+      { id: 'text', type: 'text', style: 'paragraph', text: one(words.description) },
+      { id: 'text-2', type: 'text', style: 'paragraph', text: one(words.power) },
+      { id: 'marks', type: 'track', label: { en: 'Marks', de: 'Male' }, style: 'boxes', shape: 'circle', maximum: 4 },
+      { id: 'text-3', type: 'text', style: 'paragraph', text: one(words.lastMark) },
+      { id: 'heading/mysteries', type: 'text', style: 'heading', text: one(words.mysteries), hidden: true },
+      { id: 'text-4', type: 'text', style: 'paragraph', text: one(words.power), hidden: true },
+      { id: 'heading/consequences', type: 'text', style: 'heading', text: { en: 'Consequences', de: 'Konsequenzen' }, hidden: true },
+      { id: 'consequence-1', type: 'checkbox', label: one(words.consequence), hidden: true },
+    ],
+  }
+}
+
+/** The placeholder words of the templates, in the app's language (from the interface texts). */
+export type TemplateWords = {
+  description: string
+  trigger: string
+  strongHit: string
+  weakHit: string
+  miss: string
+  looksLike: string
+  magical: string
+  toUnlock: string
+  step: string
+  power: string
+  lastMark: string
+  mysteries: string
+  consequence: string
+}
+
+/** "Copy and change": a custom copy of any entry, to edit (the book entry stays as it is). */
+export function copyEntry(entry: Entry): Entry {
+  // Entries are plain data; a JSON copy also works on a screen's reactive (proxied) entry.
+  const copy: Entry = JSON.parse(JSON.stringify(entry))
+  return { ...copy, id: customId(entry.kind), source: { type: 'custom' } }
+}
+
+// --- Editing, block by block ---------------------------------------------------------------------
+
+/** The block types the editor can change; the others are kept as copied. */
+export const editableTypes = new Set<Block['type']>(['text', 'checkbox', 'track', 'item', 'roll', 'results', 'trigger', 'fill-in'])
+
+/** What "+ add" offers in the editor. */
+export type NewBlock = 'paragraph' | 'heading' | 'bullet' | 'checkbox' | 'track' | 'item' | 'roll'
+
+/** A block id not used in the entry yet. */
+export function freeBlockId(entry: Entry, base: string): string {
+  const used = new Set(entry.blocks.map((b) => b.id))
+  let id = base
+  for (let n = 2; used.has(id); n++) id = `${base}-${n}`
+  return id
+}
+
+/** A new block to add at the end (a roll comes with its results). */
+export function newBlocks(entry: Entry, what: NewBlock, words: { text: string; box: string; track: string }): Block[] {
+  if (what === 'paragraph' || what === 'heading' || what === 'bullet') return [{ id: freeBlockId(entry, what === 'heading' ? 'heading/new' : 'text'), type: 'text', style: what, text: one(words.text) }]
+  if (what === 'checkbox') return [{ id: freeBlockId(entry, 'box'), type: 'checkbox', label: one(words.box) }]
+  if (what === 'track') return [{ id: freeBlockId(entry, 'track'), type: 'track', label: one(words.track), style: 'boxes', maximum: 3, ...(entry.kind === 'arcanum' ? { shape: 'circle' as const } : {}) }]
+  if (what === 'item') return [{ id: freeBlockId(entry, 'item'), type: 'item', load: 1, details: one('') }]
+  return [
+    { id: freeBlockId(entry, 'roll'), type: 'roll', stats: ['STR'] },
+    { id: freeBlockId(entry, 'results'), type: 'results', strongHit: one(''), weakHit: one(''), miss: one('') },
+  ]
+}
+
+/** Moves a block one place up (-1) or down (+1). */
+export function moveBlock(blocks: Block[], index: number, by: -1 | 1): Block[] {
+  const to = index + by
+  if (to < 0 || to >= blocks.length) return blocks
+  const out = [...blocks]
+  ;[out[index], out[to]] = [out[to], out[index]]
+  return out
+}
+
+/**
+ * Writes a text. With `translating` off, a text is one text for both languages: the English slot holds
+ * it and a German one is dropped (decided 2026-12-06: written once, shown in both). With it on, each
+ * language is written on its own.
+ */
+export function writeText(text: LocalizedText | undefined, value: string, language: 'en' | 'de', translating: boolean): LocalizedText {
+  if (!translating) return { en: value }
+  if (language === 'de') return { en: text?.en ?? value, de: value }
+  return { en: value, ...(text?.de !== undefined ? { de: text.de } : {}) }
+}
+
+/** Whether an entry already has its own German anywhere (then the editor shows both languages). */
+export function hasTranslation(entry: Entry): boolean {
+  return JSON.stringify(entry).includes('"de":')
+}
+
+export const allStats: StatKey[] = ['STR', 'DEX', 'INT', 'WIS', 'CON', 'CHA']
+
+// --- Files ---------------------------------------------------------------------------------------
+
+export const libraryFileFormat = 'stonetop-companion/library'
+export const libraryFileVersion = 1
+
+export type LibraryFile = { format: typeof libraryFileFormat; version: number; exportedAt: string; entries: Entry[] }
+
+/** The file's text for some custom entries (an arcanum for a player, or the whole library). */
+export function makeLibraryFile(entries: Entry[]): string {
+  const file: LibraryFile = { format: libraryFileFormat, version: libraryFileVersion, exportedAt: nowText(), entries }
+  return `${JSON.stringify(file, null, 2)}\n`
+}
+
+export class LibraryFileError extends Error {
+  constructor(readonly reason: 'not-json' | 'not-a-library-file' | 'newer-version' | 'damaged') {
+    super(reason)
+  }
+}
+
+/** A custom entry as a file may hold it. */
+export function isCustomEntry(value: unknown): value is Entry {
+  const e = value as Entry
+  return (
+    typeof e === 'object' && e !== null && typeof e.id === 'string' && typeof e.kind === 'string' &&
+    e.source?.type === 'custom' && typeof e.name?.en === 'string' && Array.isArray(e.blocks) && Array.isArray(e.tags)
+  )
+}
+
+/** Reads a library file; throws a LibraryFileError when it isn't one this app can read. */
+export function readLibraryFile(text: string): Entry[] {
+  let data: Partial<LibraryFile>
+  try {
+    data = JSON.parse(text)
+  } catch {
+    throw new LibraryFileError('not-json')
+  }
+  if (data?.format !== libraryFileFormat) throw new LibraryFileError('not-a-library-file')
+  if (typeof data.version !== 'number' || data.version > libraryFileVersion) throw new LibraryFileError('newer-version')
+  if (!Array.isArray(data.entries) || !data.entries.every(isCustomEntry)) throw new LibraryFileError('damaged')
+  return data.entries
+}
+
+/** Which of the incoming entries are new, which differ from the one here (to ask), which are the same. */
+export function sortIncoming(incoming: Entry[], here: (id: string) => Entry | undefined): { added: Entry[]; changed: Entry[]; same: Entry[] } {
+  const out = { added: [] as Entry[], changed: [] as Entry[], same: [] as Entry[] }
+  for (const entry of incoming) {
+    const existing = here(entry.id)
+    if (!existing) out.added.push(entry)
+    else if (JSON.stringify(existing) === JSON.stringify(entry)) out.same.push(entry)
+    else out.changed.push(entry)
+  }
+  return out
+}
+
+/**
+ * The custom entries characters use (their playbook, inserts, carried items and arcana, anything a
+ * value is kept for), so a character file can take them along to another device.
+ */
+export function customEntriesUsed(characters: Character[], entryOf: (id: string) => Entry | undefined): Entry[] {
+  const ids = new Set<string>()
+  for (const c of characters) {
+    ids.add(c.playbookId)
+    for (const id of c.insertIds) ids.add(id)
+    for (const item of c.inventory) ids.add(item.entryId)
+    for (const reference of Object.keys(c.values as Record<string, BlockValue>)) ids.add(reference.split('#')[0])
+  }
+  return [...ids].map(entryOf).filter((e): e is Entry => e?.source.type === 'custom')
+}

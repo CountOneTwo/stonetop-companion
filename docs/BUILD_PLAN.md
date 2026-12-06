@@ -119,6 +119,7 @@
 | 5.3 | Arcana, including hidden parts | Give a character an arcanum with a hidden secret |
 > **5.3 status (2026-12-06):** built: "+ Arcanum" on the Gear tab, the arcanum as a card on the character with its hidden side left out until the player taps Reveal, load and weapon from it while kept on you, and the hidden side as a folded spoiler in the finder (GEAR.md 4a).
 | 5.4 | Your library: custom entries from templates, "Copy and change", export/import | Create your own arcanum and give it to another character by file |
+> **5.4 status (2026-12-06):** built: Your library on the start screen, templates (item, minor/major arcanum, move), the block editor with hidden blocks and an optional translation, Copy and change in the finder, library files, and character files that take their custom entries along (GEAR.md 3). Monster templates and creation flows come with the GM mode.
 
 ## Phase 6: GM mode
 | # | Step | You can check |

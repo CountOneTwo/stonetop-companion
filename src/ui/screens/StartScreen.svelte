@@ -20,6 +20,7 @@
   import BackupReminder from './start/BackupReminder.svelte'
   import CharacterCard from './start/CharacterCard.svelte'
   import TopBar from './TopBar.svelte'
+  import { customLibrary } from '../customLibrary.svelte'
 
   let campaigns: { campaign: Campaign; characters: Character[] }[] = $state.raw([])
   let loaded = $state(false)
@@ -158,6 +159,14 @@
       {#if allCharacters.length}<button type="button" class="secondary" onclick={backUpAll}>{t('backup.all')}</button>{/if}
       <input bind:this={fileInput} type="file" accept=".json,application/json" hidden onchange={(event) => filePicked(event.currentTarget.files?.[0])} />
     </div>
+
+    <section class="library">
+      <h2>{t('library.title')}</h2>
+      <p class="library-line">
+        <span>{customLibrary.entries.length ? t('library.count', { count: customLibrary.entries.length }) : t('library.startHint')}</span>
+        <button type="button" class="secondary" onclick={() => go({ screen: 'library' })}>{t('library.open')}</button>
+      </p>
+    </section>
 
     <section>
       <h2>{t('start.playbooks')}</h2>
@@ -305,6 +314,14 @@
     display: flex;
     flex-wrap: wrap;
     gap: var(--space-2);
+  }
+  .library-line {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+    color: var(--color-muted);
   }
   .secondary {
     font: inherit;

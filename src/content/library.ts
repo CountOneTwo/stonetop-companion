@@ -1,5 +1,6 @@
 // The book content the app ships with, as one lookup (CONTENT.md 3: the app only reads these files).
-// Loaded once when the app starts; never changed by the app.
+// Loaded once when the app starts; never changed by the app. Your library's custom entries (step 5.4)
+// join the same lookup: ui/customLibrary.svelte.ts loads them when the app starts and keeps them current.
 import type { Entry } from '../core/model'
 
 type ContentFile = { entries: Entry[]; attribution?: { source?: string } }
@@ -18,26 +19,32 @@ export const contentVersion: string =
     .map((file) => /version ([0-9a-f]{7})/.exec(file.attribution?.source ?? '')?.[1])
     .find((v) => v !== undefined) ?? 'unknown'
 
-/** One entry, or undefined if there is none with that id. */
+/** Your library's custom entries by id (filled by ui/customLibrary.svelte.ts). */
+export const customEntries: Map<string, Entry> = new Map()
+
+/** Book entries, then your custom ones. */
+export const allEntries = (): Entry[] => [...bookEntries.values(), ...customEntries.values()]
+
+/** One entry (book or custom), or undefined if there is none with that id. */
 export function getEntry(id: string): Entry | undefined {
-  return bookEntries.get(id)
+  return bookEntries.get(id) ?? customEntries.get(id)
 }
 
-/** All entries of one kind, in file order. */
+/** All entries of one kind, book ones in file order, then custom ones. */
 export function entriesOfKind(kind: Entry['kind']): Entry[] {
-  return [...bookEntries.values()].filter((entry) => entry.kind === kind)
+  return allEntries().filter((entry) => entry.kind === kind)
 }
 
-/** All entries with a tag, in file order. */
+/** All entries with a tag, book ones in file order, then custom ones. */
 export function entriesTagged(tag: string): Entry[] {
-  return [...bookEntries.values()].filter((entry) => entry.tags.includes(tag))
+  return allEntries().filter((entry) => entry.tags.includes(tag))
 }
 
 /** The nine playbooks, sorted by name. */
-export const playbooks: Entry[] = entriesOfKind('playbook').sort((a, b) => a.name.en.localeCompare(b.name.en))
+export const playbooks: Entry[] = [...bookEntries.values()].filter((e) => e.kind === 'playbook').sort((a, b) => a.name.en.localeCompare(b.name.en))
 
 /** The Inventory insert: every character uses it, so the Gear tab always shows it (GEAR.md). */
 export const inventoryInsertId = 'insert/inventory'
 
 /** The inserts a character can attach (all but the Inventory, which every character has). */
-export const attachableInserts: Entry[] = entriesOfKind('insert').filter((entry) => entry.id !== inventoryInsertId)
+export const attachableInserts: Entry[] = [...bookEntries.values()].filter((e) => e.kind === 'insert').filter((entry) => entry.id !== inventoryInsertId)

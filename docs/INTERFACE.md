@@ -84,7 +84,7 @@ See the questions in the current discussion round; answers get folded in here.
 | **Players** | The imported characters. An **overview** shows everyone's key numbers side by side (HP, armor, debilities, load, XP) **plus their equipped weapons with tags** (decided 2026-12-05); tap one to open the full character with the same tabs a player has (editable). |
 | **Boards** | The GM screen boards (`GM_SCREEN.md`), grouped under named groups ("Session 4", "The Ford"). Opens the free board with the opponents panel on the right. |
 | **Reference** | Everything to look up: all player moves, **GM moves and principles**, the **bestiary** (Book II monsters), arcana, gear. Each with a pin icon. |
-| **Library** | Custom entries (shared across campaigns); "+ New" with templates and creation flows, e.g. **monster creation**. |
+| **Library** | Custom entries (shared across campaigns); "+ New" with templates and creation flows, e.g. **monster creation**. *Built (5.4):* a start screen section opens it; templates for item, minor/major arcanum and move; the block editor; Copy and change from the finder; import/export (`GEAR.md` 3). |
 | **Notes** | The GM's own session notes for the campaign, with links to entries (C1). |
 
 ### B3. Handing things to players

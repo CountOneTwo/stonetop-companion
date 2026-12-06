@@ -1,0 +1,182 @@
+<!--
+  Your library (step 5.4, decided 2026-12-06, the user): the custom entries on this device, shared by
+  all campaigns, grouped by kind. "+ New" makes one from a template (item, minor or major arcanum,
+  move) and opens it in the editor; "Copy and change" on a book entry comes from the finder (🔍).
+  Each entry: edit, copy, export as a file (e.g. an arcanum for a player), delete (asks first).
+  "Import file" takes in a library file; "Export all" writes the whole library.
+-->
+<script lang="ts">
+  import { copyEntry, newFromTemplate, templateKinds, type TemplateKind, type TemplateWords } from '../../core/libraryEntries'
+  import { textIn, type Entry } from '../../core/model'
+  import { bookLanguage } from '../../texts/language.svelte'
+  import { t } from '../../texts/texts'
+  import BookText from '../blocks/BookText.svelte'
+  import { customLibrary, deleteCustom, saveCustom } from '../customLibrary.svelte'
+  import { exportEntries, importLibraryFile } from '../libraryFiles'
+  import { go } from '../router.svelte'
+  import TopBar from './TopBar.svelte'
+
+  const kinds = ['item', 'arcanum', 'move', 'monster', 'insert', 'playbook', 'principle', 'note'] as const
+  const sorted = $derived([...customLibrary.entries].sort((a, b) => textIn(a.name, bookLanguage()).localeCompare(textIn(b.name, bookLanguage()))))
+  const groups = $derived(kinds.map((kind) => ({ kind, entries: sorted.filter((e) => e.kind === kind) })).filter((g) => g.entries.length))
+
+  let message = $state('')
+  let fileInput: HTMLInputElement | undefined = $state()
+
+  /** The template's placeholder words, in the app's language. */
+  const words = (): TemplateWords => ({
+    description: t('library.word.description'),
+    trigger: t('library.word.trigger'),
+    strongHit: t('library.word.strongHit'),
+    weakHit: t('library.word.weakHit'),
+    miss: t('library.word.miss'),
+    looksLike: t('library.word.looksLike'),
+    magical: t('library.word.magical'),
+    toUnlock: t('library.word.toUnlock'),
+    step: t('library.word.step'),
+    power: t('library.word.power'),
+    lastMark: t('library.word.lastMark'),
+    mysteries: t('library.word.mysteries'),
+    consequence: t('library.word.consequence'),
+  })
+  async function create(template: TemplateKind) {
+    const entry = newFromTemplate(template, t(`library.newName.${template}`), words())
+    await saveCustom(entry)
+    go({ screen: 'entry', entryId: entry.id })
+  }
+  async function copy(entry: Entry) {
+    const made = copyEntry(entry)
+    await saveCustom({ ...made, name: { en: `${made.name.en} (${t('library.copySuffix')})`, ...(made.name.de ? { de: `${made.name.de} (${t('library.copySuffix')})` } : {}) } })
+    go({ screen: 'entry', entryId: made.id })
+  }
+  async function remove(entry: Entry) {
+    if (confirm(t('library.deleteConfirm', { name: textIn(entry.name, bookLanguage()) }))) await deleteCustom(entry.id)
+  }
+  async function picked(file: File | undefined) {
+    if (!file) return
+    const result = await importLibraryFile(file)
+    message = 'error' in result ? result.error : t('library.imported', { count: String(result.imported) })
+    if (fileInput) fileInput.value = ''
+  }
+</script>
+
+<TopBar title={t('library.title')} back />
+<main class="page">
+  <p class="hint">{t('library.hint')}</p>
+  {#if message}<p class="message" role="status">{message}</p>{/if}
+
+  <div class="actions">
+    {#each templateKinds as template (template)}
+      <button type="button" class="primary" onclick={() => create(template)}>+ {t(`library.new.${template}`)}</button>
+    {/each}
+  </div>
+  <div class="actions">
+    <button type="button" class="secondary" onclick={() => fileInput?.click()}>{t('library.import')}</button>
+    {#if sorted.length}<button type="button" class="secondary" onclick={() => exportEntries(sorted)}>{t('library.exportAll')}</button>{/if}
+    <input bind:this={fileInput} type="file" accept=".json,application/json" hidden onchange={(event) => picked(event.currentTarget.files?.[0])} />
+  </div>
+
+  {#each groups as group (group.kind)}
+    <section>
+      <h2>{t(`finder.entry.${group.kind}`)}</h2>
+      <ul class="entries">
+        {#each group.entries as entry (entry.id)}
+          <li>
+            <button type="button" class="name" onclick={() => go({ screen: 'entry', entryId: entry.id })}><BookText text={entry.name} /></button>
+            <span class="tools">
+              <button type="button" class="quiet" onclick={() => go({ screen: 'entry', entryId: entry.id })}>{t('library.edit')}</button>
+              <button type="button" class="quiet" onclick={() => copy(entry)}>{t('library.copy')}</button>
+              <button type="button" class="quiet" onclick={() => exportEntries([entry], entry.name.en)}>{t('library.export')}</button>
+              <button type="button" class="quiet" onclick={() => remove(entry)}>{t('library.delete')}</button>
+            </span>
+          </li>
+        {/each}
+      </ul>
+    </section>
+  {:else}
+    <p class="empty">{t('library.empty')}</p>
+  {/each}
+</main>
+
+<style>
+  .page {
+    max-width: 48rem;
+    margin: 0 auto;
+    padding: var(--space-3) var(--space-4) var(--space-6);
+  }
+  .hint,
+  .empty {
+    color: var(--color-muted);
+  }
+  .message {
+    padding: var(--space-2) var(--space-3);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius);
+    background: var(--color-card);
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin-bottom: var(--space-2);
+  }
+  h2 {
+    color: var(--color-accent);
+    border-bottom: 1px solid var(--color-line);
+    margin: var(--space-4) 0 var(--space-2);
+  }
+  .entries {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .entries li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-1) var(--space-3);
+    padding: var(--space-1) 0;
+    border-bottom: 1px solid var(--color-line);
+  }
+  .name {
+    border: none;
+    background: none;
+    color: var(--color-ink);
+    font: inherit;
+    font-weight: 600;
+    text-align: left;
+    cursor: pointer;
+    padding: 0;
+  }
+  .tools {
+    display: flex;
+    gap: var(--space-3);
+    font-size: var(--font-size-small);
+  }
+  .primary,
+  .secondary {
+    font: inherit;
+    padding: var(--space-2) var(--space-4);
+    border-radius: var(--radius-small);
+    border: 1px solid var(--color-accent);
+    cursor: pointer;
+  }
+  .primary {
+    background: var(--color-accent);
+    color: var(--color-on-accent);
+  }
+  .secondary {
+    background: var(--color-card);
+    color: var(--color-accent);
+  }
+  .quiet {
+    border: none;
+    background: none;
+    color: var(--color-muted);
+    text-decoration: underline;
+    cursor: pointer;
+    padding: 0;
+    font: inherit;
+  }
+</style>

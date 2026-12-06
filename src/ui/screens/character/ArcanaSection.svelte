@@ -15,10 +15,12 @@
   import BookText from '../../blocks/BookText.svelte'
   import type { CharacterSession } from '../../characterSession.svelte'
   import ArcanumCard from './ArcanumCard.svelte'
+  import { customLibrary } from '../../customLibrary.svelte'
 
   let { session }: { session: CharacterSession } = $props()
   const held = $derived(arcanaHeld(session.character.inventory, getEntry))
-  const all = entriesOfKind('arcanum')
+  // The books' arcana and your library's (step 5.4), again when the library changes.
+  const all = $derived((customLibrary.version, entriesOfKind('arcanum')))
 
   let open = $state(false)
   let search = $state('')

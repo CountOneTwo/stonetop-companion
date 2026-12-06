@@ -4,14 +4,12 @@ import './theme/theme.css'
 import App from './App.svelte'
 import { languageState } from './texts/language.svelte'
 import { theme } from './ui/theme.svelte'
+import { loadCustomLibrary } from './ui/customLibrary.svelte'
 
 // The page's language, for screen readers and hyphenation.
 document.documentElement.lang = languageState.code
 // Light or dark, before anything is drawn.
 theme.start()
 
-const app = mount(App, {
-  target: document.getElementById('app')!,
-})
-
-export default app
+// Your library's custom entries first, so every screen can find them (step 5.4).
+loadCustomLibrary().then(() => mount(App, { target: document.getElementById('app')! }))

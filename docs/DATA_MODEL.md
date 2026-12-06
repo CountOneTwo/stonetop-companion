@@ -58,6 +58,7 @@ A **character** doesn't copy the book text. It stores *references* to entries pl
 ## 4. Templates (decided 2026-12-05)
 - Each kind of entry has a **template**: the blocks that kind normally has (an arcanum: description, effect, tracks, secrets; a monster: stats, moves, instinct, …).
 - Creating a custom entry starts from its kind's template, or from a copy of an existing entry ("Copy and change", `GEAR.md` 3).
+- **As built (step 5.4):** templates for an item, a minor and a major arcanum and a move (`core/libraryEntries.ts`); a custom entry's id is `<kind>/custom-<uuid>`, `source: { type: 'custom' }`. Your library is loaded before the app draws and joins the book content in every lookup, so a character holds a custom arcanum like a book one. A text with only `en` shows in both languages. Library file: `{ format: 'stonetop-companion/library', version: 1, exportedAt, entries }`; a character file has an optional `library` with the custom entries its characters use.
 
 ## 5. Creation flows for any kind (decided 2026-12-05)
 - The guided step-by-step flow from character creation (`CHARACTER_SHEET.md` 3) is **one general feature**, not something special to characters. A kind can have a **creation flow**: an ordered list of steps, each filling in some blocks, with the same warning-style rule checks (`RULE_CHECKS.md`).

@@ -2,7 +2,8 @@
 // e.g. to give the GM a copy, to make a backup, or to move to another device (CHARACTER_SHEET.md 2).
 // Plain JSON, so it can be opened and checked by hand. No saving or downloading here.
 import { newId, nowText } from './ids'
-import type { Character, Note } from './model'
+import type { Character, Entry, Note } from './model'
+import { isCustomEntry } from './libraryEntries'
 
 /** What the file says it is, so other files are refused. */
 export const characterFileFormat = 'stonetop-companion/characters'
@@ -16,10 +17,15 @@ export type CharacterFile = {
   characters: Character[]
   /** The characters' own session notes (they travel with the character, INTERFACE.md A2c). Never GM notes. */
   notes: Note[]
+  /**
+   * The custom entries from your library the characters use (a custom arcanum, playbook or item), so
+   * they show on the other device too (step 5.4). Left out when there are none.
+   */
+  library?: Entry[]
 }
 
 /** Builds the file's text. Only the characters' own notes are included, never the GM's. */
-export function makeCharacterFile(characters: Character[], notes: Note[] = []): string {
+export function makeCharacterFile(characters: Character[], notes: Note[] = [], library: Entry[] = []): string {
   const ids = new Set(characters.map((c) => c.id))
   const file: CharacterFile = {
     format: characterFileFormat,
@@ -27,6 +33,7 @@ export function makeCharacterFile(characters: Character[], notes: Note[] = []): 
     exportedAt: nowText(),
     characters,
     notes: notes.filter((note) => note.owner.type === 'character' && ids.has(note.owner.characterId)),
+    ...(library.length ? { library } : {}),
   }
   return `${JSON.stringify(file, null, 2)}\n`
 }
@@ -49,7 +56,7 @@ function isCharacter(value: unknown): value is Character {
 }
 
 /** Reads a file's text; throws a CharacterFileError when it isn't a character file this app can read. */
-export function readCharacterFile(text: string): { characters: Character[]; notes: Note[] } {
+export function readCharacterFile(text: string): { characters: Character[]; notes: Note[]; library: Entry[] } {
   let data: Partial<CharacterFile>
   try {
     data = JSON.parse(text)
@@ -59,7 +66,12 @@ export function readCharacterFile(text: string): { characters: Character[]; note
   if (data?.format !== characterFileFormat) throw new CharacterFileError('not-a-character-file')
   if (typeof data.version !== 'number' || data.version > characterFileVersion) throw new CharacterFileError('newer-version')
   if (!Array.isArray(data.characters) || !data.characters.every(isCharacter)) throw new CharacterFileError('damaged')
-  return { characters: data.characters, notes: Array.isArray(data.notes) ? data.notes : [] }
+  return {
+    characters: data.characters,
+    notes: Array.isArray(data.notes) ? data.notes : [],
+    // Entries that are not readable custom entries are left out rather than refusing the characters.
+    library: Array.isArray(data.library) ? data.library.filter(isCustomEntry) : [],
+  }
 }
 
 /**

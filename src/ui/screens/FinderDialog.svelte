@@ -8,7 +8,10 @@
 <script lang="ts">
   import type { Entry } from '../../core/model'
   import { addRecent, FinderIndex, finderKindOf, finderKinds, type FinderKind } from '../../core/finder'
-  import { bookEntries, getEntry } from '../../content/library'
+  import { allEntries, getEntry } from '../../content/library'
+  import { copyEntry } from '../../core/libraryEntries'
+  import { customLibrary, saveCustom } from '../customLibrary.svelte'
+  import { go } from '../router.svelte'
   import { bookLanguage } from '../../texts/language.svelte'
   import { t } from '../../texts/texts'
   import BookText from '../blocks/BookText.svelte'
@@ -29,12 +32,14 @@
   let recent: string[] = $state(loadPref<string[]>('finder-recent', []))
 
   const indexes = new Map<string, FinderIndex>()
-  function indexFor(language: ReturnType<typeof bookLanguage>) {
-    let index = indexes.get(language)
-    if (!index) indexes.set(language, (index = new FinderIndex([...bookEntries.values()], language)))
+  // Book entries and your library's; built again when the library changes.
+  function indexFor(language: ReturnType<typeof bookLanguage>, version: number) {
+    const key = `${language}:${version}`
+    let index = indexes.get(key)
+    if (!index) indexes.set(key, (index = new FinderIndex(allEntries(), language)))
     return index
   }
-  const results = $derived(open && query.trim() ? indexFor(bookLanguage()).search(query, kinds.length ? kinds : undefined) : [])
+  const results = $derived(open && query.trim() ? indexFor(bookLanguage(), customLibrary.version).search(query, kinds.length ? kinds : undefined) : [])
   const recentEntries = $derived(recent.map(getEntry).filter((e): e is Entry => !!e && (!kinds.length || kinds.includes(finderKindOf(e)))))
 
   $effect(() => {
@@ -56,7 +61,18 @@
     savePref('finder-recent', recent)
   }
   const pageOf = (entry: Entry) =>
-    entry.source.type === 'book' ? (entry.source.page ? t('finder.bookPage', { book: entry.source.book, page: entry.source.page }) : t('finder.book', { book: entry.source.book })) : ''
+    entry.source.type === 'book' ? (entry.source.page ? t('finder.bookPage', { book: entry.source.book, page: entry.source.page }) : t('finder.book', { book: entry.source.book })) : t('library.title')
+  /** "Copy and change" (step 5.4): a copy in your library, opened in the editor; your own entries open there directly. */
+  async function change(entry: Entry) {
+    let id = entry.id
+    if (entry.source.type !== 'custom') {
+      const copy = copyEntry(entry)
+      await saveCustom(copy)
+      id = copy.id
+    }
+    open = false
+    go({ screen: 'entry', entryId: id })
+  }
 </script>
 
 <dialog bind:this={dialog} class="finder" aria-label={t('finder.title')} onclose={() => (open = false)} onclick={(event) => event.target === dialog && (open = false)}>
@@ -80,7 +96,10 @@
   <div class="body">
     {#if shown}
       <button type="button" class="back" onclick={() => (shown = undefined)}>‹ {query.trim() ? t('finder.backToResults') : t('finder.backToRecent')}</button>
-      <p class="meta">{t(`finder.entry.${shown.kind}`)}{pageOf(shown) ? ` · ${pageOf(shown)}` : ''}</p>
+      <p class="meta">
+        {t(`finder.entry.${shown.kind}`)}{pageOf(shown) ? ` · ${pageOf(shown)}` : ''}
+        {#if shown.kind !== 'playbook'}{@const entry = shown}<button type="button" class="change" onclick={() => change(entry)}>{entry.source.type === 'custom' ? t('library.edit') : t('library.copyAndChange')}</button>{/if}
+      </p>
       {#key shown.id}<EntryCard entry={shown} />{/key}
     {:else if query.trim()}
       {#if results.length}
@@ -238,6 +257,17 @@
     font: inherit;
     padding: 0;
     margin-bottom: var(--space-1);
+    cursor: pointer;
+  }
+  .change {
+    float: right;
+    border: 1px solid var(--color-accent);
+    border-radius: var(--radius-small);
+    background: var(--color-card);
+    color: var(--color-accent);
+    font: inherit;
+    font-size: var(--font-size-small);
+    padding: 2px var(--space-2);
     cursor: pointer;
   }
 </style>
