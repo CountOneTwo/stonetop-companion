@@ -158,6 +158,19 @@ export type Debility = {
 }
 
 /** A stat block: a playbook's stat setup, or a monster's numbers. */
+/** One way a monster deals damage: "bite or maul d12+5 (close, hand, 1 piercing)", "fiery touch d8 w/disadvantage (hand)". */
+export type DamageRoll = {
+  /** What it attacks with, as printed ("bite or maul"); missing if only the dice are printed. */
+  label?: LocalizedText
+  /** The dice, e.g. "d8" or "2d6". */
+  dice: string
+  bonus?: number
+  advantage?: 'advantage' | 'disadvantage'
+  /** The damage's tags as printed (hand, close, forceful, …), without the piercing. */
+  tags: string[]
+  piercing?: number
+}
+
 export type StatsBlock = BlockBase & {
   type: 'stats'
   /** The values a player assigns (e.g. +2, +1, +1, 0, 0, -1). */
@@ -165,6 +178,8 @@ export type StatsBlock = BlockBase & {
   damageDie?: string
   baseHp?: number
   armor?: number
+  /** A monster's ways of dealing damage, read from its Damage line (CONTENT.md 5). */
+  damage?: DamageRoll[]
   debilities?: Debility[]
 }
 

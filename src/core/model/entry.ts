@@ -11,6 +11,8 @@ export type EntryKind =
   | 'item'
   | 'arcanum'
   | 'monster'
+  /** The GM's agenda and principles (GM moves are moves). */
+  | 'principle'
   | 'note'
 
 /** Where an entry comes from: one of the books, or the user's own library. */

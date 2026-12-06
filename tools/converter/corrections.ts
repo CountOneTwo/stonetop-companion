@@ -1,5 +1,6 @@
 // Hand corrections: facts the source files don't say in a structured way.
 // Each one was checked against the book text. Keep this list short; fix the converter where a rule is general.
+import type { MonsterCorrections } from './monsters'
 
 /**
  * The basic moves chapter mixes the move text with advice for the GM. Each basic move ends
@@ -314,4 +315,16 @@ export const inventoryBlankLines = { possessions: [1, 1, 1, 2, 2, 2, 2, 2], smal
 export const sectionIds: Record<string, string> = {
   'place-of-origin-and-name': 'origin',
   'a-history-of-violence': 'history',
+}
+
+/** Monsters the source can't name or type on its own (monsters.ts), by chapter file. Checked in Book II. */
+export const monsterCorrections: Record<string, MonsterCorrections> = {
+  // p. 234: the stat block's heading is missing in the source.
+  hillfolk: { names: ['Hillfolk rider'] },
+  // p. 117: printed without an instinct.
+  'ferriers-fen': { noInstinct: ['Fen-walker'] },
+  // p. 302: no moves; you write them from its purpose, manifestation and powers (the 1d12 tables).
+  'primordial-powers': { noMoves: ['Base archon'] },
+  // p. 397: the skull icon (undead) is missing in the source.
+  'the-stream': { types: { 'The Quiet Twins': 'undead' } },
 }

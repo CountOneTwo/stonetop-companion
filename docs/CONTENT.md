@@ -30,3 +30,14 @@
 - Each translation keeps the **same skeleton** as the English page (same slugs, same structure), so the converter can attach every translated text to the same ID as the English one. A character's ticks therefore stay the same when switching language.
 - Because this works the same for every language, adding another one later is mostly a matter of running the converter for it, plus translating the interface texts.
 - *(proposed)* Because the German text is machine-made, a tap on any text can show the English original.
+
+## 5. GM content and monsters (decided 2026-12-06, step 1.2d)
+- **GM agenda, basic GM moves and principles** (Book I, *Running the Game*): only the **basic version**, for a general idea of what each is about. The agenda is one entry (its 3 goals). Each of the 13 basic GM moves and each of the 13 principles is its own entry with only the **first paragraph** of its explanation; the longer explanations and the example quotes are left out.
+- **The other GM move lists** (exploration, threat, homefront and danger moves) come **later**, not in step 1.2d.
+- **Monsters** (Book II): **each monster is its own entry**, with everything printed: tags, HP and armor, damage, special qualities, instinct, its moves, the description and the lore ("Something interesting / useful").
+  - Tagged with its **region or chapter** (e.g. "The Great Wood", "Fae"), so search can filter by it.
+  - Tagged with its **type**, one of the book's 13 (Book I p. 392): human individual, human group, natural/beast, spirit, construct, spirit/construct, Fae, undead, corrupted/Fomoraij, Maker, emanation, Thing Below, unknown origin. The book shows it as an icon; the icons themselves are not used. The source's icon file names don't match the book's types, so each was checked against the printed icons (`tools/converter/monsters.ts`).
+  - Each **monster move** is its own part with an id, so it can be pinned to the GM board on its own (`GM_SCREEN.md`).
+  - **Damage** is also read as rule data (die, bonus, advantage or disadvantage, tags, piercing), so it can be rolled later.
+  - Several instincts, each with its own moves (Wee folk, Judge of Aratis), are kept in that order. A player move printed with a monster ("When you spend time with the glasbren, roll +CHA") gets its roll and results like any move.
+  - **Not included (for now):** the worked examples in the GM-advice sidebars, printed in capitals (The Nightingale, Livrothos, Yaarowslow; 11 in all), and the example monsters of Book I's *Dangers* chapter, which are also in Book II.

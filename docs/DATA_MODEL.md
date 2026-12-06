@@ -8,7 +8,7 @@ Every piece of game content is an **entry**: a move, a playbook, an insert, a ge
 ```
 entry
 ├── id         stable, e.g. "move/defy-danger", "arcanum/the-black-cauldron"
-├── kind       move | playbook | insert | item | arcanum | monster | … (later: scene, note, place)
+├── kind       move | playbook | insert | item | arcanum | monster | principle (the GM's agenda and principles) | … (later: scene, note, place)
 ├── source     book | custom
 ├── name       { en: "...", de: "..." }
 ├── tags       e.g. ["weapon", "close", "forceful"]
@@ -36,7 +36,7 @@ Why this matters:
 | `track` | A number or a row of boxes | HP, XP, uses ◇◇◇, an arcanum's charge, a move's own marks (Unstoppable ◇◇◇◇◇) |
 | `hold` | A counter a move gives you to spend later: its name, how much each result gives, what it can be spent on, when it's lost | Defend: 10+ hold 3 Readiness (4 with a shield), 7–9 hold 1; spend 1-for-1; lost when you go on the offense |
 | `fill-in` | A text field | Name, look, notes |
-| `stats` | A stat block | Playbook stats, monster HP/armor/damage |
+| `stats` | A stat block; for monsters also the damage rolls as rule data (dice, bonus, advantage, tags, piercing) | Playbook stats, monster HP/armor/damage |
 | `item` | What an item is: its load (◇ in front), its tags and notes as printed, small item or not; use boxes are a `track` next to it | Maul: ◇◇, iron (*close*, *forceful*, *awkward*) |
 
 **Text and rule data (step 1.1):** a move keeps its book text as `text` blocks; `trigger`, `roll`, `results` and `hold` hold the same information again in a form the dice and rule checks can use. The full view shows the text; the rule data is used for rolling and the compact view.

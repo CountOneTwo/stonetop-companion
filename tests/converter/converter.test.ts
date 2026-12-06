@@ -599,3 +599,74 @@ describe('generated files', () => {
     }
   })
 })
+
+describe('GM content and monsters (step 1.2d)', () => {
+  const { outputs } = convertAll(readSourceFile)
+  const gm: Entry[] = JSON.parse(outputs.get('src/content/book1/gm.json') ?? '{"entries":[]}').entries
+  const monsters: Entry[] = JSON.parse(outputs.get('src/content/book2/monsters.json') ?? '{"entries":[]}').entries
+  const monster = (name: string) => {
+    const found = monsters.find((e) => e.name.en === name)
+    if (!found) throw new Error(`no monster ${name}`)
+    return found
+  }
+  const texts = (e: Entry) => e.blocks.filter((b) => b.type === 'text').map((b) => (b.type === 'text' ? b.text.en : ''))
+
+  it('has the agenda, the 13 basic GM moves and the 13 principles, each with only the start of its explanation', () => {
+    expect(entry(gm, 'principle/agenda').blocks.filter((b) => b.id.startsWith('goal-'))).toHaveLength(3)
+    expect(gm.filter((e) => e.tags.includes('gm-move'))).toHaveLength(13)
+    expect(gm.filter((e) => e.tags.includes('gm-principle'))).toHaveLength(13)
+    // "This is one of your most versatile moves." is too short alone: the next paragraph comes with it.
+    expect(texts(entry(gm, 'gm-move/announce-trouble-future-or-offscreen'))).toHaveLength(2)
+    // A paragraph leading into a list keeps the list (Book I p. 182).
+    expect(texts(entry(gm, 'gm-move/use-up-their-resources'))).toHaveLength(5)
+    // No examples (they are in quotes, after a separator).
+    for (const e of gm) for (const t of texts(e)) expect(t, e.id).not.toMatch(/^<i>"/)
+  })
+
+  it('makes each monster its own entry, tagged with region and type', () => {
+    expect(monsters.length).toBe(181)
+    expect(new Set(monsters.map((e) => e.id)).size).toBe(monsters.length)
+    for (const e of monsters) {
+      expect(e.tags.filter((t) => t.startsWith('region/')), e.id).toHaveLength(1)
+      expect(e.tags.filter((t) => t.startsWith('type/')), e.id).toHaveLength(1)
+    }
+    expect(monster('Auntie Sallow').tags).toEqual(expect.arrayContaining(['region/fae', 'type/fae', 'solitary', 'large']))
+    // The source's icon names checked against the printed icons (Book I p. 392).
+    expect(monster('Ferocedes Ogran, ghostly Forge Lord').tags).toContain('type/maker')
+    expect(monster('Gingkara').tags).toContain('type/spirit-construct')
+    expect(monster('The Pale Hunter').tags).toContain('type/unknown-origin')
+    expect(monster('Hand of Daagon').tags).toContain('type/emanation')
+    expect(monster('"Typical" Fomoraij').tags).toContain('type/corrupted')
+    expect(monster('The Quiet Twins').tags).toContain('type/undead')
+  })
+
+  it('splits glued stat lines and reads damage as rule data', () => {
+    const blush = monster('Blush-of-Dawn')
+    expect(block(blush, 'stats')).toMatchObject({ baseHp: 12, armor: 4, damage: [{ dice: 'd8', advantage: 'disadvantage', tags: ['hand'], label: { en: 'fiery touch' } }] })
+    expect(block(blush, 'text', 'hp-armor').text.en).toBe('<b>HP</b> 12; <b>Armor</b> 4 (resilience), 0 vs. iron')
+    const bear = monster('The Bear of Winter')
+    expect(block(bear, 'stats').damage).toEqual([{ dice: 'd12', bonus: 5, label: { en: 'bite or maul' }, tags: ['close', 'hand', 'reach', 'forceful', 'grabby', 'messy'], piercing: 1 }])
+    expect(block(bear, 'text', 'instinct').text.en).toBe('<b>Instinct</b> to protect his status and holdings')
+    expect(block(monster('Cougar'), 'stats').baseHp).toBe(12) // "HP 12," with a comma
+    // A broken instinct line (The Whitefang Mountains): "…cleanse the world of the | Howling Curse".
+    expect(block(monster('Shantyara'), 'text', 'instinct').text.en).toBe('<b>Instinct</b> to cleanse the world of the Howling Curse')
+  })
+
+  it('keeps several instincts with their own moves, and each move as its own part', () => {
+    const wee = monster('Wee folk')
+    const ids = wee.blocks.map((b) => b.id)
+    expect(ids.filter((id) => id.startsWith('instinct'))).toEqual(['instinct-1', 'instinct-2', 'instinct-3'])
+    expect(ids.indexOf('move/dart-about-on-agile-wings')).toBeLessThan(ids.indexOf('instinct-1'))
+    expect(ids.filter((id) => id.startsWith('move/'))).toHaveLength(9)
+    // Stalwart, Ambitious and Circumspect, the first glued to the special qualities line.
+    expect(monster('Judge of Aratis').blocks.filter((b) => b.id.startsWith('instinct'))).toHaveLength(3)
+  })
+
+  it('reads the player moves printed with a monster, and checked corrections', () => {
+    expect(block(monster('Glasbren'), 'roll').stats).toEqual(['CHA'])
+    expect(block(monster('Grwgnach'), 'roll').stats).toEqual(['WIS']) // "Then, roll +WIS"
+    expect(monster('Hillfolk rider').source).toMatchObject({ book: 'II', page: 234 })
+    // The Base archon's 1d12 tables come after a separator but belong to it (p. 302).
+    expect(texts(monster('Base archon'))).toContain('1 To seek out and destroy')
+  })
+})

@@ -119,7 +119,16 @@ function renderBlock(block: Block, entries: Map<string, Entry>): string {
         block.armor !== undefined && ['Armor', String(block.armor)],
         block.debilities && ['Debilities', block.debilities.map((d) => `${d.label.en} (${d.stats.join('/')})`).join(', ')],
       ].filter((row): row is string[] => Boolean(row))
-      return `<table class="stats">${rows.map(([k, v]) => `<tr><th>${k}</th><td>${plain(v)}</td></tr>`).join('')}</table>`
+      // A monster's damage rolls (rule data, CONTENT.md 5).
+      const damage = block.damage?.length
+        ? ruleData(
+            'damage',
+            block.damage
+              .map((d) => `${d.label ? `${plain(d.label.en)}: ` : ''}<b>${d.dice}${d.bonus ? (d.bonus > 0 ? '+' : '') + d.bonus : ''}</b>${d.advantage ? ` with ${d.advantage}` : ''}${d.tags.length ? ` (${plain(d.tags.join(', '))})` : ''}${d.piercing ? `, ${d.piercing} piercing` : ''}`)
+              .join(' · '),
+          )
+        : ''
+      return `<table class="stats">${rows.map(([k, v]) => `<tr><th>${k}</th><td>${plain(v)}</td></tr>`).join('')}</table>${damage}`
     }
     case 'starting-moves': {
       const link = (id: string) => `<a href="#${plain(id)}">${plain(entries.get(id)?.name.en ?? id)}</a>`

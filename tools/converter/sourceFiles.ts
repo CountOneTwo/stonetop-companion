@@ -118,6 +118,19 @@ export const arcanaFiles = [
   'minor-witch-bottle',
 ]
 
+/** Book I, "Running the Game": the GM's agenda, basic GM moves and principles (gm.ts). */
+export const gmFile = 'running-the-game'
+
+/** The Book II chapters with monster stat blocks (monsters.ts); the chapter is the monster's region. */
+export const monsterFiles = [
+  'aratis-the-lawkeeper', 'barrier-pass', 'barrow-builders', 'blackwater-lake', 'crinwin', 'death-and-the-undying', 'fae',
+  'ferriers-fen', 'fomoraij', 'forge-lords', 'gordins-delve', 'green-lords', 'helior-the-daybringer', 'hillfolk', 'huffel-peaks',
+  'lygos-and-the-south', 'marshedge', 'north-manmarch', 'primordial-powers', 'rime-lords', 'south-manmarch', 'spirits-of-the-wild',
+  'stone-lords', 'tempest-lords', 'the-crombil', 'the-dread-river', 'the-flats', 'the-frozen-wastes', 'the-great-wood', 'the-labyrinth',
+  'the-pale-hunter', 'the-ruined-tower', 'the-steplands', 'the-stream', 'the-things-below', 'the-whitefang-mountains',
+  'three-coven-lake', 'tor-the-rain-maker', 'vor-svetelik',
+]
+
 /** Files to fetch, as paths inside the source project's extracted/ folder. */
 export const sourceFiles = [
   ...playbookFiles.map((name) => `book1/${name}.txt`),
@@ -127,6 +140,8 @@ export const sourceFiles = [
   ...followerSheetFiles.map((name) => `book1/${name}.txt`),
   `book1/${inventoryFile}.txt`,
   ...arcanaFiles.map((name) => `book2/${name}.txt`),
+  `book1/${gmFile}.txt`,
+  ...monsterFiles.map((name) => `book2/${name}.txt`),
 ]
 
 /** Where the fetched copies are kept in this project. */

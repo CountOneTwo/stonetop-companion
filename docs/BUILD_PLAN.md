@@ -3,9 +3,9 @@
 > **Status:** Agreed v0.2 (2026-12-05). Updated with the interface decisions (`INTERFACE.md`). The order in which v1 gets built. Each step ends with something you can **see and check** before the next step starts (guideline G9), and with one git commit, pushed to GitHub.
 > **⛔ Gate** = a checkpoint where we decide whether to continue as planned.
 
-> **Where we stopped (2026-12-06):** step 1.2c done (77 automated tests pass, 0 spots to check; the Inventory insert checked against a photo of p. 142). Before that, step 1.2b done (0 spots to check): special, expedition, homefront and follower moves (26); the Invocations, Ghost, Revenant and Thrall inserts; the follower sheets (Followers, Crew, Animal Companion, Initiates of Danu), with followers shown inside their inserts. All split lines checked against the book. Every printed line (___) in an option or box is now a blank to write in (`tools/converter/blanks.ts`); each Animal Companion type has a write-in trait, which Beast of Legend's "+4 HP and +1 armor" fills. The follower sheets' Tags, Instinct and Cost lists and the Thrall's impulses also end with a write-in (checked against the book). Next: step 1.2d (monsters, GM moves and principles).
+> **Where we stopped (2026-12-06):** step 1.2d done (86 automated tests pass, 0 spots to check). The GM's agenda, 13 basic GM moves and 13 principles, each with only the start of its explanation (Book I); 181 monsters from 39 Book II chapters, each its own entry, tagged with region and type, damage read as rule data, several instincts kept with their moves, player moves printed with a monster read as moves. Checked against the book PDFs: the source's icon names were mapped to the book's 13 monster types, plus a missing name, a missing icon and two monsters printed without instinct or moves (`ACCURACY.md`). The other GM move lists (exploration, threat, homefront, danger) come later (`CONTENT.md` 5). Before that: 1.2c (gear, arcana, Inventory insert), 1.2b (special, expedition, homefront and follower moves; inserts; follower sheets). Next: step 1.2e (German for everything).
 > **Gate 1 passed (2026-12-05):** convert automatically, with self-checks and a "Report a problem" function (`ACCURACY.md`).
-> **Next:** step 1.2d (monsters, GM moves and principles).
+> **Next:** step 1.2e (German for everything, same ids as English).
 
 ---
 

@@ -7,16 +7,18 @@ import type { Entry } from '../../src/core/model'
 import { convertArcanum } from './arcana'
 import { convertBasicMoves } from './basicMoves'
 import { markBlanks } from './blanks'
-import { basicMoveBoundaries, chapterMoves, playbookCorrections } from './corrections'
+import { basicMoveBoundaries, chapterMoves, monsterCorrections, playbookCorrections } from './corrections'
 import type { Flag } from './flags'
 import { english, slug } from './inline'
 import { convertFollowerSheet } from './followerSheets'
 import { convertInsert } from './insert'
+import { convertGm } from './gm'
 import { convertInventory } from './inventory'
+import { convertMonsters } from './monsters'
 import { convertPlaybook } from './playbook'
 import { renderPreview } from './preview'
 import { selfCheck } from './selfCheck'
-import { arcanaFiles, followerSheetFiles, insertFiles, inventoryFile, playbookFiles, sourceFolder, sourceRepository, sourceVersion } from './sourceFiles'
+import { arcanaFiles, followerSheetFiles, gmFile, insertFiles, inventoryFile, monsterFiles, playbookFiles, sourceFolder, sourceRepository, sourceVersion } from './sourceFiles'
 
 const projectRoot = join(dirname(fileURLToPath(import.meta.url)), '..', '..')
 
@@ -65,6 +67,16 @@ export function convertAll(readSource: (path: string) => string): { outputs: Map
   const followerSheets = followerSheetFiles.map((name) => ({ name, ...convertFollowerSheet(readSource(`book1/${name}.txt`), `book1/${name}.txt`, playbookCorrections[name]) }))
   const inventory = convertInventory(readSource(`book1/${inventoryFile}.txt`), `book1/${inventoryFile}.txt`)
   const arcana = arcanaFiles.map((name) => convertArcanum(readSource(`book2/${name}.txt`), `book2/${name}.txt`))
+  const gm = convertGm(readSource(`book1/${gmFile}.txt`), `book1/${gmFile}.txt`)
+  const monsters = monsterFiles.map((name) => convertMonsters(readSource(`book2/${name}.txt`), `book2/${name}.txt`, monsterCorrections[name]))
+  // The same monster name in two regions: the second gets its region in the id.
+  const monsterIds = new Set<string>()
+  for (const r of monsters) {
+    for (const e of r.entries) {
+      if (monsterIds.has(e.id)) e.id = `${e.id}-${e.tags.find((t) => t.startsWith('region/'))!.slice('region/'.length)}`
+      monsterIds.add(e.id)
+    }
+  }
   const majorArcana = arcana.filter((a) => a.entries[0].tags.includes('major-arcanum'))
   const minorArcana = arcana.filter((a) => a.entries[0].tags.includes('minor-arcanum'))
   const appFlags: Flag[] = []
@@ -96,13 +108,15 @@ export function convertAll(readSource: (path: string) => string): { outputs: Map
     ...inserts.map((i) => ({ title: `Insert: ${i.entries[0].name.en}`, entries: i.entries })),
     ...followerSheets.map((i) => ({ title: `Insert: ${i.entries[0].name.en}`, entries: i.entries })),
     { title: 'Insert: Inventory', entries: inventory.entries },
+    { title: 'GM: agenda, basic moves and principles', entries: gm.entries },
+    ...monsters.map((r) => ({ title: `Monsters: ${r.region}`, entries: r.entries })),
     { title: 'Major arcana', entries: majorArcana.flatMap((a) => a.entries) },
     { title: 'Minor arcana', entries: minorArcana.flatMap((a) => a.entries) },
   ]
   const allEntries = groups.flatMap((g) => g.entries)
   markBlanks(allEntries)
   const rollsAsText = new Set(chapterMoves.flatMap((c) => c.moves.filter((m) => m.rollsAsText).map((m) => `move/${slug(m.name)}`)))
-  const flags: Flag[] = [...basic.flags, ...[...chapters.values()].flatMap((g) => g.flags), ...playbooks.flatMap((p) => p.flags), ...inserts.flatMap((i) => i.flags), ...followerSheets.flatMap((i) => i.flags), ...inventory.flags, ...arcana.flatMap((a) => a.flags), ...appFlags, ...selfCheck(allEntries, rollsAsText)]
+  const flags: Flag[] = [...basic.flags, ...[...chapters.values()].flatMap((g) => g.flags), ...playbooks.flatMap((p) => p.flags), ...inserts.flatMap((i) => i.flags), ...followerSheets.flatMap((i) => i.flags), ...inventory.flags, ...arcana.flatMap((a) => a.flags), ...gm.flags, ...monsters.flatMap((r) => r.flags), ...appFlags, ...selfCheck(allEntries, rollsAsText)]
 
   const outputs = new Map<string, string>()
   outputs.set('src/content/book1/basic-moves.json', contentFile(basic.entries))
@@ -113,6 +127,8 @@ export function convertAll(readSource: (path: string) => string): { outputs: Map
   outputs.set(`src/content/book1/${inventoryFile}.json`, contentFile(inventory.entries))
   outputs.set('src/content/book2/major-arcana.json', contentFile(majorArcana.flatMap((a) => a.entries)))
   outputs.set('src/content/book2/minor-arcana.json', contentFile(minorArcana.flatMap((a) => a.entries)))
+  outputs.set('src/content/book1/gm.json', contentFile(gm.entries))
+  outputs.set('src/content/book2/monsters.json', contentFile(monsters.flatMap((r) => r.entries)))
   outputs.set('public/content-preview.html', renderPreview(groups, flags, `Converted from ${attribution.source}.`))
   return { outputs, flags }
 }
