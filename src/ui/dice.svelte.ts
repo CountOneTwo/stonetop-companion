@@ -1,6 +1,7 @@
 // The dice on screen (DICE.md, step 3.1): the "Next roll" switch, the bonus dice picked for the next
 // damage roll, the result shown in the panel, and each character's last 50 rolls, kept on this device
 // only (decided 2026-12-06: not in the exported character file).
+import type { DamageBonus } from '../core/damage'
 import { addToHistory, fairRandom, rollDamage, rollStat, type Edge, type RollResult } from '../core/dice'
 import { nowText } from '../core/ids'
 import { loadPref, savePref } from './devicePrefs'
@@ -10,8 +11,8 @@ const historyKey = (characterId: string) => `rolls/${characterId}`
 class Dice {
   /** The "Next roll" switch: resets to normal after a roll. */
   next: Edge = $state(0)
-  /** Bonus dice for the next damage roll (+1d4, +1d6): reset after the roll. */
-  extra: number[] = $state([])
+  /** Bonuses picked for the next damage roll (Payback +1d4, a sword's +1): reset after the roll. */
+  bonuses: DamageBonus[] = $state([])
   /** The roll shown in the panel. */
   result: RollResult | undefined = $state()
   /** The panel shows the history instead of the result. */
@@ -29,7 +30,7 @@ class Dice {
     this.result = undefined
     this.showHistory = false
     this.next = 0
-    this.extra = []
+    this.bonuses = []
   }
 
   private keep(roll: RollResult): void {
@@ -46,14 +47,21 @@ class Dice {
   }
 
   damage(die: string): void {
-    const roll = rollDamage(die, this.next, this.extra, fairRandom)
+    const sides = this.bonuses.flatMap((b) => (b.sides ? [b.sides] : []))
+    const flat = this.bonuses.reduce((sum, b) => sum + (b.flat ?? 0), 0)
+    const roll = rollDamage(die, this.next, sides, fairRandom, flat)
     if (!roll) return
-    this.extra = []
-    this.keep({ ...roll, at: nowText() })
+    const sources = this.bonuses.map((b) => b.name)
+    this.bonuses = []
+    this.keep({ ...roll, ...(sources.length ? { sources } : {}), at: nowText() })
   }
 
-  toggleExtra(sides: number): void {
-    this.extra = this.extra.includes(sides) ? this.extra.filter((s) => s !== sides) : [...this.extra, sides]
+  isPicked(bonus: DamageBonus): boolean {
+    return this.bonuses.some((b) => b.key === bonus.key)
+  }
+
+  toggleBonus(bonus: DamageBonus): void {
+    this.bonuses = this.isPicked(bonus) ? this.bonuses.filter((b) => b.key !== bonus.key) : [...this.bonuses, bonus]
   }
 
   openHistory(): void {

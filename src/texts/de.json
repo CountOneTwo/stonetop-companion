@@ -175,10 +175,8 @@
   "dice.back": "Zurück zum Wurf",
   "dice.close": "Schließen",
   "dice.panel": "Wurfergebnis",
-  "dice.tapHint": "Tippe auf die Zahl eines Werts, um 2W6 + Wert zu würfeln; tippe auf den Schadenswürfel für Schaden.",
-  "dice.rollStat": "2W6 + {stat} würfeln",
-  "dice.rollDamage": "Schaden würfeln ({die})",
-  "dice.extraTitle": "1W{sides} zum nächsten Schadenswurf dazu",
+  "dice.tapHint": "Tippe auf die Zahl eines Werts, um 2d6 + Wert zu würfeln. Schaden würfelst du in seiner eigenen Karte weiter unten.",
+  "dice.rollStat": "2d6 + {stat} würfeln",
   "dice.band.strong": "Voller Erfolg",
   "dice.band.weak": "Teilerfolg",
   "dice.band.miss": "Fehlschlag",
@@ -188,5 +186,10 @@
   "dice.withDebility": "Mit Nachteil durch eine markierte Schwächung: der höchste Würfel fällt weg.",
   "dice.markXp": "EP markieren (Fehlschlag)",
   "dice.xpMarked": "EP markiert · zum Rückgängigmachen tippen",
-  "dice.noHistory": "Noch keine Würfe."
+  "dice.noHistory": "Noch keine Würfe.",
+  "damage.title": "Schaden",
+  "damage.roll": "Schaden würfeln",
+  "damage.addLead": "Zusätzlicher Schaden, den du dazunehmen kannst, wenn er für diesen Angriff gilt (antippen, dann würfeln):",
+  "damage.other": "Sonstiges (Entscheid der SL, ein Arkanum …):",
+  "damage.with": "Mit:"
 }

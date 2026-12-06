@@ -9,6 +9,8 @@
   import type { RollResult } from '../../../core/dice'
   import { trackValue, valueReference } from '../../../core/sheet'
   import { getEntry } from '../../../content/library'
+  import { textIn } from '../../../core/model'
+  import { bookLanguage } from '../../../texts/language.svelte'
   import { t } from '../../../texts/texts'
   import { useSheet } from '../../blocks/sheetContext'
   import { dice } from '../../dice.svelte'
@@ -89,6 +91,7 @@
         {#if roll.kind === 'stat'}<span class="band {roll.band}">{t(`dice.band.${roll.band}`)}</span>{/if}
       </div>
       {#if edgeText(roll)}<p class="muted">{edgeText(roll)}</p>{/if}
+      {#if roll.kind === 'damage' && roll.sources?.length}<p class="muted">{t('damage.with')} {roll.sources.map((s) => textIn(s, bookLanguage())).join(', ')}</p>{/if}
       {#if roll.kind === 'stat' && roll.band === 'miss' && xpTrack}
         <button type="button" class="xp" class:done={dice.xpMarked} onclick={markXp}>{dice.xpMarked ? t('dice.xpMarked') : t('dice.markXp')}</button>
       {/if}

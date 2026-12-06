@@ -5,6 +5,7 @@
 //   - a damage roll with advantage/disadvantage rolls the main die twice and keeps the higher/lower,
 //     then adds any bonus dice (+1d4, +1d6) and flat bonus.
 // Pure functions: the random source is passed in, so tests can fix the dice.
+import type { LocalizedText } from './model'
 
 /** A number in [0, 1), like Math.random. */
 export type Random = () => number
@@ -97,13 +98,16 @@ export type DamageRoll = {
   dropped?: number
   /** Bonus dice added after (+1d4, +1d6). */
   extra: { sides: number; value: number }[]
+  /** The flat bonus: printed with the die ("d6+2") plus any added ("+1 damage"). */
   bonus: number
+  /** Where the bonuses came from ("Payback", "Sword"), for the result and the history. */
+  sources?: LocalizedText[]
   total: number
   edge: Edge
 }
 
 /** The damage die, with the edge on the main die only, then the bonus dice and the flat bonus. */
-export function rollDamage(die: string, next: Edge, extraSides: number[], random: Random): DamageRoll | undefined {
+export function rollDamage(die: string, next: Edge, extraSides: number[], random: Random, flat = 0): DamageRoll | undefined {
   const parsed = parseDamage(die)
   if (!parsed) return undefined
   const once = () => Array.from({ length: parsed.count }, () => rollDie(parsed.sides, random)).reduce((a, b) => a + b, 0)
@@ -111,8 +115,9 @@ export function rollDamage(die: string, next: Edge, extraSides: number[], random
   const dropped = next === 0 ? undefined : pickIndex(main, next === 1 ? 'lowest' : 'highest')
   const extra = extraSides.map((sides) => ({ sides, value: rollDie(sides, random) }))
   const kept = main.find((_, i) => i !== dropped) ?? main[0]
-  const total = Math.max(0, kept + extra.reduce((sum, e) => sum + e.value, 0) + parsed.bonus)
-  return { kind: 'damage', die, main, dropped, extra, bonus: parsed.bonus, total, edge: next }
+  const bonus = parsed.bonus + flat
+  const total = Math.max(0, kept + extra.reduce((sum, e) => sum + e.value, 0) + bonus)
+  return { kind: 'damage', die, main, dropped, extra, bonus, total, edge: next }
 }
 
 export type RollResult = (StatRoll | DamageRoll) & { at: string }

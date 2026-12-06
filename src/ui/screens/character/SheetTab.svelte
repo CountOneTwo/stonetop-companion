@@ -19,6 +19,7 @@
   import BookText from '../../blocks/BookText.svelte'
   import LabelledBlocks from '../../blocks/LabelledBlocks.svelte'
   import { useSheet } from '../../blocks/sheetContext'
+  import DamageCard from './DamageCard.svelte'
   import FollowerCard from './FollowerCard.svelte'
   import LoadCard from './LoadCard.svelte'
   import RangeGuide from './RangeGuide.svelte'
@@ -54,6 +55,7 @@
   {/each}
   {#if !tiles.length}<XpTrack {playbook} />{/if}
 
+  <DamageCard {character} />
   <RangeGuide {character} />
   <LoadCard {character} />
 {/if}

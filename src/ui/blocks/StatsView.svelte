@@ -3,8 +3,8 @@
   underneath (INTERFACE.md A3), the scores to assign, damage die and base HP.
   For a follower or monster: its numbers (HP, armor, damage) as printed.
   On a character (step 3.1, DICE.md): tap a stat's number to roll 2d6 + it (a marked debility gives
-  disadvantage), tap the damage die to roll it (+1d4 / +1d6 can be added first); the "Next roll"
-  switch (disadvantage / normal / advantage) applies to the next roll of either kind.
+  disadvantage); the "Next roll" switch (disadvantage / normal / advantage) applies to the next roll,
+  a damage roll too (the damage card on the Sheet tab, DamageCard).
 -->
 <script lang="ts">
   import { textIn, type StatKey, type StatsBlock } from '../../core/model'
@@ -119,14 +119,7 @@
     <div>
       <dt>{t('sheet.damage')}</dt>
       <dd>
-        {#if canRoll}
-          <button type="button" class="roll die" title={t('dice.rollDamage', { die: block.damageDie })} aria-label={t('dice.rollDamage', { die: block.damageDie })} onclick={() => dice.damage(block.damageDie!)}>{block.damageDie}</button>
-          {#each [4, 6] as sides (sides)}
-            <button type="button" class="extra" class:chosen={dice.extra.includes(sides)} aria-pressed={dice.extra.includes(sides)} title={t('dice.extraTitle', { sides })} onclick={() => dice.toggleExtra(sides)}>+1d{sides}</button>
-          {/each}
-        {:else}
-          {block.damageDie}
-        {/if}
+        {block.damageDie}
       </dd>
     </div>
   {/if}
@@ -203,8 +196,7 @@
     margin: var(--space-2) 0 0;
     font-size: var(--font-size-small);
   }
-  .next button,
-  .extra {
+  .next button {
     font: inherit;
     font-size: var(--font-size-small);
     border: 1px solid var(--color-line);
@@ -214,8 +206,7 @@
     padding: 1px var(--space-2);
     cursor: pointer;
   }
-  .next button.chosen,
-  .extra.chosen {
+  .next button.chosen {
     background: var(--color-accent);
     border-color: var(--color-accent);
     color: var(--color-card);

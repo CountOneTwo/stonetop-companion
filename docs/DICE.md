@@ -25,7 +25,7 @@ Two sources, handled separately (decided 2026-12-05):
 - Moves that suspend debilities (e.g. Battle Joy) aren't tracked automatically; the player can set the switch to compensate. Decided 2026-12-05: the switch is enough, no extra toggle.
 
 ## 3. Damage dice
-- The playbook's damage die is shown on the sheet; tapping it rolls it.
+- The playbook's damage die is shown on the sheet. ~~Tapping it rolls it.~~ **Changed 2026-12-06 (the user found it fiddly): a damage card** on the Sheet tab with one big "Roll damage d10" button (it shows what will be added, e.g. "d10 +1 +1d6"), the "Next roll" switch right there, and the **extra damage this character can add, each named after where it comes from**: Clash's *strike hard and fast* (+1d6, everyone), every taken move that deals extra damage (Payback +1d4, Nemesis +1d6 …), a picked background (the Heavy's Blood-soaked Past +1d4), and weapons carried with "+1 damage" in their tags. Tap the ones that apply, then roll; each picked one shows the book's sentence saying when it applies. "Other" (+1d4, +1d6, +1, +2) covers the GM's call or an arcanum. The result says what was added.
 - Next to it, **+1d4** and **+1d6** to add to the next damage roll (decided 2026-12-06). The **"Next roll" switch applies to damage too**: checked against the book (p. 230), advantage/disadvantage on damage rolls the main die twice and keeps the higher/lower, then any bonus dice are added.
 
 ## 4. Roll history

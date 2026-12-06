@@ -175,10 +175,8 @@
   "dice.back": "Back to the roll",
   "dice.close": "Close",
   "dice.panel": "Roll result",
-  "dice.tapHint": "Tap a stat’s number to roll 2d6 + it; tap the damage die to roll damage.",
+  "dice.tapHint": "Tap a stat’s number to roll 2d6 + it. Damage is rolled on its own card below.",
   "dice.rollStat": "Roll 2d6 + {stat}",
-  "dice.rollDamage": "Roll damage ({die})",
-  "dice.extraTitle": "Add 1d{sides} to the next damage roll",
   "dice.band.strong": "Strong hit",
   "dice.band.weak": "Weak hit",
   "dice.band.miss": "Miss",
@@ -188,5 +186,10 @@
   "dice.withDebility": "With disadvantage from a marked debility: the highest die is dropped.",
   "dice.markXp": "Mark XP (you missed)",
   "dice.xpMarked": "XP marked · tap to undo",
-  "dice.noHistory": "No rolls yet."
+  "dice.noHistory": "No rolls yet.",
+  "damage.title": "Damage",
+  "damage.roll": "Roll damage",
+  "damage.addLead": "Extra damage you can add, when it applies to this attack (tap, then roll):",
+  "damage.other": "Other (the GM’s call, an arcanum …):",
+  "damage.with": "With:"
 }
