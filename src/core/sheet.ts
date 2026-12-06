@@ -132,6 +132,7 @@ export function trackStartValue(track: TrackBlock): number {
  * hours (marking them off changes no load), □ for small items, ◇ for everything else (load, marks).
  */
 export function trackShape(track: TrackBlock): 'diamond' | 'circle' | 'square' {
+  if (track.shape) return track.shape
   // Loyalty too: the follower sheets print it ○○○ (Book I pp. 143–147).
   if (/^(uses|ammo|hours|loyalty)$/i.test(track.label.en)) return 'circle'
   if (track.id === 'undefined-small') return 'square'

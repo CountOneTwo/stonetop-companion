@@ -585,7 +585,8 @@
           },
           "style": "boxes",
           "maximum": 3,
-          "hidden": true
+          "hidden": true,
+          "shape": "circle"
         },
         {
           "id": "text-4",
@@ -790,7 +791,8 @@
           },
           "style": "boxes",
           "maximum": 4,
-          "hidden": true
+          "hidden": true,
+          "shape": "circle"
         },
         {
           "id": "text-4",
@@ -909,7 +911,8 @@
           },
           "style": "boxes",
           "maximum": 3,
-          "hidden": true
+          "hidden": true,
+          "shape": "circle"
         }
       ],
       "links": []
@@ -1348,7 +1351,8 @@
           },
           "style": "boxes",
           "maximum": 3,
-          "hidden": true
+          "hidden": true,
+          "shape": "circle"
         },
         {
           "id": "text-4",
@@ -1680,7 +1684,8 @@
             "de": "Male"
           },
           "style": "boxes",
-          "maximum": 3
+          "maximum": 3,
+          "shape": "circle"
         },
         {
           "id": "text-6",
@@ -1827,7 +1832,8 @@
           },
           "style": "boxes",
           "maximum": 3,
-          "hidden": true
+          "hidden": true,
+          "shape": "circle"
         }
       ],
       "links": []
@@ -1936,7 +1942,8 @@
           },
           "style": "boxes",
           "maximum": 4,
-          "hidden": true
+          "hidden": true,
+          "shape": "circle"
         },
         {
           "id": "text-4",
@@ -2066,7 +2073,8 @@
           },
           "style": "boxes",
           "maximum": 6,
-          "hidden": true
+          "hidden": true,
+          "shape": "circle"
         },
         {
           "id": "text-3",
@@ -2087,7 +2095,8 @@
           },
           "style": "boxes",
           "maximum": 1,
-          "hidden": true
+          "hidden": true,
+          "shape": "circle"
         },
         {
           "id": "text-4",
@@ -2225,7 +2234,8 @@
           },
           "style": "boxes",
           "maximum": 3,
-          "hidden": true
+          "hidden": true,
+          "shape": "circle"
         },
         {
           "id": "text-3",
@@ -2660,7 +2670,8 @@
           },
           "style": "boxes",
           "maximum": 5,
-          "hidden": true
+          "hidden": true,
+          "shape": "circle"
         },
         {
           "id": "text-3",
@@ -2959,7 +2970,8 @@
           },
           "style": "boxes",
           "maximum": 3,
-          "hidden": true
+          "hidden": true,
+          "shape": "circle"
         }
       ],
       "links": []
@@ -3490,7 +3502,8 @@
           },
           "style": "boxes",
           "maximum": 3,
-          "hidden": true
+          "hidden": true,
+          "shape": "circle"
         },
         {
           "id": "text-3",
@@ -4010,7 +4023,8 @@
           },
           "style": "boxes",
           "maximum": 9,
-          "hidden": true
+          "hidden": true,
+          "shape": "circle"
         },
         {
           "id": "text-5",
@@ -4570,7 +4584,8 @@
           },
           "style": "boxes",
           "maximum": 3,
-          "hidden": true
+          "hidden": true,
+          "shape": "circle"
         }
       ],
       "links": []
@@ -4938,7 +4953,8 @@
           },
           "style": "boxes",
           "maximum": 3,
-          "hidden": true
+          "hidden": true,
+          "shape": "circle"
         },
         {
           "id": "text-14",
@@ -5066,7 +5082,8 @@
           },
           "style": "boxes",
           "maximum": 5,
-          "hidden": true
+          "hidden": true,
+          "shape": "circle"
         },
         {
           "id": "text-4",
@@ -5196,7 +5213,8 @@
           },
           "style": "boxes",
           "maximum": 3,
-          "hidden": true
+          "hidden": true,
+          "shape": "circle"
         },
         {
           "id": "text-4",
@@ -5368,7 +5386,8 @@
           },
           "style": "boxes",
           "maximum": 6,
-          "hidden": true
+          "hidden": true,
+          "shape": "circle"
         },
         {
           "id": "text-3",
@@ -5564,7 +5583,8 @@
           },
           "style": "boxes",
           "maximum": 12,
-          "hidden": true
+          "hidden": true,
+          "shape": "circle"
         },
         {
           "id": "text-3",
@@ -5918,7 +5938,8 @@
           },
           "style": "boxes",
           "maximum": 3,
-          "hidden": true
+          "hidden": true,
+          "shape": "circle"
         },
         {
           "id": "text-5",
@@ -6232,7 +6253,8 @@
           },
           "style": "boxes",
           "maximum": 5,
-          "hidden": true
+          "hidden": true,
+          "shape": "circle"
         },
         {
           "id": "text-5",
@@ -7339,7 +7361,8 @@
           },
           "style": "boxes",
           "maximum": 3,
-          "hidden": true
+          "hidden": true,
+          "shape": "circle"
         },
         {
           "id": "rule-1/trigger",
@@ -7517,7 +7540,8 @@
           },
           "style": "boxes",
           "maximum": 3,
-          "hidden": true
+          "hidden": true,
+          "shape": "circle"
         },
         {
           "id": "text-3",
@@ -7797,7 +7821,8 @@
           },
           "style": "boxes",
           "maximum": 3,
-          "hidden": true
+          "hidden": true,
+          "shape": "circle"
         }
       ],
       "links": []
@@ -7905,7 +7930,8 @@
           },
           "style": "boxes",
           "maximum": 3,
-          "hidden": true
+          "hidden": true,
+          "shape": "circle"
         },
         {
           "id": "text-3",
@@ -8074,7 +8100,8 @@
           },
           "style": "boxes",
           "maximum": 3,
-          "hidden": true
+          "hidden": true,
+          "shape": "circle"
         },
         {
           "id": "text-3",
@@ -8382,7 +8409,8 @@
           },
           "style": "boxes",
           "maximum": 3,
-          "hidden": true
+          "hidden": true,
+          "shape": "circle"
         }
       ],
       "links": []
@@ -8673,7 +8701,8 @@
           },
           "style": "boxes",
           "maximum": 3,
-          "hidden": true
+          "hidden": true,
+          "shape": "circle"
         },
         {
           "id": "rule-1/trigger",
@@ -9433,7 +9462,8 @@
           },
           "style": "boxes",
           "maximum": 3,
-          "hidden": true
+          "hidden": true,
+          "shape": "circle"
         },
         {
           "id": "text-4",
@@ -9650,7 +9680,8 @@
           },
           "style": "boxes",
           "maximum": 7,
-          "hidden": true
+          "hidden": true,
+          "shape": "circle"
         },
         {
           "id": "rule-1/trigger",
@@ -10176,7 +10207,8 @@
           },
           "style": "boxes",
           "maximum": 3,
-          "hidden": true
+          "hidden": true,
+          "shape": "circle"
         },
         {
           "id": "text-5",
@@ -10755,7 +10787,8 @@
           },
           "style": "boxes",
           "maximum": 3,
-          "hidden": true
+          "hidden": true,
+          "shape": "circle"
         }
       ],
       "links": []
@@ -10863,7 +10896,8 @@
           },
           "style": "boxes",
           "maximum": 3,
-          "hidden": true
+          "hidden": true,
+          "shape": "circle"
         },
         {
           "id": "text-3",
@@ -11044,7 +11078,8 @@
           },
           "style": "boxes",
           "maximum": 7,
-          "hidden": true
+          "hidden": true,
+          "shape": "circle"
         },
         {
           "id": "text-3",
@@ -11182,7 +11217,8 @@
           },
           "style": "boxes",
           "maximum": 5,
-          "hidden": true
+          "hidden": true,
+          "shape": "circle"
         },
         {
           "id": "text-3",
@@ -11372,7 +11408,8 @@
           },
           "style": "boxes",
           "maximum": 3,
-          "hidden": true
+          "hidden": true,
+          "shape": "circle"
         },
         {
           "id": "text-3",

@@ -8,6 +8,8 @@
 //     drops of Charge, the Redwood Effigy's Conduit), and holds whose boxes stood in the text
 //     ("◇◇◇ When you wield the Blood-quenched Blade …" → Speed).
 // Marks (MARK n) are something else: the progress that unlocks a major arcanum's mysteries.
+// Every track of an arcanum or its moves is drawn as ○, as the book prints it (the extraction reads ○ as ◇;
+// ◇ stays the shape of load; decided 2026-12-06, the user).
 import type { Block, CheckboxBlock, Entry, LocalizedText, TrackBlock } from '../../src/core/model'
 
 const glyphs = /\s*[◇○]+\s*/g
@@ -146,5 +148,12 @@ export function arcanumBoxes(entries: Entry[]): string[] {
     entry.blocks.splice(index, 1, ...(added ? (fix.track!.before ? [added, block] : [block, added]) : [block]))
   }
   for (const entry of entries) entry.blocks = generic(entry.blocks)
+  const circles = (blocks: Block[]) => {
+    for (const block of blocks) {
+      if (block.type === 'track' && block.style === 'boxes') block.shape = 'circle'
+      if (block.type === 'choice') for (const option of block.options) if (option.details) circles(option.details)
+    }
+  }
+  for (const entry of entries) circles(entry.blocks)
   return missing
 }

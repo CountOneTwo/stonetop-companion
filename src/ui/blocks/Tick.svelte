@@ -1,5 +1,5 @@
 <!--
-  One box to tick: square (moves, options), diamond (◇ load and marks) or circle (uses).
+  One box to tick: square (moves, options), diamond (◇ load and marks) or circle (uses; every arcanum track: marks, charges, holds).
   Large enough to tap on a phone. Used by every block with boxes.
 -->
 <script lang="ts">

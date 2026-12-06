@@ -160,7 +160,8 @@
             "de": "Male"
           },
           "style": "boxes",
-          "maximum": 4
+          "maximum": 4,
+          "shape": "circle"
         },
         {
           "id": "text-3",
@@ -666,7 +667,8 @@
             "de": "Male"
           },
           "style": "boxes",
-          "maximum": 3
+          "maximum": 3,
+          "shape": "circle"
         },
         {
           "id": "text-5",
@@ -816,7 +818,8 @@
           },
           "style": "boxes",
           "maximum": 3,
-          "hidden": true
+          "hidden": true,
+          "shape": "circle"
         },
         {
           "id": "heading/halix",
@@ -935,7 +938,8 @@
           },
           "style": "boxes",
           "maximum": 3,
-          "hidden": true
+          "hidden": true,
+          "shape": "circle"
         }
       ],
       "links": [
@@ -1120,7 +1124,8 @@
             "de": "Male"
           },
           "style": "boxes",
-          "maximum": 5
+          "maximum": 5,
+          "shape": "circle"
         },
         {
           "id": "text-6",
@@ -1282,7 +1287,8 @@
           },
           "style": "boxes",
           "maximum": 3,
-          "hidden": true
+          "hidden": true,
+          "shape": "circle"
         },
         {
           "id": "consequence-6",
@@ -1404,7 +1410,8 @@
           },
           "style": "boxes",
           "maximum": 3,
-          "hidden": true
+          "hidden": true,
+          "shape": "circle"
         },
         {
           "id": "text-2",
@@ -1597,7 +1604,8 @@
             "de": "Male"
           },
           "style": "boxes",
-          "maximum": 3
+          "maximum": 3,
+          "shape": "circle"
         },
         {
           "id": "text-7",
@@ -1735,7 +1743,8 @@
           },
           "style": "boxes",
           "maximum": 3,
-          "hidden": true
+          "hidden": true,
+          "shape": "circle"
         },
         {
           "id": "text-10",
@@ -1938,7 +1947,8 @@
           },
           "style": "boxes",
           "maximum": 3,
-          "hidden": true
+          "hidden": true,
+          "shape": "circle"
         },
         {
           "id": "text-2",
@@ -2092,7 +2102,8 @@
             "de": "Zauberabzug"
           },
           "style": "boxes",
-          "maximum": 5
+          "maximum": 5,
+          "shape": "circle"
         },
         {
           "id": "moves",
@@ -2114,7 +2125,8 @@
             "de": "Male"
           },
           "style": "boxes",
-          "maximum": 4
+          "maximum": 4,
+          "shape": "circle"
         },
         {
           "id": "text-3",
@@ -2782,7 +2794,8 @@
             "de": "Male"
           },
           "style": "boxes",
-          "maximum": 3
+          "maximum": 3,
+          "shape": "circle"
         },
         {
           "id": "text-9",
@@ -3344,7 +3357,8 @@
             "de": "Male"
           },
           "style": "boxes",
-          "maximum": 3
+          "maximum": 3,
+          "shape": "circle"
         },
         {
           "id": "text-3",
@@ -4002,7 +4016,8 @@
           },
           "style": "boxes",
           "maximum": 3,
-          "hidden": true
+          "hidden": true,
+          "shape": "circle"
         },
         {
           "id": "text-8",
@@ -4290,7 +4305,8 @@
             "de": "Scharfsinn"
           },
           "style": "boxes",
-          "maximum": 2
+          "maximum": 2,
+          "shape": "circle"
         },
         {
           "id": "rule-1/roll",
@@ -4346,7 +4362,8 @@
             "de": "Male"
           },
           "style": "boxes",
-          "maximum": 3
+          "maximum": 3,
+          "shape": "circle"
         },
         {
           "id": "text-13",
@@ -4520,7 +4537,8 @@
           },
           "style": "boxes",
           "maximum": 4,
-          "hidden": true
+          "hidden": true,
+          "shape": "circle"
         },
         {
           "id": "text-2",
@@ -4865,7 +4883,8 @@
             "de": "Ladung"
           },
           "style": "boxes",
-          "maximum": 3
+          "maximum": 3,
+          "shape": "circle"
         },
         {
           "id": "moves",
@@ -4886,7 +4905,8 @@
             "de": "Male"
           },
           "style": "boxes",
-          "maximum": 4
+          "maximum": 4,
+          "shape": "circle"
         },
         {
           "id": "text-5",
@@ -5368,7 +5388,8 @@
             "de": "Kanal"
           },
           "style": "boxes",
-          "maximum": 3
+          "maximum": 3,
+          "shape": "circle"
         },
         {
           "id": "moves",
@@ -5389,7 +5410,8 @@
             "de": "Male"
           },
           "style": "boxes",
-          "maximum": 3
+          "maximum": 3,
+          "shape": "circle"
         },
         {
           "id": "text-4",
@@ -5928,7 +5950,8 @@
             "de": "Male"
           },
           "style": "boxes",
-          "maximum": 3
+          "maximum": 3,
+          "shape": "circle"
         },
         {
           "id": "text-6",
@@ -5974,7 +5997,8 @@
             "de": "Loyalität"
           },
           "style": "boxes",
-          "maximum": 3
+          "maximum": 3,
+          "shape": "circle"
         },
         {
           "id": "text-9",
@@ -6481,7 +6505,8 @@
             "de": "Male"
           },
           "style": "boxes",
-          "maximum": 5
+          "maximum": 5,
+          "shape": "circle"
         },
         {
           "id": "text-4",
@@ -6916,7 +6941,8 @@
             "de": "Male"
           },
           "style": "boxes",
-          "maximum": 5
+          "maximum": 5,
+          "shape": "circle"
         },
         {
           "id": "text-7",
@@ -7130,7 +7156,8 @@
           },
           "style": "boxes",
           "maximum": 3,
-          "hidden": true
+          "hidden": true,
+          "shape": "circle"
         },
         {
           "id": "text-5",
@@ -7335,7 +7362,8 @@
             "de": "Male"
           },
           "style": "boxes",
-          "maximum": 3
+          "maximum": 3,
+          "shape": "circle"
         },
         {
           "id": "text-6",
@@ -7714,7 +7742,8 @@
             "de": "Male"
           },
           "style": "boxes",
-          "maximum": 3
+          "maximum": 3,
+          "shape": "circle"
         },
         {
           "id": "text-4",
@@ -7892,7 +7921,8 @@
           },
           "style": "boxes",
           "maximum": 4,
-          "hidden": true
+          "hidden": true,
+          "shape": "circle"
         },
         {
           "id": "text-2",
@@ -8644,7 +8674,8 @@
             "de": "Male"
           },
           "style": "boxes",
-          "maximum": 5
+          "maximum": 5,
+          "shape": "circle"
         },
         {
           "id": "text-4",

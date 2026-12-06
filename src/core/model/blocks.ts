@@ -157,6 +157,11 @@ export type TrackBlock = BlockBase & {
   type: 'track'
   label: LocalizedText
   style: 'number' | 'boxes'
+  /**
+   * The shape of its boxes when the book's differs from the usual (◇ is load's shape): the arcana print
+   * their marks, charges and holds as ○ (Book II, Appendices C and D; decided 2026-12-06, the user).
+   */
+  shape?: 'circle'
   maximum?: number
   /**
    * The boxes follow the steading's Prosperity ticked on the Inventory: (base + Prosperity) × times

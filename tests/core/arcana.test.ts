@@ -80,6 +80,12 @@ describe('the boxes the arcana print (checked against Book II)', () => {
     expect(entry('arcanum/opening-the-way')!.blocks.find((b) => b.id === 'item-2/uses')).toMatchObject({ maximum: 12 })
     expect(entry('arcanum/mantle-wraiths')!.blocks.some((b) => b.type === 'track' && b.label.en === 'Loyalty')).toBe(true)
   })
+  it('draws every arcanum track as ○, as printed, not as load’s ◇', async () => {
+    const { trackShape } = await import('../../src/core/sheet')
+    const tracks = all.flatMap((e) => e.blocks.filter((b) => b.type === 'track'))
+    expect(tracks.length).toBeGreaterThan(60)
+    expect(tracks.every((b) => b.type === 'track' && trackShape(b) === 'circle')).toBe(true)
+  })
   it('reads the Thunderbolt Bow as a weapon with its ammo', () => {
     const bow = entry('arcanum/thunderbolt-bow')!
     expect(bow.blocks.find((b) => b.id === 'item-2')).toMatchObject({ type: 'item', load: 1, details: { en: expect.stringContaining('<i>far</i>') } })
