@@ -36,7 +36,6 @@
   "gear.loadNote": "Ergibt sich aus dem, was du trägst: den gewählten besonderen Besitztümern, den angekreuzten ◇ bei Gegenständen und Zeilen und den unbestimmten ◇.",
   "gear.overLoad": "mehr als 9 ◇: mehr als eine schwere Last (7–9)",
   "gear.blankLine": "(leere Zeile)",
-  "gear.loadOnSheet": "Was du trägst, mit Anwendungen zum Abhaken, steht im Reiter Bogen.",
   "gear.fromUndefined": "{count} ◇ aus Unbestimmt nehmen (Das Nötige dabeihaben)?",
   "gear.fromUndefinedSmall": "Aus den unbestimmten kleinen Gegenständen nehmen (Das Nötige dabeihaben)?",
   "gear.take": "Nehmen",

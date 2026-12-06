@@ -1,6 +1,6 @@
 <!--
   Gear tab (INTERFACE.md A2, GEAR.md): on top, the load it all adds up to (decided 2026-12-06: worked
-  out from what is marked, not picked by hand; the full list of what is carried is on the Sheet tab);
+  out from what is marked, not picked by hand; the same load card as on the Sheet tab);
   then the playbook's special possessions, and the Inventory insert every character uses, in book
   form (items with their ◇, small items, Prosperity) without its hand-picked load row.
 -->
@@ -21,7 +21,7 @@
   const inventoryShown: Entry | undefined = inventory && { ...inventory, blocks: inventory.blocks.filter((b) => b !== loadChoice) }
 </script>
 
-<LoadCard {character} compact />
+<LoadCard {character} />
 
 {#if playbook}
   <LabelledBlocks blocks={blocksFor(playbook, 'gear')} entryId={playbook.id} />

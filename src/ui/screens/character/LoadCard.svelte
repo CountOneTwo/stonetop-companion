@@ -1,8 +1,7 @@
 <!--
   The load card (GEAR.md 2): what the character carries and the load it adds up to, worked out from
-  what is marked. On the Sheet tab in full, with uses, ammo and hours to tick off (decided
-  2026-12-06: the Gear tab is where things are picked, the Sheet is where you see what you have);
-  on the Gear tab only the total and the load level (`compact`).
+  what is marked, with uses, ammo and hours to tick off. The same card on the Sheet tab (what you
+  have during play) and on top of the Gear tab (where things are picked), decided 2026-12-06.
 -->
 <script lang="ts">
   import type { Character } from '../../../core/model'
@@ -13,7 +12,7 @@
   import CarriedList from '../../blocks/CarriedList.svelte'
   import { useSheet } from '../../blocks/sheetContext'
 
-  let { character, compact = false }: { character: Character; compact?: boolean } = $props()
+  let { character }: { character: Character } = $props()
   const sheet = useSheet()
   const playbook = $derived(getEntry(character.playbookId))
   const inserts = $derived(character.insertIds.map(getEntry).filter((e) => e !== undefined))
@@ -33,13 +32,9 @@
   <p class="level">
     {#if level < 3 && levelLabel}<BookText text={levelLabel} />{:else}{t('gear.overLoad')}{/if}
   </p>
-  {#if compact}
-    <p class="note">{t('gear.loadOnSheet')}</p>
-  {:else}
-    <h4>{t('gear.carried')}</h4>
-    {#if carried.length}<CarriedList things={carried} />{:else}<p class="muted">{t('gear.nothingCarried')}</p>{/if}
-    <p class="note">{t('gear.loadNote')}</p>
-  {/if}
+  <h4>{t('gear.carried')}</h4>
+  {#if carried.length}<CarriedList things={carried} />{:else}<p class="muted">{t('gear.nothingCarried')}</p>{/if}
+  <p class="note">{t('gear.loadNote')}</p>
 </section>
 
 <style>
