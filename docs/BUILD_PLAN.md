@@ -113,6 +113,8 @@
 | # | Step | You can check |
 |---|---|---|
 | 5.1 | Gear picker and inventory with use boxes; equipped weapons with tags on the Sheet; book/custom marks | Pick special possessions and outfit items; equip a weapon |
+
+> **5.1 status (2026-12-06):** partly built: the item editor for write-in gear lines (GEAR.md 3a), with a search over the books' gear and the first library entries; weapons, load, uses and Prosperity were already on the Sheet and Gear tabs.
 | 5.2 | Load level and load warning | Go over the chosen load: warning |
 | 5.3 | Arcana, including hidden parts | Give a character an arcanum with a hidden secret |
 | 5.4 | Your library: custom entries from templates, "Copy and change", export/import | Create your own arcanum and give it to another character by file |

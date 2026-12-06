@@ -6,6 +6,8 @@
   of its own; short options stand side by side, as in the book. A "pick 2–3" choice lets you tap the
   number you want, and the rest fold away after that many. A move can add picks (Magnificent
   Specimen: +2 companion traits each time it's taken).
+  A write-in gear line (GEAR.md 3a) has ✎ to open the item editor; the item's tags show under it, and
+  its uses or ammo to tick once the line is ticked.
 -->
 <script lang="ts">
   import { textIn, type ChoiceBlock } from '../../core/model'
@@ -17,6 +19,10 @@
   import BookText from './BookText.svelte'
   import { useSheet } from './sheetContext'
   import Tick from './Tick.svelte'
+  import ItemEditor from './ItemEditor.svelte'
+  import TrackView from './TrackView.svelte'
+  import { customItemOf, detailsOf, isGearLine, lineReference, usesTrackOf } from '../../core/customItems'
+  import { prosperityOf, withPiercing } from '../../core/load'
 
   let { block: given, entryId, prefix = '' }: { block: ChoiceBlock; entryId: string; prefix?: string } = $props()
   const sheet = useSheet()
@@ -28,6 +34,8 @@
   const count = $derived(pickCount(sheet.values[countReference], block))
   const full = $derived(!sheet.readonly && picked.length >= count)
   const short = $derived(hasShortOptions(block))
+  /** The gear line whose item editor is open. */
+  let editing: string | undefined = $state()
   const range = $derived(
     block.minimumPick !== undefined && block.minimumPick !== block.pick
       ? t('sheet.pickRange', { from: block.minimumPick, to: block.pick })
@@ -73,11 +81,22 @@
             {#if option.load}<span class="load" title={t('sheet.load')}>{'◇'.repeat(option.load)}</span>{/if}
             {#if option.blank && option.label.en.trim() === '___'}
               <BlankLine reference={blankTextReference(reference, option.id)} label={textIn(block.label, bookLanguage())} />
+              {#if isGearLine(block, option) && !sheet.readonly}
+                <button type="button" class="edit" title={t('itemEditor.edit')} aria-label={t('itemEditor.edit')} onclick={() => (editing = option.id)}>✎</button>
+              {/if}
             {:else}
               <span class="label"><BookText text={option.label} /></span>
               {#if option.blank}<BlankLine reference={blankTextReference(reference, option.id)} label={textIn(option.label, bookLanguage())} />{/if}
             {/if}
           </div>
+          {#if isGearLine(block, option)}
+            {@const custom = customItemOf(sheet.values, lineReference(reference, option.id))}
+            {@const details = custom && detailsOf(custom)}
+            {@const track = custom && usesTrackOf(custom, block.id, option.id)}
+            {#if details}<div class="item-tags"><BookText text={withPiercing(details, prosperityOf(sheet.values))} /></div>{/if}
+            {#if track && checked}<div class="item-tags"><TrackView block={track} {entryId} /></div>{/if}
+            {#if editing === option.id}<ItemEditor {block} {option} {reference} onclose={() => (editing = undefined)} />{/if}
+          {/if}
           {#if option.details?.length}
             <div class="details"><BlockList blocks={option.details} {entryId} {prefix} owner={option.label.en} /></div>
           {/if}
@@ -88,6 +107,22 @@
 </fieldset>
 
 <style>
+  .edit {
+    font: inherit;
+    flex: none;
+    min-width: 2rem;
+    min-height: 1.8rem;
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-small);
+    background: var(--color-card);
+    color: var(--color-accent);
+    cursor: pointer;
+  }
+  .item-tags {
+    margin-left: 1.8rem;
+    font-size: var(--font-size-small);
+    color: var(--color-muted);
+  }
   .choice {
     display: grid;
     grid-template-columns: 3.75rem 1fr;

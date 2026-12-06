@@ -5,6 +5,7 @@
 // item, and the Undefined ◇. An option under another counts when the player ticked it (see `walk`).
 import type { Block, BlockValue, ChoiceOption, Entry, LocalizedText, TrackBlock } from './model'
 import { blankTextReference, pickedOptions, timesTicked, trackValue, valueReference } from './sheet'
+import { customItemOf, detailsOf, isGearLine, isSmallLine, lineReference, usesTrackOf } from './customItems'
 
 export type Carried = {
   /** Unique within the list. */
@@ -77,7 +78,23 @@ function walk(entry: Entry, blocks: Block[], values: Record<string, BlockValue>,
           if (option.details) walk(entry, option.details, values, entryOf, out, false)
           continue
         }
-        if (option.load) {
+        // A gear line written on with the item editor counts like a book item (GEAR.md 3a): its tags make
+        // it a weapon, its ○ are ticked under it; a playbook's own possession takes the load given there.
+        const custom = isGearLine(block, option) ? customItemOf(values, lineReference(reference, option.id)) : undefined
+        if (custom) {
+          const details = detailsOf(custom)
+          const track = usesTrackOf(custom, block.id, option.id)
+          out.push({
+            key: `${reference}/${option.id}`,
+            name: option.label,
+            written: custom.name,
+            load: isSmallLine(block) ? 0 : (option.load ?? custom.load ?? 0),
+            details,
+            weapon: isWeapon(details?.en),
+            ...(isSmallLine(block) ? { small: true } : {}),
+            ...(track ? { tracks: [{ entryId: entry.id, block: track }] } : {}),
+          })
+        } else if (option.load) {
           const writeIn = option.blank && option.label.en.trim() === '___'
           const written = option.blank ? values[blankTextReference(reference, option.id)] : undefined
           const details = optionDetails(option)
@@ -179,7 +196,8 @@ export const undefinedReference = { load: 'insert/inventory#undefined', small: '
  * When you Outfit you mark 4+Prosperity of them (decided 2026-12-06: shown as "3 of 5 marked").
  */
 export function smallItemsMarked(inventory: Entry, values: Record<string, BlockValue>, entryOf: (id: string) => Entry | undefined): number {
-  const items = carriedThings([inventory], values, entryOf).filter((c) => c.small).length
+  // Written small lines are carried too; they're counted below with the lines picked.
+  const items = carriedThings([inventory], values, entryOf).filter((c) => c.small && !c.key.includes('#other-small-items/')).length
   const other = inventory.blocks.find((b) => b.id === 'other-small-items')
   const lines = other?.type === 'choice' ? pickedOptions(values[valueReference(inventory.id, other.id)], other).length : 0
   const undefinedRow = inventory.blocks.find((b) => b.id === 'undefined-small')

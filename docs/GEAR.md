@@ -33,7 +33,8 @@
 - Quick start: **"Copy and change"** on any book entry creates a custom entry from it.
 - Custom entries live in your own **library** next to the book content, marked as custom, and can be exported/imported (e.g. the GM creates an arcanum and gives it to a player).
 
-### 3a. Item editor for write-in lines *(proposal, 2026-12-06, sketched for the user; not built yet)*
+### 3a. Item editor for write-in lines (built 2026-12-06, from the proposal the user agreed to)
+- **As built:** ✎ next to every gear write-in line (8 on the Inventory, 8 small ones, each playbook's own special possession, the Crew's 6) opens the editor; other write-in lines (instinct, appearance) have none. The line's printed load stays (a ◇◇ line holds a ◇◇ item; a small line a small item); only a playbook's own possession, which prints none, asks for the load. Extra damage and piercing are one each. Saving does not tick the line: the editor says "Tick the line to carry it". The item's tags show under the line; its uses or ammo to tick once ticked. Stored with the character (core/customItems.ts says where); "Keep in my library" saves a custom item entry, which the editor's search offers again ("your library"). Clear this line removes the item.
 - **Why:** a write-in line is only text today. It adds its load, but the app can't read tags from it, so a hand-written spear is no weapon: no +damage or piercing on the damage card, no ⚔ on the range guide, no use boxes.
 - **Where it opens:** tapping any write-in line (the Inventory's ◇, ◇◇ and small lines, the "___" lines among a playbook's special possessions, the Crew's lines); ✎ on a filled line opens it again.
 - **Start from the books:** a search over the books' gear (the Inventory's items, every playbook's special possessions, the Crew's gear) fills every field; then anything can be changed ("Copy and change", section 3).
