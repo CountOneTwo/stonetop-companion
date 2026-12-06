@@ -284,7 +284,7 @@
       },
       "name": {
         "en": "Defend",
-        "de": "Verteidigst"
+        "de": "Verteidigen"
       },
       "tags": [
         "basic-move"
@@ -741,7 +741,7 @@
       },
       "name": {
         "en": "Persuade (vs. NPCs)",
-        "de": "ÜBERZEUGEN (gegenüber NSC)"
+        "de": "Überzeugen (gegenüber NSC)"
       },
       "tags": [
         "basic-move"
@@ -796,7 +796,7 @@
       },
       "name": {
         "en": "Persuade (vs. PCs)",
-        "de": "ÜBERZEUGEN (gegenüber SC)"
+        "de": "Überzeugen (gegenüber SC)"
       },
       "tags": [
         "basic-move"

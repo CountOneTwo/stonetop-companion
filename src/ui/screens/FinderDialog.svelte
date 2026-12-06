@@ -1,0 +1,242 @@
+<!--
+  The finder (SEARCH.md, step 3.2b): 🔍 in the top bar, or Ctrl+K on a PC. One search over every book
+  entry: results as you type (names count most, small typos forgiven, names in both languages), filter
+  chips to narrow by kind (none ticked: everything), each result with its kind, book page and a snippet
+  of the text that matched. A tap opens the entry in full, read only; "‹ Results" goes back. Before
+  anything is typed: the entries opened recently (on this device).
+-->
+<script lang="ts">
+  import type { Entry } from '../../core/model'
+  import { addRecent, FinderIndex, finderKindOf, finderKinds, type FinderKind } from '../../core/finder'
+  import { bookEntries, getEntry } from '../../content/library'
+  import { bookLanguage } from '../../texts/language.svelte'
+  import { t } from '../../texts/texts'
+  import BookText from '../blocks/BookText.svelte'
+  import EntryCard from '../blocks/EntryCard.svelte'
+  import { provideSheet } from '../blocks/sheetContext'
+  import { loadPref, savePref } from '../devicePrefs'
+
+  let { open = $bindable(false) }: { open?: boolean } = $props()
+  // The entries are shown read only here: the finder is for looking things up, not for the sheet.
+  provideSheet({ values: {}, readonly: true, set: () => {}, entry: getEntry })
+
+  let dialog: HTMLDialogElement | undefined = $state()
+  let input: HTMLInputElement | undefined = $state()
+  let query = $state('')
+  let kinds: FinderKind[] = $state([])
+  let shown: Entry | undefined = $state()
+  let recent: string[] = $state(loadPref<string[]>('finder-recent', []))
+
+  const indexes = new Map<string, FinderIndex>()
+  function indexFor(language: ReturnType<typeof bookLanguage>) {
+    let index = indexes.get(language)
+    if (!index) indexes.set(language, (index = new FinderIndex([...bookEntries.values()], language)))
+    return index
+  }
+  const results = $derived(open && query.trim() ? indexFor(bookLanguage()).search(query, kinds.length ? kinds : undefined) : [])
+  const recentEntries = $derived(recent.map(getEntry).filter((e): e is Entry => !!e && (!kinds.length || kinds.includes(finderKindOf(e)))))
+
+  $effect(() => {
+    if (!dialog) return
+    if (open && !dialog.open) {
+      dialog.showModal()
+      shown = undefined
+      queueMicrotask(() => input?.select())
+    }
+    if (!open && dialog.open) dialog.close()
+  })
+
+  function toggleKind(kind: FinderKind) {
+    kinds = kinds.includes(kind) ? kinds.filter((k) => k !== kind) : [...kinds, kind]
+  }
+  function show(entry: Entry) {
+    shown = entry
+    recent = addRecent(recent, entry.id)
+    savePref('finder-recent', recent)
+  }
+  const pageOf = (entry: Entry) =>
+    entry.source.type === 'book' ? (entry.source.page ? t('finder.bookPage', { book: entry.source.book, page: entry.source.page }) : t('finder.book', { book: entry.source.book })) : ''
+</script>
+
+<dialog bind:this={dialog} class="finder" aria-label={t('finder.title')} onclose={() => (open = false)} onclick={(event) => event.target === dialog && (open = false)}>
+  <div class="head">
+    <input
+      bind:this={input}
+      type="search"
+      bind:value={query}
+      placeholder={t('finder.placeholder')}
+      aria-label={t('finder.placeholder')}
+      oninput={() => (shown = undefined)}
+    />
+    <button type="button" class="close" aria-label={t('dice.close')} title={t('dice.close')} onclick={() => (open = false)}>×</button>
+  </div>
+  <div class="chips" role="group" aria-label={t('finder.kinds')}>
+    {#each finderKinds as kind (kind)}
+      <button type="button" class="chip" class:on={kinds.includes(kind)} aria-pressed={kinds.includes(kind)} onclick={() => toggleKind(kind)}>{t(`finder.kind.${kind}`)}</button>
+    {/each}
+  </div>
+
+  <div class="body">
+    {#if shown}
+      <button type="button" class="back" onclick={() => (shown = undefined)}>‹ {query.trim() ? t('finder.backToResults') : t('finder.backToRecent')}</button>
+      <p class="meta">{t(`finder.entry.${shown.kind}`)}{pageOf(shown) ? ` · ${pageOf(shown)}` : ''}</p>
+      {#key shown.id}<EntryCard entry={shown} />{/key}
+    {:else if query.trim()}
+      {#if results.length}
+        <ul class="results">
+          {#each results as result (result.entry.id)}
+            <li>
+              <button type="button" onclick={() => show(result.entry)}>
+                <span class="name"><BookText text={result.entry.name} /></span>
+                <span class="meta">{t(`finder.entry.${result.entry.kind}`)}{pageOf(result.entry) ? ` · ${pageOf(result.entry)}` : ''}</span>
+                {#if result.snippet}<span class="snippet">{result.snippet}</span>{/if}
+              </button>
+            </li>
+          {/each}
+        </ul>
+      {:else}
+        <p class="muted">{t('finder.none')}</p>
+      {/if}
+    {:else if recentEntries.length}
+      <p class="label">{t('finder.recent')}</p>
+      <ul class="results">
+        {#each recentEntries as entry (entry.id)}
+          <li>
+            <button type="button" onclick={() => show(entry)}>
+              <span class="name"><BookText text={entry.name} /></span>
+              <span class="meta">{t(`finder.entry.${entry.kind}`)}{pageOf(entry) ? ` · ${pageOf(entry)}` : ''}</span>
+            </button>
+          </li>
+        {/each}
+      </ul>
+    {:else}
+      <p class="muted">{t('finder.hint')}</p>
+    {/if}
+  </div>
+</dialog>
+
+<style>
+  .finder {
+    border: none;
+    border-radius: var(--radius);
+    padding: 0;
+    width: min(40rem, calc(100vw - 1rem));
+    max-height: calc(100vh - 2rem);
+    margin-top: var(--space-4);
+    background: var(--color-paper);
+    color: var(--color-ink);
+    display: none;
+    flex-direction: column;
+  }
+  .finder[open] {
+    display: flex;
+  }
+  .finder::backdrop {
+    background: rgb(0 0 0 / 0.35);
+  }
+  .head {
+    display: flex;
+    gap: var(--space-2);
+    padding: var(--space-3) var(--space-3) var(--space-2);
+    background: var(--color-card);
+  }
+  .head input {
+    flex: 1;
+    font: inherit;
+    font-size: 1.1rem;
+    padding: var(--space-2);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-small);
+    background: var(--color-paper);
+  }
+  .close {
+    border: none;
+    background: none;
+    font-size: 1.6rem;
+    color: var(--color-muted);
+    cursor: pointer;
+  }
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1);
+    padding: 0 var(--space-3) var(--space-2);
+    background: var(--color-card);
+    border-bottom: 1px solid var(--color-line);
+  }
+  .chip {
+    font: inherit;
+    font-size: var(--font-size-small);
+    padding: 2px var(--space-2);
+    border: 1px solid var(--color-line);
+    border-radius: 999px;
+    background: var(--color-paper);
+    color: var(--color-muted);
+    cursor: pointer;
+  }
+  .chip.on {
+    background: var(--color-accent);
+    border-color: var(--color-accent);
+    color: var(--color-card);
+  }
+  .body {
+    overflow-y: auto;
+    padding: var(--space-2) var(--space-3) var(--space-3);
+  }
+  .results {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+  }
+  .results button {
+    width: 100%;
+    text-align: left;
+    font: inherit;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0 var(--space-2);
+    padding: var(--space-2);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-small);
+    background: var(--color-card);
+    color: inherit;
+    cursor: pointer;
+  }
+  .results button:hover,
+  .results button:focus-visible {
+    border-color: var(--color-accent);
+  }
+  .name {
+    font-weight: 700;
+  }
+  .meta {
+    color: var(--color-muted);
+    font-size: var(--font-size-small);
+    margin: 0;
+  }
+  .snippet {
+    flex-basis: 100%;
+    color: var(--color-muted);
+    font-size: var(--font-size-small);
+  }
+  .label {
+    font-weight: 600;
+    margin: var(--space-1) 0;
+  }
+  .muted {
+    color: var(--color-muted);
+  }
+  .back {
+    border: none;
+    background: none;
+    color: var(--color-accent);
+    font: inherit;
+    padding: 0;
+    margin-bottom: var(--space-1);
+    cursor: pointer;
+  }
+</style>

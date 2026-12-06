@@ -49,6 +49,12 @@ const corrected: Record<string, string> = {
   weakened: 'geschwächt',
   dazed: 'benommen',
   miserable: 'elend',
+  // Names that read wrong in the finder (2026-12-06): a shifted line, all capitals, a case ending.
+  Defend: 'Verteidigen',
+  'Advantage/disadvantage': 'Vorteil/Nachteil',
+  'Persuade (vs. NPCs)': 'Überzeugen (gegenüber NSC)',
+  'Persuade (vs. PCs)': 'Überzeugen (gegenüber SC)',
+  Supplies: 'Vorräte',
 }
 
 const byHand: Record<string, string> = germanByHand

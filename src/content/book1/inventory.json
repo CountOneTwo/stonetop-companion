@@ -607,7 +607,7 @@
       },
       "name": {
         "en": "Supplies",
-        "de": "Vorräten"
+        "de": "Vorräte"
       },
       "tags": [
         "inventory-item"

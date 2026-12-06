@@ -1,6 +1,6 @@
 <!--
   The bar at the top of every screen: back button, title, room for the screen's own buttons, and on
-  the right: the language button (always there: EN · DE, the current one bold; a tap switches the
+  the right: 🔍 the finder (also Ctrl+K, step 3.2b), the language button (always there: EN · DE, the current one bold; a tap switches the
   whole app, interface and game text) and ⚙ settings.
 -->
 <script lang="ts">
@@ -9,11 +9,20 @@
   import { t } from '../../texts/texts'
   import { go } from '../router.svelte'
   import SettingsDialog from './SettingsDialog.svelte'
+  import FinderDialog from './FinderDialog.svelte'
 
   let { title, back = false, children }: { title: string; back?: boolean; children?: Snippet } = $props()
   let settingsOpen = $state(false)
+  let finderOpen = $state(false)
+  function onkeydown(event: KeyboardEvent) {
+    if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
+      event.preventDefault()
+      finderOpen = true
+    }
+  }
 </script>
 
+<svelte:window {onkeydown} />
 <header class="topbar">
   {#if back}
     <button type="button" class="back" aria-label={t('common.back')} onclick={() => (history.length > 1 ? history.back() : go({ screen: 'start' }))}>‹</button>
@@ -21,6 +30,7 @@
   <h1>{title}</h1>
   <div class="right">
     {@render children?.()}
+    <button type="button" class="settings" title={t('finder.button')} aria-label={t('finder.button')} onclick={() => (finderOpen = true)}>🔍</button>
     <button
       type="button"
       class="language"
@@ -36,6 +46,7 @@
   </div>
 </header>
 <SettingsDialog bind:open={settingsOpen} />
+<FinderDialog bind:open={finderOpen} />
 
 <style>
   .topbar {

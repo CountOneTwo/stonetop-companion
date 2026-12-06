@@ -1,6 +1,6 @@
 # Search
 
-> **Status:** Proposal 2026-12-05. Until now, search was only mentioned in single places (move reference, linking notes); this makes it one feature used everywhere.
+> **Status:** Proposal 2026-12-05; **the 🔍 finder is built (step 3.2b, 2026-12-06)**: everything in section 2 except notes, custom entries and the ⓘ (a tap opens the entry; picking from the finder comes with the places in section 1). Until now, search was only mentioned in single places (move reference, linking notes); this makes it one feature used everywhere.
 
 ## 1. One finder for everything
 Because everything is an entry (`DATA_MODEL.md`), there is **one search, the "finder"**, reused wherever you add, pick, pin or link something:
