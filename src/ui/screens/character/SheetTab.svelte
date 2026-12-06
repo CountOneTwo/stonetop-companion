@@ -9,7 +9,7 @@
   hold (3.3) come later.
 -->
 <script lang="ts">
-  import { textIn, type Character, type TrackBlock } from '../../../core/model'
+  import { textIn, type Block, type Character, type TrackBlock } from '../../../core/model'
   import { followerCards, isFollowerSheet } from '../../../core/followers'
   import { blocksFor, sheetParts } from '../../../core/sheet'
   import { getEntry } from '../../../content/library'
@@ -23,12 +23,17 @@
   import LoadCard from './LoadCard.svelte'
   import RangeGuide from './RangeGuide.svelte'
   import XpTrack from '../../blocks/XpTrack.svelte'
+  import TrackView from '../../blocks/TrackView.svelte'
 
   let { character }: { character: Character } = $props()
   const sheet = useSheet()
   const playbook = $derived(getEntry(character.playbookId))
   // XP has its own row of boxes; the other tracks and the stats are drawn as they are.
   const blocks = $derived(playbook ? blocksFor(playbook, 'sheet').filter((b) => !(b.type === 'track' && b.id === 'xp')) : [])
+  // HP, Armor and Level as three tiles in a row, XP below them (decided 2026-12-06).
+  const tileIds = ['hp', 'armor', 'level']
+  const isTile = (b: Block) => b.type === 'track' && tileIds.includes(b.id) && b.style === 'number'
+  const tiles = $derived(blocks.filter(isTile) as TrackBlock[])
   const inserts = $derived(character.insertIds.map(getEntry).filter((e) => e !== undefined))
 </script>
 
@@ -38,10 +43,16 @@
     <span class="playbook">{textIn(playbook.name, bookLanguage())}</span>
   </header>
   {#each blocks as block (block.id)}
-    <BlockView {block} entryId={playbook.id} />
-    {#if block.type === 'track' && (block as TrackBlock).id === 'level'}<XpTrack {playbook} />{/if}
+    {#if block === tiles[0]}
+      <div class="tiles">
+        {#each tiles as tile (tile.id)}<TrackView block={tile} entryId={playbook.id} tile />{/each}
+      </div>
+      <XpTrack {playbook} />
+    {:else if !isTile(block)}
+      <BlockView {block} entryId={playbook.id} />
+    {/if}
   {/each}
-  {#if !blocks.some((b) => b.id === 'level')}<XpTrack {playbook} />{/if}
+  {#if !tiles.length}<XpTrack {playbook} />{/if}
 
   <RangeGuide {character} />
   <LoadCard {character} />
@@ -86,6 +97,12 @@
   }
   .playbook {
     color: var(--color-accent);
+  }
+  .tiles {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-2);
+    margin: var(--space-3) 0 var(--space-1);
   }
   .muted {
     color: var(--color-muted);
