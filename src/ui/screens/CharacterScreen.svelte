@@ -1,7 +1,8 @@
 <!--
   A character (INTERFACE.md A2): six parts. On a phone, one at a time with tabs along the bottom;
   the tab open last time opens again. On a PC or tablet, toggle buttons in the top bar pick which
-  parts sit side by side as columns, each scrolling on its own (remembered on this device).
+  parts sit side by side as columns (remembered on this device). The columns scroll together as one
+  page, with the top bar staying in place (decided 2026-12-06: no column scrolls on its own).
 -->
 <script lang="ts">
   import { onMount } from 'svelte'
@@ -132,11 +133,6 @@
   .screen {
     min-height: 100dvh;
   }
-  .wide {
-    height: 100dvh;
-    display: flex;
-    flex-direction: column;
-  }
   .message {
     padding: var(--space-4);
   }
@@ -147,12 +143,10 @@
     padding: var(--space-3) var(--space-4) calc(4.5rem + env(safe-area-inset-bottom));
   }
   .wide .columns {
-    flex: 1;
-    min-height: 0;
     display: grid;
   }
   .wide .column {
-    overflow-y: auto;
+    min-width: 0;
     padding-bottom: var(--space-6);
     border-right: 1px solid var(--color-line);
   }

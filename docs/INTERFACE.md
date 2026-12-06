@@ -26,7 +26,7 @@ What you see when you open the app:
 - A gentle **backup reminder** if nothing was exported for a while (`TECHNICAL.md` 5).
 
 ### A2. The character: playbook view plus tabs
-On a phone, a character is split into **six tabs** along the bottom of the screen (like many phone apps). On a PC or tablet (decided 2026-12-05), the six parts are **toggle buttons** in the top bar: you switch on the ones you want, and they sit **side by side as columns**, sharing the width; each column scrolls on its own. The choice is **remembered on that device** (proposed default: Sheet + Moves + Gear). The **Playbook** is one of the toggles; it's laid out like the paper sheet as a two-page spread, so it takes more room (e.g. Playbook alone, or Playbook + Moves).
+On a phone, a character is split into **six tabs** along the bottom of the screen (like many phone apps). On a PC or tablet (decided 2026-12-05), the six parts are **toggle buttons** in the top bar: you switch on the ones you want, and they sit **side by side as columns**, sharing the width; ~~each column scrolls on its own~~ **changed 2026-12-06 (the user): the columns scroll together as one page** (the top bar stays in place), so no column has its own cut-off and there is no blank space to scroll into; a shorter column simply ends earlier. The choice is **remembered on that device** (proposed default: Sheet + Moves + Gear). The **Playbook** is one of the toggles; it's laid out like the paper sheet as a two-page spread, so it takes more room (e.g. Playbook alone, or Playbook + Moves).
 
 | Tab | What's on it |
 |---|---|
