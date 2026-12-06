@@ -142,6 +142,31 @@
 | 6.7 | Session notes for players (Story tab) and GM (campaign); dated entries | Write a note per session |
 | 6.8 | Linking notes to entries; note icons on entries with hover/tap popup; privacy (GM notes never exported to players) | Link a note to a monster and see its icon on the board card |
 
+## Decided for 6.5–6.8 (2026-12-06, the user; built by the scheduled night run)
+All questions for these steps were answered on 2026-12-06 so they can be built without asking. Order: 6.5, 6.6, 6.7, 6.8; each its own commit, pushed to main (live), deploy watched.
+
+**6.5 Monster creation**
+- **Where:** "+ New monster" in your library, and **Make a monster** next to "+ Monster" on the GM screen's Overview. The result is a **library monster** (kind `monster`, `source: custom`): found by the finder, added to fights (+ Monster lists it too), pinned to boards, exported like other library entries. Making one from the GM screen also offers to add it to the fight right away.
+- **Flow:** the book's procedure (Book I p. 392–399), guided like character creation, one step per screen with Back / Next and numbered step buttons: 1 Concept, 2 Name, 3 Tags (the book's questions: how it fights → horde / group / solitary; size → tiny / small / – / large / huge; nature → spirit, Fae, construct, corrupted, primordial, undead; notable for → hoarder, cautious, cunning/devious, terrifying, stealthy, magical, organized; plus own tags), 4 Hit points, 5 Armor, 6 Damage (each worked out from the book's tables and the answers, with the reasoning shown and the number editable), 7 Special qualities, 8 Instinct, 9 Moves, 10 Description, 11 Optional elements (something interesting, something useful, lore). Check the book's p. 398–399 for the damage table before building. The result is written in the book's monster format (tags line, HP/Armor line with sources, Damage line, special qualities, instinct, moves as bullets, description), with a `stats` block (baseHp, armor, damage[]) so the GM screen can use it.
+- **Quick mode:** a switch at the start does only Concept + HP / armor / damage (the book: "if you're improvising a monster during play"); the rest can be filled in later by editing.
+- **Book II's per-type creation tables are included** (the user, 2026-12-06): e.g. Creating Fae (Book II p. 100: size, aspects, preoccupation, how person-like) and the other types' tables. Find them all in Book II (`pagetext.mjs find`), turn them into data the same way as `core/monsterOptions.ts` (point at the book's lines where the content has them; if a table is not in `src/content`, add it via the converter or a small data file, checked against the PDF), and offer them in the Concept step: pick a type, then pick or 🎲 roll its tables; picks fill in tags, numbers and moves where the table says so.
+
+**6.6 Exports**
+- **⇩ Give to player:** a button on library entries, on entries opened in the finder (GM mode) and on board cards. It makes a small file (the library file format, one entry). **Hidden parts stay hidden** unless "Reveal before giving" is ticked. The player imports it from the start screen into their library, or straight onto one of their characters (an arcanum to their Gear, asking which character).
+- **Campaign export:** "⇩ Export campaign" on the campaign screen: one file with everything (the campaign with its boards and opponents, its characters, the GM notes, the custom entries used). "Import campaign" on the start screen adds it as a campaign; with the same id already there, it asks before replacing. Format `{ format: 'stonetop-companion/campaign', version: 1, exportedAt, campaign, characters, notes, library }`.
+- **No player version of the campaign file yet** (later, with sync, `SYNC.md` 2a).
+
+**6.7 Session notes**
+- **Plain text:** a title (default: the date) and plain text with line breaks.
+- **Players:** on the Story tab, a list of dated notes, newest first; "+ New session note" starts today's. Private to the player: **not** in the character file (`INTERFACE.md` C1).
+- **GM:** a **Notes** tab on the campaign screen: Overview | Boards | Notes | Reference; dated notes, newest first. A GM note can be pinned to a board as a card (a new card kind `note`). In the campaign export, never in anything given to players.
+- Notes are entries (kind `note`, `DATA_MODEL.md`), stored on this device (a new Dexie store or table; bump the database version with a migration).
+
+**6.8 Linking notes to entries** (as decided 2026-12-05, `INTERFACE.md` C1)
+- From a note: "+ Link entry" (the finder picks one); from an entry (on a character, in the finder, on a board card): "+ Note" (new or existing note).
+- A linked entry shows a small note icon with the note's title wherever it appears; hover (PC) or tap (phone) shows the note's text in a small popup, with "Open note".
+- Privacy: a player's notes and links stay with the player; GM notes never go into a file given to players.
+
 ## Phase 7: Finish v1
 | # | Step | You can check |
 |---|---|---|
