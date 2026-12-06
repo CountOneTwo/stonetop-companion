@@ -384,5 +384,6 @@
   "arcana.hideAgain": "Hide the hidden side again",
   "arcana.remove": "Remove",
   "arcana.removeConfirm": "Remove “{name}” from this character? Its ticked boxes stay stored.",
-  "arcana.spoiler": "Hidden side (spoiler, for the GM)"
+  "arcana.spoiler": "Hidden side (spoiler, for the GM)",
+  "arcana.moreMoves": "More moves on its hidden side, once the GM reveals it."
 }

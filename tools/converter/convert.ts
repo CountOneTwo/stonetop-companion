@@ -5,6 +5,7 @@ import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import type { Block, CheckboxBlock, Entry, TextBlock } from '../../src/core/model'
 import { convertArcanum } from './arcana'
+import { arcanumBoxes } from './arcanumBoxes'
 import { convertBasicMoves } from './basicMoves'
 import { markBlanks } from './blanks'
 import { basicMoveBoundaries, chapterMoves, monsterCorrections, playbookCorrections } from './corrections'
@@ -133,6 +134,7 @@ export function convertAll(readSource: (path: string) => string): { outputs: Map
   // After the German, as it joins texts (both languages).
   for (const p of playbooks) for (const entry of p.entries) markBorrowing(entry, appFlags)
   for (const p of playbooks) for (const entry of p.entries) stockTracks(entry.blocks)
+  for (const missing of arcanumBoxes(arcana.flatMap((a) => a.entries))) appFlags.push({ file: 'tools/converter/arcanumBoxes.ts', message: `box fix finds no block ${missing}` })
   translationCoverage = { total: translator.total, translated: translator.translated, missed: translator.missed }
   const rollsAsText = new Set(chapterMoves.flatMap((c) => c.moves.filter((m) => m.rollsAsText).map((m) => `move/${slug(m.name)}`)))
   const flags: Flag[] = [...basic.flags, ...[...chapters.values()].flatMap((g) => g.flags), ...playbooks.flatMap((p) => p.flags), ...inserts.flatMap((i) => i.flags), ...followerSheets.flatMap((i) => i.flags), ...inventory.flags, ...arcana.flatMap((a) => a.flags), ...gm.flags, ...monsters.flatMap((r) => r.flags), ...appFlags, ...translationFlags, ...selfCheck(allEntries, rollsAsText)]

@@ -9,6 +9,8 @@
   indented; a move taken from another playbook under the move it was taken with). Rolling from a move
   comes in step 3.3. First of all, "From background": the background picked, with what it gives (some
   backgrounds are a move of their own, like the Heavy's Sheriff; rollable like a move; decided 2026-12-06).
+  Each arcanum the character holds has a category after the inserts: its rolling rules and named moves,
+  the hidden side's only once revealed (ArcanumMoves, decided 2026-12-06).
 -->
 <script lang="ts">
   import type { Character, CheckboxBlock, ChoiceBlock, Entry } from '../../../core/model'
@@ -29,6 +31,8 @@
   import { backgroundOf } from '../../../core/creation'
   import { normalize, textsOf } from '../../../core/finder'
   import BlockList from '../../blocks/BlockList.svelte'
+  import ArcanumMoves from './ArcanumMoves.svelte'
+  import { arcanumMoves } from '../../../core/arcana'
 
   let { character }: { character: Character } = $props()
   const sheet = useSheet()
@@ -81,10 +85,16 @@
   /** The categories listed: the ones shown, and while searching every one (hidden ones marked). */
   const listed = $derived(categories.filter((c) => !hidden.includes(c.id) || search.trim() !== ''))
   /** A category's moves that match the search; the character's own: taken, then (unless taken only) untaken. */
-  function split(category: MoveCategory): { taken: Entry[]; rest: Entry[] } {
+  function split(category: MoveCategory): { taken: Entry[]; rest: Entry[]; rules?: Entry } {
     const entries = category.entryIds.map(getEntry).filter((e) => e !== undefined).filter((e) => matchesSearch(e, search, bookLanguage()))
     if (!category.own) return { taken: [], rest: entries }
-    return { taken: entries.filter(isTaken), rest: takenOnly ? [] : entries.filter((e) => !isTaken(e)) }
+    const held = category.arcanum
+    const rules = held ? arcanumMoves(held.entry, !!held.item.revealed, getEntry).rules : undefined
+    return {
+      taken: entries.filter(isTaken),
+      rest: takenOnly ? [] : entries.filter((e) => !isTaken(e)),
+      ...(rules && matchesSearch(rules, search, bookLanguage()) ? { rules } : {}),
+    }
   }
 </script>
 
@@ -124,8 +134,8 @@
 {/if}
 
 {#each listed as category (category.id)}
-  {@const { taken, rest } = split(category)}
-  {#if taken.length || rest.length}
+  {@const { taken, rest, rules } = split(category)}
+  {#if taken.length || rest.length || rules || (category.arcanum && !search.trim())}
   <section>
     <h3>
       {titleOf(category)}
@@ -134,7 +144,9 @@
         <button type="button" class="show" onclick={() => toggle(category.id)}>{t('moves.showCategory')}</button>
       {/if}
     </h3>
-    {#if category.own}
+    {#if category.arcanum}
+      <ArcanumMoves item={category.arcanum.item} {rules} {taken} {rest} searching={search.trim() !== ''} />
+    {:else if category.own}
       {#if taken.length}<MoveList entries={taken} headings={false} />{/if}
       {#if rest.length}<div class="rest"><MoveList entries={rest} dimUntaken /></div>{/if}
     {:else}
@@ -148,7 +160,7 @@
   {/if}
 {/each}
 
-{#if search.trim() && !backgroundShown && listed.every((c) => { const { taken, rest } = split(c); return !taken.length && !rest.length })}
+{#if search.trim() && !backgroundShown && listed.every((c) => { const { taken, rest, rules } = split(c); return !taken.length && !rest.length && !rules })}
   <p class="none">{t('moves.noMatch')}</p>
 {/if}
 

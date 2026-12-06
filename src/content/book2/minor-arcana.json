@@ -577,13 +577,14 @@
           "hidden": true
         },
         {
-          "id": "item-2",
-          "type": "item",
-          "load": 1,
-          "details": {
-            "en": "youthful, ◇ mature, ◇ elderly",
-            "de": "jugendlich, ◇ reif, ◇ betagt"
+          "id": "state-2",
+          "type": "track",
+          "label": {
+            "en": "youthful, mature, elderly",
+            "de": "jugendlich, reif, betagt"
           },
+          "style": "boxes",
+          "maximum": 3,
           "hidden": true
         },
         {
@@ -894,9 +895,20 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "<b>Cost</b> profuse gratitude (Loyalty: ◇◇◇ )",
-            "de": "<b>Preis</b> überschwängliche Dankbarkeit (Loyalität: ◇◇◇ )"
+            "en": "<b>Cost</b> profuse gratitude",
+            "de": "<b>Preis</b> überschwängliche Dankbarkeit"
           },
+          "hidden": true
+        },
+        {
+          "id": "text-12/loyalty",
+          "type": "track",
+          "label": {
+            "en": "Loyalty",
+            "de": "Loyalität"
+          },
+          "style": "boxes",
+          "maximum": 3,
           "hidden": true
         }
       ],
@@ -1801,9 +1813,20 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "<b>Cost</b> entertainment (Loyalty ◇◇◇ )",
-            "de": "<b>Preis</b> Unterhaltung (Loyalität ◇◇◇ )"
+            "en": "<b>Cost</b> entertainment",
+            "de": "<b>Preis</b> Unterhaltung"
           },
+          "hidden": true
+        },
+        {
+          "id": "text-16/loyalty",
+          "type": "track",
+          "label": {
+            "en": "Loyalty",
+            "de": "Loyalität"
+          },
+          "style": "boxes",
+          "maximum": 3,
           "hidden": true
         }
       ],
@@ -2056,12 +2079,23 @@
           "hidden": true
         },
         {
+          "id": "terror",
+          "type": "track",
+          "label": {
+            "en": "Terror",
+            "de": "Schrecken"
+          },
+          "style": "boxes",
+          "maximum": 1,
+          "hidden": true
+        },
+        {
           "id": "text-4",
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "◇ <b>Terror</b>: When you <b><i>unleash the Terror you hold</i></b>, all who see you fear you as they would fear the flame primeval, until you dismiss the effect.",
-            "de": "◇ <b>Schrecken</b>: Wenn du <b><i>den Schrecken entfesselst, den du hältst</i></b>, fürchten dich alle, die dich sehen, wie sie die Urflamme fürchten würden, bis du die Wirkung beendest."
+            "en": "<b>Terror</b>: When you <b><i>unleash the Terror you hold</i></b>, all who see you fear you as they would fear the flame primeval, until you dismiss the effect.",
+            "de": "<b>Schrecken</b>: Wenn du <b><i>den Schrecken entfesselst, den du hältst</i></b>, fürchten dich alle, die dich sehen, wie sie die Urflamme fürchten würden, bis du die Wirkung beendest."
           },
           "hidden": true
         },
@@ -2633,8 +2667,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "Blaze: ◇ nil, ◇ 1d4, ◇ 1d6, ◇ 1d8, ◇ 1d10",
-            "de": "Glut: ◇ null, ◇ 1d4, ◇ 1d6, ◇ 1d8, ◇ 1d10"
+            "en": "Blaze: nil, 1d4, 1d6, 1d8, 1d10",
+            "de": "Glut: null, 1d4, 1d6, 1d8, 1d10"
           },
           "hidden": true
         },
@@ -2911,9 +2945,20 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "<b>Cost</b> flying about for hours (Loyalty ◇◇◇ )",
-            "de": "<b>Preis</b> stundenlanges Umherfliegen (Loyalität ◇◇◇ )"
+            "en": "<b>Cost</b> flying about for hours",
+            "de": "<b>Preis</b> stundenlanges Umherfliegen"
           },
+          "hidden": true
+        },
+        {
+          "id": "text-13/loyalty",
+          "type": "track",
+          "label": {
+            "en": "Loyalty",
+            "de": "Loyalität"
+          },
+          "style": "boxes",
+          "maximum": 3,
           "hidden": true
         }
       ],
@@ -3311,32 +3356,29 @@
           "hidden": true
         },
         {
-          "id": "text-5",
-          "type": "text",
-          "style": "paragraph",
-          "text": {
-            "en": "◇ Part of your look changes, to be more like Aals Sannan.",
-            "de": "◇ Ein Teil deines Aussehens verändert sich und wird Aals Sannan ähnlicher."
+          "id": "box-5",
+          "type": "checkbox",
+          "label": {
+            "en": "Part of your look changes, to be more like Aals Sannan.",
+            "de": "Ein Teil deines Aussehens verändert sich und wird Aals Sannan ähnlicher."
           },
           "hidden": true
         },
         {
-          "id": "text-6",
-          "type": "text",
-          "style": "paragraph",
-          "text": {
-            "en": "◇ Your instinct changes, to something more cynical/manipulative/ambitious.",
-            "de": "◇ Dein Instinkt ändert sich zu etwas Zynischerem/Manipulativerem/Ehrgeizigerem."
+          "id": "box-6",
+          "type": "checkbox",
+          "label": {
+            "en": "Your instinct changes, to something more cynical/manipulative/ambitious.",
+            "de": "Dein Instinkt ändert sich zu etwas Zynischerem/Manipulativerem/Ehrgeizigerem."
           },
           "hidden": true
         },
         {
-          "id": "text-7",
-          "type": "text",
-          "style": "paragraph",
-          "text": {
-            "en": "◇ Your heart hardens towards someone you care about, so that you see them now as only a tool or a threat.",
-            "de": "◇ Dein Herz verhärtet sich gegenüber jemandem, der dir am Herzen liegt, sodass du ihn nur noch als Werkzeug oder Bedrohung siehst."
+          "id": "box-7",
+          "type": "checkbox",
+          "label": {
+            "en": "Your heart hardens towards someone you care about, so that you see them now as only a tool or a threat.",
+            "de": "Dein Herz verhärtet sich gegenüber jemandem, der dir am Herzen liegt, sodass du ihn nur noch als Werkzeug oder Bedrohung siehst."
           },
           "hidden": true
         },
@@ -4514,9 +4556,20 @@
           "id": "box-comfort-compassion-loyalty",
           "type": "checkbox",
           "label": {
-            "en": "comfort/compassion (Loyalty: ◇◇◇ )",
-            "de": "Trost/Mitgefühl (Loyalität: ◇◇◇ )"
+            "en": "comfort/compassion",
+            "de": "Trost/Mitgefühl"
           },
+          "hidden": true
+        },
+        {
+          "id": "box-comfort-compassion-loyalty/loyalty",
+          "type": "track",
+          "label": {
+            "en": "Loyalty",
+            "de": "Loyalität"
+          },
+          "style": "boxes",
+          "maximum": 3,
           "hidden": true
         }
       ],
@@ -4871,9 +4924,20 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "<b>Cost</b> souls feasted upon (Loyalty ◇◇◇ )",
-            "de": "<b>Preis</b> verschlungene Seelen (Loyalität ◇◇◇ )"
+            "en": "<b>Cost</b> souls feasted upon",
+            "de": "<b>Preis</b> verschlungene Seelen"
           },
+          "hidden": true
+        },
+        {
+          "id": "text-13/loyalty",
+          "type": "track",
+          "label": {
+            "en": "Loyalty",
+            "de": "Loyalität"
+          },
+          "style": "boxes",
+          "maximum": 3,
           "hidden": true
         },
         {
@@ -4994,13 +5058,14 @@
           "hidden": true
         },
         {
-          "id": "text-3",
-          "type": "text",
-          "style": "paragraph",
-          "text": {
-            "en": "hours: ◇◇◇◇◇",
-            "de": "Stunden: ◇◇◇◇◇"
+          "id": "boxes",
+          "type": "track",
+          "label": {
+            "en": "hours",
+            "de": "Stunden"
           },
+          "style": "boxes",
+          "maximum": 5,
           "hidden": true
         },
         {
@@ -5485,9 +5550,20 @@
           "type": "item",
           "load": 1,
           "details": {
-            "en": "pouch of powdered cinnabar (◇◇◇◇◇◇◇◇◇◇◇◇ uses, Value 2)",
-            "de": "Beutel Zinnoberpulver (◇◇◇◇◇◇◇◇◇◇◇◇ Anwendungen, Wert 2)"
+            "en": "pouch of powdered cinnabar (Value 2)",
+            "de": "Beutel Zinnoberpulver (Wert 2)"
           },
+          "hidden": true
+        },
+        {
+          "id": "item-2/uses",
+          "type": "track",
+          "label": {
+            "en": "Uses",
+            "de": "Anwendungen"
+          },
+          "style": "boxes",
+          "maximum": 12,
           "hidden": true
         },
         {
@@ -6142,19 +6218,20 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "When you <b><i>spend a day preparing the special ingredients</i></b> (Value 1) <b><i>according to the secret recipe</i></b>, you create a ◇ jar of magic butter (◇◇◇",
-            "de": "Wenn du <b><i>einen Tag damit verbringst, die besonderen Zutaten</i></b> (Wert 1) <b><i>nach dem geheimen Rezept</i></b> zuzubereiten, stellst du einen ◇ Topf Zauberbutter her (◇◇◇"
+            "en": "When you <b><i>spend a day preparing the special ingredients</i></b> (Value 1) <b><i>according to the secret recipe</i></b>, you create a ◇ jar of magic butter",
+            "de": "Wenn du <b><i>einen Tag damit verbringst, die besonderen Zutaten</i></b> (Wert 1) <b><i>nach dem geheimen Rezept</i></b> zuzubereiten, stellst du einen ◇ Topf Zauberbutter her"
           },
           "hidden": true
         },
         {
-          "id": "text-4",
-          "type": "text",
-          "style": "paragraph",
-          "text": {
-            "en": "◇◇ hours).",
-            "de": "◇◇ Stunden)."
+          "id": "hours",
+          "type": "track",
+          "label": {
+            "en": "Magic butter, hours",
+            "de": "Zauberbutter, Stunden"
           },
+          "style": "boxes",
+          "maximum": 5,
           "hidden": true
         },
         {
@@ -7254,13 +7331,14 @@
           "hidden": true
         },
         {
-          "id": "text-4",
-          "type": "text",
-          "style": "paragraph",
-          "text": {
-            "en": "Souls (max CON): ◇◇◇",
-            "de": "Seelen (max. CON): ◇◇◇"
+          "id": "boxes",
+          "type": "track",
+          "label": {
+            "en": "Souls (max CON)",
+            "de": "Seelen (max. CON)"
           },
+          "style": "boxes",
+          "maximum": 3,
           "hidden": true
         },
         {
@@ -7705,9 +7783,20 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "<b>Cost</b> new, exquisite fears (Loyalty ◇◇◇ )",
-            "de": "<b>Preis</b> neue, erlesene Ängste (Loyalität ◇◇◇ )"
+            "en": "<b>Cost</b> new, exquisite fears",
+            "de": "<b>Preis</b> neue, erlesene Ängste"
           },
+          "hidden": true
+        },
+        {
+          "id": "text-13/loyalty",
+          "type": "track",
+          "label": {
+            "en": "Loyalty",
+            "de": "Loyalität"
+          },
+          "style": "boxes",
+          "maximum": 3,
           "hidden": true
         }
       ],
@@ -7977,13 +8066,14 @@
           "hidden": true
         },
         {
-          "id": "item",
-          "type": "item",
-          "load": 1,
-          "details": {
-            "en": "raspy voice, ◇ coughing fits, ◇ mute",
-            "de": "raue Stimme, ◇ Hustenanfälle, ◇ stumm"
+          "id": "state",
+          "type": "track",
+          "label": {
+            "en": "raspy voice, coughing fits, mute",
+            "de": "raue Stimme, Hustenanfälle, stumm"
           },
+          "style": "boxes",
+          "maximum": 3,
           "hidden": true
         },
         {
@@ -8278,9 +8368,20 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "<b>Cost</b> obeisance and ever-larger offerings of food (Loyalty: ◇◇◇ )",
-            "de": "<b>Preis</b> Unterwürfigkeit und immer größere Opfergaben an Essen (Loyalität: ◇◇◇ )"
+            "en": "<b>Cost</b> obeisance and ever-larger offerings of food",
+            "de": "<b>Preis</b> Unterwürfigkeit und immer größere Opfergaben an Essen"
           },
+          "hidden": true
+        },
+        {
+          "id": "text-11/loyalty",
+          "type": "track",
+          "label": {
+            "en": "Loyalty",
+            "de": "Loyalität"
+          },
+          "style": "boxes",
+          "maximum": 3,
           "hidden": true
         }
       ],
@@ -10057,13 +10158,24 @@
           "hidden": true
         },
         {
-          "id": "text-4",
-          "type": "text",
-          "style": "paragraph",
-          "text": {
-            "en": "◇, <i>far</i>, <i>forceful</i>, <i>magical</i>, <i>loud</i>, <i>reload</i>, ignores armor, ◇ plenty left, low ammo, all out ◇◇",
-            "de": "◇, <i>fern</i>, <i>wuchtig</i>, <i>magisch</i>, <i>laut</i>, <i>nachladen</i>, ignoriert Rüstung, ◇ reichlich übrig, wenig Munition, alles verbraucht ◇◇"
+          "id": "item-2",
+          "type": "item",
+          "load": 1,
+          "details": {
+            "en": "<i>far</i>, <i>forceful</i>, <i>magical</i>, <i>loud</i>, <i>reload</i>, ignores armor",
+            "de": "<i>fern</i>, <i>wuchtig</i>, <i>magisch</i>, <i>laut</i>, <i>nachladen</i>, ignoriert Rüstung"
           },
+          "hidden": true
+        },
+        {
+          "id": "ammo",
+          "type": "track",
+          "label": {
+            "en": "plenty left, low ammo, all out",
+            "de": "reichlich übrig, wenig Munition, alles verbraucht"
+          },
+          "style": "boxes",
+          "maximum": 3,
           "hidden": true
         },
         {
@@ -10629,9 +10741,20 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "<b>Cost</b> lots of fresh blood (Loyalty ◇◇◇ )",
-            "de": "<b>Preis</b> viel frisches Blut (Loyalität ◇◇◇ )"
+            "en": "<b>Cost</b> lots of fresh blood",
+            "de": "<b>Preis</b> viel frisches Blut"
           },
+          "hidden": true
+        },
+        {
+          "id": "text-14/loyalty",
+          "type": "track",
+          "label": {
+            "en": "Loyalty",
+            "de": "Loyalität"
+          },
+          "style": "boxes",
+          "maximum": 3,
           "hidden": true
         }
       ],

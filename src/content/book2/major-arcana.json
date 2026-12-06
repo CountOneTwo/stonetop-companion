@@ -802,9 +802,20 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "<b>Cost</b> proof of honor, nobility (Loyalty ◇◇◇ )",
-            "de": "<b>Preis</b> Beweise von Ehre, Edelmut (Loyalität ◇◇◇ )"
+            "en": "<b>Cost</b> proof of honor, nobility",
+            "de": "<b>Preis</b> Beweise von Ehre, Edelmut"
           },
+          "hidden": true
+        },
+        {
+          "id": "text-13/loyalty",
+          "type": "track",
+          "label": {
+            "en": "Loyalty",
+            "de": "Loyalität"
+          },
+          "style": "boxes",
+          "maximum": 3,
           "hidden": true
         },
         {
@@ -910,9 +921,20 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "<b>Cost</b> pleasures of the flesh (Loyalty ◇◇◇ )",
-            "de": "<b>Preis</b> Freuden des Fleisches (Loyalität ◇◇◇ )"
+            "en": "<b>Cost</b> pleasures of the flesh",
+            "de": "<b>Preis</b> Freuden des Fleisches"
           },
+          "hidden": true
+        },
+        {
+          "id": "text-22/loyalty",
+          "type": "track",
+          "label": {
+            "en": "Loyalty",
+            "de": "Loyalität"
+          },
+          "style": "boxes",
+          "maximum": 3,
           "hidden": true
         }
       ],
@@ -1246,9 +1268,20 @@
           "id": "consequence-5",
           "type": "checkbox",
           "label": {
-            "en": "You no longer gain sustenance from food. When you <b><i>slay a living, bleeding creature with the Sword</i></b>, hold 1 Sustenance (max 3). When you would consume a ration, lose 1 Sustenance instead. ◇◇◇",
-            "de": "Nahrung sättigt dich nicht mehr. Wenn du <b><i>mit dem Schwert eine lebende, blutende Kreatur erschlägst</i></b>, halte 1 Sättigung (höchstens 3). Wenn du eine Ration verbrauchen würdest, verliere stattdessen 1 Sättigung. ◇◇◇"
+            "en": "You no longer gain sustenance from food. When you <b><i>slay a living, bleeding creature with the Sword</i></b>, hold 1 Sustenance (max 3). When you would consume a ration, lose 1 Sustenance instead.",
+            "de": "Nahrung sättigt dich nicht mehr. Wenn du <b><i>mit dem Schwert eine lebende, blutende Kreatur erschlägst</i></b>, halte 1 Sättigung (höchstens 3). Wenn du eine Ration verbrauchen würdest, verliere stattdessen 1 Sättigung."
           },
+          "hidden": true
+        },
+        {
+          "id": "sustenance",
+          "type": "track",
+          "label": {
+            "en": "Sustenance",
+            "de": "Sättigung"
+          },
+          "style": "boxes",
+          "maximum": 3,
           "hidden": true
         },
         {
@@ -1357,9 +1390,20 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "◇◇◇ When you <b><i>wield the Blood-quenched Blade and leap headlong into battle against multiple foes</i></b>, roll +CON: <b>on a 10+</b>, hold 3 Speed; <b>on a 7-9</b>, hold 2 Speed; <b>on a 6-</b>, hold 2 Speed, and mark a consequence.",
-            "de": "◇◇◇ Wenn du <b><i>die bluterkaltete Klinge führst und dich kopfüber in einen Kampf gegen mehrere Feinde stürzt</i></b>, würfle +CON: <b>bei 10+</b> halte 3 Tempo; <b>bei 7-9</b> halte 2 Tempo; <b>bei 6-</b> halte 2 Tempo und kreuze eine Konsequenz an."
+            "en": "When you <b><i>wield the Blood-quenched Blade and leap headlong into battle against multiple foes</i></b>, roll +CON: <b>on a 10+</b>, hold 3 Speed; <b>on a 7-9</b>, hold 2 Speed; <b>on a 6-</b>, hold 2 Speed, and mark a consequence.",
+            "de": "Wenn du <b><i>die bluterkaltete Klinge führst und dich kopfüber in einen Kampf gegen mehrere Feinde stürzt</i></b>, würfle +CON: <b>bei 10+</b> halte 3 Tempo; <b>bei 7-9</b> halte 2 Tempo; <b>bei 6-</b> halte 2 Tempo und kreuze eine Konsequenz an."
           },
+          "hidden": true
+        },
+        {
+          "id": "speed",
+          "type": "track",
+          "label": {
+            "en": "Speed",
+            "de": "Tempo"
+          },
+          "style": "boxes",
+          "maximum": 3,
           "hidden": true
         },
         {
@@ -1677,9 +1721,20 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "<b>Cost</b> chaos and wanton destruction (Loyalty ◇◇◇ )",
-            "de": "<b>Preis</b> Chaos und mutwillige Zerstörung (Loyalität ◇◇◇ )"
+            "en": "<b>Cost</b> chaos and wanton destruction",
+            "de": "<b>Preis</b> Chaos und mutwillige Zerstörung"
           },
+          "hidden": true
+        },
+        {
+          "id": "text-9/loyalty",
+          "type": "track",
+          "label": {
+            "en": "Loyalty",
+            "de": "Loyalität"
+          },
+          "style": "boxes",
+          "maximum": 3,
           "hidden": true
         },
         {
@@ -1869,9 +1924,20 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "◇◇◇ When you <b><i>take the appearance of a demon</i></b>, roll +CON: <b>on a 10+</b>, hold 3 Guise; <b>on a 7-9</b>, hold 1 Guise; <b>on a 6-</b>, hold 1 Guise and mark a Consequence. While you hold Guise, all perceive you as a demon, and magic that affects demons affects you, too. Spend Guise, 1-for-1 to:",
-            "de": "◇◇◇ Wenn du <b><i>die Gestalt eines Dämons annimmst</i></b>, würfle +CON: <b>bei 10+</b> halte 3 Maske; <b>bei 7-9</b> halte 1 Maske; <b>bei 6-</b> halte 1 Maske und kreuze eine Konsequenz an. Solange du Maske hältst, nehmen dich alle als Dämon wahr, und Magie, die auf Dämonen wirkt, wirkt auch auf dich. Gib Maske 1 zu 1 aus, um:"
+            "en": "When you <b><i>take the appearance of a demon</i></b>, roll +CON: <b>on a 10+</b>, hold 3 Guise; <b>on a 7-9</b>, hold 1 Guise; <b>on a 6-</b>, hold 1 Guise and mark a Consequence. While you hold Guise, all perceive you as a demon, and magic that affects demons affects you, too. Spend Guise, 1-for-1 to:",
+            "de": "Wenn du <b><i>die Gestalt eines Dämons annimmst</i></b>, würfle +CON: <b>bei 10+</b> halte 3 Maske; <b>bei 7-9</b> halte 1 Maske; <b>bei 6-</b> halte 1 Maske und kreuze eine Konsequenz an. Solange du Maske hältst, nehmen dich alle als Dämon wahr, und Magie, die auf Dämonen wirkt, wirkt auch auf dich. Gib Maske 1 zu 1 aus, um:"
           },
+          "hidden": true
+        },
+        {
+          "id": "guise",
+          "type": "track",
+          "label": {
+            "en": "Guise",
+            "de": "Maske"
+          },
+          "style": "boxes",
+          "maximum": 3,
           "hidden": true
         },
         {
@@ -3922,9 +3988,20 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "<b>Special qualities</b> living stone, tireless <b>Cost</b> wonder, excitement, joy, discovery (Loyalty ◇◇◇ )",
-            "de": "<b>Besondere Eigenschaften</b> lebender Stein, unermüdlich <b>Preis</b> Staunen, Aufregung, Freude, Entdeckung (Loyalität ◇◇◇ )"
+            "en": "<b>Special qualities</b> living stone, tireless <b>Cost</b> wonder, excitement, joy, discovery",
+            "de": "<b>Besondere Eigenschaften</b> lebender Stein, unermüdlich <b>Preis</b> Staunen, Aufregung, Freude, Entdeckung"
           },
+          "hidden": true
+        },
+        {
+          "id": "text-7/loyalty",
+          "type": "track",
+          "label": {
+            "en": "Loyalty",
+            "de": "Loyalität"
+          },
+          "style": "boxes",
+          "maximum": 3,
           "hidden": true
         },
         {
@@ -4201,9 +4278,19 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "After the GM answers, roll +INT: <b>on a 10+</b>, hold 2 Acumen; <b>on a 7-9</b>, hold 1. ◇◇ While acting on the GM's answer, you can spend Acumen 1-for-1 to:",
-            "de": "Nachdem die SL geantwortet hat, würfle +INT: <b>bei 10+</b> halte 2 Scharfsinn; <b>bei 7-9</b> halte 1. ◇◇ Während du nach der Antwort der SL handelst, kannst du Scharfsinn 1 zu 1 ausgeben, um:"
+            "en": "After the GM answers, roll +INT: <b>on a 10+</b>, hold 2 Acumen; <b>on a 7-9</b>, hold 1. While acting on the GM's answer, you can spend Acumen 1-for-1 to:",
+            "de": "Nachdem die SL geantwortet hat, würfle +INT: <b>bei 10+</b> halte 2 Scharfsinn; <b>bei 7-9</b> halte 1. Während du nach der Antwort der SL handelst, kannst du Scharfsinn 1 zu 1 ausgeben, um:"
           }
+        },
+        {
+          "id": "acumen",
+          "type": "track",
+          "label": {
+            "en": "Acumen",
+            "de": "Scharfsinn"
+          },
+          "style": "boxes",
+          "maximum": 2
         },
         {
           "id": "rule-1/roll",
@@ -4220,8 +4307,8 @@
             "de": "Halte 2 Scharfsinn"
           },
           "weakHit": {
-            "en": "Hold 1. ◇◇ While acting on the GM's answer, you can spend Acumen 1-for-1 to:",
-            "de": "Halte 1. ◇◇ Während du nach der Antwort der SL handelst, kannst du Scharfsinn 1 zu 1 ausgeben, um:"
+            "en": "Hold 1. While acting on the GM's answer, you can spend Acumen 1-for-1 to:",
+            "de": "Halte 1. Während du nach der Antwort der SL handelst, kannst du Scharfsinn 1 zu 1 ausgeben, um:"
           }
         },
         {
@@ -4419,9 +4506,20 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "◇◇◇◇ When you <b><i>use the Ice Sphere as a psychic anchor</i></b>, your consciousness leaves your body and walks the world as a spirit, invisible and insubstantial. Roll +INT: <b>on a 10+</b>, hold 3 Power; <b>on a 7-9</b>, hold 2 Power; <b>on a 6-</b>, hold 2 Power and mark a Consequence. While mindwalking, you may spend your Power, 1-for-1 to:",
-            "de": "◇◇◇◇ Wenn du <b><i>die Eissphäre als psychischen Anker nutzt</i></b>, verlässt dein Bewusstsein deinen Körper und wandelt als Geist durch die Welt, unsichtbar und körperlos. Würfle +INT: <b>bei 10+</b> halte 3 Macht; <b>bei 7-9</b> halte 2 Macht; <b>bei 6-</b> halte 2 Macht und kreuze eine Konsequenz an. Während du geistwandelst, kannst du deine Macht 1 zu 1 ausgeben, um:"
+            "en": "When you <b><i>use the Ice Sphere as a psychic anchor</i></b>, your consciousness leaves your body and walks the world as a spirit, invisible and insubstantial. Roll +INT: <b>on a 10+</b>, hold 3 Power; <b>on a 7-9</b>, hold 2 Power; <b>on a 6-</b>, hold 2 Power and mark a Consequence. While mindwalking, you may spend your Power, 1-for-1 to:",
+            "de": "Wenn du <b><i>die Eissphäre als psychischen Anker nutzt</i></b>, verlässt dein Bewusstsein deinen Körper und wandelt als Geist durch die Welt, unsichtbar und körperlos. Würfle +INT: <b>bei 10+</b> halte 3 Macht; <b>bei 7-9</b> halte 2 Macht; <b>bei 6-</b> halte 2 Macht und kreuze eine Konsequenz an. Während du geistwandelst, kannst du deine Macht 1 zu 1 ausgeben, um:"
           },
+          "hidden": true
+        },
+        {
+          "id": "power",
+          "type": "track",
+          "label": {
+            "en": "Power",
+            "de": "Macht"
+          },
+          "style": "boxes",
+          "maximum": 4,
           "hidden": true
         },
         {
@@ -4758,6 +4856,16 @@
             "en": "When you <b><i>bleed a helpless, living creature and dip the Scepter's crystal in their still-warm blood</i></b>, mark 1 charge as the crystal soaks up the blood (to a maximum of 3):",
             "de": "Wenn du <b><i>eine hilflose, lebende Kreatur zur Ader lässt und den Kristall des Zepters in ihr noch warmes Blut tauchst</i></b>, kreuze 1 Ladung an, während der Kristall das Blut aufsaugt (höchstens 3):"
           }
+        },
+        {
+          "id": "charge",
+          "type": "track",
+          "label": {
+            "en": "Charge",
+            "de": "Ladung"
+          },
+          "style": "boxes",
+          "maximum": 3
         },
         {
           "id": "moves",
@@ -5251,6 +5359,16 @@
             "en": "When you <b><i>perform the secret rite</i></b>, which requires privacy, a few hours, and a drop of your own fresh blood, hold 1 Conduit (max 1 Conduit, at least to start).",
             "de": "Wenn du <b><i>den geheimen Ritus vollziehst</i></b>, der Ungestörtheit, ein paar Stunden und einen Tropfen deines eigenen frischen Blutes erfordert, halte 1 Kanal (höchstens 1 Kanal, zumindest anfangs)."
           }
+        },
+        {
+          "id": "conduit",
+          "type": "track",
+          "label": {
+            "en": "Conduit",
+            "de": "Kanal"
+          },
+          "style": "boxes",
+          "maximum": 3
         },
         {
           "id": "moves",
@@ -5844,9 +5962,19 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "<b>Cost</b> devouring fallen, named creatures (Loyalty ◇◇◇ )",
-            "de": "<b>Preis</b> gefallene, benannte Kreaturen verschlingen (Loyalität ◇◇◇ )"
+            "en": "<b>Cost</b> devouring fallen, named creatures",
+            "de": "<b>Preis</b> gefallene, benannte Kreaturen verschlingen"
           }
+        },
+        {
+          "id": "text-8/loyalty",
+          "type": "track",
+          "label": {
+            "en": "Loyalty",
+            "de": "Loyalität"
+          },
+          "style": "boxes",
+          "maximum": 3
         },
         {
           "id": "text-9",
@@ -6988,9 +7116,20 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "Hold 3 Might. You can spend Might 1-for-1 to: ◇◇◇",
-            "de": "Halte 3 Stärke. Du kannst Stärke 1 zu 1 ausgeben, um: ◇◇◇"
+            "en": "Hold 3 Might. You can spend Might 1-for-1 to:",
+            "de": "Halte 3 Stärke. Du kannst Stärke 1 zu 1 ausgeben, um:"
           },
+          "hidden": true
+        },
+        {
+          "id": "might",
+          "type": "track",
+          "label": {
+            "en": "Might",
+            "de": "Stärke"
+          },
+          "style": "boxes",
+          "maximum": 3,
           "hidden": true
         },
         {
@@ -7739,9 +7878,20 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "◇◇◇◇ When you <b><i>begin to roil with anger</i></b>, your markings crackle with electricity and the air thrums with pressure. Roll +CON: <b>on a 10+</b>, hold 3 Fury; <b>on a 7-9</b>, hold 2 Fury; <b>on a 6-</b>, hold 2 Fury but also mark a consequence.",
-            "de": "◇◇◇◇ Wenn du <b><i>vor Wut zu kochen beginnst</i></b>, knistern deine Male vor Elektrizität und die Luft vibriert unter Druck. Würfle +CON: <b>bei 10+</b> halte 3 Zorn; <b>bei 7-9</b> halte 2 Zorn; <b>bei 6-</b> halte 2 Zorn, kreuze aber auch eine Konsequenz an."
+            "en": "When you <b><i>begin to roil with anger</i></b>, your markings crackle with electricity and the air thrums with pressure. Roll +CON: <b>on a 10+</b>, hold 3 Fury; <b>on a 7-9</b>, hold 2 Fury; <b>on a 6-</b>, hold 2 Fury but also mark a consequence.",
+            "de": "Wenn du <b><i>vor Wut zu kochen beginnst</i></b>, knistern deine Male vor Elektrizität und die Luft vibriert unter Druck. Würfle +CON: <b>bei 10+</b> halte 3 Zorn; <b>bei 7-9</b> halte 2 Zorn; <b>bei 6-</b> halte 2 Zorn, kreuze aber auch eine Konsequenz an."
           },
+          "hidden": true
+        },
+        {
+          "id": "fury",
+          "type": "track",
+          "label": {
+            "en": "Fury",
+            "de": "Zorn"
+          },
+          "style": "boxes",
+          "maximum": 4,
           "hidden": true
         },
         {

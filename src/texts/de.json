@@ -384,5 +384,6 @@
   "arcana.hideAgain": "Verborgene Seite wieder verbergen",
   "arcana.remove": "Entfernen",
   "arcana.removeConfirm": "„{name}“ von diesem Charakter entfernen? Die angekreuzten Kästchen bleiben gespeichert.",
-  "arcana.spoiler": "Verborgene Seite (Spoiler, für die SL)"
+  "arcana.spoiler": "Verborgene Seite (Spoiler, für die SL)",
+  "arcana.moreMoves": "Weitere Spielzüge auf seiner verborgenen Seite, sobald die SL sie enthüllt."
 }

@@ -1,7 +1,7 @@
 // Arcana a character holds, and their hidden side (core/arcana.ts, step 5.3).
 import { describe, expect, it } from 'vitest'
 import type { Entry } from '../../src/core/model'
-import { arcanaCarried, arcanaHeld, arcanaToAdd, hasHiddenSide, isMajorArcanum, shownName, unknownName } from '../../src/core/arcana'
+import { arcanaCarried, arcanaHeld, arcanaToAdd, arcanumMoves, hasHiddenSide, isMajorArcanum, shownName, unknownName } from '../../src/core/arcana'
 import { addInventoryItem, createCharacter, updateInventoryItem } from '../../src/core/characters'
 
 const files = import.meta.glob<{ entries: Entry[] }>('../../src/content/book2/*-arcana.json', { eager: true, import: 'default' })
@@ -62,5 +62,59 @@ describe('the finder', () => {
     const hit = new FinderIndex(all, 'en').search(minor.name.en).find((r) => r.entry.id === minor.id)
     expect(hit).toBeDefined()
     expect(hit!.snippet).not.toContain('piercing')
+  })
+})
+
+describe('the boxes the arcana print (checked against Book II)', () => {
+  const trackIn = (id: string, label: string) => entry(id)?.blocks.find((b) => b.type === 'track' && b.label.en === label)
+  it('has the Red Scepter’s Charge apart from its Marks', () => {
+    expect(trackIn('arcanum/red-scepter', 'Charge')).toMatchObject({ maximum: 3, label: { de: 'Ladung' } })
+    expect(trackIn('arcanum/red-scepter', 'Marks')).toMatchObject({ maximum: 4 })
+  })
+  it('makes holds and counts tickable, on the right side', () => {
+    expect(trackIn('arcanum/redwood-effigy', 'Conduit')).toMatchObject({ maximum: 3 })
+    expect(trackIn('arcanum/norubas-ice-sphere', 'Acumen')).toMatchObject({ maximum: 2 })
+    expect(trackIn('move/blood-quenched-sword/a-flickering-flame', 'Speed')).toMatchObject({ maximum: 3, hidden: true })
+    expect(trackIn('arcanum/moonstone', 'hours')).toMatchObject({ maximum: 5, hidden: true })
+    expect(trackIn('arcanum/bittersweet-elixir', 'youthful, mature, elderly')).toMatchObject({ maximum: 3 })
+    expect(entry('arcanum/opening-the-way')!.blocks.find((b) => b.id === 'item-2/uses')).toMatchObject({ maximum: 12 })
+    expect(entry('arcanum/mantle-wraiths')!.blocks.some((b) => b.type === 'track' && b.label.en === 'Loyalty')).toBe(true)
+  })
+  it('reads the Thunderbolt Bow as a weapon with its ammo', () => {
+    const bow = entry('arcanum/thunderbolt-bow')!
+    expect(bow.blocks.find((b) => b.id === 'item-2')).toMatchObject({ type: 'item', load: 1, details: { en: expect.stringContaining('<i>far</i>') } })
+    expect(trackIn('arcanum/thunderbolt-bow', 'plenty left, low ammo, all out')).toMatchObject({ maximum: 3 })
+  })
+  it('leaves no row of boxes in the text, only load marks', () => {
+    const texts = all.flatMap((e) => e.blocks.flatMap((b) => [b.type === 'text' ? b.text.en : b.type === 'checkbox' ? b.label.en : '']))
+    const rows = texts.filter((t) => /[◇○]{2,}/.test(t.replace(/<[^>]+>/g, '')))
+    // "the intricate ◇◇ bronze helm", "it's ◇◇ at most": a thing's size in load.
+    expect(rows.every((t) => /◇◇ (bronze|at most)/.test(t))).toBe(true)
+  })
+})
+
+describe('an arcanum’s moves for the Moves tab', () => {
+  const scepter = entry('arcanum/red-scepter')!
+  it('a major arcanum: its front’s moves, its mysteries only once revealed', () => {
+    const before = arcanumMoves(scepter, false, entry)
+    expect(before.moves.map((m) => m.name.en)).toEqual(['Inflame'])
+    expect(before.more).toBe(true)
+    const after = arcanumMoves(scepter, true, entry)
+    expect(after.moves.map((m) => m.name.en)).toEqual(expect.arrayContaining(['Inflame', 'Burning Hatred', 'Fanning the Flames']))
+    expect(after.more).toBe(false)
+  })
+  it('a minor arcanum: its rolling rules, under the name it goes by', () => {
+    const sinkhole = entry('arcanum/aalz-galts-sudden-sinkhole')!
+    expect(arcanumMoves(sinkhole, false, entry)).toMatchObject({ moves: [], more: true })
+    expect(arcanumMoves(sinkhole, false, entry).rules).toBeUndefined()
+    const rules = arcanumMoves(sinkhole, true, entry).rules!
+    expect(rules.name.en).toBe(sinkhole.name.en)
+    expect(rules.blocks.some((b) => b.type === 'roll')).toBe(true)
+  })
+  it('keeps a hold’s boxes with its rule (Noruba’s Acumen)', () => {
+    const rules = arcanumMoves(entry('arcanum/norubas-ice-sphere')!, false, entry).rules!
+    expect(rules.blocks.some((b) => b.id === 'acumen')).toBe(true)
+    // its trigger stands before the roll: "When you gaze deeply into the Ice Sphere …"
+    expect(rules.blocks[0].type === 'text' && rules.blocks[0].text.en).toMatch(/^When you <b><i>gaze deeply/)
   })
 })

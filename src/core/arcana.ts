@@ -6,7 +6,7 @@
 // A minor arcanum's entry name is its true name ("Flaming Sword"), part of the hidden side: while it is
 // hidden, its first heading ("A rusty steel blade") is shown instead.
 // The boxes and tracks of an arcanum are kept by the arcanum's entry id, like any entry's.
-import type { Entry, InventoryItem, ItemBlock, LocalizedText, TextBlock } from './model'
+import type { Entry, EntryListBlock, InventoryItem, ItemBlock, LocalizedText, TextBlock } from './model'
 import { isWeapon, type Carried } from './load'
 
 type EntryOf = (id: string) => Entry | undefined
@@ -61,3 +61,40 @@ export function arcanaToAdd(all: Entry[], inventory: InventoryItem[], language: 
 /** Minor or major: a major arcanum's hidden side starts at "Mysteries of …". */
 export const isMajorArcanum = (entry: Entry): boolean => entry.kind === 'arcanum' && entry.tags.includes('major-arcanum')
 
+
+const ruleId = /^rule-\d+\//
+
+/**
+ * An arcanum's moves for the Moves tab (decided 2026-12-06, the user: they belong there too, minding
+ * the hidden side): its named moves (Inflame, Burning Hatred, …) and its own rolling rules ("When you
+ * sing a rumbling note …, roll +INT"), with the boxes that go with a rule (Noruba's Acumen). The
+ * hidden side's only once revealed; `more` says the hidden side has moves of its own.
+ * `rules` is the arcanum itself cut down to those rules, under the name it goes by.
+ */
+export function arcanumMoves(entry: Entry, revealed: boolean, entryOf: EntryOf): { rules?: Entry; moves: Entry[]; more: boolean } {
+  const known = (b: Entry['blocks'][number]) => !b.hidden || revealed
+  const blocks = entry.blocks
+  const inRule = new Set<number>()
+  blocks.forEach((b, i) => {
+    if (!ruleId.test(b.id)) return
+    inRule.add(i)
+    // A rule that starts mid-way ("After the GM answers, roll +INT"): back to the "When you …" it goes with.
+    if (i > 0 && !inRule.has(i - 1) && b.type === 'text' && !/^When\b/.test(b.text.en.replace(/<[^>]+>/g, ''))) {
+      for (let j = i - 1; j >= Math.max(0, i - 10); j--) {
+        const before = blocks[j]
+        if (before.type !== 'text' || before.style === 'heading') break
+        inRule.add(j)
+        if (/^When\b/.test(before.text.en.replace(/<[^>]+>/g, ''))) break
+      }
+    }
+  })
+  blocks.forEach((b, i) => b.type === 'track' && inRule.has(i - 1) && inRule.add(i))
+  const ruleBlocks = blocks.filter((b, i) => known(b) && inRule.has(i))
+  const moves = entry.blocks
+    .filter((b): b is EntryListBlock => b.type === 'entry-list' && known(b))
+    .flatMap((list) => list.entryIds.map(entryOf))
+    .filter((move): move is Entry => move?.kind === 'move')
+  const more = !revealed && entry.blocks.some((b) => b.hidden && (b.type === 'entry-list' || b.type === 'roll'))
+  const rules = ruleBlocks.some((b) => b.type === 'roll') ? { ...entry, name: shownName(entry, revealed), blocks: ruleBlocks } : undefined
+  return { ...(rules ? { rules } : {}), moves, more }
+}

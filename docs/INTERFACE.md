@@ -53,6 +53,7 @@ Inserts are entries like everything else (`DATA_MODEL.md`), attached to a charac
   | Part of the insert | Shows up in |
   |---|---|
   | Moves (e.g. invocations) | **Moves** tab, as its own category named after the insert |
+  | An arcanum's moves | **Moves** tab, a category per arcanum held, the hidden side's once revealed (`GEAR.md` 4a) |
   | Things tracked in play (a companion's or crew's HP, loyalty, …) | **Sheet** tab, as a collapsible card below the character's own tracks |
   | Gear (the Inventory insert) | **Gear** tab |
   | Descriptions, fill-ins, background | **Story** tab, as its own section |
