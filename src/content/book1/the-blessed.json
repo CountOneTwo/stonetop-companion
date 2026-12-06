@@ -829,12 +829,16 @@
                   }
                 },
                 {
-                  "id": "special-possessions/sacred-pouch-magical/text-2",
-                  "type": "text",
-                  "style": "paragraph",
-                  "text": {
-                    "en": "Stock: ◇◇◇◇◇◇◇◇◇◇◇◇◇◇◇◇",
-                    "de": "Weihgut: ◇◇◇◇◇◇◇◇◇◇◇◇◇◇◇◇"
+                  "id": "special-possessions/sacred-pouch-magical/stock",
+                  "type": "track",
+                  "label": {
+                    "en": "Stock",
+                    "de": "Weihgut"
+                  },
+                  "style": "boxes",
+                  "maximum": 16,
+                  "evenLevelUses": {
+                    "base": 3
                   }
                 }
               ]

@@ -1,8 +1,8 @@
 // Levelling up (step 4.3; the Level Up homefront move, Book I; RULE_CHECKS.md 2). When you have a
 // quiet stretch at home and XP ≥ 6 + twice your level: subtract that from XP, level +1, choose a new
-// move from your playbook or an insert you've unlocked; on even levels the Blessed's Stock and the
-// Lightbearer's invocations (the move's own text says so, shown in the dialog); review Instinct and
-// Appearance. Checked as a warning: no more of the playbook's moves than its starting moves plus one
+// move from your playbook or an insert you've unlocked; on even levels the extras (decided 2026-12-06,
+// the user: offered in the dialog): the Lightbearer learns 1 new Invocation, the Blessed's pouch holds
+// +1 Stock (see `evenLevelExtras`); review Instinct and Appearance. Checked as a warning: no more of the playbook's moves than its starting moves plus one
 // per level after the first.
 import type { BlockValue, CheckboxBlock, Entry, StartingMovesBlock, TrackBlock } from './model'
 import { startingRules, type ValueChange } from './creation'
@@ -45,6 +45,8 @@ export function newMoveChoices(
   entryOf: EntryOf,
   everyones: Set<string> = new Set(),
 ): { playbook: Entry[]; inserts: { insert: Entry; moves: Entry[] }[] } {
+  // Invocations are learned at even levels, not as the level's new move (`evenLevelExtras`).
+  const ownTimes = (insert: Entry) => evenLevelInserts.has(insert.id)
   const open = (ids: string[]) =>
     ids
       .map(entryOf)
@@ -56,8 +58,32 @@ export function newMoveChoices(
       })
   return {
     playbook: open(listedEntryIds(playbook)),
-    inserts: inserts.map((insert) => ({ insert, moves: open(listedEntryIds(insert)) })).filter((group) => group.moves.length),
+    inserts: inserts.filter((insert) => !ownTimes(insert)).map((insert) => ({ insert, moves: open(listedEntryIds(insert)) })).filter((group) => group.moves.length),
   }
+}
+
+/** Inserts whose moves come at even levels instead (Invocations: "Each time you reach an even-numbered level, learn 1 new Invocation"). */
+const evenLevelInserts = new Set(['insert/invocations'])
+
+/**
+ * What an even level brings besides the new move: the Invocations not learned yet (pick 1), and the
+ * Stock the Blessed's sacred pouch now holds (3, +1 per even level). Nothing on an odd level.
+ */
+export function evenLevelExtras(playbook: Entry, inserts: Entry[], values: Values, entryOf: EntryOf, level: number): { invocations?: Entry[]; stock?: number } {
+  if (level % 2 !== 0) return {}
+  const out: { invocations?: Entry[]; stock?: number } = {}
+  const invocations = inserts.find((insert) => insert.id === 'insert/invocations')
+  if (invocations) {
+    out.invocations = listedEntryIds(invocations)
+      .map(entryOf)
+      .filter((move): move is Entry => {
+        const box = boxOf(move)
+        return !!move && !!box && timesTicked(values[valueReference(move.id, box.id)], box.startsChecked) === 0
+      })
+  }
+  const base = /"evenLevelUses":\{"base":(\d+)\}/.exec(JSON.stringify(playbook.blocks))
+  if (base) out.stock = Number(base[1]) + Math.floor(level / 2)
+  return out
 }
 
 /** How many of the playbook's moves are taken (a move taken 3 times counts 3), and how many the level allows. */

@@ -4,11 +4,13 @@
   the level. Then the new move to choose: the playbook's moves the character now qualifies for, and
   the moves of its inserts, as cards to tick (the list stays as it was when it opened, so a ticked
   move stays in view). "Undo level up" puts XP and level back and unticks what was ticked here.
+  On an even level, the extras (decided 2026-12-06, the user): an Invocation to learn (the
+  Lightbearer), and how much Stock the Blessed's pouch now holds (its boxes grow by themselves).
 -->
 <script lang="ts">
   import type { Entry } from '../../core/model'
   import { textIn } from '../../core/model'
-  import { levelState, levelUpChanges, newMoveChoices, takenMoves } from '../../core/levelUp'
+  import { evenLevelExtras, levelState, levelUpChanges, newMoveChoices, takenMoves } from '../../core/levelUp'
   import type { ValueChange } from '../../core/creation'
   import { bookLanguage } from '../../texts/language.svelte'
   import { entriesTagged } from '../../content/library'
@@ -26,13 +28,15 @@
   let stage: 'confirm' | 'moves' = $state('confirm')
   let before: ValueChange[] = $state([])
   let choices: { playbook: Entry[]; inserts: { insert: Entry; moves: Entry[] }[] } = $state({ playbook: [], inserts: [] })
+  let extras: { invocations?: Entry[]; stock?: number } = $state({})
   let takenAtStart: string[] = $state([])
   /** How often each move offered was taken when the list opened (for Undo). */
   let countsAtStart: Record<string, number> = {}
 
   const levelUpMove = $derived(sheet.entry('move/level-up'))
   const now = $derived(levelState(playbook, sheet.values))
-  const allChoiceIds = $derived([...choices.playbook, ...choices.inserts.flatMap((g) => g.moves)].map((m) => m.id))
+  const offeredMoves = $derived([...choices.playbook, ...choices.inserts.flatMap((g) => g.moves), ...(extras.invocations ?? [])])
+  const allChoiceIds = $derived(offeredMoves.map((m) => m.id))
   const newlyTaken = $derived(takenMoves(allChoiceIds, sheet.values, playbook, sheet.entry).filter((id) => !takenAtStart.includes(id)))
 
   $effect(() => {
@@ -51,7 +55,9 @@
     for (const [reference, value] of changes) sheet.set(reference, value)
     const inserts = (sheet.insertIds ?? []).map((id) => sheet.entry(id)).filter((e): e is Entry => !!e)
     choices = newMoveChoices(playbook, inserts, sheet.values, sheet.entry, new Set(entriesTagged('follower-move').map((m) => m.name.en)))
-    const offered = [...choices.playbook, ...choices.inserts.flatMap((g) => g.moves)]
+    const newLevel = changes.find(([reference]) => reference.endsWith('#level'))?.[1]
+    extras = evenLevelExtras(playbook, inserts, sheet.values, sheet.entry, typeof newLevel === 'number' ? newLevel : now.level)
+    const offered = [...choices.playbook, ...choices.inserts.flatMap((g) => g.moves), ...(extras.invocations ?? [])]
     takenAtStart = takenMoves(offered.map((m) => m.id), sheet.values, playbook, sheet.entry)
     countsAtStart = Object.fromEntries(offered.map((m) => [m.id, timesOf(m)]))
     stage = 'moves'
@@ -63,7 +69,7 @@
   }
   function undo() {
     // Every move ticked here goes back to how often it was taken; a raised stat comes down again.
-    for (const move of [...choices.playbook, ...choices.inserts.flatMap((g) => g.moves)]) {
+    for (const move of offeredMoves) {
       const box = boxOf(move)
       const before = countsAtStart[move.id] ?? 0
       if (!box || timesOf(move) <= before) continue
@@ -103,6 +109,18 @@
         {#each group.moves as move (move.id)}<EntryCard entry={move} />{/each}
       {/each}
     </div>
+    {#if extras.invocations || extras.stock}
+      <section class="extras">
+        <h3>{t('levelUp.evenTitle', { level: now.level })}</h3>
+        {#if extras.stock}<p>{t('levelUp.stock', { count: extras.stock })}</p>{/if}
+        {#if extras.invocations}
+          <p>{t('levelUp.invocation')}</p>
+          <div class="list">
+            {#each extras.invocations as move (move.id)}<EntryCard entry={move} />{:else}<p class="small">{t('levelUp.noInvocation')}</p>{/each}
+          </div>
+        {/if}
+      </section>
+    {/if}
     <p class="small">{t('levelUp.review')}</p>
     <div class="buttons">
       <button type="button" onclick={undo}>{t('levelUp.undo')}</button>
@@ -112,6 +130,15 @@
 </dialog>
 
 <style>
+  .extras {
+    margin-top: var(--space-3);
+    padding: var(--space-2) var(--space-3);
+    border-left: 3px solid var(--color-good);
+    background: var(--color-paper);
+  }
+  .extras h3 {
+    margin: 0 0 var(--space-1);
+  }
   .level-up {
     border: none;
     border-radius: var(--radius);

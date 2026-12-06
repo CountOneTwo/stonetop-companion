@@ -295,7 +295,7 @@
   "levelUp.chooseTitle": "Stufe {level}: Wähle einen neuen Spielzug",
   "levelUp.chooseOne": "Kreuze einen neuen Spielzug an: aus deinem Spielbuch oder aus einem Beiblatt, das du freigeschaltet hast. Aufgeführt sind nur Spielzüge, deren Voraussetzungen du erfüllst.",
   "levelUp.taken": "Genommen: {names}",
-  "levelUp.review": "Prüfe auch Instinkt und Erscheinung (Reiter Geschichte und Spielbuch), und sieh dir die Schritte 4 und 5 des Spielzugs an, für den Gesegneten und den Lichtträger auf geraden Stufen.",
+  "levelUp.review": "Prüfe auch deinen Instinkt und dein Aussehen (Reiter Geschichte und Spielbuch).",
   "levelUp.undo": "Aufstieg rückgängig machen",
   "rules.tooManyMoves": "{count} Spielzüge aus dem Spielbuch genommen; Stufe {level} erlaubt {maximum} (die Startspielzüge plus 1 je Stufe nach der ersten).",
   "rollAsk.title": "Gilt Vorteil oder Nachteil?",
@@ -360,5 +360,9 @@
   "itemEditor.keep": "Auch in meiner Bibliothek behalten, zum Wiederverwenden",
   "itemEditor.remove": "Zeile leeren",
   "itemEditor.fromLibrary": "deine Bibliothek",
-  "itemEditor.save": "Speichern"
+  "itemEditor.save": "Speichern",
+  "levelUp.evenTitle": "Stufe {level} ist gerade: dazu",
+  "levelUp.invocation": "Lerne 1 neue Anrufung (ankreuzen):",
+  "levelUp.noInvocation": "Du kennst schon alle Anrufungen.",
+  "levelUp.stock": "Dein heiliger Beutel fasst jetzt bis zu {count} Weihgut; seine Kästchen auf dem Bogen sind mitgewachsen."
 }

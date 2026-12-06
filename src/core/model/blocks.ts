@@ -164,6 +164,11 @@ export type TrackBlock = BlockBase & {
    * book prints, used while no Prosperity is ticked.
    */
   prosperityUses?: { base: number; times?: number }
+  /**
+   * The boxes that can be used grow with the level: base + 1 for each even level reached (the
+   * Blessed's sacred pouch: 3 Stock, +1 at levels 2, 4, 6, …; decided 2026-12-06).
+   */
+  evenLevelUses?: { base: number }
 }
 
 /** A free text field: name, look, notes. */

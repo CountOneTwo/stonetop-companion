@@ -1,7 +1,7 @@
 // Levelling up (the Level Up move): XP and level, the moves to choose, the move count check.
 import { describe, expect, it } from 'vitest'
 import type { BlockValue, CheckboxBlock, Entry } from '../../src/core/model'
-import { levelUpChanges, moveCountWarnings, newMoveChoices, playbookMoveCount } from '../../src/core/levelUp'
+import { evenLevelExtras, levelUpChanges, moveCountWarnings, newMoveChoices, playbookMoveCount } from '../../src/core/levelUp'
 import { valueReference } from '../../src/core/sheet'
 
 const files = import.meta.glob<{ entries: Entry[] }>('../../src/content/book1/*.json', { eager: true, import: 'default' })
@@ -43,5 +43,27 @@ describe('levelling up', () => {
     const extra = { ...start, ...tick('move/the-heavy/battle-joy'), ...at(0, 1) }
     expect(moveCountWarnings(heavy, extra, entryOf)).toEqual([{ key: 'rules.tooManyMoves', count: 4, maximum: 3, level: 1 }])
     expect(moveCountWarnings(heavy, { ...extra, ...at(0, 2) }, entryOf)).toEqual([])
+  })
+})
+
+describe('even levels', () => {
+  const lightbearer = entryOf('playbook/the-lightbearer')!
+  const blessed = entryOf('playbook/the-blessed')!
+  const invocations = entryOf('insert/invocations')!
+  it('offers the Invocations not learned yet, not as the new move', () => {
+    const ids = all.filter((e) => e.id.startsWith('move/') && JSON.stringify(invocations.blocks).includes(e.id)).map((e) => e.id)
+    expect(ids.length).toBeGreaterThan(1)
+    const values = tick(ids[0])
+    const extras = evenLevelExtras(lightbearer, [invocations], values, entryOf, 4)
+    expect(extras.invocations?.map((m) => m.id)).not.toContain(ids[0])
+    expect(extras.invocations?.length).toBe(ids.length - 1)
+    expect(newMoveChoices(lightbearer, [invocations], values, entryOf).inserts.some((g) => g.insert.id === invocations.id)).toBe(false)
+  })
+  it('gives nothing on an odd level', () => {
+    expect(evenLevelExtras(lightbearer, [invocations], {}, entryOf, 3)).toEqual({})
+  })
+  it('tells how much Stock the Blessed’s pouch holds: 3, +1 per even level', () => {
+    expect(evenLevelExtras(blessed, [], {}, entryOf, 2).stock).toBe(4)
+    expect(evenLevelExtras(blessed, [], {}, entryOf, 6).stock).toBe(6)
   })
 })

@@ -3,7 +3,7 @@
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import type { CheckboxBlock, Entry, TextBlock } from '../../src/core/model'
+import type { Block, CheckboxBlock, Entry, TextBlock } from '../../src/core/model'
 import { convertArcanum } from './arcana'
 import { convertBasicMoves } from './basicMoves'
 import { markBlanks } from './blanks'
@@ -132,6 +132,7 @@ export function convertAll(readSource: (path: string) => string): { outputs: Map
   translator.translate(allEntries)
   // After the German, as it joins texts (both languages).
   for (const p of playbooks) for (const entry of p.entries) markBorrowing(entry, appFlags)
+  for (const p of playbooks) for (const entry of p.entries) stockTracks(entry.blocks)
   translationCoverage = { total: translator.total, translated: translator.translated, missed: translator.missed }
   const rollsAsText = new Set(chapterMoves.flatMap((c) => c.moves.filter((m) => m.rollsAsText).map((m) => `move/${slug(m.name)}`)))
   const flags: Flag[] = [...basic.flags, ...[...chapters.values()].flatMap((g) => g.flags), ...playbooks.flatMap((p) => p.flags), ...inserts.flatMap((i) => i.flags), ...followerSheets.flatMap((i) => i.flags), ...inventory.flags, ...arcana.flatMap((a) => a.flags), ...gm.flags, ...monsters.flatMap((r) => r.flags), ...appFlags, ...translationFlags, ...selfCheck(allEntries, rollsAsText)]
@@ -197,4 +198,21 @@ export function markBorrowing(entry: Entry, flags: Flag[]): void {
     a.text = { en: `${a.text.en.trim()} ${b.text.en.trim()}`, ...(a.text.de && b.text.de ? { de: `${a.text.de.trim()} ${b.text.de.trim()}` } : {}) }
     entry.blocks.splice(i + 1, 1)
   }
+}
+
+/**
+ * "Stock: ◇◇◇…" under the Blessed's sacred pouch is a row of boxes to tick (decided 2026-12-06), as many
+ * usable as the pouch holds: 3, +1 at each even level (Book I, the Blessed's back page).
+ */
+function stockTracks(blocks: Block[]): void {
+  blocks.forEach((block, i) => {
+    if (block.type === 'text') {
+      const m = /^Stock:\s*(◇+)$/.exec(block.text.en.trim())
+      if (m) {
+        const de = block.text.de?.split(':')[0].trim()
+        blocks[i] = { id: block.id.replace(/text-\d+$/, 'stock'), type: 'track', label: { en: 'Stock', ...(de ? { de } : {}) }, style: 'boxes', maximum: m[1].length, evenLevelUses: { base: 3 } }
+      }
+    }
+    if (block.type === 'choice') for (const option of block.options) if (option.details) stockTracks(option.details)
+  })
 }

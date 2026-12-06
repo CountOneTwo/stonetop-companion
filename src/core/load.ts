@@ -181,8 +181,12 @@ export function withProsperitySums(line: string, prosperity: number | undefined)
   return line.replace(/(\d+)\s*\+\s*(Prosperity|Wohlstand)(?!\s*=)/g, (whole: string, base: string) => `${whole} (= ${Math.max(0, Number(base) + prosperity)})`)
 }
 
-/** How many boxes a track has: for uses that follow the Prosperity, (base + Prosperity) × times. */
-export function trackMaximum(track: TrackBlock, values: Record<string, BlockValue>): number | undefined {
+/**
+ * How many boxes a track has: for uses that follow the Prosperity, (base + Prosperity) × times; for
+ * boxes that grow with the level (the Blessed's Stock), base + 1 per even level, up to those printed.
+ */
+export function trackMaximum(track: TrackBlock, values: Record<string, BlockValue>, level = 1): number | undefined {
+  if (track.evenLevelUses) return Math.min(track.maximum ?? Infinity, track.evenLevelUses.base + Math.floor(level / 2))
   const prosperity = track.prosperityUses ? prosperityOf(values) : undefined
   if (!track.prosperityUses || prosperity === undefined) return track.maximum
   return Math.max(0, track.prosperityUses.base + prosperity) * (track.prosperityUses.times ?? 1)

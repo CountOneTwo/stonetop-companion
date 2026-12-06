@@ -19,7 +19,12 @@
   const sheet = useSheet()
   const reference = $derived(valueReference(entryId, block.id, prefix))
   // Uses that follow the Prosperity ("4+Prosperity uses") get as many boxes as that is (decided 2026-12-06).
-  const shaped = $derived({ ...block, maximum: trackMaximum(block, sheet.values) })
+  // Boxes that grow with the level (the Blessed's Stock) read the character's level.
+  const level = $derived.by(() => {
+    const value = sheet.playbookId ? sheet.values[`${sheet.playbookId}#level`] : undefined
+    return typeof value === 'number' ? value : 1
+  })
+  const shaped = $derived({ ...block, maximum: trackMaximum(block, sheet.values, level) })
   const value = $derived(trackValue(sheet.values[reference], shaped))
   const name = $derived(textIn(block.label, bookLanguage()))
   // Under Undefined small items: how many small items are marked against the 4+Prosperity of Outfit.

@@ -295,7 +295,7 @@
   "levelUp.chooseTitle": "Level {level}: choose a new move",
   "levelUp.chooseOne": "Tick one new move: from your playbook, or from an insert you’ve unlocked. Only moves you qualify for are listed.",
   "levelUp.taken": "Taken: {names}",
-  "levelUp.review": "Also review your Instinct and Appearance (Story and Playbook tabs), and see steps 4 and 5 of the move for the Blessed and the Lightbearer on even levels.",
+  "levelUp.review": "Also review your Instinct and Appearance (Story and Playbook tabs).",
   "levelUp.undo": "Undo level up",
   "rules.tooManyMoves": "{count} playbook moves taken; level {level} allows {maximum} (the starting moves plus 1 per level after the first).",
   "rollAsk.title": "Does advantage or disadvantage apply?",
@@ -360,5 +360,9 @@
   "itemEditor.keep": "Also keep it in my library, to use again",
   "itemEditor.remove": "Clear this line",
   "itemEditor.fromLibrary": "your library",
-  "itemEditor.save": "Save"
+  "itemEditor.save": "Save",
+  "levelUp.evenTitle": "Level {level} is even: also",
+  "levelUp.invocation": "Learn 1 new Invocation (tick it):",
+  "levelUp.noInvocation": "You know every Invocation already.",
+  "levelUp.stock": "Your sacred pouch now holds up to {count} Stock; its boxes on the sheet have grown with it."
 }

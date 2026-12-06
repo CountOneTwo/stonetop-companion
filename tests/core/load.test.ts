@@ -176,3 +176,12 @@ describe('small items and Outfit (decided 2026-12-06)', () => {
     expect(smallItemsMarked(inventory, values, entry)).toBe(3)
   })
 })
+
+describe('a track that grows on even levels', () => {
+  it('holds 3 Stock, +1 per even level', () => {
+    const stock = { id: 's', type: 'track', label: { en: 'Stock' }, style: 'boxes', maximum: 16, evenLevelUses: { base: 3 } } as const
+    expect(trackMaximum(stock, {}, 1)).toBe(3)
+    expect(trackMaximum(stock, {}, 4)).toBe(5)
+    expect(trackMaximum(stock, {}, 5)).toBe(5)
+  })
+})
