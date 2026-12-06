@@ -1,7 +1,7 @@
 // What a character carries, the load level it comes to, the weapons among it; followers on the Sheet.
 import { describe, expect, it } from 'vitest'
 import type { BlockValue, Entry } from '../../src/core/model'
-import { carriedThings, isWeapon, loadLevel, prosperityOf, takeableFromUndefined, totalLoad, withPiercing, withoutCircles } from '../../src/core/load'
+import { carriedThings, isWeapon, loadLevel, prosperityOf, rangesOf, takeableFromUndefined, totalLoad, withPiercing, withoutCircles } from '../../src/core/load'
 import { blocksFor, sheetParts } from '../../src/core/sheet'
 
 const files = import.meta.glob<{ entries: Entry[] }>('../../src/content/book1/*.json', { eager: true, import: 'default' })
@@ -123,5 +123,14 @@ describe('Prosperity on the load card', () => {
     expect(withPiercing(javelins, -1).en).toContain('0 piercing')
     expect(withPiercing(javelins, undefined)).toBe(javelins)
     expect(withPiercing({ en: 'Composite bow (far, +1 damage, x piercing; low ammo)' }, 1).en).toBe('Composite bow (far, +1 damage, 1 piercing; low ammo)')
+  })
+})
+
+describe('rangesOf (the range guide)', () => {
+  it('reads the range tags in brackets, closest first', () => {
+    expect(rangesOf('Crossbow', '(<i>far</i>, +1 damage, <i>reload</i>)')).toEqual(['far'])
+    expect(rangesOf('Torch', '(lasts ~1 hour; <i>reach</i>, <i>area</i>)')).toEqual(['reach'])
+    expect(rangesOf('Spear', 'iron (<i>close</i>, <i>thrown</i>, <i>x</i> piercing)')).toEqual(['close'])
+    expect(rangesOf('Shield', '(+1 armor)')).toEqual([])
   })
 })

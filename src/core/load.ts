@@ -32,6 +32,17 @@ export function isWeapon(...texts: (string | undefined)[]): boolean {
   return [...plain.matchAll(/\(([^)]*)\)/g)].some((m) => weaponTag.test(m[1]) && !lightTag.test(m[1]))
 }
 
+/** The range tags, closest to furthest (Book I p. 21: hand < close < reach < near < far). */
+export const ranges = ['hand', 'close', 'reach', 'near', 'far'] as const
+export type Range = (typeof ranges)[number]
+
+/** The range tags inside a thing's brackets, in order: "(close, thrown, x piercing)" → ["close"]. */
+export function rangesOf(...texts: (string | undefined)[]): Range[] {
+  const plain = texts.filter(Boolean).join(' ').replace(/<[^>]+>/g, '')
+  const inBrackets = [...plain.matchAll(/\(([^)]*)\)/g)].map((m) => m[1]).join(' ')
+  return ranges.filter((range) => new RegExp(`\\b${range}\\b`, 'i').test(inBrackets))
+}
+
 /** Tags without the ○ printed in them, for things whose ○ are drawn as a row to tick: "(4+Prosperity uses)". */
 export function withoutCircles(text: LocalizedText): LocalizedText {
   const strip = (line: string) => line.replace(/○+\s?/g, '').replace(/\(\s+/g, '(').replace(/\s+\)/g, ')').replace(/,\s*,/g, ',')

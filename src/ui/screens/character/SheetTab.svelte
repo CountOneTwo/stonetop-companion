@@ -1,7 +1,8 @@
 <!--
   Sheet tab (INTERFACE.md A2): what you look at during play. Stats in pairs with their debilities,
   HP, armor, level, XP toward the next level, damage die; the load card with what the character
-  carries, weapons marked and uses to tick off (decided 2026-12-06, LoadCard); each insert's
+  carries, weapons marked and uses to tick off (decided 2026-12-06, LoadCard), with the range tags
+  explained above it (RangeGuide); each insert's
   tracked things as a collapsible card below (A2b), only for the followers picked (decided
   2026-12-06: the Initiates of Danu show the HP and Loyalty of the ones marked). Rolling (3.1) and
   hold (3.3) come later.
@@ -17,6 +18,7 @@
   import LabelledBlocks from '../../blocks/LabelledBlocks.svelte'
   import { useSheet } from '../../blocks/sheetContext'
   import LoadCard from './LoadCard.svelte'
+  import RangeGuide from './RangeGuide.svelte'
   import XpTrack from './XpTrack.svelte'
 
   let { character }: { character: Character } = $props()
@@ -38,6 +40,7 @@
   {/each}
   {#if !blocks.some((b) => b.id === 'level')}<XpTrack {playbook} />{/if}
 
+  <RangeGuide {character} />
   <LoadCard {character} />
 {/if}
 

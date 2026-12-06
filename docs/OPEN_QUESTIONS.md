@@ -61,6 +61,8 @@
 
 44. **Prosperity on the load card**: done. The card shows the Prosperity ticked on the Inventory ("-1 Gear is crude" in red, "+1 x=1 piercing"), and the weapons' "x piercing" shows the number. *Default:* at -1 and +0, x is 0 ("0 piercing"). At -1 the card says "Gear is crude" once instead of adding *crude* to each thing's tags, as the book prints it so. The Prosperity is ticked per character on the Inventory, as on the paper insert; taking it from the steading comes with the campaign (6.x).
 
+45. **Range guide on the Sheet tab**: done, a small card after the stats, HP, armor, level and XP (above the load card), folds closed. Five bands growing away from a figure, hand < close < reach < near < far, each with a short description, the character's own carried weapons at that range (⚔), or else a book example. *Default:* the book gives only the order (Book I p. 21), so the descriptions are mine: grappling, arm's length, a few steps away, a throw or short shot away, a long shot away. Tag names as the German book text uses them (Hand, nah, Reichweite, kurz, fern).
+
 ## Still open (my questions from the first round, not yet answered)
 - **Introduction questions: one field each.** A filled-in answer counts as the box ticked, so there is no separate box. *Default as described.*
 - **"Only taken moves"** applies to the Moves tab only; the Playbook tab still shows every move (untaken greyed out, see 28), as the book does (that's where you take new ones). *Default as described.*
