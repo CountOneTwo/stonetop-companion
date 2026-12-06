@@ -160,5 +160,8 @@
   "sheet.xpLine": "Enough to level up from here",
   "sheet.xpExtra": "{count} extra",
   "sheet.burnBrightly": "While you have this much, you can Burn Brightly: after any roll you make, spend 2 XP for +1 (max +1 per roll).",
-  "sheet.burnBrightlyButton": "Burn Brightly −2 XP"
+  "sheet.burnBrightlyButton": "Burn Brightly −2 XP",
+  "follower.instinct": "Instinct",
+  "follower.moves": "Moves",
+  "follower.rites": "Rites"
 }

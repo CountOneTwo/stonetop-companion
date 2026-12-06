@@ -492,7 +492,7 @@ describe('inserts', () => {
     expect(afon.find((b) => b.type === 'stats')).toMatchObject({ baseHp: 8, armor: 2, damageDie: 'd6' })
     expect(afon.find((b) => b.id === 'afon/damage')).toMatchObject({ text: { en: '<b>Damage</b> bronze hatchet d6 (<i>hand</i>)' } })
     expect(afon.find((b): b is TrackBlock => b.id === 'afon/hp')?.maximum).toBe(8)
-    expect(afon.filter((b) => b.type === 'choice').map((b) => b.type === 'choice' && b.options.length)).toEqual([4, 3, 3, 3]) // pronouns: he, she, they, ___
+    expect(afon.filter((b) => b.type === 'choice').map((b) => b.type === 'choice' && b.options.length)).toEqual([4, 2, 3, 3]) // pronouns: he, she, they, ___; "comes and goes in the Wood" is one option (p. 145)
   })
 
   it('makes every printed line (___) in an option or box a blank to write in', () => {

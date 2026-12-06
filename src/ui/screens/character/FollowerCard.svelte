@@ -1,7 +1,8 @@
 <!--
   One follower on the Sheet tab, the same for the Animal Companion, the Initiates of Danu and the Crew
   (decided 2026-12-06, core/followers.ts): name, HP and Loyalty to change, armor, damage with its
-  weapon and tags, their tags; for the Crew also their weapons, their own load and the individuals.
+  weapon and tags, their tags, their instinct; for the Crew also their weapons, their own load and the
+  individuals; for the Initiates their moves and the rites picked.
 -->
 <script lang="ts">
   import { loadLevel } from '../../../core/load'
@@ -32,6 +33,14 @@
     {/if}
   </p>
   {#if card.tags.length}<p class="tags"><strong>{t('follower.tags')}</strong> <em>{words(card.tags)}</em></p>{/if}
+  {#if card.instinct}<p class="tags"><strong>{t('follower.instinct')}</strong> {textIn(card.instinct, bookLanguage())}</p>{/if}
+  {#if card.moves.length}
+    <p class="tags"><strong>{t('follower.moves')}</strong></p>
+    <ul class="moves">
+      {#each card.moves as move, n (n)}<li>{textIn(move, bookLanguage())}</li>{/each}
+    </ul>
+  {/if}
+  {#if card.rites}<p class="tags"><strong>{t('follower.rites')}</strong> {textIn(card.rites, bookLanguage())}</p>{/if}
   {#if card.load !== undefined}
     <p class="tags"><strong>{t('follower.weapons')}</strong> {card.weapons.length ? words(card.weapons) : '–'}</p>
     <p class="tags">
@@ -64,5 +73,9 @@
   }
   .tags {
     margin: var(--space-1) 0 0;
+  }
+  .moves {
+    margin: 0;
+    padding-left: var(--space-5, 1.25rem);
   }
 </style>

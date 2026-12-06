@@ -137,6 +137,17 @@ export type PlaybookCorrections = {
   lineGroups?: Record<string, (number | { label: string; count: number })[]>
   /** lineGroups checked against the book (no more flag). */
   lineGroupsChecked?: boolean
+  /**
+   * Follower sheets: a lead-in for each "Pick 1 on each line" line (by follower id, one per line group),
+   * in the app's own words (the book prints "Pick 1 on each line" once for all; decided 2026-12-06).
+   */
+  lineLeads?: Record<string, { en: string; de: string }[]>
+  /** Follower sheets: options the extraction cut in two, joined again (the parts in order). */
+  joinOptions?: string[][]
+  /** Follower sheets: an option's German where the source's German lines split differently. */
+  optionGerman?: Record<string, string>
+  /** Follower sheets: a typo in an option fixed ("contary" → "contrary"). */
+  optionTypos?: Record<string, string>
 }
 
 /**
@@ -221,10 +232,32 @@ export const playbookCorrections: Record<string, PlaybookCorrections> = {
       'tormented rites of... blood fire sacred union': ['tormented', 'blood', 'fire', 'sacred union'],
       'imperious rites of... iron secret naming winter': ['imperious', 'iron', 'secret naming', 'winter'],
     },
+    // Checked against the book (p. 145, 2026-12-06): "comes and goes in the Wood" and "a big family
+    // has taken you in" are one option each; the German of some lines split differently.
+    joinOptions: [
+      ['comes and goes', 'in the Wood'],
+      ['a big family', 'has taken you in'],
+    ],
+    optionGerman: {
+      'just a child': 'noch ein Kind',
+      'on the cusp': 'an der Schwelle',
+      'comes and goes in the Wood': 'kommt und geht im Wald',
+      'a hut near town': 'eine Hütte nahe dem Dorf',
+      'a big family has taken you in': 'eine große Familie hat dich aufgenommen',
+      contrary: 'widerborstig',
+    },
+    optionTypos: { contary: 'contrary' },
+    lineLeads: {
+      enfys: [{ en: 'Age', de: 'Alter' }, { en: 'How they came to Danu', de: 'Wie sie zu Danu kamen' }, { en: 'Temperament', de: 'Wesen' }],
+      afon: [{ en: 'Where they live', de: 'Wo sie leben' }, { en: 'Manner', de: 'Auftreten' }, { en: 'Their rites', de: 'Ihre Riten' }],
+      gwendyl: [{ en: 'Where they live', de: 'Wo sie leben' }, { en: 'Manner', de: 'Auftreten' }, { en: 'Their rites', de: 'Ihre Riten' }],
+      olwin: [{ en: 'Your bond', de: 'Eure Verbindung' }, { en: 'Temperament', de: 'Wesen' }, { en: 'Their rites', de: 'Ihre Riten' }],
+      seren: [{ en: 'How folk see them', de: 'Wie man sie sieht' }, { en: 'Manner', de: 'Auftreten' }, { en: 'Their rites', de: 'Ihre Riten' }],
+    },
     lineGroups: {
       enfys: [3, 3, 4],
-      afon: [3, 3, { label: 'rites of...', count: 3 }],
-      gwendyl: [3, 4, { label: 'rites of...', count: 3 }],
+      afon: [2, 3, { label: 'rites of...', count: 3 }],
+      gwendyl: [2, 4, { label: 'rites of...', count: 3 }],
       olwin: [4, 4, { label: 'rites of...', count: 3 }],
       seren: [4, 3, { label: 'rites of...', count: 3 }],
     },

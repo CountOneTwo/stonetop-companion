@@ -1,6 +1,7 @@
 // The followers an insert gives, summed up the same way for the Sheet tab (decided 2026-12-06): name,
-// HP, Loyalty, armor, damage (with its weapon and tags), their main tags, and for the Crew their own
-// load and the individuals named. Three kinds of sheet, read each in its own way:
+// HP, Loyalty, armor, damage (with its weapon and tags), their main tags, their instinct, and for the
+// Crew their own load and the individuals named; for the Initiates also their moves and the rites
+// picked (decided 2026-12-06). Three kinds of sheet, read each in its own way:
 //   - a sheet with a type to pick (Animal Companion): numbers worked out by `followerStats`;
 //   - ready-made followers with a box each (Initiates of Danu): only the ones marked;
 //   - one group with its own numbers (Crew).
@@ -29,6 +30,12 @@ export type FollowerCard = {
   load?: number
   /** The Crew's individuals: name and tag. */
   individuals: LocalizedText[]
+  /** Their instinct, picked or printed ("to get distracted"). */
+  instinct?: LocalizedText
+  /** Their own moves as printed (the Initiates: "Speak with birds"). */
+  moves: LocalizedText[]
+  /** The rites picked (the Initiates: "rites of ecstasy" → "ecstasy"). */
+  rites?: LocalizedText
 }
 
 const plain = (html = '') => html.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim()
@@ -52,6 +59,12 @@ function pickedLabels(entry: Entry, choice: ChoiceBlock, values: Record<string, 
     }
     return [{ en: plain(option.label.en), ...(option.label.de ? { de: plain(option.label.de) } : {}) }]
   })
+}
+
+/** The instinct picked on a sheet with an Instinct list (Animal Companion, Crew). */
+function instinctOf(entry: Entry, values: Record<string, BlockValue>): LocalizedText | undefined {
+  const choice = find(entry.blocks, 'instinct', 'choice')
+  return choice ? pickedLabels(entry, choice, values)[0] : undefined
 }
 
 /** Animal Companion: name written (or the type), numbers worked out, traits that are tags. */
@@ -81,6 +94,8 @@ function companionCard(entry: Entry, values: Record<string, BlockValue>): Follow
     damageTags: stats.tags,
     tags,
     individuals: [],
+    instinct: instinctOf(entry, values),
+    moves: [],
   }
 }
 
@@ -94,6 +109,10 @@ function readyMadeCards(entry: Entry, values: Record<string, BlockValue>): Follo
       const stats = find(entry.blocks, `${id}/stats`, 'stats') as StatsBlock | undefined
       const damage = find(entry.blocks, `${id}/damage`, 'text') as TextBlock | undefined
       const tags = find(entry.blocks, `${id}/tags`, 'text') as TextBlock | undefined
+      const instinct = find(entry.blocks, `${id}/instinct`, 'text') as TextBlock | undefined
+      const afterLabel = (html = '') => plain(html).replace(/^\S+\s+/, '')
+      const moves = entry.blocks.filter((b): b is TextBlock => b.type === 'text' && b.style === 'bullet' && b.id.startsWith(`${id}/move`))
+      const rites = entry.blocks.find((b): b is ChoiceBlock => b.type === 'choice' && b.id.startsWith(`${id}/line`) && /rites/i.test(b.label.en))
       // "<b>Damage</b> bronze knife d4 (<i>hand</i>)": the weapon is what stands before the die.
       const weapon = (html = '') => plain(html).replace(/^\S+\s+/, '').replace(/\s*d\d+.*$/, '')
       const bracket = (html = '') => italics(/\(([^)]*)\)/.exec(html)?.[1] ?? '')
@@ -109,6 +128,9 @@ function readyMadeCards(entry: Entry, values: Record<string, BlockValue>): Follo
         damageTags: damage ? pairUp(bracket(damage.text.en), bracket(damage.text.de)) : [],
         tags: tags ? pairUp(italics(tags.text.en), italics(tags.text.de)) : [],
         individuals: [],
+        instinct: instinct ? { en: afterLabel(instinct.text.en), ...(instinct.text.de ? { de: afterLabel(instinct.text.de) } : {}) } : undefined,
+        moves: moves.map((m) => ({ en: plain(m.text.en), ...(m.text.de ? { de: plain(m.text.de) } : {}) })),
+        rites: rites ? pickedLabels(entry, rites, values)[0] : undefined,
       }
     })
 }
@@ -158,6 +180,8 @@ function groupCard(entry: Entry, values: Record<string, BlockValue>, entryOf: (i
     tags,
     load: totalLoad(gear),
     individuals,
+    instinct: instinctOf(entry, values),
+    moves: [],
   }
 }
 

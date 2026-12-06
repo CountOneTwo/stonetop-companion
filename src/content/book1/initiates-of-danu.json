@@ -197,8 +197,8 @@
           "id": "enfys/line-2",
           "type": "choice",
           "label": {
-            "en": "Pick 1 on each line",
-            "de": "Wähle 1 pro Zeile"
+            "en": "Age",
+            "de": "Alter"
           },
           "pick": 1,
           "options": [
@@ -206,14 +206,14 @@
               "id": "just-a-child",
               "label": {
                 "en": "just a child",
-                "de": "noch ein Kind an"
+                "de": "noch ein Kind"
               }
             },
             {
               "id": "on-the-cusp",
               "label": {
                 "en": "on the cusp",
-                "de": "der Schwelle"
+                "de": "an der Schwelle"
               }
             },
             {
@@ -229,8 +229,8 @@
           "id": "enfys/line-3",
           "type": "choice",
           "label": {
-            "en": "Pick 1 on each line",
-            "de": "Wähle 1 pro Zeile"
+            "en": "How they came to Danu",
+            "de": "Wie sie zu Danu kamen"
           },
           "pick": 1,
           "options": [
@@ -261,8 +261,8 @@
           "id": "enfys/line-4",
           "type": "choice",
           "label": {
-            "en": "Pick 1 on each line",
-            "de": "Wähle 1 pro Zeile"
+            "en": "Temperament",
+            "de": "Wesen"
           },
           "pick": 1,
           "options": [
@@ -461,30 +461,23 @@
           "id": "afon/line-2",
           "type": "choice",
           "label": {
-            "en": "Pick 1 on each line",
-            "de": "Wähle 1 pro Zeile"
+            "en": "Where they live",
+            "de": "Wo sie leben"
           },
           "pick": 1,
           "options": [
             {
-              "id": "comes-and-goes",
+              "id": "comes-and-goes-in-the-wood",
               "label": {
-                "en": "comes and goes",
-                "de": "kommt und geht"
-              }
-            },
-            {
-              "id": "in-the-wood",
-              "label": {
-                "en": "in the Wood",
-                "de": "im Wald eine Hütte"
+                "en": "comes and goes in the Wood",
+                "de": "kommt und geht im Wald"
               }
             },
             {
               "id": "a-hut-near-town",
               "label": {
                 "en": "a hut near town",
-                "de": "nahe dem Dorf"
+                "de": "eine Hütte nahe dem Dorf"
               }
             }
           ]
@@ -493,8 +486,8 @@
           "id": "afon/line-3",
           "type": "choice",
           "label": {
-            "en": "Pick 1 on each line",
-            "de": "Wähle 1 pro Zeile"
+            "en": "Manner",
+            "de": "Auftreten"
           },
           "pick": 1,
           "options": [
@@ -525,8 +518,8 @@
           "id": "afon/line-4",
           "type": "choice",
           "label": {
-            "en": "rites of...",
-            "de": "Riten der …"
+            "en": "Their rites",
+            "de": "Ihre Riten"
           },
           "pick": 1,
           "options": [
@@ -718,23 +711,16 @@
           "id": "gwendyl/line-2",
           "type": "choice",
           "label": {
-            "en": "Pick 1 on each line",
-            "de": "Wähle 1 pro Zeile"
+            "en": "Where they live",
+            "de": "Wo sie leben"
           },
           "pick": 1,
           "options": [
             {
-              "id": "a-big-family",
+              "id": "a-big-family-has-taken-you-in",
               "label": {
-                "en": "a big family",
-                "de": "eine große Familie"
-              }
-            },
-            {
-              "id": "has-taken-you-in",
-              "label": {
-                "en": "has taken you in",
-                "de": "hat dich aufgenommen"
+                "en": "a big family has taken you in",
+                "de": "eine große Familie hat dich aufgenommen"
               }
             },
             {
@@ -750,8 +736,8 @@
           "id": "gwendyl/line-3",
           "type": "choice",
           "label": {
-            "en": "Pick 1 on each line",
-            "de": "Wähle 1 pro Zeile"
+            "en": "Manner",
+            "de": "Auftreten"
           },
           "pick": 1,
           "options": [
@@ -789,8 +775,8 @@
           "id": "gwendyl/line-4",
           "type": "choice",
           "label": {
-            "en": "rites of...",
-            "de": "Riten der …"
+            "en": "Their rites",
+            "de": "Ihre Riten"
           },
           "pick": 1,
           "options": [
@@ -982,8 +968,8 @@
           "id": "olwin/line-2",
           "type": "choice",
           "label": {
-            "en": "Pick 1 on each line",
-            "de": "Wähle 1 pro Zeile"
+            "en": "Your bond",
+            "de": "Eure Verbindung"
           },
           "pick": 1,
           "options": [
@@ -1021,15 +1007,15 @@
           "id": "olwin/line-3",
           "type": "choice",
           "label": {
-            "en": "Pick 1 on each line",
-            "de": "Wähle 1 pro Zeile"
+            "en": "Temperament",
+            "de": "Wesen"
           },
           "pick": 1,
           "options": [
             {
-              "id": "contary",
+              "id": "contrary",
               "label": {
-                "en": "contary",
+                "en": "contrary",
                 "de": "widerborstig"
               }
             },
@@ -1060,8 +1046,8 @@
           "id": "olwin/line-4",
           "type": "choice",
           "label": {
-            "en": "rites of...",
-            "de": "Riten der …"
+            "en": "Their rites",
+            "de": "Ihre Riten"
           },
           "pick": 1,
           "options": [
@@ -1253,8 +1239,8 @@
           "id": "seren/line-2",
           "type": "choice",
           "label": {
-            "en": "Pick 1 on each line",
-            "de": "Wähle 1 pro Zeile"
+            "en": "How folk see them",
+            "de": "Wie man sie sieht"
           },
           "pick": 1,
           "options": [
@@ -1292,8 +1278,8 @@
           "id": "seren/line-3",
           "type": "choice",
           "label": {
-            "en": "Pick 1 on each line",
-            "de": "Wähle 1 pro Zeile"
+            "en": "Manner",
+            "de": "Auftreten"
           },
           "pick": 1,
           "options": [
@@ -1324,8 +1310,8 @@
           "id": "seren/line-4",
           "type": "choice",
           "label": {
-            "en": "rites of...",
-            "de": "Riten der …"
+            "en": "Their rites",
+            "de": "Ihre Riten"
           },
           "pick": 1,
           "options": [

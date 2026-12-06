@@ -442,10 +442,26 @@ function convertInitiates(markers: Marker[], blocks: Block[], uniqueId: UniqueId
     }
     blocks.push({ id: uniqueId(`${id}/hp`), type: 'track', label: english('HP'), style: 'number', ...((maxHp ?? stats.baseHp) !== undefined ? { maximum: maxHp ?? stats.baseHp } : {}) })
 
+    const taken = new Set<string>()
+    // Options the extraction cut in two, joined again; typos fixed.
+    for (const parts of corrections.joinOptions ?? []) {
+      const at = options.findIndex((_, i) => parts.every((part, n) => plainText(options[i + n] ?? '') === part))
+      if (at >= 0) options.splice(at, parts.length, parts.join(' '))
+    }
+    for (const [typo, fixed] of Object.entries(corrections.optionTypos ?? {})) {
+      const at = options.findIndex((o) => plainText(o) === typo)
+      if (at >= 0) options[at] = fixed
+    }
+    /** An option with its German where the source's German lines split differently. */
+    const lineOption = (raw: string) => {
+      const made = option(raw, taken)
+      const de = corrections.optionGerman?.[plainText(raw)]
+      return de ? { ...made, label: { ...made.label, de } } : made
+    }
     // "Pick 1 on each line": the pronouns, then the lines grouped by meaning.
     const groups = corrections.lineGroups?.[id]
+    const leads = corrections.lineLeads?.[id]
     const lineChoices: ChoiceBlock[] = []
-    const taken = new Set<string>()
     // "□ he □ she □ they □ ___": the last box is a line to write your own (Book I p. 145).
     if (pronouns.length) {
       lineChoices.push({ id: uniqueId(`${id}/pronouns`), type: 'choice', label: english('Pronouns'), pick: 1, options: [...pronouns.map((p) => option(p, taken)), { id: 'write-in', label: english('___'), blank: true }] })
@@ -458,8 +474,8 @@ function convertInitiates(markers: Marker[], blocks: Block[], uniqueId: UniqueId
       let at = 0
       groups.forEach((group, n) => {
         const count = typeof group === 'number' ? group : group.count
-        const label = typeof group === 'number' ? 'Pick 1 on each line' : group.label
-        lineChoices.push({ id: uniqueId(`${id}/line-${n + 2}`), type: 'choice', label: english(label), pick: 1, options: options.slice(at, at + count).map((o) => option(o, taken)) })
+        const label = leads?.[n] ?? english(typeof group === 'number' ? 'Pick 1 on each line' : group.label)
+        lineChoices.push({ id: uniqueId(`${id}/line-${n + 2}`), type: 'choice', label, pick: 1, options: options.slice(at, at + count).map(lineOption) })
         at += count
       })
       if (!corrections.lineGroupsChecked) {

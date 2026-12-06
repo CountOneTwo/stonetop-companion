@@ -79,6 +79,9 @@
     - *Default:* the level is the one on the sheet when picking; lowering the level later doesn't take a move away (as with the playbook's own moves, rule checks come later, RULE_CHECKS.md).
     - *Default:* a starting move printed ticked on another playbook counts as not taken for this character, so it can be picked.
 
+50. **Initiates of Danu, the lines to pick** (2026-12-06, later): the book prints "Pick 1 on each line" once for all; each line now has a short lead-in of the app's own: Enfys *Age*, *How they came to Danu*, *Temperament*; Afon and Gwendyl *Where they live*, *Manner*; Olwin *Your bond*, *Temperament*; Seren *How folk see them*, *Manner*; and *Their rites* above the rites. Checked against the book (p. 145) on the way: "comes and goes in the Wood" and "a big family has taken you in" are one option each (the extraction had cut them in two), some German was split in the wrong place ("noch ein Kind" / "an der Schwelle"), and the book's typo "contary" now reads "contrary". *Open:* an Olwin saved with "contary" picked needs it picked again.
+51. **Followers on the Sheet tab, more** (2026-12-06, later): every follower card shows their **instinct** (picked on the Animal Companion and the Crew, printed on the Initiates); the Initiates' cards also list their **moves** and the **rites** picked.
+
 ## Still open (my questions from the first round, not yet answered)
 - **Introduction questions: one field each.** A filled-in answer counts as the box ticked, so there is no separate box. *Default as described.*
 - **"Only taken moves"** applies to the Moves tab only; the Playbook tab still shows every move (untaken greyed out, see 28), as the book does (that's where you take new ones). *Default as described.*

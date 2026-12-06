@@ -160,5 +160,8 @@
   "sheet.xpLine": "Ab hier genug für den Stufenaufstieg",
   "sheet.xpExtra": "{count} zusätzlich",
   "sheet.burnBrightly": "Solange du so viele hast, kannst du Hell Brennen: Nach einem eigenen Wurf gib 2 EP aus für +1 (höchstens +1 pro Wurf).",
-  "sheet.burnBrightlyButton": "Hell Brennen −2 EP"
+  "sheet.burnBrightlyButton": "Hell Brennen −2 EP",
+  "follower.instinct": "Instinkt",
+  "follower.moves": "Spielzüge",
+  "follower.rites": "Riten"
 }

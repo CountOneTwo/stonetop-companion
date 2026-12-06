@@ -39,6 +39,15 @@ describe('follower cards', () => {
     expect(afon.weapons).toEqual([{ en: 'bronze hatchet', de: 'Bronzebeil' }])
     expect(en(afon.damageTags)).toEqual(['hand'])
     expect(en(afon.tags)).toEqual(['Fae-wise', 'devious', 'magical', 'self-sufficient', 'stealthy'])
+    expect(afon.instinct).toEqual({ en: 'to act impulsively', de: expect.any(String) })
+    expect(en(afon.moves)).toEqual(['Weave a minor glamor', 'Appear or disappear unexpectedly', 'Speak an uncomfortable truth'])
+    expect(afon.rites).toBeUndefined()
+  })
+  it('shows the rites picked and the instinct picked', () => {
+    const [afon] = followerCards(get('insert/initiates-of-danu'), { 'insert/initiates-of-danu#afon/picked': true, 'insert/initiates-of-danu#afon/line-4': ['moonlight'] }, entryOf)
+    expect(afon.rites?.en).toBe('moonlight')
+    const [crew] = followerCards(get('insert/crew'), { 'insert/crew#instinct': ['to-hew-to-tradition-and-superstition'] }, entryOf)
+    expect(crew.instinct?.en).toBe('To hew to tradition and superstition')
   })
   it('sums up the Crew: tags, armor and weapons from their own gear, their load, the individuals', () => {
     const crew = get('insert/crew')
@@ -94,5 +103,21 @@ describe('picking 2 or 3 Initiates', () => {
     const groups = pickGroups(initiates.blocks, id, { [`${id}#afon/picked`]: true, [`${id}#seren/picked`]: true, [`${id}#fellow-initiates:count`]: 2 })
     expect(isFolded(initiates.blocks.find((b) => b.id === 'heading/enfys')!, groups)).toBe(true)
     expect(isFolded(initiates.blocks.find((b) => b.id === 'heading/afon')!, groups)).toBe(false)
+  })
+})
+
+describe('the Initiates’ lines to pick', () => {
+  const initiates = get('insert/initiates-of-danu')
+  const line = (id: string) => initiates.blocks.find((b): b is ChoiceBlock => b.type === 'choice' && b.id === id)!
+  it('each line has a lead-in, and the options cut in two are whole again', () => {
+    expect(line('enfys/line-2').label).toEqual({ en: 'Age', de: 'Alter' })
+    expect(line('afon/line-4').label).toEqual({ en: 'Their rites', de: 'Ihre Riten' })
+    expect(line('afon/line-2').options.map((o) => o.label)).toEqual([
+      { en: 'comes and goes in the Wood', de: 'kommt und geht im Wald' },
+      { en: 'a hut near town', de: 'eine Hütte nahe dem Dorf' },
+    ])
+    expect(line('gwendyl/line-2').options.map((o) => o.label.en)).toEqual(['a big family has taken you in', 'lives alone'])
+    expect(line('enfys/line-2').options.map((o) => o.label.de)).toEqual(['noch ein Kind', 'an der Schwelle', 'jung erwachsen'])
+    expect(line('olwin/line-3').options[0].label).toEqual({ en: 'contrary', de: 'widerborstig' })
   })
 })
