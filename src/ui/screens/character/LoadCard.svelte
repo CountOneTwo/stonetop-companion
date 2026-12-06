@@ -19,14 +19,20 @@
   const inserts = $derived(character.insertIds.map(getEntry).filter((e) => e !== undefined))
   const inventory = getEntry(inventoryInsertId)
   const loadChoice = inventory?.blocks.find((b) => b.type === 'choice' && b.id === 'load')
-  const prosperityChoice = inventory?.blocks.find((b) => b.type === 'choice' && b.id === 'prosperity')
 
   const carried = $derived(carriedThings([playbook, ...inserts, inventory].filter((e) => e !== undefined), sheet.values, getEntry))
   const total = $derived(totalLoad(carried))
   const level = $derived(loadLevel(total))
   const prosperity = $derived(prosperityOf(sheet.values))
-  const prosperityLabel = $derived(
-    prosperityChoice?.type === 'choice' && prosperity !== undefined ? prosperityChoice.options.find((o) => o.id === (prosperity < 0 ? 'minus-1' : `plus-${prosperity}`))?.label : undefined,
+  // In plain words, not the book's shorthand "+2 x=2 piercing" (asked by the user, 2026-12-06).
+  const prosperityText = $derived(
+    prosperity === undefined
+      ? undefined
+      : prosperity < 0
+        ? t('gear.prosperityCrude', { value: String(prosperity) })
+        : prosperity === 0
+          ? t('gear.prosperityNone')
+          : t('gear.prosperityPiercing', { value: `+${prosperity}`, x: String(prosperity) }),
   )
   const levelLabel = $derived(loadChoice?.type === 'choice' ? loadChoice.options[level]?.label : undefined)
 </script>
@@ -40,7 +46,7 @@
   </p>
   <p class="prosperity" class:bad={prosperity !== undefined && prosperity < 0}>
     {t('gear.prosperity')}:
-    {#if prosperityLabel}<BookText text={prosperityLabel} />{:else}<span class="muted">{t('gear.noProsperity')}</span>{/if}
+    {#if prosperityText}{prosperityText}{:else}<span class="muted">{t('gear.noProsperity')}</span>{/if}
   </p>
   <h4>{t('gear.carried')}</h4>
   {#if carried.length}<CarriedList things={carried} {prosperity} />{:else}<p class="muted">{t('gear.nothingCarried')}</p>{/if}
