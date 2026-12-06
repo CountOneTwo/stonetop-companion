@@ -158,6 +158,12 @@ export type TrackBlock = BlockBase & {
   label: LocalizedText
   style: 'number' | 'boxes'
   maximum?: number
+  /**
+   * The boxes follow the steading's Prosperity ticked on the Inventory: (base + Prosperity) × times
+   * ("Supplies (4+Prosperity uses)"; the Crew's: per crew member, 6 of them). `maximum` is what the
+   * book prints, used while no Prosperity is ticked.
+   */
+  prosperityUses?: { base: number; times?: number }
 }
 
 /** A free text field: name, look, notes. */

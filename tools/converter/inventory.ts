@@ -63,7 +63,9 @@ function item(lineHtml: string, small: boolean, page: number | undefined): Entry
   const boxes = (details.match(/○/g) ?? []).length
   if (boxes > 0) {
     const label = /hours/.test(details) ? 'Hours' : /uses/.test(details) ? 'Uses' : /all out/.test(details) ? 'Ammo' : 'Marks'
-    blocks.push({ id: 'uses', type: 'track', label: english(label), style: 'boxes', maximum: boxes } satisfies TrackBlock)
+    // "4+Prosperity uses": the boxes follow the Prosperity (decided 2026-12-06, the user).
+    const plus = /(\d+)\s*\+\s*Prosperity uses/i.exec(details)
+    blocks.push({ id: 'uses', type: 'track', label: english(label), style: 'boxes', maximum: boxes, ...(plus ? { prosperityUses: { base: Number(plus[1]) } } : {}) } satisfies TrackBlock)
   }
   return {
     id: `item/${slug(plainText(name))}`,

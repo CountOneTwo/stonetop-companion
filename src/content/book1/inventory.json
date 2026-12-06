@@ -630,7 +630,10 @@
             "de": "Anwendungen"
           },
           "style": "boxes",
-          "maximum": 6
+          "maximum": 6,
+          "prosperityUses": {
+            "base": 4
+          }
         }
       ],
       "links": [
@@ -670,7 +673,10 @@
             "de": "Anwendungen"
           },
           "style": "boxes",
-          "maximum": 6
+          "maximum": 6,
+          "prosperityUses": {
+            "base": 4
+          }
         }
       ],
       "links": [
@@ -710,7 +716,10 @@
             "de": "Anwendungen"
           },
           "style": "boxes",
-          "maximum": 6
+          "maximum": 6,
+          "prosperityUses": {
+            "base": 4
+          }
         }
       ],
       "links": [

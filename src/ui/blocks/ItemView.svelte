@@ -6,7 +6,7 @@
 -->
 <script lang="ts">
   import type { ItemBlock, LocalizedText } from '../../core/model'
-  import { takeableFromUndefined, undefinedReference } from '../../core/load'
+  import { prosperityOf, takeableFromUndefined, undefinedReference, withPiercing } from '../../core/load'
   import { timesTicked, valueReference } from '../../core/sheet'
   import { t } from '../../texts/texts'
   import BookText from './BookText.svelte'
@@ -40,7 +40,7 @@
     <Tick checked={marked > 0} disabled={sheet.readonly} label={t('sheet.smallItem')} onclick={() => mark(marked > 0 ? 0 : 1)} />
   {/if}
   {#if name}<span class="name"><BookText text={name} /></span>{/if}
-  {#if block.details}<span class:details={!!name}><BookText text={block.details} /></span>{/if}
+  {#if block.details}<span class:details={!!name}><BookText text={withPiercing(block.details, prosperityOf(sheet.values))} /></span>{/if}
   {#if offer > 0}
     <span class="offer" role="group">
       {block.small ? t('gear.fromUndefinedSmall') : t('gear.fromUndefined', { count: offer })}

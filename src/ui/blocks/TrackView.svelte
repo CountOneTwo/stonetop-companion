@@ -8,6 +8,7 @@
 <script lang="ts">
   import { textIn, type TrackBlock } from '../../core/model'
   import { clampTrack, trackShape, trackValue, valueReference } from '../../core/sheet'
+  import { trackMaximum } from '../../core/load'
   import { bookLanguage } from '../../texts/language.svelte'
   import { t } from '../../texts/texts'
   import BookText from './BookText.svelte'
@@ -17,11 +18,13 @@
   let { block, entryId, prefix = '', compact = false, tile = false }: { block: TrackBlock; entryId: string; prefix?: string; compact?: boolean; tile?: boolean } = $props()
   const sheet = useSheet()
   const reference = $derived(valueReference(entryId, block.id, prefix))
-  const value = $derived(trackValue(sheet.values[reference], block))
+  // Uses that follow the Prosperity ("4+Prosperity uses") get as many boxes as that is (decided 2026-12-06).
+  const shaped = $derived({ ...block, maximum: trackMaximum(block, sheet.values) })
+  const value = $derived(trackValue(sheet.values[reference], shaped))
   const name = $derived(textIn(block.label, bookLanguage()))
 
   function change(to: number) {
-    sheet.set(reference, clampTrack(to, block))
+    sheet.set(reference, clampTrack(to, shaped))
   }
 </script>
 
@@ -58,7 +61,7 @@
   <div class="track boxes">
     <span class="label"><BookText text={block.label} /></span>
     <span class="row">
-      {#each { length: block.maximum ?? 5 } as _, index (index)}
+      {#each { length: shaped.maximum ?? 5 } as _, index (index)}
         <Tick checked={value > index} shape={trackShape(block)} disabled={sheet.readonly} label={`${name} ${index + 1}`} onclick={() => change(value === index + 1 ? index : index + 1)} />
       {/each}
     </span>

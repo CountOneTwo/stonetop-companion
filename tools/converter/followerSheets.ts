@@ -292,7 +292,7 @@ function convertOneFollower(markers: Marker[], blocks: Block[], uniqueId: Unique
         const label = (fix?.label ?? h.replace(/^◇+\s*/, '')).replace(/◇/g, '○')
         const uses = fix?.uses ?? (label.match(/○/g) ?? []).length
         const item: ChoiceOption = { ...option(label, choice.taken), load }
-        if (uses) item.details = [{ id: `${item.id}-uses`, type: 'track', label: english(/all out/.test(label) ? 'Ammo' : 'Uses'), style: 'boxes', maximum: uses }]
+        if (uses) item.details = [{ id: `${item.id}-uses`, type: 'track', label: english(/all out/.test(label) ? 'Ammo' : 'Uses'), style: 'boxes', maximum: uses, ...(fix?.prosperityUses ? { prosperityUses: fix.prosperityUses } : {}) }]
         choice.options.push(item)
         choice.pick = choice.options.length
       } else if (/^•\s*/.test(h) && choice) {

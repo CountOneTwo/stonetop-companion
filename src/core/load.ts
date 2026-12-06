@@ -140,12 +140,25 @@ export function prosperityOf(values: Record<string, BlockValue>): number | undef
   return m[1] === 'minus' ? -Number(m[2]) : Number(m[2])
 }
 
-/** "x piercing" with the Prosperity's x put in: x is the Prosperity, at least 0 ("+2 x=2 piercing"). */
+/**
+ * The Prosperity put into a thing's tags: "x piercing" gets x (the Prosperity, at least 0; "+2 x=2
+ * piercing"), and "4+Prosperity uses" says how many that is ("4+Prosperity = 6 uses").
+ */
 export function withPiercing(text: LocalizedText, prosperity: number | undefined): LocalizedText {
   if (prosperity === undefined) return text
   const x = String(Math.max(0, prosperity))
-  const put = (line: string) => line.replace(/<i>x<\/i>(?=\s)|\bx(?=\s+(piercing|durchdringend))/g, x)
+  const put = (line: string) =>
+    line
+      .replace(/<i>x<\/i>(?=\s)|\bx(?=\s+(piercing|durchdringend))/g, x)
+      .replace(/(\d+)\s*\+\s*(Prosperity|Wohlstand)/g, (_, base: string, word: string) => `${base}+${word} = ${Math.max(0, Number(base) + prosperity)}`)
   return { en: put(text.en), ...(text.de ? { de: put(text.de) } : {}) }
+}
+
+/** How many boxes a track has: for uses that follow the Prosperity, (base + Prosperity) × times. */
+export function trackMaximum(track: TrackBlock, values: Record<string, BlockValue>): number | undefined {
+  const prosperity = track.prosperityUses ? prosperityOf(values) : undefined
+  if (!track.prosperityUses || prosperity === undefined) return track.maximum
+  return Math.max(0, track.prosperityUses.base + prosperity) * (track.prosperityUses.times ?? 1)
 }
 
 /** Where the Inventory's Undefined ◇ and Undefined small items □ are stored. */

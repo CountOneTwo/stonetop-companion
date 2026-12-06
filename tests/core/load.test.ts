@@ -1,7 +1,7 @@
 // What a character carries, the load level it comes to, the weapons among it; followers on the Sheet.
 import { describe, expect, it } from 'vitest'
-import type { BlockValue, Entry } from '../../src/core/model'
-import { carriedThings, isWeapon, loadLevel, prosperityOf, rangesOf, takeableFromUndefined, totalLoad, withPiercing, withoutCircles } from '../../src/core/load'
+import type { BlockValue, Entry, TrackBlock } from '../../src/core/model'
+import { carriedThings, isWeapon, loadLevel, prosperityOf, rangesOf, takeableFromUndefined, totalLoad, trackMaximum, withPiercing, withoutCircles } from '../../src/core/load'
 import { blocksFor, sheetParts } from '../../src/core/sheet'
 
 const files = import.meta.glob<{ entries: Entry[] }>('../../src/content/book1/*.json', { eager: true, import: 'default' })
@@ -132,5 +132,22 @@ describe('rangesOf (the range guide)', () => {
     expect(rangesOf('Torch', '(lasts ~1 hour; <i>reach</i>, <i>area</i>)')).toEqual(['reach'])
     expect(rangesOf('Spear', 'iron (<i>close</i>, <i>thrown</i>, <i>x</i> piercing)')).toEqual(['close'])
     expect(rangesOf('Shield', '(+1 armor)')).toEqual([])
+  })
+})
+
+describe('uses that follow the Prosperity (decided 2026-12-06)', () => {
+  it('gives supplies 4+Prosperity boxes, the book’s 6 while none is ticked', () => {
+    const supplies = entry('item/supplies')!
+    const uses = supplies.blocks.find((b) => b.type === 'track')! as TrackBlock
+    expect(trackMaximum(uses, {})).toBe(6)
+    expect(trackMaximum(uses, { 'insert/inventory#prosperity': ['minus-1'] })).toBe(3)
+    expect(trackMaximum(uses, { 'insert/inventory#prosperity': ['plus-3'] })).toBe(7)
+  })
+  it('gives the Crew 4+Prosperity uses for each of six', () => {
+    const crew = JSON.stringify(entry('insert/crew'))
+    expect(crew).toContain('"prosperityUses":{"base":4,"times":6}')
+  })
+  it('says how many 4+Prosperity is', () => {
+    expect(withPiercing({ en: '(4+Prosperity uses)', de: '(4+Wohlstand Anwendungen)' }, 1)).toEqual({ en: '(4+Prosperity = 5 uses)', de: '(4+Wohlstand = 5 Anwendungen)' })
   })
 })

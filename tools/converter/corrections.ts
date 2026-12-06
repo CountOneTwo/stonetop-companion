@@ -123,7 +123,7 @@ export type PlaybookCorrections = {
   /** Follower sheets: how many blank lines end a list, by its label, if more than 1 (Crew: 3 under Tags). */
   writeInCounts?: Record<string, number>
   /** Follower sheets: inventory items the source got wrong, by name: the label as printed, and its ○ to mark off. */
-  inventoryFixes?: Record<string, { label?: string; uses?: number }>
+  inventoryFixes?: Record<string, { label?: string; uses?: number; prosperityUses?: { base: number; times?: number } }>
   /** Follower sheets: the inventory's lines to write on, missing from the source: the load printed in front of each. */
   inventoryBlankLines?: number[]
   /** Animal Companion: more trait picks for each time a move is taken (Magnificent Specimen: "2 additional options"). */
@@ -269,7 +269,8 @@ export const playbookCorrections: Record<string, PlaybookCorrections> = {
     inventoryFixes: {
       'Bow & iron arrows': { label: '<b>Bow & iron arrows</b> (<i>near</i>, <i>x</i> piercing, ○ low ammo, ○ all out)', uses: 2 },
       // 2 rows of 3 × 6: 6 uses for each of the crew's half-dozen.
-      Supplies: { uses: 36 },
+      // "4+Prosperity uses per crew member": follows the Prosperity (decided 2026-12-06).
+      Supplies: { uses: 36, prosperityUses: { base: 4, times: 6 } },
     },
     inventoryBlankLines: [1, 1, 1, 2, 2, 2],
   },

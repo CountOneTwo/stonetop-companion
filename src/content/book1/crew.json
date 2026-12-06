@@ -470,7 +470,11 @@
                     "de": "Anwendungen"
                   },
                   "style": "boxes",
-                  "maximum": 36
+                  "maximum": 36,
+                  "prosperityUses": {
+                    "base": 4,
+                    "times": 6
+                  }
                 }
               ]
             },
