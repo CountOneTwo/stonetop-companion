@@ -9,6 +9,8 @@
   "sheet.appExtra": "Not in the book: added by the app",
   "sheet.pick": "pick {count}",
   "sheet.pickRange": "pick {from}–{to}",
+  "sheet.pickWord": "pick",
+  "sheet.pickCount": "Pick {count}, then fold away the rest",
   "sheet.load": "Load",
   "sheet.less": "{name} −1",
   "sheet.more": "{name} +1",

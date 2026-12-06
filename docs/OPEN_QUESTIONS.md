@@ -40,6 +40,9 @@
 31. **Servants of Daagon**: in **both** categories, corrupted and emanation (their text says "either"). Done: a monster tagged "either corrupted or emanation" gets both type tags.
 32. **Naming without a field** (the ghost's Terrible Purpose: "Name the person or persons who must pay."): searched all content. Fixed: the 3 "Name the …" lines of the ghost and of the revenant are fields now; 6 arcanum boxes where you name or learn a name that stays get a write-in line (Storm markings: "Name an NPC… whose regard you value"; the Flying cloak's, Hand of Aals-Sannan's, Flesh is like clay's and Green Lord's shade's "learn the name of…"; Little friend's "describe and name the tiny spirit-construct"). Left without: "Name a foe…" and the like inside moves (one use each). The questions the Marshal's war stories and the Ranger's "Something wicked" ask are options to tick (the book prints them so); answering them is for the introductions.
 
+33. **"Pick 2–3"**: tap the number you want (2 | 3, starts at the most, remembered per choice); the rest fold away after that many. Settling on 1 makes it a pick-1 (picking another replaces the first). Not for lists of write-in lines ("up to 8" possessions). Done.
+34. **Less vertical space for choices**: the count sits left of the options, short options stand side by side. Done.
+
 ## Still open (my questions from the first round, not yet answered)
 - **Introduction questions: one field each.** A filled-in answer counts as the box ticked, so there is no separate box. *Default as described.*
 - **"Only taken moves"** applies to the Moves tab only; the Playbook tab still shows every move (untaken greyed out, see 28), as the book does (that's where you take new ones). *Default as described.*

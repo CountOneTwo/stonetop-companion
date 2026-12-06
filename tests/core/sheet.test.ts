@@ -5,6 +5,9 @@ import {
   blankTextReference,
   blocksFor,
   choiceLabelsDrawn,
+  hasShortOptions,
+  pickCount,
+  pickCounts,
   clampTrack,
   keyNumbers,
   pickedOptions,
@@ -137,5 +140,30 @@ describe('choiceLabelsDrawn', () => {
   })
   it('leaves out a label that repeats the option it belongs to', () => {
     expect(choiceLabelsDrawn([choice('a', 'Weapons of war')], 'Weapons of war').size).toBe(0)
+  })
+})
+
+describe('pick 2–3', () => {
+  const range: ChoiceBlock = { ...pickTwo, pick: 3, minimumPick: 2 }
+  it('offers the numbers of a range, none for a fixed count or for lines to write on', () => {
+    expect(pickCounts(range)).toEqual([2, 3])
+    expect(pickCounts({ ...range, minimumPick: 0 })).toEqual([1, 2, 3])
+    expect(pickCounts(pickTwo)).toEqual([])
+    expect(pickCounts({ ...range, options: [{ id: 'w', label: { en: '___' }, blank: true }] })).toEqual([])
+  })
+  it('folds away after the number settled on, else after the most', () => {
+    expect(pickCount(undefined, range)).toBe(3)
+    expect(pickCount(2, range)).toBe(2)
+    expect(pickCount(7, range)).toBe(3)
+  })
+  it('makes a choice settled on 1 behave like a radio button', () => {
+    expect(toggleOption(['a'], 'b', range, 1)).toEqual(['b'])
+    expect(toggleOption(['a'], 'b', range, 2)).toEqual(['a', 'b'])
+  })
+  it('puts short options side by side, not long ones or ones with text under them', () => {
+    expect(hasShortOptions(pickOne)).toBe(true)
+    expect(hasShortOptions({ ...pickOne, options: [{ id: 'w', label: { en: '___' }, blank: true }] })).toBe(false)
+    expect(hasShortOptions({ ...pickOne, options: [{ id: 'a', label: { en: '... loved, well-used, dripping with offerings' } }] })).toBe(false)
+    expect(hasShortOptions({ ...pickOne, options: [{ id: 'a', label, details: [{ id: 't', type: 'text', style: 'paragraph', text: label }] }] })).toBe(false)
   })
 })

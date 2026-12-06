@@ -69,10 +69,41 @@ export function pickedOptions(value: BlockValue | undefined, choice: ChoiceBlock
  * Ticks or unticks one option. A "pick 1" choice behaves like a radio button: picking another
  * replaces the first. Larger picks never block a tick: going over is a warning later (RULE_CHECKS.md).
  */
-export function toggleOption(picked: string[], optionId: string, choice: ChoiceBlock): string[] {
+export function toggleOption(picked: string[], optionId: string, choice: ChoiceBlock, count = choice.pick): string[] {
   if (picked.includes(optionId)) return picked.filter((id) => id !== optionId)
-  if (choice.pick === 1) return [optionId]
+  if (count === 1) return [optionId]
   return [...picked, optionId]
+}
+
+/** Where the number settled on for a "pick 2–3" choice is stored. */
+export function pickCountReference(reference: string): string {
+  return `${reference}:count`
+}
+
+/**
+ * The numbers a "pick 2–3" choice lets the player settle on, so the other options fold away after
+ * that many (decided 2026-12-06). None for a fixed count, or for lines to write on ("up to 8").
+ */
+export function pickCounts(choice: ChoiceBlock): number[] {
+  if (choice.minimumPick === undefined) return []
+  if (choice.options.every((option) => option.blank && option.label.en.trim() === '___')) return []
+  const from = Math.max(choice.minimumPick, 1)
+  return from < choice.pick ? Array.from({ length: choice.pick - from + 1 }, (_, i) => from + i) : []
+}
+
+/** The number of picks after which the other options fold away: the one settled on, or else the most. */
+export function pickCount(value: BlockValue | undefined, choice: ChoiceBlock): number {
+  return typeof value === 'number' && pickCounts(choice).includes(value) ? value : choice.pick
+}
+
+/**
+ * Options short enough to stand side by side, as the book prints them ("dark hair · bald · braids"):
+ * every option of the choice is a few words with nothing under it (decided 2026-12-06). A list of
+ * nothing but lines to write on (the Inventory's possessions) keeps one line each.
+ */
+export function hasShortOptions(choice: ChoiceBlock): boolean {
+  if (choice.options.every((option) => option.blank && option.label.en.trim() === '___')) return false
+  return choice.options.every((option) => !option.details?.length && option.label.en.replace(/<[^>]+>/g, '').length <= 28)
 }
 
 /** A track's number before it was ever changed: HP starts full, level starts at 1, everything else at 0. */

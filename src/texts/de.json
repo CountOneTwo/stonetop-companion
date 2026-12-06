@@ -9,6 +9,8 @@
   "sheet.appExtra": "Nicht im Buch: von der App ergänzt",
   "sheet.pick": "wähle {count}",
   "sheet.pickRange": "wähle {from}–{to}",
+  "sheet.pickWord": "wähle",
+  "sheet.pickCount": "{count} wählen, dann den Rest einklappen",
   "sheet.load": "Last",
   "sheet.less": "{name} −1",
   "sheet.more": "{name} +1",
