@@ -26,6 +26,8 @@ export type MonsterCorrections = {
   /** Monsters printed without an instinct, or without moves (checked in the book), by name. */
   noInstinct?: string[]
   noMoves?: string[]
+  /** Text where a source line runs on into the next one (a move into the description): the line is split before it. */
+  splitLinesBefore?: string[]
 }
 
 /**
@@ -82,7 +84,11 @@ export function convertMonsters(text: string, file: string, corrections: Monster
   const source = parseSource(text)
   const region = source.title
   const regionSlug = slug(region)
-  const markers = source.markers.filter((m) => m.tag !== 'PB')
+  const markers = source.markers.filter((m) => m.tag !== 'PB').flatMap((m): Marker[] => {
+    const html = m.args[0] ?? ''
+    const at = (corrections.splitLinesBefore ?? []).map((text) => html.indexOf(text)).find((i) => i > 0)
+    return at ? [{ ...m, args: [html.slice(0, at).trim(), ...m.args.slice(1)] }, { ...m, args: [html.slice(at).trim(), ...m.args.slice(1)] }] : [m]
+  })
   const entries: Entry[] = []
   const unnamed = [...(corrections.names ?? [])]
   let page: number | undefined

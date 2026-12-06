@@ -24581,16 +24581,25 @@
           }
         },
         {
-          "id": "move/savage-a-fallen-foe-6-feet",
+          "id": "move/savage-a-fallen-foe",
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "Savage a fallen foe 6 feet long, with segmented bodies and too many legs. Scythe-like forelimbs. Feathery antennae that caress the air and quiver when they sense prey. No eyes, just red crystal pulsing within its skull. No mouth, for it never eats and lives on hate and malice.",
-            "de": "Einen gefallenen Feind zerfleischen 2 Meter lang, mit gegliederten Körpern und zu vielen Beinen. Sichelartige Vordergliedmaßen. Gefiederte Fühler, die die Luft streicheln und zittern, wenn sie Beute spüren. Keine Augen, nur roter Kristall, der in ihrem Schädel pulsiert. Kein Mund, denn sie fressen nie und leben von Hass und Bosheit."
+            "en": "Savage a fallen foe",
+            "de": "Einen gefallenen Feind zerfleischen"
           }
         },
         {
           "id": "text",
+          "type": "text",
+          "style": "paragraph",
+          "text": {
+            "en": "6 feet long, with segmented bodies and too many legs. Scythe-like forelimbs. Feathery antennae that caress the air and quiver when they sense prey. No eyes, just red crystal pulsing within its skull. No mouth, for it never eats and lives on hate and malice.",
+            "de": "2 Meter lang, mit gegliederten Körpern und zu vielen Beinen. Sichelartige Vordergliedmaßen. Gefiederte Fühler, die die Luft streicheln und zittern, wenn sie Beute spüren. Keine Augen, nur roter Kristall, der in ihrem Schädel pulsiert. Kein Mund, denn sie fressen nie und leben von Hass und Bosheit."
+          }
+        },
+        {
+          "id": "text-2",
           "type": "text",
           "style": "paragraph",
           "text": {
@@ -24599,7 +24608,7 @@
           }
         },
         {
-          "id": "text-2",
+          "id": "text-3",
           "type": "text",
           "style": "paragraph",
           "text": {

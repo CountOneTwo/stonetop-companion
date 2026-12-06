@@ -327,4 +327,6 @@ export const monsterCorrections: Record<string, MonsterCorrections> = {
   'primordial-powers': { noMoves: ['Base archon'] },
   // p. 397: the skull icon (undead) is missing in the source.
   'the-stream': { types: { 'The Quiet Twins': 'undead' } },
+  // pp. 348–349: the Skittering horror's last move runs on into its description in the source.
+  'the-ruined-tower': { splitLinesBefore: ['6 feet long, with segmented bodies'] },
 }
