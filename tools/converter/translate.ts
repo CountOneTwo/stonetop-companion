@@ -31,7 +31,7 @@ const ownWords: Record<string, string> = {
 }
 
 /**
- * Source pairs that are wrong: in the Would-be Hero's "destined" lists the German is shifted by one
+ * Corrections of the source's German. Pairs that are wrong: in the Would-be Hero's "destined" lists the German is shifted by one
  * ("water" → "die Fae", "the Fae" → "die Götter", "war" → "Krieg Wasser").
  */
 const corrected: Record<string, string> = {
@@ -42,6 +42,10 @@ const corrected: Record<string, string> = {
   'the Fae': 'die Fae',
   'the gods': 'die Götter',
   'the Makers': 'die Erbauer',
+  // The debilities: the source keeps them in English; in German since the user asked (2026-12-06).
+  weakened: 'geschwächt',
+  dazed: 'benommen',
+  miserable: 'elend',
 }
 
 const byHand: Record<string, string> = germanByHand

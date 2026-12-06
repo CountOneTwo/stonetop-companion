@@ -720,6 +720,13 @@ describe('German (step 1.2e)', () => {
     expect(translationCoverage.translated).toBe(translationCoverage.total)
   })
 
+  it('names the debilities in German (the source keeps them in English)', () => {
+    const labels = JSON.stringify(file('src/content/book1/the-heavy.json'))
+    expect(labels).toContain('{"en":"weakened","de":"geschwächt"}')
+    expect(labels).toContain('{"en":"dazed","de":"benommen"}')
+    expect(labels).toContain('{"en":"miserable","de":"elend"}')
+  })
+
   it('corrects the source pairs that are shifted by one (the Would-be Hero, "destined")', () => {
     const hero = file('src/content/book1/the-would-be-hero.json')
     const labels = JSON.stringify(hero)

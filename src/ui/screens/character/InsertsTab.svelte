@@ -1,22 +1,23 @@
 <!--
-  Inserts tab (INTERFACE.md A2, A2b): each attached insert as a card with its tracked things,
-  a button to open it in book form and one to remove it (asks first); "+ Add insert" below.
+  Inserts tab (INTERFACE.md A2, A2b): the attached inserts, each in full as in the book (decided
+  2026-12-06: a partial card was not usable). With several, a sub-tab per insert. Under the insert:
+  remove it (asks first) and "+ Add insert".
 -->
 <script lang="ts">
   import { addInsert, removeInsert } from '../../../core/characters'
   import { textIn, type Character } from '../../../core/model'
-  import { blocksFor } from '../../../core/sheet'
   import { attachableInserts, getEntry } from '../../../content/library'
   import { bookLanguage } from '../../../texts/language.svelte'
   import { t } from '../../../texts/texts'
-  import BookText from '../../blocks/BookText.svelte'
-  import LabelledBlocks from '../../blocks/LabelledBlocks.svelte'
+  import EntryBook from '../../blocks/EntryBook.svelte'
   import type { CharacterSession } from '../../characterSession.svelte'
 
-  let { session, onopen }: { session: CharacterSession; onopen: (insertId: string) => void } = $props()
+  let { session, spread }: { session: CharacterSession; spread: boolean } = $props()
   const character: Character = $derived(session.character)
   const attached = $derived(character.insertIds.map(getEntry).filter((e) => e !== undefined))
   const available = $derived(attachableInserts.filter((e) => !character.insertIds.includes(e.id)))
+  let chosen = $state('')
+  const shown = $derived(attached.find((e) => e.id === chosen) ?? attached[0])
   let adding = $state('')
 
   function remove(insertId: string, name: string) {
@@ -24,25 +25,32 @@
   }
 </script>
 
-{#if attached.length === 0}<p class="empty">{t('inserts.none')}</p>{/if}
+{#if attached.length > 1}
+  <nav class="sub-tabs" aria-label={t('tabs.inserts')}>
+    {#each attached as insert (insert.id)}
+      <button type="button" class="tab" class:active={shown?.id === insert.id} onclick={() => (chosen = insert.id)}>{textIn(insert.name, bookLanguage())}</button>
+    {/each}
+  </nav>
+{/if}
 
-{#each attached as insert (insert.id)}
-  <article class="card">
-    <header>
-      <h3><BookText text={insert.name} /></h3>
-      <button type="button" onclick={() => onopen(insert.id)}>{t('inserts.open')}</button>
-      <button type="button" class="quiet" onclick={() => remove(insert.id, textIn(insert.name, bookLanguage()))}>{t('inserts.remove')}</button>
-    </header>
-    <LabelledBlocks blocks={blocksFor(insert, 'sheet')} entryId={insert.id} />
-  </article>
-{/each}
+{#if shown}
+  <EntryBook entry={shown} {spread} />
+  <p class="remove">
+    <button type="button" class="quiet" onclick={() => remove(shown.id, textIn(shown.name, bookLanguage()))}>{t('inserts.remove')}: {textIn(shown.name, bookLanguage())}</button>
+  </p>
+{:else}
+  <p class="empty">{t('inserts.none')}</p>
+{/if}
 
 {#if available.length}
   <form
     class="add"
     onsubmit={(event) => {
       event.preventDefault()
-      if (adding) session.apply(addInsert(character, adding))
+      if (adding) {
+        session.apply(addInsert(character, adding))
+        chosen = adding
+      }
       adding = ''
     }}
   >
@@ -56,22 +64,23 @@
 <p class="hint">{t('inserts.hint')}</p>
 
 <style>
-  .card {
-    background: var(--color-card);
-    border: 1px solid var(--color-line);
-    border-radius: var(--radius);
-    padding: var(--space-2) var(--space-3);
-    margin-bottom: var(--space-3);
-  }
-  header {
+  .sub-tabs {
     display: flex;
-    align-items: center;
-    gap: var(--space-2);
+    gap: var(--space-1);
+    overflow-x: auto;
+    padding-bottom: var(--space-1);
+    border-bottom: 1px solid var(--color-line);
   }
-  h3 {
-    flex: 1;
-    margin: 0;
-    color: var(--color-accent);
+  .tab {
+    white-space: nowrap;
+    border-radius: 999px;
+    border-color: var(--color-line);
+    color: var(--color-ink);
+  }
+  .tab.active {
+    background: var(--color-accent);
+    color: var(--color-card);
+    border-color: var(--color-accent);
   }
   button,
   select {
@@ -96,9 +105,13 @@
     border-color: var(--color-line);
     color: var(--color-muted);
   }
+  .remove {
+    text-align: right;
+  }
   .add {
     display: flex;
     gap: var(--space-2);
+    margin-top: var(--space-3);
   }
   .empty,
   .hint {

@@ -1,10 +1,11 @@
 <!--
   The bar at the top of every screen: back button, title, room for the screen's own buttons, and on
-  the right: "EN" (in German: show the book text in its English original) and ⚙ settings.
+  the right: the language button (always there: EN · DE, the current one bold; a tap switches the
+  whole app, interface and game text) and ⚙ settings.
 -->
 <script lang="ts">
   import type { Snippet } from 'svelte'
-  import { languageState } from '../../texts/language.svelte'
+  import { languages, languageState, nextLanguage, setLanguage } from '../../texts/language.svelte'
   import { t } from '../../texts/texts'
   import { go } from '../router.svelte'
   import SettingsDialog from './SettingsDialog.svelte'
@@ -20,16 +21,17 @@
   <h1>{title}</h1>
   <div class="right">
     {@render children?.()}
-    {#if languageState.code !== 'en'}
-      <button
-        type="button"
-        class="original"
-        class:active={languageState.showOriginal}
-        aria-pressed={languageState.showOriginal}
-        title={t('settings.showOriginal')}
-        onclick={() => (languageState.showOriginal = !languageState.showOriginal)}
-      >EN</button>
-    {/if}
+    <button
+      type="button"
+      class="language"
+      title={t('settings.languageSwitch')}
+      aria-label={t('settings.languageSwitch')}
+      onclick={() => setLanguage(nextLanguage())}
+    >
+      {#each languages as language, index (language.code)}
+        {#if index > 0}<span class="dot">·</span>{/if}<span class:current={language.code === languageState.code}>{language.short}</span>
+      {/each}
+    </button>
     <button type="button" class="settings" title={t('settings.title')} aria-label={t('settings.title')} onclick={() => (settingsOpen = true)}>⚙</button>
   </div>
 </header>
@@ -82,20 +84,22 @@
     color: var(--color-muted);
     cursor: pointer;
   }
-  .original {
+  .language {
     font: inherit;
     font-size: var(--font-size-small);
-    font-weight: 700;
     padding: var(--space-1) var(--space-2);
     border: 1px solid var(--color-line);
-    border-radius: var(--radius-small);
+    border-radius: 999px;
     background: var(--color-paper);
     color: var(--color-muted);
     cursor: pointer;
+    white-space: nowrap;
   }
-  .original.active {
-    background: var(--color-accent);
-    border-color: var(--color-accent);
-    color: var(--color-card);
+  .language .current {
+    font-weight: 700;
+    color: var(--color-accent);
+  }
+  .dot {
+    margin: 0 0.2em;
   }
 </style>

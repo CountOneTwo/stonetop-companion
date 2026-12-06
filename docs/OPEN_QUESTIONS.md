@@ -21,10 +21,21 @@
 16. **One EN button**: fine like this.
 17. **Write-in fields** ("I'm not seeing any custom text entry fields"): partly forgotten. The free fields were there (name, Storm-marked line, Instinct write-in), but the **introduction questions** ("Who is your closest kin?") were plain text, though the book prints them with a box and room to write; and Appearance ("or make something up") had no write-in. Both fixed: each question is a field (on the Playbook and Story tabs), each Appearance line has a write-in option.
 
-## New (2026-12-06, while answering the above)
-18. **Debility names in German**: the source's German keeps *weakened*, *dazed*, *miserable* in English everywhere, also inside sentences. *Default: kept as the source has them (my translations follow that).* Translate them (geschwächt, benommen, elend) everywhere?
-19. **Source German pairs that were shifted**: in the Would-be Hero's "destined" lists the source's German was off by one ("water" → "die Fae", "war" → "Krieg Wasser"). *Default: corrected by hand (`translate.ts`, `corrected`).* There may be more such slips in the machine translation that I haven't spotted; the German preview page shows all of it if you want to skim.
-20. **Introduction questions: one field each.** The book has a box per question; a filled-in answer counts as the box ticked, so there is no separate box. *Default as described.*
-21. **Clearing stats**: × next to a given stat empties it again. *Default as described.* Also a "clear all" button?
-22. **"Only taken moves"** applies to the Moves tab only; the Playbook tab still shows every move, as the book does (that's where you take new ones). *Default as described.*
-23. **The Rabble's text**: the book says "rather than by of any sort of common purpose" (a typo); I wrote "rather than by any sort of". *Default: typo fixed, noted in `threatMoves.ts`.*
+## Answered (2026-12-06, second round)
+18. **Debility names in German**: yes, done: geschwächt, benommen, elend.
+19. **More slips in the source's German**: will be found over time; fix them in `translate.ts` (`corrected`) as they turn up.
+20. *(The user used 20–23 for new points, not for my questions 20–23 below.)* **Inserts tab**: show the attached inserts **in full**; the partial card (e.g. Initiates of Danu) was not usable. Done: the Inserts tab shows each attached insert in book form (sub-tabs when there are several), with remove and + Add insert; the Playbook tab shows only the playbook now. An initiate's name and its box are drawn once (the name was printed twice).
+21. **Language**: one always-visible button. Done: "EN · DE" in the top bar switches the whole app; the language radios in ⚙ and the separate EN toggle are gone (to see the English original, switch to EN).
+22. **Full choices**: once the maximum is picked, hide the other options; show them again when one is unticked. Done (not on the read-only playbook preview).
+23. **Text fields**: all should look like the background's write-in line. Done: the introduction answers are underlined lines too (no box), growing as you write.
+
+## Still open (my questions from the first round, not yet answered)
+- **Introduction questions: one field each.** A filled-in answer counts as the box ticked, so there is no separate box. *Default as described.*
+- **Clearing stats**: × next to a given stat empties it again. *Default as described.* Also a "clear all" button?
+- **"Only taken moves"** applies to the Moves tab only; the Playbook tab still shows every move, as the book does (that's where you take new ones). *Default as described.*
+- **The Rabble's text**: the book says "rather than by of any sort of common purpose" (a typo); I wrote "rather than by any sort of". *Default: typo fixed, noted in `threatMoves.ts`.*
+- **Monster types**: check the 7 monsters (3 corrupted, 4 emanations) told apart by a tag, by eye?
+
+## New (2026-12-06, second round)
+24. **A playbook move list with picks**: hiding applies to "pick N" choices. The playbook's move list itself isn't a "pick N" (you take moves as you level), so all moves stay visible there. *Default as described.*
+25. **Playbook tab without inserts**: on a PC, Playbook and Inserts can be shown side by side as two columns. *Default as described.*

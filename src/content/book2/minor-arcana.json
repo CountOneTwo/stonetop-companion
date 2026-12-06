@@ -3546,7 +3546,7 @@
           "type": "checkbox",
           "label": {
             "en": "drink the contents in a single pull (mark <i>dazed</i>).",
-            "de": "trink den Inhalt in einem Zug aus (kreuze <i>dazed</i> an)."
+            "de": "trink den Inhalt in einem Zug aus (kreuze <i>benommen</i> an)."
           }
         },
         {

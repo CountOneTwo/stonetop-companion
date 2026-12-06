@@ -1,6 +1,7 @@
 <!--
   "Pick N from this list": each option with its box, a blank line where the book prints one, and
-  what comes with it (its text, its own move or a nested choice). Going over N is never blocked.
+  what comes with it (its text, its own move or a nested choice). Once N are picked, the other
+  options are hidden; untick one and they come back (decided 2026-12-06). Not on a read-only sheet.
 -->
 <script lang="ts">
   import { textIn, type ChoiceBlock } from '../../core/model'
@@ -17,6 +18,7 @@
   const sheet = useSheet()
   const reference = $derived(valueReference(entryId, block.id, prefix))
   const picked = $derived(pickedOptions(sheet.values[reference], block))
+  const full = $derived(!sheet.readonly && picked.length >= block.pick)
   const range = $derived(
     block.minimumPick !== undefined && block.minimumPick !== block.pick
       ? t('sheet.pickRange', { from: block.minimumPick, to: block.pick })
@@ -28,6 +30,7 @@
   <legend><span class="count">{range}</span> <span class="picked">{picked.length}/{block.pick}</span></legend>
   {#each block.options as option (option.id)}
     {@const checked = picked.includes(option.id)}
+    {#if checked || !full}
     <div class="option" class:checked>
       <div class="line">
         <Tick
@@ -49,6 +52,7 @@
         <div class="details"><BlockList blocks={option.details} {entryId} {prefix} /></div>
       {/if}
     </div>
+    {/if}
   {/each}
 </fieldset>
 

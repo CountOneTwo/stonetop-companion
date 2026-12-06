@@ -21,7 +21,8 @@ What you see when you open the app:
 - **Your campaigns**, each showing its characters as cards: name, playbook, level, HP. Tap one to open it. With only one campaign, its characters are shown directly.
 - **New campaign**, **new character** (→ guided creation, `CHARACTER_SHEET.md` 3).
 - **Import** a character or campaign file.
-- A **⚙ settings** button: language (English/German), backup/export everything, GM mode switch, about & attribution (CC BY-SA).
+- An always-visible **language button** "EN · DE" (the current one bold): a tap switches the whole app, interface and game text; switching to EN is also how to see the English original (decided 2026-12-06: one place for the language).
+- A **⚙ settings** button: backup/export everything, GM mode switch, about & attribution (CC BY-SA).
 - A gentle **backup reminder** if nothing was exported for a while (`TECHNICAL.md` 5).
 
 ### A2. The character: playbook view plus tabs
@@ -29,11 +30,11 @@ On a phone, a character is split into **six tabs** along the bottom of the scree
 
 | Tab | What's on it |
 |---|---|
-| **Playbook** (decided 2026-12-05) | The playbook **as it's designed in the book**, in its original order. A row of **sub-tabs** on top switches between the playbook and **each attached insert**, each also in book form. Fully clickable; it's the same data as the other tabs, just laid out like the paper version. |
+| **Playbook** (decided 2026-12-05) | The playbook **as it's designed in the book**, in its original order. Fully clickable; it's the same data as the other tabs, just laid out like the paper version. (Changed 2026-12-06: the inserts are no longer sub-tabs here, they are on the Inserts tab.) Wherever a choice says "pick N", the other options are **hidden once N are picked** and come back when one is unticked (decided 2026-12-06). **All text fields look the same**: the label, then an underlined line to write on (a longer answer wraps onto more lines). |
 | **Sheet** | Name and playbook at the top; **stats in pairs with their debilities** (tap a stat to roll); "Next roll" switch; **HP, armor, level**; **XP as a row of boxes toward the next level** (+1 button; "Mark XP" on a miss ticks it; a **Level up** button appears once XP reaches 6 + 2 × level; XP can go past it, levelling up subtracts the amount and keeps the rest; the button reminds that levelling up happens in a quiet stretch at home); a **Holding** box for hold and move counters (`MOVES.md` 4); **damage die** (tap to roll); **equipped weapons with tags**; load level. Everything you look at during play. |
 | **Moves** | **Every move a player can make** (decided 2026-12-05): basic, special, your playbook's, your inserts'. A row of **checkboxes on top** shows/hides each category (remembered per character). Taken playbook moves first, untaken greyed out. Roll buttons. |
 | **Gear** | Inventory with use boxes and the load total; **+ Add** opens the gear picker (`GEAR.md`). Arcana appear here too. |
-| **Inserts** (decided 2026-12-05) | The working view of all attached inserts: each as a card with its key tracks to change during play (e.g. a companion's HP), **+ Add insert** (opens the finder), and per insert: open in book form, remove (asks first). |
+| **Inserts** (decided 2026-12-05) | Each attached insert **in full, in book form** (changed 2026-12-06: the cards with only a few parts were not usable), a sub-tab per insert when there are several, **remove** (asks first) under it and **+ Add insert** below. |
 | **Story** | What doesn't change often: background, origin, look, drive, the playbook's other fill-ins. Inserts' non-move parts (e.g. an animal companion's details) appear here as their own sections. Plus the player's **session notes** (A2c). |
 
 Opening a character shows **the tab that was open last time** (decided 2026-12-05).
@@ -46,7 +47,7 @@ Opening a character shows **the tab that was open last time** (decided 2026-12-0
 A **dice button** is always visible in the corner: it opens the roll history (`DICE.md` 4).
 
 ### A2b. Inserts (agreed 2026-12-05)
-Inserts are entries like everything else (`DATA_MODEL.md`), attached to a character. They appear in three ways (decided 2026-12-05): **whole, in book form**, as sub-tabs of the Playbook tab; as **cards in the Inserts tab** (working view, adding/removing); and **spread** over the aspect tabs as below, so their parts are at hand during play. On a phone that makes six tabs; that's accepted.
+Inserts are entries like everything else (`DATA_MODEL.md`), attached to a character. They appear in three ways (decided 2026-12-05): **whole, in book form**, on the Inserts tab (with adding/removing; changed 2026-12-06); and **spread** over the aspect tabs as below, so their parts are at hand during play. On a phone that makes six tabs; that's accepted.
 - **Getting one**: during creation when the playbook calls for it, or later with **+ Add insert** (e.g. when something in play gives a character a new insert).
 - **Where its parts appear**, so nothing needs a separate place:
   | Part of the insert | Shows up in |

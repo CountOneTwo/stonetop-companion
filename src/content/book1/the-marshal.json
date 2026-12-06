@@ -636,7 +636,7 @@
               "id": "weakened",
               "label": {
                 "en": "weakened",
-                "de": "weakened"
+                "de": "geschwächt"
               },
               "stats": [
                 "STR",
@@ -647,7 +647,7 @@
               "id": "dazed",
               "label": {
                 "en": "dazed",
-                "de": "dazed"
+                "de": "benommen"
               },
               "stats": [
                 "INT",
@@ -658,7 +658,7 @@
               "id": "miserable",
               "label": {
                 "en": "miserable",
-                "de": "miserable"
+                "de": "elend"
               },
               "stats": [
                 "CON",

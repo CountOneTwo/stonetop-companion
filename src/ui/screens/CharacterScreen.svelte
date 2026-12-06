@@ -74,15 +74,6 @@
     window.scrollTo(0, 0)
   }
 
-  let playbookSubTab = $state('')
-  /** "Open in book form" on the Inserts tab: the insert's sub-tab of the Playbook tab. */
-  function openInsert(insertId: string) {
-    playbookSubTab = insertId
-    if (wide) {
-      if (!columns.includes('playbook')) toggleColumn('playbook')
-    } else openTab('playbook')
-  }
-
   const shown: CharacterTab[] = $derived(wide ? columns : session ? [session.character.lastTab] : [])
 </script>
 
@@ -105,7 +96,7 @@
       {#each shown as tab (tab)}
         <section class="column" class:playbook={tab === 'playbook'} aria-label={t(`tabs.${tab}`)}>
           {#if tab === 'playbook'}
-            <PlaybookTab character={session.character} bind:subTab={playbookSubTab} spread={!wide || shown.length === 1} />
+            <PlaybookTab character={session.character} spread={!wide || shown.length === 1} />
           {:else if tab === 'sheet'}
             <SheetTab character={session.character} />
           {:else if tab === 'moves'}
@@ -113,7 +104,7 @@
           {:else if tab === 'gear'}
             <GearTab character={session.character} />
           {:else if tab === 'inserts'}
-            <InsertsTab {session} onopen={openInsert} />
+            <InsertsTab {session} spread={!wide || shown.length === 1} />
           {:else}
             <StoryTab character={session.character} />
           {/if}
