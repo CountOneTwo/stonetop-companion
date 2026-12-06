@@ -323,5 +323,10 @@
   "sheet.less": "{name} −1",
   "sheet.more": "{name} +1",
   "damage.followUp": "Schaden würfeln",
-  "damage.otherShort": "Sonstiges"
+  "damage.otherShort": "Sonstiges",
+  "damage.weapon": "Waffe",
+  "damage.weaponLead": "Die Waffe, mit der du angreifst (antippen; ihr +Schaden und Durchdringend zählen beim Wurf):",
+  "damage.piercingX": "x durchdringend",
+  "damage.piercingNoProsperity": "Sie hat x durchdringend: kreuze den Wohlstand im Inventar an (Reiter Ausrüstung), dann steht x fest.",
+  "damage.piercingNote": "Durchdringend {count}: die Rüstung des Ziels zählt gegen diesen Schaden {count} weniger."
 }

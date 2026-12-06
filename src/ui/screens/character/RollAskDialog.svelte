@@ -65,7 +65,7 @@
   const request = $derived(dice.asking)
   const title = $derived.by(() => {
     if (!request) return ''
-    if (request.kind === 'damage') return [t('damage.roll'), request.die, ...dice.bonuses.map((b) => (b.sides ? `+1d${b.sides}` : `+${b.flat}`))].join(' ')
+    if (request.kind === 'damage') return [t('damage.roll'), request.die, ...dice.extras()].join(' ') + (dice.weapon ? ` · ${textIn(dice.weapon.name, bookLanguage())}` : '')
     const move = request.move ? getEntry(request.move.entryId) : undefined
     const roll = request.stat ? `2d6 ${signed(request.modifier)} (${request.stat})` : '2d6'
     return move && request.move ? `${textIn(rollName(move, request.move.rollId), bookLanguage())} · ${roll}` : roll

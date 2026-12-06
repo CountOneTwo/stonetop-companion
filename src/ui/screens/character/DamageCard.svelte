@@ -8,11 +8,14 @@
   covers what the app can't know (the GM's call, an arcanum).
   Layout (decided 2026-12-06, the user, from a sketch): the big roll button on the left half, the extra
   damage as a stack of buttons on the right, "Other" under them; on a phone shorter names.
+  Weapon (decided 2026-12-06, the user missed an "x piercing" bow on the damage roll): the weapons
+  carried, as a row to pick the one the attack is made with; its "+N damage" goes into the roll and
+  its piercing (x from the Prosperity ticked on the Inventory) is shown with the result.
   `inline`: drawn inside a move's roll result (Clash, Let Fly … on a hit), to roll the damage right there.
 -->
 <script lang="ts">
-  import { damageBonuses, type DamageBonus } from '../../../core/damage'
-  import { carriedThings } from '../../../core/load'
+  import { damageBonuses, weaponsCarried, type DamageBonus, type Weapon } from '../../../core/damage'
+  import { carriedThings, prosperityOf } from '../../../core/load'
   import { textIn, type Character, type StatsBlock } from '../../../core/model'
   import { getEntry, inventoryInsertId } from '../../../content/library'
   import { bookLanguage } from '../../../texts/language.svelte'
@@ -26,15 +29,25 @@
   const inserts = $derived(character.insertIds.map(getEntry).filter((e) => e !== undefined))
   const die = $derived(playbook?.blocks.find((b): b is StatsBlock => b.type === 'stats')?.damageDie)
   const carried = $derived(carriedThings([playbook, ...inserts, getEntry(inventoryInsertId)].filter((e) => e !== undefined), sheet.values, getEntry))
-  const found = $derived(damageBonuses(playbook, inserts, sheet.values, getEntry, carried))
+  const found = $derived(damageBonuses(playbook, inserts, sheet.values, getEntry))
+  const weapons = $derived(weaponsCarried(carried, prosperityOf(sheet.values)))
+  // The weapon picked follows the sheet: its piercing changes with the Prosperity; gone when no longer carried.
+  $effect(() => {
+    const picked = dice.weapon
+    if (!picked) return
+    const now = weapons.find((w) => w.key === picked.key)
+    if (!now) dice.weapon = undefined
+    else if (JSON.stringify(now) !== JSON.stringify(picked)) dice.weapon = now
+  })
+  const weaponNote = (w: Weapon) => [w.bonus ? amount(w.bonus) : '', w.piercing === undefined ? '' : w.piercing === 'x' ? t('damage.piercingX') : w.piercing ? t('sheet.piercing', { count: w.piercing }) : ''].filter(Boolean).join(', ')
   const other: DamageBonus[] = [
     { key: 'other/d4', name: { en: '+1d4', de: '+1d4' }, sides: 4 },
     { key: 'other/d6', name: { en: '+1d6', de: '+1d6' }, sides: 6 },
     { key: 'other/1', name: { en: '+1', de: '+1' }, flat: 1 },
     { key: 'other/2', name: { en: '+2', de: '+2' }, flat: 2 },
   ]
-  const amount = (b: DamageBonus) => (b.sides ? `+1d${b.sides}` : `+${b.flat}`)
-  const summary = $derived([die, ...dice.bonuses.map(amount)].join(' '))
+  const amount = (b: Pick<DamageBonus, 'sides' | 'flat'>) => (b.sides ? `+1d${b.sides}` : `+${b.flat}`)
+  const summary = $derived([die, ...dice.extras()].join(' '))
 </script>
 
 {#if die && !sheet.readonly}
@@ -45,7 +58,8 @@
         <span class="icon" aria-hidden="true">🎲</span>
         <span class="what">{t('damage.roll')}</span>
         <strong class="dice-text">{die}</strong>
-        {#if dice.bonuses.length}<span class="extra">{dice.bonuses.map(amount).join(' ')}</span>{/if}
+        {#if dice.extras().length}<span class="extra">{dice.extras().join(' ')}</span>{/if}
+        {#if typeof dice.weapon?.piercing === 'number' && dice.weapon.piercing > 0}<span class="extra">{t('sheet.piercing', { count: dice.weapon.piercing })}</span>{/if}
       </button>
       <div class="side">
         <div class="bonuses" role="group" aria-label={t('damage.addLead')}>
@@ -65,6 +79,19 @@
         </div>
       </div>
     </div>
+    {#if weapons.length}
+      <div class="weapons" role="group" aria-label={t('damage.weaponLead')}>
+        <span class="other-label">{t('damage.weapon')}</span>
+        {#each weapons as weapon (weapon.key)}
+          {@const note = weaponNote(weapon)}
+          <button type="button" class="small" class:chosen={dice.weapon?.key === weapon.key} aria-pressed={dice.weapon?.key === weapon.key} onclick={() => dice.toggleWeapon(weapon)}>
+            {textIn(weapon.name, bookLanguage())}{#if note}<span class="note">{note}</span>{/if}
+          </button>
+        {/each}
+      </div>
+      {#if dice.weapon?.tags}<p class="when"><strong>{textIn(dice.weapon.name, bookLanguage())}:</strong> {textIn(dice.weapon.tags, bookLanguage())}</p>{/if}
+      {#if dice.weapon?.piercing === 'x'}<p class="when">{t('damage.piercingNoProsperity')}</p>{/if}
+    {/if}
     {#each dice.bonuses.filter((b) => b.when) as bonus (bonus.key)}
       <p class="when"><strong>{textIn(bonus.short ?? bonus.name, bookLanguage())}:</strong> {textIn(bonus.when!, bookLanguage())}</p>
     {/each}
@@ -173,6 +200,19 @@
     gap: var(--space-1);
     font-size: var(--font-size-small);
     color: var(--color-muted);
+  }
+  .weapons {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-1);
+    margin-top: var(--space-2);
+    font-size: var(--font-size-small);
+    color: var(--color-muted);
+  }
+  .note {
+    margin-left: 0.35em;
+    opacity: 0.8;
   }
   .other-label {
     width: 100%;

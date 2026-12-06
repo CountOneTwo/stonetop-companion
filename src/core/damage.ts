@@ -5,8 +5,9 @@
 //   - Clash (every character has it): strike hard and fast, +1d6;
 //   - the character's taken moves (playbook, inserts, moves from other playbooks);
 //   - picked options of the playbook (a background: the Heavy's Blood-Soaked Past, +1d4);
-//   - weapons carried with "+N damage" in their tags.
-import type { Carried } from './load'
+// Weapons are not bonuses but picked as the one this attack is made with (decided 2026-12-06, the
+// user found an "x piercing" bow missing on the damage roll): see `weaponsCarried`.
+import { withPiercing, type Carried } from './load'
 import type { Block, BlockValue, CheckboxBlock, ChoiceBlock, Entry, LocalizedText, TextBlock } from './model'
 import { listedEntryIds, pickedOptions, timesTicked, valueReference } from './sheet'
 
@@ -51,13 +52,12 @@ function firstBonusText(blocks: Block[], intoChoices = true): TextBlock | undefi
 const boxOf = (entry: Entry | undefined) => (entry?.blocks[0]?.type === 'checkbox' ? (entry.blocks[0] as CheckboxBlock) : undefined)
 const asText = (text: LocalizedText): LocalizedText => ({ en: plain(text.en), ...(text.de ? { de: plain(text.de) } : {}) })
 
-/** The damage bonuses a character has, in this order: Clash, taken moves, playbook picks, weapons. */
+/** The damage bonuses a character has, in this order: Clash, taken moves, playbook picks. */
 export function damageBonuses(
   playbook: Entry | undefined,
   inserts: Entry[],
   values: Record<string, BlockValue>,
   entryOf: (id: string) => Entry | undefined,
-  carried: Carried[],
 ): DamageBonus[] {
   const out: DamageBonus[] = []
   const clash = entryOf('move/clash')
@@ -92,13 +92,47 @@ export function damageBonuses(
       }
     }
   }
-  // Weapons with "+N damage" in their tags.
-  for (const thing of carried.filter((c) => c.weapon)) {
-    const bonus = bonusIn(`${thing.name.en} ${thing.details?.en ?? ''}`)
-    if (bonus) {
-      const name = (s = '') => plain(s).replace(/\s*[,(].*$/, '')
-      out.push({ key: thing.key, name: { en: name(thing.name.en), ...(thing.name.de ? { de: name(thing.name.de) } : {}) }, ...bonus, when: thing.details ? asText(thing.details) : undefined })
-    }
-  }
   return out
+}
+
+/** A weapon carried, to pick as the one the attack is made with. */
+export type Weapon = {
+  key: string
+  /** Its name without the tags: "Sword", "Bow & iron arrows". */
+  name: LocalizedText
+  /** Its "+N damage", added when it is picked. */
+  bonus?: Pick<DamageBonus, 'sides' | 'flat'>
+  /** Its piercing, with "x" read from the Prosperity; 'x' while no Prosperity is ticked. */
+  piercing?: number | 'x'
+  /** Its tags as printed, with x put in. */
+  tags?: LocalizedText
+}
+
+/** "(near, x piercing)" → 'x' (or the Prosperity's x, at least 0); "(hand, 1 piercing)" → 1. */
+export function piercingIn(text: string, prosperity: number | undefined): number | 'x' | undefined {
+  const m = /\b(\d+|x)\s+piercing\b/i.exec(plain(text))
+  if (!m) return undefined
+  if (m[1].toLowerCase() !== 'x') return Number(m[1])
+  return prosperity === undefined ? 'x' : Math.max(0, prosperity)
+}
+
+/** The weapons among what is carried (a write-in line named by what is written on it). */
+export function weaponsCarried(carried: Carried[], prosperity: number | undefined): Weapon[] {
+  const name = (s = '') => plain(s).replace(/\s*[,(].*$/, '')
+  return carried
+    .filter((c) => c.weapon)
+    .map((thing) => {
+      const text = `${thing.name.en} ${thing.details?.en ?? ''}`
+      const bonus = bonusIn(text)
+      const piercing = piercingIn(text, prosperity)
+      const label: LocalizedText = thing.written ? { en: thing.written } : { en: name(thing.name.en), ...(thing.name.de ? { de: name(thing.name.de) } : {}) }
+      return {
+        key: thing.key,
+        name: label,
+        ...(bonus ? { bonus } : {}),
+        ...(piercing !== undefined ? { piercing } : {}),
+        ...(thing.details ? { tags: asText(withPiercing(thing.details, prosperity)) } : {}),
+      }
+    })
+    .filter((w) => w.name.en)
 }

@@ -3,7 +3,7 @@
 // own, so a move's advantage never carries into its damage, p. 230); the extra damage picked, kept
 // until untapped; the result shown in the panel; and each character's last 50 rolls, kept on this
 // device only (decided 2026-12-06: not in the exported character file).
-import type { DamageBonus } from '../core/damage'
+import type { DamageBonus, Weapon } from '../core/damage'
 import { addToHistory, fairRandom, rollDamage, rollStat, type Edge, type RollResult } from '../core/dice'
 import { nowText } from '../core/ids'
 import { loadPref, savePref } from './devicePrefs'
@@ -22,6 +22,8 @@ class Dice {
   anchor: { x: number; y: number; below?: boolean } | undefined = $state()
   /** Extra damage picked (Payback +1d4, a sword's +1): stays until untapped. */
   bonuses: DamageBonus[] = $state([])
+  /** The weapon the attack is made with: its +damage and piercing go into the roll. Stays until untapped. */
+  weapon: Weapon | undefined = $state()
   /** The roll shown in the panel. */
   result: RollResult | undefined = $state()
   /** The panel shows the history instead of the result. */
@@ -40,6 +42,7 @@ class Dice {
     this.showHistory = false
     this.asking = undefined
     this.bonuses = []
+    this.weapon = undefined
   }
 
   private keep(roll: RollResult): void {
@@ -70,12 +73,15 @@ class Dice {
       this.keep({ ...rollStat(stat, modifier, debility, edge, fairRandom), ...(move ? { move } : {}), at: nowText() })
       return
     }
-    const sides = this.bonuses.flatMap((b) => (b.sides ? [b.sides] : []))
-    const flat = this.bonuses.reduce((sum, b) => sum + (b.flat ?? 0), 0)
+    const weapon = this.weapon
+    const all = [...this.bonuses, ...(weapon?.bonus ? [weapon.bonus] : [])]
+    const sides = all.flatMap((b) => (b.sides ? [b.sides] : []))
+    const flat = all.reduce((sum, b) => sum + (b.flat ?? 0), 0)
     const roll = rollDamage(request.die, edge, sides, fairRandom, flat)
     if (!roll) return
     const sources = this.bonuses.map((b) => b.name)
-    this.keep({ ...roll, ...(sources.length ? { sources } : {}), at: nowText() })
+    const piercing = typeof weapon?.piercing === 'number' && weapon.piercing > 0 ? weapon.piercing : undefined
+    this.keep({ ...roll, ...(sources.length ? { sources } : {}), ...(weapon ? { weapon: weapon.name } : {}), ...(piercing ? { piercing } : {}), at: nowText() })
   }
 
   cancel(): void {
@@ -88,6 +94,17 @@ class Dice {
 
   toggleBonus(bonus: DamageBonus): void {
     this.bonuses = this.isPicked(bonus) ? this.bonuses.filter((b) => b.key !== bonus.key) : [...this.bonuses, bonus]
+  }
+
+  /** Picks the weapon the attack is made with, or lets go of it when tapped again. */
+  toggleWeapon(weapon: Weapon): void {
+    this.weapon = this.weapon?.key === weapon.key ? undefined : weapon
+  }
+
+  /** The extra damage on the next roll, as written: "+1d4 +1". */
+  extras(): string[] {
+    const amount = (b: Pick<DamageBonus, 'sides' | 'flat'>) => (b.sides ? `+1d${b.sides}` : `+${b.flat}`)
+    return [...this.bonuses, ...(this.weapon?.bonus ? [this.weapon.bonus] : [])].map(amount)
   }
 
   openHistory(): void {

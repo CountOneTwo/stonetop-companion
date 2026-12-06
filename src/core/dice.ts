@@ -104,6 +104,9 @@ export type DamageRoll = {
   bonus: number
   /** Where the bonuses came from ("Payback", "Sword"), for the result and the history. */
   sources?: LocalizedText[]
+  /** The weapon the attack was made with, and its piercing (armor it ignores). */
+  weapon?: LocalizedText
+  piercing?: number
   total: number
   edge: Edge
 }

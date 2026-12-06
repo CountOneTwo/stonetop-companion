@@ -112,6 +112,7 @@
               </span>
               <strong>= {roll.total}</strong>
               {#if roll.kind === 'stat'}<span class="band {roll.band}">{t(`dice.band.${roll.band}`)}</span>{/if}
+              {#if roll.kind === 'damage' && roll.piercing}<span class="piercing">{t('sheet.piercing', { count: roll.piercing })}</span>{/if}
             </li>
           {/each}
         </ol>
@@ -132,6 +133,7 @@
           {/if}
         </span>
         <span class="total">= {roll.total}</span>
+        {#if roll.kind === 'damage' && roll.piercing}<span class="piercing">{t('sheet.piercing', { count: roll.piercing })}</span>{/if}
         {#if roll.kind === 'stat'}<span class="band {roll.band}">{t(`dice.band.${roll.band}`)}</span>{/if}
       </div>
       {@const says = bookSays(roll)}
@@ -144,7 +146,8 @@
         </div>
       {/if}
       {#if edgeText(roll)}<p class="muted">{edgeText(roll)}</p>{/if}
-      {#if roll.kind === 'damage' && roll.sources?.length}<p class="muted">{t('damage.with')} {roll.sources.map((s) => textIn(s, bookLanguage())).join(', ')}</p>{/if}
+      {#if roll.kind === 'damage' && (roll.sources?.length || roll.weapon)}<p class="muted">{t('damage.with')} {[...(roll.weapon ? [roll.weapon] : []), ...(roll.sources ?? [])].map((s) => textIn(s, bookLanguage())).join(', ')}</p>{/if}
+      {#if roll.kind === 'damage' && roll.piercing}<p class="muted">{t('damage.piercingNote', { count: roll.piercing })}</p>{/if}
       {#if dealsDamage(roll)}<DamageCard {character} inline />{/if}
       {#if roll.kind === 'stat' && roll.band === 'miss' && xpTrack}
         <button type="button" class="xp" class:done={dice.xpMarked} onclick={markXp}>{dice.xpMarked ? t('dice.xpMarked') : t('dice.markXp')}</button>
@@ -289,6 +292,13 @@
     padding: 1px var(--space-2);
     border-radius: var(--radius-small);
     color: var(--color-card);
+  }
+  /* Piercing: the armor the hit ignores (decided 2026-12-06, the user). */
+  .piercing {
+    font-weight: 700;
+    padding: 1px var(--space-2);
+    border-radius: var(--radius-small);
+    border: 1px solid var(--color-ink);
   }
   .band.strong {
     background: var(--color-good);
