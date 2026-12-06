@@ -1308,14 +1308,14 @@
               "id": "pure-rain-water",
               "label": {
                 "en": "pure rain water",
-                "de": "reines Regenwasser Nägel/Werkzeug"
+                "de": "reines Regenwasser"
               }
             },
             {
               "id": "metal-nails-tools",
               "label": {
                 "en": "metal nails/tools",
-                "de": "aus Metall"
+                "de": "Nägel/Werkzeug aus Metall"
               }
             },
             {

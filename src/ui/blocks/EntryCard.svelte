@@ -1,6 +1,6 @@
 <!--
   One entry as a card: a move (its box with the name, then its text) or an item (its name and blocks).
-  Untaken moves are drawn lighter when `dimUntaken` is set (Moves tab, INTERFACE.md A2).
+  Untaken moves are drawn lighter when `dimUntaken` is set (Moves tab and the playbook's move list on a character, INTERFACE.md A2).
 -->
 <script lang="ts">
   import type { CheckboxBlock, Entry } from '../../core/model'

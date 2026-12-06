@@ -42,6 +42,9 @@ const corrected: Record<string, string> = {
   'the Fae': 'die Fae',
   'the gods': 'die Götter',
   'the Makers': 'die Erbauer',
+  // The Blessed's offerings: the source glued two options' German together.
+  'pure rain water': 'reines Regenwasser',
+  'metal nails/tools': 'Nägel/Werkzeug aus Metall',
   // The debilities: the source keeps them in English; in German since the user asked (2026-12-06).
   weakened: 'geschwächt',
   dazed: 'benommen',

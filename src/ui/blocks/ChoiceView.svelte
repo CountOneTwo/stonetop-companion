@@ -49,7 +49,7 @@
         {/if}
       </div>
       {#if option.details?.length}
-        <div class="details"><BlockList blocks={option.details} {entryId} {prefix} /></div>
+        <div class="details"><BlockList blocks={option.details} {entryId} {prefix} owner={option.label.en} /></div>
       {/if}
     </div>
     {/if}
@@ -75,6 +75,10 @@
     align-items: center;
     flex-wrap: wrap;
     gap: 0 var(--space-1);
+  }
+  /* A long option wraps beside its box instead of dropping below it. */
+  .line > .label {
+    flex: 1 1 10rem;
   }
   .option.checked > .line > .label {
     font-weight: 600;

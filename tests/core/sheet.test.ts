@@ -1,9 +1,10 @@
 // Checks the rules for reading a character's values off the book blocks (src/core/sheet.ts).
 import { describe, expect, it } from 'vitest'
-import type { ChoiceBlock, Entry, TrackBlock } from '../../src/core/model'
+import type { Block, ChoiceBlock, Entry, TrackBlock } from '../../src/core/model'
 import {
   blankTextReference,
   blocksFor,
+  choiceLabelsDrawn,
   clampTrack,
   keyNumbers,
   pickedOptions,
@@ -117,5 +118,24 @@ describe('which tab a block goes on', () => {
   it('reads level and HP for the character card', () => {
     expect(keyNumbers(playbook, {})).toEqual({ level: 1, hp: 20, maximumHp: 20 })
     expect(keyNumbers(playbook, { 'playbook/test#hp': 12, 'playbook/test#level': 3 })).toEqual({ level: 3, hp: 12, maximumHp: 20 })
+  })
+})
+
+describe('choiceLabelsDrawn', () => {
+  const choice = (id: string, en: string): ChoiceBlock => ({ ...pickOne, id, label: { en } })
+  const heading = (id: string, en: string): Block => ({ id, type: 'text', style: 'heading', text: { en } })
+  it('draws a question the heading does not say', () => {
+    const blocks = [heading('h', 'The Earth Mother'), choice('a', "Danu's shrine is..."), choice('b', 'What do the folk leave as offerings?')]
+    expect([...choiceLabelsDrawn(blocks)]).toEqual(['a', 'b'])
+  })
+  it('leaves out a label the heading already says, with or without the count', () => {
+    expect(choiceLabelsDrawn([heading('h', 'Background (Choose 1)'), choice('a', 'Background')]).size).toBe(0)
+    expect(choiceLabelsDrawn([heading('h', 'Background Choose 1.'), choice('a', 'Background')]).size).toBe(0)
+  })
+  it('draws a run of lines with the same label once, and leaves out a bare count', () => {
+    expect([...choiceLabelsDrawn([choice('a', 'Your pouch is...'), choice('b', 'Your pouch is...'), choice('c', 'Pick 1 on each line')])]).toEqual(['a'])
+  })
+  it('leaves out a label that repeats the option it belongs to', () => {
+    expect(choiceLabelsDrawn([choice('a', 'Weapons of war')], 'Weapons of war').size).toBe(0)
   })
 })

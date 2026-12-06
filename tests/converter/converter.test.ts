@@ -733,4 +733,10 @@ describe('German (step 1.2e)', () => {
     expect(labels).toContain('{"en":"water","de":"Wasser"}')
     expect(labels).toContain('{"en":"the Fae","de":"die Fae"}')
   })
+
+  it('splits the German of two offerings the source glued together (the Blessed)', () => {
+    const labels = JSON.stringify(file('src/content/book1/the-blessed.json'))
+    expect(labels).toContain('{"en":"pure rain water","de":"reines Regenwasser"}')
+    expect(labels).toContain('{"en":"metal nails/tools","de":"Nägel/Werkzeug aus Metall"}')
+  })
 })

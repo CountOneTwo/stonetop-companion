@@ -4,7 +4,7 @@
 
 ## Answered (2026-12-06)
 1. **Worked-example monsters** (the 11 in Book II's GM-advice sidebars): **no**, left out.
-2. **Monster types beyond the spot checks**: asked back whether many will be wrong. Answer: unlikely. The type comes from the icon, not from each monster: there are 12 icon files, and each icon was checked against the printed book, so every monster with that icon gets the same, checked type. The weak spot is the one icon file the source uses for two printed icons (corrupted/Fomoraij and emanation), told apart by the "emanation" tag: 3 corrupted and 4 emanations. *Still open:* check those 7 by eye?
+2. **Monster types beyond the spot checks**: asked back whether many will be wrong. Answer: unlikely. The type comes from the icon, not from each monster: there are 12 icon files, and each icon was checked against the printed book, so every monster with that icon gets the same, checked type. The weak spot is the one icon file the source uses for two printed icons (corrupted/Fomoraij and emanation), told apart by the "emanation" tag: 3 corrupted and 4 emanations. Checked by eye in the third round (29): all 7 right.
 3. **The other GM move lists**: **done now**. Exploration (7) and homefront (10) moves like the basic GM moves; threat moves as one entry per threat type (8), typed from the book since the source lacks that chapter. Danger moves come with the Book II dangers (`CONTENT.md` 5).
 4. **German coverage**: **own translation for the rest**, done: 1457 texts in `tools/converter/germanByHand.json`, German now 100%. The interface itself was already fully in both languages (97 texts each); the page reference ("Buch I, S. 142") was still English and is fixed.
 5. **Capitals in German names**: fine for now (title case).
@@ -29,12 +29,17 @@
 22. **Full choices**: once the maximum is picked, hide the other options; show them again when one is unticked. Done (not on the read-only playbook preview).
 23. **Text fields**: all should look like the background's write-in line. Done: the introduction answers are underlined lines too (no box), growing as you write.
 
+## Answered (2026-12-06, third round)
+26. **Text fields**: correction to 23: the user wanted the **framed box** the introduction answers had first, not the underlined line. Done: every text field (one line, several lines, the blanks in an option) is a framed box; a longer answer is three lines high and can be made taller.
+27. **Clearing stats**: no "clear all" button needed; × per stat stays.
+28. **Playbook tab moves**: untaken moves stay visible but **greyed out** (as on the Moves tab). Done (not on the read-only playbook preview, where nothing is taken).
+29. **Monster types**: checked together. I looked at the printed icon of each of the 7 in Book II: Typical Fomoraij (p. 142), Bhoka (p. 490) and Kyakaara (p. 493) have the tree icon (corrupted/Fomoraij); Skittering horror (p. 348), Hand of Daagon and Voice of the Eternal Maw (p. 437) and Servants of Daagon (p. 56) have the waves (emanation). All 7 match the app. The Servants' text says "either corrupted or emanation, see below"; the app follows the icon (emanation).
+30. **Missing lead-ins for choices** (the Blessed's Earth Mother, the Initiates' "rites of…"): the text was in the data, but a choice's own label was never drawn in book form. Now it is, above the options, wherever it adds something the heading doesn't say: 34 places (the Earth Mother and offerings, the sacred pouch, "rites of…" for 4 initiates, the Fox's tall tales, the Heavy's, Judge's, Lightbearer's, Marshal's, Ranger's and Would-be Hero's questions, the Beast of Legend pick). Left out: labels that repeat the heading ("Background"), a bare count ("Pick 1 on each line", the count is shown over the options) or the option it sits under ("Weapons of war"). Also fixed on the way: the German of two offerings was glued together ("reines Regenwasser Nägel/Werkzeug"), and long options now wrap beside their box instead of under it.
+
 ## Still open (my questions from the first round, not yet answered)
 - **Introduction questions: one field each.** A filled-in answer counts as the box ticked, so there is no separate box. *Default as described.*
-- **Clearing stats**: × next to a given stat empties it again. *Default as described.* Also a "clear all" button?
-- **"Only taken moves"** applies to the Moves tab only; the Playbook tab still shows every move, as the book does (that's where you take new ones). *Default as described.*
+- **"Only taken moves"** applies to the Moves tab only; the Playbook tab still shows every move (untaken greyed out, see 28), as the book does (that's where you take new ones). *Default as described.*
 - **The Rabble's text**: the book says "rather than by of any sort of common purpose" (a typo); I wrote "rather than by any sort of". *Default: typo fixed, noted in `threatMoves.ts`.*
-- **Monster types**: check the 7 monsters (3 corrupted, 4 emanations) told apart by a tag, by eye?
 
 ## New (2026-12-06, second round)
 24. **A playbook move list with picks**: hiding applies to "pick N" choices. The playbook's move list itself isn't a "pick N" (you take moves as you level), so all moves stay visible there. *Default as described.*

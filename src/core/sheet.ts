@@ -106,6 +106,45 @@ export function isDrawnInBookForm(block: Block): boolean {
   return !ruleDataTypes.has(block.type)
 }
 
+/**
+ * A label reduced for comparing: no markup, no "(choose 1)", "Choose 1." or "Pick 1 on each line"
+ * (the count over the options says that), no trailing dots, colon or comma.
+ */
+function bare(text: string): string {
+  return text
+    .replace(/<[^>]+>/g, '')
+    .replace(/\([^)]*\)/g, '')
+    .replace(/\b(choose|pick)\b.*$/i, '')
+    .replace(/[\s.…:,]+$/u, '')
+    .trim()
+    .toLowerCase()
+}
+
+/**
+ * The choices in a list of blocks whose own label is drawn above their options in book form: the
+ * question or lead-in the book prints over them ("What do the folk of Stonetop leave as offerings?",
+ * "rites of..."). Left out where it adds nothing: the heading over it says the same, or the choice
+ * just before has the same label (one label for a run of lines), or it repeats the name of the
+ * option it belongs to (`owner`: "Weapons of war" under the special possession of that name).
+ * Decided 2026-12-06.
+ */
+export function choiceLabelsDrawn(blocks: Block[], owner = ''): Set<string> {
+  const drawn = new Set<string>()
+  let heading = bare(owner)
+  let labelBefore = ''
+  for (const block of blocks) {
+    if (block.type === 'text' && block.style === 'heading') heading = bare(block.text.en)
+    if (block.type !== 'choice') {
+      labelBefore = ''
+      continue
+    }
+    const label = bare(block.label.en)
+    if (label && label !== heading && label !== labelBefore) drawn.add(block.id)
+    labelBefore = label
+  }
+  return drawn
+}
+
 /** The tab a block of a playbook or insert shows up on, besides the Playbook tab (INTERFACE.md A2, A2b). */
 export type SheetPlace = 'sheet' | 'moves' | 'gear' | 'story' | 'none'
 

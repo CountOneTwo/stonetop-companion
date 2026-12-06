@@ -1,5 +1,6 @@
 <!--
   A list of other entries, e.g. a playbook's moves or the Inventory's items, each drawn as a card.
+  On a character's sheet, untaken moves are greyed out but stay visible (decided 2026-12-06).
 -->
 <script lang="ts">
   import type { EntryListBlock } from '../../core/model'
@@ -13,7 +14,7 @@
 <div class="entry-list">
   {#each block.entryIds as id (id)}
     {@const entry = sheet.entry(id)}
-    {#if entry}<EntryCard {entry} />{/if}
+    {#if entry}<EntryCard {entry} dimUntaken={!sheet.readonly} />{/if}
   {/each}
 </div>
 

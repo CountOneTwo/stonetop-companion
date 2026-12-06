@@ -1,5 +1,6 @@
 <!--
   A blank line (___) printed in a box or option, to write on. Saved when you leave the field.
+  Framed like every other text field (FillInView).
 -->
 <script lang="ts">
   import { useSheet } from './sheetContext'
@@ -21,15 +22,15 @@
 <style>
   .blank {
     font: inherit;
-    border: none;
-    border-bottom: 1px solid var(--color-muted);
-    background: transparent;
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-small);
+    background: var(--color-card);
     min-width: 6rem;
     flex: 1;
     padding: 0 var(--space-1);
   }
   .blank:focus {
     outline: none;
-    border-bottom-color: var(--color-accent);
+    border-color: var(--color-accent);
   }
 </style>
