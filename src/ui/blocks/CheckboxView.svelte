@@ -1,7 +1,8 @@
 <!--
   A box to tick, e.g. a move taken. A move that can be taken several times shows one box per time.
   A move that lets you take another playbook's move (Seasoned Warrior): unticking a box clears the
-  move picked for it (the picks are drawn under the move by MoveList).
+  move picked for it (the picks are drawn under the move by MoveList). On a character, a ticked box
+  whose rule isn't met gets a warning with the reason (step 4.1, RULE_CHECKS.md).
 -->
 <script lang="ts">
   import type { CheckboxBlock } from '../../core/model'
@@ -13,12 +14,20 @@
   import BookText from './BookText.svelte'
   import { useSheet } from './sheetContext'
   import Tick from './Tick.svelte'
+  import RuleWarnings from './RuleWarnings.svelte'
+  import { boxWarnings } from '../../core/ruleChecks'
 
   let { block, entryId, prefix = '', big = false }: { block: CheckboxBlock; entryId: string; prefix?: string; big?: boolean } = $props()
   const sheet = useSheet()
   const reference = $derived(valueReference(entryId, block.id, prefix))
   const ticked = $derived(timesTicked(sheet.values[reference], block.startsChecked))
   const boxes = $derived(block.timesTakeable ?? 1)
+  const warnings = $derived.by(() => {
+    if (sheet.readonly || prefix || !sheet.playbookId || !ticked) return []
+    const entry = sheet.entry(entryId)
+    const playbook = sheet.entry(sheet.playbookId)
+    return entry && playbook ? boxWarnings(entry, block, playbook, sheet.values, sheet.entry) : []
+  })
 
   /** Ticking box n sets the count to n; ticking the last ticked box again unticks it. */
   function tick(box: number) {
@@ -38,6 +47,7 @@
     <BlankLine reference={blankTextReference(reference)} label={textIn(block.label, bookLanguage())} />
   {/if}
 </div>
+<RuleWarnings {warnings} />
 
 <style>
   .checkbox {

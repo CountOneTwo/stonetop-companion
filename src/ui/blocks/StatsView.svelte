@@ -14,6 +14,8 @@
   import { dice } from '../dice.svelte'
   import { useSheet } from './sheetContext'
   import Tick from './Tick.svelte'
+  import RuleWarnings from './RuleWarnings.svelte'
+  import { statWarnings } from '../../core/ruleChecks'
 
   let { block, entryId, prefix = '' }: { block: StatsBlock; entryId: string; prefix?: string } = $props()
   const sheet = useSheet()
@@ -37,6 +39,11 @@
     const debility = block.debilities?.find((d) => d.stats.includes(stat))
     return !!debility && timesTicked(sheet.values[debilityReference(reference, debility.id)]) > 0
   }
+  /** Stats that can't come from the playbook's scores (step 4.1). */
+  const warnings = $derived.by(() => {
+    const playbook = canRoll ? sheet.entry(entryId) : undefined
+    return playbook ? statWarnings(playbook, sheet.values, sheet.entry) : []
+  })
   const edges = [
     { edge: -1, key: 'dice.disadvantage' },
     { edge: 0, key: 'dice.normal' },
@@ -99,6 +106,7 @@
       </div>
     {/each}
   </div>
+  <RuleWarnings {warnings} />
   {#if canRoll}
     <div class="next" role="group" aria-label={t('dice.next')}>
       <span>{t('dice.next')}</span>

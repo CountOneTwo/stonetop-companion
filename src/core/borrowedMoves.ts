@@ -4,8 +4,9 @@
 // as taken (its own box is ticked with it, so its choices and boxes work as anywhere else) and shows
 // on the Moves tab. Offered: the moves of the playbooks named, for which the character otherwise
 // qualifies (level, moves required, stat), never Improved or Superior Stat, none already taken.
-import type { BlockValue, CheckboxBlock, CheckboxRule, Entry, StatKey, StatsBlock } from './model'
-import { keyNumbers, listedEntryIds, statReference, timesTicked, valueReference } from './sheet'
+import type { BlockValue, CheckboxBlock, CheckboxRule, Entry } from './model'
+import { isTaken, unmetRequirements } from './ruleChecks'
+import { listedEntryIds, timesTicked, valueReference } from './sheet'
 
 type EntryOf = (id: string) => Entry | undefined
 
@@ -35,41 +36,14 @@ export function borrowedMoves(playbook: Entry | undefined, values: Record<string
   })
 }
 
-/**
- * Whether a move is taken: its box ticked (a borrowed move's box is ticked when it is picked). Printed
- * ticked (a starting move) counts only for the character's own playbook, not for the Fox's starting
- * moves on a Heavy.
- */
-export function isTaken(entry: Entry | undefined, values: Record<string, BlockValue>, playbook: Entry): boolean {
-  const box = boxOf(entry)
-  if (!entry || !box) return false
-  const printed = !!box.startsChecked && listedEntryIds(playbook).includes(entry.id)
-  return timesTicked(values[valueReference(entry.id, box.id)], printed) > 0
-}
+export { isTaken } from './ruleChecks'
 
 /**
  * Whether the character "otherwise qualifies" for a move: its level, the moves it requires, its stat,
  * all marks of another move. Being of that playbook is the one requirement waived.
  */
 export function qualifies(rule: CheckboxRule | undefined, playbook: Entry, values: Record<string, BlockValue>, entryOf: EntryOf): boolean {
-  if (!rule) return true
-  const { level } = keyNumbers(playbook, values)
-  if (rule.minimumLevel !== undefined && level < rule.minimumLevel) return false
-  if (rule.requires?.some((id) => !isTaken(entryOf(id), values, playbook))) return false
-  if (rule.requiresOneOf && !rule.requiresOneOf.some((id) => isTaken(entryOf(id), values, playbook))) return false
-  if (rule.requiresStat && statOf(playbook, values, rule.requiresStat.stat) < rule.requiresStat.minimum) return false
-  if (rule.requiresAllMarks) {
-    const other = entryOf(rule.requiresAllMarks)
-    const box = boxOf(other)
-    if (!other || !box || timesTicked(values[valueReference(other.id, box.id)], box.startsChecked) < (box.timesTakeable ?? 1)) return false
-  }
-  return true
-}
-
-function statOf(playbook: Entry, values: Record<string, BlockValue>, stat: StatKey): number {
-  const stats = playbook.blocks.find((b): b is StatsBlock => b.type === 'stats')
-  const value = stats ? values[statReference(valueReference(playbook.id, stats.id), stat)] : undefined
-  return typeof value === 'number' ? value : -Infinity
+  return unmetRequirements(rule, playbook, values, entryOf).length === 0
 }
 
 /** The moves a borrowing box offers, by playbook (book order), for the character's playbook. */

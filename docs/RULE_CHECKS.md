@@ -1,6 +1,6 @@
 # Rule Checks
 
-> **Status:** Agreed in principle 2026-12-05 (warnings only). The exact list of checks is confirmed when the content is imported.
+> **Status:** Agreed in principle 2026-12-05 (warnings only). **Built 2026-12-06 (step 4.1)** for moves (requires, level, stat, all marks, replaces, times taken) and stats; starting moves and level-up come with 4.2/4.3 (`OPEN_QUESTIONS.md` 60). The exact list of checks is confirmed when the content is imported.
 
 ## 1. Feasibility
 Most of Stonetop's character-building rules follow a few repeating patterns, and those patterns can be checked from data. Some rules are free text ("if you have a companion, …", situational effects) and can't be checked automatically. So the plan is: **check the common patterns, show the rest as plain text.** That covers most of what goes wrong when filling in a sheet, without a rule engine that tries to understand all of Stonetop.

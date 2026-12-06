@@ -257,5 +257,17 @@
   "report.markSent": "Mark sent",
   "report.markOpen": "Mark open",
   "report.delete": "Delete",
-  "report.deleteConfirm": "Delete this report from this device?"
+  "report.deleteConfirm": "Delete this report from this device?",
+  "rules.hint": "A warning, not a block: you can keep it after talking to the GM.",
+  "rules.or": " or ",
+  "rules.requires": "Requires {names}",
+  "rules.requiresOneOf": "Requires {names}",
+  "rules.level": "Requires level {level}+ (you are level {current})",
+  "rules.stat": "Requires {stat} {minimum} or more",
+  "rules.allMarks": "Requires all marks in {names}",
+  "rules.replaces": "Replaces {names}: untick that one",
+  "rules.times": "Ticked {count} times, at most {maximum}",
+  "rules.stats": "These stats aren’t the playbook’s scores plus your Improved/Superior Stat moves (taken {count}×).",
+  "rules.statsMax": "A stat can be at most +{maximum}.",
+  "rules.statsSuperior": "+3 needs Superior Stat (Improved Stat goes to +2 at most)."
 }

@@ -257,5 +257,17 @@
   "report.markSent": "Als gesendet markieren",
   "report.markOpen": "Als offen markieren",
   "report.delete": "Löschen",
-  "report.deleteConfirm": "Diese Meldung von diesem Gerät löschen?"
+  "report.deleteConfirm": "Diese Meldung von diesem Gerät löschen?",
+  "rules.hint": "Eine Warnung, keine Sperre: Nach Absprache mit der SL kannst du es so lassen.",
+  "rules.or": " oder ",
+  "rules.requires": "Erfordert {names}",
+  "rules.requiresOneOf": "Erfordert {names}",
+  "rules.level": "Erfordert Stufe {level}+ (du bist Stufe {current})",
+  "rules.stat": "Erfordert {stat} {minimum} oder mehr",
+  "rules.allMarks": "Erfordert alle Markierungen in {names}",
+  "rules.replaces": "Ersetzt {names}: Kreuz das andere ab",
+  "rules.times": "{count}-mal angekreuzt, höchstens {maximum}",
+  "rules.stats": "Diese Werte sind nicht die Werte des Spielbuchs plus deine Spielzüge Verbesserter/Überragender Wert ({count}× genommen).",
+  "rules.statsMax": "Ein Wert kann höchstens +{maximum} sein.",
+  "rules.statsSuperior": "+3 braucht Überragender Wert (Verbesserter Wert geht nur bis +2)."
 }
