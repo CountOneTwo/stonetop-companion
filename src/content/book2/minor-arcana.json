@@ -23,11 +23,11 @@
       ],
       "blocks": [
         {
-          "id": "heading/a-giants-dormitory-giants-dormitory",
+          "id": "heading/a-giants-dormitory",
           "type": "text",
           "style": "heading",
           "text": {
-            "en": "A giant's dormitory giant's dormitory",
+            "en": "A giant's dormitory",
             "de": "Der Schlafsaal eines Riesen"
           }
         },
@@ -5233,11 +5233,11 @@
       ],
       "blocks": [
         {
-          "id": "heading/a-small-strange-book-small-strange-book",
+          "id": "heading/a-small-strange-book",
           "type": "text",
           "style": "heading",
           "text": {
-            "en": "A small, strange book small, strange book",
+            "en": "A small, strange book",
             "de": "Ein kleines, seltsames Buch"
           }
         },
@@ -10307,11 +10307,11 @@
       ],
       "blocks": [
         {
-          "id": "heading/a-folktale-folktale",
+          "id": "heading/a-folktale",
           "type": "text",
           "style": "heading",
           "text": {
-            "en": "A folktale folktale",
+            "en": "A folktale",
             "de": "Ein Volksmärchen"
           }
         },

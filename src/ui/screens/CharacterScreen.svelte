@@ -130,7 +130,7 @@
           {:else if tab === 'moves'}
             <MovesTab character={session.character} />
           {:else if tab === 'gear'}
-            <GearTab character={session.character} />
+            <GearTab {session} />
           {:else if tab === 'inserts'}
             <InsertsTab {session} spread={!wide || shown.length === 1} />
           {:else}

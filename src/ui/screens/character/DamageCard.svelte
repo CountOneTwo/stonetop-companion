@@ -15,6 +15,7 @@
   `inline`: drawn inside a move's roll result (Clash, Let Fly … on a hit), to roll the damage right there.
 -->
 <script lang="ts">
+  import { arcanaCarried } from '../../../core/arcana'
   import { damageBonuses, weaponsCarried, type DamageBonus, type Weapon } from '../../../core/damage'
   import { carriedThings, prosperityOf } from '../../../core/load'
   import { textIn, type Character, type StatsBlock } from '../../../core/model'
@@ -30,7 +31,7 @@
   const playbook = $derived(getEntry(character.playbookId))
   const inserts = $derived(character.insertIds.map(getEntry).filter((e) => e !== undefined))
   const die = $derived(playbook?.blocks.find((b): b is StatsBlock => b.type === 'stats')?.damageDie)
-  const carried = $derived(carriedThings([playbook, ...inserts, getEntry(inventoryInsertId)].filter((e) => e !== undefined), sheet.values, getEntry))
+  const carried = $derived([...carriedThings([playbook, ...inserts, getEntry(inventoryInsertId)].filter((e) => e !== undefined), sheet.values, getEntry), ...arcanaCarried(character.inventory, getEntry)])
   const found = $derived(damageBonuses(playbook, inserts, sheet.values, getEntry))
   const weapons = $derived(weaponsCarried(carried, prosperityOf(sheet.values)))
   // The weapon picked follows the sheet: its piercing changes with the Prosperity; gone when no longer carried.

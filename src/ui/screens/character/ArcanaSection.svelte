@@ -1,0 +1,158 @@
+<!--
+  The arcana the character holds, on the Gear tab (step 5.3, decided 2026-12-06, the user):
+  each as a card (ArcanumCard), then "+ Arcanum": a search over the Book II arcana not held yet,
+  minor and major, by the name of the side you see first. When adding: only its unknown side, or
+  already unlocked (the Seeker's mastered one), and kept on you or stored away.
+-->
+<script lang="ts">
+  import { addInventoryItem } from '../../../core/characters'
+  import { arcanaHeld, arcanaToAdd, isMajorArcanum, shownName } from '../../../core/arcana'
+  import { textIn, type Entry } from '../../../core/model'
+  import { entriesOfKind, getEntry } from '../../../content/library'
+  import { bookLanguage } from '../../../texts/language.svelte'
+  import { t } from '../../../texts/texts'
+  import Dialog from '../../blocks/Dialog.svelte'
+  import BookText from '../../blocks/BookText.svelte'
+  import type { CharacterSession } from '../../characterSession.svelte'
+  import ArcanumCard from './ArcanumCard.svelte'
+
+  let { session }: { session: CharacterSession } = $props()
+  const held = $derived(arcanaHeld(session.character.inventory, getEntry))
+  const all = entriesOfKind('arcanum')
+
+  let open = $state(false)
+  let search = $state('')
+  let kind: 'all' | 'minor' | 'major' = $state('all')
+  let chosen: Entry | undefined = $state()
+  let unlocked = $state(false)
+  let kept = $state(true)
+
+  const name = (e: Entry) => textIn(shownName(e, false), bookLanguage())
+  const offered = $derived(
+    arcanaToAdd(all, session.character.inventory, bookLanguage()).filter((e) => {
+      if (kind !== 'all' && isMajorArcanum(e) !== (kind === 'major')) return false
+      const words = search.toLowerCase().trim().split(/\s+/).filter(Boolean)
+      return words.every((w) => name(e).toLowerCase().includes(w))
+    }),
+  )
+
+  function start() {
+    search = ''
+    kind = 'all'
+    chosen = undefined
+    unlocked = false
+    kept = true
+    open = true
+  }
+  function add() {
+    if (!chosen) return
+    const portable = chosen.blocks.some((b) => b.type === 'item')
+    session.apply(addInventoryItem(session.character, chosen.id, { equipped: portable && kept, ...(unlocked ? { revealed: true } : {}) }))
+    open = false
+  }
+</script>
+
+<section class="arcana">
+  <h3>{t('arcana.title')}</h3>
+  {#each held as { item, entry } (item.id)}
+    <ArcanumCard {session} {item} {entry} />
+  {:else}
+    <p class="empty">{t('arcana.none')}</p>
+  {/each}
+  <button type="button" onclick={start}>+ {t('arcana.add')}</button>
+</section>
+
+{#if open}
+  <Dialog title={t('arcana.addTitle')} bind:open wide confirmLabel={t('arcana.addConfirm')} confirmDisabled={!chosen} onconfirm={add}>
+    <div class="picker">
+      <input type="search" bind:value={search} placeholder={t('arcana.search')} aria-label={t('arcana.search')} />
+      <div class="kinds" role="radiogroup" aria-label={t('arcana.kind')}>
+        {#each ['all', 'minor', 'major'] as const as k (k)}
+          <label><input type="radio" bind:group={kind} value={k} /> {t(`arcana.kind.${k}`)}</label>
+        {/each}
+      </div>
+      <ul class="list">
+        {#each offered as entry (entry.id)}
+          <li>
+            <button type="button" class:picked={chosen?.id === entry.id} onclick={() => (chosen = entry)}>
+              <span class="name"><BookText text={shownName(entry, false)} /></span>
+              <span class="meta">{t(isMajorArcanum(entry) ? 'arcana.kind.major' : 'arcana.kind.minor')}</span>
+            </button>
+          </li>
+        {:else}
+          <li class="empty">{t('arcana.noMatch')}</li>
+        {/each}
+      </ul>
+      {#if chosen}
+        <label class="option"><input type="checkbox" bind:checked={unlocked} /> {t('arcana.startUnlocked')}</label>
+        {#if chosen.blocks.some((b) => b.type === 'item')}
+          <label class="option"><input type="checkbox" bind:checked={kept} /> {t('arcana.kept')}</label>
+        {/if}
+      {/if}
+    </div>
+  </Dialog>
+{/if}
+
+<style>
+  .arcana {
+    margin-top: var(--space-4);
+  }
+  .empty {
+    color: var(--color-muted);
+  }
+  .picker {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    min-width: 0;
+  }
+  .picker input[type='search'] {
+    width: 100%;
+  }
+  .kinds {
+    display: flex;
+    gap: var(--space-3);
+  }
+  .kinds label,
+  .option {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: var(--space-1);
+  }
+  .list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    max-height: 18rem;
+    overflow-y: auto;
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius);
+  }
+  .list button {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-2);
+    width: 100%;
+    text-align: left;
+    border: none;
+    border-bottom: 1px solid var(--color-line);
+    border-radius: 0;
+    background: none;
+    color: var(--color-ink);
+    padding: var(--space-1) var(--space-2);
+    cursor: pointer;
+  }
+  .list button.picked {
+    background: var(--color-accent);
+    color: var(--color-on-accent);
+  }
+  .meta {
+    color: inherit;
+    opacity: 0.7;
+    font-size: 0.85rem;
+  }
+  .list .empty {
+    padding: var(--space-2);
+  }
+</style>

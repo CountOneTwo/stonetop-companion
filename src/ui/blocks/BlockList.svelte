@@ -8,6 +8,8 @@
   (choiceLabelsDrawn). `owner`: the name of the option these blocks belong to, if any.
   Boxes that are one "pick 2–3" (the Initiates of Danu) get the count above the first, as a choice
   does, and once enough are marked, the followers not marked fold away (decided 2026-12-06).
+  Blocks the GM hides (an arcanum's second side) follow hiddenContext: folded under a spoiler (finder,
+  reference), left out (an arcanum on a character, not revealed), or drawn (revealed). Step 5.3.
 -->
 <script lang="ts">
   import type { Block } from '../../core/model'
@@ -16,14 +18,20 @@
   import BlockView from './BlockView.svelte'
   import BookText from './BookText.svelte'
   import CheckboxView from './CheckboxView.svelte'
+  import HiddenSide from './HiddenSide.svelte'
+  import { useHidden } from './hiddenContext'
   import PickGroupBar from './PickGroupBar.svelte'
   import { useSheet } from './sheetContext'
 
   let { blocks, entryId, prefix = '', owner = '' }: { blocks: Block[]; entryId: string; prefix?: string; owner?: string } = $props()
   const sheet = useSheet()
+  const hiddenMode = useHidden()
+  const showHidden = $derived(hiddenMode() === 'shown')
+  /** The hidden side, folded under a spoiler here (only outside a character). */
+  const spoiler = $derived(hiddenMode() === 'spoiler' && !prefix ? blocks.filter((b) => b.hidden) : [])
   const groups = $derived(pickGroups(blocks, entryId, sheet.values, sheet.readonly))
   const canRoll = $derived(!sheet.readonly && !!sheet.playbookId && !prefix)
-  const drawn = $derived(blocks.filter((b) => (isDrawnInBookForm(b) || (b.type === 'roll' && canRoll)) && !isFolded(b, groups)))
+  const drawn = $derived(blocks.filter((b) => (!b.hidden || showHidden) && (isDrawnInBookForm(b) || (b.type === 'roll' && canRoll)) && !isFolded(b, groups)))
   /** The first box of each group (or the heading drawn with it), where the count goes. */
   const barAt = $derived.by(() => {
     const at = new Map<string, string>()
@@ -45,15 +53,16 @@
   {#if barAt.has(block.id)}<PickGroupBar group={groups.get(barAt.get(block.id)!)!} />{/if}
   {#if isNameOfNext(block, index)}
     <!-- drawn with the box after it -->
-  {:else if block.type === 'checkbox' && isNamedBox(index) && !block.hidden}
+  {:else if block.type === 'checkbox' && isNamedBox(index)}
     <div class="named"><CheckboxView {block} {entryId} {prefix} big /></div>
   {:else if block.appExtra}
     <div class="app-extra" title={t('sheet.appExtra')}><BlockView {block} {entryId} {prefix} /></div>
-  {:else if !block.hidden}
+  {:else}
     {#if block.type === 'choice' && labelled.has(block.id)}<p class="lead"><BookText text={block.label} /></p>{/if}
     <BlockView {block} {entryId} {prefix} />
   {/if}
 {/each}
+{#if spoiler.some(isDrawnInBookForm)}<HiddenSide blocks={spoiler} {entryId} />{/if}
 
 <style>
   .lead {

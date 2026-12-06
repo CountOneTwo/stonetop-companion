@@ -5,6 +5,7 @@
   have during play) and on top of the Gear tab (where things are picked), decided 2026-12-06.
 -->
 <script lang="ts">
+  import { arcanaCarried } from '../../../core/arcana'
   import type { Character } from '../../../core/model'
   import { carriedThings, loadLevel, prosperityOf, totalLoad } from '../../../core/load'
   import { getEntry, inventoryInsertId } from '../../../content/library'
@@ -20,7 +21,7 @@
   const inventory = getEntry(inventoryInsertId)
   const loadChoice = inventory?.blocks.find((b) => b.type === 'choice' && b.id === 'load')
 
-  const carried = $derived(carriedThings([playbook, ...inserts, inventory].filter((e) => e !== undefined), sheet.values, getEntry))
+  const carried = $derived([...carriedThings([playbook, ...inserts, inventory].filter((e) => e !== undefined), sheet.values, getEntry), ...arcanaCarried(character.inventory, getEntry)])
   const total = $derived(totalLoad(carried))
   const level = $derived(loadLevel(total))
   const prosperity = $derived(prosperityOf(sheet.values))

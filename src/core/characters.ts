@@ -123,9 +123,9 @@ export function removeInsert(character: Character, insertId: string): CharacterC
   return recordChange(character, { ...character, insertIds }, 'remove-insert', insertId, character.insertIds, insertIds)
 }
 
-/** Adds a carried copy of an item or arcanum to the inventory. */
-export function addInventoryItem(character: Character, entryId: string): CharacterChange {
-  const item: InventoryItem = { id: newId(), entryId, equipped: false, usesMarked: 0 }
+/** Adds a carried copy of an item or arcanum to the inventory (an arcanum: kept on the character, maybe already revealed). */
+export function addInventoryItem(character: Character, entryId: string, start: Partial<Pick<InventoryItem, 'equipped' | 'revealed'>> = {}): CharacterChange {
+  const item: InventoryItem = { id: newId(), entryId, equipped: false, usesMarked: 0, ...start }
   const inventory = [...character.inventory, item]
   return recordChange(character, { ...character, inventory }, 'add-item', item.id, undefined, item)
 }
@@ -137,11 +137,11 @@ export function removeInventoryItem(character: Character, itemId: string): Chara
   return recordChange(character, { ...character, inventory }, 'remove-item', itemId, removed, undefined)
 }
 
-/** Changes one carried item: equipped or not, how many uses are marked. */
+/** Changes one carried item: equipped (an arcanum: kept on the character) or not, how many uses are marked, an arcanum revealed. */
 export function updateInventoryItem(
   character: Character,
   itemId: string,
-  update: Partial<Pick<InventoryItem, 'equipped' | 'usesMarked'>>,
+  update: Partial<Pick<InventoryItem, 'equipped' | 'usesMarked' | 'revealed'>>,
 ): CharacterChange {
   const before = character.inventory.find((item) => item.id === itemId)
   if (!before) throw new Error(`No inventory item ${itemId} on character ${character.id}`)

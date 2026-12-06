@@ -71,5 +71,6 @@ A **character** doesn't copy the book text. It stores *references* to entries pl
 ## 7. Hidden parts (decided 2026-12-05)
 - Any block can be marked **hidden** by the GM (e.g. an arcanum's secrets). The player sees that something is hidden, not what. The GM reveals it later; how the reveal reaches the player depends on sync (`SYNC.md`): by file in v1, live with sync.
 - **Arcana come with their second side hidden** (decided 2026-12-06, `GEAR.md` 4): every block from the minor arcanum's true name, or from the major arcanum's "Mysteries of …", is marked hidden, and so are the moves found there. A minor arcanum's entry name is its true name ("Flaming Sword"), so while its second side is hidden, the app shows the player its first heading instead ("A rusty steel blade").
+- **As built (step 5.3)**: an arcanum held by a character is an inventory copy with `revealed`; how hidden blocks are drawn is set by the screen (`hiddenContext`): folded under a spoiler (finder, reference), left out (on a character, not revealed), drawn (revealed). See `GEAR.md` 4a.
 
 **Status of this document:** the entry/block model is agreed (2026-12-05).

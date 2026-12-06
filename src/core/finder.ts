@@ -108,7 +108,8 @@ const bestMatch = (typed: string, words: Iterable<string>) => {
   return best
 }
 
-type Indexed = { entry: Entry; names: string[]; nameWords: string[]; tagWords: string[]; textWords: Set<string>; text: string }
+/** `text`: every word, the hidden side too (the GM finds an arcanum by its true name); `shown`: snippets come only from the side not hidden (step 5.3). */
+type Indexed = { entry: Entry; names: string[]; nameWords: string[]; tagWords: string[]; textWords: Set<string>; text: string; shown: string }
 
 /** The words of every entry, worked out once per language. */
 export class FinderIndex {
@@ -116,8 +117,10 @@ export class FinderIndex {
   constructor(entries: Entry[], readonly language: LanguageCode) {
     this.items = entries.map((entry) => {
       const names = [entry.name.en, entry.name.de ?? ''].filter(Boolean).map(normalize)
-      const text = textsOf(entry.blocks, language).join(' ').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim()
-      return { entry, names, nameWords: names.flatMap(wordsOf), tagWords: entry.tags.flatMap(wordsOf), textWords: new Set(wordsOf(text)), text }
+      const plain = (blocks: Block[]) => textsOf(blocks, language).join(' ').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim()
+      const text = plain(entry.blocks)
+      const shown = entry.blocks.some((b) => b.hidden) ? plain(entry.blocks.filter((b) => !b.hidden)) : text
+      return { entry, names, nameWords: names.flatMap(wordsOf), tagWords: entry.tags.flatMap(wordsOf), textWords: new Set(wordsOf(text)), text, shown }
     })
   }
 
@@ -146,7 +149,7 @@ export class FinderIndex {
       if (!all) continue
       if (item.names.some((n) => n.startsWith(whole))) score += 30
       else if (item.names.some((n) => n.includes(whole))) score += 15
-      results.push({ entry: item.entry, score, snippet: snippetOf(item.text, typed) })
+      results.push({ entry: item.entry, score, snippet: snippetOf(item.shown, typed) })
     }
     return results
       .sort((a, b) => b.score - a.score || textIn(a.entry.name, this.language).localeCompare(textIn(b.entry.name, this.language), this.language))

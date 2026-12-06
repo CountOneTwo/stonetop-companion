@@ -5,6 +5,7 @@
   carried weapons that reach it.
 -->
 <script lang="ts">
+  import { arcanaCarried } from '../../../core/arcana'
   import type { Character } from '../../../core/model'
   import { carriedThings, ranges, rangesOf, type Range } from '../../../core/load'
   import { getEntry, inventoryInsertId } from '../../../content/library'
@@ -17,7 +18,7 @@
   const playbook = $derived(getEntry(character.playbookId))
   const inserts = $derived(character.insertIds.map(getEntry).filter((e) => e !== undefined))
   const inventory = getEntry(inventoryInsertId)
-  const weapons = $derived(carriedThings([playbook, ...inserts, inventory].filter((e) => e !== undefined), sheet.values, getEntry).filter((thing) => thing.weapon))
+  const weapons = $derived([...carriedThings([playbook, ...inserts, inventory].filter((e) => e !== undefined), sheet.values, getEntry), ...arcanaCarried(character.inventory, getEntry)].filter((thing) => thing.weapon))
   const weaponsAt = (range: Range) => weapons.filter((w) => rangesOf(w.name.en, w.details?.en).includes(range))
 </script>
 

@@ -1,12 +1,16 @@
 <!--
   One entry as a card: a move (its box with the name, then its text) or an item (its name and blocks).
   A book entry has a faint ⚑ in its corner: Report a problem (ACCURACY.md 4, step 3.4).
+  A minor arcanum whose hidden side isn't shown goes by its first heading ("A rusty steel blade"), not
+  its true name (step 5.3); the heading that would repeat the title isn't drawn again.
   Untaken moves are drawn lighter when `dimUntaken` is set (Moves tab and the playbook's move list on a character, INTERFACE.md A2).
 -->
 <script lang="ts">
   import type { CheckboxBlock, Entry } from '../../core/model'
   import { timesTicked, valueReference } from '../../core/sheet'
+  import { shownName } from '../../core/arcana'
   import BlockList from './BlockList.svelte'
+  import { useHidden } from './hiddenContext'
   import BookText from './BookText.svelte'
   import CheckboxView from './CheckboxView.svelte'
   import { useSheet } from './sheetContext'
@@ -18,14 +22,16 @@
   // A move's first block is the box that says it's taken; its label is the move's name.
   const box = $derived(entry.blocks[0]?.type === 'checkbox' ? (entry.blocks[0] as CheckboxBlock) : undefined)
   const taken = $derived(box ? timesTicked(sheet.values[valueReference(entry.id, box.id)], box.startsChecked) > 0 : true)
-  const rest = $derived(box ? entry.blocks.slice(1) : entry.blocks)
+  const hiddenMode = useHidden()
+  const title = $derived(shownName(entry, hiddenMode() === 'shown'))
+  const rest = $derived(box ? entry.blocks.slice(1) : entry.blocks.filter((b) => !(b.type === 'text' && b.style === 'heading' && b.text.en === title.en)))
 </script>
 
 <article class="card" class:dim={dimUntaken && !taken} id={entry.id}>
   {#if box}
     <CheckboxView block={box} entryId={entry.id} big />
   {:else}
-    <h4><BookText text={entry.name} /></h4>
+    <h4><BookText text={title} /></h4>
   {/if}
   <div class="body"><BlockList blocks={rest} entryId={entry.id} /></div>
   {#if entry.source.type === 'book'}

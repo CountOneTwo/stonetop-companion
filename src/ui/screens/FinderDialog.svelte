@@ -13,6 +13,7 @@
   import { t } from '../../texts/texts'
   import BookText from '../blocks/BookText.svelte'
   import EntryCard from '../blocks/EntryCard.svelte'
+  import { shownName } from '../../core/arcana'
   import { provideSheet } from '../blocks/sheetContext'
   import { loadPref, savePref } from '../devicePrefs'
 
@@ -87,7 +88,7 @@
           {#each results as result (result.entry.id)}
             <li>
               <button type="button" onclick={() => show(result.entry)}>
-                <span class="name"><BookText text={result.entry.name} /></span>
+                <span class="name"><BookText text={shownName(result.entry, false)} /></span>
                 <span class="meta">{t(`finder.entry.${result.entry.kind}`)}{pageOf(result.entry) ? ` · ${pageOf(result.entry)}` : ''}</span>
                 {#if result.snippet}<span class="snippet">{result.snippet}</span>{/if}
               </button>
@@ -103,7 +104,7 @@
         {#each recentEntries as entry (entry.id)}
           <li>
             <button type="button" onclick={() => show(entry)}>
-              <span class="name"><BookText text={entry.name} /></span>
+              <span class="name"><BookText text={shownName(entry, false)} /></span>
               <span class="meta">{t(`finder.entry.${entry.kind}`)}{pageOf(entry) ? ` · ${pageOf(entry)}` : ''}</span>
             </button>
           </li>

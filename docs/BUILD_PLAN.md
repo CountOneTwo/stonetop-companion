@@ -117,6 +117,7 @@
 > **5.1 status (2026-12-06):** partly built: the item editor for write-in gear lines (GEAR.md 3a), with a search over the books' gear and the first library entries; weapons, load, uses and Prosperity were already on the Sheet and Gear tabs.
 | 5.2 | Load level and load warning | Go over the chosen load: warning |
 | 5.3 | Arcana, including hidden parts | Give a character an arcanum with a hidden secret |
+> **5.3 status (2026-12-06):** built: "+ Arcanum" on the Gear tab, the arcanum as a card on the character with its hidden side left out until the player taps Reveal, load and weapon from it while kept on you, and the hidden side as a folded spoiler in the finder (GEAR.md 4a).
 | 5.4 | Your library: custom entries from templates, "Copy and change", export/import | Create your own arcanum and give it to another character by file |
 
 ## Phase 6: GM mode

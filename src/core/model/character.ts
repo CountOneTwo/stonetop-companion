@@ -16,6 +16,8 @@ export type InventoryItem = {
   equipped: boolean
   /** How many use boxes (◇) are marked. */
   usesMarked: number
+  /** An arcanum whose hidden side is revealed (step 5.3, DATA_MODEL.md 7). For an arcanum, `equipped` means kept on the character, not stored away. */
+  revealed?: boolean
 }
 
 export type Character = {
