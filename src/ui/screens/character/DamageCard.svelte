@@ -6,6 +6,7 @@
   taken, the playbook, a weapon's "+1 damage"; core/damage.ts). Tap the ones that apply to this
   attack, then roll (they stay picked until untapped); the sentence saying when each applies is shown under it once picked. "Other"
   covers what the app can't know (the GM's call, an arcanum).
+  `inline`: drawn inside a move's roll result (Clash, Let Fly … on a hit), to roll the damage right there.
 -->
 <script lang="ts">
   import { damageBonuses, type DamageBonus } from '../../../core/damage'
@@ -17,7 +18,7 @@
   import { useSheet } from '../../blocks/sheetContext'
   import { dice } from '../../dice.svelte'
 
-  let { character }: { character: Character } = $props()
+  let { character, inline = false }: { character: Character; inline?: boolean } = $props()
   const sheet = useSheet()
   const playbook = $derived(getEntry(character.playbookId))
   const inserts = $derived(character.insertIds.map(getEntry).filter((e) => e !== undefined))
@@ -35,8 +36,8 @@
 </script>
 
 {#if die && !sheet.readonly}
-  <section class="damage">
-    <h4>{t('damage.title')}</h4>
+  <section class="damage" class:inline>
+    <h4>{inline ? t('damage.followUp') : t('damage.title')}</h4>
     <button type="button" class="roll" onclick={() => dice.damage(die)}>
       🎲 {t('damage.roll')} <strong>{summary}</strong>
     </button>
@@ -69,6 +70,14 @@
     border-radius: var(--radius);
     padding: var(--space-2) var(--space-3) var(--space-3);
     margin: var(--space-3) 0;
+  }
+  .damage.inline {
+    margin: var(--space-2) 0 0;
+    padding: var(--space-2) 0 0;
+    border: none;
+    border-top: 1px solid var(--color-line);
+    border-radius: 0;
+    background: none;
   }
   h4 {
     margin: 0 0 var(--space-2);

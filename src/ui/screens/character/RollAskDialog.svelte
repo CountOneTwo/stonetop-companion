@@ -53,6 +53,15 @@
     element.style.top = `${top}px`
   }
 
+  /** Rolls, and leaves the window's middle as the spot for the result card. */
+  function rollWith(edge: Edge) {
+    if (dialog) {
+      const r = dialog.getBoundingClientRect()
+      dice.anchor = { x: r.left + r.width / 2, y: r.top + r.height / 2 }
+    }
+    dice.roll(edge)
+  }
+
   const request = $derived(dice.asking)
   const title = $derived.by(() => {
     if (!request) return ''
@@ -84,12 +93,12 @@
   <div class="choices">
     {#each options as option (option.edge)}
       {#if option.edge === 0}
-        <button type="button" class="normal" bind:this={normal} onclick={() => dice.roll(0)}>
+        <button type="button" class="normal" bind:this={normal} onclick={() => rollWith(0)}>
           <strong>🎲 {t('dice.normal')}</strong>
           <span>{t(`rollAsk.${kind}.normal`)}</span>
         </button>
       {:else}
-        <button type="button" class={option.key} onclick={() => dice.roll(option.edge)}>
+        <button type="button" class={option.key} onclick={() => rollWith(option.edge)}>
           <strong>{t(`dice.${option.key}`)}</strong>
           <span>{t(`rollAsk.${kind}.${option.key}`)}</span>
         </button>

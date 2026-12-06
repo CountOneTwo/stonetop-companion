@@ -19,6 +19,8 @@
   import { useSheet } from '../../blocks/sheetContext'
   import { dice } from '../../dice.svelte'
   import { reports } from '../../reports.svelte'
+  import { tick } from 'svelte'
+  import DamageCard from './DamageCard.svelte'
 
   let { character, wide }: { character: Character; wide: boolean } = $props()
   const sheet = useSheet()
@@ -47,6 +49,25 @@
     const move = moveOf(roll)
     return move && roll.move ? `${textIn(rollName(move, roll.move.rollId), bookLanguage())} · ${dice}` : dice
   }
+  /** A hit that deals the character's damage (Clash, Let Fly …): the damage roll is offered right here. */
+  const dealsDamage = (roll: RollResult) => roll.kind === 'stat' && roll.band !== 'miss' && bookSays(roll).texts.some((text) => /\bdeal (?:your )?damage\b/i.test(text.en))
+
+  /** The card goes where the roll was asked (kept whole on the screen); without a spot, as before. */
+  let panel: HTMLElement | undefined = $state()
+  const placed = $derived(!!dice.anchor && (!!dice.result || dice.showHistory))
+  $effect(() => {
+    void dice.result
+    void dice.showHistory
+    const anchor = dice.anchor
+    if (!panel || !anchor) return
+    const element = panel
+    tick().then(() => {
+      const { width, height } = element.getBoundingClientRect()
+      const margin = 8
+      element.style.left = `${Math.min(Math.max(anchor.x - width / 2, margin), Math.max(margin, window.innerWidth - width - margin))}px`
+      element.style.top = `${Math.min(Math.max(anchor.y - height / 2, margin), Math.max(margin, window.innerHeight - height - margin))}px`
+    })
+  })
   const bookSays = (roll: RollResult) => {
     const move = moveOf(roll)
     if (roll.kind !== 'stat' || !move || !roll.move) return { texts: [], list: [] }
@@ -55,11 +76,11 @@
   }
 </script>
 
-<svelte:window onkeydown={(event) => event.key === 'Escape' && wide && !dice.asking && (dice.result || dice.showHistory) && dice.close()} />
+<svelte:window onkeydown={(event) => event.key === 'Escape' && (wide || placed) && !dice.asking && (dice.result || dice.showHistory) && dice.close()} />
 
 {#if dice.result || dice.showHistory}
-  {#if wide}<button type="button" class="shade" tabindex="-1" aria-label={t('dice.close')} onclick={() => dice.close()}></button>{/if}
-  <aside class="panel" class:wide aria-live="polite" aria-label={t('dice.panel')}>
+  {#if wide || placed}<button type="button" class="shade" tabindex="-1" aria-label={t('dice.close')} onclick={() => dice.close()}></button>{/if}
+  <aside bind:this={panel} class="panel" class:wide class:placed aria-live="polite" aria-label={t('dice.panel')}>
     <div class="top">
       {#if dice.showHistory}
         <strong>{t('dice.history')}</strong>
@@ -122,6 +143,7 @@
       {/if}
       {#if edgeText(roll)}<p class="muted">{edgeText(roll)}</p>{/if}
       {#if roll.kind === 'damage' && roll.sources?.length}<p class="muted">{t('damage.with')} {roll.sources.map((s) => textIn(s, bookLanguage())).join(', ')}</p>{/if}
+      {#if dealsDamage(roll)}<DamageCard {character} inline />{/if}
       {#if roll.kind === 'stat' && roll.band === 'miss' && xpTrack}
         <button type="button" class="xp" class:done={dice.xpMarked} onclick={markXp}>{dice.xpMarked ? t('dice.xpMarked') : t('dice.markXp')}</button>
       {/if}
@@ -155,6 +177,17 @@
     border-top: 4px solid var(--color-accent);
     border-radius: var(--radius);
     padding: var(--space-3) var(--space-4) var(--space-4);
+    box-shadow: 0 8px 32px rgb(0 0 0 / 0.3);
+  }
+  .panel.placed {
+    bottom: auto;
+    right: auto;
+    transform: none;
+    width: min(32rem, calc(100vw - 16px));
+    max-height: calc(100vh - 16px);
+    border: 1px solid var(--color-line);
+    border-top: 4px solid var(--color-accent);
+    border-radius: var(--radius);
     box-shadow: 0 8px 32px rgb(0 0 0 / 0.3);
   }
   .shade {

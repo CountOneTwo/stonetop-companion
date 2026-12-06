@@ -322,5 +322,6 @@
   "statRaise.which": "Welchen Wert um 1 erhöhen?",
   "statRaise.none": "Kein Wert kann erhöht werden: Jeder ist schon bei {max} oder hat noch keinen Wert.",
   "sheet.less": "{name} −1",
-  "sheet.more": "{name} +1"
+  "sheet.more": "{name} +1",
+  "damage.followUp": "Schaden würfeln"
 }

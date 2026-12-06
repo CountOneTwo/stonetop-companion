@@ -18,6 +18,8 @@ export type RollRequest =
 class Dice {
   /** The roll asked about (the dialog is open while set). */
   asking: RollRequest | undefined = $state()
+  /** Where the result card goes: the middle of the window the roll was asked in (decided 2026-12-06). */
+  anchor: { x: number; y: number } | undefined = $state()
   /** Extra damage picked (Payback +1d4, a sword's +1): stays until untapped. */
   bonuses: DamageBonus[] = $state([])
   /** The roll shown in the panel. */

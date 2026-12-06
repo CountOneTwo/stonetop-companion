@@ -70,16 +70,16 @@
                   </select>
                 {/if}
               {:else}
+                <span class="scorebox">
                 {#if canRoll}
                   <button type="button" class="score roll" class:hindered={debilityOn(stat)} title={t('dice.rollStat', { stat })} aria-label={t('dice.rollStat', { stat })} onclick={() => dice.stat(stat, value, debilityOn(stat))}>{signed(value)}</button>
                 {:else}
                   <span class="score">{signed(value)}</span>
                 {/if}
                 {#if !sheet.readonly}
-                  <span class="adjust">
-                    <button type="button" class="clear" aria-label={t('sheet.clearScore', { name: stat })} title={t('sheet.clearScore', { name: stat })} onclick={() => setScore(stat, undefined)}>×</button>
-                  </span>
+                  <button type="button" class="clear" aria-label={t('sheet.clearScore', { name: stat })} title={t('sheet.clearScore', { name: stat })} onclick={() => setScore(stat, undefined)}>×</button>
                 {/if}
+                </span>
               {/if}
             </div>
           {/each}
@@ -182,6 +182,35 @@
   .score.roll {
     font-size: 1.5rem;
     line-height: 1.2;
+    min-width: 3.2rem;
+    min-height: 2.75rem;
+    padding: var(--space-1) var(--space-2);
+  }
+  /* The score with its small × in the corner (decided 2026-12-06: not a row of buttons under it). */
+  .scorebox {
+    position: relative;
+    display: inline-flex;
+    margin-top: 2px;
+  }
+  .clear {
+    position: absolute;
+    top: -0.45rem;
+    right: -0.7rem;
+    width: 1.15rem;
+    height: 1.15rem;
+    padding: 0;
+    border: 1px solid var(--color-line);
+    border-radius: 50%;
+    background: var(--color-paper);
+    color: var(--color-muted);
+    font-size: 0.75rem;
+    line-height: 1;
+    cursor: pointer;
+    opacity: 0.7;
+  }
+  .clear:hover,
+  .clear:focus-visible {
+    opacity: 1;
   }
   .roll.hindered {
     border-color: var(--color-bad);
@@ -222,23 +251,6 @@
     color: var(--color-accent);
     padding: 0.1rem;
   }
-  .adjust {
-    display: flex;
-    gap: 2px;
-  }
-  .adjust .clear {
-    color: var(--color-muted);
-  }
-  .adjust button {
-    width: 1.6rem;
-    height: 1.6rem;
-    border: 1px solid var(--color-line);
-    border-radius: var(--radius-small);
-    background: var(--color-paper);
-    color: var(--color-accent);
-    cursor: pointer;
-    padding: 0;
-  }
   .debility {
     display: flex;
     align-items: center;
@@ -272,10 +284,5 @@
   .damage {
     margin: 0;
     padding-left: var(--space-4);
-  }
-  @media (max-width: 420px) {
-    .adjust button {
-      width: 1.4rem;
-    }
   }
 </style>
