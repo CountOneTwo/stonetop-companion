@@ -1,0 +1,244 @@
+<!--
+  The roll result (INTERFACE.md A3, DICE.md; step 3.1): a panel at the bottom of the screen with the dice
+  (the dropped one greyed out), the modifier, the total and the band; why there was an edge (debility,
+  the switch, both cancelling). On a miss, "Mark XP" (tap again to undo). It stays until closed or the
+  next roll. "History" shows this character's last 50 rolls, kept on this device only.
+-->
+<script lang="ts">
+  import type { Character, TrackBlock } from '../../../core/model'
+  import type { RollResult } from '../../../core/dice'
+  import { trackValue, valueReference } from '../../../core/sheet'
+  import { getEntry } from '../../../content/library'
+  import { t } from '../../../texts/texts'
+  import { useSheet } from '../../blocks/sheetContext'
+  import { dice } from '../../dice.svelte'
+
+  let { character, wide }: { character: Character; wide: boolean } = $props()
+  const sheet = useSheet()
+  const signed = (value: number) => (value >= 0 ? `+${value}` : `${value}`)
+  const time = (at: string) => new Date(at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+
+  const xpTrack = $derived(getEntry(character.playbookId)?.blocks.find((b): b is TrackBlock => b.type === 'track' && b.id === 'xp'))
+  const xpAt = $derived(valueReference(character.playbookId, 'xp'))
+  function markXp() {
+    if (!xpTrack) return
+    const xp = trackValue(sheet.values[xpAt], xpTrack)
+    sheet.set(xpAt, dice.xpMarked ? Math.max(0, xp - 1) : xp + 1)
+    dice.xpMarked = !dice.xpMarked
+  }
+
+  const edgeText = (roll: RollResult) => {
+    if (roll.kind === 'stat' && roll.cancelled) return t('dice.cancelled')
+    if (roll.edge === 1) return t('dice.withAdvantage')
+    if (roll.edge === -1) return roll.kind === 'stat' && roll.debility ? t('dice.withDebility') : t('dice.withDisadvantage')
+    return ''
+  }
+  const what = (roll: RollResult) => (roll.kind === 'stat' ? `2d6 ${signed(roll.modifier)} (${roll.stat})` : `${t('sheet.damage')} ${roll.die}`)
+</script>
+
+{#if dice.result || dice.showHistory}
+  <aside class="panel" class:wide aria-live="polite" aria-label={t('dice.panel')}>
+    <div class="top">
+      {#if dice.showHistory}
+        <strong>{t('dice.history')}</strong>
+        {#if dice.result}<button type="button" class="quiet" onclick={() => (dice.showHistory = false)}>{t('dice.back')}</button>{/if}
+      {:else if dice.result}
+        <strong>{what(dice.result)}</strong>
+        <button type="button" class="quiet" onclick={() => (dice.showHistory = true)}>{t('dice.history')}</button>
+      {/if}
+      <button type="button" class="close" aria-label={t('dice.close')} title={t('dice.close')} onclick={() => dice.close()}>×</button>
+    </div>
+
+    {#if dice.showHistory}
+      {#if dice.history.length}
+        <ol class="history">
+          {#each dice.history as roll, n (n)}
+            <li>
+              <span class="when">{time(roll.at)}</span>
+              <span>{what(roll)}</span>
+              <span class="faces">
+                {#if roll.kind === 'stat'}
+                  {#each roll.dice as face, i (i)}<span class="face small" class:dropped={i === roll.dropped}>{face}</span>{/each}
+                {:else}
+                  {#each roll.main as face, i (i)}<span class="face small" class:dropped={i === roll.dropped}>{face}</span>{/each}
+                  {#each roll.extra as e, i (i)}<span class="face small extra">{e.value}</span>{/each}
+                {/if}
+              </span>
+              <strong>= {roll.total}</strong>
+              {#if roll.kind === 'stat'}<span class="band {roll.band}">{t(`dice.band.${roll.band}`)}</span>{/if}
+            </li>
+          {/each}
+        </ol>
+      {:else}
+        <p class="muted">{t('dice.noHistory')}</p>
+      {/if}
+    {:else if dice.result}
+      {@const roll = dice.result}
+      <div class="result">
+        <span class="faces">
+          {#if roll.kind === 'stat'}
+            {#each roll.dice as face, i (i)}<span class="face" class:dropped={i === roll.dropped}>{face}</span>{/each}
+            <span class="mod">{signed(roll.modifier)}</span>
+          {:else}
+            {#each roll.main as face, i (i)}<span class="face" class:dropped={i === roll.dropped}>{face}</span>{/each}
+            {#each roll.extra as e, i (i)}<span class="mod">+</span><span class="face extra" title="d{e.sides}">{e.value}</span>{/each}
+            {#if roll.bonus}<span class="mod">{signed(roll.bonus)}</span>{/if}
+          {/if}
+        </span>
+        <span class="total">= {roll.total}</span>
+        {#if roll.kind === 'stat'}<span class="band {roll.band}">{t(`dice.band.${roll.band}`)}</span>{/if}
+      </div>
+      {#if edgeText(roll)}<p class="muted">{edgeText(roll)}</p>{/if}
+      {#if roll.kind === 'stat' && roll.band === 'miss' && xpTrack}
+        <button type="button" class="xp" class:done={dice.xpMarked} onclick={markXp}>{dice.xpMarked ? t('dice.xpMarked') : t('dice.markXp')}</button>
+      {/if}
+    {/if}
+  </aside>
+{/if}
+
+<style>
+  .panel {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: calc(3.6rem + env(safe-area-inset-bottom));
+    z-index: 20;
+    max-height: 50vh;
+    overflow-y: auto;
+    background: var(--color-card);
+    border-top: 2px solid var(--color-accent);
+    box-shadow: 0 -4px 16px rgb(0 0 0 / 0.15);
+    padding: var(--space-2) var(--space-4) var(--space-3);
+  }
+  .panel.wide {
+    bottom: 0;
+    left: auto;
+    right: var(--space-4);
+    width: min(28rem, calc(100vw - 2rem));
+    border: 1px solid var(--color-line);
+    border-top: 2px solid var(--color-accent);
+    border-radius: var(--radius) var(--radius) 0 0;
+  }
+  .top {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+  }
+  .top strong {
+    flex: 1;
+  }
+  button {
+    font: inherit;
+    cursor: pointer;
+  }
+  .quiet {
+    border: none;
+    background: none;
+    color: var(--color-accent);
+    text-decoration: underline;
+    font-size: var(--font-size-small);
+  }
+  .close {
+    border: none;
+    background: none;
+    font-size: 1.4rem;
+    color: var(--color-muted);
+    line-height: 1;
+  }
+  .result {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2);
+    margin: var(--space-2) 0;
+  }
+  .faces {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+  }
+  .face {
+    display: inline-grid;
+    place-items: center;
+    width: 2.2rem;
+    height: 2.2rem;
+    border: 2px solid var(--color-ink);
+    border-radius: 6px;
+    font-weight: 700;
+    font-size: 1.2rem;
+  }
+  .face.small {
+    width: 1.4rem;
+    height: 1.4rem;
+    font-size: 0.85rem;
+    border-width: 1px;
+  }
+  .face.extra {
+    border-style: dashed;
+  }
+  .face.dropped {
+    opacity: 0.35;
+    text-decoration: line-through;
+  }
+  .mod {
+    font-weight: 700;
+    color: var(--color-muted);
+  }
+  .total {
+    font-size: 1.6rem;
+    font-weight: 700;
+  }
+  .band {
+    font-weight: 700;
+    padding: 1px var(--space-2);
+    border-radius: var(--radius-small);
+    color: var(--color-card);
+  }
+  .band.strong {
+    background: var(--color-good);
+  }
+  .band.weak {
+    background: var(--color-accent);
+  }
+  .band.miss {
+    background: var(--color-bad);
+  }
+  .muted {
+    color: var(--color-muted);
+    font-size: var(--font-size-small);
+    margin: 0 0 var(--space-1);
+  }
+  .xp {
+    border: 1px solid var(--color-accent);
+    border-radius: var(--radius-small);
+    background: var(--color-card);
+    color: var(--color-accent);
+    padding: var(--space-1) var(--space-3);
+  }
+  .xp.done {
+    background: var(--color-paper);
+    color: var(--color-muted);
+    border-color: var(--color-line);
+  }
+  .history {
+    list-style: none;
+    margin: var(--space-2) 0 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+    font-size: var(--font-size-small);
+  }
+  .history li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2);
+    border-bottom: 1px solid var(--color-line);
+    padding-bottom: 2px;
+  }
+  .when {
+    color: var(--color-muted);
+    min-width: 3rem;
+  }
+</style>

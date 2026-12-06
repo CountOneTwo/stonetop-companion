@@ -1,0 +1,69 @@
+// The dice on screen (DICE.md, step 3.1): the "Next roll" switch, the bonus dice picked for the next
+// damage roll, the result shown in the panel, and each character's last 50 rolls, kept on this device
+// only (decided 2026-12-06: not in the exported character file).
+import { addToHistory, fairRandom, rollDamage, rollStat, type Edge, type RollResult } from '../core/dice'
+import { nowText } from '../core/ids'
+import { loadPref, savePref } from './devicePrefs'
+
+const historyKey = (characterId: string) => `rolls/${characterId}`
+
+class Dice {
+  /** The "Next roll" switch: resets to normal after a roll. */
+  next: Edge = $state(0)
+  /** Bonus dice for the next damage roll (+1d4, +1d6): reset after the roll. */
+  extra: number[] = $state([])
+  /** The roll shown in the panel. */
+  result: RollResult | undefined = $state()
+  /** The panel shows the history instead of the result. */
+  showHistory = $state(false)
+  history: RollResult[] = $state([])
+  /** Mark XP was tapped for the roll shown (so it can be undone). */
+  xpMarked = $state(false)
+  private characterId = ''
+
+  /** Opens a character's dice: its history, a fresh switch. */
+  open(characterId: string): void {
+    if (characterId === this.characterId) return
+    this.characterId = characterId
+    this.history = loadPref<RollResult[]>(historyKey(characterId), [])
+    this.result = undefined
+    this.showHistory = false
+    this.next = 0
+    this.extra = []
+  }
+
+  private keep(roll: RollResult): void {
+    this.result = roll
+    this.showHistory = false
+    this.xpMarked = false
+    this.history = addToHistory(this.history, roll)
+    savePref(historyKey(this.characterId), this.history)
+    this.next = 0
+  }
+
+  stat(stat: string, modifier: number, debility: boolean): void {
+    this.keep({ ...rollStat(stat, modifier, debility, this.next, fairRandom), at: nowText() })
+  }
+
+  damage(die: string): void {
+    const roll = rollDamage(die, this.next, this.extra, fairRandom)
+    if (!roll) return
+    this.extra = []
+    this.keep({ ...roll, at: nowText() })
+  }
+
+  toggleExtra(sides: number): void {
+    this.extra = this.extra.includes(sides) ? this.extra.filter((s) => s !== sides) : [...this.extra, sides]
+  }
+
+  openHistory(): void {
+    this.showHistory = true
+  }
+
+  close(): void {
+    this.result = undefined
+    this.showHistory = false
+  }
+}
+
+export const dice = new Dice()

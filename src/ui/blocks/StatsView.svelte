@@ -2,13 +2,16 @@
   A stat block. For a playbook: the six stats in their three pairs, each pair with its debility box
   underneath (INTERFACE.md A3), the scores to assign, damage die and base HP.
   For a follower or monster: its numbers (HP, armor, damage) as printed.
-  Rolling from a stat comes in step 3.1.
+  On a character (step 3.1, DICE.md): tap a stat's number to roll 2d6 + it (a marked debility gives
+  disadvantage), tap the damage die to roll it (+1d4 / +1d6 can be added first); the "Next roll"
+  switch (disadvantage / normal / advantage) applies to the next roll of either kind.
 -->
 <script lang="ts">
   import { textIn, type StatKey, type StatsBlock } from '../../core/model'
   import { debilityReference, scoresLeft, statPairs, statReference, timesTicked, valueReference } from '../../core/sheet'
   import { bookLanguage } from '../../texts/language.svelte'
   import { t } from '../../texts/texts'
+  import { dice } from '../dice.svelte'
   import { useSheet } from './sheetContext'
   import Tick from './Tick.svelte'
 
@@ -28,6 +31,17 @@
   const allStats = statPairs.flat()
   const free = $derived(scoresLeft(block.valuesToAssign, allStats.map(score)))
   const signed = (value: number) => (value >= 0 ? `+${value}` : `${value}`)
+  /** Rolling is for a character's own playbook, not a book page to look at. */
+  const canRoll = $derived(!sheet.readonly && !!sheet.playbookId && entryId === sheet.playbookId && !prefix)
+  function debilityOn(stat: StatKey): boolean {
+    const debility = block.debilities?.find((d) => d.stats.includes(stat))
+    return !!debility && timesTicked(sheet.values[debilityReference(reference, debility.id)]) > 0
+  }
+  const edges = [
+    { edge: -1, key: 'dice.disadvantage' },
+    { edge: 0, key: 'dice.normal' },
+    { edge: 1, key: 'dice.advantage' },
+  ] as const
 </script>
 
 {#if hasStats}
@@ -54,7 +68,11 @@
                   </select>
                 {/if}
               {:else}
-                <span class="score">{signed(value)}</span>
+                {#if canRoll}
+                  <button type="button" class="score roll" class:hindered={debilityOn(stat)} title={t('dice.rollStat', { stat })} aria-label={t('dice.rollStat', { stat })} onclick={() => dice.stat(stat, value, debilityOn(stat))}>{signed(value)}</button>
+                {:else}
+                  <span class="score">{signed(value)}</span>
+                {/if}
                 {#if !sheet.readonly}
                   <span class="adjust">
                     <button type="button" aria-label={t('sheet.less', { name: stat })} onclick={() => setScore(stat, value - 1)}>−</button>
@@ -81,13 +99,37 @@
       </div>
     {/each}
   </div>
+  {#if canRoll}
+    <div class="next" role="group" aria-label={t('dice.next')}>
+      <span>{t('dice.next')}</span>
+      {#each edges as option (option.edge)}
+        <button type="button" class:chosen={dice.next === option.edge} aria-pressed={dice.next === option.edge} onclick={() => (dice.next = option.edge)}>{t(option.key)}</button>
+      {/each}
+      <button type="button" class="quiet" onclick={() => dice.openHistory()}>{t('dice.history')}</button>
+    </div>
+    <p class="note">{t('dice.tapHint')}</p>
+  {/if}
   {#if block.valuesToAssign}
     <p class="note">{t('sheet.assign')}: {block.valuesToAssign.map(signed).join(', ')}</p>
   {/if}
 {/if}
 
 <dl class="facts">
-  {#if block.damageDie}<div><dt>{t('sheet.damage')}</dt><dd>{block.damageDie}</dd></div>{/if}
+  {#if block.damageDie}
+    <div>
+      <dt>{t('sheet.damage')}</dt>
+      <dd>
+        {#if canRoll}
+          <button type="button" class="roll die" title={t('dice.rollDamage', { die: block.damageDie })} aria-label={t('dice.rollDamage', { die: block.damageDie })} onclick={() => dice.damage(block.damageDie!)}>{block.damageDie}</button>
+          {#each [4, 6] as sides (sides)}
+            <button type="button" class="extra" class:chosen={dice.extra.includes(sides)} aria-pressed={dice.extra.includes(sides)} title={t('dice.extraTitle', { sides })} onclick={() => dice.toggleExtra(sides)}>+1d{sides}</button>
+          {/each}
+        {:else}
+          {block.damageDie}
+        {/if}
+      </dd>
+    </div>
+  {/if}
   {#if block.baseHp !== undefined}<div><dt>{t('sheet.baseHp')}</dt><dd>{block.baseHp}</dd></div>{/if}
   {#if block.armor !== undefined}<div><dt>{t('sheet.armor')}</dt><dd>{block.armor}</dd></div>{/if}
 </dl>
@@ -134,6 +176,60 @@
     font-weight: 700;
     color: var(--color-accent);
     line-height: 1.2;
+  }
+  .roll {
+    font: inherit;
+    font-weight: 700;
+    border: 1px solid var(--color-accent);
+    border-radius: var(--radius-small);
+    background: var(--color-card);
+    color: var(--color-accent);
+    cursor: pointer;
+    padding: 0 var(--space-2);
+  }
+  .score.roll {
+    font-size: 1.5rem;
+    line-height: 1.2;
+  }
+  .roll.hindered {
+    border-color: var(--color-bad);
+    color: var(--color-bad);
+  }
+  .next {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-1);
+    margin: var(--space-2) 0 0;
+    font-size: var(--font-size-small);
+  }
+  .next button,
+  .extra {
+    font: inherit;
+    font-size: var(--font-size-small);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-small);
+    background: var(--color-card);
+    color: var(--color-ink);
+    padding: 1px var(--space-2);
+    cursor: pointer;
+  }
+  .next button.chosen,
+  .extra.chosen {
+    background: var(--color-accent);
+    border-color: var(--color-accent);
+    color: var(--color-card);
+  }
+  .next .quiet {
+    border: none;
+    background: none;
+    color: var(--color-accent);
+    text-decoration: underline;
+  }
+  .facts dd {
+    display: flex;
+    gap: var(--space-1);
+    align-items: center;
   }
   .score.empty {
     color: var(--color-muted);

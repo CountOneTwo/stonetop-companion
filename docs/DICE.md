@@ -1,6 +1,6 @@
 # Dice
 
-> **Status:** Basics agreed 2026-12-05. Details below marked *(proposed)* still need confirming.
+> **Status:** Basics agreed 2026-12-05; the open points decided by the user 2026-12-06; built in step 3.1.
 
 ## 1. Rolling a stat
 - **Tap a stat** (STR, DEX, INT, WIS, CON, CHA) → the app rolls **2d6 + stat**.
@@ -10,7 +10,7 @@
   | 10+ | Strong hit |
   | 7–9 | Weak hit |
   | 6- | Miss |
-- *(proposed)* On a miss, a "Mark XP" button right in the result, since a miss earns XP.
+- On a miss, a **"Mark XP"** button right in the result, since a miss earns XP (decided 2026-12-06); tapping it again undoes it. XP is never marked by itself.
 
 ## 2. Advantage and disadvantage
 Rules (Book I, player moves): advantage = roll an extra die and drop the lowest (3d6, keep the best two); disadvantage = extra die, drop the highest. If a roll has both, they **cancel out**. The result shows all three dice with the dropped one greyed out.
@@ -26,11 +26,11 @@ Two sources, handled separately (decided 2026-12-05):
 
 ## 3. Damage dice
 - The playbook's damage die is shown on the sheet; tapping it rolls it.
-- *(proposed)* Small extras next to it: +1d4, +1d6 and "roll twice, keep best/worst" for tags such as *forceful*, if the book uses them. To check against the book.
+- Next to it, **+1d4** and **+1d6** to add to the next damage roll (decided 2026-12-06). The **"Next roll" switch applies to damage too**: checked against the book (p. 230), advantage/disadvantage on damage rolls the main die twice and keeps the higher/lower, then any bonus dice are added.
 
 ## 4. Roll history
 - A list of the last rolls (what was rolled, dice, total, band, time), newest first.
-- *(open)* How many to keep, and whether the history goes into the exported character file (for the GM) or stays on the device.
+- **The last 50 rolls per character, on this device only**, not in the exported character file (decided 2026-12-06). Opened from "Roll history" under the stats or in the result panel.
 
 ## 5. Rolling from a move
 See `MOVES.md` 3.

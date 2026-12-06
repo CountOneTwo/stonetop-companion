@@ -19,6 +19,8 @@
   import InsertsTab from './character/InsertsTab.svelte'
   import MovesTab from './character/MovesTab.svelte'
   import PlaybookTab from './character/PlaybookTab.svelte'
+  import RollPanel from './character/RollPanel.svelte'
+  import { dice } from '../dice.svelte'
   import SheetTab from './character/SheetTab.svelte'
   import StoryTab from './character/StoryTab.svelte'
   import TopBar from './TopBar.svelte'
@@ -44,7 +46,10 @@
 
   onMount(async () => {
     const character = await loadCharacter(database, characterId)
-    if (character) session = new CharacterSession(character)
+    if (character) {
+      session = new CharacterSession(character)
+      dice.open(character.id)
+    }
     else missing = true
   })
 
@@ -115,6 +120,8 @@
         </section>
       {/each}
     </div>
+
+    <RollPanel character={session.character} {wide} />
 
     {#if !wide}
       <nav class="bottom-tabs" aria-label={t('tabs.label')}>
