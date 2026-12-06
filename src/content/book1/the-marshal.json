@@ -838,41 +838,114 @@
                   "pick": 3,
                   "options": [
                     {
-                      "id": "sword-iron-close-1-damage",
+                      "id": "sword",
                       "label": {
-                        "en": "Sword, iron (close, +1 damage)",
-                        "de": "Schwert, Eisen (nah, +1 Schaden)"
+                        "en": "Sword",
+                        "de": "Schwert"
                       },
-                      "load": 1
+                      "load": 1,
+                      "details": [
+                        {
+                          "id": "special-possessions/weapons-of-war/sword/text",
+                          "type": "text",
+                          "style": "paragraph",
+                          "text": {
+                            "en": "iron (<i>close</i>, +1 damage)",
+                            "de": "Eisen (<i>nah</i>, +1 Schaden)"
+                          }
+                        }
+                      ]
                     },
                     {
-                      "id": "long-spear-fine-steel-reach-2-piercing",
+                      "id": "long-spear",
                       "label": {
-                        "en": "Long spear, fine steel (reach, 2 piercing)",
-                        "de": "Langspeer, feiner Stahl (<i>Reichweite</i>, 2 durchdringend)"
+                        "en": "Long spear",
+                        "de": "Langspeer"
                       },
-                      "load": 2
+                      "load": 2,
+                      "details": [
+                        {
+                          "id": "special-possessions/weapons-of-war/long-spear/text",
+                          "type": "text",
+                          "style": "paragraph",
+                          "text": {
+                            "en": "fine steel (<i>reach</i>, 2 piercing)",
+                            "de": "feiner Stahl (<i>Reichweite</i>, 2 durchdringend)"
+                          }
+                        }
+                      ]
                     },
                     {
-                      "id": "battleaxe-iron-close-messy",
+                      "id": "battleaxe",
                       "label": {
-                        "en": "Battleaxe, iron (close, messy)",
-                        "de": "Streitaxt, Eisen (nah, blutig)"
+                        "en": "Battleaxe",
+                        "de": "Streitaxt"
                       },
-                      "load": 1
+                      "load": 1,
+                      "details": [
+                        {
+                          "id": "special-possessions/weapons-of-war/battleaxe/text",
+                          "type": "text",
+                          "style": "paragraph",
+                          "text": {
+                            "en": "iron (<i>close</i>, <i>messy</i>)",
+                            "de": "Eisen (<i>nah</i>, <i>blutig</i>)"
+                          }
+                        }
+                      ]
                     },
                     {
-                      "id": "composite-bow-far-1-damage-x-piercing-low-ammo-all-out-discuss-with-gm",
+                      "id": "composite-bow",
                       "label": {
-                        "en": "Composite bow (far, +1 damage, x piercing; low ammo, all out)◇◇ (discuss with GM)",
-                        "de": "Kompositbogen (<i>fern</i>, +1 Schaden, <i>x</i> durchdringend; wenig Munition, leer)◇◇ (mit der SL besprechen)"
+                        "en": "Composite bow",
+                        "de": "Kompositbogen"
                       },
-                      "load": 1
+                      "load": 1,
+                      "details": [
+                        {
+                          "id": "special-possessions/weapons-of-war/composite-bow/text",
+                          "type": "text",
+                          "style": "paragraph",
+                          "text": {
+                            "en": "(<i>far</i>, +1 damage, <i>x</i> piercing; ○ low ammo, ○ all out)",
+                            "de": "(<i>fern</i>, +1 Schaden, <i>x</i> durchdringend; ○ wenig Munition, ○ leer)"
+                          }
+                        },
+                        {
+                          "id": "special-possessions/weapons-of-war/composite-bow/ammo",
+                          "type": "track",
+                          "label": {
+                            "en": "Ammo",
+                            "de": "Munition"
+                          },
+                          "style": "boxes",
+                          "maximum": 2
+                        }
+                      ]
                     }
                   ],
                   "minimumPick": 0
                 }
               ]
+            },
+            {
+              "id": "write-in",
+              "label": {
+                "en": "___",
+                "de": "___"
+              },
+              "details": [
+                {
+                  "id": "special-possessions//text-1",
+                  "type": "text",
+                  "style": "paragraph",
+                  "text": {
+                    "en": "(discuss with GM)",
+                    "de": "(mit der SL absprechen)"
+                  }
+                }
+              ],
+              "blank": true
             }
           ],
           "addsToInventory": true

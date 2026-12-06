@@ -997,9 +997,19 @@
                           "type": "text",
                           "style": "paragraph",
                           "text": {
-                            "en": "(<i>far</i>, +1 damage, <i>reload</i>, <i>x</i> piercing, low ammo, all out)◇◇ (discuss with GM)",
-                            "de": "(<i>fern</i>, +1 Schaden, <i>nachladen</i>, <i>x</i> durchdringend, wenig Munition, leer)◇◇ (mit der SL besprechen)"
+                            "en": "(<i>far</i>, +1 damage, <i>reload</i>, <i>x</i> piercing, ○ low ammo, ○ all out)",
+                            "de": "(<i>fern</i>, +1 Schaden, <i>nachladen</i>, <i>x</i> durchdringend, ○ wenig Munition, ○ leer)"
                           }
+                        },
+                        {
+                          "id": "special-possessions/weapons-of-war/crossbow/ammo",
+                          "type": "track",
+                          "label": {
+                            "en": "Ammo",
+                            "de": "Munition"
+                          },
+                          "style": "boxes",
+                          "maximum": 2
                         }
                       ]
                     }
@@ -1007,6 +1017,25 @@
                   "minimumPick": 0
                 }
               ]
+            },
+            {
+              "id": "write-in",
+              "label": {
+                "en": "___",
+                "de": "___"
+              },
+              "details": [
+                {
+                  "id": "special-possessions//text-1",
+                  "type": "text",
+                  "style": "paragraph",
+                  "text": {
+                    "en": "(discuss with GM)",
+                    "de": "(mit der SL absprechen)"
+                  }
+                }
+              ],
+              "blank": true
             }
           ],
           "addsToInventory": true

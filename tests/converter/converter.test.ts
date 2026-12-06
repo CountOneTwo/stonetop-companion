@@ -157,7 +157,7 @@ describe('The Heavy', () => {
       ['appearance-3', 1, undefined, 4],
       ['appearance-4', 1, undefined, 3],
       ['origin', 1, undefined, 6],
-      ['special-possessions', 2, undefined, 6],
+      ['special-possessions', 2, undefined, 7],
       ['history-1', 2, 1, 7],
       ['history-2', 2, 1, 6],
       ['history-3', 2, 1, 7],
@@ -225,6 +225,26 @@ describe('all playbooks', () => {
     expect(playbookFiles).toHaveLength(9)
     for (const name of playbookFiles) expect(entries(name)[0].kind, name).toBe('playbook')
     expect(flags.filter((f) => f.file === 'self-check')).toEqual([])
+  })
+
+  it('ends every special possessions list with its own write-in line "(discuss with GM)"', () => {
+    for (const name of playbookFiles) {
+      const possessions = block(entries(name)[0], 'choice', 'special-possessions')
+      const last = possessions.options.at(-1)
+      expect(last, name).toMatchObject({ label: { en: '___' }, blank: true })
+      const text = JSON.stringify(possessions.options.slice(0, -1))
+      expect(text.includes('discuss with GM'), name).toBe(false)
+    }
+  })
+
+  it('gives the bows and the crossbow a row of ammo to tick, and names the Marshal’s weapons', () => {
+    const possessions = (name: string) => block(entries(name)[0], 'choice', 'special-possessions')
+    const weaponsOf = (name: string) => possessions(name).options.find((o) => o.id === 'weapons-of-war')?.details?.find((b) => b.type === 'choice') as ChoiceBlock
+    const ammo = (blocks: Block[] | undefined) => blocks?.find((b): b is TrackBlock => b.type === 'track')
+    expect(ammo(weaponsOf('the-heavy').options.find((o) => o.id === 'crossbow')?.details)).toMatchObject({ label: { en: 'Ammo' }, maximum: 2 })
+    expect(weaponsOf('the-marshal').options.map((o) => o.label.en)).toEqual(['Sword', 'Long spear', 'Battleaxe', 'Composite bow'])
+    expect(ammo(weaponsOf('the-marshal').options.at(-1)?.details)).toMatchObject({ maximum: 2 })
+    expect(ammo(possessions('the-ranger').options.find((o) => o.id === 'composite-bow')?.details)).toMatchObject({ maximum: 2 })
   })
 
   it('reads the less common rules', () => {

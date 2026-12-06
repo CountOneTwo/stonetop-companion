@@ -12,6 +12,7 @@ import type {
   StatKey,
   StatsBlock,
   TextStyle,
+  TrackBlock,
 } from '../../src/core/model'
 import { sectionIds, type PlaybookCorrections, type RepeatCorrection } from './corrections'
 import { FlagList, type Flag } from './flags'
@@ -132,6 +133,37 @@ function readSubPick(text: string, preticked: number): { low: number; high: numb
  * - a bullet that runs on into the next rule ("… impersonate them When <b><i>your deception …");
  * - the spots listed in the hand corrections (splitLinesBefore).
  */
+/**
+ * A piece of gear printed without bold (the Marshal's weapons of war): the name up to the first
+ * comma or bracket, as the other playbooks print it in bold. "Sword, iron (close, +1 damage)" →
+ * "Sword" and "iron (close, +1 damage)".
+ */
+function splitPlainGear(html: string): { name: string; rest: string } {
+  const m = /^([^,(<]+?)(?:,\s*|\s+(?=\())(.+)$/.exec(html)
+  return m ? { name: plainText(m[1]), rest: m[2] } : { name: plainText(html), rest: '' }
+}
+
+/**
+ * "○ low ammo, ○ all out": the extraction lost the circles or moved them to the end as ◇
+ * ("low ammo, all out)◇◇", "◇ low ammo, all out)◇"). Book I pp. 115, 127, 131.
+ */
+function fixAmmo(html: string): string {
+  return html.replace(/\s*◇?\s*low ammo, all out\)◇{1,2}/, ' ○ low ammo, ○ all out)').trim()
+}
+
+/**
+ * Every special possessions list ends with "☐ ____ (discuss with GM)", a line to write your own
+ * possession on. The extraction glued it to the line above or kept only "(discuss with GM)"; it
+ * becomes its own write-in option, as the Ranger's came out (decided 2026-12-06).
+ */
+function writeInForGm(m: Marker, html: string): Marker[] | undefined {
+  const gm = '(discuss with GM)'
+  if (!html.endsWith(gm) || /^<b>_+<\/b>/.test(html)) return undefined
+  const line: Marker = { tag: 'C', args: [`<b>___</b> ${gm}`], line: m.line }
+  const head = html.slice(0, -gm.length).trim()
+  return head ? [{ ...m, args: [head, ...m.args.slice(1)] }, line] : [line]
+}
+
 function splitGluedLines(markers: Marker[], splitBefore: string[], joinAfter: string[]): Marker[] {
   const result: Marker[] = []
   for (const m of markers) {
@@ -141,7 +173,12 @@ function splitGluedLines(markers: Marker[], splitBefore: string[], joinAfter: st
       previous.args = [`${previous.args[0]} ${m.args[0] ?? ''}`, ...previous.args.slice(1)]
       continue
     }
-    const html = m.args[0] ?? ''
+    const html = fixAmmo(m.args[0] ?? '')
+    const gm = writeInForGm(m, html)
+    if (gm) {
+      result.push(...gm)
+      continue
+    }
     let at = -1
     if (m.tag === 'B') at = html.search(/\s(When|If) <b><i>/) + 1 || -1
     for (const text of splitBefore) {
@@ -151,7 +188,7 @@ function splitGluedLines(markers: Marker[], splitBefore: string[], joinAfter: st
     if (at > 0) {
       result.push({ ...m, args: [html.slice(0, at).trim(), ...m.args.slice(1)] })
       result.push({ tag: 'P', args: [html.slice(at).trim()], line: m.line })
-    } else result.push(m)
+    } else result.push(html === m.args[0] ? m : { ...m, args: [html, ...m.args.slice(1)] })
   }
   return result
 }
@@ -196,6 +233,8 @@ function readSections(
         } else if (
           option &&
           isNamed(option.html) &&
+          // The possessions' own write-in line ends the list, it isn't one of the weapons above it.
+          !html.endsWith('(discuss with GM)') &&
           ((option.subMode === 'colon' && sameForm(option.subOptions[0], { html, tag: m.tag })) || (!option.subMode && endsWithColon(option)))
         ) {
           // "Choose 2 or 3:", "acquired 1 major arcanum:", "Weapons of war: choose up to 3 (now or later):"
@@ -343,8 +382,17 @@ export function convertPlaybook(
   /** Requirements are resolved once all moves are known. */
   const pendingRequirements: { entry: Entry; checkbox: CheckboxBlock; text: string; line: number }[] = []
 
+  /** "○ low ammo, ○ all out" printed in a weapon's tags: a row to tick off, after the text (decided 2026-12-06). */
+  const ammoTrack = (html: string, id: string): TrackBlock | undefined => {
+    const circles = (html.match(/○/g) ?? []).length
+    if (circles === 0 || !/all out/.test(html)) return undefined
+    const block: TrackBlock = { id: uniqueId(`${id}/ammo`), type: 'track', label: english('Ammo'), style: 'boxes', maximum: circles }
+    usedIds.add(block.id)
+    return block
+  }
+
   /** An option of a choice: its label and the blocks that come with it. */
-  const convertOption = (unit: OptionUnit, choiceId: string, takenIds: Set<string>): ChoiceOption => {
+  const convertOption =(unit: OptionUnit, choiceId: string, takenIds: Set<string>): ChoiceOption => {
     // ◇ in front of a possession is its load ("◇ Composite bow", "◇◇ A shield, bearing ___'s crest").
     const load = /^◇+/.exec(unit.html)?.[0].length ?? 0
     const { name, rest } = splitName(unit.html.replace(/^◇+\s*/, ''))
@@ -359,6 +407,8 @@ export function convertPlaybook(
     if (unit.tag.startsWith('CX')) option.startsChecked = true
     const details: Block[] = convertMoveBody(items, prefix)
     details.forEach((block) => usedIds.add(block.id))
+    const ammo = ammoTrack(items.map((item) => item.html).join(' '), `${choiceId}/${optionId}`)
+    if (ammo) details.push(ammo)
 
     const preticked = unit.subOptions.filter((sub) => sub.tag.startsWith('CX')).length
     const nested = unit.subMode === 'colon' ? readSubPick(plainText(items.at(-1)?.html ?? unit.html), preticked) : undefined
@@ -372,7 +422,7 @@ export function convertPlaybook(
         options: unit.subOptions.map((sub) => {
           const bare = sub.html.replace(/^◇+\s*/, '')
           const load = (/^◇+/.exec(sub.html)?.[0].length ?? 0)
-          const parts = isNamed(bare) ? splitGearName(bare) : { name: plainText(bare), rest: '' }
+          const parts = isNamed(bare) ? splitGearName(bare) : load > 0 ? splitPlainGear(bare) : { name: plainText(bare), rest: '' }
           let id = slug(parts.name)
           for (let n = 2; subIds.has(id); n++) id = `${slug(parts.name)}-${n}`
           subIds.add(id)
@@ -381,6 +431,8 @@ export function convertPlaybook(
           if (load > 0) subOption.load = load
           if (parts.rest) {
             subOption.details = [{ id: uniqueId(`${choiceId}/${optionId}/${id}/text`), type: 'text', style: 'paragraph', text: english(parts.rest) }]
+            const ammo = ammoTrack(parts.rest, `${choiceId}/${optionId}/${id}`)
+            if (ammo) subOption.details.push(ammo)
           }
           return subOption
         }),

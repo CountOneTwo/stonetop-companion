@@ -1470,5 +1470,9 @@
   "Twine/cord": "Bindfaden/Schnur",
   "Waterskin": "Wasserschlauch",
   "Whetstone": "Wetzstein",
-  "Whistle": "Pfeife"
+  "Whistle": "Pfeife",
+  "(<i>far</i>, +1 damage, <i>reload</i>, <i>x</i> piercing, ○ low ammo, ○ all out)": "(<i>fern</i>, +1 Schaden, <i>nachladen</i>, <i>x</i> durchdringend, ○ wenig Munition, ○ leer)",
+  "fine steel (<i>reach</i>, 2 piercing)": "feiner Stahl (<i>Reichweite</i>, 2 durchdringend)",
+  "(<i>far</i>, +1 damage, <i>x</i> piercing; ○ low ammo, ○ all out)": "(<i>fern</i>, +1 Schaden, <i>x</i> durchdringend; ○ wenig Munition, ○ leer)",
+  "○ low ammo, ○ all out)": "○ wenig Munition, ○ leer)"
 }

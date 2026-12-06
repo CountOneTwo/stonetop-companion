@@ -957,9 +957,18 @@
                     "en": "iron goods, ingots, thick gloves, ◇ tongs, ◇ bellows, an anvil, etc.",
                     "de": "Eisenwaren, Barren, dicke Handschuhe, ◇ Zange, ◇ Blasebalg, ein Amboss usw."
                   }
-                },
+                }
+              ]
+            },
+            {
+              "id": "write-in",
+              "label": {
+                "en": "___",
+                "de": "___"
+              },
+              "details": [
                 {
-                  "id": "special-possessions/smithy-or-access-to-it/text-2",
+                  "id": "special-possessions//text-1",
                   "type": "text",
                   "style": "paragraph",
                   "text": {
@@ -967,7 +976,8 @@
                     "de": "(mit der SL absprechen)"
                   }
                 }
-              ]
+              ],
+              "blank": true
             }
           ],
           "addsToInventory": true

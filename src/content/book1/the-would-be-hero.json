@@ -1156,9 +1156,18 @@
                     "en": "lime, acid, salts, thick gloves, ◇ a boiled leather cuirass (1 armor), etc.",
                     "de": "Kalk, Säure, Salze, dicke Handschuhe, ◇ ein Kürass aus gekochtem Leder (1 Rüstung) usw."
                   }
-                },
+                }
+              ]
+            },
+            {
+              "id": "write-in",
+              "label": {
+                "en": "___",
+                "de": "___"
+              },
+              "details": [
                 {
-                  "id": "special-possessions/tannery-or-access-to-it/text-2",
+                  "id": "special-possessions//text-1",
                   "type": "text",
                   "style": "paragraph",
                   "text": {
@@ -1166,7 +1175,8 @@
                     "de": "(mit der SL absprechen)"
                   }
                 }
-              ]
+              ],
+              "blank": true
             }
           ],
           "addsToInventory": true

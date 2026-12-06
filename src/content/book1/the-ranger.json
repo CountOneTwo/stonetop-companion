@@ -830,9 +830,19 @@
                   "type": "text",
                   "style": "paragraph",
                   "text": {
-                    "en": "◇ low ammo, all out)◇",
-                    "de": "◇ Munition knapp, aufgebraucht)◇"
+                    "en": "○ low ammo, ○ all out)",
+                    "de": "○ wenig Munition, ○ leer)"
                   }
+                },
+                {
+                  "id": "special-possessions/composite-bow/ammo",
+                  "type": "track",
+                  "label": {
+                    "en": "Ammo",
+                    "de": "Munition"
+                  },
+                  "style": "boxes",
+                  "maximum": 2
                 }
               ]
             },

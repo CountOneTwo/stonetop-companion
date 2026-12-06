@@ -935,9 +935,18 @@
                     "en": "<b>Instinct</b> to bark & threaten; Cost: affection.",
                     "de": "<b>Instinkt</b>: bellen & drohen; Preis: Zuneigung."
                   }
-                },
+                }
+              ]
+            },
+            {
+              "id": "write-in",
+              "label": {
+                "en": "___",
+                "de": "___"
+              },
+              "details": [
                 {
-                  "id": "special-possessions/mastiffs/text-3",
+                  "id": "special-possessions//text-1",
                   "type": "text",
                   "style": "paragraph",
                   "text": {
@@ -945,7 +954,8 @@
                     "de": "(mit der SL absprechen)"
                   }
                 }
-              ]
+              ],
+              "blank": true
             }
           ],
           "addsToInventory": true

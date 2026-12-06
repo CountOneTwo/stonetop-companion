@@ -877,9 +877,18 @@
                     "en": "chisels, files, catgut, various woods, stains, ◇ a lute, ◇ a fiddle, etc.",
                     "de": "Meißel, Feilen, Darmsaiten, verschiedene Hölzer, Beizen, ◇ eine Laute, ◇ eine Fiedel usw."
                   }
-                },
+                }
+              ]
+            },
+            {
+              "id": "write-in",
+              "label": {
+                "en": "___",
+                "de": "___"
+              },
+              "details": [
                 {
-                  "id": "special-possessions/luthiers-tools/text-2",
+                  "id": "special-possessions//text-1",
                   "type": "text",
                   "style": "paragraph",
                   "text": {
@@ -887,7 +896,8 @@
                     "de": "(mit der SL absprechen)"
                   }
                 }
-              ]
+              ],
+              "blank": true
             }
           ],
           "addsToInventory": true
