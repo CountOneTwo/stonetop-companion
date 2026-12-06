@@ -47,10 +47,14 @@
 
 | 1.3 | Hand corrections and rule data (pick N, requires, load, …) added where the source text doesn't say it in a structured way | The list of flagged spots is worked through |
 
+> **1.3 status (2026-12-06):** done. Worked through along the way in 1.1–1.2e: the converter reports **0 spots to check**; every hand correction (move boundaries, scrambled lines, line groupings, missing names, icons) sits in one list, `tools/converter/corrections.ts`, each with the book page it was checked against (`ACCURACY.md`). Rule data (pick N, requires, load, uses, hold, damage) is read automatically and checked by the self-checks.
+
 ## Phase 2: Character sheet
 | # | Step | You can check |
 |---|---|---|
 | 2.1 | Drawing the blocks (text, checkbox, choice, track, fill-in, stats): a playbook shown read-only | Each playbook looks right on phone and PC |
+
+> **2.1 status (2026-12-06):** built. One component per block type (`src/ui/blocks/`, see its README); the start screen lists the nine playbooks, each opens read-only in book form (`#/playbook/<id>`), two columns like the paper spread on wide screens. Rule data the book text already says (trigger, roll, results, hold, starting moves) isn't drawn twice. Where values are stored and what untouched blocks show (HP starts full, level 1, the book's printed ticks) is in `src/core/sheet.ts`, with tests. The book content ships inside the app (2 MB, 0.5 MB compressed) and is stored for offline use. Checked in the browser on phone and PC width: all nine playbooks, move counts match, no errors. Questions: `OPEN_QUESTIONS.md` 7–8.
 | 2.2 | Campaigns and the start screen (role per campaign: play / run); a real character: ticking, filling in, tracks; saved automatically; new, duplicate, delete | Close the browser, reopen: everything is still there |
 | 2.2b | The tabs: **Playbook** (as in the book, with a sub-tab per insert), Sheet, Moves, Gear, **Inserts**, Story; inserts also spread over the tabs; last open tab remembered; on PC/tablet selectable columns (toggles, remembered per device), Playbook as a two-page spread | Same tick shows in the Playbook tab and the aspect tab |
 | 2.3 | Export / import a character; backup reminder | Move a character from PC to phone by file |

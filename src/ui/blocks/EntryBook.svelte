@@ -1,0 +1,51 @@
+<!--
+  An entry in book form: its name and all its blocks in book order (INTERFACE.md A2, Playbook tab).
+  With `spread`, wide screens show it as two columns, like the paper sheet's two pages.
+-->
+<script lang="ts">
+  import type { Entry } from '../../core/model'
+  import BlockList from './BlockList.svelte'
+  import BookText from './BookText.svelte'
+
+  let { entry, spread = false }: { entry: Entry; spread?: boolean } = $props()
+  const page = $derived(entry.source.type === 'book' ? `Book ${entry.source.book}${entry.source.page ? `, p. ${entry.source.page}` : ''}` : '')
+</script>
+
+<article class="book" class:spread>
+  <header>
+    <h2><BookText text={entry.name} /></h2>
+    {#if page}<span class="source">{page}</span>{/if}
+  </header>
+  <div class="pages"><BlockList blocks={entry.blocks} entryId={entry.id} /></div>
+</article>
+
+<style>
+  header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-2);
+  }
+  h2 {
+    margin: var(--space-2) 0;
+    color: var(--color-accent);
+    font-size: 1.5rem;
+  }
+  .source {
+    font-size: var(--font-size-small);
+    color: var(--color-muted);
+    white-space: nowrap;
+  }
+  @media (min-width: 1000px) {
+    .spread .pages {
+      columns: 2;
+      column-gap: var(--space-6);
+      column-rule: 1px solid var(--color-line);
+    }
+    .spread .pages :global(.card),
+    .spread .pages :global(fieldset),
+    .spread .pages :global(.pairs) {
+      break-inside: avoid;
+    }
+  }
+</style>

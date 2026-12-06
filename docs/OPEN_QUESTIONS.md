@@ -11,3 +11,8 @@
 4. **Coverage**: 82% of the texts get German from the source's translation; the rest (mostly pieces cut out of a line in ways the German doesn't follow, e.g. some hold texts and tall-tale lines) stay English, marked with a red underline on the German preview. *Default: English is shown where German is missing.* Good enough, or should the rest be filled in (by hand, or by machine)?
 5. **Capitals in German names**: names printed in capitals ("GEFAHR TROTZEN") are turned into title case, so every word but small ones gets a capital ("Gefahr Trotzen", "Bluterkalteten Schwerts"); proper German would be "Gefahr trotzen". *Default: title case.* Fix with a list of hand corrections, or leave?
 6. **Words the app adds** (Pronouns → "Pronomen", they → "they"; HP stays "HP" as in the source's German): *Default as listed in `tools/converter/translate.ts` (`ownWords`).* Should "they" have a German form (e.g. "dey", or leave it to the write-in line)?
+
+## Character sheet (steps 2.1 onwards)
+7. **Start values**: a new character starts with HP at its playbook's maximum, level 1, XP 0, all stats at +0. *Default as listed.* Should stats start empty until assigned (that's the guided creation, step 4.2)?
+8. **Look**: the sheet uses the first draft colors and system font; no book-like font yet. *Default: keep until a visual design pass (7.1).* Want a more "paper" look earlier?
+

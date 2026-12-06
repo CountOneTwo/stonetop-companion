@@ -1,9 +1,14 @@
 <!--
-  The app's outer frame. For now it only shows the start screen;
-  later it switches between the start screen, characters and the GM side.
+  The app's outer frame: shows the screen the address names (ui/router.svelte.ts).
 -->
 <script lang="ts">
+  import { router } from './ui/router.svelte'
+  import PlaybookScreen from './ui/screens/PlaybookScreen.svelte'
   import StartScreen from './ui/screens/StartScreen.svelte'
 </script>
 
-<StartScreen />
+{#if router.route.screen === 'playbook'}
+  {#key router.route.playbookId}<PlaybookScreen playbookId={router.route.playbookId} />{/key}
+{:else}
+  <StartScreen />
+{/if}

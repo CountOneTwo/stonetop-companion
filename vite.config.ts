@@ -19,7 +19,10 @@ export default defineConfig({
         // The content preview page (tools/converter) is a separate page, not part of the offline app:
         // don't answer it with the app, and don't store it for offline use.
         navigateFallbackDenylist: [/content-preview\.html$/],
-        globIgnores: ['**/content-preview.html'],
+        globIgnores: ['**/content-preview.html', '**/content-preview-de.html'],
+        // The book content ships inside the app (about 3 MB), so the app file is larger than
+        // the usual 2 MB limit for offline storage.
+        maximumFileSizeToCacheInBytes: 8 * 1024 * 1024,
       },
       manifest: {
         name: 'Stonetop Companion',
@@ -39,4 +42,6 @@ export default defineConfig({
       },
     }),
   ],
+  // The book content makes the app file about 2 MB (0.5 MB compressed); that's expected.
+  build: { chunkSizeWarningLimit: 3000 },
 })

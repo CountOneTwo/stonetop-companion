@@ -1,0 +1,27 @@
+<!--
+  A list of other entries, e.g. a playbook's moves or the Inventory's items, each drawn as a card.
+-->
+<script lang="ts">
+  import type { EntryListBlock } from '../../core/model'
+  import EntryCard from './EntryCard.svelte'
+  import { useSheet } from './sheetContext'
+
+  let { block }: { block: EntryListBlock } = $props()
+  const sheet = useSheet()
+</script>
+
+<div class="entry-list">
+  {#each block.entryIds as id (id)}
+    {@const entry = sheet.entry(id)}
+    {#if entry}<EntryCard {entry} />{/if}
+  {/each}
+</div>
+
+<style>
+  .entry-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    margin: var(--space-2) 0;
+  }
+</style>

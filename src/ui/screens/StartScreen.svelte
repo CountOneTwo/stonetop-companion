@@ -1,22 +1,30 @@
 <!--
-  Start screen (INTERFACE.md A1). Step 0.1: only the frame, an empty-state message
-  and the attribution. Campaigns and characters come in step 2.2.
+  Start screen (INTERFACE.md A1). Step 2.1: the playbooks to look at.
+  Campaigns and characters come in step 2.2.
 -->
 <script lang="ts">
+  import { textIn } from '../../core/model'
+  import { playbooks } from '../../content/library'
+  import { bookLanguage } from '../../texts/language.svelte'
   import { t } from '../../texts/texts'
+  import { go } from '../router.svelte'
+  import TopBar from './TopBar.svelte'
 </script>
 
 <div class="screen">
-  <header class="topbar">
-    <h1>{t('app.title')}</h1>
-  </header>
+  <TopBar title={t('app.title')} />
 
   <main class="content">
-    <div class="empty">
-      <img class="logo" src="{import.meta.env.BASE_URL}icon.svg" alt="" />
-      <p class="empty-title">{t('start.emptyTitle')}</p>
-      <p class="empty-text">{t('start.emptyText')}</p>
-    </div>
+    <section>
+      <h2>{t('start.playbooks')}</h2>
+      <div class="playbooks">
+        {#each playbooks as playbook (playbook.id)}
+          <button type="button" class="playbook" onclick={() => go({ screen: 'playbook', playbookId: playbook.id })}>
+            {textIn(playbook.name, bookLanguage())}
+          </button>
+        {/each}
+      </div>
+    </section>
   </main>
 
   <footer class="attribution">
@@ -31,41 +39,30 @@
     display: flex;
     flex-direction: column;
   }
-  .topbar {
-    display: flex;
-    align-items: center;
-    padding: var(--space-3) var(--space-4);
-    padding-top: max(var(--space-3), env(safe-area-inset-top));
-    background: var(--color-card);
-    border-bottom: 1px solid var(--color-line);
-  }
-  h1 {
-    margin: 0;
-    font-size: var(--font-size-title);
-  }
   .content {
     flex: 1;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    width: 100%;
+    max-width: 48rem;
+    margin: 0 auto;
     padding: var(--space-4);
   }
-  .empty {
-    text-align: center;
-    max-width: 22rem;
-  }
-  .logo {
-    width: 96px;
-    height: 96px;
-  }
-  .empty-title {
+  h2 {
     font-size: var(--font-size-large);
-    font-weight: 600;
-    margin: var(--space-3) 0 var(--space-1);
+    color: var(--color-accent);
   }
-  .empty-text {
-    color: var(--color-muted);
-    margin: 0;
+  .playbooks {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr));
+    gap: var(--space-2);
+  }
+  .playbook {
+    font: inherit;
+    text-align: left;
+    padding: var(--space-3);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius);
+    background: var(--color-card);
+    cursor: pointer;
   }
   .attribution {
     font-size: var(--font-size-small);

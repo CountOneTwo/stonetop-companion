@@ -1,6 +1,24 @@
 {
   "app.title": "Stonetop Companion",
-  "start.emptyTitle": "Nothing here yet",
-  "start.emptyText": "Campaigns and characters will appear here. This is the first building step: the empty app.",
-  "attribution.text": "Game text from Stonetop by Jeremy Strandberg,"
+  "attribution.text": "Game text from Stonetop by Jeremy Strandberg,",
+  "common.back": "Back",
+  "common.notFound": "Not found.",
+  "start.playbooks": "Look at the playbooks",
+  "playbook.lookAt": "Playbook",
+  "playbook.readonlyHint": "Only to look at. To tick and fill in, create a character.",
+  "sheet.appExtra": "Not in the book: added by the app",
+  "sheet.pick": "pick {count}",
+  "sheet.pickRange": "pick {from}–{to}",
+  "sheet.load": "Load",
+  "sheet.less": "{name} −1",
+  "sheet.more": "{name} +1",
+  "sheet.assign": "Scores to assign",
+  "sheet.damage": "Damage",
+  "sheet.baseHp": "Base HP",
+  "sheet.armor": "Armor",
+  "sheet.piercing": "{count} piercing",
+  "sheet.smallItem": "small",
+  "sheet.removeLast": "Remove the last one",
+  "sheet.removeLastCopy": "Remove the last one, with everything written in it?",
+  "sheet.noCopies": "None yet."
 }

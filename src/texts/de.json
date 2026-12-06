@@ -1,6 +1,24 @@
 {
   "app.title": "Stonetop Companion",
-  "start.emptyTitle": "Noch nichts hier",
-  "start.emptyText": "Hier erscheinen später Kampagnen und Charaktere. Das ist der erste Bauschritt: die leere App.",
-  "attribution.text": "Spieltext aus Stonetop von Jeremy Strandberg,"
+  "attribution.text": "Spieltext aus Stonetop von Jeremy Strandberg,",
+  "common.back": "Zurück",
+  "common.notFound": "Nicht gefunden.",
+  "start.playbooks": "Spielbücher ansehen",
+  "playbook.lookAt": "Spielbuch",
+  "playbook.readonlyHint": "Nur zum Ansehen. Zum Ankreuzen und Ausfüllen einen Charakter anlegen.",
+  "sheet.appExtra": "Nicht im Buch: von der App ergänzt",
+  "sheet.pick": "wähle {count}",
+  "sheet.pickRange": "wähle {from}–{to}",
+  "sheet.load": "Last",
+  "sheet.less": "{name} −1",
+  "sheet.more": "{name} +1",
+  "sheet.assign": "Zu verteilende Werte",
+  "sheet.damage": "Schaden",
+  "sheet.baseHp": "Basis-TP",
+  "sheet.armor": "Rüstung",
+  "sheet.piercing": "{count} durchdringend",
+  "sheet.smallItem": "klein",
+  "sheet.removeLast": "Den letzten entfernen",
+  "sheet.removeLastCopy": "Den letzten mit allem, was darin steht, entfernen?",
+  "sheet.noCopies": "Noch keine."
 }
