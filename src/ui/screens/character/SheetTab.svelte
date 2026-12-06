@@ -20,6 +20,7 @@
   import LabelledBlocks from '../../blocks/LabelledBlocks.svelte'
   import { useSheet } from '../../blocks/sheetContext'
   import DamageCard from './DamageCard.svelte'
+  import SheetZone from './SheetZone.svelte'
   import FollowerCard from './FollowerCard.svelte'
   import LoadCard from './LoadCard.svelte'
   import RangeGuide from './RangeGuide.svelte'
@@ -43,22 +44,34 @@
     <span class="name">{character.name}</span>
     <span class="playbook">{textIn(playbook.name, bookLanguage())}</span>
   </header>
+  <!-- Grouped into zones (decided 2026-12-06, the user): Stats, Condition, Fight, Gear (SheetZone). -->
   {#each blocks as block (block.id)}
     {#if block === tiles[0]}
-      <div class="tiles">
-        {#each tiles as tile (tile.id)}<TrackView block={tile} entryId={playbook.id} tile />{/each}
-      </div>
-      <XpTrack {playbook} />
-    {:else if !isTile(block)}
+      <SheetZone label={t('sheet.zone.condition')}>
+        <div class="tiles">
+          {#each tiles as tile (tile.id)}<TrackView block={tile} entryId={playbook.id} tile />{/each}
+        </div>
+        <XpTrack {playbook} />
+      </SheetZone>
+    {:else if block.type === 'stats'}
       <!-- The damage die and base HP: the damage card and the HP tile say it already. -->
-      <BlockView block={block.type === 'stats' ? { ...block, damageDie: undefined, baseHp: undefined } : block} entryId={playbook.id} />
+      <SheetZone label={t('sheet.zone.stats')}>
+        <BlockView block={{ ...block, damageDie: undefined, baseHp: undefined }} entryId={playbook.id} />
+      </SheetZone>
+    {:else if !isTile(block)}
+      <BlockView {block} entryId={playbook.id} />
     {/if}
   {/each}
   {#if !tiles.length}<XpTrack {playbook} />{/if}
 
-  <DamageCard {character} />
-  <RangeGuide {character} />
-  <LoadCard {character} />
+  <SheetZone label={t('sheet.zone.fight')}>
+    <DamageCard {character} bare />
+    <!-- The range tags belong with fighting (decided 2026-12-06). -->
+    <RangeGuide {character} />
+  </SheetZone>
+  <SheetZone label={t('sheet.zone.gear')}>
+    <LoadCard {character} />
+  </SheetZone>
 {/if}
 
 {#each inserts as insert (insert.id)}
@@ -106,7 +119,7 @@
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: var(--space-2);
-    margin: var(--space-3) 0 var(--space-1);
+    margin: 0;
   }
   /* Narrow (a phone): HP, Armor and Level as rows, so − and + are wide (decided 2026-12-06, the user). */
   @container tiles (max-width: 30rem) {

@@ -49,11 +49,11 @@
 
 <style>
   .ranges {
-    background: var(--color-card);
-    border: 1px solid var(--color-line);
+    background: var(--card-bg, var(--color-card));
+    border: var(--card-border, 1px solid var(--color-line));
     border-radius: var(--radius);
-    padding: var(--space-2) var(--space-3);
-    margin: var(--space-3) 0;
+    padding: var(--card-pad, var(--space-2) var(--space-3));
+    margin: var(--card-margin, var(--space-3) 0);
   }
   summary {
     font-weight: 700;

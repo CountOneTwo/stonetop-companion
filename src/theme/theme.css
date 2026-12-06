@@ -13,6 +13,8 @@
   --color-line: #d8d2c6;
   --color-paper: #faf8f3;
   --color-card: #ffffff;
+  /* A soft patch inside a framed group (the sheet's zones): no outline needed. */
+  --color-tile: #f3efe7;
   --color-accent: #7a5c3e;
   --color-on-accent: #ffffff;
   --color-backdrop: rgb(0 0 0 / 0.35);
@@ -48,6 +50,7 @@
   --color-line: #3d3832;
   --color-paper: #1b1916;
   --color-card: #25221e;
+  --color-tile: #302c27;
   --color-accent: #b08b61;
   --color-on-accent: #1b1916;
   --color-backdrop: rgb(0 0 0 / 0.65);
@@ -65,6 +68,7 @@
     --color-line: #3d3832;
     --color-paper: #1b1916;
     --color-card: #25221e;
+    --color-tile: #302c27;
     --color-accent: #b08b61;
     --color-on-accent: #1b1916;
     --color-backdrop: rgb(0 0 0 / 0.65);

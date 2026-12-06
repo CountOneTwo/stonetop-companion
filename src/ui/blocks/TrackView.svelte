@@ -126,8 +126,8 @@
     grid-template-columns: minmax(2.5rem, 1fr) minmax(0, 1.4fr) minmax(2.5rem, 1fr);
     align-items: stretch;
     min-height: 4.5rem;
-    background: var(--color-card);
-    border: 1px solid var(--color-line);
+    background: var(--tile-bg, var(--color-card));
+    border: var(--tile-border, 1px solid var(--color-line));
     border-radius: var(--radius);
     overflow: hidden;
     min-width: 0;
@@ -136,13 +136,13 @@
     font: inherit;
     font-size: 1.5rem;
     border: none;
-    background: var(--color-paper);
+    background: var(--tile-side, var(--color-paper));
     color: var(--color-accent);
     cursor: pointer;
     padding: 0;
   }
   .zone:active:not(:disabled) {
-    background: color-mix(in srgb, var(--color-accent) 18%, var(--color-paper));
+    background: color-mix(in srgb, var(--color-accent) 18%, var(--tile-side, var(--color-paper)));
   }
   .zone:disabled {
     color: var(--color-line);

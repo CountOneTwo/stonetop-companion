@@ -331,5 +331,9 @@
   "settings.theme.auto": "Automatisch",
   "settings.theme.light": "Hell",
   "settings.theme.dark": "Dunkel",
-  "settings.theme.autoNote": "Folgt deinem Gerät: dunkel, wenn es auf dunkel eingestellt ist."
+  "settings.theme.autoNote": "Folgt deinem Gerät: dunkel, wenn es auf dunkel eingestellt ist.",
+  "sheet.zone.stats": "Werte",
+  "sheet.zone.condition": "Zustand",
+  "sheet.zone.fight": "Kampf",
+  "sheet.zone.gear": "Ausrüstung"
 }

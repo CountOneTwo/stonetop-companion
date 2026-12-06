@@ -24,7 +24,8 @@
   import { useSheet } from '../../blocks/sheetContext'
   import { dice } from '../../dice.svelte'
 
-  let { character, inline = false }: { character: Character; inline?: boolean } = $props()
+  /** `bare`: inside the sheet's Fight zone, which gives the frame and the label. */
+  let { character, inline = false, bare = false }: { character: Character; inline?: boolean; bare?: boolean } = $props()
   const sheet = useSheet()
   const playbook = $derived(getEntry(character.playbookId))
   const inserts = $derived(character.insertIds.map(getEntry).filter((e) => e !== undefined))
@@ -53,7 +54,7 @@
 
 {#if die && !sheet.readonly}
   <section class="damage" class:inline>
-    <h4>{inline ? t('damage.followUp') : t('damage.title')}</h4>
+    {#if !bare}<h4>{inline ? t('damage.followUp') : t('damage.title')}</h4>{/if}
     <div class="grid">
       <button type="button" class="roll" aria-label={`${t('damage.roll')} ${summary}`} onclick={() => dice.damage(die)}>
         <span class="icon" aria-hidden="true">🎲</span>
@@ -101,11 +102,11 @@
 <style>
   .damage {
     container-type: inline-size;
-    background: var(--color-card);
-    border: 1px solid var(--color-line);
+    background: var(--card-bg, var(--color-card));
+    border: var(--card-border, 1px solid var(--color-line));
     border-radius: var(--radius);
-    padding: var(--space-2) var(--space-3) var(--space-3);
-    margin: var(--space-3) 0;
+    padding: var(--card-pad, var(--space-2) var(--space-3) var(--space-3));
+    margin: var(--card-margin, var(--space-3) 0);
   }
   .damage.inline {
     margin: var(--space-2) 0 0;
@@ -180,9 +181,9 @@
     min-height: 2.5rem;
     text-align: left;
     padding: var(--space-1) var(--space-2);
-    border: 1px solid var(--color-line);
+    border: var(--tile-border, 1px solid var(--color-line));
     border-radius: var(--radius-small);
-    background: var(--color-paper);
+    background: var(--tile-bg, var(--color-paper));
     color: var(--color-ink);
   }
   .amount {

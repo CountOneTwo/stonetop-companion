@@ -145,15 +145,15 @@
     margin: var(--space-2) 0;
   }
   .pair {
-    border: 1px solid var(--color-line);
+    border: var(--tile-border, 1px solid var(--color-line));
     border-radius: var(--radius);
-    background: var(--color-card);
+    background: var(--tile-bg, var(--color-card));
     padding: var(--space-2);
   }
   /* A marked debility colours its whole pair (decided 2026-12-06, the user: it was easy to miss). */
   .pair.hindered {
     border: 2px solid var(--color-bad);
-    background: color-mix(in srgb, var(--color-bad) 12%, var(--color-card));
+    background: color-mix(in srgb, var(--color-bad) 14%, var(--tile-bg, var(--color-card)));
   }
   .pair.hindered .debility {
     color: var(--color-bad);
@@ -188,7 +188,7 @@
     gap: 2px;
     border: 1px solid var(--color-accent);
     border-radius: var(--radius-small);
-    background: var(--color-paper);
+    background: var(--tile-inner, var(--color-paper));
     color: var(--color-accent);
     cursor: pointer;
     padding: var(--space-1);
@@ -233,7 +233,7 @@
     padding: 0;
     border: 1px solid var(--color-line);
     border-radius: 50%;
-    background: var(--color-paper);
+    background: var(--tile-inner, var(--color-paper));
     color: var(--color-muted);
     font-size: 0.75rem;
     line-height: 1;
@@ -258,7 +258,7 @@
     font-size: var(--font-size-small);
     border: 1px solid var(--color-line);
     border-radius: var(--radius-small);
-    background: var(--color-paper);
+    background: var(--tile-inner, var(--color-paper));
     color: var(--color-accent);
     padding: 0.1rem;
   }

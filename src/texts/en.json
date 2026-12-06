@@ -331,5 +331,9 @@
   "settings.theme.auto": "Auto",
   "settings.theme.light": "Light",
   "settings.theme.dark": "Dark",
-  "settings.theme.autoNote": "Follows your device: dark when it is set to dark."
+  "settings.theme.autoNote": "Follows your device: dark when it is set to dark.",
+  "sheet.zone.stats": "Stats",
+  "sheet.zone.condition": "Condition",
+  "sheet.zone.fight": "Fight",
+  "sheet.zone.gear": "Gear"
 }

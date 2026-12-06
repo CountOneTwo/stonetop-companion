@@ -82,9 +82,9 @@
     min-width: 0;
     height: 2.25rem;
     padding: 0;
-    border: 1px solid var(--color-line);
+    border: var(--tile-border, 1px solid var(--color-line));
     border-radius: 2px;
-    background: var(--color-card);
+    background: var(--tile-bg, var(--color-card));
     cursor: pointer;
   }
   .segment:first-child {
