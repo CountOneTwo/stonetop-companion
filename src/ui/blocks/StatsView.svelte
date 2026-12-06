@@ -54,7 +54,15 @@
         <div class="stats">
           {#each pair as stat (stat)}
             {@const value = score(stat)}
-            <div class="stat">
+            <div class="stat" class:rollable={canRoll && value !== undefined}>
+              {#if canRoll && value !== undefined}
+                <!-- The whole half of the pair is the roll button (decided 2026-12-06, the user). -->
+                <button type="button" class="stat-roll" class:hindered={debilityOn(stat)} title={t('dice.rollStat', { stat })} aria-label={t('dice.rollStat', { stat })} onclick={() => dice.stat(stat, value, debilityOn(stat))}>
+                  <span class="stat-name">{stat}</span>
+                  <span class="score">{signed(value)}</span>
+                </button>
+                <button type="button" class="clear corner" aria-label={t('sheet.clearScore', { name: stat })} title={t('sheet.clearScore', { name: stat })} onclick={() => setScore(stat, undefined)}>×</button>
+              {:else}
               <span class="stat-name">{stat}</span>
               {#if value === undefined}
                 <span class="score empty">–</span>
@@ -71,15 +79,12 @@
                 {/if}
               {:else}
                 <span class="scorebox">
-                {#if canRoll}
-                  <button type="button" class="score roll" class:hindered={debilityOn(stat)} title={t('dice.rollStat', { stat })} aria-label={t('dice.rollStat', { stat })} onclick={() => dice.stat(stat, value, debilityOn(stat))}>{signed(value)}</button>
-                {:else}
-                  <span class="score">{signed(value)}</span>
-                {/if}
+                <span class="score">{signed(value)}</span>
                 {#if !sheet.readonly}
                   <button type="button" class="clear" aria-label={t('sheet.clearScore', { name: stat })} title={t('sheet.clearScore', { name: stat })} onclick={() => setScore(stat, undefined)}>×</button>
                 {/if}
                 </span>
+              {/if}
               {/if}
             </div>
           {/each}
@@ -158,11 +163,49 @@
   .stats {
     display: flex;
     justify-content: space-around;
+    gap: var(--space-1);
   }
   .stat {
     display: flex;
     flex-direction: column;
     align-items: center;
+    flex: 1;
+    min-width: 0;
+  }
+  .stat.rollable {
+    position: relative;
+    align-self: stretch;
+  }
+  .stat-roll {
+    font: inherit;
+    width: 100%;
+    flex: 1;
+    min-height: 4.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    border: 1px solid var(--color-accent);
+    border-radius: var(--radius-small);
+    background: var(--color-paper);
+    color: var(--color-accent);
+    cursor: pointer;
+    padding: var(--space-1);
+  }
+  .stat-roll:active {
+    transform: scale(0.97);
+  }
+  .stat-roll.hindered {
+    border-color: var(--color-bad);
+    color: var(--color-bad);
+  }
+  .stat-roll .score {
+    color: inherit;
+  }
+  .clear.corner {
+    top: 3px;
+    right: 3px;
   }
   .stat-name {
     font-size: var(--font-size-small);
@@ -174,23 +217,6 @@
     font-weight: 700;
     color: var(--color-accent);
     line-height: 1.2;
-  }
-  .roll {
-    font: inherit;
-    font-weight: 700;
-    border: 1px solid var(--color-accent);
-    border-radius: var(--radius-small);
-    background: var(--color-card);
-    color: var(--color-accent);
-    cursor: pointer;
-    padding: 0 var(--space-2);
-  }
-  .score.roll {
-    font-size: 1.5rem;
-    line-height: 1.2;
-    min-width: 3.2rem;
-    min-height: 2.75rem;
-    padding: var(--space-1) var(--space-2);
   }
   /* The score with its small × in the corner (decided 2026-12-06: not a row of buttons under it). */
   .scorebox {
@@ -218,10 +244,6 @@
   .clear:focus-visible {
     opacity: 1;
   }
-  .roll.hindered {
-    border-color: var(--color-bad);
-    color: var(--color-bad);
-  }
   .facts dd {
     display: flex;
     gap: var(--space-1);
@@ -231,6 +253,7 @@
     color: var(--color-muted);
   }
   .give {
+    max-width: 100%;
     font: inherit;
     font-size: var(--font-size-small);
     border: 1px solid var(--color-line);

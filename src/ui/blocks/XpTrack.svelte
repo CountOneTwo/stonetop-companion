@@ -4,13 +4,15 @@
   decided 2026-12-06): a mark at the level-up line, the extra boxes set apart after it, how many are
   extra, and while there is enough, Burn Brightly (p. 231: spend 2 XP after a roll for +1). Levelling
   up (step 4.3): a Level up button opens LevelUpDialog. The same row on the Sheet and the Playbook tab (decided 2026-12-06).
+  Changed 2026-12-06 (the user): one segmented bar instead of boxes and +1/−1 buttons: a tap on a segment
+  fills XP up to it, a tap on the last filled one takes one off; a full bar turns green; XP past the
+  line shows as "+N" next to the bar (each tap on it adds one more).
 -->
 <script lang="ts">
   import type { Entry, TrackBlock } from '../../core/model'
   import { trackValue, valueReference, xpNeeded } from '../../core/sheet'
   import { t } from '../../texts/texts'
   import { useSheet } from './sheetContext'
-  import Tick from './Tick.svelte'
   import LevelUpDialog from './LevelUpDialog.svelte'
 
   let { playbook }: { playbook: Entry } = $props()
@@ -31,22 +33,15 @@
 {#if xpBlock}
   <div class="xp">
     <span class="label">XP</span>
-    <span class="boxes">
+    <span class="bar" class:full={xp >= needed} role="group" aria-label={`XP ${xp}/${needed}`}>
       {#each { length: needed } as _, index (index)}
-        <Tick checked={xp > index} disabled={sheet.readonly} label={`XP ${index + 1}`} onclick={() => tick(index)} />
+        <button type="button" class="segment" class:on={xp > index} aria-pressed={xp > index} aria-label={`XP ${index + 1}`} disabled={sheet.readonly} onclick={() => tick(index)}></button>
       {/each}
-      {#if extra}
-        <span class="line" title={t('sheet.xpLine')} aria-hidden="true"></span>
-        <span class="extra">
-          {#each { length: extra } as _, n (n)}
-            <Tick checked disabled={sheet.readonly} label={`XP ${needed + n + 1}`} onclick={() => tick(needed + n)} />
-          {/each}
-        </span>
-      {/if}
     </span>
-    <span class="count">{xp}/{needed}{#if extra}{` · `}{t('sheet.xpExtra', { count: extra })}{/if}</span>
-    <button type="button" disabled={sheet.readonly} onclick={() => sheet.set(xpAt, xp + 1)}>+1 XP</button>
-    <button type="button" class="quiet" disabled={sheet.readonly || xp === 0} aria-label={t('sheet.less', { name: 'XP' })} onclick={() => sheet.set(xpAt, xp - 1)}>−1</button>
+    {#if xp >= needed}
+      <button type="button" class="beyond" title={t('sheet.xpLine')} aria-label={t('sheet.more', { name: 'XP' })} disabled={sheet.readonly} onclick={() => sheet.set(xpAt, xp + 1)}>{extra ? `+${extra}` : "+"}</button>
+    {/if}
+    <span class="count">{xp}/{needed}</span>
   </div>
   {#if xp >= needed}
     <div class="level-up">
@@ -73,12 +68,51 @@
     font-weight: 600;
     min-width: 4rem;
   }
-  .boxes {
-    display: inline-flex;
-    flex-wrap: wrap;
+  .label {
+    min-width: 0;
+  }
+  .bar {
+    flex: 1;
+    min-width: 10rem;
+    display: flex;
+    gap: 3px;
+  }
+  .segment {
+    flex: 1;
+    min-width: 0;
+    height: 2.25rem;
+    padding: 0;
+    border: 1px solid var(--color-line);
+    border-radius: 2px;
+    background: var(--color-card);
+    cursor: pointer;
+  }
+  .segment:first-child {
+    border-radius: var(--radius-small) 2px 2px var(--radius-small);
+  }
+  .segment:last-child {
+    border-radius: 2px var(--radius-small) var(--radius-small) 2px;
+  }
+  .segment.on {
+    background: var(--color-accent);
+    border-color: var(--color-accent);
+  }
+  .full .segment.on {
+    background: var(--color-good);
+    border-color: var(--color-good);
+  }
+  .beyond {
+    min-width: 2.75rem;
+    height: 2.25rem;
+    padding: 0 var(--space-2);
+    font-weight: 700;
+    border-color: var(--color-good);
+    color: var(--color-good);
   }
   .count {
     color: var(--color-muted);
+    min-width: 2.5rem;
+    text-align: right;
   }
   button {
     font: inherit;
@@ -88,22 +122,6 @@
     background: var(--color-card);
     color: var(--color-accent);
     cursor: pointer;
-  }
-  .quiet {
-    border-color: var(--color-line);
-    color: var(--color-muted);
-  }
-  .line {
-    align-self: stretch;
-    width: 2px;
-    margin: 0 var(--space-1);
-    background: var(--color-good);
-  }
-  .extra {
-    display: inline-flex;
-    flex-wrap: wrap;
-    background: var(--color-paper);
-    border-radius: var(--radius-small);
   }
   .level-up {
     background: var(--color-paper);

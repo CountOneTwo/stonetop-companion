@@ -102,10 +102,17 @@
     color: var(--color-accent);
   }
   .tiles {
+    container: tiles / inline-size;
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: var(--space-2);
     margin: var(--space-3) 0 var(--space-1);
+  }
+  /* Narrow (a phone): HP, Armor and Level as rows, so − and + are wide (decided 2026-12-06, the user). */
+  @container tiles (max-width: 30rem) {
+    .tiles > :global(*) {
+      grid-column: 1 / -1;
+    }
   }
   .muted {
     color: var(--color-muted);

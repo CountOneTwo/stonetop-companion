@@ -2,6 +2,8 @@
   A number with − and + (HP, armor, XP, level), or a row of boxes to mark (uses, loyalty, a move's marks).
   Every number can be changed by hand in both directions (INTERFACE.md C0). `tile`: a small box with the
   label on top, the number large and − + under it (HP, Armor, Level on the Sheet tab, decided 2026-12-06).
+  Changed 2026-12-06 (the user): the left part of the tile is −, the right part +, each the tile's full
+  height; on a narrow screen the tiles are rows (SheetTab), so each zone is wide enough for a finger.
 -->
 <script lang="ts">
   import { textIn, type TrackBlock } from '../../core/model'
@@ -25,15 +27,15 @@
 
 {#if block.style === 'number' && tile}
   <div class="tile">
-    <span class="label"><BookText text={block.label} /></span>
-    <span class="value">
-      <input type="number" inputmode="numeric" aria-label={name} value={value} disabled={sheet.readonly} onchange={(event) => change(Number(event.currentTarget.value) || 0)} />
-      {#if block.maximum !== undefined}<span class="maximum">/ {block.maximum}</span>{/if}
+    <button type="button" class="zone" aria-label={t('sheet.less', { name })} disabled={sheet.readonly || value <= 0} onclick={() => change(value - 1)}>−</button>
+    <span class="middle">
+      <span class="label"><BookText text={block.label} /></span>
+      <span class="value">
+        <input type="number" inputmode="numeric" aria-label={name} value={value} disabled={sheet.readonly} onchange={(event) => change(Number(event.currentTarget.value) || 0)} />
+        {#if block.maximum !== undefined}<span class="maximum">/ {block.maximum}</span>{/if}
+      </span>
     </span>
-    <span class="counter">
-      <button type="button" aria-label={t('sheet.less', { name })} disabled={sheet.readonly || value <= 0} onclick={() => change(value - 1)}>−</button>
-      <button type="button" aria-label={t('sheet.more', { name })} disabled={sheet.readonly || (block.maximum !== undefined && value >= block.maximum)} onclick={() => change(value + 1)}>+</button>
-    </span>
+    <button type="button" class="zone" aria-label={t('sheet.more', { name })} disabled={sheet.readonly || (block.maximum !== undefined && value >= block.maximum)} onclick={() => change(value + 1)}>+</button>
   </div>
 {:else if block.style === 'number'}
   <div class="track number" class:compact>
@@ -120,15 +122,39 @@
     margin: 0;
   }
   .tile {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: var(--space-1);
-    padding: var(--space-2) var(--space-1);
+    display: grid;
+    grid-template-columns: minmax(2.5rem, 1fr) minmax(0, 1.4fr) minmax(2.5rem, 1fr);
+    align-items: stretch;
+    min-height: 4.5rem;
     background: var(--color-card);
     border: 1px solid var(--color-line);
     border-radius: var(--radius);
+    overflow: hidden;
     min-width: 0;
+  }
+  .zone {
+    font: inherit;
+    font-size: 1.5rem;
+    border: none;
+    background: var(--color-paper);
+    color: var(--color-accent);
+    cursor: pointer;
+    padding: 0;
+  }
+  .zone:active:not(:disabled) {
+    background: color-mix(in srgb, var(--color-accent) 18%, var(--color-paper));
+  }
+  .zone:disabled {
+    color: var(--color-line);
+    cursor: default;
+  }
+  .middle {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    padding: var(--space-1) 0;
   }
   .tile .label {
     min-width: 0;
@@ -147,8 +173,15 @@
     height: auto;
     padding: 0;
   }
-  .tile .counter button {
-    width: 2rem;
-    height: 2rem;
+  /* As a row (narrow screens): label and number side by side in the middle. */
+  @container tiles (max-width: 30rem) {
+    .tile {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) minmax(0, 1fr);
+      min-height: 3.5rem;
+    }
+    .middle {
+      flex-direction: row;
+      gap: var(--space-3);
+    }
   }
 </style>
