@@ -93,7 +93,17 @@
 </script>
 
 <div class="screen" class:wide>
-  <TopBar title={session ? session.character.name || t('character.unnamed') : ''} back>
+  <TopBar
+    title={session ? session.character.name || t('character.unnamed') : ''}
+    back
+    onhistory={session
+      ? (event) => {
+          const r = (event.currentTarget as HTMLElement).getBoundingClientRect()
+          dice.anchor = { x: r.left + r.width / 2, y: r.bottom + 8, below: true }
+          dice.openHistory()
+        }
+      : undefined}
+  >
     {#if wide && session && session.character.creationStep === undefined}
       <nav class="toggles" aria-label={t('tabs.columns')}>
         {#each tabs as tab (tab.id)}

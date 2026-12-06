@@ -67,7 +67,7 @@
       const { width, height } = element.getBoundingClientRect()
       const margin = 8
       element.style.left = `${Math.min(Math.max(anchor.x - width / 2, margin), Math.max(margin, window.innerWidth - width - margin))}px`
-      element.style.top = `${Math.min(Math.max(anchor.y - height / 2, margin), Math.max(margin, window.innerHeight - height - margin))}px`
+      element.style.top = `${Math.min(Math.max(anchor.below ? anchor.y : anchor.y - height / 2, margin), Math.max(margin, window.innerHeight - height - margin))}px`
     })
   })
   const bookSays = (roll: RollResult) => {

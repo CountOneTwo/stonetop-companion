@@ -31,7 +31,7 @@ Two sources, handled separately (decided 2026-12-05):
 
 ## 4. Roll history
 - A list of the last rolls (what was rolled, dice, total, band, time), newest first.
-- **The last 50 rolls per character, on this device only**, not in the exported character file (decided 2026-12-06). Opened from "Roll history" in the result card (the link under the stats was removed 2026-12-06 with the hint lines, at the user's request).
+- **The last 50 rolls per character, on this device only**, not in the exported character file (decided 2026-12-06). Opened from the **📜 button in the top bar** on a character (next to the finder, added 2026-12-06, the user; it opens under the button) or from "Roll history" in the result card (the link under the stats was removed 2026-12-06 with the hint lines, at the user's request).
 
 ## 5. Rolling from a move
 See `MOVES.md` 3.

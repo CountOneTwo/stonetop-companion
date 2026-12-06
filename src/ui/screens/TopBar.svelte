@@ -11,7 +11,8 @@
   import SettingsDialog from './SettingsDialog.svelte'
   import FinderDialog from './FinderDialog.svelte'
 
-  let { title, back = false, children }: { title: string; back?: boolean; children?: Snippet } = $props()
+  /** `onhistory`: on a character, the roll history button (📜, next to the finder; decided 2026-12-06). */
+  let { title, back = false, children, onhistory }: { title: string; back?: boolean; children?: Snippet; onhistory?: (event: MouseEvent) => void } = $props()
   let settingsOpen = $state(false)
   let finderOpen = $state(false)
   function onkeydown(event: KeyboardEvent) {
@@ -30,6 +31,7 @@
   <h1>{title}</h1>
   <div class="right">
     {@render children?.()}
+    {#if onhistory}<button type="button" class="settings" title={t('dice.history')} aria-label={t('dice.history')} onclick={onhistory}>📜</button>{/if}
     <button type="button" class="settings" title={t('finder.button')} aria-label={t('finder.button')} onclick={() => (finderOpen = true)}>🔍</button>
     <button
       type="button"
