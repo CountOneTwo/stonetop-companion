@@ -30,6 +30,8 @@ export type Entry = {
   blocks: Block[]
   /** Ids of other entries this one refers to (e.g. a monster's moves). */
   links: string[]
+  /** A monster made with monster creation (step 6.5): the answers, so Edit opens the steps again. */
+  making?: import('../monsterMaking').MonsterAnswers
 }
 
 /** Builds the reference to one block of one entry, e.g. "move/battle-joy#results". */

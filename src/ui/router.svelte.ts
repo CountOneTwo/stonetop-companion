@@ -1,7 +1,8 @@
 // Which screen is open, kept in the address after "#" so the phone's back button and reloading work.
 // "#/" start screen, "#/playbook/<id>" a playbook to look at, "#/character/<id>" a character,
 // "#/library" your library, "#/library/<id>" one of its entries in the editor (step 5.4),
-// "#/campaign/<id>" a campaign you run, opening on its Players overview (step 6.1).
+// "#/campaign/<id>" a campaign you run, opening on its Players overview (step 6.1),
+// "#/monster/<id>[/<campaign id>]" making a monster step by step (step 6.5; from a campaign: offers to add it to the fight).
 
 export type Route =
   | { screen: 'start' }
@@ -10,10 +11,12 @@ export type Route =
   | { screen: 'library' }
   | { screen: 'entry'; entryId: string }
   | { screen: 'campaign'; campaignId: string }
+  | { screen: 'monster'; entryId: string; campaignId?: string }
 
 /** Reads the screen from the address. */
 function parse(hash: string): Route {
   const [, screen, ...rest] = hash.replace(/^#/, '').split('/')
+  if (screen === 'monster' && rest[0]) return { screen: 'monster', entryId: decodeURIComponent(rest[0]), ...(rest[1] ? { campaignId: decodeURIComponent(rest[1]) } : {}) }
   const id = decodeURIComponent(rest.join('/'))
   if (screen === 'playbook' && id) return { screen: 'playbook', playbookId: id }
   if (screen === 'character' && id) return { screen: 'character', characterId: id }
@@ -36,6 +39,7 @@ function hashOf(route: Route): string {
   if (route.screen === 'playbook') return `#/playbook/${encodeURIComponent(route.playbookId)}`
   if (route.screen === 'library') return '#/library'
   if (route.screen === 'entry') return `#/library/${encodeURIComponent(route.entryId)}`
+  if (route.screen === 'monster') return `#/monster/${encodeURIComponent(route.entryId)}${route.campaignId ? `/${encodeURIComponent(route.campaignId)}` : ''}`
   if (route.screen === 'campaign') return `#/campaign/${encodeURIComponent(route.campaignId)}`
   return `#/character/${encodeURIComponent(route.characterId)}`
 }

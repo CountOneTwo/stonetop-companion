@@ -35,6 +35,8 @@
   import { bookLanguage } from '../../texts/language.svelte'
   import { dice } from '../dice.svelte'
   import { fight } from '../fight.svelte'
+  import { customLibrary } from '../customLibrary.svelte'
+  import { startMonster } from '../monsters'
 
   let { campaignId }: { campaignId: string } = $props()
   let campaign: Campaign | undefined = $state.raw()
@@ -81,7 +83,11 @@
 
   // Opponents (step 6.4).
   const opponents = $derived(inOrder(fight.opponents))
-  const monsters = entriesOfKind('monster')
+  // Book II's monsters and your own (a monster made in your library shows here too, step 6.5).
+  const monsters = $derived.by(() => {
+    void customLibrary.version
+    return entriesOfKind('monster')
+  })
   let monsterOpen = $state(false)
   let monsterQuery = $state('')
   let monsterPicked: Entry | undefined = $state.raw()
@@ -167,6 +173,7 @@
       <h2>{t('fight.heading')}</h2>
       <span class="buttons">
         <button type="button" class="secondary" onclick={openMonsters}>{t('fight.addMonster')}</button>
+        <button type="button" class="secondary" onclick={() => startMonster(campaignId)}>{t('fight.makeMonster')}</button>
         <button type="button" class="secondary" onclick={openQuick}>{t('fight.addOwn')}</button>
         {#if fight.opponents.length}<button type="button" class="quiet" onclick={clearFight}>{t('fight.clear')}</button>{/if}
       </span>

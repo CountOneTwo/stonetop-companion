@@ -9,6 +9,7 @@
   import StartScreen from './ui/screens/StartScreen.svelte'
   import LibraryScreen from './ui/screens/LibraryScreen.svelte'
   import EntryEditor from './ui/screens/library/EntryEditor.svelte'
+  import MonsterMaker from './ui/screens/library/MonsterMaker.svelte'
   import CampaignScreen from './ui/screens/CampaignScreen.svelte'
   import ReportDialogs from './ui/screens/ReportDialogs.svelte'
 </script>
@@ -21,6 +22,8 @@
   <LibraryScreen />
 {:else if router.route.screen === 'campaign'}
   {#key router.route.campaignId}<CampaignScreen campaignId={router.route.campaignId} />{/key}
+{:else if router.route.screen === 'monster'}
+  {#key router.route.entryId}<MonsterMaker entryId={router.route.entryId} campaignId={router.route.campaignId} />{/key}
 {:else if router.route.screen === 'entry'}
   {#key router.route.entryId}<EntryEditor entryId={router.route.entryId} />{/key}
 {:else}

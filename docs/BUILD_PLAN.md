@@ -134,6 +134,7 @@
 | 6.4 | Opponents panel: compact rows with HP, attacks with tags, and notes | Run a fight with three opponents |
 > **6.4 status (2026-12-06):** built: opponents on the campaign screen's Overview under the players (the user's call instead of a side panel), as cards with HP, attacks to roll, notes; from Book II, your own, or the finder's Add to fight; defeated ones below (GM_SCREEN.md 4).
 | 6.5 | Monster creation flow | Build a monster step by step |
+> **6.5 status (2026-12-07, night run):** built: "+ Monster" in your library and "Make a monster" on the GM screen's Overview; the book's 11 steps with HP, armor and damage worked out (reasoning shown, numbers editable), quick mode, Book II's per-type tables (8 types) to pick or roll in the Concept step; the monster is a library entry found by the finder and + Monster, added to fights, and opened again by Edit (DATA_MODEL.md 5). 13 tests (the book's Almtakers, base archon and typical Fomoraij come out with the book's numbers). Checked in the browser (wide and phone). Calls: `OPEN_QUESTIONS.md` 74.
 | 6.6 | Export a single entry for a player; campaign export/import (characters, boards, library in one file) | Move a whole campaign to another device |
 
 ## Phase 6b: Notes

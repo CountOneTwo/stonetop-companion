@@ -1,7 +1,7 @@
 <!--
   Your library (step 5.4, decided 2026-12-06, the user): the custom entries on this device, shared by
   all campaigns, grouped by kind. "+ New" makes one from a template (item, minor or major arcanum,
-  move) and opens it in the editor; "Copy and change" on a book entry comes from the finder (🔍).
+  move) and opens it in the editor, or starts monster creation (step 6.5); "Copy and change" on a book entry comes from the finder (🔍).
   Each entry: edit, copy, export as a file (e.g. an arcanum for a player), delete (asks first).
   "Import file" takes in a library file; "Export all" writes the whole library.
 -->
@@ -14,6 +14,7 @@
   import { customLibrary, deleteCustom, saveCustom } from '../customLibrary.svelte'
   import { exportEntries, importLibraryFile } from '../libraryFiles'
   import { go } from '../router.svelte'
+  import { startMonster } from '../monsters'
   import TopBar from './TopBar.svelte'
 
   const kinds = ['item', 'arcanum', 'move', 'monster', 'insert', 'playbook', 'principle', 'note'] as const
@@ -49,6 +50,8 @@
     await saveCustom({ ...made, name: { en: `${made.name.en} (${t('library.copySuffix')})`, ...(made.name.de ? { de: `${made.name.de} (${t('library.copySuffix')})` } : {}) } })
     go({ screen: 'entry', entryId: made.id })
   }
+  /** A monster made with monster creation opens its steps again; anything else the block editor. */
+  const open = (entry: Entry) => go(entry.making ? { screen: 'monster', entryId: entry.id } : { screen: 'entry', entryId: entry.id })
   async function remove(entry: Entry) {
     if (confirm(t('library.deleteConfirm', { name: textIn(entry.name, bookLanguage()) }))) await deleteCustom(entry.id)
   }
@@ -69,6 +72,7 @@
     {#each templateKinds as template (template)}
       <button type="button" class="primary" onclick={() => create(template)}>+ {t(`library.new.${template}`)}</button>
     {/each}
+    <button type="button" class="primary" onclick={() => startMonster()}>+ {t('library.new.monster')}</button>
   </div>
   <div class="actions">
     <button type="button" class="secondary" onclick={() => fileInput?.click()}>{t('library.import')}</button>
@@ -82,9 +86,9 @@
       <ul class="entries">
         {#each group.entries as entry (entry.id)}
           <li>
-            <button type="button" class="name" onclick={() => go({ screen: 'entry', entryId: entry.id })}><BookText text={entry.name} /></button>
+            <button type="button" class="name" onclick={() => open(entry)}><BookText text={entry.name} /></button>
             <span class="tools">
-              <button type="button" class="quiet" onclick={() => go({ screen: 'entry', entryId: entry.id })}>{t('library.edit')}</button>
+              <button type="button" class="quiet" onclick={() => open(entry)}>{t('library.edit')}</button>
               <button type="button" class="quiet" onclick={() => copy(entry)}>{t('library.copy')}</button>
               <button type="button" class="quiet" onclick={() => exportEntries([entry], entry.name.en)}>{t('library.export')}</button>
               <button type="button" class="quiet" onclick={() => remove(entry)}>{t('library.delete')}</button>

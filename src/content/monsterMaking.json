@@ -1,0 +1,421 @@
+{
+  "attribution": {
+    "source": "Book II: The Wider World and Other Wonders (Stonetop, Jeremy Strandberg), CC BY-SA 4.0. Tables typed from the user's PDF (2nd printing), German by the app (no German source).",
+    "note": "Per-type monster creation tables (BUILD_PLAN.md, 6.5). ◇ marks load, as printed."
+  },
+  "shared": {
+    "thing-themes": {
+      "heading": { "en": "Themes of the Things Below", "de": "Themen der Dinge von Unten" },
+      "page": 416, "die": 12, "pick": 3,
+      "options": [
+        { "roll": "1", "en": "Darkness/cold/despair: the swallowing of light, warmth, and hope (obsidian, hoarfrost)", "de": "Dunkelheit/Kälte/Verzweiflung: das Verschlucken von Licht, Wärme und Hoffnung (Obsidian, Raureif)" },
+        { "roll": "2", "en": "Denial/shame/secrets/deceit: the rejection of truth, forgiveness, trust (pearls, eyes, masks)", "de": "Leugnen/Scham/Geheimnisse/Betrug: die Ablehnung von Wahrheit, Vergebung, Vertrauen (Perlen, Augen, Masken)" },
+        { "roll": "3", "en": "Delusion/delirium/nightmare: the loss of self, the breaking of minds and wills (quicksilver, mirrors, reflections)", "de": "Wahn/Delirium/Albtraum: der Verlust des Selbst, das Brechen von Geist und Willen (Quecksilber, Spiegel, Spiegelungen)" },
+        { "roll": "4", "en": "Hunger/need/addiction: lack and desperation, the howling want (wind, fangs, meat)", "de": "Hunger/Not/Sucht: Mangel und Verzweiflung, das heulende Verlangen (Wind, Fänge, Fleisch)" },
+        { "roll": "5", "en": "Cruelty/torture/violence/rage: the urge to hurt, kill, and dominate (red crystal, spilled blood)", "de": "Grausamkeit/Folter/Gewalt/Wut: der Drang zu verletzen, zu töten und zu beherrschen (roter Kristall, vergossenes Blut)" },
+        { "roll": "6", "en": "Destruction/chaos/ruin/ignorance: the tower crumbling; anxiety and loss (fire, ash, dust)", "de": "Zerstörung/Chaos/Verfall/Unwissen: der bröckelnde Turm; Angst und Verlust (Feuer, Asche, Staub)" },
+        { "roll": "7", "en": "Wounds/injury/pain: the rending of flesh, the breaking of bone (blood, bones, claws, blades)", "de": "Wunden/Verletzung/Schmerz: das Zerreißen von Fleisch, das Brechen von Knochen (Blut, Knochen, Klauen, Klingen)" },
+        { "roll": "8", "en": "Corruption/disease/decay: the loss of strength, wholeness, wellness (vermin, poison, acid, filth)", "de": "Verderbnis/Krankheit/Fäulnis: der Verlust von Kraft, Ganzheit, Wohlbefinden (Ungeziefer, Gift, Säure, Unrat)" },
+        { "roll": "9", "en": "Gluttony/greed/jealousy: the need for more, ever more (mouths, serpents, gems, swarms)", "de": "Völlerei/Gier/Eifersucht: das Verlangen nach mehr, immer mehr (Mäuler, Schlangen, Edelsteine, Schwärme)" },
+        { "roll": "10", "en": "Confinement/suffocation/pressure/abuse: the crushing weight of helplessness (chains, water, earth)", "de": "Gefangenschaft/Ersticken/Druck/Missbrauch: das erdrückende Gewicht der Hilflosigkeit (Ketten, Wasser, Erde)" },
+        { "roll": "11", "en": "Mutation/transformation/roiling flesh: the malleability of the body (wax, clay, slime, tentacles)", "de": "Mutation/Verwandlung/brodelndes Fleisch: die Formbarkeit des Körpers (Wachs, Lehm, Schleim, Tentakel)" },
+        { "roll": "12", "en": "Death/undeath/loss/grief: the end of all things, the refusal to let go (skulls, tombs, pyres)", "de": "Tod/Untod/Verlust/Trauer: das Ende aller Dinge, die Weigerung loszulassen (Schädel, Gräber, Scheiterhaufen)" }
+      ]
+    },
+    "thing-aspects": {
+      "heading": { "en": "Aspects of the Thing", "de": "Aspekte des Dings" },
+      "page": 417, "die": 12, "pick": 3,
+      "options": [
+        { "roll": "1", "en": "Chitin/shell/carapace/armor", "de": "Chitin/Schale/Panzer/Rüstung" },
+        { "roll": "2", "en": "An elder/a crone/a stooped old man", "de": "Ein Ältester/eine Vettel/ein gebeugter Greis" },
+        { "roll": "3", "en": "Fire/light/haze/cloud/vortex/void", "de": "Feuer/Licht/Dunst/Wolke/Wirbel/Leere" },
+        { "roll": "4", "en": "Horns/wings/tail(s)/hooves", "de": "Hörner/Flügel/Schwanz (Schwänze)/Hufe" },
+        { "roll": "5", "en": "The inanimate, animated/an amalgamation of things", "de": "Das Unbelebte, belebt/ein Gemenge aus Dingen" },
+        { "roll": "6", "en": "Many-limbed/many-headed/many-eyed/many-bodied", "de": "Vielgliedrig/vielköpfig/vieläugig/vielleibig" },
+        { "roll": "7", "en": "Moisture/tentacles/slime/ooze", "de": "Nässe/Tentakel/Schleim/Schlick" },
+        { "roll": "8", "en": "A predator/a warrior/a warlord/a ruler", "de": "Ein Raubtier/ein Krieger/ein Kriegsherr/ein Herrscher" },
+        { "roll": "9", "en": "Scales/sinew/suppleness", "de": "Schuppen/Sehnen/Geschmeidigkeit" },
+        { "roll": "10", "en": "Skulls/bones/corpses/death", "de": "Schädel/Knochen/Leichen/Tod" },
+        { "roll": "11", "en": "Vastness/immensity", "de": "Weite/Unermesslichkeit" },
+        { "roll": "12", "en": "A youth/a child/an infant", "de": "Ein Jugendlicher/ein Kind/ein Säugling" }
+      ]
+    },
+    "thing-instinct": {
+      "heading": { "en": "Instinct of the Thing", "de": "Instinkt des Dings" },
+      "page": 417, "die": 12, "pick": 1,
+      "options": [
+        { "roll": "1", "en": "To stoke conflict, confusion, distrust", "de": "Streit, Verwirrung, Misstrauen zu schüren", "as": "instinct" },
+        { "roll": "2", "en": "To erode hope/faith/honor/self-image", "de": "Hoffnung/Glauben/Ehre/Selbstbild zu zersetzen", "as": "instinct" },
+        { "roll": "3", "en": "To hide/bury/smother things or ideas", "de": "Dinge oder Gedanken zu verbergen/begraben/ersticken", "as": "instinct" },
+        { "roll": "4", "en": "To deprive others of what they need", "de": "anderen zu nehmen, was sie brauchen", "as": "instinct" },
+        { "roll": "5", "en": "To inflict harm, cruelly and unnecessarily", "de": "Leid zuzufügen, grausam und grundlos", "as": "instinct" },
+        { "roll": "6", "en": "To desecrate/mutilate/ruin things of value", "de": "Wertvolles zu entweihen/verstümmeln/verderben", "as": "instinct" },
+        { "roll": "7", "en": "To shock/terrify/horrify others", "de": "andere zu schockieren/in Angst und Schrecken zu versetzen", "as": "instinct" },
+        { "roll": "8", "en": "To wantonly devour and consume", "de": "maßlos zu verschlingen und zu verzehren", "as": "instinct" },
+        { "roll": "9", "en": "To befoul and corrupt beauty/strength/dignity", "de": "Schönheit/Stärke/Würde zu besudeln und zu verderben", "as": "instinct" },
+        { "roll": "10", "en": "To fight and hurt and kill and rage and hurt some more", "de": "zu kämpfen und zu verletzen und zu töten und zu wüten und noch mehr zu verletzen", "as": "instinct" },
+        { "roll": "11", "en": "To dominate, punish, and crush", "de": "zu beherrschen, zu strafen und zu zermalmen", "as": "instinct" },
+        { "roll": "12", "en": "To simply destroy, nothing more and nothing less", "de": "einfach zu zerstören, nicht mehr und nicht weniger", "as": "instinct" }
+      ]
+    },
+    "primordial-themes": {
+      "heading": { "en": "Primordial themes", "de": "Urzeitliche Themen" },
+      "page": 298, "die": 12, "pick": 2,
+      "options": [
+        { "roll": "1", "en": "Vastness, enormity, incomprehensibility, the primordial void", "de": "Weite, Ungeheuerlichkeit, Unbegreiflichkeit, die urzeitliche Leere" },
+        { "roll": "2", "en": "Truth, purity, quintessence, the raw stuff of creation", "de": "Wahrheit, Reinheit, Quintessenz, der Rohstoff der Schöpfung" },
+        { "roll": "3", "en": "Fundamental forces: order, chaos, time, space, gravity, light, death, etc.", "de": "Grundkräfte: Ordnung, Chaos, Zeit, Raum, Schwerkraft, Licht, Tod usw." },
+        { "roll": "4", "en": "The spirit world: consciousness, symbols and thought, the connection of all things", "de": "Die Geisterwelt: Bewusstsein, Symbole und Gedanken, die Verbindung aller Dinge" },
+        { "roll": "5", "en": "True names, words of power, speech that transcends language", "de": "Wahre Namen, Worte der Macht, Rede jenseits der Sprache" },
+        { "roll": "6", "en": "Celestial bodies: their movements, their mysteries, their influence on the world", "de": "Himmelskörper: ihre Bahnen, ihre Geheimnisse, ihr Einfluss auf die Welt" },
+        { "roll": "7", "en": "Paradox: destiny and free will, causal loops, infinity, mutually exclusive truths", "de": "Paradox: Schicksal und freier Wille, Kausalschleifen, Unendlichkeit, einander ausschließende Wahrheiten" },
+        { "roll": "8", "en": "Natural forces and the shaping of the world: slow and subtle, violent and cataclysmic", "de": "Naturkräfte und die Formung der Welt: langsam und unmerklich, gewaltsam und verheerend" },
+        { "roll": "9", "en": "The binding of the Things Below", "de": "Die Bindung der Dinge von Unten" },
+        { "roll": "10", "en": "Mythic times and mythic deeds, the birth and death of gods and legends", "de": "Mythische Zeiten und mythische Taten, Geburt und Tod von Göttern und Legenden" },
+        { "roll": "11", "en": "Long-forgotten peoples/beings, from before the rise of the Makers", "de": "Längst vergessene Völker/Wesen aus der Zeit vor dem Aufstieg der Macher" },
+        { "roll": "12", "en": "Portals, possibilities, other worlds, beings/things out of time and space", "de": "Portale, Möglichkeiten, andere Welten, Wesen/Dinge außerhalb von Zeit und Raum" }
+      ]
+    }
+  },
+  "types": [
+    {
+      "id": "fae",
+      "name": { "en": "Fae", "de": "Fae" },
+      "page": 100,
+      "hint": { "en": "Think about what you already know and the context in which they'll appear. All Fae have the fae tag; many are also magical. They have unnatural resilience (4 Armor, 0 vs. iron).", "de": "Überlege, was du schon weißt und in welchem Zusammenhang sie auftauchen. Alle Fae haben das Merkmal fae, viele auch magisch. Sie haben unnatürliche Widerstandskraft (4 Rüstung, 0 gegen Eisen)." },
+      "base": { "nature": ["fae"], "notable": ["magical"], "armorBase": 4, "armorNote": { "en": "0 vs. iron", "de": "0 gegen Eisen" }, "quality": { "en": "Fae nature (Book II, p. 98)", "de": "Fae-Natur (Buch II, S. 98)" } },
+      "tables": [
+        { "id": "preoccupation", "heading": { "en": "Preoccupation", "de": "Beschäftigung" }, "die": 12, "pick": 1, "options": [
+          { "roll": "1-2", "en": "Playing/reveling/tricking/subverting", "de": "Spielen/Feiern/Täuschen/Untergraben" },
+          { "roll": "3-4", "en": "Ruling/enforcing/bullying/hurting", "de": "Herrschen/Durchsetzen/Schikanieren/Verletzen" },
+          { "roll": "5-6", "en": "Striving/making/toiling/growing", "de": "Streben/Erschaffen/Schuften/Wachsen" },
+          { "roll": "7-8", "en": "Collecting/hoarding/obsessing", "de": "Sammeln/Horten/Besessensein", "effect": { "notable": ["hoarder"] } },
+          { "roll": "9-10", "en": "Preening/politicking/gossiping", "de": "Sich-Herausputzen/Ränkeschmieden/Tratschen" },
+          { "roll": "11-12", "en": "Guarding/watching/sulking/hiding", "de": "Bewachen/Beobachten/Schmollen/Verstecken" }
+        ] },
+        { "id": "size", "heading": { "en": "Size", "de": "Größe" }, "die": 12, "pick": 1, "options": [
+          { "roll": "1", "en": "tiny (bug- or bird-sized)", "de": "winzig (so groß wie ein Käfer oder Vogel)", "effect": { "size": "tiny" } },
+          { "roll": "2-3", "en": "tiny (like a cat or smaller)", "de": "winzig (wie eine Katze oder kleiner)", "effect": { "size": "tiny" } },
+          { "roll": "4-6", "en": "small (like a human child)", "de": "klein (wie ein Menschenkind)", "effect": { "size": "small" } },
+          { "roll": "7-9", "en": "Human-sized", "de": "Menschengroß", "effect": { "size": "human" } },
+          { "roll": "10-11", "en": "large (like a horse)", "de": "groß (wie ein Pferd)", "effect": { "size": "large" } },
+          { "roll": "12", "en": "huge (elephant-sized, or bigger)", "de": "riesig (so groß wie ein Elefant oder größer)", "effect": { "size": "huge" } }
+        ] },
+        { "id": "aspects", "heading": { "en": "Aspects (1-3)", "de": "Aspekte (1-3)" }, "die": 12, "pick": 3, "options": [
+          { "roll": "1", "en": "Predatory/clawed/fanged/powerful", "de": "Räuberisch/bekrallt/mit Fängen/kraftvoll" },
+          { "roll": "2", "en": "Horned/antlered/hooved/prancing", "de": "Gehörnt/mit Geweih/behuft/tänzelnd" },
+          { "roll": "3", "en": "Furry/tailed/plump/scampering", "de": "Pelzig/geschwänzt/rundlich/huschend" },
+          { "roll": "4", "en": "Winged/beaked/feathered/spindly", "de": "Geflügelt/geschnäbelt/gefiedert/spindeldürr" },
+          { "roll": "5", "en": "Scaly/squamous/slimy/sinuous", "de": "Schuppig/geschuppt/schleimig/gewunden" },
+          { "roll": "6", "en": "Iridescent/chitinous/bug-like/alien", "de": "Schillernd/chitinös/käferartig/fremdartig" },
+          { "roll": "7", "en": "Treeish/weedish/prickly/stoic/stiff", "de": "Baumartig/krautig/stachelig/stoisch/steif" },
+          { "roll": "8", "en": "Leafy/flowering/winding/delicate", "de": "Belaubt/blühend/rankend/zart" },
+          { "roll": "9", "en": "Ethereal/fluid/frosty/graceful/aloof", "de": "Ätherisch/fließend/frostig/anmutig/unnahbar" },
+          { "roll": "10", "en": "Earthy/rocky/craggy/dirty/stolid", "de": "Erdig/felsig/zerklüftet/schmutzig/unerschütterlich" },
+          { "roll": "11", "en": "Glittery/starry/luminous/fiery", "de": "Glitzernd/sternenhell/leuchtend/feurig" },
+          { "roll": "12", "en": "Puppet-like/artificial/made/hollow", "de": "Puppenhaft/künstlich/gemacht/hohl" }
+        ] },
+        { "id": "talents", "heading": { "en": "Talents (1-3)", "de": "Talente (1-3)" }, "die": 12, "pick": 3, "options": [
+          { "roll": "1", "en": "Illusion/glamour", "de": "Illusion/Blendwerk", "as": "move" },
+          { "roll": "2", "en": "Shapechanging/transformations", "de": "Gestaltwandel/Verwandlungen", "as": "move" },
+          { "roll": "3", "en": "Feats of strength/stamina/labor/skill", "de": "Taten der Kraft/Ausdauer/Arbeit/Geschicklichkeit", "as": "move" },
+          { "roll": "4", "en": "Influencing the inanimate/the elements/beasts or birds or bugs", "de": "Einfluss auf Unbelebtes/die Elemente/Tiere, Vögel oder Insekten", "as": "move" },
+          { "roll": "5", "en": "Flying/burrowing/phasing/etc.", "de": "Fliegen/Graben/Durchdringen usw.", "as": "move" },
+          { "roll": "6", "en": "Messing with time, space, causality", "de": "Spielereien mit Zeit, Raum, Ursache und Wirkung", "as": "move" },
+          { "roll": "7", "en": "Well-versed in powerful, old magic", "de": "Bewandert in mächtiger, alter Magie", "as": "move", "effect": { "notable": ["magical"] } },
+          { "roll": "8", "en": "Enchanting visage/voice/music/touch", "de": "Bezauberndes Antlitz/Stimme/Musik/Berührung", "as": "move" },
+          { "roll": "9", "en": "Invisibility/camouflage/stealth", "de": "Unsichtbarkeit/Tarnung/Heimlichkeit", "as": "move", "effect": { "notable": ["stealthy"] } },
+          { "roll": "10", "en": "Cursing/blessing/giving/taking", "de": "Verfluchen/Segnen/Geben/Nehmen", "as": "move" },
+          { "roll": "11", "en": "Fae domains: creating/changing them, ensnaring others in them", "de": "Fae-Reiche: sie erschaffen/verändern, andere darin gefangen setzen", "as": "move" },
+          { "roll": "12", "en": "Insight/prophecy/dreams and memories laid bare", "de": "Einsicht/Prophezeiung/offengelegte Träume und Erinnerungen", "as": "move" }
+        ] },
+        { "id": "bred", "heading": { "en": "Bred to…", "de": "Gezüchtet, um…" }, "die": 12, "pick": 1, "options": [
+          { "roll": "1-2", "en": "…create/maintain a false afterlife", "de": "…ein falsches Jenseits zu erschaffen/erhalten" },
+          { "roll": "3-4", "en": "…command/compel/enforce/punish", "de": "…zu befehlen/zwingen/durchzusetzen/strafen" },
+          { "roll": "5-6", "en": "…deceive/obscure/protect", "de": "…zu täuschen/verschleiern/schützen" },
+          { "roll": "7-8", "en": "…entertain/enliven/beautify", "de": "…zu unterhalten/beleben/verschönern" },
+          { "roll": "9-10", "en": "…nurture/protect/cultivate", "de": "…zu nähren/schützen/pflegen" },
+          { "roll": "11-12", "en": "…work/labor/toil/produce/build", "de": "…zu arbeiten/schuften/plagen/herzustellen/bauen" }
+        ] },
+        { "id": "war", "heading": { "en": "Role in the war", "de": "Rolle im Krieg" }, "die": 12, "pick": 1, "options": [
+          { "roll": "1-3", "en": "Victim/casualty/refugee/prisoner", "de": "Opfer/Gefallener/Flüchtling/Gefangener" },
+          { "roll": "4-5", "en": "Uninvolved/dissident/loyalist", "de": "Unbeteiligt/Abweichler/Loyalist" },
+          { "roll": "6-8", "en": "Conscript/recruit/soldier", "de": "Zwangsrekrutiert/Rekrut/Soldat" },
+          { "roll": "9-10", "en": "Scout/saboteur/spy/traitor", "de": "Kundschafter/Saboteur/Spion/Verräter" },
+          { "roll": "11", "en": "Marshal/chief/overseer/enforcer", "de": "Marschall/Anführer/Aufseher/Vollstrecker" },
+          { "roll": "12", "en": "Hero/ringleader/mastermind", "de": "Held/Rädelsführer/Drahtzieher" }
+        ] },
+        { "id": "mark", "heading": { "en": "Lasting mark", "de": "Bleibendes Mal" }, "die": 12, "pick": 2, "options": [
+          { "roll": "1", "en": "Arrogance/defiance/anger/cruelty", "de": "Hochmut/Trotz/Zorn/Grausamkeit" },
+          { "roll": "2", "en": "Shame/doubt/dread/fussiness", "de": "Scham/Zweifel/Furcht/Pingeligkeit" },
+          { "roll": "3", "en": "Fame/infamy/enmity/rivals", "de": "Ruhm/Verruf/Feindschaft/Rivalen" },
+          { "roll": "4", "en": "Nostalgia/denial/delusion/fixation", "de": "Wehmut/Leugnen/Wahn/Fixierung" },
+          { "roll": "5", "en": "Patience/exactness/caution/cunning", "de": "Geduld/Genauigkeit/Vorsicht/Gerissenheit" },
+          { "roll": "6", "en": "Quick temper/fierce protectiveness", "de": "Jähzorn/heftiger Beschützerdrang" },
+          { "roll": "7", "en": "Duties/obligations/debts", "de": "Pflichten/Verpflichtungen/Schulden" },
+          { "roll": "8", "en": "Emptiness/loneliness/grief/ennui", "de": "Leere/Einsamkeit/Trauer/Überdruss" },
+          { "roll": "9-10", "en": "Scars/impairments/visible wounds", "de": "Narben/Beeinträchtigungen/sichtbare Wunden" },
+          { "roll": "11-12", "en": "Roll 1d10 twice, combine", "de": "Zweimal 1d10 würfeln, kombinieren", "rollTwice": true }
+        ] },
+        { "id": "corrupted", "heading": { "en": "Corrupted by the Things Below? (1d6: on a 1, they are)", "de": "Von den Dingen von Unten verderbt? (1d6: bei einer 1 ja)" }, "die": 6, "pick": 1, "options": [
+          { "roll": "1", "en": "Corrupted", "de": "Verderbt", "effect": { "nature": ["corrupted"] } },
+          { "roll": "2-6", "en": "Not corrupted", "de": "Nicht verderbt" }
+        ] }
+      ]
+    },
+    {
+      "id": "deathless",
+      "name": { "en": "Deathless one", "de": "Todloser" },
+      "page": 46,
+      "hint": { "en": "Imagine a warlord, a sorcerer, a necromancer or a hdour; consider making them corrupted. Add the undead tag and +4 HP (animated by more than biology). Unless their tether fails or is destroyed, they cannot truly die.", "de": "Stell dir einen Kriegsherrn, einen Zauberer, einen Nekromanten oder einen Hdour vor; vielleicht ist er verderbt. Füge das Merkmal untot hinzu und +4 HP (von mehr als Biologie belebt). Solange ihr Anker nicht versagt oder zerstört wird, können sie nicht wirklich sterben." },
+      "base": { "nature": ["undead"], "hpExtras": ["animated"] },
+      "tables": [
+        { "id": "tether", "heading": { "en": "Tether", "de": "Anker" }, "die": 12, "pick": 2, "options": [
+          { "roll": "1-2", "en": "Small (needle, torc, ring, etc.)", "de": "Klein (Nadel, Halsreif, Ring usw.)", "as": "quality" },
+          { "roll": "3-4", "en": "◇ (sword, scepter, crown, scroll, mummified hand, etc.)", "de": "◇ (Schwert, Zepter, Krone, Schriftrolle, mumifizierte Hand usw.)", "as": "quality" },
+          { "roll": "5-6", "en": "◇◇ (shield, standard, urn, etc.)", "de": "◇◇ (Schild, Banner, Urne usw.)", "as": "quality" },
+          { "roll": "7-8", "en": "◇◇◇, cumbersome (bust, cauldron, coffer, tapestry, etc.)", "de": "◇◇◇, sperrig (Büste, Kessel, Truhe, Wandteppich usw.)", "as": "quality" },
+          { "roll": "9-10", "en": "immobile (hoard, tree, cave, statue, sarcophagus, etc.)", "de": "unbeweglich (Hort, Baum, Höhle, Statue, Sarkophag usw.)", "as": "quality" },
+          { "roll": "11-12", "en": "fragile and roll d10 again (egg, porcelain, mirror, device, etc.)", "de": "zerbrechlich, und noch einmal d10 würfeln (Ei, Porzellan, Spiegel, Apparat usw.)", "as": "quality", "rollAgain": true }
+        ] },
+        { "id": "sustains", "heading": { "en": "How it sustains them", "de": "Wie er sie erhält" }, "die": 12, "pick": 1, "options": [
+          { "roll": "1-2", "en": "It hides their death/heart/soul", "de": "Er verbirgt ihren Tod/ihr Herz/ihre Seele", "as": "quality" },
+          { "roll": "3-4", "en": "It anchors their soul to the world", "de": "Er verankert ihre Seele in der Welt", "as": "quality" },
+          { "roll": "5-6", "en": "It feeds/renews/recharges them", "de": "Er nährt/erneuert/lädt sie auf", "as": "quality" },
+          { "roll": "7-8", "en": "It gives them leverage over the Lady of Crows", "de": "Er gibt ihnen ein Druckmittel gegen die Herrin der Krähen", "as": "quality" },
+          { "roll": "9-10", "en": "It shields them from the Lady and the Pale Hunter", "de": "Er schirmt sie vor der Herrin und dem Bleichen Jäger ab", "as": "quality" },
+          { "roll": "11-12", "en": "It suffers age/death/decrepitude in their place", "de": "Er erleidet an ihrer Stelle Alter/Tod/Verfall", "as": "quality" }
+        ] },
+        { "id": "limitation", "heading": { "en": "Limitation", "de": "Einschränkung" }, "die": 12, "pick": 2, "options": [
+          { "roll": "1-2", "en": "They can't leave its presence", "de": "Sie können sich nicht von ihm entfernen", "as": "quality" },
+          { "roll": "3-4", "en": "It must be fed/charged/maintained", "de": "Er muss gespeist/aufgeladen/gepflegt werden", "as": "quality" },
+          { "roll": "5-6", "en": "It must be relocated often", "de": "Er muss oft an einen anderen Ort gebracht werden", "as": "quality" },
+          { "roll": "7-8", "en": "Its destruction results in their instant, terrible, final death", "de": "Seine Zerstörung bringt ihnen den sofortigen, schrecklichen, endgültigen Tod", "as": "quality" },
+          { "roll": "9-10", "en": "If “killed,” they require outside aid to be restored", "de": "Wenn sie „getötet“ werden, brauchen sie Hilfe von außen, um wiederhergestellt zu werden", "as": "quality" },
+          { "roll": "11-12", "en": "Roll 1d10 twice", "de": "Zweimal 1d10 würfeln", "rollTwice": true }
+        ] },
+        { "id": "state", "heading": { "en": "Current state", "de": "Derzeitiger Zustand" }, "die": 12, "pick": 2, "options": [
+          { "roll": "1-3", "en": "Greatly diminished, perhaps destroyed and waiting to return", "de": "Stark geschwächt, vielleicht zerstört und wartend auf die Rückkehr" },
+          { "roll": "4-6", "en": "Imprisoned and largely forgotten", "de": "Eingekerkert und weitgehend vergessen" },
+          { "roll": "7-9", "en": "Hidden, apathetic, self-involved", "de": "Verborgen, teilnahmslos, selbstversunken" },
+          { "roll": "10", "en": "Trapped, but with some influence", "de": "Gefangen, aber mit etwas Einfluss" },
+          { "roll": "11", "en": "Secretly active, pursuing schemes", "de": "Heimlich tätig, schmiedet Pläne" },
+          { "roll": "12", "en": "Roll 1d10 twice", "de": "Zweimal 1d10 würfeln", "rollTwice": true }
+        ] }
+      ]
+    },
+    {
+      "id": "fomoraij",
+      "name": { "en": "Fomoraij", "de": "Fomoraij" },
+      "page": 137,
+      "hint": { "en": "Start with 2 themes from the Things Below, a constraint that keeps it from emerging, the nature of its lair, and 2-3 forms, combined with the vaguely humanoid form it once had as a Green Lord. The “typical” Fomoraij (Book II, p. 142) is the starting point for its numbers.", "de": "Beginne mit 2 Themen der Dinge von Unten, einer Beschränkung, die es am Auftauchen hindert, der Art seines Verstecks und 2-3 Gestalten, verbunden mit der vage menschlichen Gestalt, die es einst als Grüner Fürst hatte. Der „typische“ Fomoraij (Buch II, S. 142) ist der Ausgangspunkt für seine Werte." },
+      "base": { "organization": "solitary", "size": "large", "notable": ["magical", "cunning", "cautious", "terrifying"], "hpExtras": ["tough", "animated", "fated"], "armorBase": 4, "armorNote": { "en": "0 vs. bronze", "de": "0 gegen Bronze" }, "attack": { "name": { "en": "mighty blows", "de": "gewaltige Schläge" }, "ranges": ["hand"], "extras": ["strong", "ancient"] } },
+      "tables": [
+        { "shared": "thing-themes", "id": "themes", "pick": 2 },
+        { "id": "constraint", "heading": { "en": "Constraint", "de": "Beschränkung" }, "die": 12, "pick": 1, "options": [
+          { "roll": "1-2", "en": "Confinement: by accident, by artifice, by its own size or nature", "de": "Gefangenschaft: durch Zufall, durch List, durch die eigene Größe oder Natur", "instinct": { "en": "to capture others, to escape", "de": "andere zu fangen, zu entkommen" } },
+          { "roll": "3-4", "en": "Disdain: of the world above, of the world that betrayed them", "de": "Verachtung: für die Welt oben, für die Welt, die sie verraten hat", "instinct": { "en": "to punish anything that reminds it of its past", "de": "alles zu bestrafen, was es an seine Vergangenheit erinnert" } },
+          { "roll": "5-6", "en": "Decay: of its mind, its power, its sense of self", "de": "Verfall: seines Geistes, seiner Macht, seines Selbstgefühls", "instinct": { "en": "to lash out", "de": "um sich zu schlagen" } },
+          { "roll": "7-8", "en": "Fear: of the Fae, of the Makers, of the much-hated light", "de": "Furcht: vor den Fae, vor den Machern, vor dem verhassten Licht", "instinct": { "en": "to see threats everywhere", "de": "überall Gefahren zu sehen" } },
+          { "roll": "9-10", "en": "Obsession: with hoarding, experimenting, digging, etc., to the exclusion of all else", "de": "Besessenheit: vom Horten, Experimentieren, Graben usw., unter Ausschluss von allem anderen", "instinct": { "en": "to pursue its obsession", "de": "seiner Besessenheit nachzugehen" } },
+          { "roll": "11-12", "en": "Patience: it waits, it gathers power, it makes preparations", "de": "Geduld: es wartet, sammelt Macht, trifft Vorbereitungen", "instinct": { "en": "to further its plans", "de": "seine Pläne voranzutreiben" } }
+        ] },
+        { "id": "lair", "heading": { "en": "Lair", "de": "Versteck" }, "die": 12, "pick": 1, "options": [
+          { "roll": "1", "en": "A yawning cavern, flooded; dotted with islands and unlikely structures", "de": "Eine gähnende, überflutete Höhle, übersät mit Inseln und seltsamen Bauten" },
+          { "roll": "2", "en": "Endless rough-hewn tunnels, like an ant hive", "de": "Endlose, grob gehauene Tunnel wie ein Ameisenbau" },
+          { "roll": "3", "en": "An inverted forest of roots, tubers, fungus hanging from the ceiling", "de": "Ein umgekehrter Wald aus Wurzeln, Knollen und Pilzen, die von der Decke hängen" },
+          { "roll": "4", "en": "A series of underground streams, rivers, lakes, all teeming with horrors", "de": "Eine Reihe unterirdischer Bäche, Flüsse, Seen, alle voller Schrecken" },
+          { "roll": "5", "en": "A deep, vertical shaft ending at a vault of white stone", "de": "Ein tiefer, senkrechter Schacht, der in einem Gewölbe aus weißem Stein endet" },
+          { "roll": "6", "en": "Tunnels and chambers, every inch lined with bones", "de": "Tunnel und Kammern, jeder Fingerbreit mit Knochen ausgekleidet" },
+          { "roll": "7", "en": "The petrified belly of a gargantuan, primordial titan", "de": "Der versteinerte Bauch eines gewaltigen, urzeitlichen Titanen" },
+          { "roll": "8", "en": "Vaulted tunnels lined with roots of iron-infused wood, rusted and bleeding", "de": "Gewölbte Tunnel, ausgekleidet mit Wurzeln aus eisendurchsetztem Holz, rostig und blutend" },
+          { "roll": "9", "en": "Limestone caverns, the walls pulsing with red crystal", "de": "Kalksteinhöhlen, deren Wände von rotem Kristall pulsieren" },
+          { "roll": "10", "en": "Limestone caves and columns, wet and dripping, festooned with slimy life", "de": "Kalksteinhöhlen und -säulen, nass und tropfend, behangen mit schleimigem Leben" },
+          { "roll": "11", "en": "Strangely smooth tunnels coated in warm, pulsing organic material", "de": "Seltsam glatte Tunnel, überzogen mit warmem, pulsierendem organischem Stoff" },
+          { "roll": "12", "en": "A vast chamber of white stone, a mighty dead tree growing down from the ceiling", "de": "Eine weite Kammer aus weißem Stein, ein mächtiger toter Baum wächst von der Decke herab" }
+        ] },
+        { "id": "form", "heading": { "en": "Forms (2-3)", "de": "Gestalten (2-3)" }, "die": 12, "pick": 3, "options": [
+          { "roll": "1", "en": "A swarm of smaller things/a hive-mind consciousness", "de": "Ein Schwarm kleinerer Dinge/ein Schwarmbewusstsein" },
+          { "roll": "2", "en": "Boneless/squeezing/amorphous", "de": "Knochenlos/sich hindurchquetschend/gestaltlos", "effect": { "notable": ["amorphous"] } },
+          { "roll": "3", "en": "Fungal/lichenous/mossy", "de": "Pilzartig/flechtig/moosig" },
+          { "roll": "4", "en": "Insectoid/shelled", "de": "Insektenhaft/gepanzert" },
+          { "roll": "5", "en": "Too many limbs/eyes/mouths", "de": "Zu viele Glieder/Augen/Mäuler" },
+          { "roll": "6", "en": "Massive/expansive/sprawling", "de": "Massig/ausgedehnt/wuchernd" },
+          { "roll": "7", "en": "Pallid/fleshy/knobby", "de": "Bleich/fleischig/knotig" },
+          { "roll": "8", "en": "Powerful/burrowing/rending", "de": "Kraftvoll/grabend/zerreißend" },
+          { "roll": "9", "en": "Plantlike (roots, rhizomes, bulbs)", "de": "Pflanzenartig (Wurzeln, Wurzelstöcke, Knollen)" },
+          { "roll": "10", "en": "Slimy/oozing/mucous", "de": "Schleimig/triefend/schleimig-zäh" },
+          { "roll": "11", "en": "Sporting tentacles/tendrils/feelers/antennae", "de": "Mit Tentakeln/Ranken/Tastern/Fühlern" },
+          { "roll": "12", "en": "Worm-like/slug-like/grub-like", "de": "Wurmartig/schneckenartig/madenartig" }
+        ] }
+      ]
+    },
+    {
+      "id": "infected",
+      "name": { "en": "Infected servant (of a Fomoraij)", "de": "Infizierter Diener (eines Fomoraij)" },
+      "page": 140,
+      "hint": { "en": "Start with a base creature, then pick or roll the nature of the infection, the means of control, and up to 3 gifts. Interpret them based on what you know about its master, and update the base creature's tags, stats, qualities, instinct and moves.", "de": "Beginne mit einer Grundkreatur, dann wähle oder würfle die Art der Infektion, das Mittel der Kontrolle und bis zu 3 Gaben. Deute sie anhand dessen, was du über ihren Meister weißt, und passe Merkmale, Werte, Eigenschaften, Instinkt und Spielzüge der Grundkreatur an." },
+      "base": { "instinct": { "en": "to spread its master's influence", "de": "den Einfluss seines Meisters zu verbreiten" } },
+      "tables": [
+        { "id": "infection", "heading": { "en": "Infection", "de": "Infektion" }, "die": 12, "pick": 1, "options": [
+          { "roll": "1-2", "en": "A bug/worm/vine, burrowed into their brain/spine", "de": "Ein Käfer/Wurm/eine Ranke, in Hirn/Rückgrat eingegraben", "as": "quality" },
+          { "roll": "3-4", "en": "A foul substance, injected/inhaled/imbibed", "de": "Ein fauliger Stoff, gespritzt/eingeatmet/getrunken", "as": "quality" },
+          { "roll": "5-6", "en": "A fungus/plant, growing under their skin", "de": "Ein Pilz/eine Pflanze, die unter der Haut wächst", "as": "quality" },
+          { "roll": "7-8", "en": "A spirit possessing their body, bound by intricate scars/tattoos", "de": "Ein Geist, der ihren Körper besetzt, gebunden durch verschlungene Narben/Tätowierungen", "as": "quality" },
+          { "roll": "9-10", "en": "A mass of vermin/a single horror, eating them from the inside out", "de": "Eine Masse Ungeziefer/ein einzelner Schrecken, der sie von innen auffrisst", "as": "quality" },
+          { "roll": "11-12", "en": "One or more shards of red crystal embedded in their skull", "de": "Ein oder mehrere Splitter roten Kristalls im Schädel", "as": "quality" }
+        ] },
+        { "id": "control", "heading": { "en": "Means of control", "de": "Mittel der Kontrolle" }, "die": 12, "pick": 2, "options": [
+          { "roll": "1-2", "en": "By crushing their will", "de": "Indem ihr Wille gebrochen wird" },
+          { "roll": "3-4", "en": "By eating away at what they once were", "de": "Indem an dem gezehrt wird, was sie einst waren" },
+          { "roll": "5-6", "en": "By filling them with euphoria/pleasure", "de": "Indem sie mit Rausch/Lust erfüllt werden" },
+          { "roll": "7-8", "en": "By promising them power/immortality/revenge/a cure/etc.", "de": "Indem ihnen Macht/Unsterblichkeit/Rache/Heilung usw. versprochen wird" },
+          { "roll": "9-10", "en": "By wracking them with pain", "de": "Indem sie mit Schmerzen gequält werden" },
+          { "roll": "11-12", "en": "Roll 1d10 twice, or make up something new", "de": "Zweimal 1d10 würfeln oder etwas Neues ausdenken", "rollTwice": true }
+        ] },
+        { "id": "gifts", "heading": { "en": "Gifts (up to 3)", "de": "Gaben (bis zu 3)" }, "die": 12, "pick": 3, "options": [
+          { "roll": "1", "en": "A reach, near, or far attack (tentacles, spitting globs, flung spines, etc.)", "de": "Ein Angriff auf Reichweite, kurz oder fern (Tentakel, gespuckte Klumpen, geschleuderte Stacheln usw.)", "as": "move" },
+          { "roll": "2", "en": "A terrifying presence; an ability to spread panic/fear/horror", "de": "Eine furchterregende Gegenwart; die Fähigkeit, Panik/Angst/Grauen zu verbreiten", "as": "move", "effect": { "notable": ["terrifying"] } },
+          { "roll": "3", "en": "An area attack (cloud of poison, blast of nettles, psychic scream, etc.)", "de": "Ein Flächenangriff (Giftwolke, Nesselstoß, geistiger Schrei usw.)", "as": "move" },
+          { "roll": "4", "en": "An amorphous/malleable/shapechanging form", "de": "Eine gestaltlose/formbare/wandelbare Gestalt", "as": "quality", "effect": { "notable": ["amorphous"] } },
+          { "roll": "5", "en": "An ongoing link to its master, an ability to share senses/thoughts/words/power", "de": "Eine dauernde Verbindung zum Meister, die Fähigkeit, Sinne/Gedanken/Worte/Macht zu teilen", "as": "quality" },
+          { "roll": "6", "en": "A way to spread its infection and/or its master's influence (intentionally, incidentally, or both)", "de": "Ein Weg, seine Infektion und/oder den Einfluss seines Meisters zu verbreiten (absichtlich, nebenbei oder beides)", "as": "move" },
+          { "roll": "7", "en": "Camouflage/stealth/ability to avoid notice", "de": "Tarnung/Heimlichkeit/die Fähigkeit, unbemerkt zu bleiben", "as": "move", "effect": { "notable": ["stealthy"] } },
+          { "roll": "8", "en": "Exceptional strength/speed/ferocity/deadliness", "de": "Außergewöhnliche Kraft/Schnelligkeit/Wildheit/Tödlichkeit", "as": "quality" },
+          { "roll": "9", "en": "Influence/control over the minds of others", "de": "Einfluss/Kontrolle über den Geist anderer", "as": "move" },
+          { "roll": "10", "en": "Minions/servants/ability to send out extensions of itself", "de": "Schergen/Diener/die Fähigkeit, Teile seiner selbst auszusenden", "as": "move" },
+          { "roll": "11", "en": "Mobility (jumping, flying, climbing, burrowing, squeezing, etc.)", "de": "Beweglichkeit (Springen, Fliegen, Klettern, Graben, Hindurchzwängen usw.)", "as": "quality" },
+          { "roll": "12", "en": "Unnatural resilience/vigor/durability", "de": "Unnatürliche Widerstandskraft/Lebenskraft/Zähigkeit", "as": "quality", "effect": { "hpExtras": ["tough"] } }
+        ] }
+      ]
+    },
+    {
+      "id": "corrupted",
+      "name": { "en": "Corrupted being", "de": "Verderbtes Wesen" },
+      "page": 432,
+      "hint": { "en": "Start with the original NPC, threat or monster and consider how or why it was corrupted. Identify the themes, aspects and instinct of the Thing Below responsible, then up to 3 gifts and 3 marks. Add the corrupted tag. Bronze weapons can always harm a manifest corrupted spirit.", "de": "Beginne mit dem ursprünglichen NSC, der Bedrohung oder dem Monster und überlege, wie oder warum es verderbt wurde. Bestimme Themen, Aspekte und Instinkt des verantwortlichen Dings von Unten, dann bis zu 3 Gaben und 3 Male. Füge das Merkmal verderbt hinzu. Bronzewaffen können einem manifestierten verderbten Geist immer schaden." },
+      "base": { "nature": ["corrupted"] },
+      "tables": [
+        { "shared": "thing-themes", "id": "themes", "pick": 2 },
+        { "shared": "thing-aspects", "id": "aspects", "pick": 2 },
+        { "shared": "thing-instinct", "id": "instinct" },
+        { "id": "gifts", "heading": { "en": "Gifts (up to 3)", "de": "Gaben (bis zu 3)" }, "die": 12, "pick": 3, "options": [
+          { "roll": "1", "en": "A terrifying presence/aura/gaze", "de": "Eine furchterregende Gegenwart/Aura/ein furchterregender Blick", "as": "move", "effect": { "notable": ["terrifying"] } },
+          { "roll": "2", "en": "An ability to pass unnoticed (in certain conditions)", "de": "Die Fähigkeit, unbemerkt zu bleiben (unter bestimmten Umständen)", "as": "move", "effect": { "notable": ["stealthy"] } },
+          { "roll": "3", "en": "Immunity to certain harms (poison, disease, fire, cold, drowning, etc.)", "de": "Immunität gegen bestimmten Schaden (Gift, Krankheit, Feuer, Kälte, Ertrinken usw.)", "as": "quality" },
+          { "roll": "4", "en": "Mind games/false sensations, inflicted on others", "de": "Gedankenspiele/falsche Empfindungen, die anderen aufgezwungen werden", "as": "move" },
+          { "roll": "5", "en": "Minion(s)/spirit(s)/creature(s), always lurking or called up as needed", "de": "Scherge(n)/Geist(er)/Kreatur(en), die immer lauern oder bei Bedarf gerufen werden", "as": "move" },
+          { "roll": "6", "en": "Regeneration/rejuvenation/immortality", "de": "Regeneration/Verjüngung/Unsterblichkeit", "as": "quality" },
+          { "roll": "7", "en": "Serendipity/luck/hexes/misfortune, bestowed on others", "de": "Glücksfälle/Glück/Flüche/Unglück, die anderen zuteilwerden", "as": "move" },
+          { "roll": "8", "en": "Some power to torment/bind/harm at range", "de": "Eine Macht, aus der Ferne zu quälen/binden/schaden", "as": "move" },
+          { "roll": "9", "en": "Transformation/mutation/growth", "de": "Verwandlung/Mutation/Wachstum", "as": "move" },
+          { "roll": "10", "en": "Uncanny insight/inexplicable knowledge", "de": "Unheimliche Einsicht/unerklärliches Wissen", "as": "quality" },
+          { "roll": "11", "en": "Unnatural resilience (Armor 4 except vs. bronze, +4 HP)", "de": "Unnatürliche Widerstandskraft (Rüstung 4 außer gegen Bronze, +4 HP)", "as": "quality", "effect": { "armorBase": 4, "armorNote": { "en": "0 vs. bronze", "de": "0 gegen Bronze" }, "hp": 4 } },
+          { "roll": "12", "en": "Vicious/terrible/mighty physical attacks", "de": "Bösartige/schreckliche/gewaltige körperliche Angriffe", "as": "quality", "effect": { "attackNature": ["vicious"] } }
+        ] },
+        { "id": "marks", "heading": { "en": "Marks (up to 3)", "de": "Male (bis zu 3)" }, "die": 12, "pick": 3, "options": [
+          { "roll": "1", "en": "Contagion/pollution/transmission of their corruption", "de": "Ansteckung/Verseuchung/Übertragung ihrer Verderbnis", "as": "quality" },
+          { "roll": "2", "en": "Compulsions (per whispers and visions)", "de": "Zwänge (gemäß Flüstern und Visionen)", "as": "quality" },
+          { "roll": "3", "en": "Intolerance (to something natural/pure/sacred)", "de": "Unverträglichkeit (gegen etwas Natürliches/Reines/Heiliges)", "as": "quality" },
+          { "roll": "4", "en": "Nightmares/visions/hallucinations", "de": "Albträume/Visionen/Trugbilder", "as": "quality" },
+          { "roll": "5", "en": "Physical mutations (scales, reptilian eyes, claws, warped limbs, etc.)", "de": "Körperliche Mutationen (Schuppen, Echsenaugen, Klauen, verkrümmte Glieder usw.)", "as": "quality" },
+          { "roll": "6", "en": "Some sort of taboo (can't cross a line of salt, can't lie, etc.)", "de": "Irgendein Tabu (kann keine Salzlinie überschreiten, kann nicht lügen usw.)", "as": "quality" },
+          { "roll": "7", "en": "Strange appetites/needs/fascinations", "de": "Seltsame Gelüste/Bedürfnisse/Faszinationen", "as": "quality" },
+          { "roll": "8", "en": "Unhealthy/unnatural appearance", "de": "Ungesundes/unnatürliches Aussehen", "as": "quality" },
+          { "roll": "9", "en": "Unwholesome presence (puts children/natural beasts on edge)", "de": "Unheilvolle Gegenwart (macht Kinder/natürliche Tiere unruhig)", "as": "quality" },
+          { "roll": "10", "en": "Unnatural signs (no shadow, no reflection, aura of cold, etc.)", "de": "Unnatürliche Zeichen (kein Schatten, kein Spiegelbild, eine Aura der Kälte usw.)", "as": "quality" },
+          { "roll": "11", "en": "Vulnerability to bronze (its touch burns, its presence distracts)", "de": "Verwundbarkeit durch Bronze (ihre Berührung brennt, ihre Nähe lenkt ab)", "as": "quality" },
+          { "roll": "12", "en": "Wounds that heal slowly (but they regain HP normally)", "de": "Wunden, die langsam heilen (aber HP kehren normal zurück)", "as": "quality" }
+        ] }
+      ]
+    },
+    {
+      "id": "thing",
+      "name": { "en": "Thing Below", "de": "Ding von Unten" },
+      "page": 416,
+      "hint": { "en": "Combine its themes with 2 or more aspects to inspire your descriptions, and choose or roll an instinct. The Things Below are not bound by biology, physics or reality: make their aspects impossible and weird. If it becomes an ongoing source of problems, also write it up as a threat.", "de": "Verbinde seine Themen mit 2 oder mehr Aspekten für deine Beschreibung und wähle oder würfle einen Instinkt. Die Dinge von Unten sind nicht an Biologie, Physik oder Wirklichkeit gebunden: Mach ihre Aspekte unmöglich und seltsam. Wird es zur dauernden Plage, schreib es auch als Bedrohung auf." },
+      "base": {},
+      "tables": [
+        { "shared": "thing-themes", "id": "themes" },
+        { "shared": "thing-aspects", "id": "aspects" },
+        { "shared": "thing-instinct", "id": "instinct" }
+      ]
+    },
+    {
+      "id": "archon",
+      "name": { "en": "Archon", "de": "Archon" },
+      "page": 302,
+      "entry": "monster/base-archon",
+      "hint": { "en": "Start with the base archon stat block. Pick or roll their purpose, their manifestation, and up to 3 powers, and write at least one move for its purpose and one for it manifesting (unless it is a construct/animate statue).", "de": "Beginne mit den Werten des Grund-Archons. Wähle oder würfle Zweck, Erscheinung und bis zu 3 Kräfte, und schreib mindestens einen Spielzug für seinen Zweck und einen für sein Erscheinen (außer es ist ein Konstrukt/eine belebte Statue)." },
+      "base": { "organization": "solitary", "size": "large", "nature": ["primordial", "spirit", "construct"], "notable": ["magical", "terrifying"], "hpExtras": ["animated", "noVitals"], "armorBase": 4, "armorNote": { "en": "1 vs. black iron", "de": "1 gegen schwarzes Eisen" }, "quality": { "en": "ageless, immune to the elements, perceives thought and matter, omnilingual", "de": "alterslos, immun gegen die Elemente, nimmt Gedanken und Materie wahr, spricht alle Sprachen" }, "attack": { "name": { "en": "physical blows", "de": "körperliche Schläge" }, "ranges": ["close"], "nature": ["relentless"], "extras": ["strong", "ancient"] } },
+      "tables": [
+        { "id": "purpose", "lines": "text", "die": 12, "pick": 1, "options": [
+          { "roll": "1", "lines": ["text-2"], "as": "instinct" },
+          { "roll": "2", "lines": ["text-3"], "as": "instinct" },
+          { "roll": "3-4", "lines": ["text-4"], "as": "instinct" },
+          { "roll": "5-6", "lines": ["text-5"], "as": "instinct" },
+          { "roll": "7-12", "lines": ["text-6"], "as": "instinct" }
+        ] },
+        { "id": "manifestation", "lines": "text-7", "die": 12, "pick": 1, "options": [
+          { "roll": "1-2", "lines": ["text-8"], "as": "quality" },
+          { "roll": "3-4", "lines": ["text-9"], "as": "quality", "effect": { "armor": 1, "armorNote": { "en": "4 vs. black iron", "de": "4 gegen schwarzes Eisen" }, "notNature": ["spirit"] } },
+          { "roll": "5-6", "lines": ["text-10"], "as": "quality" },
+          { "roll": "7-8", "lines": ["text-11"], "as": "quality", "effect": { "notable": ["stealthy"] } },
+          { "roll": "9-10", "lines": ["text-12"], "as": "quality" },
+          { "roll": "11-12", "lines": ["text-13"], "as": "quality" }
+        ] },
+        { "id": "powers", "lines": "text-14", "die": 12, "pick": 3, "options": [
+          { "roll": "1", "lines": ["text-15"], "as": "move" },
+          { "roll": "2", "lines": ["text-16"], "as": "move" },
+          { "roll": "3", "lines": ["text-17"], "as": "move" },
+          { "roll": "4", "lines": ["text-18"], "as": "move" },
+          { "roll": "5", "lines": ["text-19"], "as": "move" },
+          { "roll": "6", "lines": ["text-20"], "as": "move" },
+          { "roll": "7", "lines": ["text-21"], "as": "move" },
+          { "roll": "8", "lines": ["text-22"], "as": "move" },
+          { "roll": "9", "lines": ["text-23"], "as": "move" },
+          { "roll": "10", "lines": ["text-24"], "as": "move" },
+          { "roll": "11", "lines": ["text-25"], "as": "move" },
+          { "roll": "12", "lines": ["text-26"], "as": "move" }
+        ] }
+      ]
+    },
+    {
+      "id": "incarnation",
+      "name": { "en": "Incarnation of a great spirit", "de": "Inkarnation eines großen Geistes" },
+      "page": 300,
+      "hint": { "en": "Establish what great spirit it's a manifestation of (pick or roll 2 primordial themes), then why it incarnated, its manifestation and 1-3 constraints. Such beings are not bound by the normal laws of reality; their involvement should always feel dangerous, fraught and complicated.", "de": "Lege fest, welcher große Geist sich darin zeigt (wähle oder würfle 2 urzeitliche Themen), dann warum er Gestalt annahm, seine Erscheinung und 1-3 Beschränkungen. Solche Wesen sind nicht an die gewöhnlichen Gesetze der Wirklichkeit gebunden; ihr Eingreifen sollte immer gefährlich, heikel und verwickelt wirken." },
+      "base": { "organization": "solitary", "nature": ["primordial"], "notable": ["magical"] },
+      "tables": [
+        { "shared": "primordial-themes", "id": "themes" },
+        { "id": "why", "heading": { "en": "Why it incarnated", "de": "Warum es Gestalt annahm" }, "die": 12, "pick": 1, "options": [
+          { "roll": "1-2", "en": "As a punishment/penance/escape", "de": "Als Strafe/Buße/Flucht" },
+          { "roll": "3-4", "en": "Because potent magic summoned it", "de": "Weil mächtige Magie es gerufen hat" },
+          { "roll": "5-6", "en": "In pursuit of some agenda", "de": "Um ein Ziel zu verfolgen" },
+          { "roll": "7-8", "en": "Out of curiosity/boredom/despair", "de": "Aus Neugier/Langeweile/Verzweiflung" },
+          { "roll": "9-10", "en": "Through fate or cosmic accident", "de": "Durch Schicksal oder einen kosmischen Zufall" },
+          { "roll": "11-12", "en": "To learn, to experience the world", "de": "Um zu lernen, die Welt zu erfahren" }
+        ] },
+        { "id": "manifestation", "heading": { "en": "Manifestation", "de": "Erscheinung" }, "die": 12, "pick": 2, "options": [
+          { "roll": "1-2", "en": "A seemingly normal person", "de": "Ein scheinbar gewöhnlicher Mensch" },
+          { "roll": "3-4", "en": "A seemingly natural beast", "de": "Ein scheinbar natürliches Tier" },
+          { "roll": "5-6", "en": "A spirit or other mysterious being", "de": "Ein Geist oder ein anderes geheimnisvolles Wesen", "effect": { "nature": ["spirit"] } },
+          { "roll": "7-8", "en": "A clearly supernatural person", "de": "Ein offensichtlich übernatürlicher Mensch" },
+          { "roll": "9-10", "en": "A monster or supernatural beast, possibly a titan", "de": "Ein Ungeheuer oder übernatürliches Tier, vielleicht ein Titan" },
+          { "roll": "11-12", "en": "Roll 1d10 again, but it manifests as a group or multitude of the result", "de": "Noch einmal 1d10 würfeln, aber es erscheint als Gruppe oder Vielzahl des Ergebnisses", "rollAgain": true }
+        ] },
+        { "id": "constraints", "heading": { "en": "Constraints (1-3)", "de": "Beschränkungen (1-3)" }, "die": 12, "pick": 3, "options": [
+          { "roll": "1", "en": "Doesn't realize what it is", "de": "Weiß nicht, was es ist", "as": "quality" },
+          { "roll": "2", "en": "Is subservient to another", "de": "Ist einem anderen untertan", "as": "quality" },
+          { "roll": "3-4", "en": "Has a tether", "de": "Hat einen Anker", "as": "quality" },
+          { "roll": "5-7", "en": "Is bound by certain inviolate rules", "de": "Ist an bestimmte unverbrüchliche Regeln gebunden", "as": "quality" },
+          { "roll": "8", "en": "Can incarnate only briefly, in or at certain circumstances/times", "de": "Kann nur kurz Gestalt annehmen, unter bestimmten Umständen/zu bestimmten Zeiten", "as": "quality" },
+          { "roll": "9", "en": "Is subject to mortal urges/needs/emotions/weakness", "de": "Ist sterblichen Trieben/Bedürfnissen/Gefühlen/Schwächen unterworfen", "as": "quality" },
+          { "roll": "10", "en": "Refuses to get involved", "de": "Weigert sich, sich einzumischen", "as": "quality" },
+          { "roll": "11", "en": "Is hunted by other supernatural beings", "de": "Wird von anderen übernatürlichen Wesen gejagt", "as": "quality" },
+          { "roll": "12", "en": "Can't use its power without dire consequences, for itself/the world", "de": "Kann seine Macht nicht ohne schlimme Folgen für sich/die Welt einsetzen", "as": "quality" }
+        ] }
+      ]
+    }
+  ]
+}
