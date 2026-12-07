@@ -170,7 +170,7 @@ function splitGluedLines(markers: Marker[], splitBefore: string[], joinAfter: st
     const previous = result.at(-1)
     if (previous && joinAfter.some((text) => (previous.args[0] ?? '').endsWith(text))) {
       // A line the extraction broke in two: the next line is joined back on.
-      previous.args = [`${previous.args[0]} ${m.args[0] ?? ''}`, ...previous.args.slice(1)]
+      previous.args = [fixAmmo(`${previous.args[0]} ${m.args[0] ?? ''}`), ...previous.args.slice(1)]
       continue
     }
     const html = fixAmmo(m.args[0] ?? '')

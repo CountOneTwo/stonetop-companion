@@ -37,6 +37,10 @@ export const boxFixes: Fix[] = [
   { entry: 'arcanum/redwood-effigy', block: 'text-3', track: { id: 'conduit', en: 'Conduit', de: 'Kanal', maximum: 3 } },
   { entry: 'arcanum/norubas-ice-sphere', block: 'rule-1/text-1', strip: true, track: { id: 'acumen', en: 'Acumen', de: 'Scharfsinn', maximum: 2 } },
   { entry: 'arcanum/norubas-ice-sphere', block: 'rule-1/results', strip: true },
+  // The blood-rage is printed with three boxes (the other consequences one each), p. 553: it can be marked three times (checked 2026-12-07).
+  // BATTERY prints a box after its name with a line (p. 575): ticked while the staff holds stored energy ("You cannot do this again until you use up the energy").
+  { entry: 'move/azure-hand/battery', block: 'text-1', replace: (b) => [{ id: 'stored', type: 'track', label: { en: 'Energy stored', de: 'Energie gespeichert' }, style: 'boxes', maximum: 1, ...(b.hidden ? { hidden: true } : {}) }] },
+  { entry: 'arcanum/blood-quenched-sword', block: 'consequence-1', replace: (b) => (b.type === 'checkbox' ? [{ ...b, timesTakeable: 3 }] : [b]) },
   { entry: 'arcanum/blood-quenched-sword', block: 'consequence-5', strip: true, track: { id: 'sustenance', en: 'Sustenance', de: 'Sättigung', maximum: 3 } },
   { entry: 'move/blood-quenched-sword/a-flickering-flame', block: 'text-1', strip: true, track: { id: 'speed', en: 'Speed', de: 'Tempo', maximum: 3 } },
   { entry: 'move/demonhide-cloak/unholy-visage', block: 'text-1', strip: true, track: { id: 'guise', en: 'Guise', de: 'Maske', maximum: 3 } },

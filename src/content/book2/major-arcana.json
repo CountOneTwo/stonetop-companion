@@ -216,16 +216,6 @@
           "hidden": true
         },
         {
-          "id": "text-5",
-          "type": "text",
-          "style": "paragraph",
-          "text": {
-            "en": "When you <b><i>gather elemental power about the Azure Hand</i></b>, you can choose to store the energy in the staff itself. It no longer requires your touch or focus to maintain. You cannot do this again until you use up the energy contained within (see reverse).",
-            "de": "Wenn du <b><i>elementare Macht um die Azurne Hand sammelst</i></b>, kannst du die Energie im Stab selbst speichern. Dann braucht es weder deine Berührung noch deine Konzentration, um sie zu halten. Du kannst das erst wieder tun, wenn du die darin gespeicherte Energie verbraucht hast (siehe Rückseite)."
-          },
-          "hidden": true
-        },
-        {
           "id": "heading/consequences",
           "type": "text",
           "style": "heading",
@@ -323,12 +313,24 @@
           "hidden": true
         },
         {
-          "id": "text-1",
+          "id": "stored",
+          "type": "track",
+          "label": {
+            "en": "Energy stored",
+            "de": "Energie gespeichert"
+          },
+          "style": "boxes",
+          "maximum": 1,
+          "hidden": true,
+          "shape": "circle"
+        },
+        {
+          "id": "text-2",
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "◇",
-            "de": "◇"
+            "en": "When you <b><i>gather elemental power about the Azure Hand</i></b>, you can choose to store the energy in the staff itself. It no longer requires your touch or focus to maintain. You cannot do this again until you use up the energy contained within (see reverse).",
+            "de": "Wenn du <b><i>elementare Macht um die Azurne Hand sammelst</i></b>, kannst du die Energie im Stab selbst speichern. Dann braucht es weder deine Berührung noch deine Konzentration, um sie zu halten. Du kannst das erst wieder tun, wenn du die darin gespeicherte Energie verbraucht hast (siehe Rückseite)."
           },
           "hidden": true
         }
@@ -1186,7 +1188,8 @@
             "en": "You lose yourself in a blood-rage, no longer distinguishing between friend, foe, and bystander.",
             "de": "Du verlierst dich in einem Blutrausch und unterscheidest nicht mehr zwischen Freund, Feind und Unbeteiligten."
           },
-          "hidden": true
+          "hidden": true,
+          "timesTakeable": 3
         },
         {
           "id": "text-7",
@@ -3397,8 +3400,28 @@
             "de": "Spielzüge"
           },
           "entryIds": [
-            "move/ineffable-words/speak-the-unutterable",
-            "move/ineffable-words/mastered-words",
+            "move/ineffable-words/speak-the-unutterable"
+          ],
+          "hidden": true
+        },
+        {
+          "id": "heading/mastered-words",
+          "type": "text",
+          "style": "heading",
+          "text": {
+            "en": "Mastered Words",
+            "de": "Gemeisterte Worte"
+          },
+          "hidden": true
+        },
+        {
+          "id": "mystery-moves-2",
+          "type": "entry-list",
+          "label": {
+            "en": "Moves",
+            "de": "Spielzüge"
+          },
+          "entryIds": [
             "move/ineffable-words/seal",
             "move/ineffable-words/purify",
             "move/ineffable-words/gather",
@@ -3464,7 +3487,6 @@
       ],
       "links": [
         "move/ineffable-words/speak-the-unutterable",
-        "move/ineffable-words/mastered-words",
         "move/ineffable-words/seal",
         "move/ineffable-words/purify",
         "move/ineffable-words/gather",
@@ -3569,37 +3591,6 @@
               "de": "Kreuze eine Konsequenz an"
             }
           ],
-          "hidden": true
-        }
-      ],
-      "links": [
-        "arcanum/ineffable-words"
-      ]
-    },
-    {
-      "id": "move/ineffable-words/mastered-words",
-      "kind": "move",
-      "source": {
-        "type": "book",
-        "book": "II",
-        "page": 568
-      },
-      "name": {
-        "en": "Mastered Words",
-        "de": "Gemeisterte Worte"
-      },
-      "tags": [
-        "arcanum-move",
-        "ineffable-words"
-      ],
-      "blocks": [
-        {
-          "id": "taken",
-          "type": "checkbox",
-          "label": {
-            "en": "Mastered Words",
-            "de": "Gemeisterte Worte"
-          },
           "hidden": true
         }
       ],

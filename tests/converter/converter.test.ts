@@ -812,3 +812,38 @@ describe('German (step 1.2e)', () => {
     expect(labels).toContain('{"en":"metal nails/tools","de":"Nägel/Werkzeug aus Metall"}')
   })
 })
+
+describe('content fixes checked against the books (morning run 2026-12-07)', () => {
+  const { outputs } = convertAll(readSourceFile)
+  const file = (path: string): Entry[] => JSON.parse(outputs.get(path) ?? '{"entries":[]}').entries
+  const arcana = file('src/content/book2/major-arcana.json')
+  const find = (id: string) => arcana.find((e) => e.id === id)
+
+  it("prints the Ranger's composite bow on one line, as the Marshal's (Book I p. 131)", () => {
+    const text = JSON.stringify(file('src/content/book1/the-ranger.json'))
+    expect(text).toContain('(<i>far</i>, +1 damage, <i>x</i> piercing; ○ low ammo, ○ all out)')
+    expect(text).toContain('(<i>fern</i>, +1 Schaden, <i>x</i> durchdringend; ○ wenig Munition, ○ leer)')
+    expect(text).not.toContain('composite-bow/text-2')
+  })
+
+  it("gives the Blood-quenched Sword's blood-rage its three boxes (Book II p. 553)", () => {
+    const blocks = find('arcanum/blood-quenched-sword')!.blocks
+    expect(blocks.find((b) => b.id === 'consequence-1')).toMatchObject({ type: 'checkbox', timesTakeable: 3 })
+    expect(blocks.find((b) => b.id === 'consequence-2')).not.toHaveProperty('timesTakeable')
+  })
+
+  it("keeps Battery's text with the move and its box as a track (Book II p. 575)", () => {
+    const battery = find('move/azure-hand/battery')!
+    expect(battery.blocks.map((b) => b.type)).toEqual(['checkbox', 'track', 'text'])
+    expect(JSON.stringify(battery.blocks)).toContain('store the energy in the staff itself')
+    expect(JSON.stringify(find('arcanum/azure-hand')!.blocks)).not.toContain('store the energy in the staff itself')
+  })
+
+  it('makes Mastered Words a heading over the Words, not a move (Book II p. 569)', () => {
+    expect(find('move/ineffable-words/mastered-words')).toBeUndefined()
+    const blocks = find('arcanum/ineffable-words')!.blocks
+    const at = blocks.findIndex((b) => b.id === 'heading/mastered-words')
+    expect(at).toBeGreaterThan(0)
+    expect(blocks[at + 1]).toMatchObject({ type: 'entry-list', entryIds: ['move/ineffable-words/seal', 'move/ineffable-words/purify', 'move/ineffable-words/gather', 'move/ineffable-words/empower'] })
+  })
+})

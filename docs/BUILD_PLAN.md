@@ -179,6 +179,8 @@ All questions for these steps were answered on 2026-12-06 so they can be built w
 | 7.2 | v1 release | — |
 > **7.2 status (2026-12-07, morning run):** prepared, **not released** (no tag, no GitHub release, as asked). The README now says what the app is, the live link, how to install it and use it offline, how to back up, and the license and attribution. The version is **1.0.0-rc** (`package.json`), shown on the Sources & license page and in ⚙ Settings → About (with the commit), and in content reports. Calls: `OPEN_QUESTIONS.md` 80. The checklist below is for going through together before the real release.
 
+> **Content fixes (2026-12-07, morning run):** the Ranger's composite bow on one line, the Blood-quenched Sword's blood-rage with three boxes, Battery's text and box, Mastered Words as a heading; all checked against the PDFs (`OPEN_QUESTIONS.md` 81).
+
 **Release checklist for v1.0.0 (to go through with the user):**
 1. **Play a session on a phone** (7.1's check): a real phone, not only the browser's phone size. Especially on an iPhone: no zooming when tapping into a field, the bottom tab bar and the roll result, one-handed reach.
 2. **Install and offline:** install the app (Add to Home Screen) on a phone and a PC, open it in flight mode, check that an update arrives (the app loads a new version by itself, at the latest on the second start).

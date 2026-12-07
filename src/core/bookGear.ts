@@ -47,7 +47,7 @@ export function bookGearEntries(entries: Entry[]): Entry[] {
           const en = detailsOf(option.label.en, after?.en)
           const de = option.label.de ? detailsOf(option.label.de, after?.de ?? after?.en) : undefined
           const id = `item/book-gear-${slug(name.en)}`
-          // One entry per name (the Ranger's Composite bow is the Marshal's, its tags cut short in the source).
+          // One entry per name (the Ranger's Composite bow is the Marshal's).
           const key = id
           const known = found.get(key)
           if (known) {

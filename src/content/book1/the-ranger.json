@@ -821,17 +821,8 @@
                   "type": "text",
                   "style": "paragraph",
                   "text": {
-                    "en": "(<i>far</i>, +1 damage, <i>x</i> piercing;",
-                    "de": "(<i>weit</i>, +1 Schaden, <i>x</i> durchdringend;"
-                  }
-                },
-                {
-                  "id": "special-possessions/composite-bow/text-2",
-                  "type": "text",
-                  "style": "paragraph",
-                  "text": {
-                    "en": "○ low ammo, ○ all out)",
-                    "de": "○ wenig Munition, ○ leer)"
+                    "en": "(<i>far</i>, +1 damage, <i>x</i> piercing; ○ low ammo, ○ all out)",
+                    "de": "(<i>fern</i>, +1 Schaden, <i>x</i> durchdringend; ○ wenig Munition, ○ leer)"
                   }
                 },
                 {

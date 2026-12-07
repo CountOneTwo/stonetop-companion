@@ -117,6 +117,8 @@ export function convertArcanum(text: string, file: string): ArcanumResult {
     const h = html(m)
     const plain = plainText(h)
     if (m.tag === 'HR') {
+      // "<b>BATTERY</b> ◇", a divider, then its text (Book II p. 575): the move waits for its text.
+      if (move && move.items.every((item) => /^[◇○s]*$/.test(plainText(item.html)))) continue
       flushAll()
       continue
     }
@@ -149,6 +151,13 @@ export function convertArcanum(text: string, file: string): ArcanumResult {
       flushGroup()
       const named = namedMove.exec(h) ?? namedSpell.exec(h)
       if (named && section !== 'Consequences') {
+        if (move && move.items.length === 0) {
+          // "<b>MASTERED WORDS</b>" on its own, then the Words, each with its own box (Book II p. 569):
+          // a heading over the moves that follow, not a move itself.
+          push({ id: uniqueId(`heading/${slug(plainText(move.name))}`), type: 'text', style: 'heading', text: english(titleCase(plainText(move.name))) })
+          move = undefined
+          list = undefined
+        }
         flushMove()
         move = { name: named[1], items: named[2] ? [{ kind: 'paragraph', html: named[2], line: m.line }] : [], hidden }
         continue

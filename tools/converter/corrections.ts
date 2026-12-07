@@ -302,6 +302,8 @@ export const playbookCorrections: Record<string, PlaybookCorrections> = {
     optionGroups: { appearance: [3, 3, 3, 3] },
     optionGroupsChecked: ['appearance'],
     splitLinesBefore: ['Then, answer at least 3'],
+    // The composite bow's tags were broken over two lines; one line as printed (Book I p. 131, checked 2026-12-07).
+    joinLinesEndingWith: ['<b>Composite bow</b> (<i>far</i>, +1 damage, <i>x</i> piercing;'],
   },
   'the-seeker': { optionGroups: { appearance: [3, 3, 3, 4] }, optionGroupsChecked: ['appearance'] },
   'the-would-be-hero': {
