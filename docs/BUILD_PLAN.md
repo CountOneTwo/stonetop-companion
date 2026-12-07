@@ -136,6 +136,7 @@
 | 6.5 | Monster creation flow | Build a monster step by step |
 > **6.5 status (2026-12-07, night run):** built: "+ Monster" in your library and "Make a monster" on the GM screen's Overview; the book's 11 steps with HP, armor and damage worked out (reasoning shown, numbers editable), quick mode, Book II's per-type tables (8 types) to pick or roll in the Concept step; the monster is a library entry found by the finder and + Monster, added to fights, and opened again by Edit (DATA_MODEL.md 5). 13 tests (the book's Almtakers, base archon and typical Fomoraij come out with the book's numbers). Checked in the browser (wide and phone). Calls: `OPEN_QUESTIONS.md` 74.
 | 6.6 | Export a single entry for a player; campaign export/import (characters, boards, library in one file) | Move a whole campaign to another device |
+> **6.6 status (2026-12-07, night run):** built: ⇩ Give to player on library entries, finder entries (GM mode) and board cards, hidden parts left out unless "Reveal before giving" is ticked; the player takes it into their library or onto a character from the start screen's Import file; ⇩ Export campaign and Import campaign (asks before replacing the same id); player session notes left out of character files (INTERFACE.md B3, GEAR.md 3). 8 tests. Checked in the browser (a given arcanum onto a test character, a campaign exported and imported under a second id and again over itself; wide and phone). Calls: `OPEN_QUESTIONS.md` 75.
 
 ## Phase 6b: Notes
 | # | Step | You can check |

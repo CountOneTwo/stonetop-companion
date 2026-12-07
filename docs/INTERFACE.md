@@ -95,6 +95,7 @@ See the questions in the current discussion round; answers get folded in here.
 ### B3. Handing things to players
 - The GM can **export a single entry** (e.g. an arcanum with hidden parts, a custom item) as a file for a player to import (`GEAR.md` 3, `DATA_MODEL.md` 7).
 - Revealing a hidden part in v1: the GM reveals it and sends the updated entry/character file again.
+- **As built (step 6.6):** ⇩ Give to player (library, finder in GM mode, board cards) with "Reveal before giving" (`GEAR.md` 3). **⇩ Export campaign** at the right of the campaign screen's tabs saves everything of the campaign (`*.campaign.json`: `{ format: 'stonetop-companion/campaign', version: 1, exportedAt, campaign, characters, notes, library }`, the campaign with its boards and opponents, its characters, its notes, the custom entries used); **Import campaign** on the start screen (the one Import file reads it too) adds it, and asks before replacing a campaign with the same id. No player version of the campaign file yet (`SYNC.md` 2a).
 
 ---
 

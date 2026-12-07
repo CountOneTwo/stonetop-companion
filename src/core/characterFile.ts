@@ -15,7 +15,10 @@ export type CharacterFile = {
   version: number
   exportedAt: string
   characters: Character[]
-  /** The characters' own session notes (they travel with the character, INTERFACE.md A2c). Never GM notes. */
+  /**
+   * The characters' own session notes: only in your own backup of everything (decided 2026-12-06, the
+   * user: a player's notes are private, not in a character file given to anyone). Never GM notes.
+   */
   notes: Note[]
   /**
    * The custom entries from your library the characters use (a custom arcanum, playbook or item), so

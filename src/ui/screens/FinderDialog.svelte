@@ -13,6 +13,7 @@
   import { customLibrary, saveCustom } from '../customLibrary.svelte'
   import { go } from '../router.svelte'
   import { gmMode } from '../gmMode.svelte'
+  import { giving } from '../giving.svelte'
   import { fight } from '../fight.svelte'
   import { boards } from '../boards.svelte'
   import { boardGroups } from '../../core/boards'
@@ -127,6 +128,7 @@
       <p class="meta">
         {t(`finder.entry.${shown.kind}`)}{pageOf(shown) ? ` · ${pageOf(shown)}` : ''}
         {#if shown.kind !== 'playbook'}{@const entry = shown}<button type="button" class="change" onclick={() => change(entry)}>{entry.source.type === 'custom' ? t('library.edit') : t('library.copyAndChange')}</button>{/if}
+        {#if gmMode.on && shown.kind !== 'playbook'}{@const entry = shown}<button type="button" class="change" onclick={() => giving.give(entry)}>⇩ {t('give.button')}</button>{/if}
       </p>
       {#if shown.kind === 'monster' && gmMode.on && fight.campaign}
         {@const entry = shown}

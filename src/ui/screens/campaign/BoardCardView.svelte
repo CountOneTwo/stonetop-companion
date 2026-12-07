@@ -5,6 +5,7 @@
   (on the free board), ▸/▾ folds it, ✕ takes it off the board; the corner resizes it.
 -->
 <script lang="ts">
+  import { giving } from '../../giving.svelte'
   import type { BoardCard } from '../../../core/boards'
   import { textIn, type StatsBlock } from '../../../core/model'
   import { attackDice, changeOpponent, copyOpponent } from '../../../core/opponents'
@@ -67,6 +68,7 @@
     <span class="icon" aria-hidden="true">{icon}</span>
     <span class="title">{title}</span>
     <button type="button" class="tool" aria-expanded={!card.collapsed} aria-label={card.collapsed ? t('boards.open') : t('boards.fold')} title={card.collapsed ? t('boards.open') : t('boards.fold')} onpointerdown={(event) => event.stopPropagation()} onclick={() => onchange({ collapsed: !card.collapsed })}>{card.collapsed ? '▸' : '▾'}</button>
+    {#if entry}{@const given = entry}<button type="button" class="tool" aria-label={t('give.button')} title={t('give.button')} onpointerdown={(event) => event.stopPropagation()} onclick={() => giving.give(given)}>⇩</button>{/if}
     <button type="button" class="tool" aria-label={t('boards.unpin', { name: title })} title={t('boards.unpin', { name: title })} onpointerdown={(event) => event.stopPropagation()} onclick={onremove}>✕</button>
   </div>
 

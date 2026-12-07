@@ -165,7 +165,15 @@ export const allStats: StatKey[] = ['STR', 'DEX', 'INT', 'WIS', 'CON', 'CHA']
 export const libraryFileFormat = 'stonetop-companion/library'
 export const libraryFileVersion = 1
 
-export type LibraryFile = { format: typeof libraryFileFormat; version: number; exportedAt: string; entries: Entry[] }
+export type LibraryFile = {
+  format: typeof libraryFileFormat
+  version: number
+  exportedAt: string
+  entries: Entry[]
+  /** One entry given to a player (step 6.6), and whether its hidden parts were revealed first. */
+  given?: true
+  revealed?: boolean
+}
 
 /** The file's text for some custom entries (an arcanum for a player, or the whole library). */
 export function makeLibraryFile(entries: Entry[]): string {
@@ -188,8 +196,22 @@ export function isCustomEntry(value: unknown): value is Entry {
   )
 }
 
+/** A book entry in a file a GM gave (step 6.6): the book data is on every device, so only its id counts. */
+const isGivenBookEntry = (value: unknown) => {
+  const e = value as Entry
+  return typeof e === 'object' && e !== null && typeof e.id === 'string' && typeof e.kind === 'string' && e.source?.type === 'book'
+}
+
 /** Reads a library file; throws a LibraryFileError when it isn't one this app can read. */
 export function readLibraryFile(text: string): Entry[] {
+  return readLibraryFileInfo(text).entries
+}
+
+/**
+ * Reads a library file with what it says about itself: whether it is one entry given to a player, and
+ * whether its hidden parts were revealed. A given file may hold a book entry (an arcanum to carry).
+ */
+export function readLibraryFileInfo(text: string): { entries: Entry[]; given: boolean; revealed: boolean } {
   let data: Partial<LibraryFile>
   try {
     data = JSON.parse(text)
@@ -198,8 +220,9 @@ export function readLibraryFile(text: string): Entry[] {
   }
   if (data?.format !== libraryFileFormat) throw new LibraryFileError('not-a-library-file')
   if (typeof data.version !== 'number' || data.version > libraryFileVersion) throw new LibraryFileError('newer-version')
-  if (!Array.isArray(data.entries) || !data.entries.every(isCustomEntry)) throw new LibraryFileError('damaged')
-  return data.entries
+  const given = data.given === true
+  if (!Array.isArray(data.entries) || !data.entries.every((e) => isCustomEntry(e) || (given && isGivenBookEntry(e)))) throw new LibraryFileError('damaged')
+  return { entries: data.entries, given, revealed: data.revealed === true }
 }
 
 /** Which of the incoming entries are new, which differ from the one here (to ask), which are the same. */

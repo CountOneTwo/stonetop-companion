@@ -21,6 +21,11 @@
   import CharacterCard from './start/CharacterCard.svelte'
   import TopBar from './TopBar.svelte'
   import { customLibrary } from '../customLibrary.svelte'
+  import { fileKind, goesOnCharacter } from '../../core/exports'
+  import type { Entry } from '../../core/model'
+  import { importCampaignText } from '../campaignFiles'
+  import { giveToCharacter, readLibraryText, takeInEntries } from '../libraryFiles'
+  import BookText from '../blocks/BookText.svelte'
 
   let campaigns: { campaign: Campaign; characters: Character[] }[] = $state.raw([])
   let loaded = $state(false)
@@ -98,9 +103,34 @@
   let importCampaignId = $state('')
   let importMessage = $state('')
 
-  /** After picking a file: with one campaign it goes there, with several you choose, with none one is made. */
+  /**
+   * After picking a file: a campaign file (step 6.6) comes in as a campaign; a library file or an entry
+   * the GM gave goes into your library or onto a character; a character file goes into a campaign (with
+   * one campaign it goes there, with several you choose, with none one is made).
+   */
   async function filePicked(file: File | undefined) {
     if (!file) return
+    const text = await file.text()
+    const kind = fileKind(text)
+    if (kind === 'campaign') {
+      const result = await importCampaignText(text)
+      importMessage = 'error' in result ? result.error : 'cancelled' in result ? '' : t('campaignFile.imported', { name: result.campaign.name })
+      if (fileInput) fileInput.value = ''
+      askToKeepData()
+      return reload()
+    }
+    if (kind === 'library') {
+      const read = readLibraryText(text)
+      if (fileInput) fileInput.value = ''
+      if ('error' in read) {
+        importMessage = read.error
+        return
+      }
+      takeIn = read
+      takeInTo = ''
+      takeInOpen = true
+      return
+    }
     pickedFile = file
     if (campaigns.length === 1) return finishImport(campaigns[0].campaign.id)
     if (campaigns.length === 0) {
@@ -111,6 +141,26 @@
     importCampaignId = campaigns[0].campaign.id
     importDialogOpen = true
   }
+  // Entries from a library file or given by the GM (step 6.6): into the library, or onto a character.
+  let takeIn: { entries: Entry[]; given: boolean; revealed: boolean } | undefined = $state.raw()
+  let takeInOpen = $state(false)
+  let takeInTo = $state('')
+  const canGoOnCharacter = $derived(!!takeIn && takeIn.given && takeIn.entries.length === 1 && goesOnCharacter(takeIn.entries[0]) && allCharacters.length > 0)
+  async function finishTakeIn() {
+    if (!takeIn) return
+    const character = takeInTo ? allCharacters.find((c) => c.id === takeInTo) : undefined
+    if (character && canGoOnCharacter) {
+      const done = await giveToCharacter(takeIn.entries[0], takeIn.revealed, character)
+      importMessage = done ? t('give.onCharacter', { name: character.name }) : t('library.error.damaged')
+    } else {
+      const count = await takeInEntries(takeIn.entries)
+      importMessage = t('library.imported', { count: String(count) })
+    }
+    takeIn = undefined
+    askToKeepData()
+    await reload()
+  }
+
   async function finishImport(campaignId: string) {
     if (!pickedFile) return
     const result = await importCharacters(pickedFile, campaignId)
@@ -163,6 +213,7 @@
     <div class="main-actions">
       <button type="button" class="primary" onclick={() => openCampaignDialog()}>+ {t('campaign.new')}</button>
       <button type="button" class="secondary" onclick={() => fileInput?.click()}>{t('import.button')}</button>
+      <button type="button" class="secondary" onclick={() => fileInput?.click()}>{t('campaignFile.import')}</button>
       {#if allCharacters.length}<button type="button" class="secondary" onclick={backUpAll}>{t('backup.all')}</button>{/if}
       <input bind:this={fileInput} type="file" accept=".json,application/json" hidden onchange={(event) => filePicked(event.currentTarget.files?.[0])} />
     </div>
@@ -215,6 +266,23 @@
       {#each campaigns as { campaign } (campaign.id)}<option value={campaign.id}>{campaign.name}</option>{/each}
     </select>
   </label>
+</Dialog>
+
+<Dialog title={t('give.takeInTitle')} bind:open={takeInOpen} confirmLabel={t('import.confirm')} onconfirm={finishTakeIn}>
+  {#if takeIn}
+    <ul class="taken">{#each takeIn.entries as entry (entry.id)}<li><BookText text={entry.name} /></li>{/each}</ul>
+    {#if canGoOnCharacter}
+      <fieldset class="roles">
+        <legend>{t('give.where')}</legend>
+        <label class="radio"><input type="radio" bind:group={takeInTo} value="" /> {t('give.toLibrary')}</label>
+        {#each allCharacters as character (character.id)}
+          <label class="radio"><input type="radio" bind:group={takeInTo} value={character.id} /> {t('give.toCharacter', { name: character.name || t('character.unnamed') })}</label>
+        {/each}
+      </fieldset>
+    {:else}
+      <p class="hint">{t('give.intoLibrary')}</p>
+    {/if}
+  {/if}
 </Dialog>
 
 <Dialog title={t('character.new')} bind:open={characterDialogOpen} confirmLabel={t('common.create')} confirmDisabled={!characterGuided && !characterName.trim()} onconfirm={createCharacterFromDialog}>

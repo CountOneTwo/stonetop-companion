@@ -15,6 +15,7 @@
   import { exportEntries, importLibraryFile } from '../libraryFiles'
   import { go } from '../router.svelte'
   import { startMonster } from '../monsters'
+  import { giving } from '../giving.svelte'
   import TopBar from './TopBar.svelte'
 
   const kinds = ['item', 'arcanum', 'move', 'monster', 'insert', 'playbook', 'principle', 'note'] as const
@@ -91,6 +92,7 @@
               <button type="button" class="quiet" onclick={() => open(entry)}>{t('library.edit')}</button>
               <button type="button" class="quiet" onclick={() => copy(entry)}>{t('library.copy')}</button>
               <button type="button" class="quiet" onclick={() => exportEntries([entry], entry.name.en)}>{t('library.export')}</button>
+              <button type="button" class="quiet" onclick={() => giving.give(entry)}>⇩ {t('give.button')}</button>
               <button type="button" class="quiet" onclick={() => remove(entry)}>{t('library.delete')}</button>
             </span>
           </li>

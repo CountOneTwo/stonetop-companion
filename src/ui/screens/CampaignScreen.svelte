@@ -37,6 +37,7 @@
   import { fight } from '../fight.svelte'
   import { customLibrary } from '../customLibrary.svelte'
   import { startMonster } from '../monsters'
+  import { exportCampaign } from '../campaignFiles'
 
   let { campaignId }: { campaignId: string } = $props()
   let campaign: Campaign | undefined = $state.raw()
@@ -149,6 +150,7 @@
       <button type="button" role="tab" aria-selected={tab === 'players'} class:on={tab === 'players'} onclick={() => show('players')}>{t('campaign.overviewTab')}</button>
       <button type="button" role="tab" aria-selected={tab === 'boards'} class:on={tab === 'boards'} onclick={() => show('boards')}>{t('campaign.boards')}</button>
       <button type="button" role="tab" aria-selected={tab === 'reference'} class:on={tab === 'reference'} onclick={() => show('reference')}>{t('campaign.reference')}</button>
+      <button type="button" class="export" onclick={() => exportCampaign(campaignId)}>⇩ {t('campaignFile.export')}</button>
     </div>
     {#if tab === 'reference'}
       <GmReference />
@@ -229,6 +231,7 @@
   }
   .tabs {
     display: flex;
+    flex-wrap: wrap;
     gap: var(--space-1);
     border-bottom: 1px solid var(--color-line);
     margin-bottom: var(--space-3);
@@ -241,6 +244,14 @@
     background: none;
     color: var(--color-muted);
     cursor: pointer;
+  }
+  .tabs .export {
+    margin-left: auto;
+    font-size: var(--font-size-small);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-small);
+    padding: var(--space-1) var(--space-3);
+    align-self: center;
   }
   .tabs button.on {
     color: var(--color-accent);

@@ -29,9 +29,13 @@ export function download(fileName: string, text: string): void {
   setTimeout(() => URL.revokeObjectURL(url), 1000)
 }
 
-/** Exports characters with their own notes and the custom entries they use. Exporting all of them counts as a backup. */
+/**
+ * Exports characters with the custom entries they use. Exporting all of them counts as a backup. A
+ * player's session notes are private (step 6.7, INTERFACE.md C1): they stay out of a character file,
+ * except in your own backup of everything.
+ */
 export async function exportCharacters(characters: Character[], isBackup: boolean): Promise<void> {
-  const notes: Note[] = (await Promise.all(characters.map((c) => listCharacterNotes(database, c.id)))).flat()
+  const notes: Note[] = isBackup ? (await Promise.all(characters.map((c) => listCharacterNotes(database, c.id)))).flat() : []
   const name = isBackup ? `backup-${nowText().slice(0, 10)}` : characters.length === 1 ? characters[0].name : 'characters'
   download(exportFileName(name), makeCharacterFile(characters, notes, customEntriesUsed(characters, getEntry)))
   if (isBackup) savePref(lastBackupPref, nowText())

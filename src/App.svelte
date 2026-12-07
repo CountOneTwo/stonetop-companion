@@ -12,6 +12,7 @@
   import MonsterMaker from './ui/screens/library/MonsterMaker.svelte'
   import CampaignScreen from './ui/screens/CampaignScreen.svelte'
   import ReportDialogs from './ui/screens/ReportDialogs.svelte'
+  import GiveDialog from './ui/screens/GiveDialog.svelte'
 </script>
 
 {#if router.route.screen === 'playbook'}
@@ -30,3 +31,4 @@
   <StartScreen />
 {/if}
 <ReportDialogs />
+<GiveDialog />
