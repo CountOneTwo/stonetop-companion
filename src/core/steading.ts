@@ -32,6 +32,8 @@ export type Steading = {
   fortifications: SteadingLine[]
   places: SteadingLine[]
   improvements: Record<string, ImprovementProgress>
+  /** The book's improvements the GM hid: not available in this campaign (step 8.5b). */
+  hiddenImprovements: string[]
   customImprovements: CustomImprovement[]
   assets: SteadingLine[]
   silver: Coins
@@ -92,6 +94,7 @@ export function newSteading(): Steading {
     fortifications: fromBook(steadingData.fortifications),
     places: fromBook(steadingData.places),
     improvements: {},
+    hiddenImprovements: [],
     customImprovements: [],
     assets: fromBook(steadingData.assets),
     silver: noCoins(),
@@ -128,6 +131,63 @@ export function rollValue(steading: Steading, stat: SteadingStat): { value: numb
   const id = statIds[stat]
   const lacking = id === 'prosperity' && steading.debilities.includes('lacking')
   return { value: steading.stats[id] - (lacking ? 1 : 0), lacking }
+}
+
+/** Where a stat's number comes from (step 8.5b): the book's start, each improvement done, the rest by hand. */
+export type StatBreakdown = {
+  value: number
+  start: number
+  /** Why the start isn't the book's (Township: Population +0). */
+  startReason?: 'township'
+  improvements: { id: string; name: LocalizedText; by: number }[]
+  byHand: number
+  /** The number rolled, when it differs (Prosperity while lacking). */
+  roll?: number
+}
+
+export function statBreakdown(steading: Steading, id: SteadingStatId): StatBreakdown {
+  const township = id === 'population' && !!steading.improvements.township?.done
+  const start = township ? 0 : (steadingData.stats.find((s) => s.id === id)?.start ?? 0)
+  // After Township the Population starts again at +0: earlier changes to it are gone.
+  const improvements = township
+    ? []
+    : steadingData.improvements.filter((i) => steading.improvements[i.id]?.done && i.stats?.[id]).map((i) => ({ id: i.id, name: i.name, by: i.stats![id]! }))
+  const value = steading.stats[id]
+  const byHand = value - start - improvements.reduce((sum, i) => sum + i.by, 0)
+  const lacking = id === 'prosperity' && steading.debilities.includes('lacking')
+  return { value, start, startReason: township ? 'township' : undefined, improvements, byHand, roll: lacking ? value - 1 : undefined }
+}
+
+/** An improvement's state, for sorting the list: done, in progress (something ticked), not started, hidden. */
+export function improvementState(steading: Steading, improvement: Improvement): 'done' | 'progress' | 'new' | 'hidden' {
+  const progress = steading.improvements[improvement.id]
+  if (progress?.done) return 'done'
+  if (steading.hiddenImprovements.includes(improvement.id)) return 'hidden'
+  return progress?.ticks.length ? 'progress' : 'new'
+}
+
+/** The first sentence of an improvement's effect, shown while it's folded. */
+export function effectSummary(improvement: Improvement, language: 'en' | 'de'): string {
+  const text = (improvement.effect[language] ?? improvement.effect.en).split('\n')[0]
+  const end = text.search(/[.!](\s|$)/)
+  return end < 0 ? text : text.slice(0, end + 1)
+}
+
+export type ListName = 'resources' | 'fortifications' | 'places' | 'assets'
+
+/**
+ * Lines that can be added back to a list (step 8.5b): the book's lines not on it, and the lines of
+ * improvements done that were taken off.
+ */
+export function linesToAdd(steading: Steading, list: ListName): SteadingLine[] {
+  const book = (steadingData[list] as Labelled[]).filter((l) => !steading[list].some((line) => line.key === l.id)).map((l) => ({ id: l.id, key: l.id }))
+  const field = list === 'resources' ? 'resource' : list === 'fortifications' ? 'fortification' : undefined
+  const fromImprovements = field
+    ? steadingData.improvements
+        .filter((i) => i[field] && steading.improvements[i.id]?.done && !steading[list].some((line) => line.id === `improvement-${i.id}`))
+        .map((i) => ({ id: `improvement-${i.id}`, label: i[field]! }))
+    : []
+  return [...book, ...fromImprovements]
 }
 
 /** Ticks of one requirement group, as stored ("<group>/<item>"). */

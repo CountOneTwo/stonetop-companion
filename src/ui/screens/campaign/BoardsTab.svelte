@@ -23,7 +23,8 @@
   import EntryCard from '../../blocks/EntryCard.svelte'
   import { giving } from '../../giving.svelte'
 
-  let { sessions, wide }: { sessions: CharacterSession[]; wide: boolean } = $props()
+  /** `fill`: in split view the board takes the column's full height (step 8.5b). */
+  let { sessions, wide, fill = false }: { sessions: CharacterSession[]; wide: boolean; fill?: boolean } = $props()
   const board = $derived(boards.current)
   const groups = $derived(boardGroups(boards.all))
   const knownGroups = $derived([...new Set(boards.all.map((b) => b.group).filter(Boolean))])
@@ -91,6 +92,7 @@
   const onBoard = (kind: string, ref: string) => !!board?.cards.some((c) => c.kind === kind && c.ref === ref)
 </script>
 
+<div class="boards-tab" class:fill>
 <div class="switcher">
   {#if boards.all.length}
     <select aria-label={t('boards.pick')} value={board?.id} onchange={(event) => boards.select(event.currentTarget.value)}>
@@ -173,7 +175,7 @@
 
   {#if wide}
     <div class="with-side" class:open={!!opened}>
-      <BoardCanvas bind:this={canvas} {board} {sessions} bind:connecting />
+      <BoardCanvas bind:this={canvas} {board} {sessions} {fill} bind:connecting />
       {@render side()}
     </div>
   {:else}
@@ -198,6 +200,8 @@
   {/if}
 {/if}
 
+</div>
+
 <Dialog title={editing ? t('boards.rename') : t('boards.new')} bind:open={dialogOpen} confirmLabel={t('fight.save')} confirmDisabled={!name.trim()} onconfirm={saveDialog}>
   <label class="field">{t('campaign.name')} <input type="text" bind:value={name} placeholder={t('boards.namePlaceholder')} /></label>
   <label class="field">{t('boards.group')} <input type="text" bind:value={group} list="board-groups" placeholder={t('boards.groupPlaceholder')} /></label>
@@ -206,6 +210,26 @@
 </Dialog>
 
 <style>
+  .boards-tab.fill {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+  }
+  .fill .with-side {
+    flex: 1;
+    min-height: 0;
+  }
+  .fill .with-side > :global(.viewport) {
+    height: 100%;
+  }
+  .fill .with-side.open {
+    grid-template-rows: minmax(0, 1fr);
+  }
+  .fill .with-side .side {
+    height: auto;
+    min-height: 0;
+  }
   .with-side.open {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(16rem, 24rem);

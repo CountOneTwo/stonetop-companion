@@ -97,6 +97,7 @@ See the questions in the current discussion round; answers get folded in here.
 
 
 **Columns (step 8.4, decided 2026-12-07):** on a wide screen (768px and up), the five tabs (Overview, Boards, Notes, Reference, Steading) are switches, like the character screen's columns. Up to **3** can be shown side by side, in tab order, and at least one stays on. Switching on a fourth drops the one switched on longest ago. Boards get a double-width column. Opening a note from elsewhere switches its column on. The choice is kept on this device (`campaign-columns`). On a phone the tabs stay tabs.
+In split view (step 8.5b) the columns are as tall as the window below the tabs. Each scrolls on its own, the page itself doesn't scroll, and the board fills its column's full height.
 
 ### B3. Handing things to players
 - The GM can **export a single entry** (e.g. an arcanum with hidden parts, a custom item) as a file for a player to import (`GEAR.md` 3, `DATA_MODEL.md` 7).
@@ -111,13 +112,13 @@ Stonetop's own playbook (Book I p. 154–165) is kept with the campaign on each 
 - a **Steading** column/tab on the character screen.
 
 All three show the same view (`SteadingView.svelte`):
-- **Size** (with its effect) and the four stats, −1…+3. Each stat has − / + and "What it means". **Surplus** has no upper limit.
-- The three **debilities**, with their effects. While *lacking*, Prosperity shows its lowered value.
-- **Resources**, **Fortifications** and **Places of interest**: the book's lines and lines written in. A line can be marked *lost* (struck through) or removed. Places have a note.
-- The **17 improvements**, folded. Each requirement group is ticked off ("Requires 2 of the following") and shows as met. **Mark done** applies the stat and list changes the improvement names, and "Not done after all" takes them back. Township sets the size to town and Population to +0. The GM can add improvements revealed in play (name, summary, requirements, effects, done).
+- **Size** (with its effect) and the four stats, −1…+3, as the Sheet tab's tiles (StepTile: the left part −, the right part +). **Surplus** has no upper limit. Under each stat: its start (e.g. "start +1") and, for Prosperity while *lacking*, the number rolled. Hovering shows where the number comes from; ⓘ opens it with the meaning: the book's start (+0 for Population after Township), each improvement done, and "changed by hand" for the rest (step 8.5b).
+- The three **debilities**, with their effects, ticked with the sheet's boxes.
+- **Resources**, **Fortifications** and **Places of interest**: the book's lines and lines written in. A line can be marked *lost* (struck through) or removed with ×. **+ Add back** lists the book's lines and improvement lines that are not on the list now (step 8.5b). Places have a note.
+- The **17 improvements**, sorted by state (step 8.5b): done and in progress first, then the rest under a folded **Not started (n)**. Folded, each still shows the first sentence of its effect. Each requirement group is ticked off ("Requires 2 of the following") and shows as met. **Mark done** applies the stat and list changes the improvement names, and "Not done after all" takes them back. Township sets the size to town and Population to +0. On the GM screen, **Hide** moves an improvement that isn't available in this campaign to **Hidden by the GM (n)**, where **Show again** brings it back. The GM can add improvements revealed in play (name, summary, requirements, effects, done).
 - **Assets** and **coins** (silver and gold: purses, handfuls, coins).
 - **Residents** and **neighbors**: name with 🎲 from the book's name lists, pronouns, home (neighbors), occupation, and traits (suggested from the book's list). The five tradesfolk the book prints are there to be named.
-- The **content** lists (excluded, veiled, special handling), notes, and **⇩ Export / Import steading** (`*.steading.json`, format `stonetop-companion/steading`, version 1).
+- The **content** lists (excluded, veiled, special handling): the GM writes them on the **Reference** tab (its first card); players see them read-only here once shared (step 8.5b). Notes, and **⇩ Export / Import steading** (`*.steading.json`, format `stonetop-companion/steading`, version 1).
 
 It is saved in the campaign record (`campaign.steading`), so the campaign file and the backup carry it. Steading rolls (Deploy, Muster, Pull Together, Trade & Barter, Requisition) still ask for the number, **prefilled from the steading**, with Prosperity 1 lower while lacking. The text is data: `src/content/steading.json`, written by `tools/content/steading.mjs`.
 

@@ -97,6 +97,19 @@
     columns = next
     savePref('campaign-columns', columns)
   }
+  // Split view (step 8.5b, decided 2026-12-07, the user): the columns are as tall as the window below
+  // the tabs; each scrolls on its own and the board fills its column.
+  let columnsBox: HTMLDivElement | undefined = $state()
+  let splitHeight = $state(0)
+  $effect(() => {
+    if (!columnsBox || shown.length < 2) return
+    const box = columnsBox
+    const measure = () => (splitHeight = Math.max(320, Math.round(window.innerHeight - box.getBoundingClientRect().top - window.scrollY - 8)))
+    measure()
+    window.scrollTo(0, 0)
+    window.addEventListener('resize', measure)
+    return () => window.removeEventListener('resize', measure)
+  })
   const ordered = $derived(tabOrder.filter((c) => columns.includes(c)))
   const shown: CampaignTab[] = $derived(wide ? ordered : [tab])
   function show(to: typeof tab) {
@@ -198,15 +211,15 @@
         <button type="button" class="export" onclick={() => exportCampaign(campaignId)}>⇩ {t('campaignFile.export')}</button>
       </div>
     {/if}
-    <div class="columns" class:split={shown.length > 1} style:grid-template-columns={shown.length > 1 ? shown.map((c) => (c === 'boards' ? 'minmax(0, 2fr)' : 'minmax(0, 1fr)')).join(' ') : undefined}>
+    <div class="columns" class:split={shown.length > 1} bind:this={columnsBox} style:height={shown.length > 1 && splitHeight ? `${splitHeight}px` : undefined} style:grid-template-columns={shown.length > 1 ? shown.map((c) => (c === 'boards' ? 'minmax(0, 2fr)' : 'minmax(0, 1fr)')).join(' ') : undefined}>
     {#each shown as pane (pane)}
-    <section class="column" aria-label={tabLabel(pane)}>
+    <section class="column" class:board-column={pane === 'boards'} aria-label={tabLabel(pane)}>
     {#if pane === 'reference'}
       <GmReference />
     {:else if pane === 'steading'}
-      <SteadingView {campaignId} narrow={shown.length > 1} />
+      <SteadingView {campaignId} narrow={shown.length > 1} gm={campaign.role === 'run'} />
     {:else if pane === 'boards'}
-      <BoardsTab {sessions} {wide} />
+      <BoardsTab {sessions} {wide} fill={shown.length > 1} />
     {:else if pane === 'notes'}
       <NoteList gm hint={t('notes.gmHint')} />
     {:else}
@@ -343,7 +356,9 @@
   }
   .columns.split .column {
     min-width: 0;
-    overflow-x: clip;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
     padding: 0 var(--space-3);
     border-right: 1px solid var(--color-line);
   }
@@ -356,6 +371,12 @@
   }
   .page:has(.columns.split) {
     max-width: none;
+    padding-bottom: 0;
+  }
+  .columns.split .board-column {
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
   }
   .tabs button.on {
     color: var(--color-accent);

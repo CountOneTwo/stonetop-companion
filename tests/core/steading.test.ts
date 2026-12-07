@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { completeSteading, groupMet, lineText, makeSteadingFile, markImprovementDone, newSteading, readSteadingFile, requirementsMet, rollValue, steadingData, tickKey, toggleTick } from '../../src/core/steading'
+import { completeSteading, groupMet, lineText, makeSteadingFile, markImprovementDone, newSteading, readSteadingFile, requirementsMet, rollValue, steadingData, tickKey, toggleTick, statBreakdown, improvementState, effectSummary, linesToAdd } from '../../src/core/steading'
 
 const improvement = (id: string) => steadingData.improvements.find((i) => i.id === id)!
 
@@ -72,5 +72,32 @@ describe('steading (step 8.3)', () => {
     expect(readSteadingFile('{"format":"something-else"}')).toBeUndefined()
     expect(readSteadingFile('not json')).toBeUndefined()
     expect(completeSteading({ surplus: 3 }).stats.fortunes).toBe(1)
+  })
+
+  it('explains a stat: start, improvements, by hand, the roll while lacking (step 8.5b)', () => {
+    const palisade = steadingData.improvements.find((i) => i.id === 'palisade')!
+    let st = markImprovementDone(newSteading(), palisade, true)
+    st = { ...st, stats: { ...st.stats, fortunes: st.stats.fortunes + 1 } }
+    const fortunes = statBreakdown(st, 'fortunes')
+    expect(fortunes).toMatchObject({ value: 3, start: 1, byHand: 1 })
+    expect(fortunes.improvements.map((i) => [i.id, i.by])).toEqual([['palisade', 1]])
+    expect(statBreakdown({ ...st, debilities: ['lacking'] }, 'prosperity').roll).toBe(-1)
+    const town = markImprovementDone(st, steadingData.improvements.find((i) => i.id === 'township')!, true)
+    expect(statBreakdown(town, 'population')).toMatchObject({ start: 0, startReason: 'township', byHand: 0 })
+  })
+
+  it('sorts improvements by state and shortens their effect (step 8.5b)', () => {
+    const st = { ...newSteading(), hiddenImprovements: ['market'], improvements: { inn: { ticks: ['0/0'] }, mill: { ticks: [], done: true } } }
+    const state = (id: string) => improvementState(st, steadingData.improvements.find((i) => i.id === id)!)
+    expect([state('mill'), state('inn'), state('market'), state('palisade')]).toEqual(['done', 'progress', 'hidden', 'new'])
+    expect(effectSummary(steadingData.improvements.find((i) => i.id === 'additional-housing')!, 'en')).toBe('Increase Fortunes by 1 and add any new homes to the map.')
+  })
+
+  it('offers removed lines back: the book lines and those of improvements done (step 8.5b)', () => {
+    const mill = steadingData.improvements.find((i) => i.id === 'mill')!
+    const st = markImprovementDone(newSteading(), mill, true)
+    const without = { ...st, resources: st.resources.filter((l) => l.id !== st.resources[0].id && l.id !== 'improvement-mill') }
+    expect(linesToAdd(st, 'resources')).toEqual([])
+    expect(linesToAdd(without, 'resources').map((l) => l.key ?? l.id)).toEqual([st.resources[0].key, 'improvement-mill'])
   })
 })

@@ -59,12 +59,13 @@ export type CampaignFile = {
   library: Entry[]
 }
 
-/** The custom entries a campaign uses: its characters', its opponents' monsters, its board cards, its notes' links. */
+/** The custom entries a campaign uses: its characters', its opponents' monsters, its board cards and their attachments, its notes' links. */
 export function campaignEntriesUsed(campaign: Campaign, characters: Character[], notes: Note[], entryOf: (id: string) => Entry | undefined): Entry[] {
   const used = new Map(customEntriesUsed(characters, entryOf).map((e) => [e.id, e]))
   const ids = [
     ...(campaign.opponents ?? []).map((o) => o.entryId),
     ...(campaign.boards ?? []).flatMap((b) => b.cards.filter((c) => c.kind === 'entry').map((c) => c.ref)),
+    ...(campaign.boards ?? []).flatMap((b) => b.cards.flatMap((c) => (c.attachments ?? []).map((a) => a.entryId))),
     ...notes.flatMap(linkedEntries),
   ]
   for (const id of ids) {

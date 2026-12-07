@@ -6,10 +6,18 @@
   fortifications, places of interest, the improvements with their requirements to tick off (marking
   one done applies what it can: stats, a line on the lists), common assets and coins, residents and
   neighbors, the content lists and notes. ⇩ Export and Import share it by file.
+  Changed in step 8.5b (decided 2026-12-07, the user): the sheet's own parts (StepTile, Tick); each stat
+  says where its number comes from; removed lines come back from a list; improvements sorted by state,
+  folded with their effect, the GM can hide some; the content lists are on the GM's Reference tab
+  (players read them here).
 -->
 <script lang="ts">
   import { onMount } from 'svelte'
   import {
+    effectSummary,
+    improvementState,
+    linesToAdd,
+    statBreakdown,
     groupMet,
     lineText,
     makeSteadingFile,
@@ -26,7 +34,10 @@
     type SteadingLine,
     type SteadingNpc,
     type SteadingStatId,
+    type ListName,
   } from '../../../core/steading'
+  import StepTile from '../../blocks/StepTile.svelte'
+  import Tick from '../../blocks/Tick.svelte'
   import { textIn } from '../../../core/model'
   import { exportFileName } from '../../../core/characterFile'
   import { bookLanguage } from '../../../texts/language.svelte'
@@ -35,7 +46,7 @@
   import { download } from '../../characterFiles'
   import { steadings } from '../../steadings.svelte'
 
-  let { campaignId, narrow = false }: { campaignId: string; narrow?: boolean } = $props()
+  let { campaignId, narrow = false, gm = false }: { campaignId: string; narrow?: boolean; gm?: boolean } = $props()
   onMount(() => {
     void steadings.load(campaignId)
   })
@@ -50,14 +61,29 @@
     if (s) steadings.change(campaignId, { ...s, ...update }, soon)
   }
   const setStat = (id: SteadingStatId, value: number) => change({ stats: { ...s!.stats, [id]: Math.max(low, Math.min(high, value)) } })
+  /** Which stat's "where it comes from" is open (a tap; hovering shows it as a tooltip). */
+  let why: SteadingStatId | 'surplus' | '' = $state('')
+  const breakdownText = (id: SteadingStatId) => {
+    const b = statBreakdown(s!, id)
+    return [
+      t(b.startReason === 'township' ? 'steading.startTownship' : 'steading.start', { value: signed(b.start) }),
+      ...b.improvements.map((i) => `${tx(i.name)} ${signed(i.by)}`),
+      ...(b.byHand ? [t('steading.byHand', { value: signed(b.byHand) })] : []),
+      ...(b.roll !== undefined ? [t('steading.rollsAt', { value: signed(b.roll) })] : []),
+    ]
+  }
   const toggleDebility = (id: string) => change({ debilities: s!.debilities.includes(id) ? s!.debilities.filter((d) => d !== id) : [...s!.debilities, id] })
 
   // Lists of lines: resources, fortifications, places, assets.
-  type ListName = 'resources' | 'fortifications' | 'places' | 'assets'
   const bookLists = { resources: steadingData.resources, fortifications: steadingData.fortifications, places: steadingData.places, assets: steadingData.assets }
   const lineChange = (list: ListName, id: string, update: Partial<SteadingLine>, soon = false) => change({ [list]: s![list].map((l) => (l.id === id ? { ...l, ...update } : l)) }, soon)
   const lineRemove = (list: ListName, id: string) => change({ [list]: s![list].filter((l) => l.id !== id) })
   let adding: Record<ListName, string> = $state({ resources: '', fortifications: '', places: '', assets: '' })
+  /** A line from the book (or of an improvement done) put back on its list. */
+  function lineBack(list: ListName, id: string) {
+    const line = linesToAdd(s!, list).find((l) => l.id === id)
+    if (line) change({ [list]: [...s![list], line.key && s![list].some((l) => l.id === line.id) ? { ...line, id: newLineId() } : line] })
+  }
   function lineAdd(list: ListName) {
     const text = adding[list].trim()
     if (!text) return
@@ -72,6 +98,9 @@
   const tickCount = (improvement: Improvement) => progressOf(improvement)?.ticks.length ?? 0
   const tick = (improvement: Improvement, key: string) => change({ improvements: { ...s!.improvements, [improvement.id]: toggleTick(progressOf(improvement), key) } })
   const setDone = (improvement: Improvement, done: boolean) => s && steadings.change(campaignId, markImprovementDone(s, improvement, done))
+  const setHidden = (improvement: Improvement, hidden: boolean) =>
+    change({ hiddenImprovements: hidden ? [...s!.hiddenImprovements, improvement.id] : s!.hiddenImprovements.filter((id) => id !== improvement.id) })
+  const byState = (state: ReturnType<typeof improvementState>) => (s ? steadingData.improvements.filter((i) => improvementState(s, i) === state) : [])
   let customName = $state('')
   function addCustom() {
     if (!customName.trim()) return
@@ -135,34 +164,38 @@
       {#if steadingData.sizes.find((z) => z.id === s.size)?.effect}<p class="hint">{tx(steadingData.sizes.find((z) => z.id === s.size)!.effect!)}</p>{/if}
       <div class="tiles">
         {#each steadingData.stats as stat (stat.id)}
-          <div class="tile">
-            <span class="label">{tx(stat.label)}</span>
-            <span class="value">{signed(s.stats[stat.id])}{#if stat.id === 'prosperity' && s.debilities.includes('lacking')}<small title={t('steading.lackingRoll')}> ({signed(s.stats.prosperity - 1)})</small>{/if}</span>
-            <span class="steps">
-              <button type="button" class="compact" aria-label={t('steading.lower', { name: tx(stat.label) })} disabled={s.stats[stat.id] <= low} onclick={() => setStat(stat.id, s.stats[stat.id] - 1)}>−</button>
-              <button type="button" class="compact" aria-label={t('steading.raise', { name: tx(stat.label) })} disabled={s.stats[stat.id] >= high} onclick={() => setStat(stat.id, s.stats[stat.id] + 1)}>+</button>
-            </span>
-            <details class="meaning"><summary>{t('steading.meaning')}</summary><p>{tx(stat.meaning)}</p></details>
-          </div>
+          {@const b = statBreakdown(s, stat.id)}
+          <StepTile name={tx(stat.label)} value={s.stats[stat.id]} min={low} max={high} signed title={breakdownText(stat.id).join('\n')} onchange={(value) => setStat(stat.id, value)}>
+            <button type="button" class="why" class:changed={b.value !== b.start} aria-expanded={why === stat.id} onclick={() => (why = why === stat.id ? '' : stat.id)}>
+              {t('steading.startShort', { value: signed(b.start) })}{#if b.roll !== undefined} · {t('steading.rollsAt', { value: signed(b.roll) })}{/if} ⓘ
+            </button>
+          </StepTile>
         {/each}
-        <div class="tile">
-          <span class="label">{t('steading.surplus')}</span>
-          <span class="value">{s.surplus}</span>
-          <span class="steps">
-            <button type="button" class="compact" aria-label={t('steading.lower', { name: t('steading.surplus') })} disabled={s.surplus <= 0} onclick={() => change({ surplus: Math.max(0, s.surplus - 1) })}>−</button>
-            <button type="button" class="compact" aria-label={t('steading.raise', { name: t('steading.surplus') })} onclick={() => change({ surplus: s.surplus + 1 })}>+</button>
-          </span>
-          <details class="meaning"><summary>{t('steading.meaning')}</summary><p>{tx(steadingData.surplus.meaning)}</p></details>
-        </div>
+        <StepTile name={t('steading.surplus')} value={s.surplus} onchange={(value) => change({ surplus: Math.max(0, value) })}>
+          <button type="button" class="why" aria-expanded={why === 'surplus'} onclick={() => (why = why === 'surplus' ? '' : 'surplus')}>{t('steading.meaning')} ⓘ</button>
+        </StepTile>
       </div>
+      {#if why}
+        {@const stat = steadingData.stats.find((x) => x.id === why)}
+        <div class="why-panel" role="note">
+          {#if stat}
+            <p><strong>{tx(stat.label)} {signed(s.stats[stat.id])}</strong></p>
+            <ul>{#each breakdownText(stat.id) as line (line)}<li>{line}</li>{/each}</ul>
+            <p class="hint">{tx(stat.meaning)}</p>
+          {:else}
+            <p><strong>{t('steading.surplus')} {s.surplus}</strong></p>
+            <p class="hint">{tx(steadingData.surplus.meaning)}</p>
+          {/if}
+        </div>
+      {/if}
       <h3>{t('steading.debilities')}</h3>
       <ul class="debilities">
         {#each steadingData.debilities as debility (debility.id)}
           <li>
-            <label>
-              <input type="checkbox" checked={s.debilities.includes(debility.id)} onchange={() => toggleDebility(debility.id)} />
-              <strong>{tx(debility.label)}</strong>, {tx(debility.cause)}
-            </label>
+            <span class="tick-row">
+              <Tick checked={s.debilities.includes(debility.id)} label={tx(debility.label)} onclick={() => toggleDebility(debility.id)} />
+              <span><strong>{tx(debility.label)}</strong>, {tx(debility.cause)}</span>
+            </span>
             <span class="hint">{tx(debility.effect)}</span>
           </li>
         {/each}
@@ -171,6 +204,7 @@
 
     <!-- Resources, fortifications, places, assets -->
     {#snippet lines(list: ListName, heading: string, note?: string)}
+      {@const back = linesToAdd(s, list)}
       <section class="card">
         <h3>{heading}</h3>
         {#if note}<p class="hint">{note}</p>{/if}
@@ -185,12 +219,18 @@
               {#if list === 'places'}
                 <input type="text" class="note" value={line.note ?? ''} placeholder={t('steading.placeNote')} aria-label={t('steading.placeNote')} oninput={(e) => lineChange(list, line.id, { note: e.currentTarget.value }, true)} />
               {:else}
-                <label class="lost-toggle" title={t('steading.lostHint')}><input type="checkbox" checked={!!line.lost} onchange={(e) => lineChange(list, line.id, { lost: e.currentTarget.checked })} /> {t('steading.lost')}</label>
+                <span class="lost-toggle" title={t('steading.lostHint')}><Tick checked={!!line.lost} label={t('steading.lost')} onclick={() => lineChange(list, line.id, { lost: !line.lost })} /> {t('steading.lost')}</span>
               {/if}
               <button type="button" class="quiet compact" aria-label={t('steading.removeLine')} title={t('steading.removeLine')} onclick={() => lineRemove(list, line.id)}>×</button>
             </li>
           {/each}
         </ul>
+        {#if back.length}
+          <select class="back" aria-label={t('steading.addBack')} value="" onchange={(e) => { lineBack(list, e.currentTarget.value); e.currentTarget.value = '' }}>
+            <option value="">+ {t('steading.addBack')} ({back.length})</option>
+            {#each back as line (line.id)}<option value={line.id}>{lineText(line, bookLists[list], lang)}</option>{/each}
+          </select>
+        {/if}
         <form class="add" onsubmit={(e) => (e.preventDefault(), lineAdd(list))}>
           <input type="text" bind:value={adding[list]} placeholder={t('steading.addLine')} aria-label={t('steading.addLine')} />
           <button type="submit" class="compact" disabled={!adding[list].trim()}>+</button>
@@ -201,47 +241,53 @@
     {@render lines('fortifications', t('steading.fortifications'))}
     {@render lines('places', t('steading.places'), t('steading.placesHint'))}
 
-    <!-- Improvements -->
+    <!-- Improvements: done, in progress, then the rest folded; the GM's hidden ones last -->
+    {#snippet improvementItem(improvement: Improvement)}
+      {@const progress = progressOf(improvement)}
+      {@const met = requirementsMet(improvement, progress)}
+      {@const hidden = s.hiddenImprovements.includes(improvement.id)}
+      <li class:done={progress?.done}>
+        <button type="button" class="improvement-head" aria-expanded={openImprovement === improvement.id} onclick={() => (openImprovement = openImprovement === improvement.id ? '' : improvement.id)}>
+          <span class="name">{openImprovement === improvement.id ? '▾' : '▸'} {tx(improvement.name)}</span>
+          <span class="status">{progress?.done ? `✓ ${t('steading.done')}` : met ? t('steading.ready') : tickCount(improvement) ? t('steading.ticked', { count: tickCount(improvement) }) : ''}</span>
+          {#if openImprovement !== improvement.id}<span class="short">{effectSummary(improvement, lang)}</span>{/if}
+        </button>
+        {#if openImprovement === improvement.id}
+          <div class="improvement-body">
+            <p class="summary"><em>{tx(improvement.summary)}</em></p>
+            {#each improvement.requirements as group, g (g)}
+              <div class="group" class:met={groupMet(group, g, progress?.ticks ?? [])}>
+                {#if group.heading}<p class="group-head">{tx(group.heading)}</p>{/if}
+                {#each group.items as item, i (i)}
+                  <span class="tick-row req"><Tick checked={ticked(improvement, tickKey(g, i))} label={tx(item)} onclick={() => tick(improvement, tickKey(g, i))} /> <BookText text={item} /></span>
+                {/each}
+              </div>
+            {/each}
+            <p class="effect-head"><strong>{t('steading.effect')}</strong></p>
+            {#each tx(improvement.effect).split('\n') as line, i (i)}<p class="effect">{line}</p>{/each}
+            <p class="buttons">
+              {#if progress?.done}
+                <button type="button" class="quiet compact" onclick={() => setDone(improvement, false)}>{t('steading.undone')}</button>
+              {:else}
+                <button type="button" class="compact" class:primary={met} onclick={() => setDone(improvement, true)}>{t('steading.markDone')}</button>
+                {#if gm}<button type="button" class="quiet compact" onclick={() => setHidden(improvement, !hidden)}>{hidden ? t('steading.unhide') : t('steading.hide')}</button>{/if}
+              {/if}
+            </p>
+            {#if !progress?.done && (improvement.stats || improvement.resource || improvement.fortification)}<p class="hint">{t('steading.markDoneHint')}</p>{/if}
+          </div>
+        {/if}
+      </li>
+    {/snippet}
     <section class="card wide-card">
       <h3>{t('steading.improvements')}</h3>
       <p class="hint">{tx(steadingData.improvementsNote)}</p>
       <ul class="improvements">
-        {#each steadingData.improvements as improvement (improvement.id)}
-          {@const progress = progressOf(improvement)}
-          {@const met = requirementsMet(improvement, progress)}
-          <li class:done={progress?.done}>
-            <button type="button" class="improvement-head" aria-expanded={openImprovement === improvement.id} onclick={() => (openImprovement = openImprovement === improvement.id ? '' : improvement.id)}>
-              <span class="name">{openImprovement === improvement.id ? '▾' : '▸'} {tx(improvement.name)}</span>
-              <span class="status">{progress?.done ? `✓ ${t('steading.done')}` : met ? t('steading.ready') : tickCount(improvement) ? t('steading.ticked', { count: tickCount(improvement) }) : ''}</span>
-            </button>
-            {#if openImprovement === improvement.id}
-              <div class="improvement-body">
-                <p class="summary"><em>{tx(improvement.summary)}</em></p>
-                {#each improvement.requirements as group, g (g)}
-                  <div class="group" class:met={groupMet(group, g, progress?.ticks ?? [])}>
-                    {#if group.heading}<p class="group-head">{tx(group.heading)}</p>{/if}
-                    {#each group.items as item, i (i)}
-                      <label class="req"><input type="checkbox" checked={ticked(improvement, tickKey(g, i))} onchange={() => tick(improvement, tickKey(g, i))} /> <BookText text={item} /></label>
-                    {/each}
-                  </div>
-                {/each}
-                <p class="effect-head"><strong>{t('steading.effect')}</strong></p>
-                {#each tx(improvement.effect).split('\n') as line, i (i)}<p class="effect">{line}</p>{/each}
-                {#if progress?.done}
-                  <button type="button" class="quiet compact" onclick={() => setDone(improvement, false)}>{t('steading.undone')}</button>
-                {:else}
-                  <button type="button" class="compact" class:primary={met} onclick={() => setDone(improvement, true)}>{t('steading.markDone')}</button>
-                  {#if improvement.stats || improvement.resource || improvement.fortification}<span class="hint">{t('steading.markDoneHint')}</span>{/if}
-                {/if}
-              </div>
-            {/if}
-          </li>
-        {/each}
+        {#each [...byState('done'), ...byState('progress')] as improvement (improvement.id)}{@render improvementItem(improvement)}{/each}
         {#each s.customImprovements as custom (custom.id)}
           <li class:done={custom.done}>
             <div class="custom">
               <input type="text" class="custom-name" value={custom.name} aria-label={t('steading.customName')} oninput={(e) => customChange(custom.id, { name: e.currentTarget.value }, true)} />
-              <label><input type="checkbox" checked={!!custom.done} onchange={(e) => customChange(custom.id, { done: e.currentTarget.checked })} /> {t('steading.done')}</label>
+              <span class="tick-row"><Tick checked={!!custom.done} label={t('steading.done')} onclick={() => customChange(custom.id, { done: !custom.done })} /> {t('steading.done')}</span>
               <button type="button" class="quiet compact" aria-label={t('steading.removeLine')} onclick={() => confirm(t('steading.removeImprovement', { name: custom.name })) && change({ customImprovements: s.customImprovements.filter((c) => c.id !== custom.id) })}>×</button>
               {#each ['summary', 'requirements', 'effects'] as field (field)}
                 <label class="field">{t(`steading.custom.${field}`)}<textarea rows="2" value={(custom as Record<string, unknown>)[field] as string ?? ''} oninput={(e) => customChange(custom.id, { [field]: e.currentTarget.value }, true)}></textarea></label>
@@ -250,6 +296,18 @@
           </li>
         {/each}
       </ul>
+      {#if byState('new').length}
+        <details class="fold" open={!byState('done').length && !byState('progress').length}>
+          <summary>{t('steading.notStarted', { count: byState('new').length })}</summary>
+          <ul class="improvements">{#each byState('new') as improvement (improvement.id)}{@render improvementItem(improvement)}{/each}</ul>
+        </details>
+      {/if}
+      {#if gm && byState('hidden').length}
+        <details class="fold">
+          <summary>{t('steading.hidden', { count: byState('hidden').length })}</summary>
+          <ul class="improvements">{#each byState('hidden') as improvement (improvement.id)}{@render improvementItem(improvement)}{/each}</ul>
+        </details>
+      {/if}
       <form class="add" onsubmit={(e) => (e.preventDefault(), addCustom())}>
         <input type="text" bind:value={customName} placeholder={t('steading.addImprovement')} aria-label={t('steading.addImprovement')} />
         <button type="submit" class="compact" disabled={!customName.trim()}>+</button>
@@ -298,14 +356,15 @@
     <datalist id="steading-traits">{#each steadingData.traits as trait (trait)}<option value={trait}></option>{/each}</datalist>
     <datalist id="steading-homes">{#each homes as home (home)}<option value={home}></option>{/each}</datalist>
 
-    <!-- Content and notes -->
-    <section class="card">
-      <h3>{t('steading.content')}</h3>
-      <p class="hint">{tx(steadingData.content.intro)}</p>
-      {#each ['excluded', 'veiled', 'special'] as const as field (field)}
-        <label class="field">{tx(steadingData.content[field])}<textarea rows="3" value={s.content[field]} oninput={(e) => change({ content: { ...s.content, [field]: e.currentTarget.value } }, true)}></textarea></label>
-      {/each}
-    </section>
+    <!-- Content: the GM writes it on the Reference tab; players read it here (step 8.5b) -->
+    {#if !gm && (s.content.excluded.trim() || s.content.veiled.trim() || s.content.special.trim())}
+      <section class="card">
+        <h3>{t('steading.content')}</h3>
+        {#each ['excluded', 'veiled', 'special'] as const as field (field)}
+          {#if s.content[field].trim()}<p class="content-line"><strong>{tx(steadingData.content[field])}</strong><br />{s.content[field]}</p>{/if}
+        {/each}
+      </section>
+    {/if}
     <section class="card">
       <h3>{t('steading.notes')}</h3>
       <textarea rows="6" value={s.notes} aria-label={t('steading.notes')} oninput={(e) => change({ notes: e.currentTarget.value }, true)}></textarea>
@@ -362,39 +421,70 @@
     margin-bottom: var(--space-2);
   }
   .tiles {
+    container: tiles / inline-size;
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr));
     gap: var(--space-2);
-    margin-bottom: var(--space-3);
+    margin-bottom: var(--space-2);
   }
-  .tile {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
+  .why {
+    font: inherit;
+    border: none;
+    background: none;
+    color: var(--color-muted);
+    cursor: pointer;
+    padding: 0;
+  }
+  .why.changed {
+    color: var(--color-accent);
+  }
+  .why-panel {
     border: 1px solid var(--color-line);
     border-radius: var(--radius-small);
-    padding: var(--space-2);
     background: var(--color-paper);
+    padding: var(--space-2) var(--space-3);
+    margin-bottom: var(--space-3);
   }
-  .tile .label {
-    font-size: var(--font-size-small);
-    color: var(--color-muted);
+  .why-panel p,
+  .why-panel ul {
+    margin: 0 0 var(--space-1);
   }
-  .tile .value {
-    font-size: var(--font-size-large);
-    font-weight: bold;
+  .why-panel ul {
+    padding-left: 1.2rem;
   }
-  .steps {
+  .tick-row {
     display: flex;
+    align-items: center;
     gap: var(--space-1);
   }
-  .meaning {
+  .short {
+    flex-basis: 100%;
     font-size: var(--font-size-small);
     color: var(--color-muted);
-    align-self: stretch;
+    font-weight: normal;
+    padding-left: 1.1rem;
   }
-  .meaning p {
-    margin: var(--space-1) 0 0;
+  .fold {
+    margin: 0 0 var(--space-2);
+  }
+  .fold > summary {
+    cursor: pointer;
+    color: var(--color-muted);
+    margin-bottom: var(--space-2);
+  }
+  .back {
+    font: inherit;
+    width: 100%;
+    margin-bottom: var(--space-2);
+  }
+  .buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+  .content-line {
+    white-space: pre-wrap;
+    margin: 0 0 var(--space-2);
   }
   .debilities,
   .lines,
@@ -412,7 +502,7 @@
     flex-direction: column;
   }
   .debilities .hint {
-    margin: 0 0 0 1.6rem;
+    margin: 0 0 0 2rem;
   }
   .lines li {
     display: flex;
@@ -457,6 +547,7 @@
   }
   .improvement-head {
     display: flex;
+    flex-wrap: wrap;
     justify-content: space-between;
     gap: var(--space-2);
     width: 100%;
@@ -494,9 +585,6 @@
     font-size: var(--font-size-small);
   }
   .req {
-    display: flex;
-    gap: var(--space-2);
-    align-items: baseline;
     margin-bottom: var(--space-1);
   }
   .effect {

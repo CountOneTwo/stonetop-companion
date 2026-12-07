@@ -19,7 +19,7 @@
   import { boards } from '../../boards.svelte'
   import BoardCardView from './BoardCardView.svelte'
 
-  let { board, sessions, connecting = $bindable(false) }: { board: Board; sessions: CharacterSession[]; connecting?: boolean } = $props()
+  let { board, sessions, fill = false, connecting = $bindable(false) }: { board: Board; sessions: CharacterSession[]; fill?: boolean; connecting?: boolean } = $props()
 
   let viewport: HTMLDivElement | undefined = $state()
   let view = $state({ x: 0, y: 0, zoom: 1 })
@@ -243,7 +243,7 @@
 
 <svelte:window {onpointermove} {onpointerup} onpointercancel={onpointerup} {onkeydown} />
 
-<div class="viewport" class:connecting bind:this={viewport} onpointerdown={backgroundDown} role="application" aria-label={board.name}>
+<div class="viewport" class:connecting class:fill bind:this={viewport} onpointerdown={backgroundDown} role="application" aria-label={board.name}>
   <div class="layer" style:transform={`translate(${view.x}px, ${view.y}px) scale(${view.zoom})`}>
     <svg class="lines" width="1" height="1" aria-hidden="true">
       <defs>
@@ -331,6 +331,10 @@
     background-size: 24px 24px;
     touch-action: none;
     cursor: grab;
+  }
+  .viewport.fill {
+    height: 100%;
+    min-height: 0;
   }
   .viewport.connecting {
     cursor: crosshair;

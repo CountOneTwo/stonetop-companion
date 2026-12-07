@@ -14,6 +14,7 @@
   import BookText from './BookText.svelte'
   import { useSheet } from './sheetContext'
   import Tick from './Tick.svelte'
+  import StepTile from './StepTile.svelte'
 
   let { block, entryId, prefix = '', compact = false, tile = false }: { block: TrackBlock; entryId: string; prefix?: string; compact?: boolean; tile?: boolean } = $props()
   const sheet = useSheet()
@@ -42,17 +43,9 @@
 </script>
 
 {#if block.style === 'number' && tile}
-  <div class="tile">
-    <button type="button" class="zone" aria-label={t('sheet.less', { name })} disabled={sheet.readonly || value <= 0} onclick={() => change(value - 1)}>−</button>
-    <span class="middle">
-      <span class="label"><BookText text={block.label} /></span>
-      <span class="value">
-        <input type="number" inputmode="numeric" aria-label={name} value={value} disabled={sheet.readonly} onchange={(event) => change(Number(event.currentTarget.value) || 0)} />
-        {#if block.maximum !== undefined}<span class="maximum">/ {block.maximum}</span>{/if}
-      </span>
-    </span>
-    <button type="button" class="zone" aria-label={t('sheet.more', { name })} disabled={sheet.readonly || (block.maximum !== undefined && value >= block.maximum)} onclick={() => change(value + 1)}>+</button>
-  </div>
+  <StepTile {name} {value} max={block.maximum} suffix={block.maximum !== undefined ? `/ ${block.maximum}` : undefined} disabled={sheet.readonly} onchange={change}>
+    {#snippet label()}<BookText text={block.label} />{/snippet}
+  </StepTile>
 {:else if block.style === 'number'}
   <div class="track number" class:compact>
     <span class="label"><BookText text={block.label} /></span>
@@ -148,68 +141,5 @@
   }
   .compact {
     margin: 0;
-  }
-  .tile {
-    display: grid;
-    grid-template-columns: minmax(2.5rem, 1fr) minmax(0, 1.4fr) minmax(2.5rem, 1fr);
-    align-items: stretch;
-    min-height: 4.5rem;
-    background: var(--tile-bg, var(--color-card));
-    border: var(--tile-border, 1px solid var(--color-line));
-    border-radius: var(--radius);
-    overflow: hidden;
-    min-width: 0;
-  }
-  .zone {
-    font: inherit;
-    font-size: 1.5rem;
-    border: none;
-    background: var(--tile-side, var(--color-paper));
-    color: var(--color-accent);
-    cursor: pointer;
-    padding: 0;
-  }
-  .zone:active:not(:disabled) {
-    background: color-mix(in srgb, var(--color-accent) 18%, var(--tile-side, var(--color-paper)));
-  }
-  .zone:disabled {
-    color: var(--color-line);
-    cursor: default;
-  }
-  .middle {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    min-width: 0;
-    padding: var(--space-1) 0;
-  }
-  .tile .label {
-    min-width: 0;
-  }
-  .tile .value {
-    display: inline-flex;
-    align-items: baseline;
-    gap: var(--space-1);
-  }
-  .tile input {
-    width: 3rem;
-    border: none;
-    background: none;
-    font-size: 1.6rem;
-    font-weight: 700;
-    height: auto;
-    padding: 0;
-  }
-  /* As a row (narrow screens): label and number side by side in the middle. */
-  @container tiles (max-width: 30rem) {
-    .tile {
-      grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) minmax(0, 1fr);
-      min-height: 3.5rem;
-    }
-    .middle {
-      flex-direction: row;
-      gap: var(--space-3);
-    }
   }
 </style>
