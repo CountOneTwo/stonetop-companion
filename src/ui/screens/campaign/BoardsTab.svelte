@@ -2,10 +2,11 @@
   The campaign screen's Boards tab (step 6.3, GM_SCREEN.md 2–3, decided 2026-12-06, the user): pick a
   board (named boards under named groups), make, rename or delete one; then the board with its bar:
   📌 Pin (opens the finder: an opened entry has "Pin to board"), + Text, + Opponent, + Player,
-  ⤳ Connect, zoom and fit all. On a phone the board is a list of its cards and lines.
+  ⤳ Connect, zoom and fit all. On a phone the board is a list of its cards and lines. An attachment
+  tapped (step 8.5) opens beside the board: a monster with Add to fight, anything with Give to player.
 -->
 <script lang="ts">
-  import { addCard, boardGroups, listOrder, changeCard, removeCard, type Board, type BoardCard } from '../../../core/boards'
+  import { addCard, boardGroups, detach, listOrder, changeCard, removeCard, type Board, type BoardCard } from '../../../core/boards'
   import { getEntry } from '../../../content/library'
   import { textIn } from '../../../core/model'
   import { bookLanguage } from '../../../texts/language.svelte'
@@ -19,6 +20,8 @@
   import { noteTitle } from '../../../core/notes'
   import BoardCanvas from './BoardCanvas.svelte'
   import BoardCardView from './BoardCardView.svelte'
+  import EntryCard from '../../blocks/EntryCard.svelte'
+  import { giving } from '../../giving.svelte'
 
   let { sessions, wide }: { sessions: CharacterSession[]; wide: boolean } = $props()
   const board = $derived(boards.current)
@@ -69,6 +72,21 @@
       return note ? noteTitle(note) : t('boards.gone')
     }
     return sessions.find((s) => s.character.id === card.ref)?.character.name || t('boards.gone')
+  }
+  // The side view (step 8.5).
+  const opened = $derived(boards.opened ? getEntry(boards.opened) : undefined)
+  let fightCount = $state(1)
+  let added = $state('')
+  $effect(() => {
+    if (boards.opened) {
+      fightCount = 1
+      added = ''
+    }
+  })
+  async function addToFight() {
+    if (!opened) return
+    await fight.add(opened, Math.max(1, Math.min(20, Math.round(fightCount) || 1)))
+    added = opened.id
   }
   const onBoard = (kind: string, ref: string) => !!board?.cards.some((c) => c.kind === kind && c.ref === ref)
 </script>
@@ -130,13 +148,40 @@
     {/if}
   </div>
 
+  {#snippet side()}
+    {#if opened}
+      {@const entry = opened}
+      <aside class="side" aria-label={textIn(entry.name, lang)}>
+        <div class="side-bar">
+          <span class="muted">{t(`finder.entry.${entry.kind}`)}</span>
+          <button type="button" class="quiet" aria-label={t('dice.close')} title={t('dice.close')} onclick={() => (boards.opened = undefined)}>✕</button>
+        </div>
+        <div class="side-tools">
+          {#if entry.kind === 'monster'}
+            <form onsubmit={(event) => { event.preventDefault(); addToFight() }}>
+              <label>{t('fight.count')} <input type="number" min="1" max="20" bind:value={fightCount} /></label>
+              <button type="submit">{t('fight.addToFight')}</button>
+              {#if added === entry.id}<span class="muted" role="status">{t('fight.added')}</span>{/if}
+            </form>
+          {/if}
+          {#if entry.kind !== 'playbook'}<button type="button" onclick={() => giving.give(entry)}>⇩ {t('give.button')}</button>{/if}
+        </div>
+        {#key entry.id}<EntryCard {entry} />{/key}
+      </aside>
+    {/if}
+  {/snippet}
+
   {#if wide}
-    <BoardCanvas bind:this={canvas} {board} {sessions} bind:connecting />
+    <div class="with-side" class:open={!!opened}>
+      <BoardCanvas bind:this={canvas} {board} {sessions} bind:connecting />
+      {@render side()}
+    </div>
   {:else}
+    {@render side()}
     <!-- Phones: the board as a list (GM_SCREEN.md, INTERFACE.md B1). -->
     <div class="list">
       {#each listOrder(board.cards) as card (card.id)}
-        <BoardCardView {card} boardId={board.id} {sessions} free={false} onchange={(change) => boards.update(changeCard(board, card.id, change))} onremove={() => boards.update(removeCard(board, card.id))} />
+        <BoardCardView {card} boardId={board.id} {sessions} free={false} onchange={(change) => boards.update(changeCard(board, card.id, change))} onremove={() => boards.update(removeCard(board, card.id))} ondetach={(attachment) => boards.update(detach(board, card.id, attachment.id))} />
       {:else}
         <p class="empty">{t('boards.emptyBoard')}</p>
       {/each}
@@ -161,6 +206,56 @@
 </Dialog>
 
 <style>
+  .with-side.open {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(16rem, 24rem);
+    gap: var(--space-2);
+  }
+  .side {
+    border: 1px solid var(--color-accent);
+    border-radius: var(--radius);
+    background: var(--color-card);
+    padding: var(--space-2);
+    margin-bottom: var(--space-2);
+  }
+  .with-side .side {
+    height: calc(100vh - 13rem);
+    min-height: 26rem;
+    overflow-y: auto;
+    box-sizing: border-box;
+    margin-bottom: 0;
+  }
+  .side-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .side-tools {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2);
+    margin: var(--space-1) 0 var(--space-2);
+    font-size: var(--font-size-small);
+  }
+  .side-tools form {
+    display: flex;
+    align-items: center;
+    gap: var(--space-1);
+  }
+  .side-tools input {
+    width: 3.5rem;
+    font: inherit;
+  }
+  .side-tools button {
+    font: inherit;
+    padding: var(--space-1) var(--space-2);
+    border: 1px solid var(--color-accent);
+    border-radius: var(--radius-small);
+    background: var(--color-card);
+    color: var(--color-accent);
+    cursor: pointer;
+  }
   .switcher {
     display: flex;
     flex-wrap: wrap;

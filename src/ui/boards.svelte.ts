@@ -1,11 +1,13 @@
 // The GM boards of the campaign you run that is open (step 6.3): which board is shown (remembered on
 // this device per campaign), and the changes to them, saved with the campaign through `fight`.
-import { addCard, newBoard, type Board } from '../core/boards'
+import { addCard, attach, newBoard, type Board } from '../core/boards'
 import { loadPref, savePref } from './devicePrefs'
 import { fight } from './fight.svelte'
 
 class Boards {
   private chosen: string | undefined = $state()
+  /** The entry open in the side view beside the board (an attachment tapped, step 8.5). */
+  opened: string | undefined = $state()
   /** How the campaign screen shows its Boards tab (a note linked to a board card opens it). */
   opener: (() => void) | undefined
 
@@ -60,6 +62,12 @@ class Boards {
     const next = addCard(board, { kind: 'entry', ref: entryId }, this.dropAt?.(board))
     await this.update(next)
     return next
+  }
+
+  /** Attaches an entry to a card (step 8.5). */
+  attach(boardId: string, cardId: string, entryId: string): Promise<void> {
+    const board = this.all.find((b) => b.id === boardId)
+    return board ? this.update(attach(board, cardId, entryId)) : Promise.resolve()
   }
 
   /** Pins one of the GM's notes to a board as a note card (step 6.7). */

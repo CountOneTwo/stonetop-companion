@@ -8,6 +8,12 @@ import { newId } from './ids'
 /** A note card shows one of the GM's session notes (step 6.7). */
 export type BoardCardKind = 'entry' | 'text' | 'opponent' | 'player' | 'note'
 
+/**
+ * An entry attached to a card (step 8.5, decided 2026-12-07, the user): loot or monsters on a place,
+ * shown as a chip along the bottom of the card. It belongs to that card on that board.
+ */
+export type Attachment = { id: string; entryId: string }
+
 export type BoardCard = {
   id: string
   kind: BoardCardKind
@@ -22,6 +28,7 @@ export type BoardCard = {
   /** Set once resized (an open card scrolls inside it); otherwise as tall as it needs. */
   height?: number
   collapsed: boolean
+  attachments?: Attachment[]
 }
 
 export type BoardLine = {
@@ -79,6 +86,30 @@ export const changeCard = (board: Board, id: string, change: Partial<Omit<BoardC
 
 /** Takes a card off, with its lines. */
 export const removeCard = (board: Board, id: string): Board => ({ ...board, cards: board.cards.filter((c) => c.id !== id), lines: board.lines.filter((l) => l.from !== id && l.to !== id) })
+
+/** Attaches an entry to a card (once per card). */
+export function attach(board: Board, cardId: string, entryId: string): Board {
+  return {
+    ...board,
+    cards: board.cards.map((c) => (c.id !== cardId || c.attachments?.some((a) => a.entryId === entryId) ? c : { ...c, attachments: [...(c.attachments ?? []), { id: newId(), entryId }] })),
+  }
+}
+
+/** Takes an attachment off its card. */
+export function detach(board: Board, cardId: string, attachmentId: string): Board {
+  return { ...board, cards: board.cards.map((c) => (c.id === cardId ? { ...c, attachments: (c.attachments ?? []).filter((a) => a.id !== attachmentId) } : c)) }
+}
+
+/**
+ * A chip dragged off its card: onto another card it is attached there; onto the empty board it becomes
+ * a card of its own at that point.
+ */
+export function moveAttachment(board: Board, cardId: string, attachmentId: string, to: { cardId: string } | { x: number; y: number }): Board {
+  const attachment = board.cards.find((c) => c.id === cardId)?.attachments?.find((a) => a.id === attachmentId)
+  if (!attachment) return board
+  if ('cardId' in to) return to.cardId === cardId ? board : attach(detach(board, cardId, attachmentId), to.cardId, attachment.entryId)
+  return addCard(detach(board, cardId, attachmentId), { kind: 'entry', ref: attachment.entryId }, to)
+}
 
 /** Brings a card to the front (drawn last). */
 export function toFront(board: Board, id: string): Board {

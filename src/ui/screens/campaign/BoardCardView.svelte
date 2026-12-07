@@ -6,6 +6,9 @@
 -->
 <script lang="ts">
   import { giving } from '../../giving.svelte'
+  import { finder } from '../../finderState.svelte'
+  import { boards } from '../../boards.svelte'
+  import type { Attachment } from '../../../core/boards'
   import { notes } from '../../notes.svelte'
   import { linkKey, noteTitle } from '../../../core/notes'
   import NoteLinks from '../notes/NoteLinks.svelte'
@@ -31,6 +34,8 @@
     onremove,
     ongrab,
     onresize,
+    onchip,
+    ondetach,
   }: {
     card: BoardCard
     /** The board it is on (notes link to a card on a board). */
@@ -42,7 +47,17 @@
     onremove: () => void
     ongrab?: (event: PointerEvent) => void
     onresize?: (event: PointerEvent) => void
+    /** A press on an attachment's chip (the free board drags it); without it a tap opens the entry. */
+    onchip?: (event: PointerEvent, attachment: Attachment) => void
+    ondetach: (attachment: Attachment) => void
   } = $props()
+
+  const chips = $derived((card.attachments ?? []).map((a) => ({ attachment: a, entry: getEntry(a.entryId) })))
+  const chipIcon = (kind: string | undefined) => ({ monster: '⚔', item: '⚒', arcanum: '✶', place: '⌂' })[kind ?? ''] ?? '📄'
+  function attachHere() {
+    finder.attachTo = { boardId, cardId: card.id, title }
+    finder.open = true
+  }
 
   const lang = $derived(bookLanguage())
   const entry = $derived(card.kind === 'entry' && card.ref ? getEntry(card.ref) : undefined)
@@ -76,6 +91,7 @@
     <span class="icon" aria-hidden="true">{icon}</span>
     <span class="title">{title}</span>
     <button type="button" class="tool" aria-expanded={!card.collapsed} aria-label={card.collapsed ? t('boards.open') : t('boards.fold')} title={card.collapsed ? t('boards.open') : t('boards.fold')} onpointerdown={(event) => event.stopPropagation()} onclick={() => onchange({ collapsed: !card.collapsed })}>{card.collapsed ? '▸' : '▾'}</button>
+    {#if !gone}<button type="button" class="tool" aria-label={t('boards.attach')} title={t('boards.attach')} onpointerdown={(event) => event.stopPropagation()} onclick={attachHere}>📎</button>{/if}
     {#if entry}{@const given = entry}<button type="button" class="tool" aria-label={t('give.button')} title={t('give.button')} onpointerdown={(event) => event.stopPropagation()} onclick={() => giving.give(given)}>⇩</button>{/if}
     <button type="button" class="tool" aria-label={t('boards.unpin', { name: title })} title={t('boards.unpin', { name: title })} onpointerdown={(event) => event.stopPropagation()} onclick={onremove}>✕</button>
   </div>
@@ -125,6 +141,24 @@
       {/if}
     {/if}
   </div>
+  {#if chips.length}
+    <div class="chips">
+      {#each chips as { attachment, entry: attached } (attachment.id)}
+        {@const name = attached ? textIn(attached.name, lang) : t('boards.gone')}
+        <span class="chip" class:gone={!attached}>
+          <button
+            type="button"
+            class="open"
+            title={t('boards.chipHint')}
+            onpointerdown={(event) => { if (onchip) { event.stopPropagation(); onchip(event, attachment) } }}
+            onclick={() => { if (!onchip && attached) boards.opened = attached.id }}
+            onkeydown={(event) => { if (event.key === 'Enter' && attached) boards.opened = attached.id }}><span aria-hidden="true">{chipIcon(attached?.kind)}</span> {name}</button
+          >
+          <button type="button" class="x" aria-label={t('boards.detach', { name })} title={t('boards.detach', { name })} onpointerdown={(event) => event.stopPropagation()} onclick={() => ondetach(attachment)}>×</button>
+        </span>
+      {/each}
+    </div>
+  {/if}
   {#if !gone}<div class="card-notes"><NoteLinks entryId={linkKey({ kind: 'card', boardId, cardId: card.id })} add={false} /></div>{/if}
   {#if sized || (free && !card.collapsed)}
     <span class="resize" onpointerdown={(event) => onresize?.(event)} role="presentation" title={t('boards.resize')}></span>
@@ -132,6 +166,44 @@
 </div>
 
 <style>
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1);
+    padding: var(--space-1) var(--space-2);
+    border-top: 1px dashed var(--color-line);
+  }
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    border: 1px solid var(--color-accent);
+    border-radius: 999px;
+    background: var(--color-paper);
+    font-size: var(--font-size-small);
+    max-width: 100%;
+  }
+  .chip.gone {
+    opacity: 0.6;
+  }
+  .chip button {
+    font: inherit;
+    border: none;
+    background: none;
+    color: var(--color-ink);
+    cursor: pointer;
+    padding: 1px var(--space-1);
+  }
+  .chip .open {
+    padding-left: var(--space-2);
+    touch-action: none;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .chip .x {
+    color: var(--color-muted);
+    padding-right: var(--space-2);
+  }
   .card-notes {
     padding: 0 var(--space-2);
   }

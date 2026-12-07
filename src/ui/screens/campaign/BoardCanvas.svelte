@@ -3,7 +3,8 @@
   their bar, resized by their corner; lines between them. Connecting: drag from a dot on a card's
   edge (shown on hover) onto another card, or with ⤳ Connect tap one card, then the other. A tap on a
   line edits it (label, dashed, arrow, delete). Drag the empty board to pan; the wheel (or two
-  fingers) zooms; "fit all" shows every card.
+  fingers) zooms; "fit all" shows every card. Attachments (step 8.5): a tap on a chip opens the entry
+  beside the board; dragged onto another card it moves there, onto the empty board it becomes a card.
 -->
 <script lang="ts" module>
   // Each board's pan and zoom, kept while the app is open.
@@ -12,7 +13,7 @@
 
 <script lang="ts">
   import { onDestroy } from 'svelte'
-  import { bounds, changeCard, changeLine, connect, edgePoint, fitView, removeCard, removeLine, toFront, zoomAt, type Board, type BoardCard } from '../../../core/boards'
+  import { bounds, changeCard, detach, moveAttachment, changeLine, connect, edgePoint, fitView, removeCard, removeLine, toFront, zoomAt, type Attachment, type Board, type BoardCard } from '../../../core/boards'
   import { t } from '../../../texts/texts'
   import type { CharacterSession } from '../../characterSession.svelte'
   import { boards } from '../../boards.svelte'
@@ -28,6 +29,8 @@
   let connectFrom: string | undefined = $state()
   let rubber: { from: string; x: number; y: number } | undefined = $state()
   let selectedLine: string | undefined = $state()
+  /** A chip being dragged off its card: drawn at the pointer (window coordinates in the viewport). */
+  let ghost: { label: string; x: number; y: number } | undefined = $state()
   const markerId = `arrow-${Math.random().toString(36).slice(2)}`
 
   // A board shown for the first time fits its cards into view.
@@ -85,6 +88,7 @@
     | { kind: 'resize'; id: string; start: { x: number; y: number }; from: { width: number; height: number } }
     | { kind: 'pan'; start: { x: number; y: number }; from: { x: number; y: number } }
     | { kind: 'connect'; from: string }
+    | { kind: 'chip'; cardId: string; attachment: Attachment; start: { x: number; y: number }; moved: boolean; label: string }
   let gesture: Gesture | undefined
   // Fingers on the empty board, for pinching.
   const fingers = new Map<number, { x: number; y: number }>()
@@ -107,6 +111,12 @@
     event.stopPropagation()
     gesture = { kind: 'connect', from: card.id }
     rubber = { from: card.id, ...toBoard(event.clientX, event.clientY) }
+  }
+  function grabChip(event: PointerEvent, card: BoardCard, attachment: Attachment) {
+    if (event.button > 0 || connecting) return
+    event.preventDefault()
+    const label = (event.currentTarget as HTMLElement).textContent?.trim() ?? ''
+    gesture = { kind: 'chip', cardId: card.id, attachment, start: { x: event.clientX, y: event.clientY }, moved: false, label }
   }
   function backgroundDown(event: PointerEvent) {
     if (event.target !== viewport && !(event.target as Element).classList?.contains('layer')) return
@@ -143,6 +153,12 @@
         width: Math.max(200, Math.round(gesture.from.width + (event.clientX - gesture.start.x) / view.zoom)),
         height: Math.max(80, Math.round(gesture.from.height + (event.clientY - gesture.start.y) / view.zoom)),
       }
+    } else if (gesture.kind === 'chip') {
+      if (Math.abs(event.clientX - gesture.start.x) + Math.abs(event.clientY - gesture.start.y) > 5) gesture.moved = true
+      if (gesture.moved && viewport) {
+        const r = viewport.getBoundingClientRect()
+        ghost = { label: gesture.label, x: event.clientX - r.left, y: event.clientY - r.top }
+      }
     } else if (gesture.kind === 'connect' && rubber) {
       rubber = { ...rubber, ...toBoard(event.clientX, event.clientY) }
     }
@@ -152,7 +168,20 @@
     if (fingers.size < 2) pinch = undefined
     const done = gesture
     gesture = undefined
-    if (done?.kind === 'connect') {
+    if (done?.kind === 'chip') {
+      ghost = undefined
+      if (!done.moved) {
+        boards.opened = done.attachment.entryId
+        return
+      }
+      const under = document.elementFromPoint(event.clientX, event.clientY) as Element | null
+      const target = under?.closest('[data-card]')?.getAttribute('data-card')
+      if (target) save(moveAttachment(board, done.cardId, done.attachment.id, { cardId: target }))
+      else if (viewport?.contains(under)) {
+        const at = toBoard(event.clientX, event.clientY)
+        save(moveAttachment(board, done.cardId, done.attachment.id, { x: at.x - 40, y: at.y - 16 }))
+      }
+    } else if (done?.kind === 'connect') {
       const target = (document.elementFromPoint(event.clientX, event.clientY) as Element | null)?.closest('[data-card]')?.getAttribute('data-card')
       rubber = undefined
       if (target) save(connect(board, done.from, target))
@@ -255,6 +284,8 @@
           onremove={() => save(removeCard(board, card.id))}
           ongrab={(event) => grab(event, card)}
           onresize={(event) => resize(event, card)}
+          onchip={(event, attachment) => grabChip(event, card, attachment)}
+          ondetach={(attachment) => save(detach(board, card.id, attachment.id))}
         />
         {#if !connecting}
           {#each ['top', 'right', 'bottom', 'left'] as side (side)}
@@ -265,6 +296,7 @@
     {/each}
   </div>
 
+  {#if ghost}<span class="ghost" style:left={`${ghost.x}px`} style:top={`${ghost.y}px`}>{ghost.label}</span>{/if}
   {#if !board.cards.length}<p class="empty">{t('boards.emptyBoard')}</p>{/if}
   {#if connecting}<p class="hint" role="status">{connectFrom ? t('boards.connectSecond') : t('boards.connectFirst')}</p>{/if}
 
@@ -383,6 +415,19 @@
   .dot.right {
     right: -7px;
     top: calc(50% - 7px);
+  }
+  .ghost {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    padding: 1px var(--space-2);
+    border: 1px solid var(--color-accent);
+    border-radius: 999px;
+    background: var(--color-card);
+    font-size: var(--font-size-small);
+    pointer-events: none;
+    box-shadow: 0 2px 8px rgb(0 0 0 / 0.3);
+    z-index: 6;
+    white-space: nowrap;
   }
   .empty,
   .hint {

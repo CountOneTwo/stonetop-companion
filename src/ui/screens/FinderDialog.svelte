@@ -64,7 +64,10 @@
     }
     if (!open && dialog.open) dialog.close()
     // Picking for a note ends when the finder closes.
-    if (!open) finder.linkTo = undefined
+    if (!open) {
+      finder.linkTo = undefined
+      finder.attachTo = undefined
+    }
   })
 
   function toggleKind(kind: FinderKind) {
@@ -142,6 +145,11 @@
         {@const entry = shown}
         {@const note = notes.get(finder.linkTo)!}
         <p class="to-fight"><button type="button" class="change" onclick={() => { notes.link(note.id, entry.id); open = false }}>🗒 {t('notes.linkTo', { title: noteTitle(note) })}</button></p>
+      {/if}
+      {#if finder.attachTo && shown.kind !== 'playbook'}
+        {@const entry = shown}
+        {@const target = finder.attachTo}
+        <p class="to-fight"><button type="button" class="change" onclick={() => { boards.attach(target.boardId, target.cardId, entry.id); open = false }}>📎 {t('boards.attachTo', { name: target.title })}</button></p>
       {/if}
       {#if shown.kind === 'monster' && gmMode.on && fight.campaign}
         {@const entry = shown}

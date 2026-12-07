@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { addCard, boardGroups, bounds, changeLine, connect, edgePoint, fitView, freeSpot, listOrder, newBoard, removeCard, toFront, withoutGone, zoomAt } from '../../src/core/boards'
+import { addCard, attach, detach, moveAttachment, boardGroups, bounds, changeLine, connect, edgePoint, fitView, freeSpot, listOrder, newBoard, removeCard, toFront, withoutGone, zoomAt } from '../../src/core/boards'
 
 describe('GM boards (step 6.3)', () => {
   it('groups boards, those without a group first', () => {
@@ -54,5 +54,22 @@ describe('GM boards (step 6.3)', () => {
     let board = newBoard('B')
     for (const [title, x, y] of [['low', 0, 400], ['right', 400, 30], ['left', 0, 0]] as const) board = addCard(board, { kind: 'text', title }, { x, y })
     expect(listOrder(board.cards).map((c) => c.title)).toEqual(['left', 'right', 'low'])
+  })
+
+  it('attaches entries to a card, moves them to another card or off onto the board (step 8.5)', () => {
+    let board = addCard(addCard(newBoard('B'), { kind: 'text', title: 'Ford' }), { kind: 'text', title: 'Camp' })
+    const [ford, camp] = board.cards.map((c) => c.id)
+    board = attach(board, ford, 'monster/crinwin')
+    board = attach(board, ford, 'monster/crinwin')
+    expect(board.cards[0].attachments?.map((a) => a.entryId)).toEqual(['monster/crinwin'])
+    const chip = board.cards[0].attachments![0].id
+    const moved = moveAttachment(board, ford, chip, { cardId: camp })
+    expect(moved.cards[0].attachments).toEqual([])
+    expect(moved.cards[1].attachments?.map((a) => a.entryId)).toEqual(['monster/crinwin'])
+    expect(moveAttachment(board, ford, chip, { cardId: ford })).toBe(board)
+    const off = moveAttachment(board, ford, chip, { x: 500, y: 300 })
+    expect(off.cards.at(-1)).toMatchObject({ kind: 'entry', ref: 'monster/crinwin', x: 500, y: 300 })
+    expect(off.cards[0].attachments).toEqual([])
+    expect(detach(board, ford, chip).cards[0].attachments).toEqual([])
   })
 })
