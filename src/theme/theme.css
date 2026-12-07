@@ -94,3 +94,27 @@ body {
   line-height: 1.45;
   -webkit-text-size-adjust: 100%;
 }
+
+/*
+  Phones and tablets (step 7.1): anything tapped gets at least a 44px (2.75rem) target, and text
+  fields use 16px type so the phone doesn't zoom the page when one is focused. Only on touch
+  screens (pointer: coarse), so the PC layout stays as it is. `:root` lifts these rules over a
+  component's own smaller min-height. Icon buttons (they carry an aria-label) get the width too;
+  boxes in a row (role="checkbox") keep their own width. A button that must stay small (a corner
+  ×, a segment of a bar) or a field too narrow for 16px type takes the class `compact`.
+*/
+@media (pointer: coarse) {
+  :root button:not(.compact),
+  :root select:not(.compact),
+  :root summary {
+    min-height: 2.75rem;
+  }
+  :root button[aria-label]:not([role='checkbox']):not(.compact) {
+    min-width: 2.75rem;
+  }
+  input:not([type='checkbox']):not([type='radio']):not([type='range']):not(.compact),
+  textarea:not(.compact),
+  select:not(.compact) {
+    font-size: max(1rem, 16px) !important;
+  }
+}

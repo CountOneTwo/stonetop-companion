@@ -61,14 +61,14 @@
                   <span class="stat-name">{stat}</span>
                   <span class="score">{signed(value)}</span>
                 </button>
-                <button type="button" class="clear corner" aria-label={t('sheet.clearScore', { name: stat })} title={t('sheet.clearScore', { name: stat })} onclick={() => setScore(stat, undefined)}>×</button>
+                <button type="button" class="clear corner compact" aria-label={t('sheet.clearScore', { name: stat })} title={t('sheet.clearScore', { name: stat })} onclick={() => setScore(stat, undefined)}>×</button>
               {:else}
               <span class="stat-name">{stat}</span>
               {#if value === undefined}
                 <span class="score empty">–</span>
                 {#if !sheet.readonly}
                   <select
-                    class="give"
+                    class="give compact"
                     aria-label={t('sheet.giveScore', { name: stat })}
                     value=""
                     onchange={(event) => event.currentTarget.value !== '' && setScore(stat, Number(event.currentTarget.value))}

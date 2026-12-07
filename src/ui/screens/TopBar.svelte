@@ -35,7 +35,7 @@
     <button type="button" class="settings" title={t('finder.button')} aria-label={t('finder.button')} onclick={() => (finder.open = true)}>🔍</button>
     <button
       type="button"
-      class="language"
+      class="language compact"
       title={t('settings.languageSwitch')}
       aria-label={t('settings.languageSwitch')}
       onclick={() => setLanguage(nextLanguage())}
@@ -96,6 +96,11 @@
     font-size: 1.3rem;
     color: var(--color-muted);
     cursor: pointer;
+  }
+  @media (pointer: coarse) {
+    .language {
+      min-height: 2.5rem;
+    }
   }
   .language {
     font: inherit;

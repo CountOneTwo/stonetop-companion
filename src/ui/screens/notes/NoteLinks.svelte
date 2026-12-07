@@ -52,7 +52,7 @@
   <div class="links">
     {#each linked as note (note.id)}
       <span class="holder" role="presentation" onpointerenter={(e) => e.pointerType === 'mouse' && hover(note)} onpointerleave={(e) => e.pointerType === 'mouse' && hover(undefined)}>
-        <button type="button" class="icon" aria-expanded={popup === note.id} title={noteTitle(note)} onclick={() => tap(note)}>🗒 <span class="title">{noteTitle(note)}</span></button>
+        <button type="button" class="icon compact" aria-expanded={popup === note.id} title={noteTitle(note)} onclick={() => tap(note)}>🗒 <span class="title">{noteTitle(note)}</span></button>
         {#if popup === note.id && shownNote}
           <div class="popup" role="dialog" aria-label={noteTitle(shownNote)}>
             <p class="head"><strong>{noteTitle(shownNote)}</strong> <span class="muted">{shownNote.sessionDate}</span></p>
@@ -68,7 +68,7 @@
     {/each}
     {#if add}
       <span class="holder">
-        <button type="button" class="add" aria-expanded={menu} title={t('notes.linkNote')} onclick={() => (menu = !menu)}>+ {t('notes.note')}</button>
+        <button type="button" class="add compact" aria-expanded={menu} title={t('notes.linkNote')} onclick={() => (menu = !menu)}>+ {t('notes.note')}</button>
         {#if menu}
           <div class="popup menu" role="menu">
             <button type="button" role="menuitem" onclick={newNote}>+ {t('notes.newLinked')}</button>
@@ -112,6 +112,13 @@
     color: var(--color-muted);
     border-style: dashed;
     opacity: 0.55;
+  }
+  /* Touch screens: a pill you can hit, but not a full-height button under every entry's name (step 7.1). */
+  @media (pointer: coarse) {
+    .add,
+    .icon {
+      min-height: 2.25rem;
+    }
   }
   .add:hover,
   .add:focus-visible,

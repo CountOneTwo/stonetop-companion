@@ -37,6 +37,13 @@
     cursor: pointer;
     vertical-align: middle;
   }
+  /* Touch screens: a full 44px target around the same small box (step 7.1). */
+  @media (pointer: coarse) {
+    .tick {
+      width: 2.75rem;
+      height: 2.75rem;
+    }
+  }
   .tick:disabled {
     cursor: default;
   }

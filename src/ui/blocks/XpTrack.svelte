@@ -35,7 +35,7 @@
     <span class="label">XP</span>
     <span class="bar" class:full={xp >= needed} role="group" aria-label={`XP ${xp}/${needed}`}>
       {#each { length: needed } as _, index (index)}
-        <button type="button" class="segment" class:on={xp > index} aria-pressed={xp > index} aria-label={`XP ${index + 1}`} disabled={sheet.readonly} onclick={() => tick(index)}></button>
+        <button type="button" class="segment compact" class:on={xp > index} aria-pressed={xp > index} aria-label={`XP ${index + 1}`} disabled={sheet.readonly} onclick={() => tick(index)}></button>
       {/each}
     </span>
     {#if xp >= needed}
@@ -86,6 +86,13 @@
     border-radius: 2px;
     background: var(--tile-bg, var(--color-card));
     cursor: pointer;
+  }
+  /* Touch screens: the full 44px height (step 7.1). */
+  @media (pointer: coarse) {
+    .segment,
+    .beyond {
+      height: 2.75rem;
+    }
   }
   .segment:first-child {
     border-radius: var(--radius-small) 2px 2px var(--radius-small);
