@@ -898,5 +898,6 @@
   "steading.fileHint": "Jedes Gerät hat seine eigene Siedlung. Teile sie per Datei: hier exportieren, auf dem anderen Gerät importieren (das ersetzt die Siedlung dort).",
   "steading.importError": "Das ist keine Siedlungsdatei.",
   "steading.importConfirm": "Die Siedlung dieser Kampagne durch die aus der Datei ersetzen?",
-  "steading.imported": "Siedlung importiert."
+  "steading.imported": "Siedlung importiert.",
+  "campaign.columnsHint": "Angezeigte Spalten (bis zu 3)"
 }

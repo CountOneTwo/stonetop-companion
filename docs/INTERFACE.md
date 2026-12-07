@@ -95,6 +95,9 @@ See the questions in the current discussion round; answers get folded in here.
 | **Library** | Custom entries (shared across campaigns); "+ New" with templates and creation flows, e.g. **monster creation**. *Built (5.4):* a start screen section opens it; templates for item, minor/major arcanum and move; the block editor; Copy and change from the finder; import/export (`GEAR.md` 3). *Built (6.5):* **+ Monster** starts monster creation (`DATA_MODEL.md` 5); a monster made so opens its steps again with Edit. On the GM screen, **Make a monster** (next to + Monster) does the same and, at Finish, offers to add it to the fight with a count. |
 | **Notes** | The GM's own session notes for the campaign, with links to entries (C1). *Built (6.7):* the campaign screen's **Notes** tab (Overview | Boards | Notes | Reference): the same dated notes as a player's, newest first, each with **📌 Pin to board** (a note card on the board shown); never in a file for players. |
 
+
+**Columns (step 8.4, decided 2026-12-07):** on a wide screen (768px and up), the five tabs (Overview, Boards, Notes, Reference, Steading) are switches, like the character screen's columns. Up to **3** can be shown side by side, in tab order, and at least one stays on. Switching on a fourth drops the one switched on longest ago. Boards get a double-width column. Opening a note from elsewhere switches its column on. The choice is kept on this device (`campaign-columns`). On a phone the tabs stay tabs.
+
 ### B3. Handing things to players
 - The GM can **export a single entry** (e.g. an arcanum with hidden parts, a custom item) as a file for a player to import (`GEAR.md` 3, `DATA_MODEL.md` 7).
 - Revealing a hidden part in v1: the GM reveals it and sends the updated entry/character file again.

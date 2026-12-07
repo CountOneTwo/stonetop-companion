@@ -898,5 +898,6 @@
   "steading.fileHint": "Every device keeps its own steading. Share it by file: export here, import on the other device (it replaces the steading there).",
   "steading.importError": "This is not a steading file.",
   "steading.importConfirm": "Replace this campaign's steading with the one in the file?",
-  "steading.imported": "Steading imported."
+  "steading.imported": "Steading imported.",
+  "campaign.columnsHint": "Columns shown (up to 3)"
 }

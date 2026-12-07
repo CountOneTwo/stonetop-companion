@@ -5,6 +5,8 @@
   Import your players' character files here; tap a name for the full sheet (‹ › there flips through
   the campaign's characters). Opponents: from Book II's monsters (with a count), your own quick one, or
   the finder's "Add to fight"; their attacks roll in the dice panel. Boards and notes join later.
+  On a wide screen the tabs are columns to switch on and off, up to 3 side by side, like the character
+  screen (step 8.4, decided 2026-12-07; kept on this device).
 -->
 <script lang="ts">
   import { onDestroy, onMount, untrack } from 'svelte'
@@ -84,10 +86,26 @@
     wideQuery.addEventListener('change', update)
     return () => wideQuery.removeEventListener('change', update)
   })
+  /** Wide screens (step 8.4): the tabs shown side by side, in tab order, at most 3, at least 1. */
+  const tabOrder: CampaignTab[] = ['players', 'boards', 'notes', 'reference', 'steading']
+  let columns: CampaignTab[] = $state(loadPref<CampaignTab[]>('campaign-columns', [loadPref<CampaignTab>('campaign-tab', 'players')]))
+  function toggleColumn(to: CampaignTab) {
+    let next = columns.includes(to) ? columns.filter((c) => c !== to) : [...columns, to]
+    if (!next.length) return
+    // A fourth pushes out the one switched on longest ago.
+    if (next.length > 3) next = next.slice(next.length - 3)
+    columns = next
+    savePref('campaign-columns', columns)
+  }
+  const ordered = $derived(tabOrder.filter((c) => columns.includes(c)))
+  const shown: CampaignTab[] = $derived(wide ? ordered : [tab])
   function show(to: typeof tab) {
     tab = to
     savePref('campaign-tab', to)
+    // Wide: "Open note" and the like bring their column in, if it isn't shown.
+    if (wide && !columns.includes(to)) toggleColumn(to)
   }
+  const tabLabel = (id: CampaignTab) => t(id === 'players' ? 'campaign.overviewTab' : id === 'steading' ? 'steading.title' : `campaign.${id}`)
   // "Open note" on an entry (step 6.8) shows the Notes tab.
   const openNotes = () => show('notes')
   notes.opener = openNotes
@@ -164,21 +182,32 @@
   {#if loaded && !campaign}
     <p>{t('common.notFound')}</p>
   {:else if campaign}
-    <div class="tabs" role="tablist">
-      <button type="button" role="tab" aria-selected={tab === 'players'} class:on={tab === 'players'} onclick={() => show('players')}>{t('campaign.overviewTab')}</button>
-      <button type="button" role="tab" aria-selected={tab === 'boards'} class:on={tab === 'boards'} onclick={() => show('boards')}>{t('campaign.boards')}</button>
-      <button type="button" role="tab" aria-selected={tab === 'notes'} class:on={tab === 'notes'} onclick={() => show('notes')}>{t('campaign.notes')}</button>
-      <button type="button" role="tab" aria-selected={tab === 'reference'} class:on={tab === 'reference'} onclick={() => show('reference')}>{t('campaign.reference')}</button>
-      <button type="button" role="tab" aria-selected={tab === 'steading'} class:on={tab === 'steading'} onclick={() => show('steading')}>{t('steading.title')}</button>
-      <button type="button" class="export" onclick={() => exportCampaign(campaignId)}>⇩ {t('campaignFile.export')}</button>
-    </div>
-    {#if tab === 'reference'}
+    {#if wide}
+      <div class="tabs" role="group" aria-label={t('tabs.columns')}>
+        {#each tabOrder as id (id)}
+          <button type="button" class="toggle" aria-pressed={columns.includes(id)} class:on={columns.includes(id)} onclick={() => toggleColumn(id)}>{tabLabel(id)}</button>
+        {/each}
+        <span class="columns-hint">{t('campaign.columnsHint')}</span>
+        <button type="button" class="export" onclick={() => exportCampaign(campaignId)}>⇩ {t('campaignFile.export')}</button>
+      </div>
+    {:else}
+      <div class="tabs" role="tablist">
+        {#each tabOrder as id (id)}
+          <button type="button" role="tab" aria-selected={tab === id} class:on={tab === id} onclick={() => show(id)}>{tabLabel(id)}</button>
+        {/each}
+        <button type="button" class="export" onclick={() => exportCampaign(campaignId)}>⇩ {t('campaignFile.export')}</button>
+      </div>
+    {/if}
+    <div class="columns" class:split={shown.length > 1} style:grid-template-columns={shown.length > 1 ? shown.map((c) => (c === 'boards' ? 'minmax(0, 2fr)' : 'minmax(0, 1fr)')).join(' ') : undefined}>
+    {#each shown as pane (pane)}
+    <section class="column" aria-label={tabLabel(pane)}>
+    {#if pane === 'reference'}
       <GmReference />
-    {:else if tab === 'steading'}
-      <SteadingView {campaignId} />
-    {:else if tab === 'boards'}
+    {:else if pane === 'steading'}
+      <SteadingView {campaignId} narrow={shown.length > 1} />
+    {:else if pane === 'boards'}
       <BoardsTab {sessions} {wide} />
-    {:else if tab === 'notes'}
+    {:else if pane === 'notes'}
       <NoteList gm hint={t('notes.gmHint')} />
     {:else}
     <header class="head">
@@ -214,6 +243,9 @@
       <p class="empty">{t('fight.none')}</p>
     {/if}
     {/if}
+    </section>
+    {/each}
+    </div>
   {/if}
 </main>
 
@@ -286,6 +318,44 @@
     .tabs .export {
       margin-bottom: var(--space-1);
     }
+  }
+  .columns-hint {
+    align-self: center;
+    font-size: var(--font-size-small);
+    color: var(--color-muted);
+  }
+  .tabs .toggle {
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-small);
+    margin-bottom: var(--space-1);
+    padding: var(--space-1) var(--space-3);
+  }
+  .tabs .toggle.on {
+    background: var(--color-accent);
+    border-color: var(--color-accent);
+    color: var(--color-on-accent);
+    font-weight: 700;
+  }
+  /* Side by side (step 8.4): the page widens, each column with a line between. */
+  .columns.split {
+    display: grid;
+    gap: 0;
+  }
+  .columns.split .column {
+    min-width: 0;
+    overflow-x: clip;
+    padding: 0 var(--space-3);
+    border-right: 1px solid var(--color-line);
+  }
+  .columns.split .column:first-child {
+    padding-left: 0;
+  }
+  .columns.split .column:last-child {
+    border-right: none;
+    padding-right: 0;
+  }
+  .page:has(.columns.split) {
+    max-width: none;
   }
   .tabs button.on {
     color: var(--color-accent);
