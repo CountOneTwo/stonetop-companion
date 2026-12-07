@@ -560,6 +560,7 @@
   }
   .buttons button {
     font: inherit;
+    white-space: nowrap;
     padding: var(--space-2) var(--space-4);
     border-radius: var(--radius-small);
     border: 1px solid var(--color-accent);

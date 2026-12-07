@@ -64,6 +64,20 @@
     background: var(--color-card);
     color: var(--color-ink);
   }
+  /* Phones: the dialog sits at the bottom, where a thumb reaches (decided 2026-12-07, the user). */
+  @media (max-width: 600px) {
+    dialog,
+    dialog.wide {
+      width: 100vw;
+      max-width: 100vw;
+      max-height: 88vh;
+      margin: auto 0 0;
+      border-radius: var(--radius) var(--radius) 0 0;
+    }
+    form {
+      padding-bottom: calc(var(--space-4) + env(safe-area-inset-bottom, 0px));
+    }
+  }
   dialog::backdrop {
     background: var(--color-backdrop);
   }

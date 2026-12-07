@@ -199,6 +199,8 @@
   }
   .buttons button {
     font: inherit;
+    /* One line each on a phone (decided 2026-12-07, the user): the middle button gives way. */
+    white-space: nowrap;
     padding: var(--space-2) var(--space-3);
     border-radius: var(--radius-small);
     border: 1px solid var(--color-line);
@@ -210,6 +212,9 @@
     cursor: default;
   }
   .buttons .pick {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
     border-color: var(--color-accent);
     color: var(--color-accent);
   }
