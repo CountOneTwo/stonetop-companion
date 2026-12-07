@@ -46,6 +46,7 @@
   <section>
     <h2>{t('about.fanTitle')}</h2>
     <p>{t('about.fan')}</p>
+    <p><a href="https://www.lampblackandbrimstone.com/" target="_blank" rel="noopener noreferrer">{t('about.publisherLink')}</a></p>
   </section>
 
   <section>

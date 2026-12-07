@@ -41,6 +41,18 @@ export const boxFixes: Fix[] = [
   // BATTERY prints a box after its name with a line (p. 575): ticked while the staff holds stored energy ("You cannot do this again until you use up the energy").
   { entry: 'move/azure-hand/battery', block: 'text-1', replace: (b) => [{ id: 'stored', type: 'track', label: { en: 'Energy stored', de: 'Energie gespeichert' }, style: 'boxes', maximum: 1, ...(b.hidden ? { hidden: true } : {}) }] },
   { entry: 'arcanum/blood-quenched-sword', block: 'consequence-1', replace: (b) => (b.type === 'checkbox' ? [{ ...b, timesTakeable: 3 }] : [b]) },
+  // More consequences printed with 2 or 3 boxes (checked in the rendered pages of Book II, p. 541–575, 2026-12-07).
+  { entry: 'arcanum/azure-hand', block: 'consequence-1', replace: (b) => (b.type === 'checkbox' ? [{ ...b, timesTakeable: 3 }] : [b]) },
+  { entry: 'arcanum/demonhide-cloak', block: 'consequence-1', replace: (b) => (b.type === 'checkbox' ? [{ ...b, timesTakeable: 2 }] : [b]) },
+  { entry: 'arcanum/demonhide-cloak', block: 'consequence-2', replace: (b) => (b.type === 'checkbox' ? [{ ...b, timesTakeable: 2 }] : [b]) },
+  { entry: 'arcanum/hungering-maw-of-hlad', block: 'consequence-1', replace: (b) => (b.type === 'checkbox' ? [{ ...b, timesTakeable: 3 }] : [b]) },
+  { entry: 'arcanum/ineffable-words', block: 'consequence-1', replace: (b) => (b.type === 'checkbox' ? [{ ...b, timesTakeable: 3 }] : [b]) },
+  { entry: 'arcanum/ineffable-words', block: 'consequence-2', replace: (b) => (b.type === 'checkbox' ? [{ ...b, timesTakeable: 2 }] : [b]) },
+  { entry: 'arcanum/ring-of-daagon', block: 'consequence-5', replace: (b) => (b.type === 'checkbox' ? [{ ...b, timesTakeable: 3 }] : [b]) },
+  { entry: 'arcanum/staff-of-the-lidless-orb', block: 'consequence-7', replace: (b) => (b.type === 'checkbox' ? [{ ...b, timesTakeable: 3 }] : [b]) },
+  { entry: 'arcanum/storm-markings', block: 'consequence-1', replace: (b) => (b.type === 'checkbox' ? [{ ...b, timesTakeable: 3 }] : [b]) },
+  { entry: 'arcanum/storm-markings', block: 'consequence-2', replace: (b) => (b.type === 'checkbox' ? [{ ...b, timesTakeable: 2 }] : [b]) },
+  { entry: 'arcanum/whispering-rocks', block: 'consequence-2', replace: (b) => (b.type === 'checkbox' ? [{ ...b, timesTakeable: 3 }] : [b]) },
   { entry: 'arcanum/blood-quenched-sword', block: 'consequence-5', strip: true, track: { id: 'sustenance', en: 'Sustenance', de: 'Sättigung', maximum: 3 } },
   { entry: 'move/blood-quenched-sword/a-flickering-flame', block: 'text-1', strip: true, track: { id: 'speed', en: 'Speed', de: 'Tempo', maximum: 3 } },
   { entry: 'move/demonhide-cloak/unholy-visage', block: 'text-1', strip: true, track: { id: 'guise', en: 'Guise', de: 'Maske', maximum: 3 } },

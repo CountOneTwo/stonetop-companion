@@ -174,9 +174,9 @@
           { "roll": "1-2", "en": "Small (needle, torc, ring, etc.)", "de": "Klein (Nadel, Halsreif, Ring usw.)", "as": "quality" },
           { "roll": "3-4", "en": "◇ (sword, scepter, crown, scroll, mummified hand, etc.)", "de": "◇ (Schwert, Zepter, Krone, Schriftrolle, mumifizierte Hand usw.)", "as": "quality" },
           { "roll": "5-6", "en": "◇◇ (shield, standard, urn, etc.)", "de": "◇◇ (Schild, Banner, Urne usw.)", "as": "quality" },
-          { "roll": "7-8", "en": "◇◇◇, cumbersome (bust, cauldron, coffer, tapestry, etc.)", "de": "◇◇◇, sperrig (Büste, Kessel, Truhe, Wandteppich usw.)", "as": "quality" },
-          { "roll": "9-10", "en": "immobile (hoard, tree, cave, statue, sarcophagus, etc.)", "de": "unbeweglich (Hort, Baum, Höhle, Statue, Sarkophag usw.)", "as": "quality" },
-          { "roll": "11-12", "en": "fragile and roll d10 again (egg, porcelain, mirror, device, etc.)", "de": "zerbrechlich, und noch einmal d10 würfeln (Ei, Porzellan, Spiegel, Apparat usw.)", "as": "quality", "rollAgain": true }
+          { "roll": "7-8", "en": "◇◇, <i>cumbersome</i> (bust, cauldron, coffer, tapestry, etc.)", "de": "◇◇, <i>sperrig</i> (Büste, Kessel, Truhe, Wandteppich usw.)", "as": "quality" },
+          { "roll": "9-10", "en": "<i>immobile</i> (hoard, tree, cave, statue, sarcophagus, etc.)", "de": "<i>unbeweglich</i> (Hort, Baum, Höhle, Statue, Sarkophag usw.)", "as": "quality" },
+          { "roll": "11-12", "en": "<i>fragile</i> and roll d10 again (egg, porcelain, mirror, device, etc.)", "de": "<i>zerbrechlich</i>, und noch einmal d10 würfeln (Ei, Porzellan, Spiegel, Apparat usw.)", "as": "quality", "rollAgain": true }
         ] },
         { "id": "sustains", "heading": { "en": "How it sustains them", "de": "Wie er sie erhält" }, "die": 12, "pick": 1, "options": [
           { "roll": "1-2", "en": "It hides their death/heart/soul", "de": "Er verbirgt ihren Tod/ihr Herz/ihre Seele", "as": "quality" },

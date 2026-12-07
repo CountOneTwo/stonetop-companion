@@ -232,7 +232,8 @@
             "en": "You are burned by the power you attempt to wield. Mark a debility and take 2d4 damage (ignores armor).",
             "de": "Die Macht, die du zu führen versuchst, verbrennt dich. Kreuze eine Schwächung an und erleide 2d4 Schaden (ignoriert Rüstung)."
           },
-          "hidden": true
+          "hidden": true,
+          "timesTakeable": 3
         },
         {
           "id": "consequence-2",
@@ -1669,7 +1670,8 @@
             "en": "You experience an overwhelming vision, from the point of view of a demon sewn into the Cloak. Ask the GM what you see and when you come to.",
             "de": "Dich überwältigt eine Vision aus der Sicht eines in den Umhang eingenähten Dämons. Frag die SL, was du siehst und wann du wieder zu dir kommst."
           },
-          "hidden": true
+          "hidden": true,
+          "timesTakeable": 2
         },
         {
           "id": "consequence-2",
@@ -1678,7 +1680,8 @@
             "en": "A number of seams fray and tear. The Cloak loses its powers until you sew a new piece of demon flesh into it.",
             "de": "Mehrere Nähte fransen aus und reißen. Der Umhang verliert seine Kräfte, bis du ein neues Stück Dämonenfleisch einnähst."
           },
-          "hidden": true
+          "hidden": true,
+          "timesTakeable": 2
         },
         {
           "id": "consequence-3",
@@ -2861,7 +2864,8 @@
             "en": "A powerful earthquake strikes the area. Each time you choose this option, the quake is longer, more powerful, more destructive.",
             "de": "Ein heftiges Erdbeben erschüttert die Gegend. Jedes Mal, wenn du diese Option wählst, ist das Beben länger, stärker, zerstörerischer."
           },
-          "hidden": true
+          "hidden": true,
+          "timesTakeable": 3
         },
         {
           "id": "consequence-2",
@@ -3446,7 +3450,8 @@
             "en": "The Word's power draws the attention of every magical being for miles around. They will recognize you on sight as the bearer of the Word.",
             "de": "Die Macht des Wortes zieht die Aufmerksamkeit jedes magischen Wesens im Umkreis vieler Kilometer auf sich. Sie erkennen dich auf den ersten Blick als Träger des Wortes."
           },
-          "hidden": true
+          "hidden": true,
+          "timesTakeable": 3
         },
         {
           "id": "consequence-2",
@@ -3455,7 +3460,8 @@
             "en": "The power of the Word overflows, affecting every possible target within <i>far</i> range to violent effect.",
             "de": "Die Macht des Wortes quillt über und trifft jedes mögliche Ziel in <i>ferner</i> Entfernung mit heftiger Wirkung."
           },
-          "hidden": true
+          "hidden": true,
+          "timesTakeable": 2
         },
         {
           "id": "consequence-3",
@@ -6330,7 +6336,8 @@
             "en": "1d6 sinkholes appear within a few miles of you. At the bottom of each, a megalith protrudes from standing water, attended by servants of Daagon.",
             "de": "1d6 Erdfälle tun sich im Umkreis einiger Kilometer um dich auf. Am Grund jedes einzelnen ragt ein Megalith aus stehendem Wasser, bewacht von Dienern Daagons."
           },
-          "hidden": true
+          "hidden": true,
+          "timesTakeable": 3
         },
         {
           "id": "consequence-6",
@@ -7548,7 +7555,8 @@
             "en": "You become aware of El'rash-Orra, the Many Eyes, gazing up at you from Below. It whispers to you a task; refuse it—now or later—and the Lidless Orb goes dark, useless to you.",
             "de": "Du wirst dir El'rash-Orras bewusst, der Vielen Augen, die aus der Tiefe zu dir heraufstarren. Sie flüstert dir eine Aufgabe zu; verweigere sie – jetzt oder später – und das Lidlose Auge wird dunkel und für dich nutzlos."
           },
-          "hidden": true
+          "hidden": true,
+          "timesTakeable": 3
         }
       ],
       "links": [
@@ -7804,7 +7812,8 @@
             "en": "Lightning begins to arc off of you, striking objects and creatures nearby at random for 2d6 damage (<i>near</i>, <i>forceful</i>, <i>loud</i>, ignores armor). This lasts until you calm down.",
             "de": "Blitze beginnen von dir abzuspringen und treffen zufällig Gegenstände und Kreaturen in der Nähe für 2d6 Schaden (<i>kurz</i>, <i>wuchtig</i>, <i>laut</i>, ignoriert Rüstung). Das hält an, bis du dich beruhigst."
           },
-          "hidden": true
+          "hidden": true,
+          "timesTakeable": 3
         },
         {
           "id": "consequence-2",
@@ -7813,7 +7822,8 @@
             "en": "A gale of winds forms around you, as with Chosen of the Storm-bringer (even if you can't normally use that move). You can't dismiss it easily; the effects (including the disadvantage) continue until you calm down.",
             "de": "Ein Sturmwind bildet sich um dich, wie bei Erwählter des Sturmbringers (selbst wenn du diesen Spielzug normalerweise nicht nutzen kannst). Du kannst ihn nicht einfach auflösen; die Wirkungen (einschließlich des Nachteils) halten an, bis du dich beruhigst."
           },
-          "hidden": true
+          "hidden": true,
+          "timesTakeable": 2
         },
         {
           "id": "consequence-3",
@@ -8744,7 +8754,8 @@
             "en": "The dark spirit in the rock you were using escapes, manifesting in the world. Cross off the Shadow Magic option that you just used until you force or convince the spirit to return to the rock.",
             "de": "Der dunkle Geist in dem Felsen, den du benutzt hast, entkommt und manifestiert sich in der Welt. Streiche die Option von Schattenmagie, die du gerade benutzt hast, bis du den Geist zwingst oder überredest, in den Felsen zurückzukehren."
           },
-          "hidden": true
+          "hidden": true,
+          "timesTakeable": 3
         },
         {
           "id": "consequence-3",

@@ -124,3 +124,17 @@ describe('an arcanum’s moves for the Moves tab', () => {
     expect(rules.blocks[0].type === 'text' && rules.blocks[0].text.en).toMatch(/^When you <b><i>gaze deeply/)
   })
 })
+
+describe('consequences printed with several boxes (Book II p. 541–575, checked 2026-12-07)', () => {
+  it('can be marked as often as the book prints boxes', () => {
+    const boxes = (id: string, block: string) => (entry(id)?.blocks.find((b) => b.id === block) as { timesTakeable?: number } | undefined)?.timesTakeable ?? 1
+    const printed: [string, string, number][] = [
+      ['arcanum/blood-quenched-sword', 'consequence-1', 3], ['arcanum/azure-hand', 'consequence-1', 3], ['arcanum/azure-hand', 'consequence-2', 1],
+      ['arcanum/demonhide-cloak', 'consequence-1', 2], ['arcanum/demonhide-cloak', 'consequence-2', 2], ['arcanum/hungering-maw-of-hlad', 'consequence-1', 3],
+      ['arcanum/ineffable-words', 'consequence-1', 3], ['arcanum/ineffable-words', 'consequence-2', 2], ['arcanum/ring-of-daagon', 'consequence-5', 3],
+      ['arcanum/staff-of-the-lidless-orb', 'consequence-7', 3], ['arcanum/storm-markings', 'consequence-1', 3], ['arcanum/storm-markings', 'consequence-2', 2],
+      ['arcanum/whispering-rocks', 'consequence-2', 3],
+    ]
+    for (const [id, block, times] of printed) expect(boxes(id, block), `${id} ${block}`).toBe(times)
+  })
+})

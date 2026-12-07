@@ -825,6 +825,7 @@
   "about.changesLicenseEnd": ". The app’s code is under the MIT license.",
   "about.fanTitle": "A fan-made companion",
   "about.fan": "Stonetop Companion is a fan-made companion app. It is not affiliated with, endorsed or sponsored by Jeremy Strandberg or Lampblack & Brimstone. To play Stonetop, get the books.",
+  "about.publisherLink": "Lampblack & Brimstone, the publisher (www.lampblackandbrimstone.com)",
   "about.appTitle": "This app",
   "about.repository": "The app’s code and content files on GitHub",
   "about.version": "Version {version}"

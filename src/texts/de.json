@@ -825,6 +825,7 @@
   "about.changesLicenseEnd": ". Der Code der App steht unter der MIT-Lizenz.",
   "about.fanTitle": "Eine Fan-App",
   "about.fan": "Stonetop Companion ist eine von Fans gemachte Begleit-App. Sie steht in keiner Verbindung zu Jeremy Strandberg oder Lampblack & Brimstone und wird von ihnen weder unterstützt noch gesponsert. Um Stonetop zu spielen, besorge dir die Bücher.",
+  "about.publisherLink": "Lampblack & Brimstone, der Verlag (www.lampblackandbrimstone.com)",
   "about.appTitle": "Diese App",
   "about.repository": "Code und Inhaltsdateien der App auf GitHub",
   "about.version": "Version {version}"
