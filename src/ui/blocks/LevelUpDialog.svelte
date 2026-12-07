@@ -10,6 +10,7 @@
 <script lang="ts">
   import type { Entry } from '../../core/model'
   import { textIn } from '../../core/model'
+  import { tailoredEntry } from '../../core/tailor'
   import { evenLevelExtras, levelState, levelUpChanges, newMoveChoices, takenMoves } from '../../core/levelUp'
   import type { ValueChange } from '../../core/creation'
   import { bookLanguage } from '../../texts/language.svelte'
@@ -33,7 +34,11 @@
   /** How often each move offered was taken when the list opened (for Undo). */
   let countsAtStart: Record<string, number> = {}
 
-  const levelUpMove = $derived(sheet.entry('move/level-up'))
+  // The move as this character reads it: the steps for other playbooks left out (step 8.5f, core/tailor.ts).
+  const levelUpMove = $derived.by(() => {
+    const move = sheet.entry('move/level-up')
+    return move && sheet.playbookId ? tailoredEntry(move, { playbookId: sheet.playbookId, insertIds: sheet.insertIds ?? [], values: sheet.values }, sheet.entry) : move
+  })
   const now = $derived(levelState(playbook, sheet.values))
   const offeredMoves = $derived([...choices.playbook, ...choices.inserts.flatMap((g) => g.moves), ...(extras.invocations ?? [])])
   const allChoiceIds = $derived(offeredMoves.map((m) => m.id))

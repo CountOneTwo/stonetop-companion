@@ -7,7 +7,8 @@
   a sheet zone, a follower, a steading section. `also`: more keys whose notes are shown (not added to).
   `rail` (step 8.5c, decided 2026-12-07, the user): the strip down a card's right edge (RailCard): a
   faint 🗒+ that is always there, then one 🗒 per note stacked downward; the first words of each title
-  show when the card is wide enough. Otherwise a row, as on the notes list.
+  show when the card is wide enough. Otherwise a row, as on the notes list. `rail` with `row` (step 8.5f):
+  the same borderless icons side by side, for a strip lying in a header line.
 -->
 <script lang="ts">
   import { noteTitle } from '../../../core/notes'
@@ -15,7 +16,7 @@
   import { t } from '../../../texts/texts'
   import { notes } from '../../notes.svelte'
 
-  let { entryId, also = [], add = true, rail = false }: { entryId: string; also?: string[]; add?: boolean; rail?: boolean } = $props()
+  let { entryId, also = [], add = true, rail = false, row = false }: { entryId: string; also?: string[]; add?: boolean; rail?: boolean; row?: boolean } = $props()
 
   /** Each linked note with the key it's linked by (so Unlink takes off the right link). */
   const linked = $derived.by(() => {
@@ -84,7 +85,7 @@
 {/snippet}
 
 {#if notes.scope && (linked.length || add)}
-  <div class="links" class:rail>
+  <div class="links" class:rail class:row>
     {#if rail && add}{@render addButton()}{/if}
     {#each linked as { note, key } (note.id)}
       <span class="holder" role="presentation" onpointerenter={(e) => e.pointerType === 'mouse' && hover(note)} onpointerleave={(e) => e.pointerType === 'mouse' && hover(undefined)}>
@@ -159,6 +160,11 @@
     align-items: flex-end;
     gap: 2px;
     margin: 0;
+  }
+  .rail.row {
+    flex-direction: row-reverse;
+    flex-wrap: wrap;
+    align-items: center;
   }
   .rail .icon,
   .rail .add {

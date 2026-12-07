@@ -13,7 +13,9 @@
   the hidden side's only once revealed (ArcanumMoves, decided 2026-12-06).
   Step 8.5e (decided 2026-12-07, the user): drag the category chips to set the order of the lists
   (a long press first on a touch screen), and "Names only" folds every move to its name and 🎲 (EntryCard,
-  foldContext.ts); both remembered per character, with the moves you unfolded.
+  foldContext.ts); both remembered per character, with the moves you unfolded. Step 8.5f: the background is
+  an EntryCard too (its name in the card, under a plain "From background" heading), so it folds like a
+  move (id 'background' in the unfolded list) and takes notes on the playbook's background part.
 -->
 <script lang="ts">
   import type { Character, CheckboxBlock, ChoiceBlock, Entry } from '../../../core/model'
@@ -36,6 +38,7 @@
   import ArcanumMoves from './ArcanumMoves.svelte'
   import { arcanumMoves } from '../../../core/arcana'
   import { provideFold } from '../../blocks/foldContext'
+  import { linkKey } from '../../../core/notes'
 
   let { character }: { character: Character } = $props()
   const sheet = useSheet()
@@ -164,7 +167,10 @@
     const choice = playbook?.blocks.find((b): b is ChoiceBlock => b.type === 'choice' && b.id === 'background')
     const id = playbook ? backgroundOf(playbook, sheet.values) : undefined
     const option = choice?.options.find((o) => o.id === id)
-    return playbook && option?.details?.length ? { playbook, option, details: option.details } : undefined
+    if (!playbook || !option?.details?.length) return undefined
+    // Drawn as a card of its own (step 8.5f): the option's name and its text, the playbook's values.
+    const card: Entry = { ...playbook, id: 'background', kind: playbook.kind, name: option.label, blocks: option.details }
+    return { playbook, option, details: option.details, card }
   })
   const backgroundShown = $derived.by(() => {
     if (!background) return false
@@ -214,13 +220,13 @@
 {#if background && backgroundShown}
   <section>
     <h3>
-      {t('moves.fromBackground')}: {textIn(background.option.label, bookLanguage())}
+      {t('moves.fromBackground')}
       {#if hidden.includes('background')}
         <span class="hidden-note">{t('moves.hiddenCategory')}</span>
         <button type="button" class="show" onclick={() => toggle('background')}>{t('moves.showCategory')}</button>
       {/if}
     </h3>
-    <div class="background"><BlockList blocks={background.details} entryId={background.playbook.id} owner={background.option.label.en} /></div>
+    <EntryCard entry={background.card} part={{ entryId: background.playbook.id, owner: background.option.label.en, noteKey: linkKey({ kind: 'block', entryId: background.playbook.id, blockId: 'background' }) }} />
   </section>
 {/if}
 {:else if categoryOf(id) && listed.includes(categoryOf(id)!)}
@@ -321,12 +327,6 @@
   }
   .rest {
     margin-top: var(--space-2);
-  }
-  .background {
-    background: var(--color-card);
-    border: 1px solid var(--color-line);
-    border-radius: var(--radius);
-    padding: var(--space-1) var(--space-3);
   }
   .list {
     display: flex;

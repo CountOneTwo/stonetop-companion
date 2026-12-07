@@ -4,6 +4,8 @@
   stacked downward. Nothing appears or moves on hover; with many notes the strip grows and the card
   gets taller. Used by every card that can take notes; a card inside another card (a move's choice)
   draws no second strip.
+  `header` (step 8.5f, the Sheet tab's zones): the strip lies in that header line instead, as a row at
+  its right end, so it takes no width from the content below (the Stats zone on a phone).
 -->
 <script lang="ts" module>
   const railed = Symbol('railed')
@@ -21,6 +23,7 @@
     noteKey,
     also = [],
     report,
+    header,
     children,
   }: {
     /** What a note links to (core/notes.ts linkKey). */
@@ -29,6 +32,8 @@
     also?: string[]
     /** A book entry: its ⚑ Report a problem. */
     report?: Entry
+    /** A header line: the strip goes at its right end instead of down the edge. */
+    header?: Snippet
     children: Snippet
   } = $props()
   const inner = getContext<boolean>(railed) ?? false
@@ -37,6 +42,16 @@
 </script>
 
 {#if inner || (!notes.scope && !flag)}
+  {#if header}{@render header()}{/if}
+  {@render children()}
+{:else if header}
+  <div class="rail-head">
+    <div class="main">{@render header()}</div>
+    <div class="strip row">
+      {#if flag}<button type="button" class="report" title={t('report.button')} aria-label={t('report.button')} onclick={() => reports.open(flag)}>⚑</button>{/if}
+      <NoteLinks entryId={noteKey} {also} rail row />
+    </div>
+  </div>
   {@render children()}
 {:else}
   <div class="rail-card">
@@ -66,6 +81,19 @@
     align-items: flex-end;
     gap: 2px;
     margin-right: calc(-1 * var(--space-2));
+  }
+  .rail-head {
+    container: railcard / inline-size;
+    display: flex;
+    align-items: flex-end;
+    gap: var(--space-1);
+  }
+  .strip.row {
+    flex-direction: row;
+    align-items: center;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    margin-right: 0;
   }
   .report {
     border: none;

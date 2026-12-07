@@ -3,7 +3,7 @@
   equal weight, nothing read as belonging together): a small label above one frame; inside it the
   tiles are soft patches without outlines. Tiles read --tile-* and cards --card-* (falling back to
   their own outlined look outside a zone, e.g. on the Playbook tab). `noteKey`: notes on the zone
-  (step 8.5c), in the strip down its right edge.
+  (step 8.5c); since step 8.5f in the label's line, so the strip takes no width from the zone's content.
 -->
 <script lang="ts">
   import type { Snippet } from 'svelte'
@@ -12,23 +12,18 @@
   let { label, noteKey, children }: { label: string; noteKey?: string; children: Snippet } = $props()
 </script>
 
+{#snippet heading()}<h3>{label}</h3>{/snippet}
+
 <section class="zone" aria-label={label}>
-  <h3>{label}</h3>
-  <div class="frame">
-    {#if noteKey}
-      <RailCard {noteKey}><div class="stack">{@render children()}</div></RailCard>
-    {:else}
-      {@render children()}
-    {/if}
-  </div>
+  {#if noteKey}
+    <RailCard {noteKey} header={heading}><div class="frame">{@render children()}</div></RailCard>
+  {:else}
+    {@render heading()}
+    <div class="frame">{@render children()}</div>
+  {/if}
 </section>
 
 <style>
-  .stack {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-2);
-  }
   .zone {
     margin: var(--space-4) 0 var(--space-3);
   }

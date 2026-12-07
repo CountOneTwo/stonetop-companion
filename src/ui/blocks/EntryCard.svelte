@@ -6,7 +6,13 @@
   its true name (step 5.3); the heading that would repeat the title isn't drawn again.
   Untaken moves are drawn lighter when `dimUntaken` is set (Moves tab and the playbook's move list on a character, INTERFACE.md A2).
   Names-only mode on the Moves tab (step 8.5e, foldContext.ts): folded, a card is one line with ▸, the
-  name, its 🎲 and a faint 🗒 when notes are linked; ▾ folds it again.
+  name, its 🎲 and a faint 🗒 when notes are linked; ▾ folds it again. Step 8.5f: the ▸ / ▾ is one
+  button in the card's left gutter in both states, a drawn chevron (font triangles looked broken on
+  phones), 44px tall, and the name starts at the same place folded or not.
+  `part` (step 8.5f, the Moves tab's background): the card shows a part of another entry (the
+  background option of a playbook); its blocks' values, rolls and notes belong to that entry.
+  On a character (step 8.5f) the text is tailored to it (core/tailor.ts: Level Up's steps for other
+  playbooks left out); elsewhere (library, finder) the full book text.
 -->
 <script lang="ts">
   import type { CheckboxBlock, Entry, RollBlock } from '../../core/model'
@@ -22,9 +28,22 @@
   import { useSheet } from './sheetContext'
   import RailCard from './RailCard.svelte'
   import RollButtons from './RollButtons.svelte'
+  import { tailoredEntry } from '../../core/tailor'
 
-  let { entry, dimUntaken = false }: { entry: Entry; dimUntaken?: boolean } = $props()
+  let {
+    entry: given,
+    dimUntaken = false,
+    part,
+  }: {
+    entry: Entry
+    dimUntaken?: boolean
+    /** A part of another entry: whose values the blocks use, the option they belong to, the note key. */
+    part?: { entryId: string; owner?: string; noteKey: string }
+  } = $props()
   const sheet = useSheet()
+  const entry = $derived(sheet.playbookId ? tailoredEntry(given, { playbookId: sheet.playbookId, insertIds: sheet.insertIds ?? [], values: sheet.values }, sheet.entry) : given)
+  const valuesId = $derived(part?.entryId ?? entry.id)
+  const noteKey = $derived(part?.noteKey ?? entry.id)
   // A move's first block is the box that says it's taken; its label is the move's name.
   const box = $derived(entry.blocks[0]?.type === 'checkbox' ? (entry.blocks[0] as CheckboxBlock) : undefined)
   const taken = $derived(box ? timesTicked(sheet.values[valueReference(entry.id, box.id)], box.startsChecked) > 0 : true)
@@ -35,25 +54,27 @@
   const foldable = $derived(!!fold?.on())
   const folded = $derived(foldable && !fold?.open(entry.id))
   const rolls = $derived(entry.blocks.filter((b): b is RollBlock => b.type === 'roll'))
-  const noteCount = $derived(folded && notes.scope ? notes.linkedTo(entry.id).length : 0)
+  const noteCount = $derived(folded && notes.scope ? notes.linkedTo(noteKey).length : 0)
 </script>
 
 <article class="card" class:dim={dimUntaken && !taken} class:foldable class:folded id={entry.id}>
+  {#if foldable}
+    <button type="button" class="fold" aria-expanded={!folded} aria-label={t(folded ? 'moves.unfold' : 'moves.fold')} title={t(folded ? 'moves.unfold' : 'moves.fold')} onclick={() => fold?.toggle(entry.id)}><span class="chevron" aria-hidden="true"></span></button>
+  {/if}
   {#if folded}
     <div class="line">
-      <button type="button" class="name" aria-expanded="false" title={t('moves.unfold')} onclick={() => fold?.toggle(entry.id)}><span class="arrow" aria-hidden="true">▸</span><BookText text={title} /></button>
+      <button type="button" class="name" aria-expanded="false" title={t('moves.unfold')} onclick={() => fold?.toggle(entry.id)}><BookText text={title} /></button>
       {#if noteCount}<span class="has-notes" title={t('moves.hasNotes', { count: noteCount })}>🗒</span>{/if}
-      {#each rolls as roll (roll.id)}<RollButtons block={roll} entryId={entry.id} />{/each}
+      {#each rolls as roll (roll.id)}<RollButtons block={roll} entryId={valuesId} />{/each}
     </div>
   {:else}
-    {#if foldable}<button type="button" class="arrow fold" aria-expanded="true" aria-label={t('moves.fold')} title={t('moves.fold')} onclick={() => fold?.toggle(entry.id)}>▾</button>{/if}
-    <RailCard noteKey={entry.id} report={entry}>
+    <RailCard {noteKey} report={part ? undefined : entry}>
       {#if box}
         <CheckboxView block={box} entryId={entry.id} big />
       {:else}
         <h4><BookText text={title} /></h4>
       {/if}
-      <div class="body"><BlockList blocks={rest} entryId={entry.id} /></div>
+      <div class="body"><BlockList blocks={rest} entryId={valuesId} owner={part?.owner ?? ''} /></div>
     </RailCard>
   {/if}
 </article>
@@ -76,32 +97,53 @@
   .body :global(p) {
     margin: var(--space-1) 0;
   }
-  /* Names-only mode: a gutter on the left for ▸ / ▾, so names line up folded or not. */
+  /* Names-only mode: a gutter on the left for the fold button, so names line up folded or not. */
   .foldable {
-    padding-left: 1.6rem;
+    padding-left: 2.25rem;
   }
   .folded {
     padding-top: 2px;
     padding-bottom: 2px;
   }
-  .arrow {
-    color: var(--color-muted);
-    font-size: var(--font-size-small);
-  }
+  /* One button in both states: the gutter's width, 44px tall (the folded line is as tall), the
+     chevron centred 22px from the top either way. */
   .fold {
     position: absolute;
-    left: 0.35rem;
-    top: var(--space-2);
+    left: 0;
+    top: 0;
+    width: 2.25rem;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     border: none;
     background: none;
+    border-radius: var(--radius) 0 0 var(--radius);
+    color: var(--color-muted);
     cursor: pointer;
-    padding: 2px;
+    padding: 0;
+  }
+  .fold:hover,
+  .fold:focus-visible {
+    color: var(--color-accent);
+    background: var(--color-paper);
+  }
+  .chevron {
+    width: 0.5rem;
+    height: 0.5rem;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform: translateY(-2px) rotate(45deg);
+  }
+  .folded .chevron {
+    transform: translateX(-2px) rotate(-45deg);
   }
   .line {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     gap: 0 var(--space-2);
+    min-height: 40px;
   }
   .name {
     flex: 1;
@@ -109,7 +151,6 @@
     display: flex;
     align-items: baseline;
     gap: var(--space-2);
-    margin-left: -1.25rem;
     border: none;
     background: none;
     color: var(--color-accent);
