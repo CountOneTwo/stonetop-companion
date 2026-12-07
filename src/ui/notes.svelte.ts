@@ -15,7 +15,15 @@ class Notes {
   scope: Scope | undefined = $state.raw()
   /** The note to unfold and scroll to ("Open note", step 6.8); the note list clears it. */
   focus: string | undefined = $state()
-  /** How the open screen shows its notes (the campaign's Notes tab, the character's Story tab). */
+  /** The note open in the pop-up, where it was opened, and whether it was just made (step 8.5d). */
+  popup: { id: string; x: number; y: number; fresh?: boolean } | undefined = $state()
+
+  /** Opens a note in the pop-up under the element clicked. */
+  edit(id: string, from: Element | undefined, fresh = false): void {
+    const r = from?.getBoundingClientRect()
+    this.popup = { id, x: r ? r.left + r.width / 2 : window.innerWidth / 2, y: r ? r.bottom + 6 : window.innerHeight / 4, fresh }
+  }
+  /** How the open screen shows its notes (the campaign's Notes tab, the character's Notes tab). */
   opener: (() => void) | undefined
 
   /** "Open note": the screen shows its notes with this one unfolded. */
@@ -43,6 +51,7 @@ class Notes {
       this.holder = undefined
       this.scope = undefined
       this.list = []
+      this.popup = undefined
     }
   }
 

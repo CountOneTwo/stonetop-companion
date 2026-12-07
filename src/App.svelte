@@ -13,6 +13,7 @@
   import CampaignScreen from './ui/screens/CampaignScreen.svelte'
   import ReportDialogs from './ui/screens/ReportDialogs.svelte'
   import GiveDialog from './ui/screens/GiveDialog.svelte'
+  import NotePopup from './ui/screens/notes/NotePopup.svelte'
   import AboutScreen from './ui/screens/AboutScreen.svelte'
   import SteadingScreen from './ui/screens/SteadingScreen.svelte'
 </script>
@@ -38,3 +39,4 @@
 {/if}
 <ReportDialogs />
 <GiveDialog />
+<NotePopup />

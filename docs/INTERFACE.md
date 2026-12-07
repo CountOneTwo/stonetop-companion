@@ -35,17 +35,21 @@ On a phone, a character is split into **six tabs** along the bottom of the scree
 | **Moves** | **Every move a player can make** (decided 2026-12-05): basic, special, your playbook's, your inserts'. First, **From background** (added 2026-12-06, the user): the background picked with its text, since some backgrounds are a move of their own (the Heavy's Sheriff), rollable there. A row of **checkboxes on top** shows/hides each category (remembered per character). Taken playbook moves first, untaken greyed out; each laid out like the Playbook tab's move list. A **search box** on top filters every category shown (decided 2026-12-06). Roll buttons. |
 | **Gear** | Inventory with use boxes and the load total; **+ Add** opens the gear picker (`GEAR.md`). Arcana appear here too: at the end, each as a card, with **+ Arcanum** (step 5.3, `GEAR.md` 4a). |
 | **Inserts** (decided 2026-12-05) | Each attached insert **in full, in book form** (changed 2026-12-06: the cards with only a few parts were not usable), a sub-tab per insert when there are several, **remove** (asks first) under it and **+ Add insert** below. |
-| **Story** | What doesn't change often: background, origin, look, drive, the playbook's other fill-ins. Inserts' non-move parts (e.g. an animal companion's details) appear here as their own sections. Plus the player's **session notes** (A2c). |
+| **Notes** (added 2026-12-07, step 8.5d, the user) | The player's own **session notes** (A2c), as a tab of their own instead of at the bottom of the Story tab. |
+| **Story** | What doesn't change often: background, origin, look, drive, the playbook's other fill-ins. Inserts' non-move parts (e.g. an animal companion's details) appear here as their own sections. |
 
 **Death's Door at 0 HP** (decided 2026-12-06, the user): when HP drops to 0, a red card appears on the Sheet under HP with Death's Door (Book I p. 233) and its 🎲 roll +nothing; below it, what of the character's own changes the move (a taken move such as the Heavy's Hard to Kill or Unstoppable, the Would-be Hero's Never Gonna Keep Me Down, or the Destined background), with the text that says how. ✕ closes it (the GM may rule otherwise); HP back above 0 takes it away. On the GM's player card, a character at 0 HP has a **☠ Death's Door** button that unfolds the same text (no roll there: the player rolls).
 
 Opening a character shows **the tab that was open last time** (decided 2026-12-05).
+
+**Eight tabs on a phone** (step 8.5d, decided 2026-12-07, the user): the bottom bar **scrolls sideways** when the tabs don't fit; each tab keeps a size you can hit, and the open tab is scrolled into view.
 
 ### A2c. Session notes (decided 2026-12-05)
 - The player's own notes, as a list of **dated entries**, one per session, newest first. "+ New session note" starts today's.
 - Free text; belongs to the character (so it travels with the character file). Can link to entries (C1).
 - *(proposed)* Placed at the bottom of the Story tab, to keep the number of tabs small on a phone.
 - **As built (step 6.7, decided 2026-12-06, the user):** at the bottom of the Story tab, **Session notes**: "+ New session note" starts today's; each note has a title (the date shows until you give one), the session date and plain text with line breaks, saved as you type; newest first, the newest unfolded. **Private**: kept on this device and *not* in the character file (this replaces "travels with the character file" above); only your own "Back up everything" keeps them.
+- **Own tab (step 8.5d, decided 2026-12-07, the user):** the notes moved from the Story tab to their own **Notes** tab (A2); "Open in notes" goes there.
 
 A **dice button** is always visible in the corner: it opens the roll history (`DICE.md` 4).
 
@@ -163,6 +167,7 @@ It is saved in the campaign record (`campaign.steading`), so the campaign file a
   - follower cards (the same notes as the follower's box on the insert page);
   - the Sheet tab's zones (Condition, Stats, Fight, Gear) and every steading section;
   - board cards (also showing the notes on their entry, opponent or character);
+- **The note pop-up (step 8.5d, decided 2026-12-07, the user):** 🗒+ → "New note" no longer sends you to the notes: the new note opens in a **pop-up right where you clicked** (like the dice pop-up), with title, date, text and links, saved as you type and the title ready to type into. A **tap on a linked 🗒** opens the same pop-up to read and change it (hovering on a PC still shows the short preview). **Open in notes** goes to the full list. ✕, Esc or a tap outside closes it; a new note left empty is thrown away.
   - player and opponent cards;
   - the Reference tab's GM moves and content card.
 

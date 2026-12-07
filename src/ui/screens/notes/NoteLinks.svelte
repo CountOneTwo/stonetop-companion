@@ -1,7 +1,7 @@
 <!--
   Notes linked to something (step 6.8, INTERFACE.md C1, decided 2026-12-05): a small 🗒 with each
-  linked note's title wherever it appears; hovering (PC) or tapping (phone) shows the note's text in a
-  small popup with "Open note". "+ Note" links a new note or one you already have. Only the notes in
+  linked note's title wherever it appears; hovering (PC) shows the note's text in a small preview with
+  "Open note"; a click or tap opens it in the note pop-up to read and change (step 8.5d). "+ Note" links a new note or one you already have. Only the notes in
   reach of this screen: a player's own on their character, the GM's in a campaign they run.
   `entryId` is a link key (core/notes.ts): an entry, a part of one, a character, a board card, a note,
   a sheet zone, a follower, a steading section. `also`: more keys whose notes are shown (not added to).
@@ -44,25 +44,23 @@
   function hover(note: Note | undefined) {
     if (!pinned) popup = note?.id
   }
-  function tap(note: Note) {
-    if (popup === note.id && pinned) {
-      popup = undefined
-      pinned = false
-    } else {
-      popup = note.id
-      pinned = true
-    }
+  /** A click or tap: the note in the pop-up, to read and change (step 8.5d). */
+  function tap(note: Note, event: MouseEvent) {
+    close()
+    notes.edit(note.id, event.currentTarget as Element)
   }
   function close() {
     popup = undefined
     pinned = false
   }
+  let addButtonElement: HTMLElement | undefined = $state()
+  /** A new note, linked here, opened in the pop-up where 🗒+ was clicked (step 8.5d). */
   async function newNote() {
     menu = false
     const note = await notes.create()
     if (!note) return
     await notes.link(note.id, entryId)
-    notes.openNote(note.id)
+    notes.edit(note.id, addButtonElement, true)
   }
   async function linkTo(note: Note) {
     menu = false
@@ -73,7 +71,7 @@
 
 {#snippet addButton()}
   <span class="holder add-holder">
-    <button type="button" class="add compact" aria-expanded={menu} aria-label={t('notes.linkNote')} title={t('notes.linkNote')} onclick={() => (menu = !menu)}>{rail ? '🗒+' : `+ ${t('notes.note')}`}</button>
+    <button bind:this={addButtonElement} type="button" class="add compact" aria-expanded={menu} aria-label={t('notes.linkNote')} title={t('notes.linkNote')} onclick={() => (menu = !menu)}>{rail ? '🗒+' : `+ ${t('notes.note')}`}</button>
     {#if menu}
       <div class="popup menu" role="menu">
         <button type="button" role="menuitem" onclick={newNote}>+ {t('notes.newLinked')}</button>
@@ -90,7 +88,7 @@
     {#if rail && add}{@render addButton()}{/if}
     {#each linked as { note, key } (note.id)}
       <span class="holder" role="presentation" onpointerenter={(e) => e.pointerType === 'mouse' && hover(note)} onpointerleave={(e) => e.pointerType === 'mouse' && hover(undefined)}>
-        <button type="button" class="icon compact" aria-expanded={popup === note.id} aria-label={noteTitle(note)} title={noteTitle(note)} onclick={() => tap(note)}>🗒<span class="title">{rail ? short(noteTitle(note)) : noteTitle(note)}</span></button>
+        <button type="button" class="icon compact" aria-expanded={popup === note.id} aria-label={noteTitle(note)} title={noteTitle(note)} onclick={(event) => tap(note, event)}>🗒<span class="title">{rail ? short(noteTitle(note)) : noteTitle(note)}</span></button>
         {#if popup === note.id && shownNote}
           <div class="popup" role="dialog" aria-label={noteTitle(shownNote)}>
             <p class="head"><strong>{noteTitle(shownNote)}</strong> <span class="muted">{shownNote.sessionDate}</span></p>

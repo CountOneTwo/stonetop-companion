@@ -5,7 +5,7 @@
 export type BlockValue = boolean | number | string | string[]
 
 /** The character's tabs (INTERFACE.md A2). */
-export type CharacterTab = 'playbook' | 'sheet' | 'moves' | 'gear' | 'inserts' | 'story' | 'steading'
+export type CharacterTab = 'playbook' | 'sheet' | 'moves' | 'gear' | 'inserts' | 'notes' | 'story' | 'steading'
 
 /** One item the character carries. The same book item can be carried twice. */
 export type InventoryItem = {

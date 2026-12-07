@@ -31,6 +31,7 @@
   import { dice } from '../dice.svelte'
   import SheetTab from './character/SheetTab.svelte'
   import StoryTab from './character/StoryTab.svelte'
+  import NoteList from './notes/NoteList.svelte'
   import SteadingView from './steading/SteadingView.svelte'
   import { steadings } from '../steadings.svelte'
   import TopBar from './TopBar.svelte'
@@ -95,8 +96,8 @@
       }
       // The notes in reach (steps 6.7–6.8): the GM's of a campaign you run, else the character's own.
       releaseNotes = notes.open({ campaignId: character.campaignId, owner: campaign?.role === 'run' ? { type: 'gm' } : { type: 'character', characterId: character.id } })
-      // "Open note" (step 6.8): a player's notes are on the Story tab; the GM's on the campaign screen.
-      const opener = campaign?.role === 'run' ? () => go({ screen: 'campaign', campaignId: campaign.id }) : () => openStory()
+      // "Open note" (step 6.8): a player's notes are on their Notes tab (step 8.5d); the GM's on the campaign screen.
+      const opener = campaign?.role === 'run' ? () => go({ screen: 'campaign', campaignId: campaign.id }) : () => openNotes()
       if (!closed) {
         notes.opener = opener
         releaseOpener = () => {
@@ -120,6 +121,7 @@
     { id: 'moves', icon: '⚔' },
     { id: 'gear', icon: '🎒' },
     { id: 'inserts', icon: '🗂' },
+    { id: 'notes', icon: '🗒' },
     { id: 'story', icon: '✎' },
     { id: 'steading', icon: '🏘' },
   ]
@@ -141,16 +143,22 @@
     columns = next
     savePref('columns', columns)
   }
-  /** The Story tab, where a player's notes are (as a column on a wide screen, added if not shown). */
-  function openStory() {
-    if (wide && !columns.includes('story')) toggleColumn('story')
-    if (!wide) openTab('story')
+  /** The Notes tab (as a column on a wide screen, added if not shown). */
+  function openNotes() {
+    if (wide && !columns.includes('notes')) toggleColumn('notes')
+    if (!wide) openTab('notes')
   }
   function openTab(tab: CharacterTab) {
     if (session && session.character.lastTab !== tab) session.apply(setLastTab(session.character, tab))
     window.scrollTo(0, 0)
   }
 
+  // The tab shown stays in view in the scrolling bottom bar.
+  let bottomBar: HTMLElement | undefined = $state()
+  $effect(() => {
+    void session?.character.lastTab
+    bottomBar?.querySelector('.active')?.scrollIntoView({ block: 'nearest', inline: 'nearest' })
+  })
   const shown: CharacterTab[] = $derived(wide ? columns : session ? [session.character.lastTab] : [])
 </script>
 
@@ -202,6 +210,8 @@
             <GearTab {session} />
           {:else if tab === 'inserts'}
             <InsertsTab {session} spread={!wide || shown.length === 1} />
+          {:else if tab === 'notes'}
+            {#if notes.scope}<NoteList gm={notes.scope.owner.type === 'gm'} hint={notes.scope.owner.type === 'gm' ? t('notes.gmHint') : t('notes.playerHint')} />{/if}
           {:else if tab === 'steading'}
             <SteadingView campaignId={session.character.campaignId} narrow />
           {:else}
@@ -215,7 +225,7 @@
     <RollAskDialog />
 
     {#if !wide}
-      <nav class="bottom-tabs" aria-label={t('tabs.label')}>
+      <nav class="bottom-tabs" aria-label={t('tabs.label')} bind:this={bottomBar}>
         {#each tabs as tab (tab.id)}
           <button type="button" class:active={session.character.lastTab === tab.id} aria-current={session.character.lastTab === tab.id ? 'page' : undefined} onclick={() => openTab(tab.id)}>
             <span class="icon" aria-hidden="true">{tab.icon}</span>
@@ -296,8 +306,11 @@
     right: 0;
     bottom: 0;
     z-index: 10;
-    display: grid;
-    grid-template-columns: repeat(7, 1fr);
+    /* Eight tabs: the bar scrolls sideways where they don't fit (step 8.5d, decided 2026-12-07, the user). */
+    display: flex;
+    overflow-x: auto;
+    scrollbar-width: none;
+    overscroll-behavior-x: contain;
     background: var(--color-card);
     border-top: 1px solid var(--color-line);
     padding-bottom: env(safe-area-inset-bottom);
@@ -313,7 +326,8 @@
     color: var(--color-muted);
     font: inherit;
     cursor: pointer;
-    min-width: 0;
+    flex: 1 0 4.4rem;
+    min-width: 4.4rem;
   }
   .bottom-tabs button.active {
     color: var(--color-accent);
