@@ -16,6 +16,8 @@ export type AttackAnswers = {
   extras: AttackExtra[]
   /** The damage changed by hand (then the worked-out one is only shown). */
   edited?: DamageRoll
+  /** The size whose range suggestion was taken (or that a type's ranges already allow for). */
+  rangeFor?: Size
 }
 
 export type MonsterAnswers = {
@@ -155,6 +157,18 @@ export function addRange(picked: Range[]): Range[] {
   return closest > 0 ? [ranges[closest - 1], ...picked] : picked
 }
 
+/**
+ * What the size suggests for an attack's range (tiny and small: "reduce range", large and huge: "add a
+ * range"); undefined when it suggests nothing different. Shown as a hint with a tap to apply.
+ */
+export function suggestedRange(a: MonsterAnswers, attack: AttackAnswers): Range[] | undefined {
+  if (attack.rangeFor === a.size) return undefined
+  const picked = ranges.filter((r) => attack.ranges.includes(r))
+  const suggested = a.size === 'tiny' || a.size === 'small' ? reduceRange(picked) : a.size === 'large' || a.size === 'huge' ? addRange(picked) : picked
+  const sorted = ranges.filter((r) => suggested.includes(r))
+  return sorted.join() === picked.join() ? undefined : sorted
+}
+
 /** Damage (Book I p. 398–399): the die from how it fights, then the attack's nature, size and what else applies. */
 export function damageOf(a: MonsterAnswers, attack: AttackAnswers): { worked: DamageRoll; value: DamageRoll; parts: Part[] } {
   const parts: Part[] = [{ key: `org.${a.organization}`, amount: dice[dieOfOrganization[a.organization]] }]
@@ -167,12 +181,8 @@ export function damageOf(a: MonsterAnswers, attack: AttackAnswers): { worked: Da
   const has = (n: AttackNature) => attack.nature.includes(n)
   const extra = (x: AttackExtra) => attack.extras.includes(x)
 
-  let range = ranges.filter((r) => attack.ranges.includes(r))
-  if (a.size === 'tiny' || a.size === 'small') {
-    range = reduceRange(range)
-  } else if (a.size === 'large' || a.size === 'huge') {
-    range = addRange(range)
-  }
+  // The range stays as picked; the size only suggests a change (decided 2026-12-07, the user).
+  const range = ranges.filter((r) => attack.ranges.includes(r))
   if (bonusOfSize[a.size]) bonus += bonusOfSize[a.size]
   if (a.size !== 'human') parts.push({ key: `damage.size.${a.size}`, amount: bonusOfSize[a.size] ? signed(bonusOfSize[a.size]) : '' })
   tags.push(...range)
@@ -252,16 +262,58 @@ function applyEffect(a: MonsterAnswers, effect: MakingEffect | undefined, on: bo
   return next
 }
 
-/** A type chosen: its base fills in (tags, numbers, a quality, an instinct, the first attack). */
-export function chooseType(a: MonsterAnswers, type: MonsterType | undefined): MonsterAnswers {
+/**
+ * A type taken away: its picks are taken back, then its base (what it added and you haven't changed
+ * since: tags, HP, armor, the note, its quality and instinct, the first attack's additions).
+ */
+function dropType(a: MonsterAnswers, type: MonsterType): MonsterAnswers {
+  let next = a
+  for (const table of type.tables) {
+    for (const id of next.picks[table.id] ?? []) {
+      const option = table.options.find((o) => o.id === id)
+      if (option) next = togglePick(next, table.id, option, false)
+    }
+  }
+  const base = type.base
+  next = applyEffect({ ...next, picks: {} }, base, false)
+  const fresh = newAnswers()
+  if (base.organization && next.organization === base.organization) next.organization = fresh.organization
+  if (base.size && next.size === base.size) next.size = fresh.size
+  if (base.armorBase !== undefined && next.armorBase === base.armorBase) next.armorBase = fresh.armorBase
+  if (base.quality) next.qualities = next.qualities.filter((q) => !sameText(q, base.quality!))
+  if (base.instinct && sameText(next.instinct, base.instinct)) next.instinct = empty
+  if (base.attack && next.attacks[0]) {
+    const [first, ...rest] = next.attacks
+    const { name, ranges: baseRanges, nature, extras } = base.attack
+    next = {
+      ...next,
+      attacks: [{
+        ...first,
+        ...(name && sameText(first.name, name) ? { name: { en: '' } } : {}),
+        ...(baseRanges && first.ranges.join() === baseRanges.join() ? { ranges: newAttack().ranges, rangeFor: undefined } : {}),
+        nature: first.nature.filter((n) => !nature?.includes(n)),
+        extras: first.extras.filter((x) => !extras?.includes(x)),
+      }, ...rest],
+    }
+  }
+  return { ...next, typeId: undefined }
+}
+
+/**
+ * A type chosen: the old type's base and picks are taken away (what you haven't changed), then the
+ * new base fills in (tags, numbers, a quality, an instinct, the first attack).
+ */
+export function chooseType(a: MonsterAnswers, type: MonsterType | undefined, old?: MonsterType): MonsterAnswers {
+  if (old && old.id !== type?.id) a = dropType(a, old)
   if (!type) return { ...a, typeId: undefined, picks: {} }
+  if (old?.id === type.id) return a
   let next: MonsterAnswers = { ...applyEffect(a, type.base, true), typeId: type.id, picks: {} }
   const { quality, instinct, attack } = type.base
   if (quality && !next.qualities.some((q) => sameText(q, quality))) next.qualities = [...next.qualities, quality]
   if (instinct && !next.instinct.en.trim()) next.instinct = instinct
   if (attack) {
     const first = next.attacks[0] ?? newAttack()
-    next = { ...next, attacks: [{ ...first, ...(attack.name && !first.name.en.trim() ? { name: attack.name } : {}), ranges: attack.ranges ?? first.ranges, nature: unique([...first.nature, ...(attack.nature ?? [])]), extras: unique([...first.extras, ...(attack.extras ?? [])]) }, ...next.attacks.slice(1)] }
+    next = { ...next, attacks: [{ ...first, ...(attack.name && !first.name.en.trim() ? { name: attack.name } : {}), ranges: attack.ranges ?? first.ranges, ...(attack.ranges && type.base.size ? { rangeFor: type.base.size } : {}), nature: unique([...first.nature, ...(attack.nature ?? [])]), extras: unique([...first.extras, ...(attack.extras ?? [])]) }, ...next.attacks.slice(1)] }
   }
   return next
 }

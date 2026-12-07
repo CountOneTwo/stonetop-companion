@@ -12,10 +12,11 @@
   import { onDestroy, untrack } from 'svelte'
   import {
     armorBases, armorOf, attackExtras, attackNatures, buildMonster, chooseType, damageOf, damageText, hpExtras, hpOf, natures, newAnswers, newAttack,
-    notables, organizations, ranges, sizes, stepsOf, togglePick, type AttackAnswers, type MonsterAnswers, type Part,
+    notables, organizations, ranges, sizes, stepsOf, suggestedRange, togglePick, type AttackAnswers, type MonsterAnswers, type Part,
   } from '../../../core/monsterMaking'
   import { monsterTypes, rollMakingTable, type MakingTable } from '../../../core/monsterTypes'
   import { addOpponents } from '../../../core/opponents'
+  import { germanTag } from '../../../core/customItems'
   import { updateCampaign } from '../../../core/campaigns'
   import { textIn, type DamageRoll, type Entry, type LocalizedText } from '../../../core/model'
   import { getEntry } from '../../../content/library'
@@ -26,7 +27,7 @@
   import Dialog from '../../blocks/Dialog.svelte'
   import EntryCard from '../../blocks/EntryCard.svelte'
   import { provideSheet } from '../../blocks/sheetContext'
-  import { saveCustom } from '../../customLibrary.svelte'
+  import { deleteCustom, saveCustom } from '../../customLibrary.svelte'
   import { database } from '../../database'
   import { go } from '../../router.svelte'
   import TopBar from '../TopBar.svelte'
@@ -60,15 +61,24 @@
   )
   const preview: Entry = $derived(buildMonster(plain(a), entryId, pickSummary ? plain(pickSummary) : undefined))
 
+  // The id kept: on leaving, the props are already gone when onDestroy runs.
+  const startedId = untrack(() => entryId)
   let saving: Promise<void> = Promise.resolve()
   function save(): Promise<void> {
     if (!editable) return Promise.resolve()
-    const entry = buildMonster(plain(a), entryId, pickSummary ? plain(pickSummary) : undefined)
+    const entry = buildMonster(plain(a), startedId, pickSummary ? plain(pickSummary) : undefined)
     saving = saving.then(() => saveCustom(entry)).catch(() => {})
     return saving
   }
+  // A monster left untouched (as "+ Monster" made it) is deleted on leaving, not kept as an empty
+  // "New monster" (decided 2026-12-07, the user).
+  const untouched = (x: MonsterAnswers) => JSON.stringify({ ...plain(x), step: 0 })
+  const fresh = untouched({ ...newAnswers(), name: t('monster.newName') })
+  const startedFresh = untrack(() => untouched(a)) === fresh
+  let finished = false
   onDestroy(() => {
-    void save()
+    if (editable && startedFresh && !finished && untouched(a) === fresh) void saving.then(() => deleteCustom(startedId))
+    else void save()
   })
 
   function goTo(n: number) {
@@ -79,7 +89,7 @@
 
   // Concept: types and their tables.
   function setType(id: string) {
-    a = chooseType(plain(a), types.find((x) => x.id === id))
+    a = chooseType(plain(a), types.find((x) => x.id === id), type ? plain(type) : undefined)
   }
   function toggle(table: MakingTable, optionId: string) {
     const option = table.options.find((o) => o.id === optionId)
@@ -128,6 +138,7 @@
   let fightOpen = $state(false)
   let count = $state(1)
   async function finish() {
+    finished = true
     a.step = 0
     await save()
     if (campaignId) fightOpen = true
@@ -250,6 +261,10 @@
             <label class="field">{t('monster.attackName')} <input type="text" value={lineText(attack.name)} oninput={(e) => (attack.name = { en: e.currentTarget.value })} placeholder={t('monster.attackPlaceholder')} /></label>
             <fieldset class="group"><legend>{t('monster.q.range')}</legend>
               {#each ranges as r (r)}<label class="pick"><input type="checkbox" checked={attack.ranges.includes(r)} onchange={() => (attack.ranges = toggleIn(attack.ranges, r))} /> {t(`monster.range.${r}`)}</label>{/each}
+              {#if suggestedRange(a, attack)}
+                {@const suggested = suggestedRange(a, attack) ?? []}
+                <p class="suggest">{t(`monster.rangeHint.${a.size}`)} <button type="button" class="quiet" onclick={() => { attack.ranges = suggested; attack.rangeFor = a.size }}>{t('monster.rangeApply', { ranges: suggested.map((r) => (lang === 'de' ? germanTag(r) : r)).join(', ') })}</button></p>
+              {/if}
             </fieldset>
             <fieldset class="group"><legend>{t('monster.q.attack')}</legend>
               {#each attackNatures as n (n)}<label class="pick"><input type="checkbox" checked={attack.nature.includes(n)} onchange={() => (attack.nature = toggleIn(attack.nature, n))} /> {t(`monster.attack.${n}`)}</label>{/each}
@@ -377,6 +392,7 @@
   }
   .hint,
   .later,
+  .suggest,
   .type-hint {
     color: var(--color-muted);
     font-size: var(--font-size-small);

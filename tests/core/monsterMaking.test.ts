@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { getEntry } from '../../src/content/library'
-import { addRange, armorOf, buildMonster, chooseType, damageOf, damageText, hpOf, newAnswers, reduceRange, stepsOf, tagsOf, togglePick, type MonsterAnswers } from '../../src/core/monsterMaking'
+import { suggestedRange, addRange, armorOf, buildMonster, chooseType, damageOf, damageText, hpOf, newAnswers, reduceRange, stepsOf, tagsOf, togglePick, type MonsterAnswers } from '../../src/core/monsterMaking'
 import { monsterTypes, rollMakingTable } from '../../src/core/monsterTypes'
 import { opponentOf } from '../../src/core/opponents'
 
@@ -18,7 +18,7 @@ function almtakers(): MonsterAnswers {
     armorBase: 4,
     armorExtras: ['skilled'],
     armorNote: { en: '2 vs. iron (hide, skill)' },
-    attacks: [{ name: { en: 'Powerful blows' }, ranges: ['close'], nature: [], extras: ['strong', 'notPhysical', 'abhors'] }],
+    attacks: [{ name: { en: 'Powerful blows' }, ranges: ['close', 'reach'], nature: [], extras: ['strong', 'notPhysical', 'abhors'] }],
     instinct: { en: 'to protect its master' },
     moves: [{ en: 'Lock eyes and teleport them away' }, { en: 'Act in tandem, without hesitation' }],
   }
@@ -70,11 +70,25 @@ describe('monster creation (step 6.5)', () => {
     expect(addRange(['far'])).toEqual(['near', 'far'])
   })
 
+  it('size only suggests a range, it never changes it', () => {
+    const a = { ...almtakers(), attacks: [{ name: { en: '' }, ranges: ['close' as const], nature: [], extras: [] }] }
+    expect(damageOf(a, a.attacks[0]).value.tags).toEqual(['close'])
+    expect(suggestedRange(a, a.attacks[0])).toEqual(['close', 'reach'])
+    expect(suggestedRange(almtakers(), almtakers().attacks[0])).toEqual(['close', 'reach', 'near'])
+    expect(suggestedRange({ ...a, size: 'human' }, a.attacks[0])).toBeUndefined()
+    expect(suggestedRange({ ...a, size: 'small' }, { ...a.attacks[0], ranges: ['hand'] })).toBeUndefined()
+    // Taken once, it is not suggested again; a type's book ranges count as taken.
+    expect(suggestedRange(a, { ...a.attacks[0], ranges: ['close', 'reach'], rangeFor: 'large' })).toBeUndefined()
+    const archon = chooseType(newAnswers(), monsterTypes(getEntry).find((t) => t.id === 'archon'))
+    expect(suggestedRange(archon, archon.attacks[0])).toBeUndefined()
+  })
+
   it('has a tiny horde with the book numbers', () => {
     const a = { ...newAnswers(), organization: 'horde' as const, size: 'tiny' as const }
     expect(hpOf(a).value).toBe(1)
     expect(armorOf(a).value).toBe(1)
-    expect(damageOf(a, a.attacks[0]).value).toMatchObject({ dice: 'd6', bonus: -2, tags: ['hand'] })
+    expect(damageOf(a, a.attacks[0]).value).toMatchObject({ dice: 'd6', bonus: -2, tags: ['close'] })
+    expect(suggestedRange(a, a.attacks[0])).toEqual(['hand'])
   })
 
   it('quick mode has the four steps', () => {
@@ -121,6 +135,27 @@ describe('Book II creation tables (step 6.5)', () => {
     a = togglePick(a, 'talents', stealth, false)
     expect(a.notable).not.toContain('stealthy')
     expect(a.moves).toHaveLength(0)
+  })
+
+  it('switching type takes the old base and picks away, keeping what you changed', () => {
+    const fae = types.find((t) => t.id === 'fae')!
+    const archon = types.find((t) => t.id === 'archon')!
+    const stealth = fae.tables.find((t) => t.id === 'talents')!.options.find((o) => o.roll === '9')!
+    let a = togglePick(chooseType(newAnswers(), fae), 'talents', stealth, true)
+    a = { ...a, notable: [...a.notable, 'hoarder'] }
+    a = chooseType(a, archon, fae)
+    expect(a.typeId).toBe('archon')
+    expect(a.nature).not.toContain('fae')
+    expect(a.notable).not.toContain('stealthy')
+    expect(a.notable).toContain('hoarder')
+    expect(a.moves).toHaveLength(0)
+    expect(a.qualities.map((q) => q.en)).not.toContain('Fae nature (Book II, p. 98)')
+    expect(a.armorNote.en).toBe('1 vs. black iron')
+    expect(hpOf(a).value).toBe(23)
+    a = chooseType(a, undefined, archon)
+    expect(a).toMatchObject({ organization: 'group', size: 'human', armorBase: 0, nature: [], qualities: [] })
+    expect(a.notable).toEqual(['hoarder'])
+    expect(a.attacks[0]).toMatchObject({ ranges: ['close'], nature: [], extras: [] })
   })
 
   it('the base archon comes out with the book numbers', () => {
