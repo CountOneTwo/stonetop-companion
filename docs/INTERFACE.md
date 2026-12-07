@@ -51,6 +51,8 @@ A **dice button** is always visible in the corner: it opens the roll history (`D
 
 ### A2b. Inserts (agreed 2026-12-05)
 Inserts are entries like everything else (`DATA_MODEL.md`), attached to a character. They appear in three ways (decided 2026-12-05): **whole, in book form**, on the Inserts tab (with adding/removing; changed 2026-12-06); and **spread** over the aspect tabs as below, so their parts are at hand during play. On a phone that makes six tabs; that's accepted.
+
+**Hint cards (step 8.2, decided 2026-12-07):** a move that changes an insert puts a card "To do from your moves" on top of the insert. The moves are Veteran Crew and Heroes to the Last on the Crew, and Magnificent Specimen and Beast of Legend on the Animal Companion. There is one line per ticked option box, or per time a move is taken. Each line has **Do it** where the app can apply it: 2 more tags to pick, +2/+4 HP each, damage d8 or one size up (max d10), or *exceptional* ticked. Each line also has a **Done** tick for doing it by hand. Done lines fold into "Done (n)" with Undo. The Crew's worked-out numbers ("Now: HP 8 each, damage d10") show on the card and on its follower card. An insert with open hints has a dot on its sub-tab. The hints are data in `src/content/insertHints.json`.
 - **Getting one**: during creation when the playbook calls for it, or later with **+ Add insert** (e.g. when something in play gives a character a new insert).
 - **Where its parts appear**, so nothing needs a separate place:
   | Part of the insert | Shows up in |

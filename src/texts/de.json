@@ -830,5 +830,13 @@
   "about.publisherLink": "Lampblack & Brimstone, der Verlag (www.lampblackandbrimstone.com)",
   "about.appTitle": "Diese App",
   "about.repository": "Code und Inhaltsdateien der App auf GitHub",
-  "about.version": "Version {version}"
+  "about.version": "Version {version}",
+  "hints.title": "Zu tun durch deine Spielzüge",
+  "hints.doIt": "Erledigen",
+  "hints.done": "Erledigt",
+  "hints.doneList": "Erledigt ({count})",
+  "hints.applied": "angewendet",
+  "hints.markedDone": "als erledigt markiert",
+  "hints.undo": "Rückgängig",
+  "hints.crewNumbers": "Jetzt: HP {hp} je Person, Schaden {die}."
 }

@@ -1,0 +1,87 @@
+{
+  "about": "Hint cards on an insert when a move changes it (step 8.2, decided 2026-12-07). Hand-written from Book I: the Marshal's Veteran Crew and Heroes to the Last (p. 125-127), the Ranger's Magnificent Specimen and Beast of Legend (p. 129-131). A hint shows for each ticked option box ('box'), or for each time the move is taken ('perTime'). 'apply' is what Do it does: more picks in a list, +HP each, a damage die, a box ticked.",
+  "hints": [
+    {
+      "id": "veteran-crew-tags",
+      "move": "move/the-marshal/veteran-crew",
+      "box": "box-1",
+      "insert": "insert/crew",
+      "text": { "en": "<b>Veteran Crew:</b> your crew gains 2 new tags. Pick them under Tags.", "de": "<b>Veteranentrupp:</b> Dein Trupp erhält 2 neue Merkmale. Wähle sie unter Eigenschaften." },
+      "apply": { "picks": { "block": "tags", "add": 2 } },
+      "doIt": { "en": "Allow 2 more tags", "de": "2 Merkmale mehr erlauben" }
+    },
+    {
+      "id": "veteran-crew-damage",
+      "move": "move/the-marshal/veteran-crew",
+      "box": "box-2",
+      "insert": "insert/crew",
+      "text": { "en": "<b>Veteran Crew:</b> their damage die goes from d6 to d8.", "de": "<b>Veteranentrupp:</b> Ihr Schadenswürfel steigt von d6 auf d8." },
+      "apply": { "damageDie": "d8" },
+      "doIt": { "en": "Damage d8", "de": "Schaden d8" }
+    },
+    {
+      "id": "veteran-crew-hp",
+      "move": "move/the-marshal/veteran-crew",
+      "box": "box-3",
+      "insert": "insert/crew",
+      "text": { "en": "<b>Veteran Crew:</b> their max HP goes up by 2 each.", "de": "<b>Veteranentrupp:</b> Ihre maximalen HP steigen um je 2." },
+      "apply": { "hp": 2 },
+      "doIt": { "en": "+2 HP each", "de": "+2 HP je Person" }
+    },
+    {
+      "id": "veteran-crew-reselect",
+      "move": "move/the-marshal/veteran-crew",
+      "perTime": true,
+      "insert": "insert/crew",
+      "text": { "en": "<b>Veteran Crew:</b> you can also pick their Instinct and Cost again.", "de": "<b>Veteranentrupp:</b> Du kannst auch ihren Instinkt und ihren Preis neu wählen." }
+    },
+    {
+      "id": "heroes-exceptional",
+      "move": "move/the-marshal/heroes-to-the-last",
+      "box": "box-1",
+      "insert": "insert/crew",
+      "text": { "en": "<b>Heroes to the Last:</b> they are <i>exceptional</i> (and roll +2 instead of +1 when you Order Followers).", "de": "<b>Helden Bis Zuletzt:</b> Sie sind <i>außergewöhnlich</i> (und würfeln +2 statt +1, wenn du Gefolgsleuten Befehle erteilst)." },
+      "apply": { "tick": "exceptional" },
+      "doIt": { "en": "Tick exceptional", "de": "außergewöhnlich ankreuzen" }
+    },
+    {
+      "id": "heroes-inured",
+      "move": "move/the-marshal/heroes-to-the-last",
+      "box": "box-2",
+      "insert": "insert/crew",
+      "text": { "en": "<b>Heroes to the Last:</b> they are inured to terror & horror. Write it on a free tag line if you like.", "de": "<b>Helden Bis Zuletzt:</b> Sie sind abgehärtet gegen Schrecken & Grauen. Trag es gern in eine freie Zeile unter Eigenschaften ein." }
+    },
+    {
+      "id": "heroes-hp",
+      "move": "move/the-marshal/heroes-to-the-last",
+      "box": "box-3",
+      "insert": "insert/crew",
+      "text": { "en": "<b>Heroes to the Last:</b> their max HP goes up by 4 each.", "de": "<b>Helden Bis Zuletzt:</b> Ihre maximalen HP steigen um je 4." },
+      "apply": { "hp": 4 },
+      "doIt": { "en": "+4 HP each", "de": "+4 HP je Person" }
+    },
+    {
+      "id": "heroes-damage",
+      "move": "move/the-marshal/heroes-to-the-last",
+      "box": "box-4",
+      "insert": "insert/crew",
+      "text": { "en": "<b>Heroes to the Last:</b> their damage die goes up one size (max d10).", "de": "<b>Helden Bis Zuletzt:</b> Ihr Schadenswürfel steigt um eine Größe (höchstens d10)." },
+      "apply": { "damageStep": 1, "maxDie": "d10" },
+      "doIt": { "en": "Damage one size up", "de": "Schaden eine Größe mehr" }
+    },
+    {
+      "id": "magnificent-specimen",
+      "move": "move/the-ranger/magnificent-specimen",
+      "perTime": true,
+      "insert": "insert/animal-companion",
+      "text": { "en": "<b>Magnificent Specimen:</b> your companion gains 2 more options of your choice. Its type's list now allows 2 more picks.", "de": "<b>Prachtexemplar:</b> Dein Gefährte erhält 2 weitere Optionen deiner Wahl. Die Liste seiner Art erlaubt jetzt 2 mehr." }
+    },
+    {
+      "id": "beast-of-legend",
+      "move": "move/the-ranger/beast-of-legend",
+      "perTime": true,
+      "insert": "insert/animal-companion",
+      "text": { "en": "<b>Beast of Legend:</b> pick 1 under \"Each time you take Beast of Legend\": <i>exceptional</i>, +4 HP and +1 armor, or a unique ability or trait.", "de": "<b>Tier der Legende:</b> Wähle 1 unter „Jedes Mal, wenn du Tier der Legende nimmst“: <i>außergewöhnlich</i>, +4 HP und +1 Rüstung oder eine einzigartige Fähigkeit oder Eigenheit." }
+    }
+  ]
+}

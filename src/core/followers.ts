@@ -7,6 +7,7 @@
 //   - one group with its own numbers (Crew).
 import { followerStats } from './companion'
 import { followersCarry, totalLoad } from './load'
+import { hintEffects, hintsOn } from './insertHints'
 import type { Block, BlockValue, CheckboxBlock, ChoiceBlock, Entry, LocalizedText, StatsBlock, TextBlock, TrackBlock } from './model'
 import { blankTextReference, pickedOptions, repeatCopyPrefix, timesTicked, valueReference } from './sheet'
 
@@ -151,6 +152,8 @@ function groupCard(entry: Entry, values: Record<string, BlockValue>, entryOf: (i
   const stats = find(entry.blocks, 'stats', 'stats') as StatsBlock | undefined
   if (!stats?.baseHp) return undefined
   const gear = followersCarry(entry, values, entryOf)
+  // Veteran Crew and Heroes to the Last, where applied (step 8.2): + HP each, a bigger damage die.
+  const changed = hintEffects(hintsOn(entry.id, values, entryOf), stats.damageDie)
   // Armor from their gear: "Shield (+1 armor …)", "Thick hides (1 armor, warm)".
   const armorFromGear = gear.reduce((sum, thing) => sum + Number(/\+?(\d+) armor/.exec(plain(thing.name.en))?.[1] ?? 0), 0)
   const tagsChoice = find(entry.blocks, 'tags', 'choice')
@@ -182,10 +185,10 @@ function groupCard(entry: Entry, values: Record<string, BlockValue>, entryOf: (i
     key: entry.id,
     entryId: entry.id,
     name: entry.name,
-    hp: find(entry.blocks, 'hp', 'track') && { ...find(entry.blocks, 'hp', 'track')!, maximum: stats.baseHp },
+    hp: find(entry.blocks, 'hp', 'track') && { ...find(entry.blocks, 'hp', 'track')!, maximum: stats.baseHp + changed.hp },
     loyalty: find(entry.blocks, 'loyalty', 'track'),
     armor: (stats.armor ?? 0) + armorFromGear,
-    damage: stats.damageDie,
+    damage: changed.die,
     weapons: gear.filter((thing) => thing.weapon).map((thing) => weaponName(thing.name)),
     damageTags: [],
     tags,

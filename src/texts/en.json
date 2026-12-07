@@ -830,5 +830,13 @@
   "about.publisherLink": "Lampblack & Brimstone, the publisher (www.lampblackandbrimstone.com)",
   "about.appTitle": "This app",
   "about.repository": "The app’s code and content files on GitHub",
-  "about.version": "Version {version}"
+  "about.version": "Version {version}",
+  "hints.title": "To do from your moves",
+  "hints.doIt": "Do it",
+  "hints.done": "Done",
+  "hints.doneList": "Done ({count})",
+  "hints.applied": "applied",
+  "hints.markedDone": "marked done",
+  "hints.undo": "Undo",
+  "hints.crewNumbers": "Now: HP {hp} each, damage {die}."
 }

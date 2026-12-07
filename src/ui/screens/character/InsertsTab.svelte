@@ -10,6 +10,8 @@
   import { bookLanguage } from '../../../texts/language.svelte'
   import { t } from '../../../texts/texts'
   import EntryBook from '../../blocks/EntryBook.svelte'
+  import InsertHints from '../../blocks/InsertHints.svelte'
+  import { hintsOn } from '../../../core/insertHints'
   import type { CharacterSession } from '../../characterSession.svelte'
 
   let { session, spread }: { session: CharacterSession; spread: boolean } = $props()
@@ -19,6 +21,8 @@
   let chosen = $state('')
   const shown = $derived(attached.find((e) => e.id === chosen) ?? attached[0])
   let adding = $state('')
+  /** Inserts with hints still open (step 8.2): a dot on their sub-tab. */
+  const hinted = $derived(new Set(attached.filter((e) => hintsOn(e.id, session.values, getEntry).some((s) => s.state === 'open')).map((e) => e.id)))
 
   function remove(insertId: string, name: string) {
     if (confirm(t('inserts.removeConfirm', { name }))) session.apply(removeInsert(character, insertId))
@@ -28,12 +32,13 @@
 {#if attached.length > 1}
   <nav class="sub-tabs" aria-label={t('tabs.inserts')}>
     {#each attached as insert (insert.id)}
-      <button type="button" class="tab" class:active={shown?.id === insert.id} onclick={() => (chosen = insert.id)}>{textIn(insert.name, bookLanguage())}</button>
+      <button type="button" class="tab" class:active={shown?.id === insert.id} onclick={() => (chosen = insert.id)}>{textIn(insert.name, bookLanguage())}{#if hinted.has(insert.id)}<span class="dot" title={t('hints.title')}> •</span>{/if}</button>
     {/each}
   </nav>
 {/if}
 
 {#if shown}
+  <InsertHints insert={shown} />
   <EntryBook entry={shown} {spread} />
   <p class="remove">
     <button type="button" class="quiet" onclick={() => remove(shown.id, textIn(shown.name, bookLanguage()))}>{t('inserts.remove')}: {textIn(shown.name, bookLanguage())}</button>

@@ -23,10 +23,16 @@
   import TrackView from './TrackView.svelte'
   import { customItemOf, detailsOf, isGearLine, lineReference, usesTrackOf } from '../../core/customItems'
   import { prosperityOf, withPiercing } from '../../core/load'
+  import { hintEffects, hintsOn } from '../../core/insertHints'
 
   let { block: given, entryId, prefix = '' }: { block: ChoiceBlock; entryId: string; prefix?: string } = $props()
   const sheet = useSheet()
-  const block = $derived(withExtraPicks(given, sheet.values, sheet.entry))
+  /** Picks a hint added (step 8.2: Veteran Crew's "2 new tags"), on a character's own insert. */
+  const hintPicks = $derived(sheet.playbookId && !prefix ? (hintEffects(hintsOn(entryId, sheet.values, sheet.entry)).picks[given.id] ?? 0) : 0)
+  const block = $derived.by(() => {
+    const choice = withExtraPicks(given, sheet.values, sheet.entry)
+    return hintPicks ? { ...choice, pick: choice.pick + hintPicks } : choice
+  })
   const reference = $derived(valueReference(entryId, block.id, prefix))
   const countReference = $derived(pickCountReference(reference))
   const picked = $derived(pickedOptions(sheet.values[reference], block))
