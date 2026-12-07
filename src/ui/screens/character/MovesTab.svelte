@@ -11,6 +11,9 @@
   backgrounds are a move of their own, like the Heavy's Sheriff; rollable like a move; decided 2026-12-06).
   Each arcanum the character holds has a category after the inserts: its rolling rules and named moves,
   the hidden side's only once revealed (ArcanumMoves, decided 2026-12-06).
+  Step 8.5e (decided 2026-12-07, the user): drag the category chips to set the order of the lists
+  (a long press first on a touch screen), and "Names only" folds every move to its name and 🎲 (EntryCard,
+  foldContext.ts); both remembered per character, with the moves you unfolded.
 -->
 <script lang="ts">
   import type { Character, CheckboxBlock, ChoiceBlock, Entry } from '../../../core/model'
@@ -32,6 +35,7 @@
   import BlockList from '../../blocks/BlockList.svelte'
   import ArcanumMoves from './ArcanumMoves.svelte'
   import { arcanumMoves } from '../../../core/arcana'
+  import { provideFold } from '../../blocks/foldContext'
 
   let { character }: { character: Character } = $props()
   const sheet = useSheet()
@@ -50,6 +54,98 @@
   function toggleTakenOnly() {
     takenOnly = !takenOnly
     savePref(takenOnlyKey, takenOnly)
+  }
+
+  const namesOnlyKey = $derived(`moves-names-only/${character.id}`)
+  const unfoldedKey = $derived(`moves-unfolded/${character.id}`)
+  let namesOnly = $state(false)
+  let unfolded: string[] = $state([])
+  $effect(() => {
+    namesOnly = loadPref<boolean>(namesOnlyKey, false)
+    unfolded = loadPref<string[]>(unfoldedKey, [])
+  })
+  function toggleNamesOnly() {
+    namesOnly = !namesOnly
+    savePref(namesOnlyKey, namesOnly)
+  }
+  provideFold({
+    on: () => namesOnly,
+    open: (id) => unfolded.includes(id),
+    toggle: (id) => {
+      unfolded = unfolded.includes(id) ? unfolded.filter((u) => u !== id) : [...unfolded, id]
+      savePref(unfoldedKey, unfolded)
+    },
+  })
+
+  /** The order of the lists (and chips): the one saved, with any new category at its usual place. */
+  const orderKey = $derived(`moves-order/${character.id}`)
+  let saved: string[] = $state([])
+  $effect(() => {
+    saved = loadPref<string[]>(orderKey, [])
+  })
+  const order = $derived.by(() => {
+    const usual = [...(background ? ['background'] : []), ...categories.map((c) => c.id)]
+    const out = saved.filter((id) => usual.includes(id))
+    usual.forEach((id, index) => {
+      if (out.includes(id)) return
+      const before = usual.slice(0, index).reverse().find((b) => out.includes(b))
+      out.splice(before ? out.indexOf(before) + 1 : 0, 0, id)
+    })
+    return out
+  })
+  const categoryOf = (id: string) => categories.find((c) => c.id === id)
+
+  // Dragging a chip: past a few pixels with a mouse, after a long press on a touch screen.
+  let dragging: string | undefined = $state()
+  let justDragged = false
+  function chipDown(event: PointerEvent, id: string) {
+    if (event.button !== 0) return
+    const start = { x: event.clientX, y: event.clientY }
+    const touch = event.pointerType !== 'mouse'
+    let armed = !touch
+    let active = false
+    let current = order
+    const timer = touch ? setTimeout(() => { armed = true; active = true; dragging = id; navigator.vibrate?.(15) }, 350) : undefined
+    const move = (e: PointerEvent) => {
+      const distance = Math.hypot(e.clientX - start.x, e.clientY - start.y)
+      if (!active) {
+        if (!armed) return distance > 8 ? stop() : undefined
+        if (distance < 6) return
+        active = true
+        dragging = id
+      }
+      const over = (document.elementFromPoint(e.clientX, e.clientY)?.closest('[data-chip]') as HTMLElement | null)?.dataset.chip
+      if (!over || over === id) return
+      const next = current.filter((c) => c !== id)
+      next.splice(current.indexOf(over), 0, id)
+      current = next
+      saved = next
+    }
+    const touchMove = (e: TouchEvent) => active && e.preventDefault()
+    const done = () => {
+      if (active) {
+        savePref(orderKey, current)
+        justDragged = true
+        setTimeout(() => (justDragged = false), 50)
+      }
+      stop()
+    }
+    function stop() {
+      clearTimeout(timer)
+      dragging = undefined
+      window.removeEventListener('pointermove', move)
+      window.removeEventListener('pointerup', done)
+      window.removeEventListener('pointercancel', stop)
+      window.removeEventListener('touchmove', touchMove)
+    }
+    window.addEventListener('pointermove', move)
+    window.addEventListener('pointerup', done)
+    window.addEventListener('pointercancel', stop)
+    window.addEventListener('touchmove', touchMove, { passive: false })
+  }
+  /** The click that ends a drag doesn't also switch the category on or off. */
+  function chipClick(event: MouseEvent) {
+    if (justDragged) event.preventDefault()
   }
 
   function toggle(id: string) {
@@ -93,18 +189,17 @@
 </script>
 
 <div class="filters" role="group" aria-label={t('moves.show')}>
-  {#if background}
-    <label class:off={hidden.includes('background')}>
-      <input type="checkbox" checked={!hidden.includes('background')} onchange={() => toggle('background')} />
-      {t('moves.fromBackground')}
-    </label>
-  {/if}
-  {#each categories as category (category.id)}
-    <label class:off={hidden.includes(category.id)}>
-      <input type="checkbox" checked={!hidden.includes(category.id)} onchange={() => toggle(category.id)} />
-      {titleOf(category)}
+  {#each order as id (id)}
+    {@const category = categoryOf(id)}
+    <label class="chip" class:off={hidden.includes(id)} class:dragging={dragging === id} data-chip={id} title={t('moves.dragHint')} onpointerdown={(e) => chipDown(e, id)} onclickcapture={chipClick}>
+      <input type="checkbox" checked={!hidden.includes(id)} onchange={() => toggle(id)} />
+      {category ? titleOf(category) : t('moves.fromBackground')}
     </label>
   {/each}
+  <label class="names-only" class:off={!namesOnly}>
+    <input type="checkbox" checked={namesOnly} onchange={toggleNamesOnly} />
+    {t('moves.namesOnly')}
+  </label>
   <label class="taken-only" class:off={!takenOnly}>
     <input type="checkbox" checked={takenOnly} onchange={toggleTakenOnly} />
     {t('moves.takenOnly')}
@@ -114,6 +209,8 @@
 <SearchBox bind:value={search} label={t('moves.search')} />
 <MoveCount />
 
+{#each order as id (id)}
+{#if id === 'background'}
 {#if background && backgroundShown}
   <section>
     <h3>
@@ -126,8 +223,8 @@
     <div class="background"><BlockList blocks={background.details} entryId={background.playbook.id} owner={background.option.label.en} /></div>
   </section>
 {/if}
-
-{#each listed as category (category.id)}
+{:else if categoryOf(id) && listed.includes(categoryOf(id)!)}
+  {@const category = categoryOf(id)!}
   {@const { taken, rest, rules } = split(category)}
   {#if taken.length || rest.length || rules || (category.arcanum && !search.trim())}
   <section>
@@ -152,6 +249,7 @@
     {/if}
   </section>
   {/if}
+{/if}
 {/each}
 
 {#if search.trim() && !backgroundShown && listed.every((c) => { const { taken, rest, rules } = split(c); return !taken.length && !rest.length && !rules })}
@@ -175,9 +273,24 @@
     font-size: var(--font-size-small);
     cursor: pointer;
   }
-  .taken-only {
+  .names-only {
     margin-left: auto;
     border-style: dashed;
+  }
+  .taken-only {
+    border-style: dashed;
+  }
+  /* Chips can be dragged into another order (a long press first on a touch screen). */
+  .chip {
+    cursor: grab;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+  }
+  .chip.dragging {
+    cursor: grabbing;
+    border-color: var(--color-accent);
+    box-shadow: 0 2px 8px rgb(0 0 0 / 0.3);
   }
   .off {
     color: var(--color-muted);
