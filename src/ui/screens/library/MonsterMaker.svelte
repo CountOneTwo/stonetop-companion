@@ -44,6 +44,12 @@
   const type = $derived(types.find((x) => x.id === a.typeId))
   const steps = $derived(stepsOf(a))
   const at = $derived(Math.min(Math.max(a.step, 0), steps.length - 1))
+  // On a phone the step buttons scroll sideways: keep the current one in view (step 7.1).
+  let stepRow: HTMLOListElement | undefined = $state()
+  $effect(() => {
+    void at
+    stepRow?.querySelector('[aria-current="step"]')?.scrollIntoView({ block: 'nearest', inline: 'nearest' })
+  })
   const step = $derived(steps[at])
   const hp = $derived(hpOf(a))
   const armor = $derived(armorOf(a))
@@ -143,7 +149,7 @@
   {#if !editable}
     <p>{t('common.notFound')}</p>
   {:else}
-    <ol class="steps" aria-label={t('monster.steps')}>
+    <ol class="steps" bind:this={stepRow} aria-label={t('monster.steps')}>
       {#each steps as s, n (s)}
         <li><button type="button" class:current={n === at} aria-current={n === at ? 'step' : undefined} title={t(`monster.step.${s}`)} onclick={() => goTo(n)}>{n + 1}</button></li>
       {/each}
@@ -339,6 +345,21 @@
     font: inherit;
     font-size: var(--font-size-small);
     cursor: pointer;
+  }
+  /* Touch screens: round 44px step buttons in one row that scrolls sideways (step 7.1). */
+  @media (pointer: coarse) {
+    .steps {
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .steps li {
+      flex: none;
+    }
+    .steps button {
+      width: var(--tap-size);
+      height: var(--tap-size);
+    }
   }
   .steps button.current {
     background: var(--color-accent);

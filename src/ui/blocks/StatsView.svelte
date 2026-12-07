@@ -16,6 +16,7 @@
   import Tick from './Tick.svelte'
   import RuleWarnings from './RuleWarnings.svelte'
   import { statWarnings } from '../../core/ruleChecks'
+  import { germanTag } from '../../core/customItems'
 
   let { block, entryId, prefix = '' }: { block: StatsBlock; entryId: string; prefix?: string } = $props()
   const sheet = useSheet()
@@ -131,7 +132,7 @@
     {#each block.damage as roll, index (index)}
       <li>
         {#if roll.label}{textIn(roll.label, bookLanguage())}: {/if}<b>{roll.dice}{roll.bonus ? signed(roll.bonus) : ''}</b>
-        {#if roll.tags.length || roll.piercing}({[...roll.tags, ...(roll.piercing ? [t('sheet.piercing', { count: roll.piercing })] : [])].join(', ')}){/if}
+        {#if roll.tags.length || roll.piercing}({[...roll.tags.map((tag) => (bookLanguage() === 'de' ? germanTag(tag) : tag)), ...(roll.piercing ? [t('sheet.piercing', { count: roll.piercing })] : [])].join(', ')}){/if}
       </li>
     {/each}
   </ul>

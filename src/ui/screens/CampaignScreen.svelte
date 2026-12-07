@@ -268,6 +268,16 @@
     padding: var(--space-1) var(--space-3);
     align-self: center;
   }
+  /* Phones: the four tabs on one line, Export campaign on the next (step 7.1). */
+  @media (max-width: 767px) {
+    .tabs button[role='tab'] {
+      flex: 1 1 auto;
+      padding-inline: var(--space-2);
+    }
+    .tabs .export {
+      margin-bottom: var(--space-1);
+    }
+  }
   .tabs button.on {
     color: var(--color-accent);
     border-bottom-color: var(--color-accent);

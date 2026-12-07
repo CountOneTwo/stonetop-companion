@@ -24,6 +24,12 @@
   const playbook = $derived(getEntry(session.character.playbookId))
   const steps = $derived(playbook ? creationSteps(playbook) : [])
   const at = $derived(Math.min(Math.max(session.character.creationStep ?? 0, 0), Math.max(steps.length - 1, 0)))
+  // On a phone the step buttons scroll sideways: keep the current one in view (step 7.1).
+  let stepRow: HTMLOListElement | undefined = $state()
+  $effect(() => {
+    void at
+    stepRow?.querySelector('[aria-current="step"]')?.scrollIntoView({ block: 'nearest', inline: 'nearest' })
+  })
   const step = $derived(steps[at])
   const gaps = $derived(playbook && step ? stepGaps(step, playbook, session.values, session.entry, session.character.insertIds) : [])
   const stepTitle = (n: number) => (steps[n]?.title ? textIn(steps[n].title!, bookLanguage()) : t('creation.start'))
@@ -66,7 +72,7 @@
   <div class="flow">
     <header>
       <p class="what">{t('creation.title', { playbook: textIn(playbook.name, bookLanguage()) })}</p>
-      <ol class="steps" aria-label={t('creation.steps')}>
+      <ol class="steps" bind:this={stepRow} aria-label={t('creation.steps')}>
         {#each steps as s, n (s.id)}
           <li>
             <button type="button" class:current={n === at} aria-current={n === at ? 'step' : undefined} title={stepTitle(n)} onclick={() => go(n)}>{n + 1}</button>
@@ -135,6 +141,21 @@
     font: inherit;
     font-size: var(--font-size-small);
     cursor: pointer;
+  }
+  /* Touch screens: round 44px step buttons in one row that scrolls sideways (step 7.1). */
+  @media (pointer: coarse) {
+    .steps {
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .steps li {
+      flex: none;
+    }
+    .steps button {
+      width: var(--tap-size);
+      height: var(--tap-size);
+    }
   }
   .steps button.current {
     background: var(--color-accent);

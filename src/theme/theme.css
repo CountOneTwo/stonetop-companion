@@ -41,6 +41,9 @@
   /* Shapes */
   --radius-small: 6px;
   --radius: 10px;
+
+  /* The smallest tap target on a touch screen (step 7.1): 44px, whatever the text size. */
+  --tap-size: max(2.75rem, 44px);
 }
 
 /* Dark: chosen in Settings … */
@@ -96,7 +99,7 @@ body {
 }
 
 /*
-  Phones and tablets (step 7.1): anything tapped gets at least a 44px (2.75rem) target, and text
+  Phones and tablets (step 7.1): anything tapped gets at least a 44px target (--tap-size), and text
   fields use 16px type so the phone doesn't zoom the page when one is focused. Only on touch
   screens (pointer: coarse), so the PC layout stays as it is. `:root` lifts these rules over a
   component's own smaller min-height. Icon buttons (they carry an aria-label) get the width too;
@@ -107,10 +110,10 @@ body {
   :root button:not(.compact),
   :root select:not(.compact),
   :root summary {
-    min-height: 2.75rem;
+    min-height: var(--tap-size);
   }
   :root button[aria-label]:not([role='checkbox']):not(.compact) {
-    min-width: 2.75rem;
+    min-width: var(--tap-size);
   }
   input:not([type='checkbox']):not([type='radio']):not([type='range']):not(.compact),
   textarea:not(.compact),

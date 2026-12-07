@@ -40,8 +40,8 @@
   /* Touch screens: a full 44px target around the same small box (step 7.1). */
   @media (pointer: coarse) {
     .tick {
-      width: 2.75rem;
-      height: 2.75rem;
+      width: var(--tap-size);
+      height: var(--tap-size);
     }
   }
   .tick:disabled {

@@ -91,7 +91,7 @@
   @media (pointer: coarse) {
     .segment,
     .beyond {
-      height: 2.75rem;
+      height: var(--tap-size);
     }
   }
   .segment:first-child {
