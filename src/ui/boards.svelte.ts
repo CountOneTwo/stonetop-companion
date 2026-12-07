@@ -6,6 +6,14 @@ import { fight } from './fight.svelte'
 
 class Boards {
   private chosen: string | undefined = $state()
+  /** How the campaign screen shows its Boards tab (a note linked to a board card opens it). */
+  opener: (() => void) | undefined
+
+  /** Shows a board, with the Boards tab. */
+  show(id: string): void {
+    this.select(id)
+    this.opener?.()
+  }
 
   get all(): Board[] {
     return fight.boards

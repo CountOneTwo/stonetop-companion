@@ -3,6 +3,9 @@
   linked note's title wherever the entry appears; hovering (PC) or tapping (phone) shows the note's text
   in a small popup with "Open note". "+ Note" links a new note or one you already have. Only the notes
   in reach of this screen: a player's own on their character, the GM's in a campaign they run.
+  On entry cards (`hoverAdd`, decided 2026-12-07, the user) they sit at the bottom of the card and
+  "+ Note" shows only while the card is hovered or focused (on touch screens: always).
+  `entryId` is a link key (core/notes.ts): an entry, a character, a board card or a note.
 -->
 <script lang="ts">
   import { noteTitle } from '../../../core/notes'
@@ -10,7 +13,7 @@
   import { t } from '../../../texts/texts'
   import { notes } from '../../notes.svelte'
 
-  let { entryId, add = true }: { entryId: string; add?: boolean } = $props()
+  let { entryId, add = true, hoverAdd = false }: { entryId: string; add?: boolean; hoverAdd?: boolean } = $props()
 
   const linked = $derived(notes.scope ? notes.linkedTo(entryId) : [])
   const others = $derived(notes.sorted.filter((n) => !n.linkedEntryIds.includes(entryId)))
@@ -49,7 +52,7 @@
 </script>
 
 {#if notes.scope && (linked.length || add)}
-  <div class="links">
+  <div class="links" class:hover-add={hoverAdd} class:only-add={hoverAdd && !linked.length}>
     {#each linked as note (note.id)}
       <span class="holder" role="presentation" onpointerenter={(e) => e.pointerType === 'mouse' && hover(note)} onpointerleave={(e) => e.pointerType === 'mouse' && hover(undefined)}>
         <button type="button" class="icon compact" aria-expanded={popup === note.id} title={noteTitle(note)} onclick={() => tap(note)}>🗒 <span class="title">{noteTitle(note)}</span></button>
@@ -67,7 +70,7 @@
       </span>
     {/each}
     {#if add}
-      <span class="holder">
+      <span class="holder add-holder">
         <button type="button" class="add compact" aria-expanded={menu} title={t('notes.linkNote')} onclick={() => (menu = !menu)}>+ {t('notes.note')}</button>
         {#if menu}
           <div class="popup menu" role="menu">

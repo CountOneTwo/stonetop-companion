@@ -7,6 +7,7 @@
 //     screen asks before replacing a campaign with the same id. No player version yet (SYNC.md 2a).
 // No saving or downloading here.
 import { nowText } from './ids'
+import { linkedEntries } from './notes'
 import { shownName } from './arcana'
 import type { Block, Campaign, Character, Entry, Note } from './model'
 import { customEntriesUsed, isCustomEntry, libraryFileFormat, libraryFileVersion } from './libraryEntries'
@@ -64,7 +65,7 @@ export function campaignEntriesUsed(campaign: Campaign, characters: Character[],
   const ids = [
     ...(campaign.opponents ?? []).map((o) => o.entryId),
     ...(campaign.boards ?? []).flatMap((b) => b.cards.filter((c) => c.kind === 'entry').map((c) => c.ref)),
-    ...notes.flatMap((n) => n.linkedEntryIds),
+    ...notes.flatMap(linkedEntries),
   ]
   for (const id of ids) {
     const entry = id ? entryOf(id) : undefined

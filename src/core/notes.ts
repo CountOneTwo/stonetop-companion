@@ -30,6 +30,31 @@ export function updateNote(note: Note, update: Partial<Pick<Note, 'title' | 'ses
   return { ...note, ...update, updatedAt: nowText() }
 }
 
+/**
+ * What a note can link to (INTERFACE.md C1; characters, board cards and other notes decided 2026-12-07,
+ * the user). Kept in the note's `linkedEntryIds` as keys: an entry by its id ("move/…"), the others
+ * with a prefix ("character:<id>", "card:<board id>:<card id>", "note:<id>"), so one lookup finds the
+ * notes linked to anything.
+ */
+export type LinkTarget = { kind: 'entry'; id: string } | { kind: 'character'; id: string } | { kind: 'card'; boardId: string; cardId: string } | { kind: 'note'; id: string }
+
+export function linkKey(target: LinkTarget): string {
+  if (target.kind === 'entry') return target.id
+  if (target.kind === 'card') return `card:${target.boardId}:${target.cardId}`
+  return `${target.kind}:${target.id}`
+}
+
+export function linkTarget(key: string): LinkTarget {
+  const [kind, a, b] = key.split(':')
+  if (kind === 'character' && a) return { kind: 'character', id: a }
+  if (kind === 'note' && a) return { kind: 'note', id: a }
+  if (kind === 'card' && a && b) return { kind: 'card', boardId: a, cardId: b }
+  return { kind: 'entry', id: key }
+}
+
+/** The entries (not characters, cards or notes) a note links to. */
+export const linkedEntries = (note: Note): string[] => note.linkedEntryIds.filter((key) => linkTarget(key).kind === 'entry')
+
 /** Links an entry to a note (INTERFACE.md C1). Linking twice keeps one link. */
 export function linkEntry(note: Note, entryId: string): Note {
   if (note.linkedEntryIds.includes(entryId)) return note

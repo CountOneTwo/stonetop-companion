@@ -7,7 +7,7 @@
 <script lang="ts">
   import { giving } from '../../giving.svelte'
   import { notes } from '../../notes.svelte'
-  import { noteTitle } from '../../../core/notes'
+  import { linkKey, noteTitle } from '../../../core/notes'
   import NoteLinks from '../notes/NoteLinks.svelte'
   import type { BoardCard } from '../../../core/boards'
   import { textIn, type StatsBlock } from '../../../core/model'
@@ -24,6 +24,7 @@
 
   let {
     card,
+    boardId,
     sessions,
     free = true,
     onchange,
@@ -32,6 +33,8 @@
     onresize,
   }: {
     card: BoardCard
+    /** The board it is on (notes link to a card on a board). */
+    boardId: string
     sessions: CharacterSession[]
     /** On the free board (moved and resized), or in the phone's list. */
     free?: boolean
@@ -122,12 +125,19 @@
       {/if}
     {/if}
   </div>
+  {#if !gone}<div class="card-notes"><NoteLinks entryId={linkKey({ kind: 'card', boardId, cardId: card.id })} add={false} /></div>{/if}
   {#if sized || (free && !card.collapsed)}
     <span class="resize" onpointerdown={(event) => onresize?.(event)} role="presentation" title={t('boards.resize')}></span>
   {/if}
 </div>
 
 <style>
+  .card-notes {
+    padding: 0 var(--space-2);
+  }
+  .card-notes:empty {
+    display: none;
+  }
   .card {
     background: var(--color-card);
     border: 1px solid var(--color-line);

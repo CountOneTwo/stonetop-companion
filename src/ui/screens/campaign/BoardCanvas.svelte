@@ -249,6 +249,7 @@
       <div class="place" class:picked={connectFrom === card.id} data-card={card.id} style:left={`${c.x}px`} style:top={`${c.y}px`} style:width={`${c.width}px`} bind:offsetHeight={heights[card.id]} onpointerdowncapture={(event) => tapToConnect(event, card)} role="group">
         <BoardCardView
           card={c}
+          boardId={board.id}
           {sessions}
           onchange={(change) => save(changeCard(board, card.id, change))}
           onremove={() => save(removeCard(board, card.id))}

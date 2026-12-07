@@ -34,8 +34,8 @@
   {:else}
     <h4><BookText text={title} /></h4>
   {/if}
-  <NoteLinks entryId={entry.id} />
   <div class="body"><BlockList blocks={rest} entryId={entry.id} /></div>
+  <NoteLinks entryId={entry.id} hoverAdd />
   {#if entry.source.type === 'book'}
     <button type="button" class="report" title={t('report.button')} aria-label={t('report.button')} onclick={() => reports.open(entry)}>⚑</button>
   {/if}
@@ -68,6 +68,15 @@
   }
   .dim {
     opacity: 0.55;
+  }
+  /* "+ Note" only while the card is hovered or focused, on a PC (decided 2026-12-07, the user). */
+  @media (hover: hover) and (pointer: fine) {
+    .card:not(:hover):not(:focus-within) :global(.hover-add .add-holder) {
+      display: none;
+    }
+    .card:not(:hover):not(:focus-within) :global(.only-add) {
+      display: none;
+    }
   }
   h4 {
     margin: var(--space-2) 0 0;

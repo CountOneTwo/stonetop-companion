@@ -136,7 +136,7 @@
     <!-- Phones: the board as a list (GM_SCREEN.md, INTERFACE.md B1). -->
     <div class="list">
       {#each listOrder(board.cards) as card (card.id)}
-        <BoardCardView {card} {sessions} free={false} onchange={(change) => boards.update(changeCard(board, card.id, change))} onremove={() => boards.update(removeCard(board, card.id))} />
+        <BoardCardView {card} boardId={board.id} {sessions} free={false} onchange={(change) => boards.update(changeCard(board, card.id, change))} onremove={() => boards.update(removeCard(board, card.id))} />
       {:else}
         <p class="empty">{t('boards.emptyBoard')}</p>
       {/each}

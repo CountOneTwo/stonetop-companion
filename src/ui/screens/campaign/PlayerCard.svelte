@@ -4,6 +4,8 @@
   damage die; the weapons carried with their tags. The name opens the full sheet.
 -->
 <script lang="ts">
+  import NoteLinks from '../notes/NoteLinks.svelte'
+  import { linkKey } from '../../../core/notes'
   import { hpAfter, overviewOf } from '../../../core/overview'
   import { textIn } from '../../../core/model'
   import { getEntry } from '../../../content/library'
@@ -27,6 +29,7 @@
     <button type="button" class="name" onclick={() => go({ screen: 'character', characterId: character.id })}>{character.name || t('character.unnamed')}</button>
     <span class="sub">{view.playbook ? textIn(view.playbook.name, bookLanguage()) : ''} · {t('character.level')} {view.level}</span>
   </header>
+  <NoteLinks entryId={linkKey({ kind: 'character', id: character.id })} add={false} />
 
   {#if view.hp}
     {@const hp = view.hp}

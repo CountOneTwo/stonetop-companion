@@ -37,6 +37,7 @@
   import { bookLanguage } from '../../texts/language.svelte'
   import { dice } from '../dice.svelte'
   import { fight } from '../fight.svelte'
+  import { boards } from '../boards.svelte'
   import { customLibrary } from '../customLibrary.svelte'
   import { startMonster } from '../monsters'
   import { exportCampaign } from '../campaignFiles'
@@ -88,10 +89,13 @@
   // "Open note" on an entry (step 6.8) shows the Notes tab.
   const openNotes = () => show('notes')
   notes.opener = openNotes
+  const openBoards = () => show('boards')
+  boards.opener = openBoards
   // Coming from a character's sheet with a note to open.
   if (notes.focus) untrack(() => show('notes'))
   onDestroy(() => {
     if (notes.opener === openNotes) notes.opener = undefined
+    if (boards.opener === openBoards) boards.opener = undefined
   })
 
   // Opponents (step 6.4).
