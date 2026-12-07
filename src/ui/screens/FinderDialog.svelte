@@ -14,6 +14,9 @@
   import { go } from '../router.svelte'
   import { gmMode } from '../gmMode.svelte'
   import { giving } from '../giving.svelte'
+  import { finder } from '../finderState.svelte'
+  import { notes } from '../notes.svelte'
+  import { noteTitle } from '../../core/notes'
   import { fight } from '../fight.svelte'
   import { boards } from '../boards.svelte'
   import { boardGroups } from '../../core/boards'
@@ -54,9 +57,14 @@
     if (open && !dialog.open) {
       dialog.showModal()
       shown = undefined
+      const first = finder.show ? getEntry(finder.show) : undefined
+      finder.show = undefined
+      if (first) show(first)
       queueMicrotask(() => input?.select())
     }
     if (!open && dialog.open) dialog.close()
+    // Picking for a note ends when the finder closes.
+    if (!open) finder.linkTo = undefined
   })
 
   function toggleKind(kind: FinderKind) {
@@ -130,6 +138,11 @@
         {#if shown.kind !== 'playbook'}{@const entry = shown}<button type="button" class="change" onclick={() => change(entry)}>{entry.source.type === 'custom' ? t('library.edit') : t('library.copyAndChange')}</button>{/if}
         {#if gmMode.on && shown.kind !== 'playbook'}{@const entry = shown}<button type="button" class="change" onclick={() => giving.give(entry)}>⇩ {t('give.button')}</button>{/if}
       </p>
+      {#if finder.linkTo && notes.get(finder.linkTo)}
+        {@const entry = shown}
+        {@const note = notes.get(finder.linkTo)!}
+        <p class="to-fight"><button type="button" class="change" onclick={() => { notes.link(note.id, entry.id); open = false }}>🗒 {t('notes.linkTo', { title: noteTitle(note) })}</button></p>
+      {/if}
       {#if shown.kind === 'monster' && gmMode.on && fight.campaign}
         {@const entry = shown}
         <form class="to-fight" onsubmit={(event) => { event.preventDefault(); addToFight(entry) }}>

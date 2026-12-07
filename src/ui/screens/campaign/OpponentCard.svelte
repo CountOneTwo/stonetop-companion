@@ -9,6 +9,7 @@
 -->
 <script lang="ts">
   import { germanTag } from '../../../core/customItems'
+  import NoteLinks from '../notes/NoteLinks.svelte'
   import { textIn } from '../../../core/model'
   import { attackDice, type Opponent } from '../../../core/opponents'
   import { getEntry } from '../../../content/library'
@@ -51,6 +52,7 @@
       <button type="button" class="remove" aria-label={t('fight.remove', { name })} title={t('fight.remove', { name })} onclick={onremove}>✕</button>
     </span>
   </header>
+  {#if opponent.entryId}<NoteLinks entryId={opponent.entryId} add={false} />{/if}
 
   <div class="hp">
     <button type="button" class="step" aria-label={t('overview.hpDown')} title={t('overview.hpDown')} disabled={opponent.hp <= 0} onclick={() => onchange({ hp: Math.max(0, opponent.hp - 1) })}>−</button>

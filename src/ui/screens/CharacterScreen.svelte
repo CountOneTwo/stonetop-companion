@@ -12,7 +12,7 @@
   import { getEntry } from '../../content/library'
   import { listCharacters, loadCharacter } from '../../storage/characterStore'
   import { loadCampaign } from '../../storage/campaignStore'
-  import { goInstead } from '../router.svelte'
+  import { go, goInstead } from '../router.svelte'
   import { claimGmMode } from '../gmMode.svelte'
   import { notes } from '../notes.svelte'
   import { fight } from '../fight.svelte'
@@ -60,12 +60,14 @@
   let releaseGm = () => {}
   let releaseFight = () => {}
   let releaseNotes = () => {}
+  let releaseOpener = () => {}
   let closed = false
   onDestroy(() => {
     closed = true
     releaseGm()
     releaseFight()
     releaseNotes()
+    releaseOpener()
   })
   const place = $derived(siblings.findIndex((s) => s.id === characterId))
   const flip = (by: number) => goInstead({ screen: 'character', characterId: siblings[(place + by + siblings.length) % siblings.length].id })
@@ -83,6 +85,14 @@
       }
       // The notes in reach (steps 6.7–6.8): the GM's of a campaign you run, else the character's own.
       releaseNotes = notes.open({ campaignId: character.campaignId, owner: campaign?.role === 'run' ? { type: 'gm' } : { type: 'character', characterId: character.id } })
+      // "Open note" (step 6.8): a player's notes are on the Story tab; the GM's on the campaign screen.
+      const opener = campaign?.role === 'run' ? () => go({ screen: 'campaign', campaignId: campaign.id }) : () => openStory()
+      if (!closed) {
+        notes.opener = opener
+        releaseOpener = () => {
+          if (notes.opener === opener) notes.opener = undefined
+        }
+      }
       if (closed) {
         releaseGm()
         releaseFight()
@@ -118,6 +128,11 @@
     if (next.length === 0) return
     columns = next
     savePref('columns', columns)
+  }
+  /** The Story tab, where a player's notes are (as a column on a wide screen, added if not shown). */
+  function openStory() {
+    if (wide && !columns.includes('story')) toggleColumn('story')
+    if (!wide) openTab('story')
   }
   function openTab(tab: CharacterTab) {
     if (session && session.character.lastTab !== tab) session.apply(setLastTab(session.character, tab))

@@ -6,12 +6,25 @@ import { createNote, linkEntry, newestFirst, todayText, unlinkEntry, updateNote 
 import type { Note, NoteOwner } from '../core/model'
 import { deleteNote, listCharacterNotes, listGmNotes, saveNote } from '../storage/noteStore'
 import { database } from './database'
+import { finder } from './finderState.svelte'
 
 type Scope = { campaignId: string; owner: NoteOwner }
 
 class Notes {
   list: Note[] = $state.raw([])
   scope: Scope | undefined = $state.raw()
+  /** The note to unfold and scroll to ("Open note", step 6.8); the note list clears it. */
+  focus: string | undefined = $state()
+  /** How the open screen shows its notes (the campaign's Notes tab, the character's Story tab). */
+  opener: (() => void) | undefined
+
+  /** "Open note": the screen shows its notes with this one unfolded. */
+  openNote(id: string): void {
+    this.focus = id
+    // From an entry opened in the finder: the finder closes so the note can be seen.
+    finder.open = false
+    this.opener?.()
+  }
   private holder: object | undefined
   private saving: Promise<void> = Promise.resolve()
 

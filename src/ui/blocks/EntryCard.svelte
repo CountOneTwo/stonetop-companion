@@ -16,6 +16,7 @@
   import { useSheet } from './sheetContext'
   import { t } from '../../texts/texts'
   import { reports } from '../reports.svelte'
+  import NoteLinks from '../screens/notes/NoteLinks.svelte'
 
   let { entry, dimUntaken = false }: { entry: Entry; dimUntaken?: boolean } = $props()
   const sheet = useSheet()
@@ -33,6 +34,7 @@
   {:else}
     <h4><BookText text={title} /></h4>
   {/if}
+  <NoteLinks entryId={entry.id} />
   <div class="body"><BlockList blocks={rest} entryId={entry.id} /></div>
   {#if entry.source.type === 'book'}
     <button type="button" class="report" title={t('report.button')} aria-label={t('report.button')} onclick={() => reports.open(entry)}>⚑</button>

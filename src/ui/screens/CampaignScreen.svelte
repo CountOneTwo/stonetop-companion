@@ -85,6 +85,14 @@
     tab = to
     savePref('campaign-tab', to)
   }
+  // "Open note" on an entry (step 6.8) shows the Notes tab.
+  const openNotes = () => show('notes')
+  notes.opener = openNotes
+  // Coming from a character's sheet with a note to open.
+  if (notes.focus) untrack(() => show('notes'))
+  onDestroy(() => {
+    if (notes.opener === openNotes) notes.opener = undefined
+  })
 
   // Opponents (step 6.4).
   const opponents = $derived(inOrder(fight.opponents))

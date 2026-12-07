@@ -776,5 +776,14 @@
   "notes.none": "No notes yet.",
   "notes.pin": "Pin to board",
   "notes.playerHint": "Only yours: kept on this device, never in your character file.",
-  "notes.gmHint": "Your notes for this campaign: never in a file for players."
+  "notes.gmHint": "Your notes for this campaign: never in a file for players.",
+  "notes.open": "Open note",
+  "notes.unlink": "Unlink",
+  "notes.note": "Note",
+  "notes.linkNote": "Link a note to this",
+  "notes.newLinked": "New note",
+  "notes.linked": "Linked:",
+  "notes.linkEntry": "Link entry",
+  "notes.unlinkEntry": "Unlink {name}",
+  "notes.linkTo": "Link to the note “{title}”"
 }

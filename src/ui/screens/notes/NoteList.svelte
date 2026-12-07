@@ -6,7 +6,12 @@
   file for players), where a note can also be pinned to a board as a card.
 -->
 <script lang="ts">
-  import { onDestroy } from 'svelte'
+  import { onDestroy, tick } from 'svelte'
+  import { shownName } from '../../../core/arcana'
+  import { textIn } from '../../../core/model'
+  import { getEntry } from '../../../content/library'
+  import { bookLanguage } from '../../../texts/language.svelte'
+  import { finder } from '../../finderState.svelte'
   import { noteTitle } from '../../../core/notes'
   import type { Note } from '../../../core/model'
   import { t } from '../../../texts/texts'
@@ -55,6 +60,35 @@
     for (const id of [...pending.keys()]) flush(id)
   })
 
+  // "Open note" from an entry (step 6.8): unfold it and scroll to it.
+  $effect(() => {
+    const id = notes.focus
+    if (!id || !notes.get(id)) return
+    if (!touched) {
+      touched = true
+      if (shown[0]) openIds = [shown[0].id]
+    }
+    if (!openIds.includes(id)) openIds = [...openIds, id]
+    notes.focus = undefined
+    tick().then(() => document.getElementById(`note-${id}`)?.scrollIntoView({ block: 'start', behavior: 'smooth' }))
+  })
+
+  // Linked entries (step 6.8): a player sees an arcanum by its unknown side's name.
+  const entryName = (id: string) => {
+    const entry = getEntry(id)
+    return entry ? textIn(gm ? entry.name : shownName(entry, false), bookLanguage()) : t('boards.gone')
+  }
+  function linkEntry(note: Note) {
+    flush(note.id)
+    finder.linkTo = note.id
+    finder.open = true
+  }
+  function openEntry(id: string) {
+    if (!getEntry(id)) return
+    finder.show = id
+    finder.open = true
+  }
+
   async function remove(note: Note) {
     if (confirm(t('notes.deleteConfirm', { title: noteTitle(note) }))) await notes.remove(note.id)
   }
@@ -73,7 +107,7 @@
     {#if hint}<p class="hint">{hint}</p>{/if}
   </header>
   {#each shown as note (note.id)}
-    <article class="note">
+    <article class="note" id={`note-${note.id}`}>
       <button type="button" class="head" aria-expanded={isOpen(note)} onclick={() => toggle(note)}>
         <span class="fold" aria-hidden="true">{isOpen(note) ? '▾' : '▸'}</span>
         <span class="title">{noteTitle(note)}</span>
@@ -86,6 +120,13 @@
             <label class="field">{t('notes.date')} <input type="date" value={note.sessionDate} onchange={(e) => e.currentTarget.value && write(note.id, { sessionDate: e.currentTarget.value })} /></label>
           </div>
           <label class="field">{t('notes.text')} <textarea rows="6" value={note.text} oninput={(e) => write(note.id, { text: e.currentTarget.value })}></textarea></label>
+          <div class="linked">
+            <span class="muted">{t('notes.linked')}</span>
+            {#each note.linkedEntryIds as id (id)}
+              <span class="chip"><button type="button" class="chip-name" onclick={() => openEntry(id)}>{entryName(id)}</button><button type="button" class="chip-x" aria-label={t('notes.unlinkEntry', { name: entryName(id) })} title={t('notes.unlinkEntry', { name: entryName(id) })} onclick={() => notes.unlink(note.id, id)}>✕</button></span>
+            {/each}
+            <button type="button" class="quiet" onclick={() => linkEntry(note)}>+ {t('notes.linkEntry')}</button>
+          </div>
           <div class="tools">
             {#if gm}
               <button type="button" class="quiet" onclick={() => pin(note)}>📌 {t('notes.pin')}</button>
@@ -190,6 +231,33 @@
   }
   .field textarea {
     resize: vertical;
+  }
+  .linked {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-1) var(--space-2);
+    font-size: var(--font-size-small);
+  }
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    border: 1px solid var(--color-line);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .chip-name,
+  .chip-x {
+    font: inherit;
+    border: none;
+    background: none;
+    color: var(--color-ink);
+    cursor: pointer;
+    padding: 0 var(--space-2);
+  }
+  .chip-x {
+    color: var(--color-muted);
+    border-left: 1px solid var(--color-line);
   }
   .tools {
     display: flex;

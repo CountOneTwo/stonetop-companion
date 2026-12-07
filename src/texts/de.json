@@ -776,5 +776,14 @@
   "notes.none": "Noch keine Notizen.",
   "notes.pin": "An die Tafel pinnen",
   "notes.playerHint": "Nur für dich: bleibt auf diesem Gerät, nie in deiner Charakterdatei.",
-  "notes.gmHint": "Deine Notizen zu dieser Kampagne: nie in einer Datei für Spieler."
+  "notes.gmHint": "Deine Notizen zu dieser Kampagne: nie in einer Datei für Spieler.",
+  "notes.open": "Notiz öffnen",
+  "notes.unlink": "Verknüpfung lösen",
+  "notes.note": "Notiz",
+  "notes.linkNote": "Eine Notiz hiermit verknüpfen",
+  "notes.newLinked": "Neue Notiz",
+  "notes.linked": "Verknüpft:",
+  "notes.linkEntry": "Eintrag verknüpfen",
+  "notes.unlinkEntry": "{name} lösen",
+  "notes.linkTo": "Mit der Notiz „{title}“ verknüpfen"
 }

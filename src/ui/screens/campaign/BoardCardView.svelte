@@ -8,6 +8,7 @@
   import { giving } from '../../giving.svelte'
   import { notes } from '../../notes.svelte'
   import { noteTitle } from '../../../core/notes'
+  import NoteLinks from '../notes/NoteLinks.svelte'
   import type { BoardCard } from '../../../core/boards'
   import { textIn, type StatsBlock } from '../../../core/model'
   import { attackDice, changeOpponent, copyOpponent } from '../../../core/opponents'
@@ -89,6 +90,7 @@
     {:else if entry}
       {#if card.collapsed}
         <p class="muted">{numbers}</p>
+        <NoteLinks entryId={entry.id} add={false} />
       {:else}
         <EntryCard {entry} />
       {/if}
