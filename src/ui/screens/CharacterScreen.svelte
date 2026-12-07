@@ -122,7 +122,8 @@
     return () => wideQuery.removeEventListener('change', update)
   })
 
-  let columns: CharacterTab[] = $state(loadPref<CharacterTab[]>('columns', ['sheet', 'moves', 'gear']))
+  // First use: three columns on a PC, two on a tablet-sized screen (under 1024px wide), where three are too narrow (step 7.1).
+  let columns: CharacterTab[] = $state(loadPref<CharacterTab[]>('columns', window.innerWidth < 1024 ? ['sheet', 'moves'] : ['sheet', 'moves', 'gear']))
   function toggleColumn(tab: CharacterTab) {
     const next = columns.includes(tab) ? columns.filter((c) => c !== tab) : tabs.map((x) => x.id).filter((id) => id === tab || columns.includes(id))
     if (next.length === 0) return

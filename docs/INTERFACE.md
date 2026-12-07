@@ -114,6 +114,13 @@ See the questions in the current discussion round; answers get folded in here.
 ### C0c. The Sheet tab in zones (decided 2026-12-06)
 - The user found the sheet busy: about fifteen outlined boxes of equal weight, nothing read as belonging together. Now **four zones, each a small label above one frame**: **Stats** (the pairs with their debilities), **Condition** (HP, Armor, Level, XP), **Fight** (the damage card, then the range tags), **Gear** (the load card). Inside a zone the tiles are soft patches without outlines (theme colour --color-tile); the controls are unchanged (big − / + zones, stat roll buttons, segmented XP). Colour is kept for meaning: brown for what rolls, red for harm (a marked debility still turns its pair red), green for progress. Inserts below stay their own collapsible cards.
 
+### C0d. Phones and tablets (step 7.1, 2026-12-07)
+- **As built:** on a touch screen (`pointer: coarse`: phones and tablets) everything tapped is at least **44px** high (`--tap-size` in `theme/theme.css`): buttons, selects, folding headings; icon buttons (⚙ ⧉ ✕ ⚑ 📌 …) also 44px wide; the boxes to tick are 44px targets around the same small box; the XP bar 44px high. Text fields use **16px** type there, so a phone doesn't zoom the page when one is focused. A few controls stay smaller on purpose (class `compact`): the × in a stat's corner, the stat "Choose" select in creation, the note pills (🗒 title, + Note, 36px), the language switch (40px). With a mouse (a PC) nothing changed.
+- Character creation and monster creation: on a touch screen the numbered **step buttons are one row that scrolls sideways** (the current step kept in view) instead of wrapping onto two lines.
+- Campaign screen on a phone: the four tabs share one line; ⇩ Export campaign is on the next.
+- Tablet: on a screen under 1024px wide a character first opens with **two columns** (Sheet + Moves) instead of three, which are too narrow at 768px; a choice you made is kept.
+- Checked at 375×812 (phone) on every screen: no sideways scrolling anywhere, dialogs fit with their buttons reachable, the bottom tab bar and the roll result don't cover content.
+
 ### C1. Notes linked to entries (decided 2026-12-05)
 - Any note (a player's session note, the GM's campaign notes) can be **linked to any entries**: a move, an item, a monster, a character, a board card, another note. One note can link to many entries.
 - Every linked entry shows a **small named note icon** (the note's title) wherever it appears. **Hovering** (PC) or **tapping** (phone, where there's no hover) shows the note's content in a small popup; from there, open the full note.

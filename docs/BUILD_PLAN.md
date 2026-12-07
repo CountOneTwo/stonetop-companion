@@ -175,4 +175,5 @@ All questions for these steps were answered on 2026-12-06 so they can be built w
 | # | Step | You can check |
 |---|---|---|
 | 7.1 | Phone usability pass (tap targets, one-handed use), attribution page | A full session played on a phone |
+> **7.1 status (2026-12-07, morning run):** built. Phone pass: every screen checked at phone size (375×812) in the browser, on the live site with temporary test data (start screen, guided creation, all six character tabs, roll window and result, damage card, level up, report dialog, library and entry editor, monster maker, finder, settings, Give to player, campaign Overview with opponents, Boards in list view, Notes, Reference): no screen scrolled sideways; the fixes are 44px tap targets and 16px fields on touch screens only, step buttons in one scrolling row, the campaign tabs on one line, two columns by default on tablets, and German tags on monster attack lines (INTERFACE.md C0d). Attribution: a **Sources & license** page from ⚙ Settings and the start screen (CONTENT.md 1). Calls: `OPEN_QUESTIONS.md` 78, 79. Not done: "a full session played on a phone" is for you to try.
 | 7.2 | v1 release | — |
