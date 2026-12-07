@@ -18,6 +18,8 @@ export type SheetContext = {
   readonly insertIds?: string[]
   /** The character is still in guided creation (move counts aren't checked yet). */
   readonly creating?: boolean
+  /** The character's campaign (steading rolls are prefilled from its steading, step 8.3). */
+  readonly campaignId?: string
 }
 
 const key = Symbol('sheet')

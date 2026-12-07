@@ -31,6 +31,8 @@
   import { dice } from '../dice.svelte'
   import SheetTab from './character/SheetTab.svelte'
   import StoryTab from './character/StoryTab.svelte'
+  import SteadingView from './steading/SteadingView.svelte'
+  import { steadings } from '../steadings.svelte'
   import TopBar from './TopBar.svelte'
   import CreationFlow from './character/CreationFlow.svelte'
 
@@ -53,6 +55,9 @@
     },
     get insertIds() {
       return session?.character.insertIds
+    },
+    get campaignId() {
+      return session?.character.campaignId
     },
     get creating() {
       return session?.character.creationStep !== undefined
@@ -79,6 +84,8 @@
     const character = await loadCharacter(database, characterId)
     if (character) {
       session = new CharacterSession(character)
+      // Steading rolls are prefilled from the campaign's steading (step 8.3).
+      void steadings.load(character.campaignId)
       // In a campaign you run, ‹ › flip through its characters (step 6.1), in the overview's order.
       const campaign = await loadCampaign(database, character.campaignId)
       // …and the finder's "Add to fight" adds to its fight (step 6.4).
@@ -114,6 +121,7 @@
     { id: 'gear', icon: '🎒' },
     { id: 'inserts', icon: '🗂' },
     { id: 'story', icon: '✎' },
+    { id: 'steading', icon: '🏘' },
   ]
 
   // Phone or PC: wide screens get columns.
@@ -194,6 +202,8 @@
             <GearTab {session} />
           {:else if tab === 'inserts'}
             <InsertsTab {session} spread={!wide || shown.length === 1} />
+          {:else if tab === 'steading'}
+            <SteadingView campaignId={session.character.campaignId} narrow />
           {:else}
             <StoryTab character={session.character} />
           {/if}
@@ -287,7 +297,7 @@
     bottom: 0;
     z-index: 10;
     display: grid;
-    grid-template-columns: repeat(6, 1fr);
+    grid-template-columns: repeat(7, 1fr);
     background: var(--color-card);
     border-top: 1px solid var(--color-line);
     padding-bottom: env(safe-area-inset-bottom);

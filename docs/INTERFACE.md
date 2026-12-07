@@ -100,6 +100,24 @@ See the questions in the current discussion round; answers get folded in here.
 - Revealing a hidden part in v1: the GM reveals it and sends the updated entry/character file again.
 - **As built (step 6.6):** ⇩ Give to player (library, finder in GM mode, board cards) with "Reveal before giving" (`GEAR.md` 3). **⇩ Export campaign** at the right of the campaign screen's tabs saves everything of the campaign (`*.campaign.json`: `{ format: 'stonetop-companion/campaign', version: 1, exportedAt, campaign, characters, notes, library }`, the campaign with its boards and opponents, its characters, its notes, the custom entries used); **Import campaign** on the start screen (the one Import file reads it too) adds it, and asks before replacing a campaign with the same id. No player version of the campaign file yet (`SYNC.md` 2a).
 
+
+### B5. The steading (step 8.3, decided 2026-12-07)
+Stonetop's own playbook (Book I p. 154–165) is kept with the campaign on each device. Every device keeps its own; they are not synced yet. It lives in three places:
+- the **Steading** tab on the GM screen;
+- a **🏘 Steading** button on the start screen for a campaign you play in;
+- a **Steading** column/tab on the character screen.
+
+All three show the same view (`SteadingView.svelte`):
+- **Size** (with its effect) and the four stats, −1…+3. Each stat has − / + and "What it means". **Surplus** has no upper limit.
+- The three **debilities**, with their effects. While *lacking*, Prosperity shows its lowered value.
+- **Resources**, **Fortifications** and **Places of interest**: the book's lines and lines written in. A line can be marked *lost* (struck through) or removed. Places have a note.
+- The **17 improvements**, folded. Each requirement group is ticked off ("Requires 2 of the following") and shows as met. **Mark done** applies the stat and list changes the improvement names, and "Not done after all" takes them back. Township sets the size to town and Population to +0. The GM can add improvements revealed in play (name, summary, requirements, effects, done).
+- **Assets** and **coins** (silver and gold: purses, handfuls, coins).
+- **Residents** and **neighbors**: name with 🎲 from the book's name lists, pronouns, home (neighbors), occupation, and traits (suggested from the book's list). The five tradesfolk the book prints are there to be named.
+- The **content** lists (excluded, veiled, special handling), notes, and **⇩ Export / Import steading** (`*.steading.json`, format `stonetop-companion/steading`, version 1).
+
+It is saved in the campaign record (`campaign.steading`), so the campaign file and the backup carry it. Steading rolls (Deploy, Muster, Pull Together, Trade & Barter, Requisition) still ask for the number, **prefilled from the steading**, with Prosperity 1 lower while lacking. The text is data: `src/content/steading.json`, written by `tools/content/steading.mjs`.
+
 ---
 
 ## Part C: For both

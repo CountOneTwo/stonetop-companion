@@ -1,6 +1,7 @@
 // A campaign: the group everything else belongs to (docs/INTERFACE.md A0).
 import type { Board } from '../boards'
 import type { Opponent } from '../opponents'
+import type { Steading } from '../steading'
 
 /** Whether you play in this campaign or run it as GM (INTERFACE.md B1). */
 export type CampaignRole = 'play' | 'run'
@@ -16,4 +17,6 @@ export type Campaign = {
   opponents?: Opponent[]
   /** The GM boards, in a campaign you run (step 6.3). */
   boards?: Board[]
+  /** The steading as this device keeps it (step 8.3; every device its own, shared by file). */
+  steading?: Steading
 }

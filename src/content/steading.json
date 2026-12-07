@@ -1,0 +1,1537 @@
+{
+  "source": "Book I p. 154–165 (steading playbook), p. 65–69 (Your home)",
+  "sizes": [
+    {
+      "id": "hamlet",
+      "label": {
+        "en": "hamlet",
+        "de": "Weiler"
+      },
+      "people": "<50",
+      "effect": {
+        "en": "Disadvantage to Muster, Pull Together, and Trade & Barter.",
+        "de": "Nachteil beim Aufbieten, Zusammenhalten und Handeln und Feilschen."
+      }
+    },
+    {
+      "id": "village",
+      "label": {
+        "en": "village",
+        "de": "Dorf"
+      },
+      "people": "150–350"
+    },
+    {
+      "id": "town",
+      "label": {
+        "en": "town",
+        "de": "Stadt"
+      },
+      "people": "500–1500",
+      "effect": {
+        "en": "Advantage to Muster, Pull Together, and Trade & Barter.",
+        "de": "Vorteil beim Aufbieten, Zusammenhalten und Handeln und Feilschen."
+      }
+    },
+    {
+      "id": "city",
+      "label": {
+        "en": "city",
+        "de": "Großstadt"
+      },
+      "people": "2500+"
+    }
+  ],
+  "startSize": "village",
+  "stats": [
+    {
+      "id": "fortunes",
+      "label": {
+        "en": "Fortunes",
+        "de": "Geschick"
+      },
+      "start": 1,
+      "meaning": {
+        "en": "Morale, social cohesion, and just \"how it's going.\" Roll +Fortunes when the Seasons Change, or when you Requisition one of the village's assets.",
+        "de": "Moral, Zusammenhalt und einfach „wie es so läuft“. Würfle +Geschick, wenn die Jahreszeiten wechseln oder wenn du eines der Güter des Dorfes anforderst."
+      }
+    },
+    {
+      "id": "population",
+      "label": {
+        "en": "Population",
+        "de": "Bevölkerung"
+      },
+      "start": 0,
+      "meaning": {
+        "en": "The number of able bodies in town, relative to its Size. Add it to rolls to Muster or Pull Together, but also to the Surplus consumed each winter.",
+        "de": "Die Zahl der tatkräftigen Leute im Ort, gemessen an seiner Größe. Zähle sie zu Würfen fürs Aufbieten oder Zusammenhalten, aber auch zum Überschuss, der jeden Winter verbraucht wird."
+      }
+    },
+    {
+      "id": "prosperity",
+      "label": {
+        "en": "Prosperity",
+        "de": "Wohlstand"
+      },
+      "start": 0,
+      "meaning": {
+        "en": "The quality and variety of services and household goods, tools and weapons, finery and little luxuries. Roll +Prosperity to Trade & Barter; add it to the uses of supplies, the HP you regain when you Recover, and the piercing of iron weapons.",
+        "de": "Güte und Vielfalt von Diensten und Hausrat, Werkzeug und Waffen, Putz und kleinem Luxus. Würfle +Wohlstand beim Handeln und Feilschen; zähle ihn zu den Anwendungen von Vorräten, zu den HP beim Genesen und zum Durchdringen von Eisenwaffen."
+      }
+    },
+    {
+      "id": "defenses",
+      "label": {
+        "en": "Defenses",
+        "de": "Verteidigung"
+      },
+      "start": 0,
+      "meaning": {
+        "en": "The martial prowess and readiness of the steading; how well-trained and well-armed the inhabitants are. Roll +Defenses to Deploy.",
+        "de": "Kampfkraft und Bereitschaft der Siedlung; wie gut ausgebildet und bewaffnet die Leute sind. Würfle +Verteidigung beim Ausrücken."
+      }
+    }
+  ],
+  "statRange": [
+    -1,
+    3
+  ],
+  "surplus": {
+    "start": 1,
+    "meaning": {
+      "en": "Food in the granary and larders, livestock ready for slaughter, whisky ready to drink, fur ready to trade. Generated each summer and autumn, consumed each winter; no upper limit. Spend it to trade or to Pull Together.",
+      "de": "Essen in Kornspeicher und Vorratskammern, Schlachtvieh, trinkfertiger Whisky, Pelze zum Handeln. Entsteht jeden Sommer und Herbst, wird jeden Winter verbraucht; keine Obergrenze. Gib ihn zum Handeln oder Zusammenhalten aus."
+    }
+  },
+  "debilities": [
+    {
+      "id": "diminished",
+      "label": {
+        "en": "diminished",
+        "de": "geschwächt"
+      },
+      "cause": {
+        "en": "by injury, sickness, doubt",
+        "de": "durch Verletzung, Krankheit, Zweifel"
+      },
+      "effect": {
+        "en": "Disadvantage to Deploy, Muster, or Pull Together.",
+        "de": "Nachteil beim Ausrücken, Aufbieten oder Zusammenhalten."
+      }
+    },
+    {
+      "id": "lacking",
+      "label": {
+        "en": "lacking",
+        "de": "mangelnd"
+      },
+      "cause": {
+        "en": "due to shortages, hoarding, distrust",
+        "de": "durch Knappheit, Horten, Misstrauen"
+      },
+      "effect": {
+        "en": "Treat Prosperity as if it's 1 lower than it is.",
+        "de": "Behandle den Wohlstand, als wäre er 1 niedriger."
+      }
+    },
+    {
+      "id": "malcontent",
+      "label": {
+        "en": "malcontent",
+        "de": "unzufrieden"
+      },
+      "cause": {
+        "en": "from fear, anger, despair",
+        "de": "aus Angst, Wut, Verzweiflung"
+      },
+      "effect": {
+        "en": "Fortunes reset to +0 each season, not +1; folks need Persuading more often than usual.",
+        "de": "Geschick wird jede Jahreszeit auf +0 statt +1 zurückgesetzt; die Leute müssen öfter als sonst überzeugt werden."
+      }
+    }
+  ],
+  "resources": [
+    {
+      "id": "farming",
+      "label": {
+        "en": "Farming (beans, potatoes, oats, barley)",
+        "de": "Ackerbau (Bohnen, Kartoffeln, Hafer, Gerste)"
+      }
+    },
+    {
+      "id": "hunting",
+      "label": {
+        "en": "Hunting/trapping (fur, meat, hides)",
+        "de": "Jagd/Fallenstellen (Pelz, Fleisch, Häute)"
+      }
+    },
+    {
+      "id": "distilling",
+      "label": {
+        "en": "Distilling (whisky)",
+        "de": "Brennerei (Whisky)"
+      }
+    },
+    {
+      "id": "stone",
+      "label": {
+        "en": "Stone (collected from the Old Wall)",
+        "de": "Stein (von der Alten Mauer gesammelt)"
+      }
+    },
+    {
+      "id": "cistern",
+      "label": {
+        "en": "Cistern (filled with rain, snow)",
+        "de": "Zisterne (mit Regen, Schnee gefüllt)"
+      }
+    },
+    {
+      "id": "tradesfolk",
+      "label": {
+        "en": "Tradesfolk (midwife, potter, publican, smith, tanner)",
+        "de": "Handwerksleute (Hebamme, Töpferei, Wirtsleute, Schmiede, Gerberei)"
+      }
+    },
+    {
+      "id": "trade-delve",
+      "label": {
+        "en": "Trade: Gordin's Delve (metal, tools)",
+        "de": "Handel: Gordins Grube (Metall, Werkzeug)"
+      }
+    },
+    {
+      "id": "trade-marshedge",
+      "label": {
+        "en": "Trade: Marshedge (textiles, herbs, glass)",
+        "de": "Handel: Marschrand (Stoffe, Kräuter, Glas)"
+      }
+    }
+  ],
+  "fortifications": [
+    {
+      "id": "militia",
+      "label": {
+        "en": "Village militia",
+        "de": "Dorfmiliz"
+      }
+    },
+    {
+      "id": "ringwall",
+      "label": {
+        "en": "The Ringwall (low, stone)",
+        "de": "Der Ringwall (niedrig, Stein)"
+      }
+    },
+    {
+      "id": "watchtowers",
+      "label": {
+        "en": "3 watchtowers",
+        "de": "3 Wachtürme"
+      }
+    },
+    {
+      "id": "spears",
+      "label": {
+        "en": "Spears & shields in every home",
+        "de": "Speere & Schilde in jedem Haus"
+      }
+    },
+    {
+      "id": "bows",
+      "label": {
+        "en": "Some bows",
+        "de": "Einige Bögen"
+      }
+    }
+  ],
+  "places": [
+    {
+      "id": "stone",
+      "label": {
+        "en": "The Stone",
+        "de": "Der Stein"
+      }
+    },
+    {
+      "id": "granary",
+      "label": {
+        "en": "The Granary",
+        "de": "Der Kornspeicher"
+      }
+    },
+    {
+      "id": "public-house",
+      "label": {
+        "en": "Public House & Stables",
+        "de": "Wirtshaus & Ställe"
+      }
+    },
+    {
+      "id": "cistern",
+      "label": {
+        "en": "Cistern",
+        "de": "Zisterne"
+      }
+    },
+    {
+      "id": "pavilion",
+      "label": {
+        "en": "Pavilion of the Gods",
+        "de": "Pavillon der Götter"
+      }
+    },
+    {
+      "id": "watchtowers",
+      "label": {
+        "en": "Watchtowers",
+        "de": "Wachtürme"
+      }
+    }
+  ],
+  "improvementsNote": {
+    "en": "Each improvement has a list of requirements, which you can complete in whatever order makes sense, unless it says \"in order\". Once you meet all of them, the steading gains the listed benefits. Some improvements have ongoing costs: if you fail to pay, or don't stop the GM's threat to one, it is lost. Make a Plan to get it back.",
+    "de": "Jede Verbesserung hat Voraussetzungen, die ihr in beliebiger Reihenfolge erfüllen könnt, außer es steht „der Reihe nach“ da. Sind alle erfüllt, erhält die Siedlung die genannten Vorteile. Manche Verbesserungen kosten laufend etwas: Zahlt ihr nicht, oder wendet ihr eine Bedrohung durch die SL nicht ab, geht sie verloren. Schmiedet einen Plan, um sie zurückzugewinnen."
+  },
+  "improvements": [
+    {
+      "id": "additional-housing",
+      "name": {
+        "en": "Additional Housing",
+        "de": "Mehr Wohnraum"
+      },
+      "summary": {
+        "en": "It's getting crowded! We need more room to live.",
+        "de": "Es wird eng! Wir brauchen mehr Platz zum Leben."
+      },
+      "requirements": [
+        {
+          "need": 1,
+          "items": [
+            {
+              "en": "An exceptional engineer/foreman, to design much roomier houses on the current land",
+              "de": "Eine außergewöhnliche Baumeisterin oder ein Vorarbeiter, um auf dem jetzigen Land viel geräumigere Häuser zu entwerfen"
+            },
+            {
+              "en": "Building on parts of the fields, resulting in -1 Surplus generated with each autumn's harvest",
+              "de": "Auf Teilen der Felder bauen, was jede Herbsternte 1 Überschuss weniger bringt"
+            }
+          ],
+          "heading": {
+            "en": "Requires either one of these:",
+            "de": "Erfordert eines davon:"
+          }
+        },
+        {
+          "need": "all",
+          "items": [
+            {
+              "en": "Pulling Together 5 times, each requiring 1 season, 1 Surplus, and a wagonload of timber and other supplies (Value 2), to (re)build homes",
+              "de": "5-mal Zusammenhalten, jeweils für 1 Jahreszeit, 1 Überschuss und eine Wagenladung Holz und anderes Material (Wert 2), um Häuser (neu) zu bauen"
+            }
+          ],
+          "heading": {
+            "en": "And then:",
+            "de": "Und dann:"
+          }
+        }
+      ],
+      "effect": {
+        "en": "Increase Fortunes by 1 and add any new homes to the map. Henceforth, when you consume Surplus in winter, consider Population to be 1 lower than it is.",
+        "de": "Erhöhe Geschick um 1 und trag neue Häuser in die Karte ein. Fortan gilt: Wenn ihr im Winter Überschuss verbraucht, gilt die Bevölkerung als 1 niedriger."
+      },
+      "stats": {
+        "fortunes": 1
+      }
+    },
+    {
+      "id": "aurochs-hunting",
+      "name": {
+        "en": "Aurochs Hunting",
+        "de": "Auerochsenjagd"
+      },
+      "summary": {
+        "en": "Large herds form on the Flats in spring. The Hillfolk hunt them, but Stonetop has never learned to do so.",
+        "de": "Im Frühling ziehen große Herden über die Ebene. Das Hügelvolk jagt sie, doch Stonetop hat es nie gelernt."
+      },
+      "requirements": [
+        {
+          "need": 2,
+          "items": [
+            {
+              "en": "A Herd of Horses (and hunters to ride them)",
+              "de": "Eine Pferdeherde (und Leute, die sie zur Jagd reiten)"
+            },
+            {
+              "en": "Cooperating with the Hillfolk",
+              "de": "Zusammenarbeit mit dem Hügelvolk"
+            },
+            {
+              "en": "A cunning plan",
+              "de": "Ein gerissener Plan"
+            }
+          ],
+          "heading": {
+            "en": "Requires 2 of the following:",
+            "de": "Erfordert 2 davon:"
+          }
+        },
+        {
+          "need": "all",
+          "items": [
+            {
+              "en": "A successful first hunt (played out in detail)",
+              "de": "Eine erfolgreiche erste Jagd (ausführlich ausgespielt)"
+            }
+          ],
+          "heading": {
+            "en": "And then:",
+            "de": "Und dann:"
+          }
+        }
+      ],
+      "effect": {
+        "en": "Add \"Aurochs hunting (meat, hide, horn)\" to the Resources list. Henceforth, when you lead the aurochs hunt in spring, roll +Defenses: on a 10+, gain 1d4 Surplus; on a 7-9, gain 1d4 Surplus but pick 1 from the list below; on a 6-, pick 1 from the list, or pick 2 and gain 1d4 Surplus.\n• 1d4 of the town's horses are lamed or killed\n• A number of locals are injured; the steading marks diminished\n• The GM picks an NPC present for the hunt; they are killed\n• The Hillfolk are somehow offended\n• The herd is weak; if you hunt next year they'll be wiped out",
+        "de": "Füge „Auerochsenjagd (Fleisch, Haut, Horn)“ zu den Ressourcen hinzu. Fortan gilt: Wenn du im Frühling die Auerochsenjagd anführst, würfle +Verteidigung: Bei 10+ erhaltet ihr 1W4 Überschuss; bei 7–9 erhaltet ihr 1W4 Überschuss, aber wähle 1 aus der Liste unten; bei 6- wähle 1 aus der Liste, oder wähle 2 und erhaltet 1W4 Überschuss.\n• 1W4 Pferde des Ortes lahmen oder sterben\n• Etliche Leute werden verletzt; die Siedlung wird geschwächt\n• Die SL wählt eine anwesende NSC; sie stirbt\n• Das Hügelvolk ist irgendwie gekränkt\n• Die Herde ist schwach; jagt ihr nächstes Jahr, wird sie ausgelöscht"
+      },
+      "resource": {
+        "en": "Aurochs hunting (meat, hide, horn)",
+        "de": "Auerochsenjagd (Fleisch, Haut, Horn)"
+      }
+    },
+    {
+      "id": "expanded-trades",
+      "name": {
+        "en": "Expanded Trades",
+        "de": "Mehr Handwerk"
+      },
+      "summary": {
+        "en": "Specialization is the key to prosperity!",
+        "de": "Spezialisierung ist der Schlüssel zum Wohlstand!"
+      },
+      "requirements": [
+        {
+          "need": 1,
+          "items": [
+            {
+              "en": "Harnessing the Stream",
+              "de": "Den Bach nutzen"
+            },
+            {
+              "en": "Raincatching",
+              "de": "Regen auffangen"
+            },
+            {
+              "en": "Mill",
+              "de": "Mühle"
+            }
+          ],
+          "heading": {
+            "en": "Requires one of these improvements, to free up enough time to support more tradesfolk:",
+            "de": "Erfordert eine dieser Verbesserungen, damit genug Zeit für mehr Handwerksleute frei wird:"
+          }
+        },
+        {
+          "need": 3,
+          "items": [
+            {
+              "en": "A chandler with extensive tools and supplies (Value 3)",
+              "de": "Eine Krämerei mit viel Werkzeug und Überschuss (Wert 3)"
+            },
+            {
+              "en": "A glassblower with a full glassworks (Value 3)",
+              "de": "Eine Glasbläserei mit voller Werkstatt (Wert 3)"
+            },
+            {
+              "en": "An exceptional weaver with good tools (Value 2) and a reliable supply of Whitefang wool",
+              "de": "Eine außergewöhnliche Weberei mit gutem Werkzeug (Wert 2) und verlässlichem Nachschub an Weißzahn-Wolle"
+            },
+            {
+              "en": "An exceptional potter with good tools (Value 2) and a reliable source of excellent clay",
+              "de": "Eine außergewöhnliche Töpferei mit gutem Werkzeug (Wert 2) und verlässlicher Quelle für hervorragenden Ton"
+            },
+            {
+              "en": "An exceptional smith with a newer, hotter forge (Value 3)",
+              "de": "Eine außergewöhnliche Schmiede mit neuerer, heißerer Esse (Wert 3)"
+            },
+            {
+              "en": "Some other exceptional tradesperson, with the appropriate tools and supplies (Value 2 or 3)",
+              "de": "Andere außergewöhnliche Handwerksleute mit passendem Werkzeug und Material (Wert 2 oder 3)"
+            }
+          ],
+          "heading": {
+            "en": "And establishing at least 3 of the following:",
+            "de": "Und mindestens 3 davon etablieren:"
+          }
+        }
+      ],
+      "effect": {
+        "en": "Increase Prosperity by 1. If you cease to meet the requirements, decrease Prosperity by 1.",
+        "de": "Erhöhe Wohlstand um 1. Erfüllt ihr die Voraussetzungen nicht mehr, senke Wohlstand um 1."
+      },
+      "stats": {
+        "prosperity": 1
+      }
+    },
+    {
+      "id": "greater-harvest",
+      "name": {
+        "en": "Greater Harvest",
+        "de": "Größere Ernte"
+      },
+      "summary": {
+        "en": "Beyond the Old Wall, the prairie grass of the Flats chokes out any crops we try to grow.",
+        "de": "Jenseits der Alten Mauer erstickt das Präriegras der Ebene alles, was wir anzubauen versuchen."
+      },
+      "requirements": [
+        {
+          "need": 1,
+          "items": [
+            {
+              "en": "Doubling the yield of crops inside the Old Wall",
+              "de": "Den Ertrag innerhalb der Alten Mauer verdoppeln"
+            },
+            {
+              "en": "Clearing/taming new fields beyond the Old Wall",
+              "de": "Neue Felder jenseits der Alten Mauer roden und urbar machen"
+            }
+          ],
+          "heading": {
+            "en": "Requires 1 of the following:",
+            "de": "Erfordert 1 davon:"
+          }
+        }
+      ],
+      "effect": {
+        "en": "Increase Fortunes by 1. Henceforth, when the autumn harvest is complete, gain +1d4 Surplus.",
+        "de": "Erhöhe Geschick um 1. Fortan gilt: Wenn die Herbsternte eingebracht ist, erhaltet ihr +1W4 Überschuss."
+      },
+      "stats": {
+        "fortunes": 1
+      }
+    },
+    {
+      "id": "harnessing-the-stream",
+      "name": {
+        "en": "Harnessing the Stream",
+        "de": "Den Bach nutzen"
+      },
+      "summary": {
+        "en": "A shallow creek flows just below the town. If only it could be harnessed!",
+        "de": "Ein seichter Bach fließt gleich unterhalb des Ortes. Könnte man ihn nur nutzen!"
+      },
+      "requirements": [
+        {
+          "need": 1,
+          "items": [
+            {
+              "en": "A reservoir for the Stream to pool in, and some way for the water to flow uphill",
+              "de": "Ein Becken, in dem sich der Bach sammelt, und eine Möglichkeit, das Wasser bergauf zu leiten"
+            },
+            {
+              "en": "A series of aqueducts, from the Stream's source back to Stonetop",
+              "de": "Eine Reihe von Aquädukten von der Quelle des Bachs bis nach Stonetop"
+            }
+          ],
+          "heading": {
+            "en": "Requires 1 of the following:",
+            "de": "Erfordert 1 davon:"
+          }
+        }
+      ],
+      "effect": {
+        "en": "Add it to the Resources list and increase Fortunes by 1. Henceforth, when spring breaks forth and you roll a 7+ with Fortunes, the steading generates 1 Surplus.",
+        "de": "Füge ihn zu den Ressourcen hinzu und erhöhe Geschick um 1. Fortan gilt: Wenn der Frühling anbricht und ihr mit Geschick 7+ würfelt, erzeugt die Siedlung 1 Überschuss."
+      },
+      "stats": {
+        "fortunes": 1
+      },
+      "resource": {
+        "en": "Harnessing the Stream",
+        "de": "Den Bach nutzen"
+      }
+    },
+    {
+      "id": "herd-of-horses",
+      "name": {
+        "en": "Herd of Horses",
+        "de": "Pferdeherde"
+      },
+      "summary": {
+        "en": "Imagine what we could do with a dozen fine steeds.",
+        "de": "Stell dir vor, was wir mit einem Dutzend guter Pferde anfangen könnten."
+      },
+      "requirements": [
+        {
+          "need": "all",
+          "items": [
+            {
+              "en": "A site for a proper stable and corral",
+              "de": "Ein Platz für einen richtigen Stall mit Koppel"
+            },
+            {
+              "en": "Pulling Together to build the stable and corral, which requires a month and a wagonload of timber (Value 2). Add them to the map.",
+              "de": "Zusammenhalten, um Stall und Koppel zu bauen; das braucht einen Monat und eine Wagenladung Holz (Wert 2). Trag sie in die Karte ein."
+            },
+            {
+              "en": "Someone skilled in riding and training horses",
+              "de": "Jemand, der gut reiten und Pferde ausbilden kann"
+            },
+            {
+              "en": "Acquiring a small herd of horses, about a dozen (through trade or by catching wild ones)",
+              "de": "Eine kleine Herde von etwa einem Dutzend Pferden (durch Handel oder Einfangen wilder Pferde)"
+            },
+            {
+              "en": "Training/breaking them to the saddle and plow",
+              "de": "Sie für Sattel und Pflug ausbilden und zureiten"
+            },
+            {
+              "en": "Additional saddles, harness, plows, etc. (Value 2)",
+              "de": "Weitere Sättel, Geschirre, Pflüge usw. (Wert 2)"
+            },
+            {
+              "en": "Pulling Together to have a couple dozen villagers learn to ride, requiring a season and 1 Surplus",
+              "de": "Zusammenhalten, damit ein paar Dutzend Leute reiten lernen; das braucht eine Jahreszeit und 1 Überschuss"
+            },
+            {
+              "en": "Someone to mind the herd and stable, full time",
+              "de": "Jemand, der sich ganztags um Herde und Stall kümmert"
+            }
+          ],
+          "heading": {
+            "en": "Requires all of the following:",
+            "de": "Erfordert alles davon:"
+          }
+        }
+      ],
+      "effect": {
+        "en": "Increase Fortunes by 1 and replace \"a pair of sturdy draft horses\" with \"a herd of horses\" on the Assets list; note its size. Henceforth:\n• When you leverage the horses to Pull Together, it takes half as long and costs half as much.\n• When you Requisition half the herd or less, treat a 6- as a 7-9.\n• When the Seasons Change to summer, any yearlings become horses (Value 3 once trained), any foals become yearlings (Value 2), and the herd gains foals (Value 1) equal to 1d4+Fortunes (min 0).\n• When winter grips the land, the herd consumes 1 Surplus per 6 grown or yearling horses. For every Surplus not consumed, 1d6 horses are lost.",
+        "de": "Erhöhe Geschick um 1 und ersetze bei den Gütern „ein Paar kräftige Zugpferde“ durch „eine Pferdeherde“; notiere ihre Größe. Fortan gilt:\n• Wenn ihr die Pferde beim Zusammenhalten einsetzt, dauert es halb so lange und kostet halb so viel.\n• Wenn du die halbe Herde oder weniger anforderst, zählt eine 6- als 7–9.\n• Wenn die Jahreszeit zum Sommer wechselt, werden Jährlinge zu Pferden (Wert 3, wenn ausgebildet), Fohlen zu Jährlingen (Wert 2), und die Herde bekommt Fohlen (Wert 1) in Höhe von 1W4+Geschick (mindestens 0).\n• Wenn der Winter das Land im Griff hat, verbraucht die Herde 1 Überschuss je 6 ausgewachsene Pferde oder Jährlinge. Für jeden nicht verbrauchten Überschuss gehen 1W6 Pferde verloren."
+      },
+      "stats": {
+        "fortunes": 1
+      }
+    },
+    {
+      "id": "heroic-reputation",
+      "name": {
+        "en": "Heroic Reputation",
+        "de": "Heldenruf"
+      },
+      "summary": {
+        "en": "Few have heard of Stonetop's heroes. Yet.",
+        "de": "Wenige haben von Stonetops Helden gehört. Noch."
+      },
+      "requirements": [
+        {
+          "need": 3,
+          "items": [
+            {
+              "en": "Impressing a band of Hillfolk",
+              "de": "Eine Schar des Hügelvolks beeindrucken"
+            },
+            {
+              "en": "Braving a lake and coming back with proof",
+              "de": "Einem See trotzen und mit einem Beweis zurückkehren"
+            },
+            {
+              "en": "Saving many Marshedge residents' lives",
+              "de": "Vielen Leuten aus Marschrand das Leben retten"
+            },
+            {
+              "en": "Saving many Gordin's Delve residents' lives",
+              "de": "Vielen Leuten aus Gordins Grube das Leben retten"
+            },
+            {
+              "en": "Saving someone from beyond Marshedge",
+              "de": "Jemanden von jenseits Marschrands retten"
+            },
+            {
+              "en": "Hiring a minstrel to tell your tales (Value 2)",
+              "de": "Fahrende Spielleute anheuern, die eure Geschichten erzählen (Wert 2)"
+            }
+          ],
+          "heading": {
+            "en": "Requires any 3 of the following:",
+            "de": "Erfordert 3 beliebige davon:"
+          }
+        }
+      ],
+      "effect": {
+        "en": "Gain the following move: When you first meet someone from beyond Stonetop, roll +Fortunes: on a 10+, say what they've heard about you or Stonetop, and gain advantage on your next move against them; on a 7-9, say what they've heard; on a 6-, the GM decides what they've heard.",
+        "de": "Erhaltet diesen Spielzug: Wenn du zum ersten Mal jemanden von jenseits Stonetops triffst, würfle +Geschick: Bei 10+ sag, was die Person über dich oder Stonetop gehört hat, und du hast Vorteil bei deinem nächsten Spielzug gegen sie; bei 7–9 sag, was sie gehört hat; bei 6- entscheidet die SL, was sie gehört hat."
+      }
+    },
+    {
+      "id": "inn",
+      "name": {
+        "en": "Inn",
+        "de": "Gasthaus"
+      },
+      "summary": {
+        "en": "The public house offers a common room and shelter for a few horses, but it's hardly a proper inn.",
+        "de": "Das Wirtshaus bietet eine Gaststube und Platz für ein paar Pferde, ist aber kaum ein richtiges Gasthaus."
+      },
+      "requirements": [
+        {
+          "need": "all",
+          "items": [
+            {
+              "en": "A designated building site",
+              "de": "Ein festgelegter Bauplatz"
+            },
+            {
+              "en": "A competent engineer/foreman",
+              "de": "Eine fähige Baumeisterin oder ein Vorarbeiter"
+            },
+            {
+              "en": "Furnishings, equipment, and material (Value 3)",
+              "de": "Einrichtung, Ausstattung und Material (Wert 3)"
+            },
+            {
+              "en": "Pulling Together 2 times, each requiring 1 season, 1 Surplus, and timber/supplies (Value 2)",
+              "de": "2-mal Zusammenhalten, jeweils für 1 Jahreszeit, 1 Überschuss und Holz/Material (Wert 2)"
+            },
+            {
+              "en": "A small, devoted staff (innkeep, cook, ostler, etc.)",
+              "de": "Ein kleines, treues Personal (Wirtsleute, Küche, Stallknecht usw.)"
+            }
+          ],
+          "heading": {
+            "en": "Requires all of the following, in order:",
+            "de": "Erfordert alles davon, der Reihe nach:"
+          }
+        }
+      ],
+      "effect": {
+        "en": "Increase Fortunes by 1. Name the inn, add it to both the Resources list and map. Henceforth, when the seasons change, whoever is friendliest rolls +Fortunes: on a 10+, ask the GM 3 questions about the wider world; on a 7-9, ask 1 question; on a 6-, ask 1 question, but the GM describes some trouble that stems from the inn or its guests. Once per season, when you expend 1 Surplus and bring folks together at the inn (to talk, to celebrate, to recuperate), clear one of the steading's debilities.",
+        "de": "Erhöhe Geschick um 1. Gebt dem Gasthaus einen Namen, tragt es bei den Ressourcen und in der Karte ein. Fortan gilt: Wenn die Jahreszeiten wechseln, würfelt die freundlichste Person +Geschick: Bei 10+ stell der SL 3 Fragen über die weite Welt; bei 7–9 stell 1 Frage; bei 6- stell 1 Frage, aber die SL beschreibt Ärger, der vom Gasthaus oder seinen Gästen ausgeht. Einmal je Jahreszeit, wenn ihr 1 Überschuss ausgebt und die Leute im Gasthaus zusammenbringt (zum Reden, Feiern, Erholen), streicht eine Schwäche der Siedlung."
+      },
+      "stats": {
+        "fortunes": 1
+      }
+    },
+    {
+      "id": "market",
+      "name": {
+        "en": "Market",
+        "de": "Markt"
+      },
+      "summary": {
+        "en": "Stonetop is at most an afterthought for traders in the region. We need to change that.",
+        "de": "Für die Händler der Gegend ist Stonetop höchstens eine Nebensache. Das müssen wir ändern."
+      },
+      "requirements": [
+        {
+          "need": 1,
+          "items": [
+            {
+              "en": "A compelling good/service, exclusive to Stonetop",
+              "de": "Eine begehrte Ware oder Leistung, die es nur in Stonetop gibt"
+            },
+            {
+              "en": "Establishing some other reason to visit Stonetop (place of pilgrimage, etc.)",
+              "de": "Einen anderen Grund schaffen, Stonetop zu besuchen (Pilgerort usw.)"
+            }
+          ],
+          "heading": {
+            "en": "Requires 1 of the following:",
+            "de": "Erfordert 1 davon:"
+          }
+        },
+        {
+          "need": "all",
+          "items": [
+            {
+              "en": "A dedicated market site (add it to the map)",
+              "de": "Ein eigener Marktplatz (in die Karte eintragen)"
+            },
+            {
+              "en": "A trusted arbiter, able to enforce their own rulings on matters of trade",
+              "de": "Eine vertrauenswürdige Schlichtung, die ihre Entscheidungen in Handelsfragen durchsetzen kann"
+            },
+            {
+              "en": "Four seasons in operation without notable incidents of violence, banditry, theft, etc.",
+              "de": "Vier Jahreszeiten Betrieb ohne nennenswerte Gewalt, Räuberei, Diebstahl usw."
+            }
+          ],
+          "heading": {
+            "en": "and these:",
+            "de": "und diese:"
+          }
+        }
+      ],
+      "effect": {
+        "en": "Increase Prosperity by 1. If you cease to meet the requirements, decrease Prosperity by 1. When the Seasons Change to spring, summer, or autumn and the market is active, and Population is +1 or better, the Market generates 1 Surplus.",
+        "de": "Erhöhe Wohlstand um 1. Erfüllt ihr die Voraussetzungen nicht mehr, senke Wohlstand um 1. Wenn die Jahreszeit zu Frühling, Sommer oder Herbst wechselt, der Markt läuft und die Bevölkerung +1 oder mehr ist, erzeugt der Markt 1 Überschuss."
+      },
+      "stats": {
+        "prosperity": 1
+      }
+    },
+    {
+      "id": "mill",
+      "name": {
+        "en": "Mill",
+        "de": "Mühle"
+      },
+      "summary": {
+        "en": "We've got our pick of millstones. With a mill, we'd have better bread and more time for other crafts.",
+        "de": "Mühlsteine haben wir zur Auswahl. Mit einer Mühle hätten wir besseres Brot und mehr Zeit für anderes Handwerk."
+      },
+      "requirements": [
+        {
+          "need": "all",
+          "items": [
+            {
+              "en": "An exceptional engineer/foreman",
+              "de": "Eine außergewöhnliche Baumeisterin oder ein Vorarbeiter"
+            },
+            {
+              "en": "A convenient, consistent power source (wind on a hill, a waterwheel, a Herd of Horses, magic, etc.)",
+              "de": "Eine bequeme, verlässliche Kraftquelle (Wind auf einem Hügel, ein Wasserrad, eine Pferdeherde, Magie usw.)"
+            },
+            {
+              "en": "A building site able to harness that power source",
+              "de": "Ein Bauplatz, an dem sich diese Kraftquelle nutzen lässt"
+            },
+            {
+              "en": "Pulling Together 2 times, each requiring a season, 1 Surplus, a wagonload of timber (Value 2), and a bunch of rope and supplies (Value 2)",
+              "de": "2-mal Zusammenhalten, jeweils für eine Jahreszeit, 1 Überschuss, eine Wagenladung Holz (Wert 2) und einen Haufen Seile und Material (Wert 2)"
+            },
+            {
+              "en": "A full-time miller",
+              "de": "Eine Müllerei ganztags"
+            }
+          ],
+          "heading": {
+            "en": "Requires all of the following:",
+            "de": "Erfordert alles davon:"
+          }
+        }
+      ],
+      "effect": {
+        "en": "Increase Fortunes by 1, add \"Mill\" to the Resources list and draw it on the map. Henceforth, when the autumn harvest is complete, the steading generates +1 Surplus. Also, when you Outfit from Stonetop or Have What You Need after doing so, each of supplies has 1 extra use.",
+        "de": "Erhöhe Geschick um 1, füge „Mühle“ zu den Ressourcen hinzu und zeichne sie in die Karte. Fortan gilt: Wenn die Herbsternte eingebracht ist, erzeugt die Siedlung +1 Überschuss. Außerdem haben Vorräte je 1 Anwendung mehr, wenn du dich in Stonetop ausrüstest oder danach das Nötige dabeihast."
+      },
+      "stats": {
+        "fortunes": 1
+      },
+      "resource": {
+        "en": "Mill",
+        "de": "Mühle"
+      }
+    },
+    {
+      "id": "palisade",
+      "name": {
+        "en": "Palisade",
+        "de": "Palisade"
+      },
+      "summary": {
+        "en": "A wall of sharpened logs, 10' tall, to keep evil at bay.",
+        "de": "Eine Wand aus angespitzten Stämmen, 3 m hoch, um das Böse fernzuhalten."
+      },
+      "requirements": [
+        {
+          "need": "all",
+          "items": [
+            {
+              "en": "Lots of timber (~20-25 wagonloads, Value 3)",
+              "de": "Viel Holz (~20–25 Wagenladungen, Wert 3)"
+            },
+            {
+              "en": "A competent engineer/foreman",
+              "de": "Eine fähige Baumeisterin oder ein Vorarbeiter"
+            },
+            {
+              "en": "Lots of rope, nails, pitch, etc. (Value 2)",
+              "de": "Viel Seil, Nägel, Pech usw. (Wert 2)"
+            },
+            {
+              "en": "Pulling Together, costing a month and 1 Surplus",
+              "de": "Zusammenhalten, für einen Monat und 1 Überschuss"
+            }
+          ],
+          "heading": {
+            "en": "Requires all of the following, in order:",
+            "de": "Erfordert alles davon, der Reihe nach:"
+          }
+        }
+      ],
+      "effect": {
+        "en": "Increase Fortunes by 1, add \"Palisade\" to the Fortifications list and draw it on the map. Henceforth, when you take advantage of the palisade, you have advantage to Deploy.",
+        "de": "Erhöhe Geschick um 1, füge „Palisade“ zu den Befestigungen hinzu und zeichne sie in die Karte. Fortan gilt: Wenn ihr die Palisade nutzt, hast du Vorteil beim Ausrücken."
+      },
+      "stats": {
+        "fortunes": 1
+      },
+      "fortification": {
+        "en": "Palisade",
+        "de": "Palisade"
+      }
+    },
+    {
+      "id": "raincatching",
+      "name": {
+        "en": "Raincatching",
+        "de": "Regen auffangen"
+      },
+      "summary": {
+        "en": "Filling the cistern takes so much work. Surely, we can do better!",
+        "de": "Die Zisterne zu füllen ist so viel Arbeit. Das geht doch sicher besser!"
+      },
+      "requirements": [
+        {
+          "need": "all",
+          "items": [
+            {
+              "en": "An exceptional engineer/foreman, to design a cunning system of roofs, gutters, and conduits",
+              "de": "Eine außergewöhnliche Baumeisterin oder ein Vorarbeiter, um ein schlaues System aus Dächern, Rinnen und Leitungen zu entwerfen"
+            },
+            {
+              "en": "Enough slate/terracotta to roof all the buildings and construct the gutters and conduits (Value 3)",
+              "de": "Genug Schiefer/Terrakotta, um alle Gebäude zu decken und die Rinnen und Leitungen zu bauen (Wert 3)"
+            },
+            {
+              "en": "Pulling Together 3 times, each requiring 1 season and 1 Surplus",
+              "de": "3-mal Zusammenhalten, jeweils für 1 Jahreszeit und 1 Überschuss"
+            }
+          ],
+          "heading": {
+            "en": "Requires all of the following, in order:",
+            "de": "Erfordert alles davon, der Reihe nach:"
+          }
+        }
+      ],
+      "effect": {
+        "en": "Increase Fortunes by 1, add \"Raincatching\" to the Resources list. Henceforth, when summer comes and you roll a 7+ with Fortunes, the steading generates 1 Surplus.",
+        "de": "Erhöhe Geschick um 1, füge „Regen auffangen“ zu den Ressourcen hinzu. Fortan gilt: Wenn der Sommer kommt und ihr mit Geschick 7+ würfelt, erzeugt die Siedlung 1 Überschuss."
+      },
+      "stats": {
+        "fortunes": 1
+      },
+      "resource": {
+        "en": "Raincatching",
+        "de": "Regen auffangen"
+      }
+    },
+    {
+      "id": "standing-watch",
+      "name": {
+        "en": "Standing Watch",
+        "de": "Ständige Wache"
+      },
+      "summary": {
+        "en": "Some full-time warriors would make us all safer, no?",
+        "de": "Ein paar Leute, die ganztags kämpfen, würden uns alle sicherer machen, oder?"
+      },
+      "requirements": [
+        {
+          "need": "all",
+          "items": [
+            {
+              "en": "A veteran warrior, able to command a crowd",
+              "de": "Eine erfahrene Kämpferin oder ein Kämpfer, die eine Menge anführen können"
+            },
+            {
+              "en": "At least 6 warriors, well-equipped and willing",
+              "de": "Mindestens 6 Kämpfende, gut ausgerüstet und willig"
+            },
+            {
+              "en": "The village leaders agreeing to support warriors who train and keep watch full-time",
+              "de": "Die Dorfoberen stimmen zu, Kämpfende zu versorgen, die ganztags üben und Wache halten"
+            }
+          ],
+          "heading": {
+            "en": "Requires all of the following:",
+            "de": "Erfordert alles davon:"
+          }
+        }
+      ],
+      "effect": {
+        "en": "Add \"standing watch\" to the Fortifications list. At the start of each season, the watch consumes 1 Surplus or it disbands. When you specifically involve the watch in a move, treat Defenses as 1 higher than they are.",
+        "de": "Füge „ständige Wache“ zu den Befestigungen hinzu. Zu Beginn jeder Jahreszeit verbraucht die Wache 1 Überschuss, oder sie löst sich auf. Wenn du die Wache gezielt in einen Spielzug einbeziehst, gilt die Verteidigung als 1 höher."
+      },
+      "fortification": {
+        "en": "Standing watch",
+        "de": "Ständige Wache"
+      }
+    },
+    {
+      "id": "stone-wall",
+      "name": {
+        "en": "Stone Wall",
+        "de": "Steinmauer"
+      },
+      "summary": {
+        "en": "No mere palisade of wood, but a mighty rampart. We have the stone, after all...",
+        "de": "Keine bloße Holzpalisade, sondern ein mächtiger Wall. Den Stein haben wir ja …"
+      },
+      "requirements": [
+        {
+          "need": "all",
+          "items": [
+            {
+              "en": "An exceptional engineer/foreman",
+              "de": "Eine außergewöhnliche Baumeisterin oder ein Vorarbeiter"
+            },
+            {
+              "en": "A stonecutter with an able crew",
+              "de": "Eine Steinmetzin oder ein Steinmetz mit fähiger Truppe"
+            },
+            {
+              "en": "Equipment, tools, and material (Value 3)",
+              "de": "Ausrüstung, Werkzeug und Material (Wert 3)"
+            },
+            {
+              "en": "Pulling Together 4 times, each costing 1 season, 1 Surplus, and supplies (Value 2)",
+              "de": "4-mal Zusammenhalten, jeweils für 1 Jahreszeit, 1 Überschuss und Material (Wert 2)"
+            }
+          ],
+          "heading": {
+            "en": "Requires all of the following, in order:",
+            "de": "Erfordert alles davon, der Reihe nach:"
+          }
+        }
+      ],
+      "effect": {
+        "en": "Add \"Stone Wall\" to the Fortifications list (erase \"Palisade\" if you had it) and draw it on the map. Henceforth:\n• When you take advantage of the stone wall, you have advantage to Deploy.\n• When winter grips the land, the steading consumes 1 less Surplus than normal.",
+        "de": "Füge „Steinmauer“ zu den Befestigungen hinzu (streich „Palisade“, falls vorhanden) und zeichne sie in die Karte. Fortan gilt:\n• Wenn ihr die Steinmauer nutzt, hast du Vorteil beim Ausrücken.\n• Wenn der Winter das Land im Griff hat, verbraucht die Siedlung 1 Überschuss weniger als sonst."
+      },
+      "fortification": {
+        "en": "Stone Wall",
+        "de": "Steinmauer"
+      }
+    },
+    {
+      "id": "township",
+      "name": {
+        "en": "Township",
+        "de": "Stadtwerdung"
+      },
+      "summary": {
+        "en": "Will this ever be more than a backwater village?",
+        "de": "Wird das je mehr als ein Dorf am Ende der Welt?"
+      },
+      "requirements": [
+        {
+          "need": "all",
+          "items": [
+            {
+              "en": "Population +3 for 4 consecutive seasons",
+              "de": "Bevölkerung +3 für 4 Jahreszeiten hintereinander"
+            },
+            {
+              "en": "Additional Housing",
+              "de": "Mehr Wohnraum"
+            },
+            {
+              "en": "Raincatching OR Diverting the Stream",
+              "de": "Regen auffangen ODER den Bach umleiten"
+            },
+            {
+              "en": "At least 4 other improvements",
+              "de": "Mindestens 4 andere Verbesserungen"
+            },
+            {
+              "en": "A formal government of some sort",
+              "de": "Eine förmliche Regierung irgendeiner Art"
+            }
+          ],
+          "heading": {
+            "en": "Requires all of the following:",
+            "de": "Erfordert alles davon:"
+          }
+        }
+      ],
+      "effect": {
+        "en": "Change Size to town and its Population to +0. Henceforth:\n• When you Muster, Pull Together, or Trade & Barter, you have advantage.\n• When the seasons change to spring or summer, the town generates Surplus equal to Population+1. But, when winter grips the land, roll 2d6+Population to consume Surplus instead of 1d4+Population.",
+        "de": "Ändere die Größe auf Stadt und die Bevölkerung auf +0. Fortan gilt:\n• Wenn du aufbietest, zusammenhältst oder handelst und feilschst, hast du Vorteil.\n• Wenn die Jahreszeit zu Frühling oder Sommer wechselt, erzeugt die Stadt Überschuss in Höhe von Bevölkerung+1. Aber wenn der Winter das Land im Griff hat, würfle 2W6+Bevölkerung für den Verbrauch statt 1W4+Bevölkerung."
+      }
+    },
+    {
+      "id": "weapons-of-war",
+      "name": {
+        "en": "Weapons of War",
+        "de": "Kriegswaffen"
+      },
+      "summary": {
+        "en": "Spears are great, but how about axes, picks, swords?",
+        "de": "Speere sind toll, aber wie wär's mit Äxten, Picken, Schwertern?"
+      },
+      "requirements": [
+        {
+          "need": 1,
+          "items": [
+            {
+              "en": "Acquiring a few dozen good swords, battleaxes, maces, flails, warhammers, etc. (Value 3)",
+              "de": "Ein paar Dutzend gute Schwerter, Streitäxte, Streitkolben, Flegel, Kriegshämmer usw. beschaffen (Wert 3)"
+            },
+            {
+              "en": "Or all of these: a smith with a full staff and upgraded tools (Value 2); a cartload of good iron ore (Value 2); 4 seasons of work by the smith",
+              "de": "Oder alles davon: eine Schmiede mit vollem Personal und besserem Werkzeug (Wert 2); eine Karrenladung gutes Eisenerz (Wert 2); 4 Jahreszeiten Arbeit der Schmiede"
+            }
+          ],
+          "heading": {
+            "en": "Requires either this, or all of these:",
+            "de": "Erfordert entweder dies oder alles davon:"
+          }
+        },
+        {
+          "need": "all",
+          "items": [
+            {
+              "en": "A veteran warrior, able to command a crowd",
+              "de": "Eine erfahrene Kämpferin oder ein Kämpfer, die eine Menge anführen können"
+            },
+            {
+              "en": "Pulling Together to train the militia with these new weapons, requiring a season and 1 Surplus",
+              "de": "Zusammenhalten, um die Miliz an den neuen Waffen auszubilden; das braucht eine Jahreszeit und 1 Überschuss"
+            }
+          ],
+          "heading": {
+            "en": "And then:",
+            "de": "Und dann:"
+          }
+        }
+      ],
+      "effect": {
+        "en": "Increase Defenses by 1 and add \"Weapons of War\" to the Fortifications list. Each spring, the village must expend 1 Surplus to maintain and replace the town's weapons. Henceforth, when you Outfit from Stonetop or Have What You Need after doing so, you can treat maces, flails, battleaxes, warhammers, and all types of swords as common items, as if they were already on the inventory inserts. Battleaxes and swords have \"x piercing,\" where x is the steading's current Prosperity.",
+        "de": "Erhöhe Verteidigung um 1 und füge „Kriegswaffen“ zu den Befestigungen hinzu. Jeden Frühling muss das Dorf 1 Überschuss ausgeben, um die Waffen zu pflegen und zu ersetzen. Fortan gilt: Wenn du dich in Stonetop ausrüstest oder danach das Nötige dabeihast, zählen Streitkolben, Flegel, Streitäxte, Kriegshämmer und alle Schwerter als gewöhnliche Gegenstände, als stünden sie schon auf den Inventar-Beiblättern. Streitäxte und Schwerter haben „x durchdringend“, wobei x der aktuelle Wohlstand der Siedlung ist."
+      },
+      "stats": {
+        "defenses": 1
+      },
+      "fortification": {
+        "en": "Weapons of War",
+        "de": "Kriegswaffen"
+      }
+    },
+    {
+      "id": "well-trained-militia",
+      "name": {
+        "en": "Well-Trained Militia",
+        "de": "Gut ausgebildete Miliz"
+      },
+      "summary": {
+        "en": "Everyone can use a spear and shield, but some hard drilling could make us a force to be reckoned with.",
+        "de": "Speer und Schild kann jeder führen, aber hartes Üben könnte uns zu einer Macht machen, mit der man rechnen muss."
+      },
+      "requirements": [
+        {
+          "need": "all",
+          "items": [
+            {
+              "en": "A veteran warrior, able to command a crowd",
+              "de": "Eine erfahrene Kämpferin oder ein Kämpfer, die eine Menge anführen können"
+            }
+          ],
+          "heading": {
+            "en": "Requires:",
+            "de": "Erfordert:"
+          }
+        },
+        {
+          "need": 1,
+          "items": [
+            {
+              "en": "Archery: barrages, ranged ambushes, sniping, etc.",
+              "de": "Bogenschießen: Salven, Hinterhalte auf Distanz, gezielte Schüsse usw."
+            },
+            {
+              "en": "Cavalry (requires a Herd of Horses): fighting from horseback, charges",
+              "de": "Reiterei (erfordert eine Pferdeherde): Kampf vom Pferd, Sturmangriffe"
+            },
+            {
+              "en": "Formations: shield walls, wedges, phalanx, etc.",
+              "de": "Formationen: Schildwälle, Keile, Phalanx usw."
+            },
+            {
+              "en": "Readiness: patrolling, reacting quickly to alarms",
+              "de": "Bereitschaft: Streifen, schnelle Reaktion auf Alarm"
+            },
+            {
+              "en": "Skirmishing: ambushes, harrassing, hit-and-run",
+              "de": "Plänkeln: Hinterhalte, Störangriffe, zuschlagen und verschwinden"
+            }
+          ],
+          "heading": {
+            "en": "For each tactic below, Pull Together, requiring a season of drills and 1 Surplus:",
+            "de": "Für jede Taktik unten zusammenhalten, mit einer Jahreszeit Übungen und 1 Überschuss:"
+          }
+        }
+      ],
+      "effect": {
+        "en": "When you Deploy using one of the militia's trained tactics, you are likely acting from a position of strength (you pick the consequence on a 7-9, not the GM). When the militia has trained in 2+ tactics, increase Defenses by 1. Each summer, the militia must spend 1 Surplus and a week or so practicing or else lose its training in 1 tactic.",
+        "de": "Wenn du mit einer eingeübten Taktik der Miliz ausrückst, handelst du wohl aus einer Position der Stärke (bei 7–9 wählst du die Folge, nicht die SL). Hat die Miliz 2+ Taktiken geübt, erhöhe Verteidigung um 1. Jeden Sommer muss die Miliz 1 Überschuss und etwa eine Woche Übung aufwenden, sonst verliert sie 1 Taktik."
+      }
+    }
+  ],
+  "assets": [
+    {
+      "id": "draft-horses",
+      "label": {
+        "en": "A pair of hardy draft horses, followers (<i>large</i>, <i>powerful</i>, <i>keen-nosed</i>, <i>hardy</i>): HP 10 each; Damage d6+3 (<i>hand</i>, <i>close</i>, <i>forceful</i>); Instinct: to panic; Cost: care & grooming",
+        "de": "Ein Paar kräftige Zugpferde, Gefolge (<i>groß</i>, <i>stark</i>, <i>feine Nase</i>, <i>zäh</i>): je HP 10; Schaden d6+3 (<i>Hand</i>, <i>nah</i>, <i>wuchtig</i>); Instinkt: in Panik geraten; Preis: Pflege & Striegeln"
+      }
+    },
+    {
+      "id": "plows",
+      "label": {
+        "en": "A pair of horse-drawn plows, iron",
+        "de": "Ein Paar Pferdepflüge, Eisen"
+      }
+    },
+    {
+      "id": "carts",
+      "label": {
+        "en": "A pair of carts (plus horse harness)",
+        "de": "Ein Paar Karren (samt Pferdegeschirr)"
+      }
+    },
+    {
+      "id": "wagon",
+      "label": {
+        "en": "A wagon (plus horse harness)",
+        "de": "Ein Wagen (samt Pferdegeschirr)"
+      }
+    }
+  ],
+  "assetsNote": {
+    "en": "Owned by the residents of Stonetop in common. To take them on an expedition or otherwise put them at risk, you must Requisition.",
+    "de": "Gemeinsamer Besitz der Leute von Stonetop. Um sie auf eine Expedition mitzunehmen oder sonst aufs Spiel zu setzen, musst du sie anfordern."
+  },
+  "residentOccupations": [
+    {
+      "en": "publican",
+      "de": "Wirtsleute"
+    },
+    {
+      "en": "smith",
+      "de": "Schmiede"
+    },
+    {
+      "en": "tanner",
+      "de": "Gerberei"
+    },
+    {
+      "en": "potter",
+      "de": "Töpferei"
+    },
+    {
+      "en": "midwife",
+      "de": "Hebamme"
+    }
+  ],
+  "residentsNote": {
+    "en": "Add each NPC named during introductions or play. Give each an occupation (even if just farmer or homemaker) and at least 1 trait.",
+    "de": "Trag jede NSC ein, die bei der Vorstellung oder im Spiel einen Namen bekommt. Gib jeder einen Beruf (und sei es Ackerbau oder Haushalt) und mindestens 1 Eigenschaft."
+  },
+  "neighborsNote": {
+    "en": "Add NPCs from neighboring areas when instructed by a playbook, or as needed.",
+    "de": "Trag NSC aus der Nachbarschaft ein, wenn ein Spielbuch es sagt, oder nach Bedarf."
+  },
+  "nameLists": [
+    {
+      "id": "stonetop",
+      "label": {
+        "en": "Stonetop",
+        "de": "Stonetop"
+      }
+    },
+    {
+      "id": "marshedge",
+      "label": {
+        "en": "Marshedge",
+        "de": "Marschrand"
+      }
+    },
+    {
+      "id": "hillfolk",
+      "label": {
+        "en": "The Steplands (Hillfolk)",
+        "de": "Die Steppe (Hügelvolk)"
+      }
+    },
+    {
+      "id": "lygos",
+      "label": {
+        "en": "Lygos (and other points south)",
+        "de": "Lygos (und weiter südlich)"
+      }
+    }
+  ],
+  "names": {
+    "stonetop": [
+      "Aderyn",
+      "Aeronwen",
+      "Afanen",
+      "Afon",
+      "Alun",
+      "Andras",
+      "Aneirin",
+      "Awstin",
+      "Bedwyr",
+      "Berwyn",
+      "Betrys",
+      "Braith",
+      "Briallen",
+      "Bronwen",
+      "Bryn",
+      "Cadi",
+      "Cadoc",
+      "Cadwygan",
+      "Caron",
+      "Cefin",
+      "Ceinwen",
+      "Ceridwyn",
+      "Cerys",
+      "Colwyn",
+      "Deiniol",
+      "Dilwen",
+      "Dylis",
+      "Eifion",
+      "Eirlys",
+      "Eluned",
+      "Emrys",
+      "Enfys",
+      "Eurwen",
+      "Gaenor",
+      "Garet",
+      "Gethin",
+      "Glyndir",
+      "Heledd",
+      "Hywel",
+      "Ifan",
+      "Iorwerth",
+      "Iwan",
+      "Lewela",
+      "Leuca",
+      "Linos",
+      "Mado",
+      "Maldwyn",
+      "Malon",
+      "Mared",
+      "Marged",
+      "Martyn",
+      "Meirion",
+      "Menwen",
+      "Mererid",
+      "Neirin",
+      "Nia",
+      "Ofydd",
+      "Olwyn",
+      "Owain",
+      "Padrig",
+      "Parry",
+      "Pryce",
+      "Pryder",
+      "Rheinal",
+      "Rhisiart",
+      "Rhosyn",
+      "Rydderch",
+      "Sawyl",
+      "Siana",
+      "Sioned",
+      "Talfryn",
+      "Tegid",
+      "Tiwlip",
+      "Tomos",
+      "Tudyr",
+      "Winifred",
+      "Yorath"
+    ],
+    "marshedge": [
+      "Abben",
+      "Ailen",
+      "Brin",
+      "Brogan",
+      "Catlin",
+      "Coln",
+      "Daedre",
+      "Dermos",
+      "Ennin",
+      "Finnen",
+      "Gilor",
+      "Isbeal",
+      "Kiran",
+      "Lile",
+      "Lim",
+      "Mathuin",
+      "Mirne",
+      "Noren",
+      "Owan",
+      "Ragan",
+      "Renan",
+      "Seadha",
+      "Seann",
+      "Tierney",
+      "Ulliam"
+    ],
+    "hillfolk": [
+      "Adm",
+      "Blej",
+      "Cirl",
+      "Davth",
+      "Elst",
+      "Gwilm",
+      "Gwenl",
+      "Henri",
+      "Ines",
+      "Jenfir",
+      "Jown",
+      "Juda",
+      "Kiln",
+      "Laurl",
+      "Loic",
+      "Merrn",
+      "Maikl",
+      "Nanzl",
+      "Nolwn",
+      "Quent",
+      "Reegn",
+      "Ropr",
+      "Sabi",
+      "Stren",
+      "Yanz"
+    ],
+    "lygos": [
+      "Agatte",
+      "Aref",
+      "Alix",
+      "Baraz",
+      "Canan",
+      "Darya",
+      "Demetra",
+      "Elene",
+      "Elios",
+      "Fotios",
+      "Faruza",
+      "Golza",
+      "Iasos",
+      "Iona",
+      "Kyriakos",
+      "Marika",
+      "Maayan",
+      "Osher",
+      "Natasa",
+      "Nivola",
+      "Rinat",
+      "Stamat",
+      "Thecla",
+      "Zhaleh"
+    ]
+  },
+  "traits": [
+    "all thumbs",
+    "ambitious",
+    "beloved by everyone",
+    "beautiful singing voice",
+    "best cook",
+    "best weaver",
+    "blind",
+    "braved the Ruined Tower",
+    "cautious",
+    "cheery",
+    "chronic cough",
+    "complains too much",
+    "cowardly",
+    "craves recognition",
+    "curious",
+    "dallied with the Fae years ago",
+    "deaf",
+    "desperately wants a child",
+    "distills the best whisky",
+    "doesn't pull their weight",
+    "drunkard",
+    "eagle-eye",
+    "fearless",
+    "foundling",
+    "gathers herbs from the Wood",
+    "gets the best deals",
+    "gifted storyteller",
+    "gods-fearing",
+    "good with children",
+    "happy-go-lucky",
+    "has a beef with Marshedge",
+    "has a good heart",
+    "has a lot of backbone",
+    "has a wandering eye",
+    "has a way with animals",
+    "has Fae blood in their veins",
+    "has just terrible luck",
+    "has lost their nerve",
+    "has no respect for their elders",
+    "has terrible nightmares",
+    "has the most children",
+    "has their head in the clouds",
+    "hates the Hillfolk",
+    "hears voices",
+    "humorless",
+    "immaculate appearance",
+    "jealous",
+    "just got married",
+    "keeps to themselves",
+    "knows all the gossip",
+    "lame",
+    "likes to hurt things",
+    "lived among the Forest Folk",
+    "lost all their children",
+    "lovesick",
+    "loves their dogs",
+    "loyal friend",
+    "most handsome",
+    "moved here recently",
+    "must approve any marriages",
+    "mute",
+    "not afraid of deep water",
+    "not too bright",
+    "oldest",
+    "orphan",
+    "overprotective",
+    "prettiest",
+    "prideful",
+    "reckless",
+    "refuses to marry",
+    "resents their lot in life",
+    "runs everywhere",
+    "sensitive",
+    "simpleton",
+    "slew many crinwin",
+    "stoic",
+    "stubborn",
+    "suffers from fits",
+    "swears they met the Pale Hunter",
+    "tells the best jokes",
+    "tender-hearted",
+    "tends the Gods' Pavilion",
+    "tends to the sick & injured",
+    "touched",
+    "very strong",
+    "wants to have kids",
+    "well-read",
+    "well-traveled",
+    "widowed",
+    "will eat anything"
+  ],
+  "content": {
+    "intro": {
+      "en": "Keep this in sync with the GM playbook. Review it at the start of each session. When anyone calls \"time out,\" play stops: step out of character, check in, discuss what's wrong, fix the fiction, update the lists, and move on when everyone is ready.",
+      "de": "Haltet das mit dem SL-Spielbuch abgeglichen. Geht es zu Beginn jeder Sitzung durch. Ruft jemand „Auszeit“, hält das Spiel an: aus der Rolle treten, nachfragen, besprechen, was nicht stimmt, die Geschichte richten, die Listen anpassen und weitermachen, wenn alle bereit sind."
+    },
+    "excluded": {
+      "en": "Excluded content (not part of the game, on-camera or off)",
+      "de": "Ausgeschlossene Inhalte (nicht Teil des Spiels, weder im Bild noch außerhalb)"
+    },
+    "veiled": {
+      "en": "Veiled content (part of the fiction, but only off-camera)",
+      "de": "Verschleierte Inhalte (Teil der Geschichte, aber nur außerhalb des Bildes)"
+    },
+    "special": {
+      "en": "Special handling",
+      "de": "Besondere Handhabung"
+    }
+  }
+}

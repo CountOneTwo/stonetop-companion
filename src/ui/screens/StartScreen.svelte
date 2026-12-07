@@ -227,6 +227,9 @@
             <span class="gm-title">🎲 {t('campaign.openGmScreen')} ›</span>
             <span class="gm-sub">{t('campaign.gmScreenHint')}</span>
           </button>
+        {:else}
+          <!-- A campaign you play in: its steading as this device keeps it (step 8.3). -->
+          <button type="button" class="steading-link secondary" onclick={() => go({ screen: 'steading', campaignId: campaign.id })}>🏘 {t('steading.open')} ›</button>
         {/if}
         <div class="cards">
           {#each characters as character (character.id)}
@@ -437,6 +440,9 @@
     display: flex;
     flex-wrap: wrap;
     gap: var(--space-2);
+  }
+  .steading-link {
+    margin-bottom: var(--space-2);
   }
   .gm-screen {
     display: flex;

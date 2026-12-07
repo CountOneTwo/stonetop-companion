@@ -2,7 +2,7 @@
   Rolling from a move (step 3.3, INTERFACE.md A3): under a move's text, one button per stat it can be
   rolled with ("🎲 +DEX +2"), drawn red when a debility hinders it, greyed out while the stat has no
   score. "No stat" where the move allows it. A roll with a steading's stat (Muster: +Fortunes) has a
-  number to set until the steading is tracked (phase 4). The result panel shows the band's text.
+  number to set, prefilled from the campaign's steading (step 8.3; Prosperity 1 lower while lacking). The result panel shows the band's text.
   Only on a character, never on a book page to look at.
 -->
 <script lang="ts">
@@ -11,13 +11,21 @@
   import { t } from '../../texts/texts'
   import { dice } from '../dice.svelte'
   import { useSheet } from './sheetContext'
+  import { steadings } from '../steadings.svelte'
+  import { rollValue } from '../../core/steading'
 
   let { block, entryId }: { block: RollBlock; entryId: string } = $props()
   const sheet = useSheet()
   const playbook = $derived(sheet.playbookId ? sheet.entry(sheet.playbookId) : undefined)
   const signed = (value: number) => (value >= 0 ? `+${value}` : `${value}`)
   const move = $derived({ entryId, rollId: block.id })
-  let steading = $state(0)
+  /** The steading's number for this roll, if the campaign's steading is loaded; a number picked overrides it. */
+  const prefill = $derived.by(() => {
+    const kept = sheet.campaignId ? steadings.current[sheet.campaignId] : undefined
+    return kept && block.steadingStat ? rollValue(kept, block.steadingStat) : undefined
+  })
+  let picked: number | undefined = $state()
+  const steading = $derived(picked ?? prefill?.value ?? 0)
 
   function roll(stat: StatKey | undefined) {
     if (!stat) return dice.stat('', 0, false, move)
@@ -31,10 +39,11 @@
     {#if block.steadingStat}
       <label class="steading">
         {t('roll.steading', { stat: t(`roll.steadingStat.${block.steadingStat}`) })}
-        <select bind:value={steading} aria-label={t(`roll.steadingStat.${block.steadingStat}`)}>
+        <select value={steading} onchange={(event) => (picked = Number(event.currentTarget.value))} aria-label={t(`roll.steadingStat.${block.steadingStat}`)}>
           {#each [-3, -2, -1, 0, 1, 2, 3] as n (n)}<option value={n}>{signed(n)}</option>{/each}
         </select>
       </label>
+      {#if prefill?.lacking && picked === undefined}<span class="lacking">{t('steading.lackingRoll')}</span>{/if}
       <button type="button" onclick={() => dice.stat(t(`roll.steadingStat.${block.steadingStat}`), steading, false, move)}>🎲 {t('roll.roll')}</button>
     {:else}
       {#each rollOptions(block) as stat (stat ?? 'none')}
@@ -54,6 +63,10 @@
 {/if}
 
 <style>
+  .lacking {
+    font-size: var(--font-size-small);
+    color: var(--color-muted);
+  }
   .rolls {
     display: flex;
     flex-wrap: wrap;

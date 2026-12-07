@@ -5,7 +5,6 @@ import { updateCampaign } from '../core/campaigns'
 import type { Board } from '../core/boards'
 import type { Campaign, Entry } from '../core/model'
 import { addOpponents, type Opponent } from '../core/opponents'
-import { saveCampaign } from '../storage/campaignStore'
 import { database } from './database'
 
 class Fight {
@@ -38,8 +37,10 @@ class Fight {
   change(update: { opponents?: Opponent[]; boards?: Board[] }): Promise<void> {
     if (!this.campaign) return Promise.resolve()
     this.campaign = updateCampaign(this.campaign, JSON.parse(JSON.stringify(update)))
-    const campaign = this.campaign
-    this.saving = this.saving.then(() => saveCampaign(database, campaign)).catch(() => {})
+    const { id, updatedAt } = this.campaign
+    const changed = JSON.parse(JSON.stringify(update)) as typeof update
+    // Only the fields changed (step 8.3): the steading, saved on its own, stays as it is.
+    this.saving = this.saving.then(() => database.campaigns.update(id, { ...changed, updatedAt })).then(() => {}).catch(() => {})
     return this.saving
   }
 

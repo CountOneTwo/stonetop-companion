@@ -1,0 +1,204 @@
+// The steading (step 8.3, decided 2026-12-07, the user): Stonetop's own playbook (Book I p. 154–165),
+// kept with the campaign on each device (every device its own; shared by file: the campaign file, the
+// backup, and the steading's own file). Size, the four stats and Surplus, the three debilities, the
+// resources and fortifications, places of interest, the improvements with their requirements ticked
+// off, the common assets and coins, residents and neighbors, the content lists and notes.
+// The book's text is data (src/content/steading.json, written by tools/content/steading.mjs).
+import data from '../content/steading.json'
+import type { LocalizedText, SteadingStat } from './model'
+
+export type SteadingStatId = 'fortunes' | 'population' | 'prosperity' | 'defenses'
+
+/** A line of a list (resources, fortifications, places, assets): one of the book's (`key`) or written in. */
+export type SteadingLine = { id: string; key?: string; label?: LocalizedText; text?: string; note?: string; lost?: boolean }
+
+/** A resident or neighbor. */
+export type SteadingNpc = { id: string; name: string; pronouns?: string; occupation?: string; traits?: string; home?: string }
+
+export type Coins = { purses: number; handfuls: number; coins: number }
+
+/** An improvement's progress: the requirements ticked ("group/item"), and whether it's done (its benefits gained). */
+export type ImprovementProgress = { ticks: string[]; done?: boolean; note?: string }
+
+/** One the GM reveals in play (Book I p. 160: name, summary, requirements, effects). */
+export type CustomImprovement = { id: string; name: string; summary?: string; requirements?: string; effects?: string; done?: boolean }
+
+export type Steading = {
+  size: string
+  stats: Record<SteadingStatId, number>
+  surplus: number
+  debilities: string[]
+  resources: SteadingLine[]
+  fortifications: SteadingLine[]
+  places: SteadingLine[]
+  improvements: Record<string, ImprovementProgress>
+  customImprovements: CustomImprovement[]
+  assets: SteadingLine[]
+  silver: Coins
+  gold: Coins
+  residents: SteadingNpc[]
+  neighbors: SteadingNpc[]
+  content: { excluded: string; veiled: string; special: string }
+  notes: string
+}
+
+export type RequirementGroup = { need: number | 'all'; heading?: LocalizedText; items: LocalizedText[] }
+export type Improvement = {
+  id: string
+  name: LocalizedText
+  summary: LocalizedText
+  requirements: RequirementGroup[]
+  effect: LocalizedText
+  stats?: Partial<Record<SteadingStatId, number>>
+  resource?: LocalizedText
+  fortification?: LocalizedText
+}
+type Labelled = { id: string; label: LocalizedText }
+
+export const steadingData = data as unknown as {
+  sizes: (Labelled & { people: string; effect?: LocalizedText })[]
+  startSize: string
+  stats: (Labelled & { id: SteadingStatId; start: number; meaning: LocalizedText })[]
+  statRange: [number, number]
+  surplus: { start: number; meaning: LocalizedText }
+  debilities: (Labelled & { cause: LocalizedText; effect: LocalizedText })[]
+  resources: Labelled[]
+  fortifications: Labelled[]
+  places: Labelled[]
+  improvementsNote: LocalizedText
+  improvements: Improvement[]
+  assets: Labelled[]
+  assetsNote: LocalizedText
+  residentOccupations: LocalizedText[]
+  residentsNote: LocalizedText
+  neighborsNote: LocalizedText
+  nameLists: Labelled[]
+  names: Record<string, string[]>
+  traits: string[]
+  content: { intro: LocalizedText; excluded: LocalizedText; veiled: LocalizedText; special: LocalizedText }
+}
+
+const noCoins = (): Coins => ({ purses: 0, handfuls: 0, coins: 0 })
+const fromBook = (lines: Labelled[]): SteadingLine[] => lines.map((l) => ({ id: l.id, key: l.id }))
+
+/** A new steading as the book starts it: a village, Fortunes +1, Surplus 1, the printed lists. */
+export function newSteading(): Steading {
+  return {
+    size: steadingData.startSize,
+    stats: Object.fromEntries(steadingData.stats.map((s) => [s.id, s.start])) as Record<SteadingStatId, number>,
+    surplus: steadingData.surplus.start,
+    debilities: [],
+    resources: fromBook(steadingData.resources),
+    fortifications: fromBook(steadingData.fortifications),
+    places: fromBook(steadingData.places),
+    improvements: {},
+    customImprovements: [],
+    assets: fromBook(steadingData.assets),
+    silver: noCoins(),
+    gold: noCoins(),
+    // The tradesfolk the book prints (Book I p. 162), to be named.
+    residents: steadingData.residentOccupations.map((occupation, i) => ({ id: `book-${i + 1}`, name: '', occupation: occupation.en })),
+    neighbors: [],
+    content: { excluded: '', veiled: '', special: '' },
+    notes: '',
+  }
+}
+
+/** A stored steading with anything missing filled in (an older or hand-made file). */
+export function completeSteading(stored: Partial<Steading> | undefined): Steading {
+  const fresh = newSteading()
+  if (!stored) return fresh
+  return { ...fresh, ...stored, stats: { ...fresh.stats, ...(stored.stats ?? {}) }, content: { ...fresh.content, ...(stored.content ?? {}) } }
+}
+
+/** The text of a list line: the book's in the language shown, or what was written. */
+export function lineText(line: SteadingLine, list: Labelled[], language: 'en' | 'de'): string {
+  if (line.text !== undefined) return line.text
+  const label = line.label ?? list.find((l) => l.id === line.key)?.label
+  return label ? (label[language] ?? label.en) : ''
+}
+
+const statIds: Record<SteadingStat, SteadingStatId> = { Fortunes: 'fortunes', Population: 'population', Prosperity: 'prosperity', Defenses: 'defenses' }
+
+/**
+ * The number to roll with a steading stat (the roll still asks, prefilled with this): the stat, and
+ * for Prosperity 1 lower while the steading is lacking (Book I p. 67).
+ */
+export function rollValue(steading: Steading, stat: SteadingStat): { value: number; lacking: boolean } {
+  const id = statIds[stat]
+  const lacking = id === 'prosperity' && steading.debilities.includes('lacking')
+  return { value: steading.stats[id] - (lacking ? 1 : 0), lacking }
+}
+
+/** Ticks of one requirement group, as stored ("<group>/<item>"). */
+export const tickKey = (group: number, item: number) => `${group}/${item}`
+
+/** Whether a requirement group is met: all of it, or the number it asks for. */
+export function groupMet(group: RequirementGroup, groupIndex: number, ticks: string[]): boolean {
+  const ticked = group.items.filter((_, i) => ticks.includes(tickKey(groupIndex, i))).length
+  return ticked >= (group.need === 'all' ? group.items.length : group.need)
+}
+
+/** Whether all of an improvement's requirements are met (its benefits are then gained). */
+export function requirementsMet(improvement: Improvement, progress: ImprovementProgress | undefined): boolean {
+  const ticks = progress?.ticks ?? []
+  return improvement.requirements.every((group, i) => groupMet(group, i, ticks))
+}
+
+/** Ticks or unticks a requirement. */
+export function toggleTick(progress: ImprovementProgress | undefined, key: string): ImprovementProgress {
+  const ticks = progress?.ticks ?? []
+  return { ...progress, ticks: ticks.includes(key) ? ticks.filter((k) => k !== key) : [...ticks, key] }
+}
+
+/**
+ * Marking an improvement done: its benefits that the app can apply (stats +1, a line added to the
+ * Resources or Fortifications list, Township's size and Population). Unmarking takes them back.
+ */
+export function markImprovementDone(steading: Steading, improvement: Improvement, done: boolean): Steading {
+  const sign = done ? 1 : -1
+  const [low, high] = steadingData.statRange
+  const stats = { ...steading.stats }
+  for (const [id, by] of Object.entries(improvement.stats ?? {}) as [SteadingStatId, number][]) stats[id] = Math.max(low, Math.min(high, stats[id] + sign * by))
+  const lineId = `improvement-${improvement.id}`
+  const addLine = (lines: SteadingLine[], label: LocalizedText | undefined) => {
+    if (!label) return lines
+    const without = lines.filter((l) => l.id !== lineId)
+    return done ? [...without, { id: lineId, label }] : without
+  }
+  const next: Steading = {
+    ...steading,
+    stats,
+    resources: addLine(steading.resources, improvement.resource),
+    fortifications: addLine(steading.fortifications, improvement.fortification),
+    improvements: { ...steading.improvements, [improvement.id]: { ...(steading.improvements[improvement.id] ?? { ticks: [] }), done } },
+  }
+  // Township: "change Size to town and its Population to +0" (not taken back: the GM says what shrinks).
+  if (improvement.id === 'township' && done) {
+    next.size = 'town'
+    next.stats = { ...next.stats, population: 0 }
+  }
+  return next
+}
+
+/** A new line id. */
+export const newLineId = () => (globalThis.crypto?.randomUUID?.() ?? `line-${Date.now()}-${Math.random().toString(36).slice(2)}`)
+
+/** The steading's own file (shared like a character file). */
+export const steadingFileFormat = 'stonetop-companion/steading'
+export const steadingFileVersion = 1
+
+export function makeSteadingFile(campaignName: string, steading: Steading): string {
+  return JSON.stringify({ format: steadingFileFormat, version: steadingFileVersion, exportedAt: new Date().toISOString(), campaign: campaignName, steading }, null, 2)
+}
+
+/** Reads a steading file; undefined when it isn't one. */
+export function readSteadingFile(text: string): Steading | undefined {
+  try {
+    const data = JSON.parse(text)
+    if (data?.format !== steadingFileFormat || typeof data.version !== 'number' || data.version > steadingFileVersion) return undefined
+    return completeSteading(data.steading)
+  } catch {
+    return undefined
+  }
+}

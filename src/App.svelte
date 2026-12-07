@@ -14,6 +14,7 @@
   import ReportDialogs from './ui/screens/ReportDialogs.svelte'
   import GiveDialog from './ui/screens/GiveDialog.svelte'
   import AboutScreen from './ui/screens/AboutScreen.svelte'
+  import SteadingScreen from './ui/screens/SteadingScreen.svelte'
 </script>
 
 {#if router.route.screen === 'playbook'}
@@ -26,6 +27,8 @@
   <LibraryScreen />
 {:else if router.route.screen === 'campaign'}
   {#key router.route.campaignId}<CampaignScreen campaignId={router.route.campaignId} />{/key}
+{:else if router.route.screen === 'steading'}
+  {#key router.route.campaignId}<SteadingScreen campaignId={router.route.campaignId} />{/key}
 {:else if router.route.screen === 'monster'}
   {#key router.route.entryId}<MonsterMaker entryId={router.route.entryId} campaignId={router.route.campaignId} />{/key}
 {:else if router.route.screen === 'entry'}

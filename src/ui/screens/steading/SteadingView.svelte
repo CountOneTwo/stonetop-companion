@@ -1,0 +1,578 @@
+<!--
+  The steading (step 8.3, INTERFACE.md B5): Stonetop's own playbook (Book I p. 154–165), kept with the
+  campaign on this device. Shown as a tab on the GM screen, a screen of its own for a campaign you play
+  in, and a column on the character screen (`narrow`: one column of sections). Every part as in the
+  book: size, the four stats and Surplus (with what each means), the debilities, resources and
+  fortifications, places of interest, the improvements with their requirements to tick off (marking
+  one done applies what it can: stats, a line on the lists), common assets and coins, residents and
+  neighbors, the content lists and notes. ⇩ Export and Import share it by file.
+-->
+<script lang="ts">
+  import { onMount } from 'svelte'
+  import {
+    groupMet,
+    lineText,
+    makeSteadingFile,
+    markImprovementDone,
+    newLineId,
+    readSteadingFile,
+    requirementsMet,
+    steadingData,
+    tickKey,
+    toggleTick,
+    type Coins,
+    type Improvement,
+    type Steading,
+    type SteadingLine,
+    type SteadingNpc,
+    type SteadingStatId,
+  } from '../../../core/steading'
+  import { textIn } from '../../../core/model'
+  import { exportFileName } from '../../../core/characterFile'
+  import { bookLanguage } from '../../../texts/language.svelte'
+  import { t } from '../../../texts/texts'
+  import BookText from '../../blocks/BookText.svelte'
+  import { download } from '../../characterFiles'
+  import { steadings } from '../../steadings.svelte'
+
+  let { campaignId, narrow = false }: { campaignId: string; narrow?: boolean } = $props()
+  onMount(() => {
+    void steadings.load(campaignId)
+  })
+  const s = $derived(steadings.current[campaignId])
+  const lang = $derived(bookLanguage())
+  const tx = (text: { en: string; de?: string }) => textIn(text, lang)
+  const signed = (n: number) => (n >= 0 ? `+${n}` : `${n}`)
+  const [low, high] = steadingData.statRange
+
+  /** Changes the steading; `soon` while typing. */
+  function change(update: Partial<Steading>, soon = false) {
+    if (s) steadings.change(campaignId, { ...s, ...update }, soon)
+  }
+  const setStat = (id: SteadingStatId, value: number) => change({ stats: { ...s!.stats, [id]: Math.max(low, Math.min(high, value)) } })
+  const toggleDebility = (id: string) => change({ debilities: s!.debilities.includes(id) ? s!.debilities.filter((d) => d !== id) : [...s!.debilities, id] })
+
+  // Lists of lines: resources, fortifications, places, assets.
+  type ListName = 'resources' | 'fortifications' | 'places' | 'assets'
+  const bookLists = { resources: steadingData.resources, fortifications: steadingData.fortifications, places: steadingData.places, assets: steadingData.assets }
+  const lineChange = (list: ListName, id: string, update: Partial<SteadingLine>, soon = false) => change({ [list]: s![list].map((l) => (l.id === id ? { ...l, ...update } : l)) }, soon)
+  const lineRemove = (list: ListName, id: string) => change({ [list]: s![list].filter((l) => l.id !== id) })
+  let adding: Record<ListName, string> = $state({ resources: '', fortifications: '', places: '', assets: '' })
+  function lineAdd(list: ListName) {
+    const text = adding[list].trim()
+    if (!text) return
+    change({ [list]: [...s![list], { id: newLineId(), text }] })
+    adding[list] = ''
+  }
+
+  // Improvements.
+  let openImprovement = $state('')
+  const progressOf = (improvement: Improvement) => s?.improvements[improvement.id]
+  const ticked = (improvement: Improvement, key: string) => progressOf(improvement)?.ticks.includes(key) ?? false
+  const tickCount = (improvement: Improvement) => progressOf(improvement)?.ticks.length ?? 0
+  const tick = (improvement: Improvement, key: string) => change({ improvements: { ...s!.improvements, [improvement.id]: toggleTick(progressOf(improvement), key) } })
+  const setDone = (improvement: Improvement, done: boolean) => s && steadings.change(campaignId, markImprovementDone(s, improvement, done))
+  let customName = $state('')
+  function addCustom() {
+    if (!customName.trim()) return
+    change({ customImprovements: [...s!.customImprovements, { id: newLineId(), name: customName.trim() }] })
+    customName = ''
+  }
+  const customChange = (id: string, update: Record<string, unknown>, soon = false) => change({ customImprovements: s!.customImprovements.map((c) => (c.id === id ? { ...c, ...update } : c)) }, soon)
+
+  // Coins.
+  const coinParts: (keyof Coins)[] = ['purses', 'handfuls', 'coins']
+  const setCoin = (metal: 'silver' | 'gold', part: keyof Coins, value: number) => change({ [metal]: { ...s![metal], [part]: Math.max(0, Math.round(value) || 0) } })
+
+  // Residents and neighbors.
+  type NpcList = 'residents' | 'neighbors'
+  const npcChange = (list: NpcList, id: string, update: Partial<SteadingNpc>, soon = true) => change({ [list]: s![list].map((n) => (n.id === id ? { ...n, ...update } : n)) }, soon)
+  const npcAdd = (list: NpcList) => change({ [list]: [...s![list], { id: newLineId(), name: '' }] })
+  const npcRemove = (list: NpcList, npc: SteadingNpc) => {
+    if (!npc.name.trim() || confirm(t('steading.removeNpc', { name: npc.name }))) change({ [list]: s![list].filter((n) => n.id !== npc.id) })
+  }
+  /** A name from the book's list (Stonetop's, or the neighbor's home), not given yet. */
+  function rollName(list: NpcList, npc: SteadingNpc) {
+    const home = (npc.home ?? '').toLowerCase()
+    const listId = list === 'residents' ? 'stonetop' : (steadingData.nameLists.find((l) => home && (l.label.en.toLowerCase().includes(home) || (l.label.de ?? '').toLowerCase().includes(home)))?.id ?? 'stonetop')
+    const used = new Set([...s!.residents, ...s!.neighbors].map((n) => n.name))
+    const free = steadingData.names[listId].filter((name) => !used.has(name))
+    if (free.length) npcChange(list, npc.id, { name: free[Math.floor(Math.random() * free.length)] }, false)
+  }
+  const homes = $derived(steadingData.nameLists.filter((l) => l.id !== 'stonetop').map((l) => tx(l.label)).concat([lang === 'de' ? 'Gordins Grube' : "Gordin's Delve", lang === 'de' ? 'Barrierepass' : 'Barrier Pass']))
+
+  // The steading's own file.
+  let fileInput: HTMLInputElement | undefined = $state()
+  let message = $state('')
+  function exportFile() {
+    if (!s) return
+    const name = steadings.names[campaignId] ?? 'steading'
+    download(exportFileName(name).replace(/\.stonetop\.json$/, '.steading.json'), makeSteadingFile(name, s))
+  }
+  async function importFile(file: File | undefined) {
+    if (!file) return
+    const read = readSteadingFile(await file.text())
+    if (!read) message = t('steading.importError')
+    else if (confirm(t('steading.importConfirm'))) {
+      steadings.change(campaignId, read)
+      message = t('steading.imported')
+    }
+    if (fileInput) fileInput.value = ''
+  }
+</script>
+
+{#if s}
+  <div class="steading" class:narrow>
+    <!-- Size, stats, Surplus, debilities -->
+    <section class="card stats-card">
+      <h2>{t('steading.title')}</h2>
+      <label class="size">
+        {t('steading.size')}
+        <select value={s.size} onchange={(e) => change({ size: e.currentTarget.value })}>
+          {#each steadingData.sizes as size (size.id)}<option value={size.id}>{tx(size.label)} ({size.people})</option>{/each}
+        </select>
+      </label>
+      {#if steadingData.sizes.find((z) => z.id === s.size)?.effect}<p class="hint">{tx(steadingData.sizes.find((z) => z.id === s.size)!.effect!)}</p>{/if}
+      <div class="tiles">
+        {#each steadingData.stats as stat (stat.id)}
+          <div class="tile">
+            <span class="label">{tx(stat.label)}</span>
+            <span class="value">{signed(s.stats[stat.id])}{#if stat.id === 'prosperity' && s.debilities.includes('lacking')}<small title={t('steading.lackingRoll')}> ({signed(s.stats.prosperity - 1)})</small>{/if}</span>
+            <span class="steps">
+              <button type="button" class="compact" aria-label={t('steading.lower', { name: tx(stat.label) })} disabled={s.stats[stat.id] <= low} onclick={() => setStat(stat.id, s.stats[stat.id] - 1)}>−</button>
+              <button type="button" class="compact" aria-label={t('steading.raise', { name: tx(stat.label) })} disabled={s.stats[stat.id] >= high} onclick={() => setStat(stat.id, s.stats[stat.id] + 1)}>+</button>
+            </span>
+            <details class="meaning"><summary>{t('steading.meaning')}</summary><p>{tx(stat.meaning)}</p></details>
+          </div>
+        {/each}
+        <div class="tile">
+          <span class="label">{t('steading.surplus')}</span>
+          <span class="value">{s.surplus}</span>
+          <span class="steps">
+            <button type="button" class="compact" aria-label={t('steading.lower', { name: t('steading.surplus') })} disabled={s.surplus <= 0} onclick={() => change({ surplus: Math.max(0, s.surplus - 1) })}>−</button>
+            <button type="button" class="compact" aria-label={t('steading.raise', { name: t('steading.surplus') })} onclick={() => change({ surplus: s.surplus + 1 })}>+</button>
+          </span>
+          <details class="meaning"><summary>{t('steading.meaning')}</summary><p>{tx(steadingData.surplus.meaning)}</p></details>
+        </div>
+      </div>
+      <h3>{t('steading.debilities')}</h3>
+      <ul class="debilities">
+        {#each steadingData.debilities as debility (debility.id)}
+          <li>
+            <label>
+              <input type="checkbox" checked={s.debilities.includes(debility.id)} onchange={() => toggleDebility(debility.id)} />
+              <strong>{tx(debility.label)}</strong>, {tx(debility.cause)}
+            </label>
+            <span class="hint">{tx(debility.effect)}</span>
+          </li>
+        {/each}
+      </ul>
+    </section>
+
+    <!-- Resources, fortifications, places, assets -->
+    {#snippet lines(list: ListName, heading: string, note?: string)}
+      <section class="card">
+        <h3>{heading}</h3>
+        {#if note}<p class="hint">{note}</p>{/if}
+        <ul class="lines">
+          {#each s[list] as line (line.id)}
+            <li class:lost={line.lost}>
+              {#if line.text !== undefined}
+                <input type="text" value={line.text} aria-label={heading} oninput={(e) => lineChange(list, line.id, { text: e.currentTarget.value }, true)} />
+              {:else}
+                <span class="text"><BookText text={{ en: lineText(line, bookLists[list], 'en'), de: lineText(line, bookLists[list], 'de') }} /></span>
+              {/if}
+              {#if list === 'places'}
+                <input type="text" class="note" value={line.note ?? ''} placeholder={t('steading.placeNote')} aria-label={t('steading.placeNote')} oninput={(e) => lineChange(list, line.id, { note: e.currentTarget.value }, true)} />
+              {:else}
+                <label class="lost-toggle" title={t('steading.lostHint')}><input type="checkbox" checked={!!line.lost} onchange={(e) => lineChange(list, line.id, { lost: e.currentTarget.checked })} /> {t('steading.lost')}</label>
+              {/if}
+              <button type="button" class="quiet compact" aria-label={t('steading.removeLine')} title={t('steading.removeLine')} onclick={() => lineRemove(list, line.id)}>×</button>
+            </li>
+          {/each}
+        </ul>
+        <form class="add" onsubmit={(e) => (e.preventDefault(), lineAdd(list))}>
+          <input type="text" bind:value={adding[list]} placeholder={t('steading.addLine')} aria-label={t('steading.addLine')} />
+          <button type="submit" class="compact" disabled={!adding[list].trim()}>+</button>
+        </form>
+      </section>
+    {/snippet}
+    {@render lines('resources', t('steading.resources'))}
+    {@render lines('fortifications', t('steading.fortifications'))}
+    {@render lines('places', t('steading.places'), t('steading.placesHint'))}
+
+    <!-- Improvements -->
+    <section class="card wide-card">
+      <h3>{t('steading.improvements')}</h3>
+      <p class="hint">{tx(steadingData.improvementsNote)}</p>
+      <ul class="improvements">
+        {#each steadingData.improvements as improvement (improvement.id)}
+          {@const progress = progressOf(improvement)}
+          {@const met = requirementsMet(improvement, progress)}
+          <li class:done={progress?.done}>
+            <button type="button" class="improvement-head" aria-expanded={openImprovement === improvement.id} onclick={() => (openImprovement = openImprovement === improvement.id ? '' : improvement.id)}>
+              <span class="name">{openImprovement === improvement.id ? '▾' : '▸'} {tx(improvement.name)}</span>
+              <span class="status">{progress?.done ? `✓ ${t('steading.done')}` : met ? t('steading.ready') : tickCount(improvement) ? t('steading.ticked', { count: tickCount(improvement) }) : ''}</span>
+            </button>
+            {#if openImprovement === improvement.id}
+              <div class="improvement-body">
+                <p class="summary"><em>{tx(improvement.summary)}</em></p>
+                {#each improvement.requirements as group, g (g)}
+                  <div class="group" class:met={groupMet(group, g, progress?.ticks ?? [])}>
+                    {#if group.heading}<p class="group-head">{tx(group.heading)}</p>{/if}
+                    {#each group.items as item, i (i)}
+                      <label class="req"><input type="checkbox" checked={ticked(improvement, tickKey(g, i))} onchange={() => tick(improvement, tickKey(g, i))} /> <BookText text={item} /></label>
+                    {/each}
+                  </div>
+                {/each}
+                <p class="effect-head"><strong>{t('steading.effect')}</strong></p>
+                {#each tx(improvement.effect).split('\n') as line, i (i)}<p class="effect">{line}</p>{/each}
+                {#if progress?.done}
+                  <button type="button" class="quiet compact" onclick={() => setDone(improvement, false)}>{t('steading.undone')}</button>
+                {:else}
+                  <button type="button" class="compact" class:primary={met} onclick={() => setDone(improvement, true)}>{t('steading.markDone')}</button>
+                  {#if improvement.stats || improvement.resource || improvement.fortification}<span class="hint">{t('steading.markDoneHint')}</span>{/if}
+                {/if}
+              </div>
+            {/if}
+          </li>
+        {/each}
+        {#each s.customImprovements as custom (custom.id)}
+          <li class:done={custom.done}>
+            <div class="custom">
+              <input type="text" class="custom-name" value={custom.name} aria-label={t('steading.customName')} oninput={(e) => customChange(custom.id, { name: e.currentTarget.value }, true)} />
+              <label><input type="checkbox" checked={!!custom.done} onchange={(e) => customChange(custom.id, { done: e.currentTarget.checked })} /> {t('steading.done')}</label>
+              <button type="button" class="quiet compact" aria-label={t('steading.removeLine')} onclick={() => confirm(t('steading.removeImprovement', { name: custom.name })) && change({ customImprovements: s.customImprovements.filter((c) => c.id !== custom.id) })}>×</button>
+              {#each ['summary', 'requirements', 'effects'] as field (field)}
+                <label class="field">{t(`steading.custom.${field}`)}<textarea rows="2" value={(custom as Record<string, unknown>)[field] as string ?? ''} oninput={(e) => customChange(custom.id, { [field]: e.currentTarget.value }, true)}></textarea></label>
+              {/each}
+            </div>
+          </li>
+        {/each}
+      </ul>
+      <form class="add" onsubmit={(e) => (e.preventDefault(), addCustom())}>
+        <input type="text" bind:value={customName} placeholder={t('steading.addImprovement')} aria-label={t('steading.addImprovement')} />
+        <button type="submit" class="compact" disabled={!customName.trim()}>+</button>
+      </form>
+    </section>
+
+    {@render lines('assets', t('steading.assets'), tx(steadingData.assetsNote))}
+    <section class="card">
+      <h3>{t('steading.coins')}</h3>
+      {#each ['silver', 'gold'] as const as metal (metal)}
+        <div class="coins">
+          <span class="metal">{t(`steading.${metal}`)}</span>
+          {#each coinParts as part (part)}
+            <label>{t(`steading.coin.${part}`)} <input type="number" min="0" value={s[metal][part]} onchange={(e) => setCoin(metal, part, Number(e.currentTarget.value))} /></label>
+          {/each}
+        </div>
+      {/each}
+    </section>
+
+    <!-- Residents and neighbors -->
+    {#snippet npcs(list: NpcList, heading: string, note: string)}
+      <section class="card wide-card">
+        <h3>{heading}</h3>
+        <p class="hint">{note}</p>
+        <ul class="npcs">
+          {#each s[list] as npc (npc.id)}
+            <li>
+              <span class="name-row">
+                <input type="text" value={npc.name} placeholder={t('steading.npc.name')} aria-label={t('steading.npc.name')} list="steading-names" oninput={(e) => npcChange(list, npc.id, { name: e.currentTarget.value })} />
+                <button type="button" class="quiet compact" title={t('steading.rollName')} aria-label={t('steading.rollName')} onclick={() => rollName(list, npc)}>🎲</button>
+                <input type="text" class="pronouns" value={npc.pronouns ?? ''} placeholder={t('steading.npc.pronouns')} aria-label={t('steading.npc.pronouns')} oninput={(e) => npcChange(list, npc.id, { pronouns: e.currentTarget.value })} />
+                <button type="button" class="quiet compact" aria-label={t('steading.removeLine')} title={t('steading.removeLine')} onclick={() => npcRemove(list, npc)}>×</button>
+              </span>
+              {#if list === 'neighbors'}<input type="text" value={npc.home ?? ''} placeholder={t('steading.npc.home')} aria-label={t('steading.npc.home')} list="steading-homes" oninput={(e) => npcChange(list, npc.id, { home: e.currentTarget.value })} />{/if}
+              <input type="text" value={npc.occupation ?? ''} placeholder={t('steading.npc.occupation')} aria-label={t('steading.npc.occupation')} oninput={(e) => npcChange(list, npc.id, { occupation: e.currentTarget.value })} />
+              <input type="text" value={npc.traits ?? ''} placeholder={t('steading.npc.traits')} aria-label={t('steading.npc.traits')} list="steading-traits" oninput={(e) => npcChange(list, npc.id, { traits: e.currentTarget.value })} />
+            </li>
+          {/each}
+        </ul>
+        <button type="button" class="compact" onclick={() => npcAdd(list)}>+ {t(list === 'residents' ? 'steading.addResident' : 'steading.addNeighbor')}</button>
+      </section>
+    {/snippet}
+    {@render npcs('residents', t('steading.residents'), tx(steadingData.residentsNote))}
+    {@render npcs('neighbors', t('steading.neighbors'), tx(steadingData.neighborsNote))}
+    <datalist id="steading-names">{#each steadingData.names.stonetop as name (name)}<option value={name}></option>{/each}</datalist>
+    <datalist id="steading-traits">{#each steadingData.traits as trait (trait)}<option value={trait}></option>{/each}</datalist>
+    <datalist id="steading-homes">{#each homes as home (home)}<option value={home}></option>{/each}</datalist>
+
+    <!-- Content and notes -->
+    <section class="card">
+      <h3>{t('steading.content')}</h3>
+      <p class="hint">{tx(steadingData.content.intro)}</p>
+      {#each ['excluded', 'veiled', 'special'] as const as field (field)}
+        <label class="field">{tx(steadingData.content[field])}<textarea rows="3" value={s.content[field]} oninput={(e) => change({ content: { ...s.content, [field]: e.currentTarget.value } }, true)}></textarea></label>
+      {/each}
+    </section>
+    <section class="card">
+      <h3>{t('steading.notes')}</h3>
+      <textarea rows="6" value={s.notes} aria-label={t('steading.notes')} oninput={(e) => change({ notes: e.currentTarget.value }, true)}></textarea>
+      <p class="file">
+        <button type="button" class="secondary compact" onclick={exportFile}>⇩ {t('steading.export')}</button>
+        <button type="button" class="secondary compact" onclick={() => fileInput?.click()}>{t('steading.import')}</button>
+        <input bind:this={fileInput} type="file" accept=".json,application/json" hidden onchange={(e) => importFile(e.currentTarget.files?.[0])} />
+      </p>
+      <p class="hint">{t('steading.fileHint')}</p>
+      {#if message}<p class="message" role="status">{message}</p>{/if}
+    </section>
+  </div>
+{:else}
+  <p class="hint">{t('common.loading')}</p>
+{/if}
+
+<style>
+  .steading {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(20rem, 1fr));
+    gap: var(--space-3);
+    align-items: start;
+  }
+  .steading.narrow {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .card {
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius);
+    background: var(--color-card);
+    padding: var(--space-3);
+    min-width: 0;
+  }
+  .wide-card,
+  .stats-card {
+    grid-column: 1 / -1;
+  }
+  h2,
+  h3 {
+    margin: 0 0 var(--space-2);
+  }
+  h3 {
+    font-size: var(--font-size-base);
+  }
+  .hint {
+    font-size: var(--font-size-small);
+    color: var(--color-muted);
+    margin: 0 0 var(--space-2);
+  }
+  .size {
+    display: flex;
+    gap: var(--space-2);
+    align-items: center;
+    margin-bottom: var(--space-2);
+  }
+  .tiles {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr));
+    gap: var(--space-2);
+    margin-bottom: var(--space-3);
+  }
+  .tile {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-small);
+    padding: var(--space-2);
+    background: var(--color-paper);
+  }
+  .tile .label {
+    font-size: var(--font-size-small);
+    color: var(--color-muted);
+  }
+  .tile .value {
+    font-size: var(--font-size-large);
+    font-weight: bold;
+  }
+  .steps {
+    display: flex;
+    gap: var(--space-1);
+  }
+  .meaning {
+    font-size: var(--font-size-small);
+    color: var(--color-muted);
+    align-self: stretch;
+  }
+  .meaning p {
+    margin: var(--space-1) 0 0;
+  }
+  .debilities,
+  .lines,
+  .improvements,
+  .npcs {
+    list-style: none;
+    margin: 0 0 var(--space-2);
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+  .debilities li {
+    display: flex;
+    flex-direction: column;
+  }
+  .debilities .hint {
+    margin: 0 0 0 1.6rem;
+  }
+  .lines li {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    flex-wrap: wrap;
+  }
+  .lines li > input[type='text'],
+  .lines .text {
+    flex: 1 1 10rem;
+    min-width: 0;
+  }
+  .lines .note {
+    flex: 1 1 8rem;
+  }
+  .lines li.lost .text,
+  .lines li.lost input[type='text'] {
+    text-decoration: line-through;
+    color: var(--color-muted);
+  }
+  .lost-toggle {
+    font-size: var(--font-size-small);
+    color: var(--color-muted);
+    display: inline-flex;
+    gap: var(--space-1);
+    align-items: center;
+  }
+  .add {
+    display: flex;
+    gap: var(--space-2);
+  }
+  .add input {
+    flex: 1;
+    min-width: 0;
+  }
+  .improvements li {
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-small);
+  }
+  .improvements li.done {
+    border-color: var(--color-good, var(--color-accent));
+  }
+  .improvement-head {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-2);
+    width: 100%;
+    background: none;
+    border: none;
+    padding: var(--space-2);
+    font: inherit;
+    color: inherit;
+    text-align: left;
+    cursor: pointer;
+  }
+  .improvement-head .name {
+    font-weight: bold;
+  }
+  .improvement-head .status {
+    font-size: var(--font-size-small);
+    color: var(--color-muted);
+    white-space: nowrap;
+  }
+  .improvement-body {
+    padding: 0 var(--space-2) var(--space-2);
+  }
+  .improvement-body p {
+    margin: 0 0 var(--space-1);
+  }
+  .group {
+    border-left: 3px solid var(--color-line);
+    padding-left: var(--space-2);
+    margin-bottom: var(--space-2);
+  }
+  .group.met {
+    border-left-color: var(--color-accent);
+  }
+  .group-head {
+    font-size: var(--font-size-small);
+  }
+  .req {
+    display: flex;
+    gap: var(--space-2);
+    align-items: baseline;
+    margin-bottom: var(--space-1);
+  }
+  .effect {
+    font-size: var(--font-size-small);
+  }
+  .custom {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    align-items: center;
+    padding: var(--space-2);
+  }
+  .custom-name {
+    flex: 1 1 12rem;
+    font-weight: bold;
+  }
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+    width: 100%;
+    font-size: var(--font-size-small);
+    margin-bottom: var(--space-2);
+  }
+  textarea {
+    width: 100%;
+    box-sizing: border-box;
+    font: inherit;
+  }
+  .coins {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    align-items: center;
+    margin-bottom: var(--space-2);
+  }
+  .coins .metal {
+    min-width: 4rem;
+    font-weight: bold;
+  }
+  .coins label {
+    display: inline-flex;
+    gap: var(--space-1);
+    align-items: center;
+    font-size: var(--font-size-small);
+  }
+  .coins input {
+    width: 4rem;
+  }
+  .npcs li {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr));
+    gap: var(--space-1) var(--space-2);
+    border-bottom: 1px solid var(--color-line);
+    padding-bottom: var(--space-2);
+  }
+  .name-row {
+    display: flex;
+    gap: var(--space-1);
+    align-items: center;
+    grid-column: 1 / -1;
+  }
+  .name-row input {
+    flex: 2;
+    min-width: 0;
+  }
+  .name-row .pronouns {
+    flex: 1;
+  }
+  .file {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin: var(--space-2) 0;
+  }
+  .message {
+    margin: 0;
+  }
+</style>
