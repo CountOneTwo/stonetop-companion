@@ -16,14 +16,14 @@
   import Dialog from '../blocks/Dialog.svelte'
   import { askToKeepData, database } from '../database'
   import { go } from '../router.svelte'
-  import { exportCharacters, importCharacters } from '../characterFiles'
+  import { exportCharacters, hasNotes, importCharacters } from '../characterFiles'
   import BackupReminder from './start/BackupReminder.svelte'
   import CharacterCard from './start/CharacterCard.svelte'
   import TopBar from './TopBar.svelte'
   import { customLibrary } from '../customLibrary.svelte'
   import { fileKind, goesOnCharacter } from '../../core/exports'
   import type { Entry } from '../../core/model'
-  import { importCampaignText } from '../campaignFiles'
+  import { applyCampaignImport, readCampaignImport, type CampaignImport } from '../campaignFiles'
   import { giveToCharacter, readLibraryText, takeInEntries } from '../libraryFiles'
   import BookText from '../blocks/BookText.svelte'
 
@@ -97,6 +97,16 @@
     await exportCharacters(allCharacters, true)
     await reload()
   }
+  // Exporting one character: with session notes of their own, a tick offers to include them (off).
+  let exporting: Character | undefined = $state.raw()
+  let exportOpen = $state(false)
+  let exportNotes = $state(false)
+  async function exportOne(character: Character) {
+    if (!(await hasNotes(character.id))) return exportCharacters([character], false)
+    exporting = character
+    exportNotes = false
+    exportOpen = true
+  }
   let fileInput: HTMLInputElement | undefined = $state()
   let pickedFile: File | undefined = $state.raw()
   let importDialogOpen = $state(false)
@@ -113,11 +123,17 @@
     const text = await file.text()
     const kind = fileKind(text)
     if (kind === 'campaign') {
-      const result = await importCampaignText(text)
-      importMessage = 'error' in result ? result.error : 'cancelled' in result ? '' : t('campaignFile.imported', { name: result.campaign.name })
+      const read = await readCampaignImport(text)
       if (fileInput) fileInput.value = ''
-      askToKeepData()
-      return reload()
+      if ('error' in read) {
+        importMessage = read.error
+        return
+      }
+      if (!read.existing && !read.clashes.length) return finishCampaignImport(read)
+      campaignImport = read
+      keepHere = []
+      campaignImportOpen = true
+      return
     }
     if (kind === 'library') {
       const read = readLibraryText(text)
@@ -140,6 +156,17 @@
     }
     importCampaignId = campaigns[0].campaign.id
     importDialogOpen = true
+  }
+  // Import campaign over what's here: per character, a tick to keep the one on this device.
+  let campaignImport: CampaignImport | undefined = $state.raw()
+  let campaignImportOpen = $state(false)
+  let keepHere: string[] = $state([])
+  async function finishCampaignImport(read: CampaignImport | undefined, keep: string[] = []) {
+    if (!read) return
+    const campaign = await applyCampaignImport(read, keep)
+    importMessage = t('campaignFile.imported', { name: campaign.name })
+    askToKeepData()
+    await reload()
   }
   // Entries from a library file or given by the GM (step 6.6): into the library, or onto a character.
   let takeIn: { entries: Entry[]; given: boolean; revealed: boolean } | undefined = $state.raw()
@@ -203,7 +230,7 @@
         {/if}
         <div class="cards">
           {#each characters as character (character.id)}
-            <CharacterCard {character} onduplicate={() => duplicate(character)} ondelete={() => remove(character)} onexport={() => exportCharacters([character], false)} />
+            <CharacterCard {character} onduplicate={() => duplicate(character)} ondelete={() => remove(character)} onexport={() => exportOne(character)} />
           {/each}
           <button type="button" class="add" onclick={() => openCharacterDialog(campaign.id)}>+ {t('character.new')}</button>
         </div>
@@ -267,6 +294,26 @@
       {#each campaigns as { campaign } (campaign.id)}<option value={campaign.id}>{campaign.name}</option>{/each}
     </select>
   </label>
+</Dialog>
+
+<Dialog title={t('export.title', { name: exporting?.name || t('character.unnamed') })} bind:open={exportOpen} confirmLabel={t('export.confirm')} onconfirm={() => exporting && exportCharacters([exporting], false, exportNotes)}>
+  <label class="radio"><input type="checkbox" bind:checked={exportNotes} /> {t('export.withNotes')}</label>
+  <p class="hint">{t('export.notesHint')}</p>
+</Dialog>
+
+<Dialog title={t('campaignFile.import')} bind:open={campaignImportOpen} confirmLabel={t('import.confirm')} onconfirm={() => finishCampaignImport(campaignImport, $state.snapshot(keepHere))}>
+  {#if campaignImport}
+    <p>{campaignImport.existing ? t('campaignFile.replaceIntro', { name: campaignImport.existing.name }) : t('campaignFile.clashIntro')}</p>
+    {#if campaignImport.clashes.length}
+      <fieldset class="roles">
+        <legend>{t('campaignFile.clashes')}</legend>
+        {#each campaignImport.clashes as clash (clash.id)}
+          <label class="radio"><input type="checkbox" checked={keepHere.includes(clash.id)} onchange={(e) => (keepHere = e.currentTarget.checked ? [...keepHere, clash.id] : keepHere.filter((id) => id !== clash.id))} /> {t('campaignFile.keepHere', { name: clash.name || t('character.unnamed') })}</label>
+        {/each}
+      </fieldset>
+      <p class="hint">{t('campaignFile.keepHint')}</p>
+    {/if}
+  {/if}
 </Dialog>
 
 <Dialog title={t('give.takeInTitle')} bind:open={takeInOpen} confirmLabel={t('import.confirm')} onconfirm={finishTakeIn}>

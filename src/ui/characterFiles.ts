@@ -32,10 +32,11 @@ export function download(fileName: string, text: string): void {
 /**
  * Exports characters with the custom entries they use. Exporting all of them counts as a backup. A
  * player's session notes are private (step 6.7, INTERFACE.md C1): they stay out of a character file,
- * except in your own backup of everything.
+ * except in your own backup of everything, or when you tick "Include my session notes" (decided
+ * 2026-12-07, the user; off by default).
  */
-export async function exportCharacters(characters: Character[], isBackup: boolean): Promise<void> {
-  const notes: Note[] = isBackup ? (await Promise.all(characters.map((c) => listCharacterNotes(database, c.id)))).flat() : []
+export async function exportCharacters(characters: Character[], isBackup: boolean, withNotes = false): Promise<void> {
+  const notes: Note[] = isBackup || withNotes ? (await Promise.all(characters.map((c) => listCharacterNotes(database, c.id)))).flat() : []
   const name = isBackup ? `backup-${nowText().slice(0, 10)}` : characters.length === 1 ? characters[0].name : 'characters'
   download(exportFileName(name), makeCharacterFile(characters, notes, customEntriesUsed(characters, getEntry)))
   if (isBackup) savePref(lastBackupPref, nowText())
@@ -46,6 +47,11 @@ export async function exportCharacters(characters: Character[], isBackup: boolea
  * replaced only if the user says so; otherwise it comes in as a copy next to it.
  * Returns how many were imported, or the text of what went wrong.
  */
+/** Whether a character has session notes of their own (then exporting offers to include them). */
+export async function hasNotes(characterId: string): Promise<boolean> {
+  return (await listCharacterNotes(database, characterId)).length > 0
+}
+
 export async function importCharacters(file: File, campaignId: string): Promise<{ imported: number } | { error: string }> {
   let content: ReturnType<typeof readCharacterFile>
   try {
