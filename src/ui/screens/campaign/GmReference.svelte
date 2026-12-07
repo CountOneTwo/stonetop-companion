@@ -4,7 +4,8 @@
   a list of names; tap one to unfold the book's text. Groups fold too; the book's page is next to each.
   Step 8.5b (decided 2026-12-07, the user): first a card for the campaign's content (excluded, veiled,
   special; kept with the steading, so players read it there), and the cards fill fixed columns top to
-  bottom, so folding or opening one never leaves a gap beside a tall neighbor.
+  bottom, so folding or opening one never leaves a gap beside a tall neighbor. Each GM move and the
+  content card have the strip of notes (RailCard, step 8.5c).
 -->
 <script lang="ts">
   import { gmReference } from '../../../core/gmReference'
@@ -16,6 +17,7 @@
   import { boards } from '../../boards.svelte'
   import { fight } from '../../fight.svelte'
   import { steadings } from '../../steadings.svelte'
+  import RailCard from '../../blocks/RailCard.svelte'
   import { steadingData } from '../../../core/steading'
   import { textIn } from '../../../core/model'
   import { bookLanguage } from '../../../texts/language.svelte'
@@ -58,11 +60,13 @@
           {#if steading}
             <details class="group" open>
               <summary><h3>{t('steading.content')}</h3><span class="page">{t('finder.bookPage', { book: 'I', page: 165 })}</span></summary>
-              <p class="hint">{tx(steadingData.content.intro)}</p>
-              {#each ['excluded', 'veiled', 'special'] as const as field (field)}
-                <label class="field">{tx(steadingData.content[field])}<textarea rows="2" value={steading.content[field]} oninput={(e) => setContent(field, e.currentTarget.value)}></textarea></label>
-              {/each}
-              <p class="hint">{t('gmReference.contentHint')}</p>
+              <RailCard noteKey="steading:content">
+                <p class="hint">{tx(steadingData.content.intro)}</p>
+                {#each ['excluded', 'veiled', 'special'] as const as field (field)}
+                  <label class="field">{tx(steadingData.content[field])}<textarea rows="2" value={steading.content[field]} oninput={(e) => setContent(field, e.currentTarget.value)}></textarea></label>
+                {/each}
+                <p class="hint">{t('gmReference.contentHint')}</p>
+              </RailCard>
             </details>
           {/if}
         {:else}
@@ -73,15 +77,17 @@
               {#if pageOf(entries)}<span class="page">{t('finder.bookPage', { book: 'I', page: pageOf(entries)! })}</span>{/if}
             </summary>
             {#if entries.length === 1 && group === 'gm-agenda'}
-              <div class="text"><BlockList blocks={entries[0].blocks} entryId={entries[0].id} /></div>
+              <RailCard noteKey={entries[0].id} report={entries[0]}><div class="text"><BlockList blocks={entries[0].blocks} entryId={entries[0].id} /></div></RailCard>
             {:else}
               <ul>
                 {#each entries as entry (entry.id)}
                   <li>
-                    <details class="entry">
-                      <summary><BookText text={entry.name} />{#if fight.campaign}<button type="button" class="pin" title={boards.current ? t('boards.pinTo', { name: boards.current.name }) : t('boards.pinNew')} aria-label={boards.current ? t('boards.pinTo', { name: boards.current.name }) : t('boards.pinNew')} onclick={(event) => { event.preventDefault(); pin(entry.id) }}>{pinned === entry.id ? '✓' : '📌'}</button>{/if}</summary>
-                      <div class="text"><BlockList blocks={entry.blocks} entryId={entry.id} /></div>
-                    </details>
+                    <RailCard noteKey={entry.id} report={entry}>
+                      <details class="entry">
+                        <summary><BookText text={entry.name} />{#if fight.campaign}<button type="button" class="pin" title={boards.current ? t('boards.pinTo', { name: boards.current.name }) : t('boards.pinNew')} aria-label={boards.current ? t('boards.pinTo', { name: boards.current.name }) : t('boards.pinNew')} onclick={(event) => { event.preventDefault(); pin(entry.id) }}>{pinned === entry.id ? '✓' : '📌'}</button>{/if}</summary>
+                        <div class="text"><BlockList blocks={entry.blocks} entryId={entry.id} /></div>
+                      </details>
+                    </RailCard>
                   </li>
                 {/each}
               </ul>

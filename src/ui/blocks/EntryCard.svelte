@@ -1,6 +1,7 @@
 <!--
   One entry as a card: a move (its box with the name, then its text) or an item (its name and blocks).
-  A book entry has a faint ⚑ in its corner: Report a problem (ACCURACY.md 4, step 3.4).
+  Down its right edge the strip (RailCard, step 8.5c): a book entry's faint ⚑ Report a problem
+  (ACCURACY.md 4, step 3.4), 🗒+ to link a note, and the notes linked to it.
   A minor arcanum whose hidden side isn't shown goes by its first heading ("A rusty steel blade"), not
   its true name (step 5.3); the heading that would repeat the title isn't drawn again.
   Untaken moves are drawn lighter when `dimUntaken` is set (Moves tab and the playbook's move list on a character, INTERFACE.md A2).
@@ -14,9 +15,7 @@
   import BookText from './BookText.svelte'
   import CheckboxView from './CheckboxView.svelte'
   import { useSheet } from './sheetContext'
-  import { t } from '../../texts/texts'
-  import { reports } from '../reports.svelte'
-  import NoteLinks from '../screens/notes/NoteLinks.svelte'
+  import RailCard from './RailCard.svelte'
 
   let { entry, dimUntaken = false }: { entry: Entry; dimUntaken?: boolean } = $props()
   const sheet = useSheet()
@@ -29,16 +28,14 @@
 </script>
 
 <article class="card" class:dim={dimUntaken && !taken} id={entry.id}>
-  {#if box}
-    <CheckboxView block={box} entryId={entry.id} big />
-  {:else}
-    <h4><BookText text={title} /></h4>
-  {/if}
-  <div class="body"><BlockList blocks={rest} entryId={entry.id} /></div>
-  <NoteLinks entryId={entry.id} hoverAdd />
-  {#if entry.source.type === 'book'}
-    <button type="button" class="report" title={t('report.button')} aria-label={t('report.button')} onclick={() => reports.open(entry)}>⚑</button>
-  {/if}
+  <RailCard noteKey={entry.id} report={entry}>
+    {#if box}
+      <CheckboxView block={box} entryId={entry.id} big />
+    {:else}
+      <h4><BookText text={title} /></h4>
+    {/if}
+    <div class="body"><BlockList blocks={rest} entryId={entry.id} /></div>
+  </RailCard>
 </article>
 
 <style>
@@ -49,34 +46,8 @@
     border-radius: var(--radius);
     padding: var(--space-1) var(--space-3) var(--space-2);
   }
-  .report {
-    position: absolute;
-    top: var(--space-1);
-    right: var(--space-1);
-    border: none;
-    background: none;
-    color: var(--color-muted);
-    opacity: 0.35;
-    font-size: 0.9rem;
-    cursor: pointer;
-    padding: 2px 4px;
-  }
-  .report:hover,
-  .report:focus-visible {
-    opacity: 1;
-    color: var(--color-accent);
-  }
   .dim {
     opacity: 0.55;
-  }
-  /* "+ Note" only while the card is hovered or focused, on a PC (decided 2026-12-07, the user). */
-  @media (hover: hover) and (pointer: fine) {
-    .card:not(:hover):not(:focus-within) :global(.hover-add .add-holder) {
-      display: none;
-    }
-    .card:not(:hover):not(:focus-within) :global(.only-add) {
-      display: none;
-    }
   }
   h4 {
     margin: var(--space-2) 0 0;

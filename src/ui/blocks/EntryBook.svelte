@@ -1,12 +1,14 @@
 <!--
   An entry in book form: its name and all its blocks in book order (INTERFACE.md A2, Playbook tab).
   With `spread`, wide screens show it as two columns, like the paper sheet's two pages.
+  The header has the strip (step 8.5c): ⚑ and notes on the whole entry.
 -->
 <script lang="ts">
   import type { Entry } from '../../core/model'
   import BlockList from './BlockList.svelte'
   import BookText from './BookText.svelte'
   import { t } from '../../texts/texts'
+  import RailCard from './RailCard.svelte'
 
   let { entry, spread = false }: { entry: Entry; spread?: boolean } = $props()
   const page = $derived(
@@ -15,10 +17,12 @@
 </script>
 
 <article class="book" class:spread>
-  <header>
-    <h2><BookText text={entry.name} /></h2>
-    {#if page}<span class="source">{page}</span>{/if}
-  </header>
+  <RailCard noteKey={entry.id} report={entry}>
+    <header>
+      <h2><BookText text={entry.name} /></h2>
+      {#if page}<span class="source">{page}</span>{/if}
+    </header>
+  </RailCard>
   <div class="pages"><BlockList blocks={entry.blocks} entryId={entry.id} /></div>
 </article>
 

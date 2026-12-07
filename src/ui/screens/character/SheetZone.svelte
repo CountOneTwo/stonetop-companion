@@ -2,20 +2,33 @@
   A group on the Sheet tab (decided 2026-12-06, the user: the sheet had about fifteen outlined boxes of
   equal weight, nothing read as belonging together): a small label above one frame; inside it the
   tiles are soft patches without outlines. Tiles read --tile-* and cards --card-* (falling back to
-  their own outlined look outside a zone, e.g. on the Playbook tab).
+  their own outlined look outside a zone, e.g. on the Playbook tab). `noteKey`: notes on the zone
+  (step 8.5c), in the strip down its right edge.
 -->
 <script lang="ts">
   import type { Snippet } from 'svelte'
+  import RailCard from '../../blocks/RailCard.svelte'
 
-  let { label, children }: { label: string; children: Snippet } = $props()
+  let { label, noteKey, children }: { label: string; noteKey?: string; children: Snippet } = $props()
 </script>
 
 <section class="zone" aria-label={label}>
   <h3>{label}</h3>
-  <div class="frame">{@render children()}</div>
+  <div class="frame">
+    {#if noteKey}
+      <RailCard {noteKey}><div class="stack">{@render children()}</div></RailCard>
+    {:else}
+      {@render children()}
+    {/if}
+  </div>
 </section>
 
 <style>
+  .stack {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
   .zone {
     margin: var(--space-4) 0 var(--space-3);
   }

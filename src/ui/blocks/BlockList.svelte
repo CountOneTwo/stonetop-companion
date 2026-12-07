@@ -10,6 +10,8 @@
   does, and once enough are marked, the followers not marked fold away (decided 2026-12-06).
   Blocks the GM hides (an arcanum's second side) follow hiddenContext: folded under a spoiler (finder,
   reference), left out (an arcanum on a character, not revealed), or drawn (revealed). Step 5.3.
+  Each heading and each named box has the strip of notes (RailCard, step 8.5c), unless it is inside a
+  card that has one already (a move).
 -->
 <script lang="ts">
   import type { Block } from '../../core/model'
@@ -21,6 +23,8 @@
   import HiddenSide from './HiddenSide.svelte'
   import { useHidden } from './hiddenContext'
   import PickGroupBar from './PickGroupBar.svelte'
+  import RailCard from './RailCard.svelte'
+  import { valueReference } from '../../core/sheet'
   import { useSheet } from './sheetContext'
 
   let { blocks, entryId, prefix = '', owner = '' }: { blocks: Block[]; entryId: string; prefix?: string; owner?: string } = $props()
@@ -54,12 +58,16 @@
   {#if isNameOfNext(block, index)}
     <!-- drawn with the box after it -->
   {:else if block.type === 'checkbox' && isNamedBox(index)}
-    <div class="named"><CheckboxView {block} {entryId} {prefix} big /></div>
+    <div class="named"><RailCard noteKey={valueReference(entryId, block.id, prefix)}><CheckboxView {block} {entryId} {prefix} big /></RailCard></div>
   {:else if block.appExtra}
     <div class="app-extra" title={t('sheet.appExtra')}><BlockView {block} {entryId} {prefix} /></div>
   {:else}
     {#if block.type === 'choice' && labelled.has(block.id)}<p class="lead"><BookText text={block.label} /></p>{/if}
-    <BlockView {block} {entryId} {prefix} />
+    {#if block.type === 'text' && block.style === 'heading'}
+      <RailCard noteKey={valueReference(entryId, block.id, prefix)}><BlockView {block} {entryId} {prefix} /></RailCard>
+    {:else}
+      <BlockView {block} {entryId} {prefix} />
+    {/if}
   {/if}
 {/each}
 {#if spoiler.some(isDrawnInBookForm)}<HiddenSide blocks={spoiler} {entryId} />{/if}

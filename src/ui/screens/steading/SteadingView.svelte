@@ -9,7 +9,7 @@
   Changed in step 8.5b (decided 2026-12-07, the user): the sheet's own parts (StepTile, Tick); each stat
   says where its number comes from; removed lines come back from a list; improvements sorted by state,
   folded with their effect, the GM can hide some; the content lists are on the GM's Reference tab
-  (players read them here).
+  (players read them here). Every section has the strip of notes (RailCard, step 8.5c).
 -->
 <script lang="ts">
   import { onMount } from 'svelte'
@@ -38,6 +38,7 @@
   } from '../../../core/steading'
   import StepTile from '../../blocks/StepTile.svelte'
   import Tick from '../../blocks/Tick.svelte'
+  import RailCard from '../../blocks/RailCard.svelte'
   import { textIn } from '../../../core/model'
   import { exportFileName } from '../../../core/characterFile'
   import { bookLanguage } from '../../../texts/language.svelte'
@@ -154,87 +155,91 @@
   <div class="steading" class:narrow>
     <!-- Size, stats, Surplus, debilities -->
     <section class="card stats-card">
-      <h2>{t('steading.title')}</h2>
-      <label class="size">
-        {t('steading.size')}
-        <select value={s.size} onchange={(e) => change({ size: e.currentTarget.value })}>
-          {#each steadingData.sizes as size (size.id)}<option value={size.id}>{tx(size.label)} ({size.people})</option>{/each}
-        </select>
-      </label>
-      {#if steadingData.sizes.find((z) => z.id === s.size)?.effect}<p class="hint">{tx(steadingData.sizes.find((z) => z.id === s.size)!.effect!)}</p>{/if}
-      <div class="tiles">
-        {#each steadingData.stats as stat (stat.id)}
-          {@const b = statBreakdown(s, stat.id)}
-          <StepTile name={tx(stat.label)} value={s.stats[stat.id]} min={low} max={high} signed title={breakdownText(stat.id).join('\n')} onchange={(value) => setStat(stat.id, value)}>
-            <button type="button" class="why" class:changed={b.value !== b.start} aria-expanded={why === stat.id} onclick={() => (why = why === stat.id ? '' : stat.id)}>
-              {t('steading.startShort', { value: signed(b.start) })}{#if b.roll !== undefined} · {t('steading.rollsAt', { value: signed(b.roll) })}{/if} ⓘ
-            </button>
+      <RailCard noteKey={'steading:stats'}>
+        <h2>{t('steading.title')}</h2>
+        <label class="size">
+          {t('steading.size')}
+          <select value={s.size} onchange={(e) => change({ size: e.currentTarget.value })}>
+            {#each steadingData.sizes as size (size.id)}<option value={size.id}>{tx(size.label)} ({size.people})</option>{/each}
+          </select>
+        </label>
+        {#if steadingData.sizes.find((z) => z.id === s.size)?.effect}<p class="hint">{tx(steadingData.sizes.find((z) => z.id === s.size)!.effect!)}</p>{/if}
+        <div class="tiles">
+          {#each steadingData.stats as stat (stat.id)}
+            {@const b = statBreakdown(s, stat.id)}
+            <StepTile name={tx(stat.label)} value={s.stats[stat.id]} min={low} max={high} signed title={breakdownText(stat.id).join('\n')} onchange={(value) => setStat(stat.id, value)}>
+              <button type="button" class="why" class:changed={b.value !== b.start} aria-expanded={why === stat.id} onclick={() => (why = why === stat.id ? '' : stat.id)}>
+                {t('steading.startShort', { value: signed(b.start) })}{#if b.roll !== undefined} · {t('steading.rollsAt', { value: signed(b.roll) })}{/if} ⓘ
+              </button>
+            </StepTile>
+          {/each}
+          <StepTile name={t('steading.surplus')} value={s.surplus} onchange={(value) => change({ surplus: Math.max(0, value) })}>
+            <button type="button" class="why" aria-expanded={why === 'surplus'} onclick={() => (why = why === 'surplus' ? '' : 'surplus')}>{t('steading.meaning')} ⓘ</button>
           </StepTile>
-        {/each}
-        <StepTile name={t('steading.surplus')} value={s.surplus} onchange={(value) => change({ surplus: Math.max(0, value) })}>
-          <button type="button" class="why" aria-expanded={why === 'surplus'} onclick={() => (why = why === 'surplus' ? '' : 'surplus')}>{t('steading.meaning')} ⓘ</button>
-        </StepTile>
-      </div>
-      {#if why}
-        {@const stat = steadingData.stats.find((x) => x.id === why)}
-        <div class="why-panel" role="note">
-          {#if stat}
-            <p><strong>{tx(stat.label)} {signed(s.stats[stat.id])}</strong></p>
-            <ul>{#each breakdownText(stat.id) as line (line)}<li>{line}</li>{/each}</ul>
-            <p class="hint">{tx(stat.meaning)}</p>
-          {:else}
-            <p><strong>{t('steading.surplus')} {s.surplus}</strong></p>
-            <p class="hint">{tx(steadingData.surplus.meaning)}</p>
-          {/if}
         </div>
-      {/if}
-      <h3>{t('steading.debilities')}</h3>
-      <ul class="debilities">
-        {#each steadingData.debilities as debility (debility.id)}
-          <li>
-            <span class="tick-row">
-              <Tick checked={s.debilities.includes(debility.id)} label={tx(debility.label)} onclick={() => toggleDebility(debility.id)} />
-              <span><strong>{tx(debility.label)}</strong>, {tx(debility.cause)}</span>
-            </span>
-            <span class="hint">{tx(debility.effect)}</span>
-          </li>
-        {/each}
-      </ul>
+        {#if why}
+          {@const stat = steadingData.stats.find((x) => x.id === why)}
+          <div class="why-panel" role="note">
+            {#if stat}
+              <p><strong>{tx(stat.label)} {signed(s.stats[stat.id])}</strong></p>
+              <ul>{#each breakdownText(stat.id) as line (line)}<li>{line}</li>{/each}</ul>
+              <p class="hint">{tx(stat.meaning)}</p>
+            {:else}
+              <p><strong>{t('steading.surplus')} {s.surplus}</strong></p>
+              <p class="hint">{tx(steadingData.surplus.meaning)}</p>
+            {/if}
+          </div>
+        {/if}
+        <h3>{t('steading.debilities')}</h3>
+        <ul class="debilities">
+          {#each steadingData.debilities as debility (debility.id)}
+            <li>
+              <span class="tick-row">
+                <Tick checked={s.debilities.includes(debility.id)} label={tx(debility.label)} onclick={() => toggleDebility(debility.id)} />
+                <span><strong>{tx(debility.label)}</strong>, {tx(debility.cause)}</span>
+              </span>
+              <span class="hint">{tx(debility.effect)}</span>
+            </li>
+          {/each}
+        </ul>
+      </RailCard>
     </section>
 
     <!-- Resources, fortifications, places, assets -->
     {#snippet lines(list: ListName, heading: string, note?: string)}
       {@const back = linesToAdd(s, list)}
       <section class="card">
-        <h3>{heading}</h3>
-        {#if note}<p class="hint">{note}</p>{/if}
-        <ul class="lines">
-          {#each s[list] as line (line.id)}
-            <li class:lost={line.lost}>
-              {#if line.text !== undefined}
-                <input type="text" value={line.text} aria-label={heading} oninput={(e) => lineChange(list, line.id, { text: e.currentTarget.value }, true)} />
-              {:else}
-                <span class="text"><BookText text={{ en: lineText(line, bookLists[list], 'en'), de: lineText(line, bookLists[list], 'de') }} /></span>
-              {/if}
-              {#if list === 'places'}
-                <input type="text" class="note" value={line.note ?? ''} placeholder={t('steading.placeNote')} aria-label={t('steading.placeNote')} oninput={(e) => lineChange(list, line.id, { note: e.currentTarget.value }, true)} />
-              {:else}
-                <span class="lost-toggle" title={t('steading.lostHint')}><Tick checked={!!line.lost} label={t('steading.lost')} onclick={() => lineChange(list, line.id, { lost: !line.lost })} /> {t('steading.lost')}</span>
-              {/if}
-              <button type="button" class="quiet compact" aria-label={t('steading.removeLine')} title={t('steading.removeLine')} onclick={() => lineRemove(list, line.id)}>×</button>
-            </li>
-          {/each}
-        </ul>
-        {#if back.length}
-          <select class="back" aria-label={t('steading.addBack')} value="" onchange={(e) => { lineBack(list, e.currentTarget.value); e.currentTarget.value = '' }}>
-            <option value="">+ {t('steading.addBack')} ({back.length})</option>
-            {#each back as line (line.id)}<option value={line.id}>{lineText(line, bookLists[list], lang)}</option>{/each}
-          </select>
-        {/if}
-        <form class="add" onsubmit={(e) => (e.preventDefault(), lineAdd(list))}>
-          <input type="text" bind:value={adding[list]} placeholder={t('steading.addLine')} aria-label={t('steading.addLine')} />
-          <button type="submit" class="compact" disabled={!adding[list].trim()}>+</button>
-        </form>
+        <RailCard noteKey={`steading:${list}`}>
+          <h3>{heading}</h3>
+          {#if note}<p class="hint">{note}</p>{/if}
+          <ul class="lines">
+            {#each s[list] as line (line.id)}
+              <li class:lost={line.lost}>
+                {#if line.text !== undefined}
+                  <input type="text" value={line.text} aria-label={heading} oninput={(e) => lineChange(list, line.id, { text: e.currentTarget.value }, true)} />
+                {:else}
+                  <span class="text"><BookText text={{ en: lineText(line, bookLists[list], 'en'), de: lineText(line, bookLists[list], 'de') }} /></span>
+                {/if}
+                {#if list === 'places'}
+                  <input type="text" class="note" value={line.note ?? ''} placeholder={t('steading.placeNote')} aria-label={t('steading.placeNote')} oninput={(e) => lineChange(list, line.id, { note: e.currentTarget.value }, true)} />
+                {:else}
+                  <span class="lost-toggle" title={t('steading.lostHint')}><Tick checked={!!line.lost} label={t('steading.lost')} onclick={() => lineChange(list, line.id, { lost: !line.lost })} /> {t('steading.lost')}</span>
+                {/if}
+                <button type="button" class="quiet compact" aria-label={t('steading.removeLine')} title={t('steading.removeLine')} onclick={() => lineRemove(list, line.id)}>×</button>
+              </li>
+            {/each}
+          </ul>
+          {#if back.length}
+            <select class="back" aria-label={t('steading.addBack')} value="" onchange={(e) => { lineBack(list, e.currentTarget.value); e.currentTarget.value = '' }}>
+              <option value="">+ {t('steading.addBack')} ({back.length})</option>
+              {#each back as line (line.id)}<option value={line.id}>{lineText(line, bookLists[list], lang)}</option>{/each}
+            </select>
+          {/if}
+          <form class="add" onsubmit={(e) => (e.preventDefault(), lineAdd(list))}>
+            <input type="text" bind:value={adding[list]} placeholder={t('steading.addLine')} aria-label={t('steading.addLine')} />
+            <button type="submit" class="compact" disabled={!adding[list].trim()}>+</button>
+          </form>
+        </RailCard>
       </section>
     {/snippet}
     {@render lines('resources', t('steading.resources'))}
@@ -279,75 +284,81 @@
       </li>
     {/snippet}
     <section class="card wide-card">
-      <h3>{t('steading.improvements')}</h3>
-      <p class="hint">{tx(steadingData.improvementsNote)}</p>
-      <ul class="improvements">
-        {#each [...byState('done'), ...byState('progress')] as improvement (improvement.id)}{@render improvementItem(improvement)}{/each}
-        {#each s.customImprovements as custom (custom.id)}
-          <li class:done={custom.done}>
-            <div class="custom">
-              <input type="text" class="custom-name" value={custom.name} aria-label={t('steading.customName')} oninput={(e) => customChange(custom.id, { name: e.currentTarget.value }, true)} />
-              <span class="tick-row"><Tick checked={!!custom.done} label={t('steading.done')} onclick={() => customChange(custom.id, { done: !custom.done })} /> {t('steading.done')}</span>
-              <button type="button" class="quiet compact" aria-label={t('steading.removeLine')} onclick={() => confirm(t('steading.removeImprovement', { name: custom.name })) && change({ customImprovements: s.customImprovements.filter((c) => c.id !== custom.id) })}>×</button>
-              {#each ['summary', 'requirements', 'effects'] as field (field)}
-                <label class="field">{t(`steading.custom.${field}`)}<textarea rows="2" value={(custom as Record<string, unknown>)[field] as string ?? ''} oninput={(e) => customChange(custom.id, { [field]: e.currentTarget.value }, true)}></textarea></label>
-              {/each}
-            </div>
-          </li>
-        {/each}
-      </ul>
-      {#if byState('new').length}
-        <details class="fold" open={!byState('done').length && !byState('progress').length}>
-          <summary>{t('steading.notStarted', { count: byState('new').length })}</summary>
-          <ul class="improvements">{#each byState('new') as improvement (improvement.id)}{@render improvementItem(improvement)}{/each}</ul>
-        </details>
-      {/if}
-      {#if gm && byState('hidden').length}
-        <details class="fold">
-          <summary>{t('steading.hidden', { count: byState('hidden').length })}</summary>
-          <ul class="improvements">{#each byState('hidden') as improvement (improvement.id)}{@render improvementItem(improvement)}{/each}</ul>
-        </details>
-      {/if}
-      <form class="add" onsubmit={(e) => (e.preventDefault(), addCustom())}>
-        <input type="text" bind:value={customName} placeholder={t('steading.addImprovement')} aria-label={t('steading.addImprovement')} />
-        <button type="submit" class="compact" disabled={!customName.trim()}>+</button>
-      </form>
+      <RailCard noteKey={'steading:improvements'}>
+        <h3>{t('steading.improvements')}</h3>
+        <p class="hint">{tx(steadingData.improvementsNote)}</p>
+        <ul class="improvements">
+          {#each [...byState('done'), ...byState('progress')] as improvement (improvement.id)}{@render improvementItem(improvement)}{/each}
+          {#each s.customImprovements as custom (custom.id)}
+            <li class:done={custom.done}>
+              <div class="custom">
+                <input type="text" class="custom-name" value={custom.name} aria-label={t('steading.customName')} oninput={(e) => customChange(custom.id, { name: e.currentTarget.value }, true)} />
+                <span class="tick-row"><Tick checked={!!custom.done} label={t('steading.done')} onclick={() => customChange(custom.id, { done: !custom.done })} /> {t('steading.done')}</span>
+                <button type="button" class="quiet compact" aria-label={t('steading.removeLine')} onclick={() => confirm(t('steading.removeImprovement', { name: custom.name })) && change({ customImprovements: s.customImprovements.filter((c) => c.id !== custom.id) })}>×</button>
+                {#each ['summary', 'requirements', 'effects'] as field (field)}
+                  <label class="field">{t(`steading.custom.${field}`)}<textarea rows="2" value={(custom as Record<string, unknown>)[field] as string ?? ''} oninput={(e) => customChange(custom.id, { [field]: e.currentTarget.value }, true)}></textarea></label>
+                {/each}
+              </div>
+            </li>
+          {/each}
+        </ul>
+        {#if byState('new').length}
+          <details class="fold" open={!byState('done').length && !byState('progress').length}>
+            <summary>{t('steading.notStarted', { count: byState('new').length })}</summary>
+            <ul class="improvements">{#each byState('new') as improvement (improvement.id)}{@render improvementItem(improvement)}{/each}</ul>
+          </details>
+        {/if}
+        {#if gm && byState('hidden').length}
+          <details class="fold">
+            <summary>{t('steading.hidden', { count: byState('hidden').length })}</summary>
+            <ul class="improvements">{#each byState('hidden') as improvement (improvement.id)}{@render improvementItem(improvement)}{/each}</ul>
+          </details>
+        {/if}
+        <form class="add" onsubmit={(e) => (e.preventDefault(), addCustom())}>
+          <input type="text" bind:value={customName} placeholder={t('steading.addImprovement')} aria-label={t('steading.addImprovement')} />
+          <button type="submit" class="compact" disabled={!customName.trim()}>+</button>
+        </form>
+      </RailCard>
     </section>
 
     {@render lines('assets', t('steading.assets'), tx(steadingData.assetsNote))}
     <section class="card">
-      <h3>{t('steading.coins')}</h3>
-      {#each ['silver', 'gold'] as const as metal (metal)}
-        <div class="coins">
-          <span class="metal">{t(`steading.${metal}`)}</span>
-          {#each coinParts as part (part)}
-            <label>{t(`steading.coin.${part}`)} <input type="number" min="0" value={s[metal][part]} onchange={(e) => setCoin(metal, part, Number(e.currentTarget.value))} /></label>
-          {/each}
-        </div>
-      {/each}
+      <RailCard noteKey={'steading:coins'}>
+        <h3>{t('steading.coins')}</h3>
+        {#each ['silver', 'gold'] as const as metal (metal)}
+          <div class="coins">
+            <span class="metal">{t(`steading.${metal}`)}</span>
+            {#each coinParts as part (part)}
+              <label>{t(`steading.coin.${part}`)} <input type="number" min="0" value={s[metal][part]} onchange={(e) => setCoin(metal, part, Number(e.currentTarget.value))} /></label>
+            {/each}
+          </div>
+        {/each}
+      </RailCard>
     </section>
 
     <!-- Residents and neighbors -->
     {#snippet npcs(list: NpcList, heading: string, note: string)}
       <section class="card wide-card">
-        <h3>{heading}</h3>
-        <p class="hint">{note}</p>
-        <ul class="npcs">
-          {#each s[list] as npc (npc.id)}
-            <li>
-              <span class="name-row">
-                <input type="text" value={npc.name} placeholder={t('steading.npc.name')} aria-label={t('steading.npc.name')} list="steading-names" oninput={(e) => npcChange(list, npc.id, { name: e.currentTarget.value })} />
-                <button type="button" class="quiet compact" title={t('steading.rollName')} aria-label={t('steading.rollName')} onclick={() => rollName(list, npc)}>🎲</button>
-                <input type="text" class="pronouns" value={npc.pronouns ?? ''} placeholder={t('steading.npc.pronouns')} aria-label={t('steading.npc.pronouns')} oninput={(e) => npcChange(list, npc.id, { pronouns: e.currentTarget.value })} />
-                <button type="button" class="quiet compact" aria-label={t('steading.removeLine')} title={t('steading.removeLine')} onclick={() => npcRemove(list, npc)}>×</button>
-              </span>
-              {#if list === 'neighbors'}<input type="text" value={npc.home ?? ''} placeholder={t('steading.npc.home')} aria-label={t('steading.npc.home')} list="steading-homes" oninput={(e) => npcChange(list, npc.id, { home: e.currentTarget.value })} />{/if}
-              <input type="text" value={npc.occupation ?? ''} placeholder={t('steading.npc.occupation')} aria-label={t('steading.npc.occupation')} oninput={(e) => npcChange(list, npc.id, { occupation: e.currentTarget.value })} />
-              <input type="text" value={npc.traits ?? ''} placeholder={t('steading.npc.traits')} aria-label={t('steading.npc.traits')} list="steading-traits" oninput={(e) => npcChange(list, npc.id, { traits: e.currentTarget.value })} />
-            </li>
-          {/each}
-        </ul>
-        <button type="button" class="compact" onclick={() => npcAdd(list)}>+ {t(list === 'residents' ? 'steading.addResident' : 'steading.addNeighbor')}</button>
+        <RailCard noteKey={`steading:${list}`}>
+          <h3>{heading}</h3>
+          <p class="hint">{note}</p>
+          <ul class="npcs">
+            {#each s[list] as npc (npc.id)}
+              <li>
+                <span class="name-row">
+                  <input type="text" value={npc.name} placeholder={t('steading.npc.name')} aria-label={t('steading.npc.name')} list="steading-names" oninput={(e) => npcChange(list, npc.id, { name: e.currentTarget.value })} />
+                  <button type="button" class="quiet compact" title={t('steading.rollName')} aria-label={t('steading.rollName')} onclick={() => rollName(list, npc)}>🎲</button>
+                  <input type="text" class="pronouns" value={npc.pronouns ?? ''} placeholder={t('steading.npc.pronouns')} aria-label={t('steading.npc.pronouns')} oninput={(e) => npcChange(list, npc.id, { pronouns: e.currentTarget.value })} />
+                  <button type="button" class="quiet compact" aria-label={t('steading.removeLine')} title={t('steading.removeLine')} onclick={() => npcRemove(list, npc)}>×</button>
+                </span>
+                {#if list === 'neighbors'}<input type="text" value={npc.home ?? ''} placeholder={t('steading.npc.home')} aria-label={t('steading.npc.home')} list="steading-homes" oninput={(e) => npcChange(list, npc.id, { home: e.currentTarget.value })} />{/if}
+                <input type="text" value={npc.occupation ?? ''} placeholder={t('steading.npc.occupation')} aria-label={t('steading.npc.occupation')} oninput={(e) => npcChange(list, npc.id, { occupation: e.currentTarget.value })} />
+                <input type="text" value={npc.traits ?? ''} placeholder={t('steading.npc.traits')} aria-label={t('steading.npc.traits')} list="steading-traits" oninput={(e) => npcChange(list, npc.id, { traits: e.currentTarget.value })} />
+              </li>
+            {/each}
+          </ul>
+          <button type="button" class="compact" onclick={() => npcAdd(list)}>+ {t(list === 'residents' ? 'steading.addResident' : 'steading.addNeighbor')}</button>
+        </RailCard>
       </section>
     {/snippet}
     {@render npcs('residents', t('steading.residents'), tx(steadingData.residentsNote))}
@@ -359,22 +370,26 @@
     <!-- Content: the GM writes it on the Reference tab; players read it here (step 8.5b) -->
     {#if !gm && (s.content.excluded.trim() || s.content.veiled.trim() || s.content.special.trim())}
       <section class="card">
-        <h3>{t('steading.content')}</h3>
-        {#each ['excluded', 'veiled', 'special'] as const as field (field)}
-          {#if s.content[field].trim()}<p class="content-line"><strong>{tx(steadingData.content[field])}</strong><br />{s.content[field]}</p>{/if}
-        {/each}
+        <RailCard noteKey={'steading:content'}>
+          <h3>{t('steading.content')}</h3>
+          {#each ['excluded', 'veiled', 'special'] as const as field (field)}
+            {#if s.content[field].trim()}<p class="content-line"><strong>{tx(steadingData.content[field])}</strong><br />{s.content[field]}</p>{/if}
+          {/each}
+        </RailCard>
       </section>
     {/if}
     <section class="card">
-      <h3>{t('steading.notes')}</h3>
-      <textarea rows="6" value={s.notes} aria-label={t('steading.notes')} oninput={(e) => change({ notes: e.currentTarget.value }, true)}></textarea>
-      <p class="file">
-        <button type="button" class="secondary compact" onclick={exportFile}>⇩ {t('steading.export')}</button>
-        <button type="button" class="secondary compact" onclick={() => fileInput?.click()}>{t('steading.import')}</button>
-        <input bind:this={fileInput} type="file" accept=".json,application/json" hidden onchange={(e) => importFile(e.currentTarget.files?.[0])} />
-      </p>
-      <p class="hint">{t('steading.fileHint')}</p>
-      {#if message}<p class="message" role="status">{message}</p>{/if}
+      <RailCard noteKey={'steading:notes'}>
+        <h3>{t('steading.notes')}</h3>
+        <textarea rows="6" value={s.notes} aria-label={t('steading.notes')} oninput={(e) => change({ notes: e.currentTarget.value }, true)}></textarea>
+        <p class="file">
+          <button type="button" class="secondary compact" onclick={exportFile}>⇩ {t('steading.export')}</button>
+          <button type="button" class="secondary compact" onclick={() => fileInput?.click()}>{t('steading.import')}</button>
+          <input bind:this={fileInput} type="file" accept=".json,application/json" hidden onchange={(e) => importFile(e.currentTarget.files?.[0])} />
+        </p>
+        <p class="hint">{t('steading.fileHint')}</p>
+        {#if message}<p class="message" role="status">{message}</p>{/if}
+      </RailCard>
     </section>
   </div>
 {:else}

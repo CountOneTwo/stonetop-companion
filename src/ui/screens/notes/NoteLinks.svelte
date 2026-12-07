@@ -1,11 +1,13 @@
 <!--
-  Notes linked to an entry (step 6.8, INTERFACE.md C1, decided 2026-12-05): a small 🗒 icon with each
-  linked note's title wherever the entry appears; hovering (PC) or tapping (phone) shows the note's text
-  in a small popup with "Open note". "+ Note" links a new note or one you already have. Only the notes
-  in reach of this screen: a player's own on their character, the GM's in a campaign they run.
-  On entry cards (`hoverAdd`, decided 2026-12-07, the user) they sit at the bottom of the card and
-  "+ Note" shows only while the card is hovered or focused (on touch screens: always).
-  `entryId` is a link key (core/notes.ts): an entry, a character, a board card or a note.
+  Notes linked to something (step 6.8, INTERFACE.md C1, decided 2026-12-05): a small 🗒 with each
+  linked note's title wherever it appears; hovering (PC) or tapping (phone) shows the note's text in a
+  small popup with "Open note". "+ Note" links a new note or one you already have. Only the notes in
+  reach of this screen: a player's own on their character, the GM's in a campaign they run.
+  `entryId` is a link key (core/notes.ts): an entry, a part of one, a character, a board card, a note,
+  a sheet zone, a follower, a steading section. `also`: more keys whose notes are shown (not added to).
+  `rail` (step 8.5c, decided 2026-12-07, the user): the strip down a card's right edge (RailCard): a
+  faint 🗒+ that is always there, then one 🗒 per note stacked downward; the first words of each title
+  show when the card is wide enough. Otherwise a row, as on the notes list.
 -->
 <script lang="ts">
   import { noteTitle } from '../../../core/notes'
@@ -13,13 +15,31 @@
   import { t } from '../../../texts/texts'
   import { notes } from '../../notes.svelte'
 
-  let { entryId, add = true, hoverAdd = false }: { entryId: string; add?: boolean; hoverAdd?: boolean } = $props()
+  let { entryId, also = [], add = true, rail = false }: { entryId: string; also?: string[]; add?: boolean; rail?: boolean } = $props()
 
-  const linked = $derived(notes.scope ? notes.linkedTo(entryId) : [])
+  /** Each linked note with the key it's linked by (so Unlink takes off the right link). */
+  const linked = $derived.by(() => {
+    if (!notes.scope) return []
+    const seen = new Set<string>()
+    const list: { note: Note; key: string }[] = []
+    for (const key of [entryId, ...also]) {
+      for (const note of notes.linkedTo(key)) {
+        if (seen.has(note.id)) continue
+        seen.add(note.id)
+        list.push({ note, key })
+      }
+    }
+    return list
+  })
   const others = $derived(notes.sorted.filter((n) => !n.linkedEntryIds.includes(entryId)))
   let popup: string | undefined = $state()
   let pinned = $state(false)
   let menu = $state(false)
+  /** The first word or two of a title, for the strip. */
+  const short = (title: string) => {
+    const words = title.trim().split(/\s+/)
+    return words.slice(0, 2).join(' ') + (words.length > 2 ? '…' : '')
+  }
 
   function hover(note: Note | undefined) {
     if (!pinned) popup = note?.id
@@ -51,37 +71,40 @@
   const shownNote = $derived(notes.get(popup))
 </script>
 
+{#snippet addButton()}
+  <span class="holder add-holder">
+    <button type="button" class="add compact" aria-expanded={menu} aria-label={t('notes.linkNote')} title={t('notes.linkNote')} onclick={() => (menu = !menu)}>{rail ? '🗒+' : `+ ${t('notes.note')}`}</button>
+    {#if menu}
+      <div class="popup menu" role="menu">
+        <button type="button" role="menuitem" onclick={newNote}>+ {t('notes.newLinked')}</button>
+        {#each others.slice(0, 12) as note (note.id)}
+          <button type="button" role="menuitem" onclick={() => linkTo(note)}>🗒 {noteTitle(note)}</button>
+        {/each}
+      </div>
+    {/if}
+  </span>
+{/snippet}
+
 {#if notes.scope && (linked.length || add)}
-  <div class="links" class:hover-add={hoverAdd} class:only-add={hoverAdd && !linked.length}>
-    {#each linked as note (note.id)}
+  <div class="links" class:rail>
+    {#if rail && add}{@render addButton()}{/if}
+    {#each linked as { note, key } (note.id)}
       <span class="holder" role="presentation" onpointerenter={(e) => e.pointerType === 'mouse' && hover(note)} onpointerleave={(e) => e.pointerType === 'mouse' && hover(undefined)}>
-        <button type="button" class="icon compact" aria-expanded={popup === note.id} title={noteTitle(note)} onclick={() => tap(note)}>🗒 <span class="title">{noteTitle(note)}</span></button>
+        <button type="button" class="icon compact" aria-expanded={popup === note.id} aria-label={noteTitle(note)} title={noteTitle(note)} onclick={() => tap(note)}>🗒<span class="title">{rail ? short(noteTitle(note)) : noteTitle(note)}</span></button>
         {#if popup === note.id && shownNote}
           <div class="popup" role="dialog" aria-label={noteTitle(shownNote)}>
             <p class="head"><strong>{noteTitle(shownNote)}</strong> <span class="muted">{shownNote.sessionDate}</span></p>
             {#if shownNote.text.trim()}<p class="text">{shownNote.text}</p>{/if}
             <p class="tools">
               <button type="button" class="quiet" onclick={() => { close(); notes.openNote(note.id) }}>{t('notes.open')}</button>
-              <button type="button" class="quiet" onclick={() => { close(); notes.unlink(note.id, entryId) }}>{t('notes.unlink')}</button>
+              <button type="button" class="quiet" onclick={() => { close(); notes.unlink(note.id, key) }}>{t('notes.unlink')}</button>
               {#if pinned}<button type="button" class="quiet" onclick={close}>✕</button>{/if}
             </p>
           </div>
         {/if}
       </span>
     {/each}
-    {#if add}
-      <span class="holder add-holder">
-        <button type="button" class="add compact" aria-expanded={menu} title={t('notes.linkNote')} onclick={() => (menu = !menu)}>+ {t('notes.note')}</button>
-        {#if menu}
-          <div class="popup menu" role="menu">
-            <button type="button" role="menuitem" onclick={newNote}>+ {t('notes.newLinked')}</button>
-            {#each others.slice(0, 12) as note (note.id)}
-              <button type="button" role="menuitem" onclick={() => linkTo(note)}>🗒 {noteTitle(note)}</button>
-            {/each}
-          </div>
-        {/if}
-      </span>
-    {/if}
+    {#if !rail && add}{@render addButton()}{/if}
   </div>
 {/if}
 
@@ -111,6 +134,9 @@
     overflow: hidden;
     text-overflow: ellipsis;
   }
+  .icon .title {
+    margin-left: 0.3em;
+  }
   .add {
     color: var(--color-muted);
     border-style: dashed;
@@ -125,8 +151,47 @@
   }
   .add:hover,
   .add:focus-visible,
-  .add[aria-expanded="true"] {
+  .add[aria-expanded='true'] {
     opacity: 1;
+  }
+  /* The strip down a card's edge: stacked, borderless; titles only where the card is wide (RailCard). */
+  .rail {
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-items: flex-end;
+    gap: 2px;
+    margin: 0;
+  }
+  .rail .icon,
+  .rail .add {
+    border: none;
+    background: none;
+    padding: 2px 4px;
+    border-radius: var(--radius-small);
+  }
+  .rail .icon:hover,
+  .rail .add:hover {
+    background: var(--color-paper);
+  }
+  .rail .add {
+    opacity: 0.4;
+  }
+  .rail .icon .title {
+    display: none;
+    max-width: 7rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    vertical-align: bottom;
+    color: var(--color-muted);
+  }
+  @container railcard (min-width: 30rem) {
+    .rail .icon .title {
+      display: inline-block;
+    }
+  }
+  .rail .popup {
+    left: auto;
+    right: 0;
   }
   .popup {
     position: absolute;
@@ -141,6 +206,8 @@
     border-radius: var(--radius-small);
     box-shadow: 0 4px 12px rgb(0 0 0 / 0.3);
     padding: var(--space-2);
+    text-align: left;
+    white-space: normal;
   }
   .popup p {
     margin: 0 0 var(--space-1);

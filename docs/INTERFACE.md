@@ -152,3 +152,18 @@ It is saved in the campaign record (`campaign.steading`), so the campaign file a
 - Notes are entries themselves (`DATA_MODEL.md`, kind `note`), so they fit the later scenario graph.
 - **Privacy** (decided 2026-12-05): a player's notes are private to that player; the GM's notes are never part of a file sent to players.
 - **As built (step 6.8):** on a note, **+ Link entry** opens the finder, where an opened entry has "🗒 Link to the note …"; the linked entries are chips (tap: open in the finder, ✕: unlink). On every entry card (on a character, in the finder, on an opened board card) **+ Note** links a new note or an existing one; a linked entry shows **🗒 title** (also on folded board cards and on opponents of that monster); hover (PC) or tap (phone) shows the note's text with **Open note** (the Notes tab, or a player's Story tab) and Unlink. Only the notes in reach show: a player's own on their character, the GM's in a campaign they run. Links live on the note (`linkedEntryIds`), so nothing given to a player carries one. Entries only so far (not characters, board cards or other notes).
+- **Notes on every card (step 8.5c, decided 2026-12-07, the user):** every card has the same **strip down its right edge** (`RailCard.svelte`):
+  - first the ⚑ (book entries), then a faint **🗒+** that is always there (nothing appears on hover any more), then one **🗒** per linked note, stacked downward;
+  - where the card is at least 30rem wide, each 🗒 also shows the first two words of the note's title;
+  - with many notes the strip grows and the card gets taller.
+
+  Cards with the strip:
+  - moves, arcana and other entry cards; items in item lists;
+  - on book pages (Playbook and Inserts tabs), the entry's header, each heading and each named box (an initiate);
+  - follower cards (the same notes as the follower's box on the insert page);
+  - the Sheet tab's zones (Condition, Stats, Fight, Gear) and every steading section;
+  - board cards (also showing the notes on their entry, opponent or character);
+  - player and opponent cards;
+  - the Reference tab's GM moves and content card.
+
+  A card inside a card with a strip (a move's choice) has none of its own. New link keys (`core/notes.ts`): a part of an entry (`<entry>#<block>`), `zone:<id>`, `steading:<section>`, `opponent:<id>` (and `follower:<entry>|<key>`). The note's link chips name them, e.g. "Initiates of Danu · Enfys, the Novice".

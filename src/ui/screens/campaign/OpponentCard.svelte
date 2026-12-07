@@ -9,7 +9,7 @@
 -->
 <script lang="ts">
   import { germanTag } from '../../../core/customItems'
-  import NoteLinks from '../notes/NoteLinks.svelte'
+  import RailCard from '../../blocks/RailCard.svelte'
   import { textIn } from '../../../core/model'
   import { attackDice, type Opponent } from '../../../core/opponents'
   import { getEntry } from '../../../content/library'
@@ -40,6 +40,8 @@
 </script>
 
 <article class="card" class:down>
+  <RailCard noteKey={opponent.entryId ?? `opponent:${opponent.id}`} report={entry}>
+  <div class="inner">
   <header>
     {#if entry}
       <button type="button" class="name" aria-expanded={open} onclick={() => (open = !open)}>{open ? '▾' : '▸'} {name}</button>
@@ -52,7 +54,6 @@
       <button type="button" class="remove" aria-label={t('fight.remove', { name })} title={t('fight.remove', { name })} onclick={onremove}>✕</button>
     </span>
   </header>
-  {#if opponent.entryId}<NoteLinks entryId={opponent.entryId} add={false} />{/if}
 
   <div class="hp">
     <button type="button" class="step" aria-label={t('overview.hpDown')} title={t('overview.hpDown')} disabled={opponent.hp <= 0} onclick={() => onchange({ hp: Math.max(0, opponent.hp - 1) })}>−</button>
@@ -98,11 +99,19 @@
   <input class="note" type="text" value={opponent.note} placeholder={t('fight.note')} aria-label={t('fight.note')} onchange={(event) => onchange({ note: event.currentTarget.value })} />
 
   {#if open && entry}<div class="full"><EntryCard {entry} /></div>{/if}
+  </div>
+  </RailCard>
 </article>
 
 <OpponentSetup {opponent} {entry} bind:open={setupOpen} onsave={onsetup} />
 
 <style>
+  .inner {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    min-width: 0;
+  }
   .card {
     background: var(--color-card);
     border: 1px solid var(--color-line);

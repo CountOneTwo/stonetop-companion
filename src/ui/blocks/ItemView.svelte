@@ -5,6 +5,7 @@
   offers to take them from there, as with Have What You Need (decided 2026-12-06).
 -->
 <script lang="ts">
+  import RailCard from './RailCard.svelte'
   import type { ItemBlock, LocalizedText } from '../../core/model'
   import { prosperityOf, takeableFromUndefined, undefinedReference, withPiercing } from '../../core/load'
   import { timesTicked, valueReference } from '../../core/sheet'
@@ -32,6 +33,7 @@
   }
 </script>
 
+{#snippet row()}
 <div class="item">
   {#each { length: block.load } as _, index (index)}
     <Tick checked={marked > index} shape="diamond" disabled={sheet.readonly} label={`${t('sheet.load')} ${index + 1}`} onclick={() => mark(marked === index + 1 ? index : index + 1)} />
@@ -49,6 +51,8 @@
     </span>
   {/if}
 </div>
+{/snippet}
+{#if name}<RailCard noteKey={entryId}>{@render row()}</RailCard>{:else}{@render row()}{/if}
 
 <style>
   .offer {

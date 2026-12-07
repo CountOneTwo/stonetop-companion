@@ -9,6 +9,7 @@
   hold (3.3) come later.
 -->
 <script lang="ts">
+  import { linkKey } from '../../../core/notes'
   import { textIn, type Block, type Character, type TrackBlock } from '../../../core/model'
   import { followerCards, isFollowerSheet } from '../../../core/followers'
   import { blocksFor, sheetParts } from '../../../core/sheet'
@@ -48,7 +49,7 @@
   <!-- Grouped into zones (decided 2026-12-06, the user): Stats, Condition, Fight, Gear (SheetZone). -->
   {#each blocks as block (block.id)}
     {#if block === tiles[0]}
-      <SheetZone label={t('sheet.zone.condition')}>
+      <SheetZone label={t('sheet.zone.condition')} noteKey={linkKey({ kind: 'zone', id: 'condition' })}>
         <div class="tiles">
           {#each tiles as tile (tile.id)}<TrackView block={tile} entryId={playbook.id} tile />{/each}
         </div>
@@ -58,7 +59,7 @@
       </SheetZone>
     {:else if block.type === 'stats'}
       <!-- The damage die and base HP: the damage card and the HP tile say it already. -->
-      <SheetZone label={t('sheet.zone.stats')}>
+      <SheetZone label={t('sheet.zone.stats')} noteKey={linkKey({ kind: 'zone', id: 'stats' })}>
         <BlockView block={{ ...block, damageDie: undefined, baseHp: undefined }} entryId={playbook.id} />
       </SheetZone>
     {:else if !isTile(block)}
@@ -67,12 +68,12 @@
   {/each}
   {#if !tiles.length}<XpTrack {playbook} />{/if}
 
-  <SheetZone label={t('sheet.zone.fight')}>
+  <SheetZone label={t('sheet.zone.fight')} noteKey={linkKey({ kind: 'zone', id: 'fight' })}>
     <DamageCard {character} bare />
     <!-- The range tags belong with fighting (decided 2026-12-06). -->
     <RangeGuide {character} />
   </SheetZone>
-  <SheetZone label={t('sheet.zone.gear')}>
+  <SheetZone label={t('sheet.zone.gear')} noteKey={linkKey({ kind: 'zone', id: 'gear' })}>
     <LoadCard {character} />
   </SheetZone>
 {/if}

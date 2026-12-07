@@ -107,9 +107,25 @@
     const board = boards.all.find((b) => b.id === boardId)
     return { board, card: board?.cards.find((c) => c.id === cardId) }
   }
+  /** A part of an entry: the entry's name and the heading, box or choice it is (step 8.5c). */
+  const blockName = (entryId: string, blockId: string) => {
+    const entry = getEntry(entryId)
+    const block = entry?.blocks.find((b) => b.id === blockId.replace(/^.*\]\//, ''))
+    const label = block && 'label' in block && block.label ? block.label : block && block.type === 'text' ? block.text : undefined
+    const part = label ? textIn(label, bookLanguage()).replace(/<[^>]+>/g, '') : ''
+    return part ? `${entryName(entryId)} · ${part}` : entryName(entryId)
+  }
   function linkName(key: string): string {
     const target = linkTarget(key)
     if (target.kind === 'entry') return entryName(target.id)
+    if (target.kind === 'block') return blockName(target.entryId, target.blockId)
+    if (target.kind === 'follower') return entryName(target.entryId)
+    if (target.kind === 'zone') return `▤ ${t(`sheet.zone.${target.id}`)}`
+    if (target.kind === 'steading') return `🏘 ${t('steading.title')}: ${t(target.id === 'stats' ? 'steading.title' : `steading.${target.id}`)}`
+    if (target.kind === 'opponent') {
+      const o = fight.opponents.find((x) => x.id === target.id)
+      return `⚔ ${o ? textIn(o.name, bookLanguage()) : t('boards.gone')}`
+    }
     if (target.kind === 'character') return `♥ ${characterName(characters.find((c) => c.id === target.id))}`
     if (target.kind === 'note') {
       const other = notes.get(target.id)
@@ -121,6 +137,8 @@
   function openLink(key: string) {
     const target = linkTarget(key)
     if (target.kind === 'entry') return openEntry(target.id)
+    if (target.kind === 'block' || target.kind === 'follower') return openEntry(target.entryId)
+    if (target.kind === 'zone' || target.kind === 'steading' || target.kind === 'opponent') return
     if (target.kind === 'character') return characters.some((c) => c.id === target.id) && go({ screen: 'character', characterId: target.id })
     if (target.kind === 'note') return notes.get(target.id) && notes.openNote(target.id)
     if (findCard(target.boardId, target.cardId).card) boards.show(target.boardId)

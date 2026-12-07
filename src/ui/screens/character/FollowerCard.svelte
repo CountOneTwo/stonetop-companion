@@ -6,6 +6,7 @@
   individuals; for the Initiates their moves and the rites picked.
 -->
 <script lang="ts">
+  import RailCard from '../../blocks/RailCard.svelte'
   import { loadLevel } from '../../../core/load'
   import { textIn } from '../../../core/model'
   import type { FollowerCard } from '../../../core/followers'
@@ -18,6 +19,7 @@
 </script>
 
 <div class="follower">
+  <RailCard noteKey={card.key === card.entryId ? card.entryId : `${card.entryId}#${card.key}`}>
   <h5>{textIn(card.name, bookLanguage())}</h5>
   <div class="tracks">
     {#if card.hp}<TrackView block={card.hp} entryId={card.entryId} />{/if}
@@ -57,6 +59,7 @@
     </p>
   {/if}
   {#if card.individuals.length}<p class="tags"><strong>{t('follower.individuals')}</strong> {words(card.individuals)}</p>{/if}
+  </RailCard>
 </div>
 
 <style>

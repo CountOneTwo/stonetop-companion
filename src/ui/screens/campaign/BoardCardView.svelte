@@ -11,7 +11,7 @@
   import type { Attachment } from '../../../core/boards'
   import { notes } from '../../notes.svelte'
   import { linkKey, noteTitle } from '../../../core/notes'
-  import NoteLinks from '../notes/NoteLinks.svelte'
+  import RailCard from '../../blocks/RailCard.svelte'
   import type { BoardCard } from '../../../core/boards'
   import { textIn, type StatsBlock } from '../../../core/model'
   import { attackDice, changeOpponent, copyOpponent } from '../../../core/opponents'
@@ -97,6 +97,7 @@
   </div>
 
   <div class="body">
+    <RailCard noteKey={linkKey({ kind: 'card', boardId, cardId: card.id })} also={entry ? [entry.id] : opponent?.entryId ? [opponent.entryId] : session ? [linkKey({ kind: 'character', id: session.character.id })] : []} report={entry}>
     {#if gone}
       <p class="muted">{t('boards.gone')}</p>
     {:else if card.kind === 'text'}
@@ -109,7 +110,6 @@
     {:else if entry}
       {#if card.collapsed}
         <p class="muted">{numbers}</p>
-        <NoteLinks entryId={entry.id} add={false} />
       {:else}
         <EntryCard {entry} />
       {/if}
@@ -140,6 +140,7 @@
         <PlayerCard {session} />
       {/if}
     {/if}
+    </RailCard>
   </div>
   {#if chips.length}
     <div class="chips">
@@ -159,7 +160,6 @@
       {/each}
     </div>
   {/if}
-  {#if !gone}<div class="card-notes"><NoteLinks entryId={linkKey({ kind: 'card', boardId, cardId: card.id })} add={false} /></div>{/if}
   {#if sized || (free && !card.collapsed)}
     <span class="resize" onpointerdown={(event) => onresize?.(event)} role="presentation" title={t('boards.resize')}></span>
   {/if}
@@ -203,12 +203,6 @@
   .chip .x {
     color: var(--color-muted);
     padding-right: var(--space-2);
-  }
-  .card-notes {
-    padding: 0 var(--space-2);
-  }
-  .card-notes:empty {
-    display: none;
   }
   .card {
     background: var(--color-card);

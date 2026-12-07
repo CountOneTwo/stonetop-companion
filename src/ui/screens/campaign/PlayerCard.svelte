@@ -4,7 +4,7 @@
   damage die; the weapons carried with their tags. The name opens the full sheet.
 -->
 <script lang="ts">
-  import NoteLinks from '../notes/NoteLinks.svelte'
+  import RailCard from '../../blocks/RailCard.svelte'
   import { linkKey } from '../../../core/notes'
   import { hpAfter, overviewOf } from '../../../core/overview'
   import { textIn } from '../../../core/model'
@@ -25,11 +25,12 @@
 </script>
 
 <article class="card" class:down>
+  <RailCard noteKey={linkKey({ kind: 'character', id: character.id })}>
+  <div class="inner">
   <header>
     <button type="button" class="name" onclick={() => go({ screen: 'character', characterId: character.id })}>{character.name || t('character.unnamed')}</button>
     <span class="sub">{view.playbook ? textIn(view.playbook.name, bookLanguage()) : ''} · {t('character.level')} {view.level}</span>
   </header>
-  <NoteLinks entryId={linkKey({ kind: 'character', id: character.id })} add={false} />
 
   {#if view.hp}
     {@const hp = view.hp}
@@ -68,9 +69,17 @@
     {/each}
   </div>
   {#if session.saveError}<p class="error" role="alert">{t('overview.saveError')}</p>{/if}
+  </div>
+  </RailCard>
 </article>
 
 <style>
+  .inner {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    min-width: 0;
+  }
   .card {
     background: var(--color-card);
     border: 1px solid var(--color-line);

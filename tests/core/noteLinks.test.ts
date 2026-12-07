@@ -9,9 +9,14 @@ describe('note links (steps 6.8 and 8.0)', () => {
       { kind: 'character', id: 'c1' },
       { kind: 'card', boardId: 'b1', cardId: 'k1' },
       { kind: 'note', id: 'n1' },
+      { kind: 'block', entryId: 'insert/initiates-of-danu', blockId: 'type' },
+      { kind: 'zone', id: 'condition' },
+      { kind: 'follower', entryId: 'insert/crew', key: 'box-1' },
+      { kind: 'steading', id: 'resources' },
     ] as const
     for (const target of targets) expect(linkTarget(linkKey(target))).toEqual(target)
     expect(linkKey({ kind: 'card', boardId: 'b1', cardId: 'k1' })).toBe('card:b1:k1')
+    expect(linkKey({ kind: 'block', entryId: 'insert/crew', blockId: 'tags' })).toBe('insert/crew#tags')
   })
 
   it('finds only the entries among a note\'s links (for campaign files)', () => {
