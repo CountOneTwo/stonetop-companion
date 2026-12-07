@@ -2,7 +2,8 @@
 // "#/" start screen, "#/playbook/<id>" a playbook to look at, "#/character/<id>" a character,
 // "#/library" your library, "#/library/<id>" one of its entries in the editor (step 5.4),
 // "#/campaign/<id>" a campaign you run, opening on its Players overview (step 6.1),
-// "#/monster/<id>[/<campaign id>]" making a monster step by step (step 6.5; from a campaign: offers to add it to the fight).
+// "#/monster/<id>[/<campaign id>]" making a monster step by step (step 6.5; from a campaign: offers to add it to the fight),
+// "#/about" sources and license (step 7.1).
 
 export type Route =
   | { screen: 'start' }
@@ -12,6 +13,7 @@ export type Route =
   | { screen: 'entry'; entryId: string }
   | { screen: 'campaign'; campaignId: string }
   | { screen: 'monster'; entryId: string; campaignId?: string }
+  | { screen: 'about' }
 
 /** Reads the screen from the address. */
 function parse(hash: string): Route {
@@ -21,6 +23,7 @@ function parse(hash: string): Route {
   if (screen === 'playbook' && id) return { screen: 'playbook', playbookId: id }
   if (screen === 'character' && id) return { screen: 'character', characterId: id }
   if (screen === 'campaign' && id) return { screen: 'campaign', campaignId: id }
+  if (screen === 'about') return { screen: 'about' }
   if (screen === 'library') return id ? { screen: 'entry', entryId: id } : { screen: 'library' }
   return { screen: 'start' }
 }
@@ -38,6 +41,7 @@ function hashOf(route: Route): string {
   if (route.screen === 'start') return '#/'
   if (route.screen === 'playbook') return `#/playbook/${encodeURIComponent(route.playbookId)}`
   if (route.screen === 'library') return '#/library'
+  if (route.screen === 'about') return '#/about'
   if (route.screen === 'entry') return `#/library/${encodeURIComponent(route.entryId)}`
   if (route.screen === 'monster') return `#/monster/${encodeURIComponent(route.entryId)}${route.campaignId ? `/${encodeURIComponent(route.campaignId)}` : ''}`
   if (route.screen === 'campaign') return `#/campaign/${encodeURIComponent(route.campaignId)}`

@@ -13,12 +13,15 @@
   import CampaignScreen from './ui/screens/CampaignScreen.svelte'
   import ReportDialogs from './ui/screens/ReportDialogs.svelte'
   import GiveDialog from './ui/screens/GiveDialog.svelte'
+  import AboutScreen from './ui/screens/AboutScreen.svelte'
 </script>
 
 {#if router.route.screen === 'playbook'}
   {#key router.route.playbookId}<PlaybookScreen playbookId={router.route.playbookId} />{/key}
 {:else if router.route.screen === 'character'}
   {#key router.route.characterId}<CharacterScreen characterId={router.route.characterId} />{/key}
+{:else if router.route.screen === 'about'}
+  <AboutScreen />
 {:else if router.route.screen === 'library'}
   <LibraryScreen />
 {:else if router.route.screen === 'campaign'}

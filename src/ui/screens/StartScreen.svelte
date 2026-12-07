@@ -241,6 +241,7 @@
   <footer class="attribution">
     {t('attribution.text')}
     <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noreferrer">CC BY-SA 4.0</a>
+    · <a href="#/about">{t('about.link')}</a>
   </footer>
 </div>
 

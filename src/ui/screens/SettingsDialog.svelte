@@ -54,6 +54,7 @@
       <a href="https://github.com/Bryan-Legend/stonetop-generator" target="_blank" rel="noreferrer">stonetop-generator</a>.
     </p>
     <p><a href="https://github.com/CountOneTwo/stonetop-companion" target="_blank" rel="noreferrer">{t('settings.code')}</a></p>
+    <p><a href="#/about" onclick={() => (open = false)}>{t('about.link')} ›</a></p>
   </section>
 </Dialog>
 
