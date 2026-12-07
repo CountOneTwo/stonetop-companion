@@ -3,7 +3,8 @@
 // move from your playbook or an insert you've unlocked; on even levels the extras (decided 2026-12-06,
 // the user: offered in the dialog): the Lightbearer learns 1 new Invocation, the Blessed's pouch holds
 // +1 Stock (see `evenLevelExtras`); review Instinct and Appearance. Checked as a warning: no more of the playbook's moves than its starting moves plus one
-// per level after the first.
+// per level after the first; fewer moves taken in all (playbook and level-picked insert moves) is a
+// quiet note, "1 move left to pick" (step 8.1, decided 2026-12-07).
 import type { BlockValue, CheckboxBlock, Entry, StartingMovesBlock, TrackBlock } from './model'
 import { startingRules, type ValueChange } from './creation'
 import { isTaken, unmetRequirements, type RuleWarning } from './ruleChecks'
@@ -107,6 +108,33 @@ export function moveCountWarnings(playbook: Entry, values: Values, entryOf: Entr
   const { taken, allowed } = playbookMoveCount(playbook, values, entryOf)
   const { level } = keyNumbers(playbook, values)
   return allowed !== undefined && taken > allowed ? [{ key: 'rules.tooManyMoves', count: taken, maximum: allowed, level }] : []
+}
+
+/**
+ * Inserts whose moves aren't the level's new move: Invocations come at even levels; the Ghost's, the
+ * Revenant's and the Thrall's consequences come when a move tells you to (Book I p. 148–153).
+ */
+const notLevelPicked = new Set(['insert/invocations', 'insert/ghost', 'insert/revenant', 'insert/thrall'])
+
+/**
+ * How many moves are still to pick at this level: the level allows the starting moves plus one per
+ * level after the first; taken count the playbook's moves and the moves of inserts that are picked as
+ * a level's move (the Animal Companion's), not the moves printed ticked or everyone's follower moves.
+ * 0 when all are picked or more are taken (that is `moveCountWarnings`).
+ */
+export function movesLeft(playbook: Entry, inserts: Entry[], values: Values, entryOf: EntryOf, everyones: Set<string> = new Set()): number {
+  const { taken, allowed } = playbookMoveCount(playbook, values, entryOf)
+  if (allowed === undefined) return 0
+  const fromInserts = inserts
+    .filter((insert) => !notLevelPicked.has(insert.id))
+    .flatMap(listedEntryIds)
+    .reduce((sum, id) => {
+      const move = entryOf(id)
+      const box = boxOf(move)
+      if (!move || move.kind !== 'move' || !box || box.startsChecked || everyones.has(move.name.en)) return sum
+      return sum + timesTicked(values[valueReference(id, box.id)], false)
+    }, 0)
+  return Math.max(0, allowed - taken - fromInserts)
 }
 
 /** Whether a move was taken (for the dialog: which moves were taken since it opened). */

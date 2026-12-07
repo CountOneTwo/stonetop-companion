@@ -2632,7 +2632,7 @@
             "en": "Versatile",
             "de": "Vielseitig"
           },
-          "timesTakeable": 3,
+          "timesTakeable": 4,
           "rule": {
             "minimumLevel": 2,
             "requiresPlaybook": "playbook/the-would-be-hero"

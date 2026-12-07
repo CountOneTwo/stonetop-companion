@@ -128,6 +128,10 @@ export type PlaybookCorrections = {
   inventoryBlankLines?: number[]
   /** Animal Companion: more trait picks for each time a move is taken (Magnificent Specimen: "2 additional options"). */
   traitExtraPicks?: { moveId: string; each: number }
+  /** How often a move can be taken, where the book prints more boxes than the source has (move id → boxes). */
+  moveTimes?: Record<string, number>
+  /** Boxes to mark that the book prints next to a move and the source lost (move id → boxes). */
+  moveMarks?: Record<string, number>
   /** Animal Companion: the trait printed ticked for each type (by the type's first word), on top of "Pick N more". */
   preTickedTraits?: Record<string, string>
   /**
@@ -305,8 +309,15 @@ export const playbookCorrections: Record<string, PlaybookCorrections> = {
     // The composite bow's tags were broken over two lines; one line as printed (Book I p. 131, checked 2026-12-07).
     joinLinesEndingWith: ['<b>Composite bow</b> (<i>far</i>, +1 damage, <i>x</i> piercing;'],
   },
-  'the-seeker': { optionGroups: { appearance: [3, 3, 3, 4] }, optionGroupsChecked: ['appearance'] },
+  'the-seeker': {
+    // Conduit of Power: "mark 1 box here", printed ☐☐☐ (Book I p. 134, checked 2026-12-07); the source lost the boxes.
+    moveMarks: { 'move/the-seeker/conduit-of-power': 3 },
+    optionGroups: { appearance: [3, 3, 3, 4] },
+    optionGroupsChecked: ['appearance'],
+  },
   'the-would-be-hero': {
+    // Versatile is printed with four boxes (Book I p. 139, checked in the rendered page 2026-12-07); the source has three.
+    moveTimes: { 'move/the-would-be-hero/versatile': 4 },
     optionGroups: { appearance: [3, 3, 5, 3] },
     optionGroupsChecked: ['appearance'],
     splitLinesBefore: ['What makes you burn', 'You always have the option of Burning Brightly'],

@@ -13,6 +13,7 @@
   import ItemList from './ItemList.svelte'
   import MoveList from './MoveList.svelte'
   import SearchBox from './SearchBox.svelte'
+  import MoveCount from './MoveCount.svelte'
   import { useSheet } from './sheetContext'
 
   let { block }: { block: EntryListBlock } = $props()
@@ -20,11 +21,14 @@
   const entries = $derived(block.entryIds.map((id) => sheet.entry(id)).filter((e): e is Entry => e !== undefined))
   const items = $derived(entries.length > 0 && entries.every((e) => e.kind === 'item'))
   const moves = $derived(entries.length > 0 && entries.every((e) => e.kind === 'move'))
+  /** The open character's own playbook moves: the move count shows on top (step 8.1). */
+  const playbookMoves = $derived(moves && !!sheet.playbookId && block.entryIds.some((id) => sheet.entry(sheet.playbookId!)?.links.includes(id)) && block.id === 'moves')
   let search = $state('')
   const nothingFound = $derived(search.trim() !== '' && !entries.some((e) => matchesSearch(e, search, bookLanguage())))
 </script>
 
 {#if moves}
+  {#if playbookMoves}<MoveCount />{/if}
   {#if entries.length >= 8}<SearchBox bind:value={search} label={t('moves.search')} />{/if}
   <MoveList {entries} {search} dimUntaken={!sheet.readonly} />
   {#if nothingFound}<p class="none">{t('moves.noMatch')}</p>{/if}

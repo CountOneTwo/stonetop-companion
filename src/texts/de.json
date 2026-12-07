@@ -301,6 +301,8 @@
   "levelUp.taken": "Genommen: {names}",
   "levelUp.review": "Prüfe auch deinen Instinkt und dein Aussehen (Reiter Geschichte und Spielbuch).",
   "levelUp.undo": "Aufstieg rückgängig machen",
+  "rules.movesLeft": "Noch 1 Spielzug für diese Stufe zu wählen, aus deinem Spielbuch oder einer freigeschalteten Einlage.",
+  "rules.movesLeftMany": "Noch {count} Spielzüge für diese Stufe zu wählen, aus deinem Spielbuch oder einer freigeschalteten Einlage.",
   "rules.tooManyMoves": "{count} Spielzüge aus dem Spielbuch genommen; Stufe {level} erlaubt {maximum} (die Startspielzüge plus 1 je Stufe nach der ersten).",
   "rollAsk.title": "Gilt Vorteil oder Nachteil?",
   "rollAsk.debility": "Eine markierte Schwächung behindert diesen Wert: Das ist schon Nachteil. Vorteil hebt ihn auf.",

@@ -54,6 +54,9 @@
     get insertIds() {
       return session?.character.insertIds
     },
+    get creating() {
+      return session?.character.creationStep !== undefined
+    },
   })
 
   let siblings: { id: string; name: string }[] = $state.raw([])

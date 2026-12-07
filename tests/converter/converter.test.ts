@@ -325,7 +325,8 @@ describe('all playbooks', () => {
   it('reads how often a move can be taken, and checks it against the text', () => {
     const marshal = entries('the-marshal')
     expect(block(entry(marshal, 'move/the-marshal/veteran-crew'), 'checkbox').timesTakeable).toBe(2)
-    expect(block(entry(entries('the-would-be-hero'), 'move/the-would-be-hero/versatile'), 'checkbox').timesTakeable).toBe(3)
+    expect(block(entry(entries('the-would-be-hero'), 'move/the-would-be-hero/versatile'), 'checkbox').timesTakeable).toBe(4)
+    expect(block(entry(entries('the-seeker'), 'move/the-seeker/conduit-of-power'), 'track').maximum).toBe(3)
     const broken = structuredClone(entry(marshal, 'move/the-marshal/arts-of-war'))
     delete block(broken, 'checkbox').timesTakeable
     expect(selfCheck([broken]).map((f) => f.message)).toContainEqual(expect.stringContaining('more than once'))

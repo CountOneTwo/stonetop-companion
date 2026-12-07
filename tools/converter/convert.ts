@@ -65,10 +65,21 @@ export function convertAll(readSource: (path: string) => string): { outputs: Map
   const movesOf = new Map(
     playbookFiles.map((name) => [name, convert(name).entries.filter((e) => e.kind === 'move').map((e) => [slug(e.name.en), e.id] as const)]),
   )
-  const playbooks = playbookFiles.map((name) => ({
-    name,
-    ...convert(name, new Map(playbookFiles.filter((other) => other !== name).flatMap((other) => movesOf.get(other)!))),
-  }))
+  const playbooks = playbookFiles.map((name) => {
+    const result = convert(name, new Map(playbookFiles.filter((other) => other !== name).flatMap((other) => movesOf.get(other)!)))
+    // Boxes the book prints that the source lost (corrections.ts → moveTimes).
+    for (const [id, times] of Object.entries(playbookCorrections[name]?.moveTimes ?? {})) {
+      const box = result.entries.find((e) => e.id === id)?.blocks[0]
+      if (box?.type !== 'checkbox') throw new Error(`moveTimes: no move ${id}`)
+      box.timesTakeable = times
+    }
+    for (const [id, maximum] of Object.entries(playbookCorrections[name]?.moveMarks ?? {})) {
+      const move = result.entries.find((e) => e.id === id)
+      if (!move || move.blocks.some((b) => b.type === 'track')) throw new Error(`moveMarks: no move ${id}, or it has its track`)
+      move.blocks.push({ id: 'marks', type: 'track', label: { en: (move.blocks[0] as { label: { en: string } }).label.en }, style: 'boxes', maximum })
+    }
+    return { name, ...result }
+  })
   const inserts = insertFiles.map((name) => ({ name, ...convertInsert(readSource(`book1/${name}.txt`), `book1/${name}.txt`, playbookCorrections[name]) }))
   const followerSheets = followerSheetFiles.map((name) => ({ name, ...convertFollowerSheet(readSource(`book1/${name}.txt`), `book1/${name}.txt`, playbookCorrections[name]) }))
   for (const sheet of followerSheets) for (const entry of sheet.entries) if (entry.kind === 'insert') entry.blocks = withCostHints(entry.blocks)

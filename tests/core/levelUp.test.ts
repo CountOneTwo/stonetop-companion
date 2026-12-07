@@ -1,7 +1,7 @@
 // Levelling up (the Level Up move): XP and level, the moves to choose, the move count check.
 import { describe, expect, it } from 'vitest'
 import type { BlockValue, CheckboxBlock, Entry } from '../../src/core/model'
-import { evenLevelExtras, levelUpChanges, moveCountWarnings, newMoveChoices, playbookMoveCount } from '../../src/core/levelUp'
+import { evenLevelExtras, levelUpChanges, moveCountWarnings, movesLeft, newMoveChoices, playbookMoveCount } from '../../src/core/levelUp'
 import { valueReference } from '../../src/core/sheet'
 
 const files = import.meta.glob<{ entries: Entry[] }>('../../src/content/book1/*.json', { eager: true, import: 'default' })
@@ -43,6 +43,20 @@ describe('levelling up', () => {
     const extra = { ...start, ...tick('move/the-heavy/battle-joy'), ...at(0, 1) }
     expect(moveCountWarnings(heavy, extra, entryOf)).toEqual([{ key: 'rules.tooManyMoves', count: 4, maximum: 3, level: 1 }])
     expect(moveCountWarnings(heavy, { ...extra, ...at(0, 2) }, entryOf)).toEqual([])
+  })
+  it('says how many moves are left to pick, counting level-picked insert moves', () => {
+    const start = { ...tick('move/the-heavy/armored') }
+    expect(movesLeft(heavy, [], { ...start, ...at(0, 1) }, entryOf)).toBe(0)
+    expect(movesLeft(heavy, [], { ...start, ...at(0, 3) }, entryOf)).toBe(2)
+    expect(movesLeft(heavy, [], { ...start, ...tick('move/the-heavy/battle-joy'), ...at(0, 3) }, entryOf)).toBe(1)
+    // Printed-ticked insert moves and the Ghost's consequences don't count; a move picked from an insert does.
+    const ghost = entryOf('insert/ghost')!
+    const picked = { ...ghost, id: 'insert/picked-at-level-up' }
+    const companion = entryOf('insert/animal-companion')!
+    const values = { ...start, ...tick('move/animal-companion/loyal-to-the-end'), ...tick('move/ghost/quarry'), ...at(0, 3) }
+    expect(movesLeft(heavy, [companion, ghost], values, entryOf)).toBe(2)
+    expect(movesLeft(heavy, [companion, picked], values, entryOf)).toBe(1)
+    expect(movesLeft(heavy, [], { ...start, ...tick('move/the-heavy/battle-joy'), ...at(0, 1) }, entryOf)).toBe(0)
   })
 })
 

@@ -1488,6 +1488,16 @@
             "en": "When you <b><i>would mark a Consequence from a major arcanum</i></b>, you can mark 1 box here instead, with no negative effect. (These marks never clear.)",
             "de": "Wenn du <b><i>eine Konsequenz eines großen Arkanums ankreuzen würdest</i></b>, kannst du stattdessen 1 Kästchen hier ankreuzen, ohne negative Wirkung. (Diese Markierungen werden nie gelöscht.)"
           }
+        },
+        {
+          "id": "marks",
+          "type": "track",
+          "label": {
+            "en": "Conduit of Power",
+            "de": "Kanal der Macht"
+          },
+          "style": "boxes",
+          "maximum": 3
         }
       ],
       "links": [

@@ -26,8 +26,7 @@
   import { useSheet } from '../../blocks/sheetContext'
   import { loadPref, savePref } from '../../devicePrefs'
   import { moveCategories, type MoveCategory } from './moveCategories'
-  import RuleWarnings from '../../blocks/RuleWarnings.svelte'
-  import { moveCountWarnings } from '../../../core/levelUp'
+  import MoveCount from '../../blocks/MoveCount.svelte'
   import { backgroundOf } from '../../../core/creation'
   import { normalize, textsOf } from '../../../core/finder'
   import BlockList from '../../blocks/BlockList.svelte'
@@ -63,11 +62,6 @@
     return box ? timesTicked(sheet.values[valueReference(entry.id, box.id)], box.startsChecked) > 0 : false
   }
   let search = $state('')
-  /** More of the playbook's moves than the level allows (step 4.3). */
-  const countWarnings = $derived.by(() => {
-    const playbook = getEntry(character.playbookId)
-    return playbook && character.creationStep === undefined ? moveCountWarnings(playbook, sheet.values, sheet.entry) : []
-  })
   /** The background picked, with its text (drawn as on the Playbook tab). */
   const background = $derived.by(() => {
     const playbook = getEntry(character.playbookId)
@@ -118,7 +112,7 @@
 </div>
 
 <SearchBox bind:value={search} label={t('moves.search')} />
-<RuleWarnings warnings={countWarnings} />
+<MoveCount />
 
 {#if background && backgroundShown}
   <section>

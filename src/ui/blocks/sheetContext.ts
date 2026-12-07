@@ -16,6 +16,8 @@ export type SheetContext = {
   readonly playbookId?: string
   /** The character's attached inserts (levelling up offers their moves too). */
   readonly insertIds?: string[]
+  /** The character is still in guided creation (move counts aren't checked yet). */
+  readonly creating?: boolean
 }
 
 const key = Symbol('sheet')

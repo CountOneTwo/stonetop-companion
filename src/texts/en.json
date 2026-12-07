@@ -301,6 +301,8 @@
   "levelUp.taken": "Taken: {names}",
   "levelUp.review": "Also review your Instinct and Appearance (Story and Playbook tabs).",
   "levelUp.undo": "Undo level up",
+  "rules.movesLeft": "1 move left to pick at this level, from your playbook or an insert you've unlocked.",
+  "rules.movesLeftMany": "{count} moves left to pick at this level, from your playbook or an insert you've unlocked.",
   "rules.tooManyMoves": "{count} playbook moves taken; level {level} allows {maximum} (the starting moves plus 1 per level after the first).",
   "rollAsk.title": "Does advantage or disadvantage apply?",
   "rollAsk.debility": "A marked debility hinders this stat: that is disadvantage already. Advantage cancels it out.",

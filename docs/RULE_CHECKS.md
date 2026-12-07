@@ -16,6 +16,7 @@ Most of Stonetop's character-building rules follow a few repeating patterns, and
 | Starting moves | "You start with Ambush OR Skill at Arms; …; and 1 of your choice" | At creation: the fixed moves, 1 of each OR group, the background's moves, and the right number of free picks |
 | Stat assignment | The playbook's set of stat values | Stats use exactly that set |
 | Level up | Level Up move (Homefront): needs a quiet stretch at home and XP ≥ 6 + 2 × level; then XP − (6 + 2 × level), level +1, **one new move** from your playbook or an unlocked insert; on even levels the Blessed (or a sacred pouch) gets +1 max Stock and the Lightbearer (or Invoke the Sun God) a new invocation; finally review Instinct and Appearance | XP threshold, one new move per level, the even-level extras (offered in the level-up dialog: an Invocation to tick; the pouch's Stock boxes grow with the level) |
+| Move count (step 8.1) | Starting moves + 1 per level after the first | Red warning when more playbook moves are taken than that; a quiet note "N moves left to pick" when fewer are taken (playbook and level-picked insert moves; see `LEVEL_AUDIT.md`) |
 | Derived numbers | Max HP from the playbook's base + CON | Shown as calculated, editable |
 
 The exact rules are checked against the book when the content is imported (`CONTENT.md`). Each rule is **data in the content files** (e.g. `"requires": ["battle-joy"]`, `"pick": 2`), never written into the code (FEATURES N4).
