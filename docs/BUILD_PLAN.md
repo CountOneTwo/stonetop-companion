@@ -177,3 +177,20 @@ All questions for these steps were answered on 2026-12-06 so they can be built w
 | 7.1 | Phone usability pass (tap targets, one-handed use), attribution page | A full session played on a phone |
 > **7.1 status (2026-12-07, morning run):** built. Phone pass: every screen checked at phone size (375×812) in the browser, on the live site with temporary test data (start screen, guided creation, all six character tabs, roll window and result, damage card, level up, report dialog, library and entry editor, monster maker, finder, settings, Give to player, campaign Overview with opponents, Boards in list view, Notes, Reference): no screen scrolled sideways; the fixes are 44px tap targets and 16px fields on touch screens only, step buttons in one scrolling row, the campaign tabs on one line, two columns by default on tablets, and German tags on monster attack lines (INTERFACE.md C0d). Attribution: a **Sources & license** page from ⚙ Settings and the start screen (CONTENT.md 1). Calls: `OPEN_QUESTIONS.md` 78, 79. Not done: "a full session played on a phone" is for you to try.
 | 7.2 | v1 release | — |
+> **7.2 status (2026-12-07, morning run):** prepared, **not released** (no tag, no GitHub release, as asked). The README now says what the app is, the live link, how to install it and use it offline, how to back up, and the license and attribution. The version is **1.0.0-rc** (`package.json`), shown on the Sources & license page and in ⚙ Settings → About (with the commit), and in content reports. Calls: `OPEN_QUESTIONS.md` 80. The checklist below is for going through together before the real release.
+
+**Release checklist for v1.0.0 (to go through with the user):**
+1. **Play a session on a phone** (7.1's check): a real phone, not only the browser's phone size. Especially on an iPhone: no zooming when tapping into a field, the bottom tab bar and the roll result, one-handed reach.
+2. **Install and offline:** install the app (Add to Home Screen) on a phone and a PC, open it in flight mode, check that an update arrives (the app loads a new version by itself, at the latest on the second start).
+3. **Data safety:** *Back up everything* on one device, *Import file* on another; a character file, a campaign file (6.6) and a given entry each imported once. Your existing data survived the database upgrade to version 2 (6.7) on every device you use.
+4. **Decisions made on their own by the night and morning runs**, defaults kept unless you say otherwise:
+   - 74 monster creation (a–l), and the *content to check*: Book II p. 46, the load marks of the deathless one's tether options (◇, ◇◇, ◇◇◇, cumbersome), worked out from gaps in the PDF text.
+   - 75 Give to player and campaign files (a–k), especially (a) hidden parts left out of the file, (g) Import campaign replaces same-id characters and notes, (k) a player's notes no longer in a character file.
+   - 76 session notes (a–h); 77 notes linked to entries (a–h), especially (g) only entries can be linked, not characters, board cards or other notes.
+   - 78 phone pass (a–g), especially (b) 44px for every button on touch screens, (f) two columns on tablets, and the two things found but not changed in (g).
+   - 79 attribution page (a–f): read the page once in both languages.
+   - 80 release preparation; 81 content fixes of this run.
+5. **Content reports:** go through ⚙ Settings → Content reports on your devices and the open spots in `ACCURACY.md` / the content preview; decide what must be fixed before v1.
+6. **German:** a read through the interface in German (texts written by the runs: monster creation, Book II's tables, notes, Give to player, Sources & license).
+7. **Wide screen:** a quick look on the PC that nothing changed there (7.1 only touched touch screens and tablets).
+8. **Then release:** version to 1.0.0 in `package.json`, README "Version 1.0.0", commit, tag `v1.0.0`, a GitHub release with short notes (what's in v1, link to the app, CC BY-SA attribution). Only after your go.
