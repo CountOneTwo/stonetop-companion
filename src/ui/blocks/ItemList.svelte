@@ -10,6 +10,7 @@
   import BlockView from './BlockView.svelte'
   import BookText from './BookText.svelte'
   import ItemView from './ItemView.svelte'
+  import RailCard from './RailCard.svelte'
 
   let { entries, groups = [] }: { entries: Entry[]; groups?: EntryListBlock['groups'] } = $props()
   /** The ○ printed in the text, where the item has a row of them to tick: shown once, tickable. */
@@ -37,6 +38,7 @@
       <ul class="items">
         {#each section.entries as entry (entry.id)}
           <li id={entry.id}>
+            <RailCard noteKey={entry.id}><div class="line">
             {#each entry.blocks as block (block.id)}
               {#if block.type === 'item'}
                 <ItemView block={withCirclesStripped(block, entry)} entryId={entry.id} name={entry.name} />
@@ -44,6 +46,7 @@
                 <span class="extra"><BlockView {block} entryId={entry.id} /></span>
               {/if}
             {/each}
+            </div></RailCard>
           </li>
         {/each}
       </ul>
@@ -83,12 +86,15 @@
   }
   li {
     break-inside: avoid;
+    padding: 2px 0;
+    border-bottom: 1px dotted var(--color-line);
+  }
+  /* One line per item: its boxes, name and tags, then its uses; the note strip (RailCard) stands right of it. */
+  .line {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     gap: 0 var(--space-2);
-    padding: 2px 0;
-    border-bottom: 1px dotted var(--color-line);
   }
   /* Uses (○) on the item's line, without their own label and spacing. */
   .extra :global(.track) {
