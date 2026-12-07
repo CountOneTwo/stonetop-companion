@@ -15,6 +15,8 @@
   import { boards } from '../../boards.svelte'
   import { fight } from '../../fight.svelte'
   import { finder } from '../../finderState.svelte'
+  import { notes } from '../../notes.svelte'
+  import { noteTitle } from '../../../core/notes'
   import BoardCanvas from './BoardCanvas.svelte'
   import BoardCardView from './BoardCardView.svelte'
 
@@ -61,6 +63,10 @@
     if (card.kind === 'opponent') {
       const o = fight.opponents.find((x) => x.id === card.ref)
       return o ? opponentName(o) : t('boards.gone')
+    }
+    if (card.kind === 'note') {
+      const note = notes.get(card.ref)
+      return note ? noteTitle(note) : t('boards.gone')
     }
     return sessions.find((s) => s.character.id === card.ref)?.character.name || t('boards.gone')
   }

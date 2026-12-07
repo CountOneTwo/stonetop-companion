@@ -142,6 +142,7 @@
 | # | Step | You can check |
 |---|---|---|
 | 6.7 | Session notes for players (Story tab) and GM (campaign); dated entries | Write a note per session |
+> **6.7 status (2026-12-07, night run):** built: session notes at the bottom of the Story tab (private, not in the character file) and on the campaign screen's new Notes tab, plain text with a title (the date by default), newest first, saved as you type; a GM note pins to a board as a note card; notes are entries of kind `note`, database version 2 with a migration that keeps all data (INTERFACE.md A2c and B2, DATA_MODEL.md 8). 2 tests (incl. the upgrade of a version-1 database). Checked in the browser (GM note typed, pinned, shown on the board; a player's note on a test character's Story tab; the character file without it; this device's data after the upgrade; wide and phone). Calls: `OPEN_QUESTIONS.md` 76.
 | 6.8 | Linking notes to entries; note icons on entries with hover/tap popup; privacy (GM notes never exported to players) | Link a note to a monster and see its icon on the board card |
 
 ## Decided for 6.5–6.8 (2026-12-06, the user; built by the scheduled night run)

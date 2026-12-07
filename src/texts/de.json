@@ -764,5 +764,17 @@
   "campaignFile.error.not-json": "Diese Datei kann nicht gelesen werden (sie ist keine JSON-Datei).",
   "campaignFile.error.not-a-campaign-file": "Das ist keine Kampagnendatei von Stonetop Companion.",
   "campaignFile.error.newer-version": "Diese Datei wurde mit einer neueren Version der App erstellt. Aktualisiere zuerst die App.",
-  "campaignFile.error.damaged": "Diese Kampagnendatei ist beschädigt."
+  "campaignFile.error.damaged": "Diese Kampagnendatei ist beschädigt.",
+  "campaign.notes": "Notizen",
+  "notes.heading": "Sitzungsnotizen",
+  "notes.new": "Neue Sitzungsnotiz",
+  "notes.title": "Titel",
+  "notes.date": "Sitzung",
+  "notes.text": "Notizen",
+  "notes.delete": "Löschen",
+  "notes.deleteConfirm": "Die Notiz „{title}“ löschen? Das lässt sich nicht rückgängig machen.",
+  "notes.none": "Noch keine Notizen.",
+  "notes.pin": "An die Tafel pinnen",
+  "notes.playerHint": "Nur für dich: bleibt auf diesem Gerät, nie in deiner Charakterdatei.",
+  "notes.gmHint": "Deine Notizen zu dieser Kampagne: nie in einer Datei für Spieler."
 }

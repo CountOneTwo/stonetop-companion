@@ -14,6 +14,7 @@
   import { loadCampaign } from '../../storage/campaignStore'
   import { goInstead } from '../router.svelte'
   import { claimGmMode } from '../gmMode.svelte'
+  import { notes } from '../notes.svelte'
   import { fight } from '../fight.svelte'
   import { onDestroy } from 'svelte'
   import { t } from '../../texts/texts'
@@ -58,11 +59,13 @@
   let siblings: { id: string; name: string }[] = $state.raw([])
   let releaseGm = () => {}
   let releaseFight = () => {}
+  let releaseNotes = () => {}
   let closed = false
   onDestroy(() => {
     closed = true
     releaseGm()
     releaseFight()
+    releaseNotes()
   })
   const place = $derived(siblings.findIndex((s) => s.id === characterId))
   const flip = (by: number) => goInstead({ screen: 'character', characterId: siblings[(place + by + siblings.length) % siblings.length].id })
@@ -78,9 +81,12 @@
         releaseGm = claimGmMode()
         releaseFight = fight.open(campaign)
       }
+      // The notes in reach (steps 6.7–6.8): the GM's of a campaign you run, else the character's own.
+      releaseNotes = notes.open({ campaignId: character.campaignId, owner: campaign?.role === 'run' ? { type: 'gm' } : { type: 'character', characterId: character.id } })
       if (closed) {
         releaseGm()
         releaseFight()
+        releaseNotes()
       }
       if (campaign?.role === 'run') siblings = (await listCharacters(database, campaign.id)).map((c) => ({ id: c.id, name: c.name }))
       dice.open(character.id)

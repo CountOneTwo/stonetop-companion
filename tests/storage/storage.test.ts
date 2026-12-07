@@ -16,7 +16,7 @@ import {
 } from '../../src/storage/characterStore'
 import { type AppDatabase, openDatabase } from '../../src/storage/database'
 import { deleteLibraryEntry, listLibraryEntries, saveLibraryEntry } from '../../src/storage/libraryStore'
-import { listCharacterNotes, listGmNotes, saveNote } from '../../src/storage/noteStore'
+import { listCharacterNotes, listGmNotes, notesLinkedTo, saveNote } from '../../src/storage/noteStore'
 import { exampleCampaignWithCharacter } from '../exampleData'
 
 let database: AppDatabase
@@ -151,5 +151,36 @@ describe('library', () => {
   it('refuses book entries (they ship with the app)', async () => {
     const bookEntry: Entry = { ...customArcanum, id: 'arcanum/x', source: { type: 'book', book: 'II' } }
     await expect(saveLibraryEntry(database, bookEntry)).rejects.toThrow()
+  })
+})
+
+describe('database version 2 (step 6.7)', () => {
+  it('keeps every campaign, character, library entry and change, and gives old notes their kind', async () => {
+    const { default: Dexie } = await import('dexie')
+    const name = `test-migration-${Date.now()}`
+    // The layout of version 1, as an older app left it.
+    const old = new Dexie(name)
+    old.version(1).stores({ campaigns: 'id, name', characters: 'id, campaignId', notes: 'id, campaignId, owner.characterId', library: 'id, kind', changes: 'id, at, recordId', settings: 'key' })
+    const { campaign, character } = exampleCampaignWithCharacter()
+    const custom: Entry = { id: 'item/custom-x', kind: 'item', source: { type: 'custom' }, name: { en: 'X' }, tags: [], blocks: [], links: [] }
+    const oldNote = { id: 'n-old', campaignId: campaign.id, owner: { type: 'gm' }, title: 'Old', sessionDate: '2026-12-01', text: 'kept', linkedEntryIds: ['move/defy-danger'], createdAt: '', updatedAt: '' }
+    await old.table('campaigns').put(campaign)
+    await old.table('characters').put(character)
+    await old.table('library').put(custom)
+    await old.table('changes').put({ id: 'ch1', at: '2026-12-01', recordId: character.id })
+    await old.table('notes').put(oldNote)
+    await old.table('settings').put({ key: 'k', value: 1 })
+    old.close()
+
+    const upgraded = openDatabase(name)
+    expect(await upgraded.campaigns.get(campaign.id)).toEqual(campaign)
+    expect(await upgraded.characters.get(character.id)).toEqual(character)
+    expect(await upgraded.library.get(custom.id)).toEqual(custom)
+    expect(await upgraded.changes.count()).toBe(1)
+    expect(await upgraded.settings.get('k')).toEqual({ key: 'k', value: 1 })
+    expect(await upgraded.notes.get('n-old')).toEqual({ ...oldNote, kind: 'note' })
+    expect((await notesLinkedTo(upgraded, 'move/defy-danger')).map((n) => n.id)).toEqual(['n-old'])
+    expect(upgraded.verno).toBe(2)
+    await upgraded.delete()
   })
 })

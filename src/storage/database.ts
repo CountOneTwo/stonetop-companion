@@ -31,6 +31,19 @@ export class AppDatabase extends Dexie {
       changes: 'id, at, recordId',
       settings: 'key',
     })
+    // Version 2 (step 6.7): notes are entries of kind "note", looked up by the entries they link to
+    // (INTERFACE.md C1). Every other table is kept as it is; existing notes get their kind.
+    this.version(2)
+      .stores({ notes: 'id, campaignId, owner.characterId, *linkedEntryIds' })
+      .upgrade((tx) =>
+        tx
+          .table('notes')
+          .toCollection()
+          .modify((note: Partial<Note>) => {
+            note.kind = 'note'
+            if (!Array.isArray(note.linkedEntryIds)) note.linkedEntryIds = []
+          }),
+      )
   }
 }
 

@@ -7,11 +7,13 @@
   the finder's "Add to fight"; their attacks roll in the dice panel. Boards and notes join later.
 -->
 <script lang="ts">
-  import { onDestroy, onMount } from 'svelte'
+  import { onDestroy, onMount, untrack } from 'svelte'
   import { claimGmMode } from '../gmMode.svelte'
   import { loadPref, savePref } from '../devicePrefs'
   import GmReference from './campaign/GmReference.svelte'
   import BoardsTab from './campaign/BoardsTab.svelte'
+  import NoteList from './notes/NoteList.svelte'
+  import { notes } from '../notes.svelte'
   import type { Campaign } from '../../core/model'
   import { loadCampaign } from '../../storage/campaignStore'
   import { listCharacters } from '../../storage/characterStore'
@@ -67,9 +69,11 @@
   onMount(() => dice.open(`gm:${campaignId}`))
   // GM mode while the campaign is open: the finder shows the GM's material (step 6.2).
   onDestroy(claimGmMode())
+  // The GM's session notes of the campaign (step 6.7).
+  onDestroy(untrack(() => notes.open({ campaignId, owner: { type: 'gm' } })))
 
-  /** Players or Reference; remembered on this device. */
-  let tab: 'players' | 'boards' | 'reference' = $state(loadPref<'players' | 'boards' | 'reference'>('campaign-tab', 'players'))
+  /** Overview, Boards, Notes or Reference; remembered on this device. */
+  let tab: 'players' | 'boards' | 'notes' | 'reference' = $state(loadPref<'players' | 'boards' | 'notes' | 'reference'>('campaign-tab', 'players'))
   const wideQuery = window.matchMedia('(min-width: 768px)')
   let wide = $state(wideQuery.matches)
   onMount(() => {
@@ -149,6 +153,7 @@
     <div class="tabs" role="tablist">
       <button type="button" role="tab" aria-selected={tab === 'players'} class:on={tab === 'players'} onclick={() => show('players')}>{t('campaign.overviewTab')}</button>
       <button type="button" role="tab" aria-selected={tab === 'boards'} class:on={tab === 'boards'} onclick={() => show('boards')}>{t('campaign.boards')}</button>
+      <button type="button" role="tab" aria-selected={tab === 'notes'} class:on={tab === 'notes'} onclick={() => show('notes')}>{t('campaign.notes')}</button>
       <button type="button" role="tab" aria-selected={tab === 'reference'} class:on={tab === 'reference'} onclick={() => show('reference')}>{t('campaign.reference')}</button>
       <button type="button" class="export" onclick={() => exportCampaign(campaignId)}>⇩ {t('campaignFile.export')}</button>
     </div>
@@ -156,6 +161,8 @@
       <GmReference />
     {:else if tab === 'boards'}
       <BoardsTab {sessions} {wide} />
+    {:else if tab === 'notes'}
+      <NoteList gm hint={t('notes.gmHint')} />
     {:else}
     <header class="head">
       <h2>{t('campaign.players')}</h2>

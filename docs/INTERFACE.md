@@ -45,6 +45,7 @@ Opening a character shows **the tab that was open last time** (decided 2026-12-0
 - The player's own notes, as a list of **dated entries**, one per session, newest first. "+ New session note" starts today's.
 - Free text; belongs to the character (so it travels with the character file). Can link to entries (C1).
 - *(proposed)* Placed at the bottom of the Story tab, to keep the number of tabs small on a phone.
+- **As built (step 6.7, decided 2026-12-06, the user):** at the bottom of the Story tab, **Session notes**: "+ New session note" starts today's; each note has a title (the date shows until you give one), the session date and plain text with line breaks, saved as you type; newest first, the newest unfolded. **Private**: kept on this device and *not* in the character file (this replaces "travels with the character file" above); only your own "Back up everything" keeps them.
 
 A **dice button** is always visible in the corner: it opens the roll history (`DICE.md` 4).
 
@@ -90,7 +91,7 @@ See the questions in the current discussion round; answers get folded in here.
 | **Boards** | *(Built as the Boards tab, step 6.3; GM_SCREEN.md 3.)* The GM screen boards (`GM_SCREEN.md`), grouped under named groups ("Session 4", "The Ford"). Opens the free board with the opponents panel on the right. |
 | **Reference** | Everything to look up: all player moves, **GM moves and principles**, the **bestiary** (Book II monsters), arcana, gear. Each with a pin icon. |
 | **Library** | Custom entries (shared across campaigns); "+ New" with templates and creation flows, e.g. **monster creation**. *Built (5.4):* a start screen section opens it; templates for item, minor/major arcanum and move; the block editor; Copy and change from the finder; import/export (`GEAR.md` 3). *Built (6.5):* **+ Monster** starts monster creation (`DATA_MODEL.md` 5); a monster made so opens its steps again with Edit. On the GM screen, **Make a monster** (next to + Monster) does the same and, at Finish, offers to add it to the fight with a count. |
-| **Notes** | The GM's own session notes for the campaign, with links to entries (C1). |
+| **Notes** | The GM's own session notes for the campaign, with links to entries (C1). *Built (6.7):* the campaign screen's **Notes** tab (Overview | Boards | Notes | Reference): the same dated notes as a player's, newest first, each with **📌 Pin to board** (a note card on the board shown); never in a file for players. |
 
 ### B3. Handing things to players
 - The GM can **export a single entry** (e.g. an arcanum with hidden parts, a custom item) as a file for a player to import (`GEAR.md` 3, `DATA_MODEL.md` 7).

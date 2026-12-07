@@ -6,6 +6,8 @@
 -->
 <script lang="ts">
   import { giving } from '../../giving.svelte'
+  import { notes } from '../../notes.svelte'
+  import { noteTitle } from '../../../core/notes'
   import type { BoardCard } from '../../../core/boards'
   import { textIn, type StatsBlock } from '../../../core/model'
   import { attackDice, changeOpponent, copyOpponent } from '../../../core/opponents'
@@ -42,16 +44,18 @@
   const entry = $derived(card.kind === 'entry' && card.ref ? getEntry(card.ref) : undefined)
   const opponent = $derived(card.kind === 'opponent' ? fight.opponents.find((o) => o.id === card.ref) : undefined)
   const session = $derived(card.kind === 'player' ? sessions.find((s) => s.character.id === card.ref) : undefined)
-  const gone = $derived((card.kind === 'entry' && !entry) || (card.kind === 'opponent' && !opponent) || (card.kind === 'player' && !session))
+  const note = $derived(card.kind === 'note' ? notes.get(card.ref) : undefined)
+  const gone = $derived((card.kind === 'entry' && !entry) || (card.kind === 'opponent' && !opponent) || (card.kind === 'player' && !session) || (card.kind === 'note' && !note))
 
   const title = $derived.by(() => {
     if (entry) return textIn(entry.name, lang)
     if (opponent) return `${textIn(opponent.name, lang)}${opponent.number ? ` ${opponent.number}` : ''}`
     if (session) return session.character.name || t('character.unnamed')
+    if (note) return noteTitle(note)
     if (card.kind === 'text') return card.title || t('boards.untitled')
     return t('boards.gone')
   })
-  const icon = $derived({ entry: '📌', text: '✎', opponent: '⚔', player: '♥' }[card.kind])
+  const icon = $derived({ entry: '📌', text: '✎', opponent: '⚔', player: '♥', note: '🗒' }[card.kind])
 
   /** A monster's key numbers for the folded card: HP, armor, damage. */
   const numbers = $derived.by(() => {
@@ -100,6 +104,13 @@
           onsetup={(next) => fight.set(fight.opponents.map((o) => (o.id === next.id ? next : o)))}
         />
       {/if}
+    {:else if note}
+      {#if card.collapsed}
+        {#if note.text.trim()}<p class="muted one">{note.text.trim().split('\n')[0]}</p>{/if}
+      {:else}
+        <p class="note-date muted">{note.sessionDate}</p>
+        <p class="note-text">{note.text}</p>
+      {/if}
     {:else if session}
       {#if card.collapsed}
         {@const view = overviewOf(session.character, getEntry)}
@@ -124,6 +135,14 @@
     flex-direction: column;
     position: relative;
     min-height: 2.5rem;
+  }
+  .note-text {
+    white-space: pre-wrap;
+    margin: 0;
+  }
+  .note-date {
+    margin: 0 0 var(--space-1);
+    font-size: var(--font-size-small);
   }
   .card.gone {
     opacity: 0.6;

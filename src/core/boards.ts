@@ -5,12 +5,13 @@
 // opponents, or a player. Kept with the campaign. Phones show a board as a list of its cards.
 import { newId } from './ids'
 
-export type BoardCardKind = 'entry' | 'text' | 'opponent' | 'player'
+/** A note card shows one of the GM's session notes (step 6.7). */
+export type BoardCardKind = 'entry' | 'text' | 'opponent' | 'player' | 'note'
 
 export type BoardCard = {
   id: string
   kind: BoardCardKind
-  /** The entry, opponent or character it shows (none for a text card). */
+  /** The entry, opponent, character or note it shows (none for a text card). */
   ref?: string
   /** A text card's title and text. */
   title?: string

@@ -19,6 +19,16 @@ export async function listGmNotes(database: AppDatabase, campaignId: string): Pr
   return notes.filter((note) => note.owner.type === 'gm').sort((a, b) => b.sessionDate.localeCompare(a.sessionDate))
 }
 
+/** One note, or undefined. */
+export async function loadNote(database: AppDatabase, noteId: string): Promise<Note | undefined> {
+  return database.notes.get(noteId)
+}
+
+/** The notes linked to an entry (INTERFACE.md C1), any owner: the screen keeps to the ones it may show. */
+export async function notesLinkedTo(database: AppDatabase, entryId: string): Promise<Note[]> {
+  return database.notes.where('linkedEntryIds').equals(entryId).toArray()
+}
+
 /** Deletes a note. */
 export async function deleteNote(database: AppDatabase, noteId: string): Promise<void> {
   await database.notes.delete(noteId)

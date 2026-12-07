@@ -54,6 +54,15 @@ class Boards {
     return next
   }
 
+  /** Pins one of the GM's notes to a board as a note card (step 6.7). */
+  async pinNote(noteId: string, newName = 'Board'): Promise<Board | undefined> {
+    if (!fight.campaign) return undefined
+    const board = this.current ?? (await this.create(newName, ''))
+    const next = addCard(board, { kind: 'note', ref: noteId }, this.dropAt?.(board))
+    await this.update(next)
+    return next
+  }
+
   /** Where the board on screen wants new cards (the middle of its view); set while it is shown. */
   dropAt: ((board: Board) => { x: number; y: number } | undefined) | undefined
 }

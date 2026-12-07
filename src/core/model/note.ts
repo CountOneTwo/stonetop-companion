@@ -5,6 +5,8 @@ export type NoteOwner = { type: 'character'; characterId: string } | { type: 'gm
 
 export type Note = {
   id: string
+  /** Notes are entries of their own kind (DATA_MODEL.md 1), so they fit links and the later scenario graph. */
+  kind: 'note'
   campaignId: string
   owner: NoteOwner
   title: string

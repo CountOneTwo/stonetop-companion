@@ -75,4 +75,8 @@ A **character** doesn't copy the book text. It stores *references* to entries pl
 - **Arcana come with their second side hidden** (decided 2026-12-06, `GEAR.md` 4): every block from the minor arcanum's true name, or from the major arcanum's "Mysteries of …", is marked hidden, and so are the moves found there. A minor arcanum's entry name is its true name ("Flaming Sword"), so while its second side is hidden, the app shows the player its first heading instead ("A rusty steel blade").
 - **As built (step 5.3)**: an arcanum held by a character is an inventory copy with `revealed`; how hidden blocks are drawn is set by the screen (`hiddenContext`): folded under a spoiler (finder, reference), left out (on a character, not revealed), drawn (revealed). See `GEAR.md` 4a.
 
+## 8. Notes (step 6.7, decided 2026-12-06, the user)
+- A note is an entry of kind `note` stored on the device (the `notes` table): `{ id, kind: 'note', campaignId, owner: { type: 'character', characterId } | { type: 'gm' }, title, sessionDate, text, linkedEntryIds, createdAt, updatedAt }`, plain text. Database **version 2** gave existing notes their kind and added a lookup by linked entry (`*linkedEntryIds`); every other table is kept as it was.
+- A player's notes stay with the player (not in the character file); the GM's are in the campaign file, never in a file for players (`INTERFACE.md` C1).
+
 **Status of this document:** the entry/block model is agreed (2026-12-05).

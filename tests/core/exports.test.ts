@@ -53,7 +53,7 @@ describe('give to player (step 6.6)', () => {
 describe('campaign file (step 6.6)', () => {
   const campaign: Campaign = { id: 'c1', name: 'Ford', role: 'run', createdAt: '', updatedAt: '' }
   const character = { id: 'p1', campaignId: 'old', name: 'Ann', playbookId: 'playbook/the-heavy', values: {}, insertIds: [], inventory: [] } as unknown as Character
-  const note: Note = { id: 'n1', campaignId: 'c1', owner: { type: 'gm' }, title: 'S1', sessionDate: '2026-12-07', text: '', linkedEntryIds: [], createdAt: '', updatedAt: '' }
+  const note: Note = { id: 'n1', kind: 'note', campaignId: 'c1', owner: { type: 'gm' }, title: 'S1', sessionDate: '2026-12-07', text: '', linkedEntryIds: [], createdAt: '', updatedAt: '' }
 
   it('writes and reads everything, joined to the campaign', () => {
     const monster = buildMonster({ ...newAnswers(), name: 'Grub' }, undefined)

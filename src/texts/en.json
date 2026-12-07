@@ -764,5 +764,17 @@
   "campaignFile.error.not-json": "This file can't be read (it is not a JSON file).",
   "campaignFile.error.not-a-campaign-file": "This is not a campaign file of Stonetop Companion.",
   "campaignFile.error.newer-version": "This file was made by a newer version of the app. Update the app first.",
-  "campaignFile.error.damaged": "This campaign file is damaged."
+  "campaignFile.error.damaged": "This campaign file is damaged.",
+  "campaign.notes": "Notes",
+  "notes.heading": "Session notes",
+  "notes.new": "New session note",
+  "notes.title": "Title",
+  "notes.date": "Session",
+  "notes.text": "Notes",
+  "notes.delete": "Delete",
+  "notes.deleteConfirm": "Delete the note “{title}”? This can't be undone.",
+  "notes.none": "No notes yet.",
+  "notes.pin": "Pin to board",
+  "notes.playerHint": "Only yours: kept on this device, never in your character file.",
+  "notes.gmHint": "Your notes for this campaign: never in a file for players."
 }

@@ -40,3 +40,17 @@ describe('notes', () => {
     expect(updateNote(note, { text: 'Rotten planks' }).text).toBe('Rotten planks')
   })
 })
+
+describe('session notes (step 6.7)', () => {
+  it('start today, titled by the date until given a title, newest first', async () => {
+    const { createNote, newestFirst, noteTitle, todayText } = await import('../../src/core/notes')
+    expect(todayText(new Date(2026, 11, 7, 23, 30))).toBe('2026-12-07')
+    const a = { ...createNote('c', { type: 'gm' }, '', '2026-12-01'), createdAt: '1' }
+    const b = { ...createNote('c', { type: 'gm' }, 'Ford', '2026-12-05'), createdAt: '2' }
+    const c = { ...createNote('c', { type: 'gm' }, '', '2026-12-05'), createdAt: '3' }
+    expect(a.kind).toBe('note')
+    expect(noteTitle(a)).toBe('2026-12-01')
+    expect(noteTitle(b)).toBe('Ford')
+    expect(newestFirst([a, b, c]).map((n) => n.createdAt)).toEqual(['3', '2', '1'])
+  })
+})
