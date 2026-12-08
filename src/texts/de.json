@@ -391,6 +391,7 @@
   "levelUp.invocation": "Lerne 1 neue Anrufung (ankreuzen):",
   "levelUp.noInvocation": "Du kennst schon alle Anrufungen.",
   "levelUp.stock": "Dein heiliger Beutel fasst jetzt bis zu {count} Weihgut; seine Kästchen auf dem Bogen sind mitgewachsen.",
+  "levelUp.seekerStock": "Der geweihte Beutel aus „Eingeweihter der geheimen Künste“ fasst jetzt bis zu {count} Weihgut (3, +1 je gerader Stufe, wie beim Gesegneten).",
   "arcana.title": "Arkana",
   "arcana.none": "Noch keine Arkana.",
   "arcana.add": "Arkanum",

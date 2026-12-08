@@ -70,9 +70,9 @@ const evenLevelInserts = new Set(['insert/invocations'])
  * What an even level brings besides the new move: the Invocations not learned yet (pick 1), and the
  * Stock the Blessed's sacred pouch now holds (3, +1 per even level). Nothing on an odd level.
  */
-export function evenLevelExtras(playbook: Entry, inserts: Entry[], values: Values, entryOf: EntryOf, level: number): { invocations?: Entry[]; stock?: number } {
+export function evenLevelExtras(playbook: Entry, inserts: Entry[], values: Values, entryOf: EntryOf, level: number): { invocations?: Entry[]; stock?: number; seekerStock?: number } {
   if (level % 2 !== 0) return {}
-  const out: { invocations?: Entry[]; stock?: number } = {}
+  const out: { invocations?: Entry[]; stock?: number; seekerStock?: number } = {}
   const invocations = inserts.find((insert) => insert.id === 'insert/invocations')
   if (invocations) {
     out.invocations = listedEntryIds(invocations)
@@ -84,8 +84,14 @@ export function evenLevelExtras(playbook: Entry, inserts: Entry[], values: Value
   }
   const base = /"evenLevelUses":\{"base":(\d+)\}/.exec(JSON.stringify(playbook.blocks))
   if (base) out.stock = Number(base[1]) + Math.floor(level / 2)
+  // The Seeker's pouch from Initiate of the Secret Arts, "as per the Blessed" (82 f, decided 2026-12-08): the same
+  // 3, +1 per even level; it has no boxes on the sheet, so the dialog says the number.
+  const secretArts = boxOf(entryOf(secretArtsId))
+  if (!base && secretArts && timesTicked(values[valueReference(secretArtsId, secretArts.id)], false) > 0) out.seekerStock = 3 + Math.floor(level / 2)
   return out
 }
+
+const secretArtsId = 'move/the-seeker/initiate-of-the-secret-arts'
 
 /** How many of the playbook's moves are taken (a move taken 3 times counts 3), and how many the level allows. */
 export function playbookMoveCount(playbook: Entry, values: Values, entryOf: EntryOf): { taken: number; allowed?: number } {
@@ -120,6 +126,7 @@ const notLevelPicked = new Set(['insert/invocations', 'insert/ghost', 'insert/re
  * How many moves are still to pick at this level: the level allows the starting moves plus one per
  * level after the first; taken count the playbook's moves and the moves of inserts that are picked as
  * a level's move (the Animal Companion's), not the moves printed ticked or everyone's follower moves.
+ * Arcana moves never count: they come with the arcanum, not with Level Up (97 c, decided 2026-12-08).
  * 0 when all are picked or more are taken (that is `moveCountWarnings`).
  */
 export function movesLeft(playbook: Entry, inserts: Entry[], values: Values, entryOf: EntryOf, everyones: Set<string> = new Set()): number {

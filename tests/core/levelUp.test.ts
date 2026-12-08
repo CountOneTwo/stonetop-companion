@@ -80,4 +80,18 @@ describe('even levels', () => {
     expect(evenLevelExtras(blessed, [], {}, entryOf, 2).stock).toBe(4)
     expect(evenLevelExtras(blessed, [], {}, entryOf, 6).stock).toBe(6)
   })
+  it('tells how much Stock the Seeker’s pouch from Initiate of the Secret Arts holds (82 f)', () => {
+    const seeker = entryOf('playbook/the-seeker')!
+    const initiate = tick('move/the-seeker/initiate-of-the-secret-arts')
+    expect(evenLevelExtras(seeker, [], initiate, entryOf, 2).seekerStock).toBe(4)
+    expect(evenLevelExtras(seeker, [], initiate, entryOf, 6).seekerStock).toBe(6)
+    expect(evenLevelExtras(seeker, [], {}, entryOf, 2).seekerStock).toBeUndefined()
+    expect(evenLevelExtras(seeker, [], initiate, entryOf, 3)).toEqual({})
+    expect(evenLevelExtras(blessed, [], {}, entryOf, 2).seekerStock).toBeUndefined()
+  })
+  it('never counts arcana moves toward the moves left (97 c)', () => {
+    const start = { ...tick('move/the-heavy/armored'), ...at(0, 3) }
+    const withArcanum = { ...start, [valueReference('move/azure-hand/battery', 'taken')]: true }
+    expect(movesLeft(heavy, [], withArcanum, entryOf)).toBe(movesLeft(heavy, [], start, entryOf))
+  })
 })

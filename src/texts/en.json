@@ -391,6 +391,7 @@
   "levelUp.invocation": "Learn 1 new Invocation (tick it):",
   "levelUp.noInvocation": "You know every Invocation already.",
   "levelUp.stock": "Your sacred pouch now holds up to {count} Stock; its boxes on the sheet have grown with it.",
+  "levelUp.seekerStock": "The sacred pouch from Initiate of the Secret Arts now holds up to {count} Stock (3, +1 per even level, as per the Blessed).",
   "arcana.title": "Arcana",
   "arcana.none": "No arcana yet.",
   "arcana.add": "Arcanum",

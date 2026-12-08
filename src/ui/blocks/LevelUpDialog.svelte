@@ -29,7 +29,7 @@
   let stage: 'confirm' | 'moves' = $state('confirm')
   let before: ValueChange[] = $state([])
   let choices: { playbook: Entry[]; inserts: { insert: Entry; moves: Entry[] }[] } = $state({ playbook: [], inserts: [] })
-  let extras: { invocations?: Entry[]; stock?: number } = $state({})
+  let extras: { invocations?: Entry[]; stock?: number; seekerStock?: number } = $state({})
   let takenAtStart: string[] = $state([])
   /** How often each move offered was taken when the list opened (for Undo). */
   let countsAtStart: Record<string, number> = {}
@@ -114,10 +114,11 @@
         {#each group.moves as move (move.id)}<EntryCard entry={move} />{/each}
       {/each}
     </div>
-    {#if extras.invocations || extras.stock}
+    {#if extras.invocations || extras.stock || extras.seekerStock}
       <section class="extras">
         <h3>{t('levelUp.evenTitle', { level: now.level })}</h3>
         {#if extras.stock}<p>{t('levelUp.stock', { count: extras.stock })}</p>{/if}
+        {#if extras.seekerStock}<p>{t('levelUp.seekerStock', { count: extras.seekerStock })}</p>{/if}
         {#if extras.invocations}
           <p>{t('levelUp.invocation')}</p>
           <div class="list">
