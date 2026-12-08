@@ -1,11 +1,16 @@
-// Font mode: a TRIAL on the font-options branch (2026-12-08, docs/FONT_OPTIONS.md), not decided.
-// Picked in Settings, remembered on this device only, like the theme. The fonts are in theme/fonts.css.
+// Font mode (decided 2026-12-08, the user; INTERFACE.md "Fonts"): Book (the default), System, Readable.
+// Picked in Settings → Appearance, remembered on this device only, like the theme. The fonts are in theme/fonts.css.
 import { loadPref, savePref } from './devicePrefs'
 
-export type FontChoice = 'system' | 'alegreya' | 'vollkorn' | 'mixed' | 'readable'
-export const fontChoices: FontChoice[] = ['system', 'alegreya', 'vollkorn', 'mixed', 'readable']
+export type FontChoice = 'book' | 'system' | 'readable'
+export const fontChoices: FontChoice[] = ['book', 'system', 'readable']
 
 const key = 'font'
+
+/** A saved choice from the trial (alegreya, vollkorn, mixed) or anything unknown becomes Book. */
+export function knownFontChoice(saved: unknown): FontChoice {
+  return fontChoices.includes(saved as FontChoice) ? (saved as FontChoice) : 'book'
+}
 
 function apply(choice: FontChoice): void {
   if (choice === 'system') delete document.documentElement.dataset.font
@@ -13,11 +18,11 @@ function apply(choice: FontChoice): void {
 }
 
 class FontMode {
-  choice: FontChoice = $state(loadPref<FontChoice>(key, 'system'))
+  choice: FontChoice = $state(knownFontChoice(loadPref<string>(key, 'book')))
 
   /** Puts the remembered choice on the page (at start, before anything is drawn). */
   start(): void {
-    apply(fontChoices.includes(this.choice) ? this.choice : 'system')
+    apply(this.choice)
   }
 
   set(choice: FontChoice): void {

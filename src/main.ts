@@ -12,7 +12,7 @@ import { loadCustomLibrary } from './ui/customLibrary.svelte'
 document.documentElement.lang = languageState.code
 // Light or dark, before anything is drawn.
 theme.start()
-// The font mode (trial, font-options branch).
+// The font mode (Book, System or Readable), before anything is drawn.
 fontMode.start()
 
 // Your library's custom entries first, so every screen can find them (step 5.4).

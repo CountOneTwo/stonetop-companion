@@ -12,6 +12,7 @@
   const license = 'https://creativecommons.org/licenses/by-sa/4.0/'
   const generator = 'https://github.com/Bryan-Legend/stonetop-generator'
   const repository = 'https://github.com/CountOneTwo/stonetop-companion'
+  const ofl = 'https://openfontlicense.org/'
   const changes = ['about.change.data', 'about.change.german', 'about.change.own', 'about.change.extra', 'about.change.fixes']
 </script>
 
@@ -52,6 +53,7 @@
   <section>
     <h2>{t('about.appTitle')}</h2>
     <p class="link"><a href={repository} target="_blank" rel="noreferrer">{t('about.repository')}</a></p>
+    <p class="muted">{t('about.fonts')} <a href={ofl} target="_blank" rel="noreferrer">SIL Open Font License 1.1</a>{t('about.fontsEnd')}</p>
     <p class="muted">{t('about.version', { version: __APP_VERSION__ })}</p>
   </section>
 </main>

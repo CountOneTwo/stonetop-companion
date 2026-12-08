@@ -139,6 +139,12 @@ It is saved in the campaign record (`campaign.steading`), so the campaign file a
 ### C0b. Light and dark (decided 2026-12-06)
 - The user found the bright sheet tiring over a long session. **Settings → Appearance: Auto / Light / Dark**, Auto by default (follows the device). Remembered on this device only. Dark is a warm dark (dark brown-grey paper, warm off-white ink, a softer brown accent), not pure black, so it keeps the parchment feel. All colours live in theme/theme.css; text on coloured buttons uses its own colour (on-accent) so it stays readable in both.
 
+### C0b2. Fonts (decided 2026-12-08, OQ 96)
+- **Settings → Appearance → Font: Book / System / Readable**, Book by default, remembered on this device only (like light/dark).
+- **Book**: the book's words (move text, playbooks, entries) and the headings in **Alegreya** (serif, as in the book); the app's own text (buttons, labels, tabs, notes) in **Alegreya Sans**, the same family, so the controls stay compact and book text is told apart from app text. One size step larger than the system font (16px body), because Alegreya's letters are small; numbers use lining figures.
+- **System**: the device's own font (the look before 2026-12-08). **Readable**: Atkinson Hyperlegible (letters easy to tell apart) for everything.
+- Self-hosted woff2 (latin subset, regular/italic/bold/bold italic), stored for offline use, no font CDN. SIL Open Font License 1.1, credited on Sources & license. Not chosen: Alegreya everywhere (clipped controls on a phone), Vollkorn. The trial and its screenshots: docs/FONT_OPTIONS.md.
+
 ### C0c. The Sheet tab in zones (decided 2026-12-06)
 - The user found the sheet busy: about fifteen outlined boxes of equal weight, nothing read as belonging together. Now **four zones, each a small label above one frame**: **Stats** (the pairs with their debilities), **Condition** (HP, Armor, Level, XP), **Fight** (the damage card, then the range tags), **Gear** (the load card). Inside a zone the tiles are soft patches without outlines (theme colour --color-tile); the controls are unchanged (big − / + zones, stat roll buttons, segmented XP). Colour is kept for meaning: brown for what rolls, red for harm (a marked debility still turns its pair red), green for progress. Inserts below stay their own collapsible cards.
 

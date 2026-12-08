@@ -148,6 +148,19 @@
       grid-template-columns: minmax(0, 1fr);
     }
   }
+  /* A phone (three pairs across about 22rem): less padding, so “Wählen” and “geschwächt” fit. */
+  @container statpairs (min-width: 18.01rem) and (max-width: 25rem) {
+    .pair {
+      padding: var(--space-2) var(--space-1);
+    }
+    .stats {
+      gap: 2px;
+    }
+    /* The tick keeps its 44px touch area, overlapping the padding, so the label fits beside it. */
+    .debility :global(.tick) {
+      margin: 0 -8px 0 -12px;
+    }
+  }
   .pairs {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -262,15 +275,22 @@
   .score.empty {
     color: var(--color-muted);
   }
+  /* No browser arrow (it took half the width and cut “Give”/“Wählen” to “Wä” on a phone, 2026-12-08):
+     the whole box is the menu, its text centred. */
   .give {
-    max-width: 100%;
+    width: 100%;
+    max-width: 4.5rem;
+    appearance: none;
+    text-align: center;
+    text-align-last: center;
+    cursor: pointer;
     font: inherit;
     font-size: var(--font-size-small);
     border: 1px solid var(--color-line);
     border-radius: var(--radius-small);
     background: var(--tile-inner, var(--color-paper));
     color: var(--color-accent);
-    padding: 0.1rem;
+    padding: 0.1rem 0;
   }
   .debility {
     display: flex;

@@ -1,6 +1,6 @@
 # Font options (proposal, 2026-12-08)
 
-> **Status:** a proposal to choose from, on the branch `font-options` only (not merged, not deployed). Written by the unattended run of 2026-12-08 (18:15). Nothing here is decided.
+> **Status:** decided 2026-12-08 (OQ 96): Book (= "Mixed" below, the default), System and Readable, in Settings → Appearance; Alegreya-everywhere and Vollkorn dropped. Recorded in INTERFACE.md C0b2. The rest of this page is the proposal as written.
 
 You said: *"thinking about some options for different font styles in the app … switching between modes like serif font and sans serif fonts … some serif style fonts could work better with the theme."* This page lists the candidates, shows them on the same screens, and ends with a recommendation and the questions for you.
 

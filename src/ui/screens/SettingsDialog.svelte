@@ -2,7 +2,8 @@
   Settings (INTERFACE.md A1, ⚙): about & attribution, where the German comes from, and the content
   reports saved on this device (Report a problem, ACCURACY.md 4). The language
   itself is switched only with the button in the top bar (decided 2026-12-06: one place, always visible).
-  Appearance: Auto / Light / Dark (decided 2026-12-06, the user), first, as the thing most often changed.
+  Appearance: Auto / Light / Dark (decided 2026-12-06, the user), first, as the thing most often changed;
+  then the font: Book / System / Readable (decided 2026-12-08, INTERFACE.md "Fonts").
 -->
 <script lang="ts">
   import { bookLanguage, languageState } from '../../texts/language.svelte'
@@ -33,7 +34,7 @@
         <button type="button" role="radio" aria-checked={fontMode.choice === choice} class:on={fontMode.choice === choice} onclick={() => fontMode.set(choice)}>{t(`settings.font.${choice}`)}</button>
       {/each}
     </div>
-    <p class="muted">{t('settings.font.trialNote')}</p>
+    <p class="muted">{t('settings.font.note')}</p>
   </section>
   {#if languageState.code === 'de'}<p class="note">{t('settings.germanNote')}</p>{/if}
   <section class="reports">
@@ -89,7 +90,7 @@
     flex-wrap: wrap;
   }
   .segments.fonts button {
-    flex: 1 1 30%;
+    flex: 1;
   }
   .segments button:first-child {
     border-left: none;

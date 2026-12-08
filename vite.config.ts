@@ -29,7 +29,7 @@ export default defineConfig({
       registerType: 'autoUpdate',
       includeAssets: ['favicon.ico', 'icon.svg', 'apple-touch-icon-180x180.png'],
       workbox: {
-        // The bundled fonts (trial, font-options branch) are stored for offline use too.
+        // The bundled fonts (theme/fonts.css) are stored for offline use too.
         globPatterns: ['**/*.{js,wasm,css,html,woff2}'],
         // The content preview page (tools/converter) is a separate page, not part of the offline app:
         // don't answer it with the app, and don't store it for offline use.
