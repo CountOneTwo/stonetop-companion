@@ -1046,6 +1046,23 @@
             "en": "eyes",
             "de": "Augen"
           }
+        },
+        {
+          "id": "after/trigger",
+          "type": "trigger",
+          "text": {
+            "en": "When you <b><i>consume your special fare</i></b>",
+            "de": "Wenn du <b><i>deine besondere Kost zu dir nimmst</i></b>"
+          }
+        },
+        {
+          "id": "after/text-1",
+          "type": "text",
+          "style": "paragraph",
+          "text": {
+            "en": "When you <b><i>consume your special fare</i></b>, heal damage equal to half your max HP or clear a debility.",
+            "de": "Wenn du <b><i>deine besondere Kost zu dir nimmst</i></b>, heile Schaden in Höhe der Hälfte deiner maximalen HP oder lösche eine Schwächung."
+          }
         }
       ],
       "links": [

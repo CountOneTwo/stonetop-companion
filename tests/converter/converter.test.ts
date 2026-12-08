@@ -896,6 +896,15 @@ describe('content audit against the books (2026-12-08)', () => {
     }
   })
 
+  it("keeps a move's text after its own boxes with the move: Strange Appetites, Well Versed (Book I pp. 151, 135)", () => {
+    const move = (path: string, id: string) => (JSON.parse(text(path)).entries as Entry[]).find((e) => e.id === id)!
+    const appetites = JSON.stringify(move('src/content/book1/revenant.json', 'move/revenant/strange-appetites').blocks)
+    expect(appetites).toContain('heal damage equal to half your max HP or clear a debility.')
+    const versed = JSON.stringify(move('src/content/book1/the-seeker.json', 'move/the-seeker/well-versed').blocks)
+    expect(versed).toContain('you can ask the GM a follow-up question of your choice (even on a 6-).')
+    expect(JSON.stringify(move('src/content/book1/the-seeker.json', 'playbook/the-seeker').blocks)).not.toContain('follow-up question of your choice')
+  })
+
   it('gives All in the Wrist its two ammo circles and clean text (Book I p. 110)', () => {
     const wrist = (JSON.parse(text('src/content/book1/the-fox.json')).entries as Entry[]).find((e) => e.id === 'move/the-fox/all-in-the-wrist')!
     expect(wrist.blocks.find((b) => b.type === 'track')).toMatchObject({ maximum: 2, label: { en: 'a few left, out', de: 'ein paar übrig, leer' } })

@@ -33,15 +33,15 @@ How (tools in the run's scratchpad, not in the project):
 | 12 | Expedition moves | book1/expedition-moves.json | I 302–339 | done | 10 | 6 | 6 | 0 |
 | 13 | Homefront moves | book1/homefront-moves.json | I 249–540 | done | 10 | 1 | 1 | 0 |
 | 14 | Follower moves | book1/follower-moves.json | I 462–464 | done | 2 | 1 | 1 | 0 |
-| 15 | Insert: Inventory | book1/inventory.json | I 142 | open | | | | |
-| 16 | Insert: Animal Companion | book1/animal-companion.json | I 143 | open | | | | |
-| 17 | Insert: Crew | book1/crew.json | I 144 | open | | | | |
-| 18 | Insert: Initiates of Danu | book1/initiates-of-danu.json | I 145 | open | | | | |
-| 19 | Insert: Invocations | book1/invocations.json | I 146 | open | | | | |
-| 20 | Insert: Followers | book1/followers.json | I 147 | open | | | | |
-| 21 | Insert: Ghost | book1/ghost.json | I 148–149 | open | | | | |
-| 22 | Insert: Revenant | book1/revenant.json | I 150–151 | open | | | | |
-| 23 | Insert: Thrall | book1/thrall.json | I 152–153 | open | | | | |
+| 15 | Insert: Inventory | book1/inventory.json | I 142 | done | 54 | 0 | 0 | 0 |
+| 16 | Insert: Animal Companion | book1/animal-companion.json | I 143 | done | 4 | 0 | 0 | 0 |
+| 17 | Insert: Crew | book1/crew.json | I 144 | done | 3 | 0 | 0 | 0 |
+| 18 | Insert: Initiates of Danu | book1/initiates-of-danu.json | I 145 | done | 3 | 1 | 0 | 1 |
+| 19 | Insert: Invocations | book1/invocations.json | I 146 | done | 11 | 0 | 0 | 0 |
+| 20 | Insert: Followers | book1/followers.json | I 147 | done | 1 | 0 | 0 | 0 |
+| 21 | Insert: Ghost | book1/ghost.json | I 148–149 | done | 12 | 0 | 0 | 0 |
+| 22 | Insert: Revenant | book1/revenant.json | I 150–151 | done | 13 | 1 | 1 | 0 |
+| 23 | Insert: Thrall | book1/thrall.json | I 152–153 | done | 14 | 1 | 0 | 1 |
 | 24 | Steading | steading.json | I (steading playbook) | open | | | | |
 | 25 | GM: agenda, moves, principles | book1/gm.json | I 168–507 | open | | | | |
 | 26 | Monster making | monsterMaking.json | I (threats chapter) | open | | | | |
@@ -66,3 +66,7 @@ Entries checked = the playbook entry plus its moves. The moves' insert hints (in
 8. **German move names in the sentence's verb form** (not a rule term, but shown in the finder and on the sheet): *Erkenntnis suchst, etwas Anforderst, das Nötige dabeihast, Gesellschaft zu leisten, ein Lager aufschlagen, Nahrung suchst, schmiedet einen Plan*. **Fixed** to *Erkenntnis suchen, Anfordern, Das Nötige dabeihaben, Gesellschaft leisten, Ein Lager aufschlagen, Nahrung suchen, Einen Plan schmieden* (translate.ts `corrected`), test added. Left as it is: German names keep the converter's title case ("Gefahr Trotzen", "Dinge Wissen", "Schwer zu Töten") → OPEN_QUESTIONS 93 (b).
 9. **A line broken after a slash left a space** (Strengthen Your Bond p. 464 "instinct/ tags/traits", and 28 more texts across GM moves, the Judge, Followers, minor arcana, monsters and places, both languages, e.g. "consequences/ requirements", "food/drink/ sleep"). The book prints no space. **Fixed** as a general rule after the German (convert.ts); "w/ advantage" in monster damage stays, as printed. Test added.
 10. Checked and fine: Order Followers and Strengthen Your Bond both end with "When a follower is without orders…" (printed under both, pp. 462, 464); every roll's stat (the steading moves roll +Fortunes, +Defenses, +Population, +Prosperity), every result band, Defend's hold (3/1, +1 with a shield), Seek Insight's 3/1 questions, Death's Door +nothing; German numbers.
+11. **The Revenant, Strange Appetites** (p. 151): the move's rule, "When you *consume your special fare*, heal damage equal to half your max HP or clear a debility", **was missing**: the app showed only "Pick 1:" and the six fares. The converter dropped text that follows a move's own list of boxes. **Fixed** in the playbook/insert converter (such text stays with the move), test added. The same rule moved the **Seeker's Well Versed** line "When you *Know Things about one of your topics*, you can ask the GM a follow-up question…" (p. 135) from the playbook's Moves section into the move, where the book prints it.
+12. **Initiates of Danu, two option lines** (p. 145): the book prints a box in front of "□ comes and goes □ in the Wood □ a hut near town" (Afon) and "□ a big family □ has taken you in □ lives alone" (Gwendyl), i.e. three options per line; the app joins "comes and goes in the Wood" and "a big family has taken you in" into one option each, a call made on 2026-12-06 ("checked against the book"). **Left for the user** (it reverses an earlier decision) → OPEN_QUESTIONS 94 (a).
+13. **The Thrall, rolls with +Favor** (pp. 152–153): Dark Succor ("roll +Favor"), Red Wrath and Torment's Blessing ("spend 1-3 Favor and roll +Favor spent") are rolls the app has no dice button for (Favor isn't a stat); the text and bands are complete. **Left for the user** → OPEN_QUESTIONS 94 (b).
+14. Checked and fine: the Inventory (every item's load, tags, ○ uses and hours, the 9 Undefined ◇, the 6 small-item □ that follow 4+Prosperity, 8 + 8 lines to write on, the Prosperity steps); Animal Companion (each type's HP, armor, damage, "Pick N more" plus the printed tick, every trait, Instinct, Cost, Loyalty ○○○, Beast of Legend's list, Loyal to the End's roll +0 with advantage); Crew (tags, *group* ticked, Instinct, Cost, Loyalty, inventory, 36 supply circles, 6 individuals); the five Initiates (HP, armor, damage, instinct moves, cost, Loyalty, every line; Olwin's printed "contary" is shown as "contrary" by an earlier decision); Invocations; Followers; Ghost (moves given, Terrible Purpose, Poltergeist ○○○○, the Final Consequence); Revenant (Undying's roll and bands); Thrall (Favor ○○○, Urges' roll, Marks); the insert hints (Veteran Crew, Heroes to the Last, Magnificent Specimen, Beast of Legend) against pp. 126–131, 143. Not changed: Poltergeist's two rolls (+DEX, +INT) sit inside its spend list and stay text; the German Rope reads "~8 m" for "~25 ft".

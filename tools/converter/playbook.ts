@@ -262,7 +262,9 @@ function readSections(
         if (!section) intro.push(item)
         else if (step) step.questions.push(item)
         else if (option && option.subOptions.length === 0) option.followers.push(item)
-        else if (option && option.subMode === 'colon') option.afterSub.push(item)
+        // A move's text after its own list of boxes stays with the move (the Revenant's Strange Appetites:
+        // "Pick 1:" six fares, then "When you consume your special fare, …", Book I p. 151; content audit 2026-12-08).
+        else if (option && (option.subMode === 'colon' || (option.subMode === 'unnamed' && inMoves))) option.afterSub.push(item)
         else {
           option = undefined
           section.units.push({ kind: 'item', item })
@@ -507,6 +509,7 @@ export function convertPlaybook(
         }
         moveBlocks.push(...convertMoveBody(items))
         moveBlocks.push(...boxes(unit.subOptions, ''))
+        if (unit.afterSub.length > 0) moveBlocks.push(...convertMoveBody(unit.afterSub, 'after/'))
         if (split.marks > 0) {
           // "◇◇ | ◇" is printed as separate rows of boxes (e.g. Up With People: yours and the other person's).
           const rows = split.marksText.split('|').map((row) => (row.match(/◇/g) ?? []).length).filter((n) => n > 0)
