@@ -937,6 +937,11 @@ describe('content audit against the books (2026-12-08)', () => {
     expect(monsters).toContain('<b>Special qualities</b> spirit sight; telepathic')
   })
 
+  it("fixes Deep Insight's doubled comma (Book I p. 135)", () => {
+    expect(text('src/content/book1/the-seeker.json')).toContain('one additional question, not limited to the list')
+    expect(text('src/content/book1/the-seeker.json')).not.toContain(',,')
+  })
+
   it('words the steading improvements as printed (Book I pp. 156–159)', () => {
     const steading = readFileSync(join(__dirname, '../../src/content/steading.json'), 'utf8')
     expect(steading).toContain('the steading marks diminished (disadvantage to Deploy, Muster, or Pull Together)')

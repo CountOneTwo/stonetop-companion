@@ -207,6 +207,8 @@ export const entryTextFixes: Record<string, { en: [string, string]; de?: [string
       de: ['Erleidet sie den Schaden ganz normal. Man kann von jeweils nur 1 Talisman profitieren, und er verliert nach 1 Anwendung seine Kraft.', 'Erleidet sie den Schaden ganz normal.'],
     },
   ],
+  // The book's doubled comma (Book I p. 135), fixed as the user asked (OPEN_QUESTIONS 95, reviewed 2026-12-08).
+  'move/the-seeker/deep-insight': [{ en: ['additional question,, not limited', 'additional question, not limited'] }],
   // The card's number ("front 6 back") was glued to the last option (Book II p. 510).
   'arcanum/thunderous-bellow': [{ en: ['Stagger a few steps away from you 6', 'Stagger a few steps away from you'], de: ['Ein paar Schritte von dir wegtaumeln 6', 'Ein paar Schritte von dir wegtaumeln'] }],
   // Ustrina's Brass sphere "(reach, area, ○○○ hours)" and Self-burning lamp "◇, reach, area, ○○○○○ hours, Value 2"
