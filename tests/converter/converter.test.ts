@@ -905,6 +905,13 @@ describe('content audit against the books (2026-12-08)', () => {
     expect(JSON.stringify(move('src/content/book1/the-seeker.json', 'playbook/the-seeker').blocks)).not.toContain('follow-up question of your choice')
   })
 
+  it('words the steading improvements as printed (Book I pp. 156–159)', () => {
+    const steading = readFileSync(join(__dirname, '../../src/content/steading.json'), 'utf8')
+    expect(steading).toContain('the steading marks diminished (disadvantage to Deploy, Muster, or Pull Together)')
+    expect(steading).toContain('on a 6-, pick 1 from the list below, or pick 2 and gain 1d4 Surplus.')
+    expect(steading).toContain('For each tactic below, you must then Pull Together, requiring a season of drills and 1 Surplus:')
+  })
+
   it('gives All in the Wrist its two ammo circles and clean text (Book I p. 110)', () => {
     const wrist = (JSON.parse(text('src/content/book1/the-fox.json')).entries as Entry[]).find((e) => e.id === 'move/the-fox/all-in-the-wrist')!
     expect(wrist.blocks.find((b) => b.type === 'track')).toMatchObject({ maximum: 2, label: { en: 'a few left, out', de: 'ein paar übrig, leer' } })

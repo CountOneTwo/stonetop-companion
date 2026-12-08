@@ -133,8 +133,8 @@ const data = {
         req('all', [L('A successful first hunt (played out in detail)', 'Eine erfolgreiche erste Jagd (ausführlich ausgespielt)')], andThen),
       ],
       effect: L(
-        "Add \"Aurochs hunting (meat, hide, horn)\" to the Resources list. Henceforth, when you lead the aurochs hunt in spring, roll +Defenses: on a 10+, gain 1d4 Surplus; on a 7-9, gain 1d4 Surplus but pick 1 from the list below; on a 6-, pick 1 from the list, or pick 2 and gain 1d4 Surplus.\n• 1d4 of the town's horses are lamed or killed\n• A number of locals are injured; the steading marks diminished\n• The GM picks an NPC present for the hunt; they are killed\n• The Hillfolk are somehow offended\n• The herd is weak; if you hunt next year they'll be wiped out",
-        'Füge „Auerochsenjagd (Fleisch, Haut, Horn)“ zu den Ressourcen hinzu. Fortan gilt: Wenn du im Frühling die Auerochsenjagd anführst, würfle +Verteidigung: Bei 10+ erhaltet ihr 1W4 Überschuss; bei 7–9 erhaltet ihr 1W4 Überschuss, aber wähle 1 aus der Liste unten; bei 6- wähle 1 aus der Liste, oder wähle 2 und erhaltet 1W4 Überschuss.\n• 1W4 Pferde des Ortes lahmen oder sterben\n• Etliche Leute werden verletzt; die Siedlung wird geschwächt\n• Die SL wählt eine anwesende NSC; sie stirbt\n• Das Hügelvolk ist irgendwie gekränkt\n• Die Herde ist schwach; jagt ihr nächstes Jahr, wird sie ausgelöscht',
+        "Add \"Aurochs hunting (meat, hide, horn)\" to the Resources list. Henceforth, when you lead the aurochs hunt in spring, roll +Defenses: on a 10+, gain 1d4 Surplus; on a 7-9, gain 1d4 Surplus but pick 1 from the list below; on a 6-, pick 1 from the list below, or pick 2 and gain 1d4 Surplus.\n• 1d4 of the town's horses are lamed or killed\n• A number of locals are injured; the steading marks diminished (disadvantage to Deploy, Muster, or Pull Together)\n• The GM picks an NPC present for the hunt; they are killed\n• The Hillfolk are somehow offended\n• The herd is weak; if you hunt next year they'll be wiped out",
+        'Füge „Auerochsenjagd (Fleisch, Haut, Horn)“ zu den Ressourcen hinzu. Fortan gilt: Wenn du im Frühling die Auerochsenjagd anführst, würfle +Verteidigung: Bei 10+ erhaltet ihr 1W4 Überschuss; bei 7–9 erhaltet ihr 1W4 Überschuss, aber wähle 1 aus der Liste unten; bei 6- wähle 1 aus der Liste unten, oder wähle 2 und erhaltet 1W4 Überschuss.\n• 1W4 Pferde des Ortes lahmen oder sterben\n• Etliche Leute werden verletzt; die Siedlung wird geschwächt (Nachteil beim Ausrücken, Aufbieten oder Zusammenhalten)\n• Die SL wählt eine anwesende NSC; sie stirbt\n• Das Hügelvolk ist irgendwie gekränkt\n• Die Herde ist schwach; jagt ihr nächstes Jahr, wird sie ausgelöscht',
       ),
       resource: L('Aurochs hunting (meat, hide, horn)', 'Auerochsenjagd (Fleisch, Haut, Horn)'),
     },
@@ -143,7 +143,7 @@ const data = {
       name: L('Expanded Trades', 'Mehr Handwerk'),
       summary: L('Specialization is the key to prosperity!', 'Spezialisierung ist der Schlüssel zum Wohlstand!'),
       requirements: [
-        req(1, [L('Harnessing the Stream', 'Den Bach nutzen'), L('Raincatching', 'Regen auffangen'), L('Mill', 'Mühle')], L('Requires one of these improvements, to free up enough time to support more tradesfolk:', 'Erfordert eine dieser Verbesserungen, damit genug Zeit für mehr Handwerksleute frei wird:')),
+        req(1, [L('Harnessing the Stream', 'Den Bach nutzen'), L('Raincatching', 'Regen auffangen'), L('Mill', 'Mühle')], L('Requires one of the following improvements, to free up enough time to support more tradesfolk:', 'Erfordert eine der folgenden Verbesserungen, damit genug Zeit für mehr Handwerksleute frei wird:')),
         req(
           3,
           [
@@ -210,8 +210,8 @@ const data = {
         ),
       ],
       effect: L(
-        'Increase Fortunes by 1 and replace "a pair of sturdy draft horses" with "a herd of horses" on the Assets list; note its size. Henceforth:\n• When you leverage the horses to Pull Together, it takes half as long and costs half as much.\n• When you Requisition half the herd or less, treat a 6- as a 7-9.\n• When the Seasons Change to summer, any yearlings become horses (Value 3 once trained), any foals become yearlings (Value 2), and the herd gains foals (Value 1) equal to 1d4+Fortunes (min 0).\n• When winter grips the land, the herd consumes 1 Surplus per 6 grown or yearling horses. For every Surplus not consumed, 1d6 horses are lost.',
-        'Erhöhe Geschick um 1 und ersetze bei den Gütern „ein Paar kräftige Zugpferde“ durch „eine Pferdeherde“; notiere ihre Größe. Fortan gilt:\n• Wenn ihr die Pferde beim Zusammenhalten einsetzt, dauert es halb so lange und kostet halb so viel.\n• Wenn du die halbe Herde oder weniger anforderst, zählt eine 6- als 7–9.\n• Wenn die Jahreszeit zum Sommer wechselt, werden Jährlinge zu Pferden (Wert 3, wenn ausgebildet), Fohlen zu Jährlingen (Wert 2), und die Herde bekommt Fohlen (Wert 1) in Höhe von 1W4+Geschick (mindestens 0).\n• Wenn der Winter das Land im Griff hat, verbraucht die Herde 1 Überschuss je 6 ausgewachsene Pferde oder Jährlinge. Für jeden nicht verbrauchten Überschuss gehen 1W6 Pferde verloren.',
+        'Increase Fortunes by 1 and replace "a pair of sturdy draft horses" with "a herd of horses" on the Assets list. Make a note of its size. Henceforth:\n• When you leverage the horses to Pull Together, it takes half as long and costs half as much.\n• When you Requisition half the herd or less, treat a 6- as a 7-9.\n• When the Seasons Change to summer, any yearlings become horses (Value 3 once trained), any foals become yearlings (Value 2), and the herd gains foals (Value 1) equal to 1d4+Fortunes (min 0).\n• When winter grips the land, the herd consumes 1 Surplus per 6 grown or yearling horses. For every Surplus not consumed, 1d6 horses are lost.',
+        'Erhöhe Geschick um 1 und ersetze bei den Gütern „ein Paar kräftige Zugpferde“ durch „eine Pferdeherde“. Notiere ihre Größe. Fortan gilt:\n• Wenn ihr die Pferde beim Zusammenhalten einsetzt, dauert es halb so lange und kostet halb so viel.\n• Wenn du die halbe Herde oder weniger anforderst, zählt eine 6- als 7–9.\n• Wenn die Jahreszeit zum Sommer wechselt, werden Jährlinge zu Pferden (Wert 3, wenn ausgebildet), Fohlen zu Jährlingen (Wert 2), und die Herde bekommt Fohlen (Wert 1) in Höhe von 1W4+Geschick (mindestens 0).\n• Wenn der Winter das Land im Griff hat, verbraucht die Herde 1 Überschuss je 6 ausgewachsene Pferde oder Jährlinge. Für jeden nicht verbrauchten Überschuss gehen 1W6 Pferde verloren.',
       ),
       stats: { fortunes: 1 },
     },
@@ -440,7 +440,7 @@ const data = {
       name: L('Well-Trained Militia', 'Gut ausgebildete Miliz'),
       summary: L('Everyone can use a spear and shield, but some hard drilling could make us a force to be reckoned with.', 'Speer und Schild kann jeder führen, aber hartes Üben könnte uns zu einer Macht machen, mit der man rechnen muss.'),
       requirements: [
-        req('all', [veteran], L('Requires:', 'Erfordert:')),
+        req('all', [veteran], L('Requires one of the following:', 'Erfordert eines davon:')),
         req(
           1,
           [
@@ -450,7 +450,7 @@ const data = {
             L('Readiness: patrolling, reacting quickly to alarms', 'Bereitschaft: Streifen, schnelle Reaktion auf Alarm'),
             L('Skirmishing: ambushes, harrassing, hit-and-run', 'Plänkeln: Hinterhalte, Störangriffe, zuschlagen und verschwinden'),
           ],
-          L('For each tactic below, Pull Together, requiring a season of drills and 1 Surplus:', 'Für jede Taktik unten zusammenhalten, mit einer Jahreszeit Übungen und 1 Überschuss:'),
+          L('For each tactic below, you must then Pull Together, requiring a season of drills and 1 Surplus:', 'Für jede Taktik unten müsst ihr dann zusammenhalten, mit einer Jahreszeit Übungen und 1 Überschuss:'),
         ),
       ],
       effect: L(
