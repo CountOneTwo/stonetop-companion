@@ -752,9 +752,20 @@
                   "type": "text",
                   "style": "paragraph",
                   "text": {
-                    "en": "skins of fine whisky (○○ uses, grants advantage to Persuade), copper tubes, malt, ◇◇ firkins, stills, barrels, etc.",
-                    "de": "Schläuche mit feinem Whisky (○○ Anwendungen, gewährt Vorteil beim Überzeugen), Kupferrohre, Malz, ◇◇ Fässchen, Brennkolben, Fässer usw."
+                    "en": "skins of fine whisky (grants advantage to Persuade), copper tubes, malt, ◇◇ firkins, stills, barrels, etc.",
+                    "de": "Schläuche mit feinem Whisky (gewährt Vorteil beim Überzeugen), Kupferrohre, Malz, ◇◇ Fässchen, Brennkolben, Fässer usw."
                   }
+                },
+                {
+                  "id": "special-possessions/distillery/uses-skins-of-fine-whisky",
+                  "type": "track",
+                  "label": {
+                    "en": "Skins of fine whisky: uses",
+                    "de": "Schläuche mit feinem Whisky: Anwendungen"
+                  },
+                  "style": "boxes",
+                  "shape": "circle",
+                  "maximum": 2
                 }
               ]
             },

@@ -22,6 +22,7 @@ import { convertPlaybook } from './playbook'
 import { renderPreview } from './preview'
 import { Translator } from './translate'
 import { applyGermanNameCase, type NameChange } from './germanCase'
+import { possessionUses } from './possessionUses'
 import { selfCheck } from './selfCheck'
 import { arcanaFiles, followerSheetFiles, gmFile, insertFiles, inventoryFile, monsterFiles, placeFiles, playbookFiles, sourceFiles, sourceFolder, sourceRepository, sourceVersion } from './sourceFiles'
 
@@ -201,6 +202,8 @@ export function convertAll(readSource: (path: string) => string): { outputs: Map
   }
   for (const missing of arcanumBoxes(arcana.flatMap((a) => a.entries))) appFlags.push({ file: 'tools/converter/arcanumBoxes.ts', message: `box fix finds no block ${missing}` })
   for (const entry of allEntries) usesCircles(entry)
+  // A possession's uses and hours: a row to tick (9.1, OQ 92 c).
+  for (const entry of allEntries) possessionUses(entry)
   // German names in German capitalisation (decided 2026-12-08, OQ 93 b, 98 a), counted from all of the German.
   const germanTexts: string[] = []
   eachText(allEntries, (text) => {

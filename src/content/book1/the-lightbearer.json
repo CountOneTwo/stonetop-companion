@@ -775,8 +775,8 @@
             {
               "id": "books-and-scrolls-uses",
               "label": {
-                "en": "Books & scrolls (○○○○○ uses)",
-                "de": "Bücher & Schriftrollen (○○○○○ Anwendungen)"
+                "en": "Books & scrolls",
+                "de": "Bücher & Schriftrollen"
               },
               "details": [
                 {
@@ -787,6 +787,17 @@
                     "en": "expend a use to consult your collection and turn a Know Things roll you just made into a 10+.",
                     "de": "verbrauche eine Anwendung, um deine Sammlung zu befragen und einen gerade gemachten Wurf auf Dinge wissen in eine 10+ zu verwandeln."
                   }
+                },
+                {
+                  "id": "special-possessions/books-and-scrolls-uses/uses",
+                  "type": "track",
+                  "label": {
+                    "en": "Uses",
+                    "de": "Anwendungen"
+                  },
+                  "style": "boxes",
+                  "shape": "circle",
+                  "maximum": 5
                 }
               ]
             },
@@ -820,9 +831,20 @@
                   "type": "text",
                   "style": "paragraph",
                   "text": {
-                    "en": "skins of fine whisky (○○ uses, grants advantage to Persuade), copper tubes, malt, ◇◇ firkins, stills, barrels, etc.",
-                    "de": "Schläuche mit feinem Whisky (○○ Anwendungen, gewährt Vorteil beim Überzeugen), Kupferrohre, Malz, ◇◇ Fässchen, Brennkolben, Fässer usw."
+                    "en": "skins of fine whisky (grants advantage to Persuade), copper tubes, malt, ◇◇ firkins, stills, barrels, etc.",
+                    "de": "Schläuche mit feinem Whisky (gewährt Vorteil beim Überzeugen), Kupferrohre, Malz, ◇◇ Fässchen, Brennkolben, Fässer usw."
                   }
+                },
+                {
+                  "id": "special-possessions/distillery/uses-skins-of-fine-whisky",
+                  "type": "track",
+                  "label": {
+                    "en": "Skins of fine whisky: uses",
+                    "de": "Schläuche mit feinem Whisky: Anwendungen"
+                  },
+                  "style": "boxes",
+                  "shape": "circle",
+                  "maximum": 2
                 }
               ]
             },
@@ -838,17 +860,28 @@
                   "type": "text",
                   "style": "paragraph",
                   "text": {
-                    "en": "vials, charms, lenses, sand, marbles, bellows, crucible, ◇ lanterns (○○○○○ hours, <i>close</i>, <i>area</i>), etc.",
-                    "de": "Fläschchen, Amulette, Linsen, Sand, Murmeln, Blasebalg, Schmelztiegel, ◇ Laternen (○○○○○ Stunden, <i>nah</i>, <i>Fläche</i>) usw."
+                    "en": "vials, charms, lenses, sand, marbles, bellows, crucible, ◇ lanterns (<i>close</i>, <i>area</i>), etc.",
+                    "de": "Fläschchen, Amulette, Linsen, Sand, Murmeln, Blasebalg, Schmelztiegel, ◇ Laternen (<i>nah</i>, <i>Fläche</i>) usw."
                   }
+                },
+                {
+                  "id": "special-possessions/glassworks/uses-lanterns",
+                  "type": "track",
+                  "label": {
+                    "en": "Lanterns: hours",
+                    "de": "Laternen: Stunden"
+                  },
+                  "style": "boxes",
+                  "shape": "circle",
+                  "maximum": 5
                 }
               ]
             },
             {
               "id": "holy-relics-uses",
               "label": {
-                "en": "Holy relics (○○○ uses)",
-                "de": "Heilige Reliquien (○○○ Anwendungen)"
+                "en": "Holy relics",
+                "de": "Heilige Reliquien"
               },
               "details": [
                 {
@@ -859,6 +892,17 @@
                     "en": "if you have one in inventory when you Invoke the Sun God, you can mark a use in lieu of choosing a consequence.",
                     "de": "wenn du eine im Inventar hast, während du den Sonnengott anrufst, kannst du eine Anwendung markieren, statt eine Konsequenz zu wählen."
                   }
+                },
+                {
+                  "id": "special-possessions/holy-relics-uses/uses",
+                  "type": "track",
+                  "label": {
+                    "en": "Uses",
+                    "de": "Anwendungen"
+                  },
+                  "style": "boxes",
+                  "shape": "circle",
+                  "maximum": 3
                 }
               ]
             },

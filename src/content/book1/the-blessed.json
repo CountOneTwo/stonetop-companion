@@ -864,8 +864,8 @@
             {
               "id": "collected-offerings-uses",
               "label": {
-                "en": "Collected offerings (○○○ uses)",
-                "de": "Gesammelte Opfergaben (○○○ Anwendungen)"
+                "en": "Collected offerings",
+                "de": "Gesammelte Opfergaben"
               },
               "details": [
                 {
@@ -876,6 +876,17 @@
                     "en": "Expend a use to produce something valuable to a spirit of the wild. Restore 1 use each season.",
                     "de": "Verbrauche eine Anwendung, um etwas hervorzubringen, das einem Geist der Wildnis wertvoll ist. Stelle jede Jahreszeit 1 Anwendung wieder her."
                   }
+                },
+                {
+                  "id": "special-possessions/collected-offerings-uses/uses",
+                  "type": "track",
+                  "label": {
+                    "en": "Uses",
+                    "de": "Anwendungen"
+                  },
+                  "style": "boxes",
+                  "shape": "circle",
+                  "maximum": 3
                 }
               ]
             },

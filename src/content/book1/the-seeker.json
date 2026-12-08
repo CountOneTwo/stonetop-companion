@@ -837,8 +837,8 @@
             {
               "id": "books-and-scrolls-uses",
               "label": {
-                "en": "Books & scrolls (○○○○○ uses)",
-                "de": "Bücher & Schriftrollen (○○○○○ Anwendungen)"
+                "en": "Books & scrolls",
+                "de": "Bücher & Schriftrollen"
               },
               "details": [
                 {
@@ -849,6 +849,17 @@
                     "en": "expend a use to consult your collection and turn a Know Things roll you just made into a 10+.",
                     "de": "verbrauche eine Anwendung, um deine Sammlung zu befragen und einen gerade gemachten Wurf auf Dinge wissen in eine 10+ zu verwandeln."
                   }
+                },
+                {
+                  "id": "special-possessions/books-and-scrolls-uses/uses",
+                  "type": "track",
+                  "label": {
+                    "en": "Uses",
+                    "de": "Anwendungen"
+                  },
+                  "style": "boxes",
+                  "shape": "circle",
+                  "maximum": 5
                 }
               ]
             },
@@ -864,9 +875,20 @@
                   "type": "text",
                   "style": "paragraph",
                   "text": {
-                    "en": "skins of fine whisky (○○ uses, grants advantage to Persuade), copper tubes, malt, ◇◇ firkins, stills, barrels, etc.",
-                    "de": "Schläuche mit feinem Whisky (○○ Anwendungen, gewährt Vorteil beim Überzeugen), Kupferrohre, Malz, ◇◇ Fässchen, Brennkolben, Fässer usw."
+                    "en": "skins of fine whisky (grants advantage to Persuade), copper tubes, malt, ◇◇ firkins, stills, barrels, etc.",
+                    "de": "Schläuche mit feinem Whisky (gewährt Vorteil beim Überzeugen), Kupferrohre, Malz, ◇◇ Fässchen, Brennkolben, Fässer usw."
                   }
+                },
+                {
+                  "id": "special-possessions/distillery/uses-skins-of-fine-whisky",
+                  "type": "track",
+                  "label": {
+                    "en": "Skins of fine whisky: uses",
+                    "de": "Schläuche mit feinem Whisky: Anwendungen"
+                  },
+                  "style": "boxes",
+                  "shape": "circle",
+                  "maximum": 2
                 }
               ]
             },

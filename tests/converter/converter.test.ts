@@ -865,14 +865,18 @@ describe('content audit against the books (2026-12-08)', () => {
   const { outputs } = convertAll(readSourceFile)
   const text = (path: string) => outputs.get(path) ?? ''
 
-  it("prints a possession's uses and a lantern's hours as circles, not as load (Book I pp. 107–135)", () => {
+  it("gives a possession's uses and a lantern's hours a row of circles to tick, taken out of the text (Book I pp. 107–135; 9.1, OQ 92 c)", () => {
     for (const name of playbookFiles) {
-      expect(text(`src/content/book1/${name}.json`)).not.toMatch(/\(◇+ (uses|hours|Anwendungen|Stunden)\b/)
+      expect(text(`src/content/book1/${name}.json`)).not.toMatch(/\([◇○]+ (uses|hours|Anwendungen|Stunden)\b/)
     }
-    expect(text('src/content/book1/the-heavy.json')).toContain('skins of fine whisky (○○ uses, grants advantage to Persuade), copper tubes, malt, ◇◇ firkins')
-    expect(text('src/content/book1/the-fox.json')).toContain('Hidden stash (○○○ uses)')
-    expect(text('src/content/book1/the-fox.json')).toContain('◇ a lantern (○○○○○ hours')
-    expect(text('src/content/book1/the-lightbearer.json')).toContain('Bücher & Schriftrollen (○○○○○ Anwendungen)')
+    expect(text('src/content/book1/the-heavy.json')).toContain('skins of fine whisky (grants advantage to Persuade), copper tubes, malt, ◇◇ firkins')
+    const fox = (JSON.parse(text('src/content/book1/the-fox.json')).entries as Entry[])[0]
+    const stash = block(fox, 'choice', 'special-possessions').options.find((o) => o.id === 'hidden-stash-uses')!
+    expect(stash.label).toEqual({ en: 'Hidden stash', de: 'Geheimes Versteck' })
+    expect(stash.details?.at(-1)).toEqual({ id: 'special-possessions/hidden-stash-uses/uses', type: 'track', label: { en: 'Uses', de: 'Anwendungen' }, style: 'boxes', shape: 'circle', maximum: 3 })
+    const kit = block(fox, 'choice', 'special-possessions').options.find((o) => o.id === 'burglars-kit')!
+    expect(kit.details?.find((b) => b.type === 'track')).toMatchObject({ label: { en: 'Lantern: hours', de: 'Laterne: Stunden' }, maximum: 5, shape: 'circle' })
+    expect(text('src/content/book1/the-fox.json')).toContain('◇ a lantern (<i>close</i>, <i>area</i>)')
   })
 
   it("gives the Seeker's major arcanum line its two boxes (Book I p. 136)", () => {

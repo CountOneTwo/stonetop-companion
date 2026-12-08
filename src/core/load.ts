@@ -107,6 +107,9 @@ function walk(entry: Entry, blocks: Block[], values: Record<string, BlockValue>,
             weapon: isWeapon(option.label.en, details?.en),
             ...tracksOf(entry.id, option.details),
           })
+        } else if (tracksOf(entry.id, option.details).tracks) {
+          // A possession without load but with uses to tick (Hidden stash, Books & scrolls; 9.1, OQ 92 c).
+          out.push({ key: `${reference}/${option.id}`, name: option.label, load: 0, details: optionDetails(option), weapon: false, ...tracksOf(entry.id, option.details) })
         }
         if (option.details) walk(entry, option.details, values, entryOf, out, ticked)
       }

@@ -809,9 +809,20 @@
                   "type": "text",
                   "style": "paragraph",
                   "text": {
-                    "en": "picks, files, snippers, wire, ◇ prybars, ◇ hacksaws, ◇ a lantern (○○○○○ hours, <i>close</i>, <i>area</i>), ◇ a grappling hook, etc.",
-                    "de": "Dietriche, Feilen, Zwicker, Draht, ◇ Brechstangen, ◇ Metallsägen, ◇ eine Laterne (○○○○○ Stunden, <i>nah</i>, <i>Fläche</i>), ◇ ein Wurfhaken usw."
+                    "en": "picks, files, snippers, wire, ◇ prybars, ◇ hacksaws, ◇ a lantern (<i>close</i>, <i>area</i>), ◇ a grappling hook, etc.",
+                    "de": "Dietriche, Feilen, Zwicker, Draht, ◇ Brechstangen, ◇ Metallsägen, ◇ eine Laterne (<i>nah</i>, <i>Fläche</i>), ◇ ein Wurfhaken usw."
                   }
+                },
+                {
+                  "id": "special-possessions/burglars-kit/uses-lantern",
+                  "type": "track",
+                  "label": {
+                    "en": "Lantern: hours",
+                    "de": "Laterne: Stunden"
+                  },
+                  "style": "boxes",
+                  "shape": "circle",
+                  "maximum": 5
                 }
               ]
             },
@@ -845,17 +856,28 @@
                   "type": "text",
                   "style": "paragraph",
                   "text": {
-                    "en": "skins of fine whisky (○○ uses, grants advantage to Persuade), copper tubes, malt, ◇◇ firkins, stills, barrels, etc.",
-                    "de": "Schläuche mit feinem Whisky (○○ Anwendungen, gewährt Vorteil beim Überzeugen), Kupferrohre, Malz, ◇◇ Fässchen, Brennkolben, Fässer usw."
+                    "en": "skins of fine whisky (grants advantage to Persuade), copper tubes, malt, ◇◇ firkins, stills, barrels, etc.",
+                    "de": "Schläuche mit feinem Whisky (gewährt Vorteil beim Überzeugen), Kupferrohre, Malz, ◇◇ Fässchen, Brennkolben, Fässer usw."
                   }
+                },
+                {
+                  "id": "special-possessions/distillery/uses-skins-of-fine-whisky",
+                  "type": "track",
+                  "label": {
+                    "en": "Skins of fine whisky: uses",
+                    "de": "Schläuche mit feinem Whisky: Anwendungen"
+                  },
+                  "style": "boxes",
+                  "shape": "circle",
+                  "maximum": 2
                 }
               ]
             },
             {
               "id": "hidden-stash-uses",
               "label": {
-                "en": "Hidden stash (○○○ uses)",
-                "de": "Geheimes Versteck (○○○ Anwendungen)"
+                "en": "Hidden stash",
+                "de": "Geheimes Versteck"
               },
               "details": [
                 {
@@ -866,6 +888,17 @@
                     "en": "each use produces valuables worth a purse of silvers (Value 2)",
                     "de": "jede Anwendung bringt Wertsachen im Wert eines Beutels Silber (Wert 2)"
                   }
+                },
+                {
+                  "id": "special-possessions/hidden-stash-uses/uses",
+                  "type": "track",
+                  "label": {
+                    "en": "Uses",
+                    "de": "Anwendungen"
+                  },
+                  "style": "boxes",
+                  "shape": "circle",
+                  "maximum": 3
                 }
               ]
             },
