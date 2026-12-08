@@ -111,7 +111,7 @@
       },
       "name": {
         "en": "Bath of Healing Light",
-        "de": "Bad aus Heilendem Licht"
+        "de": "Bad aus heilendem Licht"
       },
       "tags": [
         "insert-move",
@@ -123,7 +123,7 @@
           "type": "checkbox",
           "label": {
             "en": "Bath of Healing Light",
-            "de": "Bad aus Heilendem Licht"
+            "de": "Bad aus heilendem Licht"
           }
         },
         {
@@ -516,7 +516,7 @@
       },
       "name": {
         "en": "Hold Back the Darkness",
-        "de": "Die Dunkelheit Zurückhalten"
+        "de": "Die Dunkelheit zurückhalten"
       },
       "tags": [
         "insert-move",
@@ -528,7 +528,7 @@
           "type": "checkbox",
           "label": {
             "en": "Hold Back the Darkness",
-            "de": "Die Dunkelheit Zurückhalten"
+            "de": "Die Dunkelheit zurückhalten"
           }
         },
         {

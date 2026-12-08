@@ -1396,7 +1396,7 @@
       },
       "name": {
         "en": "A Safe Place",
-        "de": "Ein Sicherer Ort"
+        "de": "Ein sicherer Ort"
       },
       "tags": [
         "playbook-move",
@@ -1408,7 +1408,7 @@
           "type": "checkbox",
           "label": {
             "en": "A Safe Place",
-            "de": "Ein Sicherer Ort"
+            "de": "Ein sicherer Ort"
           }
         },
         {
@@ -1442,7 +1442,7 @@
           "type": "track",
           "label": {
             "en": "A Safe Place",
-            "de": "Ein Sicherer Ort"
+            "de": "Ein sicherer Ort"
           },
           "style": "boxes",
           "maximum": 2
@@ -1603,7 +1603,7 @@
       },
       "name": {
         "en": "Blot Out the Sun",
-        "de": "Die Sonne Verdunkeln"
+        "de": "Die Sonne verdunkeln"
       },
       "tags": [
         "playbook-move",
@@ -1615,7 +1615,7 @@
           "type": "checkbox",
           "label": {
             "en": "Blot Out the Sun",
-            "de": "Die Sonne Verdunkeln"
+            "de": "Die Sonne verdunkeln"
           }
         },
         {
@@ -1668,7 +1668,7 @@
       },
       "name": {
         "en": "Call the Shot",
-        "de": "Der Gezielte Schuss"
+        "de": "Der gezielte Schuss"
       },
       "tags": [
         "playbook-move",
@@ -1680,7 +1680,7 @@
           "type": "checkbox",
           "label": {
             "en": "Call the Shot",
-            "de": "Der Gezielte Schuss"
+            "de": "Der gezielte Schuss"
           }
         },
         {
@@ -2253,7 +2253,7 @@
       },
       "name": {
         "en": "Sniff Out Corruption",
-        "de": "Verderbnis Wittern"
+        "de": "Verderbnis wittern"
       },
       "tags": [
         "playbook-move",
@@ -2265,7 +2265,7 @@
           "type": "checkbox",
           "label": {
             "en": "Sniff Out Corruption",
-            "de": "Verderbnis Wittern"
+            "de": "Verderbnis wittern"
           }
         },
         {

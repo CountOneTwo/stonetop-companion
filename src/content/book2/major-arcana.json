@@ -16,7 +16,7 @@
       },
       "name": {
         "en": "Azure Hand",
-        "de": "Die Azurne Hand"
+        "de": "Die azurne Hand"
       },
       "tags": [
         "major-arcanum"
@@ -959,7 +959,7 @@
       },
       "name": {
         "en": "Call Forth and Command",
-        "de": "Hervorrufen und Befehligen"
+        "de": "Hervorrufen und befehligen"
       },
       "tags": [
         "arcanum-move",
@@ -971,7 +971,7 @@
           "type": "checkbox",
           "label": {
             "en": "Call Forth and Command",
-            "de": "Hervorrufen und Befehligen"
+            "de": "Hervorrufen und befehligen"
           },
           "hidden": true
         },
@@ -1059,7 +1059,7 @@
       },
       "name": {
         "en": "Blood-quenched Sword",
-        "de": "Das Bluterkaltete Schwert"
+        "de": "Das bluterkaltete Schwert"
       },
       "tags": [
         "major-arcanum"
@@ -1379,7 +1379,7 @@
       },
       "name": {
         "en": "A Flickering Flame",
-        "de": "Eine Flackernde Flamme"
+        "de": "Eine flackernde Flamme"
       },
       "tags": [
         "arcanum-move",
@@ -1391,7 +1391,7 @@
           "type": "checkbox",
           "label": {
             "en": "A Flickering Flame",
-            "de": "Eine Flackernde Flamme"
+            "de": "Eine flackernde Flamme"
           },
           "hidden": true
         },
@@ -1808,7 +1808,7 @@
       },
       "name": {
         "en": "The Flesh Remembers",
-        "de": "Das Fleisch Erinnert Sich"
+        "de": "Das Fleisch erinnert sich"
       },
       "tags": [
         "arcanum-move",
@@ -1820,7 +1820,7 @@
           "type": "checkbox",
           "label": {
             "en": "The Flesh Remembers",
-            "de": "Das Fleisch Erinnert Sich"
+            "de": "Das Fleisch erinnert sich"
           },
           "hidden": true
         },
@@ -2303,7 +2303,7 @@
       },
       "name": {
         "en": "Cast a Codex Spell",
-        "de": "Einen Kodex-zauber Wirken"
+        "de": "Einen Kodex-Zauber wirken"
       },
       "tags": [
         "arcanum-move",
@@ -2315,7 +2315,7 @@
           "type": "checkbox",
           "label": {
             "en": "Cast a Codex Spell",
-            "de": "Einen Kodex-zauber Wirken"
+            "de": "Einen Kodex-Zauber wirken"
           },
           "startsChecked": true
         },
@@ -2402,7 +2402,7 @@
       },
       "name": {
         "en": "Call the Pale Lizard",
-        "de": "Die Bleiche Echse rufen"
+        "de": "Die bleiche Echse rufen"
       },
       "tags": [
         "arcanum-move",
@@ -2414,7 +2414,7 @@
           "type": "checkbox",
           "label": {
             "en": "Call the Pale Lizard",
-            "de": "Die Bleiche Echse rufen"
+            "de": "Die bleiche Echse rufen"
           },
           "startsChecked": true
         },
@@ -2665,7 +2665,7 @@
       },
       "name": {
         "en": "Hungering Maw of Hlad",
-        "de": "Der Hungernde Schlund des Hlad"
+        "de": "Der hungernde Schlund des Hlad"
       },
       "tags": [
         "major-arcanum"
@@ -3201,7 +3201,7 @@
       },
       "name": {
         "en": "Ineffable Words",
-        "de": "Die Unaussprechlichen Worte"
+        "de": "Die unaussprechlichen Worte"
       },
       "tags": [
         "major-arcanum"
@@ -3509,7 +3509,7 @@
       },
       "name": {
         "en": "Speak the Unutterable",
-        "de": "Das Unsagbare Sprechen"
+        "de": "Das Unsagbare sprechen"
       },
       "tags": [
         "arcanum-move",
@@ -3521,7 +3521,7 @@
           "type": "checkbox",
           "label": {
             "en": "Speak the Unutterable",
-            "de": "Das Unsagbare Sprechen"
+            "de": "Das Unsagbare sprechen"
           },
           "hidden": true
         },
@@ -4625,7 +4625,7 @@
       },
       "name": {
         "en": "A Mighty Will",
-        "de": "Ein Mächtiger Wille"
+        "de": "Ein mächtiger Wille"
       },
       "tags": [
         "arcanum-move",
@@ -4637,7 +4637,7 @@
           "type": "checkbox",
           "label": {
             "en": "A Mighty Will",
-            "de": "Ein Mächtiger Wille"
+            "de": "Ein mächtiger Wille"
           },
           "hidden": true
         },
@@ -4825,7 +4825,7 @@
       },
       "name": {
         "en": "Red Scepter",
-        "de": "Das Rote Zepter"
+        "de": "Das rote Zepter"
       },
       "tags": [
         "major-arcanum"
@@ -5279,7 +5279,7 @@
       },
       "name": {
         "en": "Fanning the Flames",
-        "de": "Die Flammen Schüren"
+        "de": "Die Flammen schüren"
       },
       "tags": [
         "arcanum-move",
@@ -5291,7 +5291,7 @@
           "type": "checkbox",
           "label": {
             "en": "Fanning the Flames",
-            "de": "Die Flammen Schüren"
+            "de": "Die Flammen schüren"
           },
           "hidden": true
         },
@@ -5792,7 +5792,7 @@
       },
       "name": {
         "en": "The Roots Grow Deep",
-        "de": "Die Wurzeln Reichen Tief"
+        "de": "Die Wurzeln reichen tief"
       },
       "tags": [
         "arcanum-move",
@@ -5804,7 +5804,7 @@
           "type": "checkbox",
           "label": {
             "en": "The Roots Grow Deep",
-            "de": "Die Wurzeln Reichen Tief"
+            "de": "Die Wurzeln reichen tief"
           },
           "hidden": true
         },
@@ -5842,7 +5842,7 @@
       },
       "name": {
         "en": "We Are as One",
-        "de": "Wir Sind Eins"
+        "de": "Wir sind eins"
       },
       "tags": [
         "arcanum-move",
@@ -5854,7 +5854,7 @@
           "type": "checkbox",
           "label": {
             "en": "We Are as One",
-            "de": "Wir Sind Eins"
+            "de": "Wir sind eins"
           },
           "hidden": true
         },
@@ -6367,7 +6367,7 @@
       },
       "name": {
         "en": "Call Up the Deep Ones",
-        "de": "Die Tiefen Wesen Rufen"
+        "de": "Die tiefen Wesen rufen"
       },
       "tags": [
         "arcanum-move",
@@ -6379,7 +6379,7 @@
           "type": "checkbox",
           "label": {
             "en": "Call Up the Deep Ones",
-            "de": "Die Tiefen Wesen Rufen"
+            "de": "Die tiefen Wesen rufen"
           },
           "hidden": true
         },
@@ -7206,7 +7206,7 @@
       },
       "name": {
         "en": "Staff of the Lidless Orb",
-        "de": "Der Stab des Lidlosen Auges"
+        "de": "Der Stab des lidlosen Auges"
       },
       "tags": [
         "major-arcanum"
@@ -7581,7 +7581,7 @@
       },
       "name": {
         "en": "Power of the Lidless Orb",
-        "de": "Macht des Lidlosen Auges"
+        "de": "Macht des lidlosen Auges"
       },
       "tags": [
         "arcanum-move",
@@ -7593,7 +7593,7 @@
           "type": "checkbox",
           "label": {
             "en": "Power of the Lidless Orb",
-            "de": "Macht des Lidlosen Auges"
+            "de": "Macht des lidlosen Auges"
           },
           "hidden": true
         },
@@ -8108,7 +8108,7 @@
       },
       "name": {
         "en": "Twisted Spear",
-        "de": "Der Verdrehte Speer"
+        "de": "Der verdrehte Speer"
       },
       "tags": [
         "major-arcanum"
@@ -8452,7 +8452,7 @@
       },
       "name": {
         "en": "Roots of the Elder Tree",
-        "de": "Wurzeln des Uralten Baums"
+        "de": "Wurzeln des uralten Baums"
       },
       "tags": [
         "arcanum-move",
@@ -8464,7 +8464,7 @@
           "type": "checkbox",
           "label": {
             "en": "Roots of the Elder Tree",
-            "de": "Wurzeln des Uralten Baums"
+            "de": "Wurzeln des uralten Baums"
           },
           "hidden": true
         },
@@ -8502,7 +8502,7 @@
       },
       "name": {
         "en": "Darkness Lingers",
-        "de": "Die Dunkelheit Bleibt"
+        "de": "Die Dunkelheit bleibt"
       },
       "tags": [
         "arcanum-move",
@@ -8514,7 +8514,7 @@
           "type": "checkbox",
           "label": {
             "en": "Darkness Lingers",
-            "de": "Die Dunkelheit Bleibt"
+            "de": "Die Dunkelheit bleibt"
           },
           "hidden": true
         },
@@ -8593,7 +8593,7 @@
       },
       "name": {
         "en": "Whispering Rocks",
-        "de": "Die Flüsternden Felsen"
+        "de": "Die flüsternden Felsen"
       },
       "tags": [
         "major-arcanum"

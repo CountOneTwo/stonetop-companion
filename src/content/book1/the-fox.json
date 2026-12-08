@@ -2151,7 +2151,7 @@
       },
       "name": {
         "en": "Laugh at Danger",
-        "de": "Der Gefahr Ins Gesicht Lachen"
+        "de": "Der Gefahr ins Gesicht lachen"
       },
       "tags": [
         "playbook-move",
@@ -2163,7 +2163,7 @@
           "type": "checkbox",
           "label": {
             "en": "Laugh at Danger",
-            "de": "Der Gefahr Ins Gesicht Lachen"
+            "de": "Der Gefahr ins Gesicht lachen"
           }
         },
         {
@@ -2901,7 +2901,7 @@
       },
       "name": {
         "en": "Pants on Fire",
-        "de": "Lügen, Dass Sich die Balken Biegen"
+        "de": "Lügen, dass sich die Balken biegen"
       },
       "tags": [
         "playbook-move",
@@ -2913,7 +2913,7 @@
           "type": "checkbox",
           "label": {
             "en": "Pants on Fire",
-            "de": "Lügen, Dass Sich die Balken Biegen"
+            "de": "Lügen, dass sich die Balken biegen"
           },
           "rule": {
             "minimumLevel": 6

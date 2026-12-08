@@ -1873,7 +1873,7 @@
       },
       "name": {
         "en": "Heed My Words",
-        "de": "Hört auf Meine Worte"
+        "de": "Hört auf meine Worte"
       },
       "tags": [
         "playbook-move",
@@ -1885,7 +1885,7 @@
           "type": "checkbox",
           "label": {
             "en": "Heed My Words",
-            "de": "Hört auf Meine Worte"
+            "de": "Hört auf meine Worte"
           }
         },
         {
@@ -2152,7 +2152,7 @@
       },
       "name": {
         "en": "Borrow Power",
-        "de": "Macht Borgen"
+        "de": "Macht borgen"
       },
       "tags": [
         "playbook-move",
@@ -2164,7 +2164,7 @@
           "type": "checkbox",
           "label": {
             "en": "Borrow Power",
-            "de": "Macht Borgen"
+            "de": "Macht borgen"
           },
           "rule": {
             "requires": [
@@ -2233,7 +2233,7 @@
       },
       "name": {
         "en": "Call the Spirits",
-        "de": "Die Geister Rufen"
+        "de": "Die Geister rufen"
       },
       "tags": [
         "playbook-move",
@@ -2245,7 +2245,7 @@
           "type": "checkbox",
           "label": {
             "en": "Call the Spirits",
-            "de": "Die Geister Rufen"
+            "de": "Die Geister rufen"
           },
           "startsChecked": true,
           "rule": {
@@ -2763,7 +2763,7 @@
       },
       "name": {
         "en": "Suck the Poison Out",
-        "de": "Das Gift Herausziehen"
+        "de": "Das Gift herausziehen"
       },
       "tags": [
         "playbook-move",
@@ -2775,7 +2775,7 @@
           "type": "checkbox",
           "label": {
             "en": "Suck the Poison Out",
-            "de": "Das Gift Herausziehen"
+            "de": "Das Gift herausziehen"
           },
           "rule": {
             "minimumLevel": 6,

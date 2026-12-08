@@ -1703,7 +1703,7 @@
       },
       "name": {
         "en": "Carved Out of Wood",
-        "de": "Aus Holz Geschnitzt"
+        "de": "Aus Holz geschnitzt"
       },
       "tags": [
         "playbook-move",
@@ -1715,7 +1715,7 @@
           "type": "checkbox",
           "label": {
             "en": "Carved Out of Wood",
-            "de": "Aus Holz Geschnitzt"
+            "de": "Aus Holz geschnitzt"
           }
         },
         {
@@ -2080,7 +2080,7 @@
       },
       "name": {
         "en": "Hard to Kill",
-        "de": "Schwer zu Töten"
+        "de": "Schwer zu töten"
       },
       "tags": [
         "playbook-move",
@@ -2092,7 +2092,7 @@
           "type": "checkbox",
           "label": {
             "en": "Hard to Kill",
-            "de": "Schwer zu Töten"
+            "de": "Schwer zu töten"
           },
           "startsChecked": true
         },
@@ -2729,7 +2729,7 @@
       },
       "name": {
         "en": "Cut from Granite",
-        "de": "Aus Granit Gehauen"
+        "de": "Aus Granit gehauen"
       },
       "tags": [
         "playbook-move",
@@ -2741,7 +2741,7 @@
           "type": "checkbox",
           "label": {
             "en": "Cut from Granite",
-            "de": "Aus Granit Gehauen"
+            "de": "Aus Granit gehauen"
           },
           "rule": {
             "minimumLevel": 6,
@@ -3000,7 +3000,7 @@
       },
       "name": {
         "en": "Stone Cold",
-        "de": "Eiskalt Bis Ins Mark"
+        "de": "Eiskalt bis ins Mark"
       },
       "tags": [
         "playbook-move",
@@ -3012,7 +3012,7 @@
           "type": "checkbox",
           "label": {
             "en": "Stone Cold",
-            "de": "Eiskalt Bis Ins Mark"
+            "de": "Eiskalt bis ins Mark"
           },
           "rule": {
             "minimumLevel": 6,

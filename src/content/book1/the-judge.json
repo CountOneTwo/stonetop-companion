@@ -1603,7 +1603,7 @@
       },
       "name": {
         "en": "Bear Witness",
-        "de": "Zeugnis Ablegen"
+        "de": "Zeugnis ablegen"
       },
       "tags": [
         "playbook-move",
@@ -1615,7 +1615,7 @@
           "type": "checkbox",
           "label": {
             "en": "Bear Witness",
-            "de": "Zeugnis Ablegen"
+            "de": "Zeugnis ablegen"
           }
         },
         {
@@ -1650,7 +1650,7 @@
       },
       "name": {
         "en": "Break Bread",
-        "de": "Brot Brechen"
+        "de": "Brot brechen"
       },
       "tags": [
         "playbook-move",
@@ -1662,7 +1662,7 @@
           "type": "checkbox",
           "label": {
             "en": "Break Bread",
-            "de": "Brot Brechen"
+            "de": "Brot brechen"
           }
         },
         {
@@ -1958,7 +1958,7 @@
       },
       "name": {
         "en": "For the Greater Good",
-        "de": "Für das Grössere Wohl"
+        "de": "Für das grössere Wohl"
       },
       "tags": [
         "playbook-move",
@@ -1970,7 +1970,7 @@
           "type": "checkbox",
           "label": {
             "en": "For the Greater Good",
-            "de": "Für das Grössere Wohl"
+            "de": "Für das grössere Wohl"
           }
         },
         {
@@ -2052,7 +2052,7 @@
       },
       "name": {
         "en": "Like a Dog With a Bone",
-        "de": "Wie ein Hund mit Seinem Knochen"
+        "de": "Wie ein Hund mit seinem Knochen"
       },
       "tags": [
         "playbook-move",
@@ -2064,7 +2064,7 @@
           "type": "checkbox",
           "label": {
             "en": "Like a Dog With a Bone",
-            "de": "Wie ein Hund mit Seinem Knochen"
+            "de": "Wie ein Hund mit seinem Knochen"
           },
           "rule": {
             "requires": [
@@ -2154,7 +2154,7 @@
       },
       "name": {
         "en": "Knowledge Is Power",
-        "de": "Wissen Ist Macht"
+        "de": "Wissen ist Macht"
       },
       "tags": [
         "playbook-move",
@@ -2166,7 +2166,7 @@
           "type": "checkbox",
           "label": {
             "en": "Knowledge Is Power",
-            "de": "Wissen Ist Macht"
+            "de": "Wissen ist Macht"
           }
         },
         {
@@ -2201,7 +2201,7 @@
       },
       "name": {
         "en": "Many Hands Make Light Work",
-        "de": "Viele Hände, Schnelles Ende"
+        "de": "Viele Hände, schnelles Ende"
       },
       "tags": [
         "playbook-move",
@@ -2213,7 +2213,7 @@
           "type": "checkbox",
           "label": {
             "en": "Many Hands Make Light Work",
-            "de": "Viele Hände, Schnelles Ende"
+            "de": "Viele Hände, schnelles Ende"
           }
         },
         {
@@ -2248,7 +2248,7 @@
       },
       "name": {
         "en": "A Bundle of Sticks Unbroken",
-        "de": "Ein Bündel Stöcke Bricht Nicht"
+        "de": "Ein Bündel Stöcke bricht nicht"
       },
       "tags": [
         "playbook-move",
@@ -2260,7 +2260,7 @@
           "type": "checkbox",
           "label": {
             "en": "A Bundle of Sticks Unbroken",
-            "de": "Ein Bündel Stöcke Bricht Nicht"
+            "de": "Ein Bündel Stöcke bricht nicht"
           },
           "rule": {
             "requires": [
@@ -3015,7 +3015,7 @@
       },
       "name": {
         "en": "The Tower Eternal",
-        "de": "Der Ewige Turm"
+        "de": "Der ewige Turm"
       },
       "tags": [
         "playbook-move",
@@ -3027,7 +3027,7 @@
           "type": "checkbox",
           "label": {
             "en": "The Tower Eternal",
-            "de": "Der Ewige Turm"
+            "de": "Der ewige Turm"
           },
           "rule": {
             "minimumLevel": 6

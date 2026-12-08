@@ -1607,7 +1607,7 @@
       },
       "name": {
         "en": "All Is Illuminated",
-        "de": "Alles Ist Erleuchtet"
+        "de": "Alles ist erleuchtet"
       },
       "tags": [
         "playbook-move",
@@ -1619,7 +1619,7 @@
           "type": "checkbox",
           "label": {
             "en": "All Is Illuminated",
-            "de": "Alles Ist Erleuchtet"
+            "de": "Alles ist erleuchtet"
           }
         },
         {
@@ -1731,7 +1731,7 @@
       },
       "name": {
         "en": "And Behold a Pale Horse",
-        "de": "Und Siehe, ein Fahles Pferd"
+        "de": "Und siehe, ein fahles Pferd"
       },
       "tags": [
         "playbook-move",
@@ -1743,7 +1743,7 @@
           "type": "checkbox",
           "label": {
             "en": "And Behold a Pale Horse",
-            "de": "Und Siehe, ein Fahles Pferd"
+            "de": "Und siehe, ein fahles Pferd"
           }
         },
         {
@@ -1939,7 +1939,7 @@
       },
       "name": {
         "en": "Helior's Unblinking Eye",
-        "de": "Heliors Unblinzelndes Auge"
+        "de": "Heliors unblinzelndes Auge"
       },
       "tags": [
         "playbook-move",
@@ -1951,7 +1951,7 @@
           "type": "checkbox",
           "label": {
             "en": "Helior's Unblinking Eye",
-            "de": "Heliors Unblinzelndes Auge"
+            "de": "Heliors unblinzelndes Auge"
           }
         },
         {
@@ -2072,7 +2072,7 @@
       },
       "name": {
         "en": "Invoke the Sun God",
-        "de": "Den Sonnengott Anrufen"
+        "de": "Den Sonnengott anrufen"
       },
       "tags": [
         "playbook-move",
@@ -2084,7 +2084,7 @@
           "type": "checkbox",
           "label": {
             "en": "Invoke the Sun God",
-            "de": "Den Sonnengott Anrufen"
+            "de": "Den Sonnengott anrufen"
           },
           "startsChecked": true
         },
@@ -2513,7 +2513,7 @@
       },
       "name": {
         "en": "Spring's First Thaw",
-        "de": "Das Erste Tauwetter des Frühlings"
+        "de": "Das erste Tauwetter des Frühlings"
       },
       "tags": [
         "playbook-move",
@@ -2525,7 +2525,7 @@
           "type": "checkbox",
           "label": {
             "en": "Spring's First Thaw",
-            "de": "Das Erste Tauwetter des Frühlings"
+            "de": "Das erste Tauwetter des Frühlings"
           }
         },
         {
@@ -2583,7 +2583,7 @@
       },
       "name": {
         "en": "Burn Twice as Bright",
-        "de": "Doppelt So Hell Brennen"
+        "de": "Doppelt so hell brennen"
       },
       "tags": [
         "playbook-move",
@@ -2595,7 +2595,7 @@
           "type": "checkbox",
           "label": {
             "en": "Burn Twice as Bright",
-            "de": "Doppelt So Hell Brennen"
+            "de": "Doppelt so hell brennen"
           },
           "rule": {
             "minimumLevel": 6,
@@ -2835,7 +2835,7 @@
       },
       "name": {
         "en": "Light, More Light",
-        "de": "Licht, Mehr Licht"
+        "de": "Licht, mehr Licht"
       },
       "tags": [
         "playbook-move",
@@ -2847,7 +2847,7 @@
           "type": "checkbox",
           "label": {
             "en": "Light, More Light",
-            "de": "Licht, Mehr Licht"
+            "de": "Licht, mehr Licht"
           },
           "rule": {
             "minimumLevel": 6,
@@ -2949,7 +2949,7 @@
       },
       "name": {
         "en": "Wielder of the White Flame",
-        "de": "Träger der Weissen Flamme"
+        "de": "Träger der weissen Flamme"
       },
       "tags": [
         "playbook-move",
@@ -2961,7 +2961,7 @@
           "type": "checkbox",
           "label": {
             "en": "Wielder of the White Flame",
-            "de": "Träger der Weissen Flamme"
+            "de": "Träger der weissen Flamme"
           },
           "rule": {
             "minimumLevel": 6,

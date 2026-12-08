@@ -1090,7 +1090,7 @@
       },
       "name": {
         "en": "Speak Truth, Whisper Secrets",
-        "de": "Wahrheit Sprechen, Geheimnisse Flüstern"
+        "de": "Wahrheit sprechen, Geheimnisse flüstern"
       },
       "tags": [
         "insert-move",
@@ -1102,7 +1102,7 @@
           "type": "checkbox",
           "label": {
             "en": "Speak Truth, Whisper Secrets",
-            "de": "Wahrheit Sprechen, Geheimnisse Flüstern"
+            "de": "Wahrheit sprechen, Geheimnisse flüstern"
           }
         },
         {

@@ -1612,7 +1612,7 @@
       },
       "name": {
         "en": "Front Line Leader",
-        "de": "Anführer der Ersten Reihe"
+        "de": "Anführer der ersten Reihe"
       },
       "tags": [
         "playbook-move",
@@ -1624,7 +1624,7 @@
           "type": "checkbox",
           "label": {
             "en": "Front Line Leader",
-            "de": "Anführer der Ersten Reihe"
+            "de": "Anführer der ersten Reihe"
           }
         },
         {
@@ -1649,7 +1649,7 @@
           "type": "track",
           "label": {
             "en": "Front Line Leader",
-            "de": "Anführer der Ersten Reihe"
+            "de": "Anführer der ersten Reihe"
           },
           "style": "boxes",
           "maximum": 2
@@ -1757,7 +1757,7 @@
       },
       "name": {
         "en": "Read the Land",
-        "de": "Das Gelände Lesen"
+        "de": "Das Gelände lesen"
       },
       "tags": [
         "playbook-move",
@@ -1769,7 +1769,7 @@
           "type": "checkbox",
           "label": {
             "en": "Read the Land",
-            "de": "Das Gelände Lesen"
+            "de": "Das Gelände lesen"
           }
         },
         {
@@ -1840,7 +1840,7 @@
       },
       "name": {
         "en": "Prepare a Welcome",
-        "de": "Einen Empfang Bereiten"
+        "de": "Einen Empfang bereiten"
       },
       "tags": [
         "playbook-move",
@@ -1852,7 +1852,7 @@
           "type": "checkbox",
           "label": {
             "en": "Prepare a Welcome",
-            "de": "Einen Empfang Bereiten"
+            "de": "Einen Empfang bereiten"
           },
           "rule": {
             "requires": [
@@ -1919,7 +1919,7 @@
           "type": "track",
           "label": {
             "en": "Prepare a Welcome",
-            "de": "Einen Empfang Bereiten"
+            "de": "Einen Empfang bereiten"
           },
           "style": "boxes",
           "maximum": 2
@@ -1987,7 +1987,7 @@
       },
       "name": {
         "en": "Shake It Off",
-        "de": "Reiss Dich Zusammen"
+        "de": "Reiss dich zusammen"
       },
       "tags": [
         "playbook-move",
@@ -1999,7 +1999,7 @@
           "type": "checkbox",
           "label": {
             "en": "Shake It Off",
-            "de": "Reiss Dich Zusammen"
+            "de": "Reiss dich zusammen"
           }
         },
         {
@@ -2109,7 +2109,7 @@
       },
       "name": {
         "en": "Sir, Permission to Die, Sir",
-        "de": "Sir, Erlaubnis zu Sterben, Sir"
+        "de": "Sir, Erlaubnis zu sterben, Sir"
       },
       "tags": [
         "playbook-move",
@@ -2121,7 +2121,7 @@
           "type": "checkbox",
           "label": {
             "en": "Sir, Permission to Die, Sir",
-            "de": "Sir, Erlaubnis zu Sterben, Sir"
+            "de": "Sir, Erlaubnis zu sterben, Sir"
           }
         },
         {
@@ -2278,7 +2278,7 @@
       },
       "name": {
         "en": "Take the Measure",
-        "de": "Mass Nehmen"
+        "de": "Mass nehmen"
       },
       "tags": [
         "playbook-move",
@@ -2290,7 +2290,7 @@
           "type": "checkbox",
           "label": {
             "en": "Take the Measure",
-            "de": "Mass Nehmen"
+            "de": "Mass nehmen"
           }
         },
         {
@@ -2361,7 +2361,7 @@
       },
       "name": {
         "en": "We Happy Few",
-        "de": "Wir Glücklichen Wenigen"
+        "de": "Wir glücklichen Wenigen"
       },
       "tags": [
         "playbook-move",
@@ -2373,7 +2373,7 @@
           "type": "checkbox",
           "label": {
             "en": "We Happy Few",
-            "de": "Wir Glücklichen Wenigen"
+            "de": "Wir glücklichen Wenigen"
           }
         },
         {
@@ -2530,7 +2530,7 @@
       },
       "name": {
         "en": "Heroes to the Last",
-        "de": "Helden Bis Zuletzt"
+        "de": "Helden bis zuletzt"
       },
       "tags": [
         "playbook-move",
@@ -2542,7 +2542,7 @@
           "type": "checkbox",
           "label": {
             "en": "Heroes to the Last",
-            "de": "Helden Bis Zuletzt"
+            "de": "Helden bis zuletzt"
           },
           "timesTakeable": 2,
           "rule": {
@@ -2618,7 +2618,7 @@
       },
       "name": {
         "en": "Focus Fire",
-        "de": "Feuer Konzentrieren"
+        "de": "Feuer konzentrieren"
       },
       "tags": [
         "playbook-move",
@@ -2630,7 +2630,7 @@
           "type": "checkbox",
           "label": {
             "en": "Focus Fire",
-            "de": "Feuer Konzentrieren"
+            "de": "Feuer konzentrieren"
           },
           "rule": {
             "minimumLevel": 6,
@@ -2673,7 +2673,7 @@
       },
       "name": {
         "en": "Like an Open Book",
-        "de": "Wie ein Offenes Buch"
+        "de": "Wie ein offenes Buch"
       },
       "tags": [
         "playbook-move",
@@ -2685,7 +2685,7 @@
           "type": "checkbox",
           "label": {
             "en": "Like an Open Book",
-            "de": "Wie ein Offenes Buch"
+            "de": "Wie ein offenes Buch"
           },
           "rule": {
             "minimumLevel": 6,
@@ -2795,7 +2795,7 @@
       },
       "name": {
         "en": "Peace Through Strength",
-        "de": "Frieden Durch Stärke"
+        "de": "Frieden durch Stärke"
       },
       "tags": [
         "playbook-move",
@@ -2807,7 +2807,7 @@
           "type": "checkbox",
           "label": {
             "en": "Peace Through Strength",
-            "de": "Frieden Durch Stärke"
+            "de": "Frieden durch Stärke"
           },
           "rule": {
             "minimumLevel": 6,

@@ -1625,7 +1625,7 @@
       },
       "name": {
         "en": "Anger Is a Gift",
-        "de": "Zorn Ist eine Gabe"
+        "de": "Zorn ist eine Gabe"
       },
       "tags": [
         "playbook-move",
@@ -1637,7 +1637,7 @@
           "type": "checkbox",
           "label": {
             "en": "Anger Is a Gift",
-            "de": "Zorn Ist eine Gabe"
+            "de": "Zorn ist eine Gabe"
           },
           "startsChecked": true
         },
@@ -1708,7 +1708,7 @@
           "type": "track",
           "label": {
             "en": "Anger Is a Gift",
-            "de": "Zorn Ist eine Gabe"
+            "de": "Zorn ist eine Gabe"
           },
           "style": "boxes",
           "maximum": 2
@@ -1728,7 +1728,7 @@
       },
       "name": {
         "en": "Speak Truth to Power",
-        "de": "Den Mächtigen die Wahrheit Sagen"
+        "de": "Den Mächtigen die Wahrheit sagen"
       },
       "tags": [
         "playbook-move",
@@ -1740,7 +1740,7 @@
           "type": "checkbox",
           "label": {
             "en": "Speak Truth to Power",
-            "de": "Den Mächtigen die Wahrheit Sagen"
+            "de": "Den Mächtigen die Wahrheit sagen"
           },
           "rule": {
             "requires": [
@@ -1790,7 +1790,7 @@
       },
       "name": {
         "en": "Better Part of Valor",
-        "de": "Der Klügere Gibt nach"
+        "de": "Der Klügere gibt nach"
       },
       "tags": [
         "playbook-move",
@@ -1802,7 +1802,7 @@
           "type": "checkbox",
           "label": {
             "en": "Better Part of Valor",
-            "de": "Der Klügere Gibt nach"
+            "de": "Der Klügere gibt nach"
           }
         },
         {
@@ -1837,7 +1837,7 @@
       },
       "name": {
         "en": "I Get Knocked Down",
-        "de": "Ich Werde Umgehauen"
+        "de": "Ich werde umgehauen"
       },
       "tags": [
         "playbook-move",
@@ -1849,7 +1849,7 @@
           "type": "checkbox",
           "label": {
             "en": "I Get Knocked Down",
-            "de": "Ich Werde Umgehauen"
+            "de": "Ich werde umgehauen"
           }
         },
         {
@@ -1911,7 +1911,7 @@
       },
       "name": {
         "en": "But I Get Up Again",
-        "de": "Aber Ich Stehe Wieder auf"
+        "de": "Aber ich stehe wieder auf"
       },
       "tags": [
         "playbook-move",
@@ -1923,7 +1923,7 @@
           "type": "checkbox",
           "label": {
             "en": "But I Get Up Again",
-            "de": "Aber Ich Stehe Wieder auf"
+            "de": "Aber ich stehe wieder auf"
           },
           "rule": {
             "requires": [
@@ -2154,7 +2154,7 @@
       },
       "name": {
         "en": "Never Gonna Keep Me Down",
-        "de": "Mich Kriegt Keiner Klein"
+        "de": "Mich kriegt keiner klein"
       },
       "tags": [
         "playbook-move",
@@ -2166,7 +2166,7 @@
           "type": "checkbox",
           "label": {
             "en": "Never Gonna Keep Me Down",
-            "de": "Mich Kriegt Keiner Klein"
+            "de": "Mich kriegt keiner klein"
           }
         },
         {
@@ -2200,7 +2200,7 @@
           "type": "track",
           "label": {
             "en": "Never Gonna Keep Me Down",
-            "de": "Mich Kriegt Keiner Klein"
+            "de": "Mich kriegt keiner klein"
           },
           "style": "boxes",
           "maximum": 1
@@ -2373,7 +2373,7 @@
       },
       "name": {
         "en": "Something to Remember Me By",
-        "de": "Etwas zur Erinnerung an Mich"
+        "de": "Etwas zur Erinnerung an mich"
       },
       "tags": [
         "playbook-move",
@@ -2385,7 +2385,7 @@
           "type": "checkbox",
           "label": {
             "en": "Something to Remember Me By",
-            "de": "Etwas zur Erinnerung an Mich"
+            "de": "Etwas zur Erinnerung an mich"
           }
         },
         {

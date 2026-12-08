@@ -1552,7 +1552,7 @@
       },
       "name": {
         "en": "Everything Bleeds",
-        "de": "Alles Blutet"
+        "de": "Alles blutet"
       },
       "tags": [
         "playbook-move",
@@ -1564,7 +1564,7 @@
           "type": "checkbox",
           "label": {
             "en": "Everything Bleeds",
-            "de": "Alles Blutet"
+            "de": "Alles blutet"
           }
         },
         {
@@ -1599,7 +1599,7 @@
       },
       "name": {
         "en": "Everything Burns",
-        "de": "Alles Brennt"
+        "de": "Alles brennt"
       },
       "tags": [
         "playbook-move",
@@ -1611,7 +1611,7 @@
           "type": "checkbox",
           "label": {
             "en": "Everything Burns",
-            "de": "Alles Brennt"
+            "de": "Alles brennt"
           }
         },
         {
@@ -1705,7 +1705,7 @@
       },
       "name": {
         "en": "Initiate of the Secret Arts",
-        "de": "Eingeweihter der Geheimen Künste"
+        "de": "Eingeweihter der geheimen Künste"
       },
       "tags": [
         "playbook-move",
@@ -1717,7 +1717,7 @@
           "type": "checkbox",
           "label": {
             "en": "Initiate of the Secret Arts",
-            "de": "Eingeweihter der Geheimen Künste"
+            "de": "Eingeweihter der geheimen Künste"
           },
           "timesTakeable": 3,
           "rule": {
@@ -1758,7 +1758,7 @@
       },
       "name": {
         "en": "Let's Make a Deal",
-        "de": "Machen Wir einen Handel"
+        "de": "Machen wir einen Handel"
       },
       "tags": [
         "playbook-move",
@@ -1770,7 +1770,7 @@
           "type": "checkbox",
           "label": {
             "en": "Let's Make a Deal",
-            "de": "Machen Wir einen Handel"
+            "de": "Machen wir einen Handel"
           }
         },
         {
@@ -1937,7 +1937,7 @@
       },
       "name": {
         "en": "Never at a Loss",
-        "de": "Nie Um eine Antwort Verlegen"
+        "de": "Nie um eine Antwort verlegen"
       },
       "tags": [
         "playbook-move",
@@ -1949,7 +1949,7 @@
           "type": "checkbox",
           "label": {
             "en": "Never at a Loss",
-            "de": "Nie Um eine Antwort Verlegen"
+            "de": "Nie um eine Antwort verlegen"
           }
         },
         {
@@ -2177,7 +2177,7 @@
       },
       "name": {
         "en": "Safety First",
-        "de": "Sicherheit Zuerst"
+        "de": "Sicherheit zuerst"
       },
       "tags": [
         "playbook-move",
@@ -2189,7 +2189,7 @@
           "type": "checkbox",
           "label": {
             "en": "Safety First",
-            "de": "Sicherheit Zuerst"
+            "de": "Sicherheit zuerst"
           }
         },
         {
@@ -2214,7 +2214,7 @@
           "type": "track",
           "label": {
             "en": "Safety First",
-            "de": "Sicherheit Zuerst"
+            "de": "Sicherheit zuerst"
           },
           "style": "boxes",
           "maximum": 2
@@ -2395,7 +2395,7 @@
       },
       "name": {
         "en": "Work With What You've Got",
-        "de": "Nimm, Was Da Ist"
+        "de": "Nimm, was da ist"
       },
       "tags": [
         "playbook-move",
@@ -2407,7 +2407,7 @@
           "type": "checkbox",
           "label": {
             "en": "Work With What You've Got",
-            "de": "Nimm, Was Da Ist"
+            "de": "Nimm, was da ist"
           },
           "startsChecked": true
         },

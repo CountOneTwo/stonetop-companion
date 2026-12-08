@@ -21,6 +21,7 @@ import { addSites, convertPlace, finishPlace, linkMentions } from './places'
 import { convertPlaybook } from './playbook'
 import { renderPreview } from './preview'
 import { Translator } from './translate'
+import { applyGermanNameCase, type NameChange } from './germanCase'
 import { selfCheck } from './selfCheck'
 import { arcanaFiles, followerSheetFiles, gmFile, insertFiles, inventoryFile, monsterFiles, placeFiles, playbookFiles, sourceFiles, sourceFolder, sourceRepository, sourceVersion } from './sourceFiles'
 
@@ -39,6 +40,8 @@ function contentFile(entries: Entry[]): string {
 }
 
 /** How much of the content got German in the last conversion (step 1.2e). */
+/** The German names put in German capitalisation by the last run (for checking by eye). */
+export let germanNameChanges: NameChange[] = []
 export let translationCoverage: { total: number; translated: number; missed: string[] } = { total: 0, translated: 0, missed: [] }
 
 const chapterTitles: Record<string, string> = {
@@ -198,6 +201,12 @@ export function convertAll(readSource: (path: string) => string): { outputs: Map
   }
   for (const missing of arcanumBoxes(arcana.flatMap((a) => a.entries))) appFlags.push({ file: 'tools/converter/arcanumBoxes.ts', message: `box fix finds no block ${missing}` })
   for (const entry of allEntries) usesCircles(entry)
+  // German names in German capitalisation (decided 2026-12-08, OQ 93 b, 98 a), counted from all of the German.
+  const germanTexts: string[] = []
+  eachText(allEntries, (text) => {
+    if (text.de) germanTexts.push(text.de)
+  })
+  germanNameChanges = applyGermanNameCase(allEntries, germanTexts, eachText)
   translationCoverage = { total: translator.total, translated: translator.translated, missed: translator.missed }
   const rollsAsText = new Set(chapterMoves.flatMap((c) => c.moves.filter((m) => m.rollsAsText).map((m) => `move/${slug(m.name)}`)))
   const flags: Flag[] = [...basic.flags, ...[...chapters.values()].flatMap((g) => g.flags), ...playbooks.flatMap((p) => p.flags), ...inserts.flatMap((i) => i.flags), ...followerSheets.flatMap((i) => i.flags), ...inventory.flags, ...arcana.flatMap((a) => a.flags), ...gm.flags, ...monsters.flatMap((r) => r.flags), ...places.flatMap((p) => p.flags), ...appFlags, ...translationFlags, ...selfCheck(allEntries, rollsAsText)]
@@ -234,6 +243,11 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   }
   const { total, translated, missed } = translationCoverage
   console.log(`\nGerman: ${translated} of ${total} texts (${Math.round((100 * translated) / total)}%)`)
+  if (process.env.GERMAN_NAMES_LIST) {
+    const rows = germanNameChanges.map((c) => `| ${c.kind} | ${c.en} | ${c.before} | ${c.after === c.before ? '(same)' : c.after} | ${c.unknown.join(', ')} |`)
+    writeFileSync(process.env.GERMAN_NAMES_LIST, ['| Kind | English | Before | After | Words not found mid-sentence (kept) |', '|---|---|---|---|---|', ...rows].join('\n') + '\n', 'utf8')
+    console.log(`German names: ${germanNameChanges.filter((c) => c.after !== c.before).length} changed, list in ${process.env.GERMAN_NAMES_LIST}`)
+  }
   if (process.env.SHOW_MISSED) for (const m of missed.slice(0, Number(process.env.SHOW_MISSED))) console.log(`  no German: ${m.slice(0, 160)}`)
   console.log(`\n${flags.length} spots to check:`)
   for (const f of flags) console.log(`- ${f.entryId ?? ''} ${f.message} (${f.file}${f.line ? `:${f.line}` : ''})`)

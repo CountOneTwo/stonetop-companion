@@ -915,6 +915,26 @@ describe('content audit against the books (2026-12-08)', () => {
     }
   })
 
+  it('writes German names in German capitalisation: first word and nouns only (OQ 93 b, 98 a; docs/GERMAN_NAMES.md)', () => {
+    const name = (path: string, id: string) => (JSON.parse(text(path)).entries as Entry[]).find((e) => e.id === id)!.name.de
+    expect(name('src/content/book1/basic-moves.json', 'move/defy-danger')).toBe('Gefahr trotzen')
+    expect(name('src/content/book1/basic-moves.json', 'move/know-things')).toBe('Dinge wissen')
+    expect(name('src/content/book1/the-heavy.json', 'move/the-heavy/hard-to-kill')).toBe('Schwer zu töten')
+    expect(name('src/content/book1/the-ranger.json', 'move/the-ranger/call-the-shot')).toBe('Der gezielte Schuss')
+    // Proper names keep their capitals (the places set by hand on 2026-12-07).
+    expect(text('src/content/book2/places.json')).toContain('"de": "Die Goldene Eiche"')
+    expect(text('src/content/book1/basic-moves.json')).not.toContain('Gefahr Trotzen')
+  })
+
+  it('counts nouns from the German text, with word families and an adjective before a noun', async () => {
+    const { countMidSentence, germanNameCase } = await import('../../tools/converter/germanCase')
+    const counts = countMidSentence(['Du siehst die tiefen Wesen und die Wesen der Tiefe.', 'Ein gezielter Wurf trifft das Ziel, wenn du trotzt.', 'Dein gezielter Schlag sitzt.'], [])
+    expect(germanNameCase('Die Tiefen Wesen Rufen', counts)).toBe('Die tiefen Wesen Rufen')
+    expect(germanNameCase('Der Gezielte Wurf', counts)).toBe('Der gezielte Wurf')
+    expect(germanNameCase('Gefahr Trotzen', counts)).toBe('Gefahr Trotzen') // "trotzen" never seen: kept, shown in the list
+    expect(germanNameCase('Das Ziel Trotzt', counts)).toBe('Das Ziel trotzt')
+  })
+
   it("keeps a move's text after its own boxes with the move: Strange Appetites, Well Versed (Book I pp. 151, 135)", () => {
     const move = (path: string, id: string) => (JSON.parse(text(path)).entries as Entry[]).find((e) => e.id === id)!
     const appetites = JSON.stringify(move('src/content/book1/revenant.json', 'move/revenant/strange-appetites').blocks)
