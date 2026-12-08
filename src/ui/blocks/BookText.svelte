@@ -18,4 +18,4 @@
   const html = $derived(bookMarkupToHtml(withProsperitySums(textIn(text, bookLanguage()), prosperity)))
 </script>
 
-{@html html}
+<span class="book-text">{@html html}</span>

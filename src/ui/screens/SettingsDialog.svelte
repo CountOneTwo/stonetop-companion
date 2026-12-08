@@ -13,6 +13,7 @@
   import { reports } from '../reports.svelte'
   import ReportActions from './ReportActions.svelte'
   import { theme, themeChoices } from '../theme.svelte'
+  import { fontMode, fontChoices } from '../fontMode.svelte'
 
   let { open = $bindable(false) }: { open?: boolean } = $props()
 </script>
@@ -26,6 +27,13 @@
       {/each}
     </div>
     {#if theme.choice === 'auto'}<p class="muted">{t('settings.theme.autoNote')}</p>{/if}
+    <h3>{t('settings.font')}</h3>
+    <div class="segments fonts" role="radiogroup" aria-label={t('settings.font')}>
+      {#each fontChoices as choice (choice)}
+        <button type="button" role="radio" aria-checked={fontMode.choice === choice} class:on={fontMode.choice === choice} onclick={() => fontMode.set(choice)}>{t(`settings.font.${choice}`)}</button>
+      {/each}
+    </div>
+    <p class="muted">{t('settings.font.trialNote')}</p>
   </section>
   {#if languageState.code === 'de'}<p class="note">{t('settings.germanNote')}</p>{/if}
   <section class="reports">
@@ -76,6 +84,12 @@
     background: var(--color-card);
     color: var(--color-ink);
     cursor: pointer;
+  }
+  .segments.fonts {
+    flex-wrap: wrap;
+  }
+  .segments.fonts button {
+    flex: 1 1 30%;
   }
   .segments button:first-child {
     border-left: none;
