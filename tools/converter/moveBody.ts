@@ -27,8 +27,10 @@ export const rollPattern = new RegExp(
 )
 // "On a 6- either way" (Trade & Barter: buying or selling) is one marker, the miss.
 // The Blessed's Wards & Bindings prints "on 10+" without the "a" (Book I p. 107; content audit 2026-12-08).
+// "In any case, they must answer truthfully" after the last band goes with every hit, like "either way" (the
+// Lightbearer's All Is Illuminated, Book I p. 122; content audit, second pass).
 // "(as on a 7-9)" inside a result points back to a band, it isn't one (Ring of Daagon, Book II p. 561; content audit 2026-12-08).
-const bandPattern = /(?<!\(as\s+(?:<b>\s*)?)(?:<b>\s*)?(?<!\(as\s+)(on (?:a )?10\+|on a 7-9|on a 7–9|on a 7\+|on a 6-(?:\s+either way)?|either way)(?:\s*<\/b>)?/gi
+const bandPattern = /(?<!\(as\s+(?:<b>\s*)?)(?:<b>\s*)?(?<!\(as\s+)(on (?:a )?10\+|on a 7-9|on a 7–9|on a 7\+|on a 6-(?:\s+either way)?|either way|in any case)(?:\s*<\/b>)?/gi
 
 type BandKey = 'strongHit' | 'weakHit' | 'both' | 'miss' | 'eitherWay'
 

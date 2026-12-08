@@ -8586,12 +8586,12 @@
           "id": "rule-1/results",
           "type": "results",
           "strongHit": {
-            "en": "Those who see and hear you stop to watch and listen, at least for a bit, entranced or confused or bemused as fits their nature and the circumstances. They snap out of it if harmed or threatened. <b>Also,</b>\nYou can hold their attention for the length of the lullaby, as long as no one is harmed or threatened.",
-            "de": "Wer dich sieht und hört, hält inne, um zuzusehen und zuzuhören, zumindest eine Weile, gebannt, verwirrt oder belustigt, wie es zu seinem Wesen und den Umständen passt. Sie kommen wieder zu sich, wenn ihnen Schaden zugefügt oder gedroht wird. <b>Außerdem</b>\nDu kannst ihre Aufmerksamkeit für die Dauer des Wiegenlieds halten, solange niemandem Schaden zugefügt oder gedroht wird."
+            "en": "Those who see and hear you stop to watch and listen, at least for a bit, entranced or confused or bemused as fits their nature and the circumstances. They snap out of it if harmed or threatened.\nYou can hold their attention for the length of the lullaby, as long as no one is harmed or threatened.",
+            "de": "Wer dich sieht und hört, hält inne, um zuzusehen und zuzuhören, zumindest eine Weile, gebannt, verwirrt oder belustigt, wie es zu seinem Wesen und den Umständen passt. Sie kommen wieder zu sich, wenn ihnen Schaden zugefügt oder gedroht wird.\nDu kannst ihre Aufmerksamkeit für die Dauer des Wiegenlieds halten, solange niemandem Schaden zugefügt oder gedroht wird."
           },
           "weakHit": {
-            "en": "Those who see and hear you stop to watch and listen, at least for a bit, entranced or confused or bemused as fits their nature and the circumstances. They snap out of it if harmed or threatened. <b>Also,</b>",
-            "de": "Wer dich sieht und hört, hält inne, um zuzusehen und zuzuhören, zumindest eine Weile, gebannt, verwirrt oder belustigt, wie es zu seinem Wesen und den Umständen passt. Sie kommen wieder zu sich, wenn ihnen Schaden zugefügt oder gedroht wird. <b>Außerdem</b>"
+            "en": "Those who see and hear you stop to watch and listen, at least for a bit, entranced or confused or bemused as fits their nature and the circumstances. They snap out of it if harmed or threatened.",
+            "de": "Wer dich sieht und hört, hält inne, um zuzusehen und zuzuhören, zumindest eine Weile, gebannt, verwirrt oder belustigt, wie es zu seinem Wesen und den Umständen passt. Sie kommen wieder zu sich, wenn ihnen Schaden zugefügt oder gedroht wird."
           },
           "hidden": true
         },

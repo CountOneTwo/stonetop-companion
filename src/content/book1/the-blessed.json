@@ -1608,8 +1608,8 @@
             "de": "Erleidet sie nur den halben Schaden oder die halbe Wirkung"
           },
           "miss": {
-            "en": "They suffer the harm normally. One can benefit from only 1 charm at a time, and it loses its potency after 1 use.",
-            "de": "Erleidet sie den Schaden ganz normal. Man kann von jeweils nur 1 Talisman profitieren, und er verliert nach 1 Anwendung seine Kraft."
+            "en": "They suffer the harm normally.",
+            "de": "Erleidet sie den Schaden ganz normal."
           }
         }
       ],

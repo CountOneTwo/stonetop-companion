@@ -1690,8 +1690,12 @@
             "de": "Stelle seiner Spielerin 1 Frage aus der Liste unten sowie „Und wodurch würde er sich geliebt, schön oder wertvoll fühlen?“"
           },
           "weakHit": {
-            "en": "Ask them 1 question from the list. In any case, they must answer truthfully.",
-            "de": "Stelle 1 Frage aus der Liste. In jedem Fall muss wahrheitsgemäß geantwortet werden."
+            "en": "Ask them 1 question from the list.",
+            "de": "Stelle 1 Frage aus der Liste."
+          },
+          "eitherWay": {
+            "en": "They must answer truthfully.",
+            "de": "Es muss wahrheitsgemäß geantwortet werden."
           },
           "list": [
             {
@@ -2133,8 +2137,17 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "You must bask in sunlight for an hour or so before using that Invocation again See the <b>Invocations</b> insert for details.",
-            "de": "Du musst etwa eine Stunde im Sonnenlicht baden, bevor du diese Anrufung erneut nutzt Siehe das Beiblatt <b>Anrufungen</b> für Einzelheiten."
+            "en": "You must bask in sunlight for an hour or so before using that Invocation again",
+            "de": "Du musst etwa eine Stunde im Sonnenlicht baden, bevor du diese Anrufung erneut nutzt"
+          }
+        },
+        {
+          "id": "text-6",
+          "type": "text",
+          "style": "paragraph",
+          "text": {
+            "en": "See the <b>Invocations</b> insert for details.",
+            "de": "Siehe das Beiblatt <b>Anrufungen</b> für Einzelheiten."
           }
         },
         {
@@ -2169,8 +2182,8 @@
               "de": "Das Licht erlischt, wenn die Anrufung vollendet ist, sein Brennstoff verbraucht"
             },
             {
-              "en": "You must bask in sunlight for an hour or so before using that Invocation again See the <b>Invocations</b> insert for details.",
-              "de": "Du musst etwa eine Stunde im Sonnenlicht baden, bevor du diese Anrufung erneut nutzt Siehe das Beiblatt <b>Anrufungen</b> für Einzelheiten."
+              "en": "You must bask in sunlight for an hour or so before using that Invocation again",
+              "de": "Du musst etwa eine Stunde im Sonnenlicht baden, bevor du diese Anrufung erneut nutzt"
             }
           ]
         }

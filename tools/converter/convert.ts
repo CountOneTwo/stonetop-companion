@@ -151,8 +151,9 @@ export function convertAll(readSource: (path: string) => string): { outputs: Map
   }
   translator.translate(allEntries)
   // "…max HP); <b>but on a 7-9</b>, …", "First pick 1; <b>and on a 10+</b>": a result line ending in the word
-  // that leads into the next band drops it (Laoj Daveth's Galvanic Infusion; content audit 2026-12-08).
-  const dangling = { en: /[;,]?\s*(<b>)?\s*(?<!\p{L})(but|and)\s*(<\/b>)?\s*$/u, de: /[;,]?\s*(<b>)?\s*(?<!\p{L})(aber|und|doch)\s*(<\/b>)?\s*$/u }
+  // that leads into the next band drops it (Laoj Daveth's Galvanic Infusion; content audit 2026-12-08). The same for
+  // "… threatened. <b>Also,</b>" before "on a 10+" (The Broom's Lullaby, Book II p. 537; content audit, second pass).
+  const dangling = { en: /[;,]?\s*(<b>)?\s*(?<!\p{L})(but|and|Also,)\s*(<\/b>)?\s*$/u, de: /[;,]?\s*(<b>)?\s*(?<!\p{L})(aber|und|doch|Außerdem)\s*(<\/b>)?\s*$/u }
   const eachResults = (blocks: Block[]) => {
     for (const block of blocks) {
       if (block.type === 'results') {

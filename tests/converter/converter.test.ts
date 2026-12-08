@@ -952,3 +952,50 @@ describe('content audit against the books (2026-12-08)', () => {
     expect(first.text.de?.startsWith('Jedes Messer')).toBe(true)
   })
 })
+
+describe('content audit, second pass (2026-12-08)', () => {
+  const { outputs } = convertAll(readSourceFile)
+  const entries = (path: string) => {
+    const json = JSON.parse(outputs.get(path) ?? '{"entries":[]}')
+    return (Array.isArray(json) ? json : json.entries) as Entry[]
+  }
+  const allResults = (entry: Entry) => {
+    const found: Extract<Block, { type: 'results' }>[] = []
+    const visit = (value: unknown) => {
+      if (!value || typeof value !== 'object') return
+      if (Array.isArray(value)) return value.forEach(visit)
+      if ((value as Block).type === 'results') found.push(value as Extract<Block, { type: 'results' }>)
+      Object.values(value).forEach(visit)
+    }
+    visit(entry.blocks)
+    return found
+  }
+  const find = (path: string, id: string) => entries(path).find((e) => e.id === id)!
+
+  it("keeps Amulets & Talismans' closing rule out of the miss (Book I p. 106)", () => {
+    const [results] = allResults(find('src/content/book1/the-blessed.json', 'move/the-blessed/amulets-and-talismans'))
+    expect(results.miss).toEqual({ en: 'They suffer the harm normally.', de: 'Erleidet sie den Schaden ganz normal.' })
+  })
+
+  it('reads "In any case, …" after the bands as going with every hit (All Is Illuminated, Book I p. 122)', () => {
+    const [results] = allResults(find('src/content/book1/the-lightbearer.json', 'move/the-lightbearer/all-is-illuminated'))
+    expect(results.weakHit?.en).toBe('Ask them 1 question from the list.')
+    expect(results.eitherWay).toEqual({ en: 'They must answer truthfully.', de: 'Es muss wahrheitsgemäß geantwortet werden.' })
+  })
+
+  it("splits Invoke the Sun God's last consequence from the pointer to the Invocations insert (Book I p. 122)", () => {
+    const move = find('src/content/book1/the-lightbearer.json', 'move/the-lightbearer/invoke-the-sun-god')
+    const texts = move.blocks.filter((b) => b.type === 'text') as Extract<Block, { type: 'text' }>[]
+    expect(texts.at(-2)?.text.en).toBe('You must bask in sunlight for an hour or so before using that Invocation again')
+    expect(texts.at(-1)).toMatchObject({ style: 'paragraph', text: { en: 'See the <b>Invocations</b> insert for details.' } })
+    expect(allResults(move)[0].list?.at(-1)?.en).toBe('You must bask in sunlight for an hour or so before using that Invocation again')
+  })
+
+  it('drops the "Also," that leads into the next band (The Broom\'s Lullaby, Book II p. 537)', () => {
+    const broom = entries('src/content/book2/minor-arcana.json').find((e) => e.name.en === "The Broom's Lullaby")!
+    const [results] = allResults(broom)
+    expect(results.weakHit?.en.endsWith('if harmed or threatened.')).toBe(true)
+    expect(results.weakHit?.de?.endsWith('gedroht wird.')).toBe(true)
+    expect(results.strongHit?.en).toContain('if harmed or threatened.\nYou can hold their attention')
+  })
+})

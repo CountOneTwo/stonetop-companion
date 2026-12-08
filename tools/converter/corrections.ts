@@ -198,6 +198,15 @@ export type RepeatPart = {
 export const entryTextFixes: Record<string, { en: [string, string]; de?: [string, string] }[]> = {
   // "mark an additional small item/slot (□)" (Book I p. 326): the source lost the box.
   'move/have-what-you-need': [{ en: ['small item/slot ( )', 'small item/slot (□)'], de: ['Feld ( ) anzukreuzen', 'Feld (□) anzukreuzen'] }],
+  // "One can benefit from only 1 charm at a time, and it loses its potency after 1 use." (Book I p. 106) closes
+  // the move, after "on a 6-, they suffer the harm normally": it holds on every result, it isn't part of the miss
+  // (content audit, second pass). Only the results' miss starts with a capital "They".
+  'move/the-blessed/amulets-and-talismans': [
+    {
+      en: ['They suffer the harm normally. One can benefit from only 1 charm at a time, and it loses its potency after 1 use.', 'They suffer the harm normally.'],
+      de: ['Erleidet sie den Schaden ganz normal. Man kann von jeweils nur 1 Talisman profitieren, und er verliert nach 1 Anwendung seine Kraft.', 'Erleidet sie den Schaden ganz normal.'],
+    },
+  ],
   // The card's number ("front 6 back") was glued to the last option (Book II p. 510).
   'arcanum/thunderous-bellow': [{ en: ['Stagger a few steps away from you 6', 'Stagger a few steps away from you'], de: ['Ein paar Schritte von dir wegtaumeln 6', 'Ein paar Schritte von dir wegtaumeln'] }],
   // Ustrina's Brass sphere "(reach, area, ○○○ hours)" and Self-burning lamp "◇, reach, area, ○○○○○ hours, Value 2"
@@ -338,7 +347,7 @@ export const playbookCorrections: Record<string, PlaybookCorrections> = {
   },
   // "… was reincarnated—as you" ends the predecessor list; "You came into your powers… (choose 1)"
   // starts its own list (seen by the user, 2026-12-06).
-  'the-lightbearer': { optionGroups: { appearance: [3, 3, 5, 3] }, optionGroupsChecked: ['appearance'], splitLinesBefore: ['You came into your powers'] },
+  'the-lightbearer': { optionGroups: { appearance: [3, 3, 5, 3] }, optionGroupsChecked: ['appearance'], splitLinesBefore: ['You came into your powers', 'See the <b>Invocations</b> insert'] },
   'the-marshal': { optionGroups: { appearance: [3, 3, 3, 3] }, optionGroupsChecked: ['appearance'] },
   'the-ranger': {
     optionGroups: { appearance: [3, 3, 3, 3] },
