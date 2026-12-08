@@ -187,7 +187,6 @@ export function convertAll(readSource: (path: string) => string): { outputs: Map
   for (const p of playbooks) for (const entry of p.entries) markBorrowing(entry, appFlags)
   for (const p of playbooks) for (const entry of p.entries) stockTracks(entry.blocks)
   for (const p of playbooks) {
-    for (const entry of p.entries) usesCircles(entry)
     applyTextFixes(p.entries, playbookCorrections[p.name]?.textFixes ?? [], p.name)
     for (const [id, track] of Object.entries(playbookCorrections[p.name]?.moveTracks ?? {})) {
       const marks = p.entries.find((e) => e.id === id)?.blocks.find((b) => b.type === 'track')
@@ -197,6 +196,7 @@ export function convertAll(readSource: (path: string) => string): { outputs: Map
     }
   }
   for (const missing of arcanumBoxes(arcana.flatMap((a) => a.entries))) appFlags.push({ file: 'tools/converter/arcanumBoxes.ts', message: `box fix finds no block ${missing}` })
+  for (const entry of allEntries) usesCircles(entry)
   translationCoverage = { total: translator.total, translated: translator.translated, missed: translator.missed }
   const rollsAsText = new Set(chapterMoves.flatMap((c) => c.moves.filter((m) => m.rollsAsText).map((m) => `move/${slug(m.name)}`)))
   const flags: Flag[] = [...basic.flags, ...[...chapters.values()].flatMap((g) => g.flags), ...playbooks.flatMap((p) => p.flags), ...inserts.flatMap((i) => i.flags), ...followerSheets.flatMap((i) => i.flags), ...inventory.flags, ...arcana.flatMap((a) => a.flags), ...gm.flags, ...monsters.flatMap((r) => r.flags), ...places.flatMap((p) => p.flags), ...appFlags, ...translationFlags, ...selfCheck(allEntries, rollsAsText)]
@@ -277,10 +277,11 @@ function eachText(value: unknown, change: (text: { en: string; de?: string }) =>
 /**
  * A possession's uses and a lantern's hours are printed as circles to mark off ("skins of fine whisky
  * (○○ uses", "Hidden stash (○○○ uses)", "a lantern (○○○○○ hours"; Book I pp. 107, 111, 115, 123, 127,
- * 131, 135); the source has ◇, which is the shape of load (content audit 2026-12-08). As on the Inventory.
+ * 131, 135; the places' trade tables, e.g. Book II p. 278 "Spare parts … etc.; ○○○ uses"); the source has ◇, which
+ * is the shape of load (content audit 2026-12-08). As on the Inventory.
  */
 export function usesCircles(entry: Entry): void {
-  const circles = (s: string) => s.replace(/\((◇+)(?=\s+(?:uses|hours|Anwendungen|Stunden)\b)/g, (_, d: string) => `(${'○'.repeat(d.length)}`)
+  const circles = (s: string) => s.replace(/(◇+)(?=\s+(?:uses|hours|Anwendungen|Stunden)\b)/g, (d: string) => '○'.repeat(d.length))
   eachText(entry, (text) => {
     text.en = circles(text.en)
     if (text.de) text.de = circles(text.de)

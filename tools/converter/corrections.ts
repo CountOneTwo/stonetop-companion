@@ -200,6 +200,12 @@ export const entryTextFixes: Record<string, { en: [string, string]; de?: [string
   'move/have-what-you-need': [{ en: ['small item/slot ( )', 'small item/slot (□)'], de: ['Feld ( ) anzukreuzen', 'Feld (□) anzukreuzen'] }],
   // The card's number ("front 6 back") was glued to the last option (Book II p. 510).
   'arcanum/thunderous-bellow': [{ en: ['Stagger a few steps away from you 6', 'Stagger a few steps away from you'], de: ['Ein paar Schritte von dir wegtaumeln 6', 'Ein paar Schritte von dir wegtaumeln'] }],
+  // Ustrina's Brass sphere "(reach, area, ○○○ hours)" and Self-burning lamp "◇, reach, area, ○○○○○ hours, Value 2"
+  // (Book II p. 467): the source lost the circles.
+  'place/ustrina': [
+    { en: ['an orange light (<i>reach</i>, <i>area</i>, hours)', 'an orange light (<i>reach</i>, <i>area</i>, ○○○ hours)'], de: ['Licht (<i>Reichweite</i>, <i>Fläche</i>, Stunden)', 'Licht (<i>Reichweite</i>, <i>Fläche</i>, ○○○ Stunden)'] },
+    { en: ['◇, <i>reach</i>, <i>area</i>, hours, Value 2', '◇, <i>reach</i>, <i>area</i>, ○○○○○ hours, Value 2'], de: ['◇, <i>Reichweite</i>, <i>Fläche</i>, Stunden, Wert 2', '◇, <i>Reichweite</i>, <i>Fläche</i>, ○○○○○ Stunden, Wert 2'] },
+  ],
   // "… acquire a ◇ pouch of powdered cinnabar (1d4+8 uses, Value 2)" (Book II p. 517): the ◇ stands before the pouch.
   'arcanum/opening-the-way': [
     { en: ['acquire a pouch of powdered cinnabar ◇ (1d4+8 uses', 'acquire a ◇ pouch of powdered cinnabar (1d4+8 uses'], de: ['besorge einen Beutel Zinnoberpulver ◇ (1d4+8', 'besorge einen ◇ Beutel Zinnoberpulver (1d4+8'] },

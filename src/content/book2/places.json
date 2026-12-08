@@ -14734,8 +14734,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "◇ Lantern (◇◇◇◇◇ hours, reach, area) · 0",
-            "de": "◇ Laterne (◇◇◇◇◇ Stunden, Reichweite, Fläche) · 0"
+            "en": "◇ Lantern (○○○○○ hours, reach, area) · 0",
+            "de": "◇ Laterne (○○○○○ Stunden, Reichweite, Fläche) · 0"
           }
         },
         {
@@ -14797,8 +14797,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "Spare parts for cart/wagon (wheels, axles, struts, ◇◇◇ uses, immobile) · 2",
-            "de": "Ersatzteile für Karren/Wagen (Räder, Achsen, Streben, ◇◇◇ Anwendungen, unbeweglich) · 2"
+            "en": "Spare parts for cart/wagon (wheels, axles, struts, ○○○ uses, immobile) · 2",
+            "de": "Ersatzteile für Karren/Wagen (Räder, Achsen, Streben, ○○○ Anwendungen, unbeweglich) · 2"
           }
         },
         {
@@ -20812,8 +20812,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "◇ Supplies (◇◇◇ uses, crude, unsavory) · 0",
-            "de": "◇ Vorräte (◇◇◇ Anwendungen, roh, unappetitlich) · 0"
+            "en": "◇ Supplies (○○○ uses, crude, unsavory) · 0",
+            "de": "◇ Vorräte (○○○ Anwendungen, roh, unappetitlich) · 0"
           }
         },
         {
@@ -20839,8 +20839,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "Glimmercap oil (◇◇◇◇◇ hours, hand, crude) · 1*",
-            "de": "Schimmerkappenöl (◇◇◇◇◇ Stunden, Hand, roh) · 1*"
+            "en": "Glimmercap oil (○○○○○ hours, hand, crude) · 1*",
+            "de": "Schimmerkappenöl (○○○○○ Stunden, Hand, roh) · 1*"
           }
         },
         {
@@ -20920,8 +20920,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "◇ Meat provisions, don't ask (◇◇◇◇◇◇ uses) · 1*",
-            "de": "◇ Fleischproviant, frag lieber nicht (◇◇◇◇◇◇ Anwendungen) · 1*"
+            "en": "◇ Meat provisions, don't ask (○○○○○○ uses) · 1*",
+            "de": "◇ Fleischproviant, frag lieber nicht (○○○○○○ Anwendungen) · 1*"
           }
         },
         {
@@ -24556,8 +24556,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "◇ Lantern (◇◇◇◇◇ hours, reach, area) · 0",
-            "de": "◇ Laterne (◇◇◇◇◇ Stunden, Reichweite, Fläche) · 0"
+            "en": "◇ Lantern (○○○○○ hours, reach, area) · 0",
+            "de": "◇ Laterne (○○○○○ Stunden, Reichweite, Fläche) · 0"
           }
         },
         {
@@ -24673,8 +24673,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "Spare parts for a wagon/cart (axles, wheels, etc.; ◇◇◇ uses, immobile) · 2",
-            "de": "Ersatzteile für einen Wagen/Karren (Achsen, Räder usw.; ◇◇◇ Anwendungen, unbeweglich) · 2"
+            "en": "Spare parts for a wagon/cart (axles, wheels, etc.; ○○○ uses, immobile) · 2",
+            "de": "Ersatzteile für einen Wagen/Karren (Achsen, Räder usw.; ○○○ Anwendungen, unbeweglich) · 2"
           }
         },
         {
@@ -24808,8 +24808,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "◇ Medicines, potent (◇◇◇◇ uses) · 1",
-            "de": "◇ Arzneien, wirksam (◇◇◇◇ Anwendungen) · 1"
+            "en": "◇ Medicines, potent (○○○○ uses) · 1",
+            "de": "◇ Arzneien, wirksam (○○○○ Anwendungen) · 1"
           }
         },
         {
@@ -27135,8 +27135,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "Spare parts for wagon/cart/sleigh (axles, wheels, etc.; ◇◇◇ uses, immobile) · 2",
-            "de": "Ersatzteile für Wagen/Karren/Schlitten (Achsen, Räder usw.; ◇◇◇ Anwendungen, unbeweglich) · 2"
+            "en": "Spare parts for wagon/cart/sleigh (axles, wheels, etc.; ○○○ uses, immobile) · 2",
+            "de": "Ersatzteile für Wagen/Karren/Schlitten (Achsen, Räder usw.; ○○○ Anwendungen, unbeweglich) · 2"
           }
         },
         {
@@ -27207,8 +27207,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "Skin of mead, fine (◇◇ uses, share 1 use with someone to gain advantage to Persuade) · 0",
-            "de": "Schlauch Met, erlesen (◇◇ Anwendungen; teile 1 Anwendung mit jemandem, um Vorteil beim Überzeugen zu erhalten) · 0"
+            "en": "Skin of mead, fine (○○ uses, share 1 use with someone to gain advantage to Persuade) · 0",
+            "de": "Schlauch Met, erlesen (○○ Anwendungen; teile 1 Anwendung mit jemandem, um Vorteil beim Überzeugen zu erhalten) · 0"
           }
         },
         {
@@ -39107,8 +39107,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "A heavy lump of smooth metal that fits in one's hand. When you touch the sphere with bare flesh, it glows with an orange light (<i>reach</i>, <i>area</i>, hours). It recharges an hour of light for every hour that it sits in a hot fire or coals.",
-            "de": "Ein schwerer Klumpen glatten Metalls, der in eine Hand passt. Berührst du die Kugel mit bloßer Haut, glüht sie in orangefarbenem Licht (<i>Reichweite</i>, <i>Fläche</i>, Stunden). Für jede Stunde, die sie in einem heißen Feuer oder in Glut liegt, lädt sie eine Stunde Licht wieder auf."
+            "en": "A heavy lump of smooth metal that fits in one's hand. When you touch the sphere with bare flesh, it glows with an orange light (<i>reach</i>, <i>area</i>, ○○○ hours). It recharges an hour of light for every hour that it sits in a hot fire or coals.",
+            "de": "Ein schwerer Klumpen glatten Metalls, der in eine Hand passt. Berührst du die Kugel mit bloßer Haut, glüht sie in orangefarbenem Licht (<i>Reichweite</i>, <i>Fläche</i>, ○○○ Stunden). Für jede Stunde, die sie in einem heißen Feuer oder in Glut liegt, lädt sie eine Stunde Licht wieder auf."
           }
         },
         {
@@ -39233,8 +39233,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "◇, <i>reach</i>, <i>area</i>, hours, Value 2 A bronze oil-lamp with a small valve on the top. When you screw the nozzle open, a hot blue flame pops out of the nozzle.",
-            "de": "◇, <i>Reichweite</i>, <i>Fläche</i>, Stunden, Wert 2 Eine bronzene Öllampe mit einem kleinen Ventil oben. Drehst du die Düse auf, schießt eine heiße blaue Flamme heraus."
+            "en": "◇, <i>reach</i>, <i>area</i>, ○○○○○ hours, Value 2 A bronze oil-lamp with a small valve on the top. When you screw the nozzle open, a hot blue flame pops out of the nozzle.",
+            "de": "◇, <i>Reichweite</i>, <i>Fläche</i>, ○○○○○ Stunden, Wert 2 Eine bronzene Öllampe mit einem kleinen Ventil oben. Drehst du die Düse auf, schießt eine heiße blaue Flamme heraus."
           }
         },
         {
