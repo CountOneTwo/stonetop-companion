@@ -160,7 +160,7 @@
       },
       "name": {
         "en": "Requisition",
-        "de": "etwas Anforderst"
+        "de": "Anfordern"
       },
       "tags": [
         "expedition-move"
@@ -218,7 +218,7 @@
       },
       "name": {
         "en": "Have What You Need",
-        "de": "das Nötige dabeihast"
+        "de": "Das Nötige dabeihaben"
       },
       "tags": [
         "expedition-move"
@@ -246,8 +246,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "Alternately, you can expend a use of supplies to mark an additional small item/slot ( ).",
-            "de": "Alternativ kannst du 1 Anwendung Vorräte ausgeben, um einen zusätzlichen kleinen Gegenstand/ein zusätzliches Feld ( ) anzukreuzen."
+            "en": "Alternately, you can expend a use of supplies to mark an additional small item/slot (□).",
+            "de": "Alternativ kannst du 1 Anwendung Vorräte ausgeben, um einen zusätzlichen kleinen Gegenstand/ein zusätzliches Feld (□) anzukreuzen."
           }
         },
         {
@@ -408,7 +408,7 @@
       },
       "name": {
         "en": "Keep Company",
-        "de": "Gesellschaft zu leisten"
+        "de": "Gesellschaft leisten"
       },
       "tags": [
         "expedition-move"
@@ -436,7 +436,7 @@
           "type": "text",
           "style": "question",
           "text": {
-            "en": "What do you do that's annoying/ endearing?",
+            "en": "What do you do that's annoying/endearing?",
             "de": "Was tust du, das nervig/liebenswert ist?"
           }
         },
@@ -498,7 +498,7 @@
       },
       "name": {
         "en": "Make Camp",
-        "de": "ein Lager aufschlagen"
+        "de": "Ein Lager aufschlagen"
       },
       "tags": [
         "expedition-move"
@@ -570,7 +570,7 @@
       },
       "name": {
         "en": "Forage",
-        "de": "Nahrung suchst"
+        "de": "Nahrung suchen"
       },
       "tags": [
         "expedition-move"

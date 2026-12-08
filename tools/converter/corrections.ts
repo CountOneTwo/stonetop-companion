@@ -191,6 +191,16 @@ export type RepeatPart = {
 }
 
 /**
+ * Text the source garbled in any entry (moves, inserts, arcana, monsters), fixed in both languages
+ * after the German is added: entry id → exact pieces of text and what they should read. Each must be
+ * found in that entry (content audit 2026-12-08).
+ */
+export const entryTextFixes: Record<string, { en: [string, string]; de?: [string, string] }[]> = {
+  // "mark an additional small item/slot (□)" (Book I p. 326): the source lost the box.
+  'move/have-what-you-need': [{ en: ['small item/slot ( )', 'small item/slot (□)'], de: ['Feld ( ) anzukreuzen', 'Feld (□) anzukreuzen'] }],
+}
+
+/**
  * Per playbook, by its id-friendly name.
  * Appearance lines are grouped by meaning (age / voice / body / clothing or manner): the source lost
  * the line breaks. Each grouping is flagged on the preview page until checked against the book

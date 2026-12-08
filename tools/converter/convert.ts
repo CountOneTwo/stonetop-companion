@@ -8,7 +8,7 @@ import { convertArcanum } from './arcana'
 import { arcanumBoxes } from './arcanumBoxes'
 import { convertBasicMoves } from './basicMoves'
 import { markBlanks } from './blanks'
-import { basicMoveBoundaries, chapterMoves, monsterCorrections, playbookCorrections } from './corrections'
+import { basicMoveBoundaries, chapterMoves, entryTextFixes, monsterCorrections, playbookCorrections } from './corrections'
 import type { Flag } from './flags'
 import { english, slug } from './inline'
 import { convertFollowerSheet } from './followerSheets'
@@ -150,6 +150,18 @@ export function convertAll(readSource: (path: string) => string): { outputs: Map
     if (!translator.addFile(readSource(path), readSource(`de/${path}`))) translationFlags.push({ file: `de/${path}`, message: 'the German file does not match the English one line for line' })
   }
   translator.translate(allEntries)
+  // "instinct/ tags/traits", "consequences/ requirements": a line broken after a slash left a space
+  // (the book prints "instinct/tags/traits"); "w/ advantage" in monsters' damage is printed so (content audit 2026-12-08).
+  eachText(allEntries, (text) => {
+    const join = (s: string) => s.replace(/(?<!\bw)\/ (?=\p{Ll})/gu, '/')
+    text.en = join(text.en)
+    if (text.de) text.de = join(text.de)
+  })
+  for (const [id, fixes] of Object.entries(entryTextFixes)) {
+    const target = allEntries.filter((e) => e.id === id)
+    if (target.length !== 1) throw new Error(`entryTextFixes: no entry ${id}`)
+    applyTextFixes(target, fixes, id)
+  }
   for (const p of places) finishPlace(p)
   addSites(places.map((p) => p.entry))
   for (const p of places) linkMentions(p.entry, monsters.flatMap((r) => r.entries), arcana.flatMap((a) => a.entries))

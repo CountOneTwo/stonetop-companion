@@ -3854,8 +3854,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "It's solid to spirits, able to block/harm/ hinder them Then, roll +CON: <b>on a 10+</b>, pick 2; <b>on a 7-9</b>, pick 1, or pick 2 and lose 2 more HP.",
-            "de": "Es ist für Geister fest und kann sie blockieren/verletzen/ behindern Würfle dann +CON: <b>bei 10+</b> wähle 2; <b>bei 7-9</b> wähle 1, oder wähle 2 und verliere 2 weitere HP."
+            "en": "It's solid to spirits, able to block/harm/hinder them Then, roll +CON: <b>on a 10+</b>, pick 2; <b>on a 7-9</b>, pick 1, or pick 2 and lose 2 more HP.",
+            "de": "Es ist für Geister fest und kann sie blockieren/verletzen/behindern Würfle dann +CON: <b>bei 10+</b> wähle 2; <b>bei 7-9</b> wähle 1, oder wähle 2 und verliere 2 weitere HP."
           },
           "hidden": true
         },

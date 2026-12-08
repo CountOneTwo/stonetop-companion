@@ -12639,8 +12639,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "5-6 A mass of vapor/dust/ash/soil/ etc.: takes half damage except from black iron",
-            "de": "5-6 Eine Masse aus Dampf/Staub/Asche/Erde/ usw.: erleidet halben Schaden, außer durch Schwarzeisen"
+            "en": "5-6 A mass of vapor/dust/ash/soil/etc.: takes half damage except from black iron",
+            "de": "5-6 Eine Masse aus Dampf/Staub/Asche/Erde/usw.: erleidet halben Schaden, außer durch Schwarzeisen"
           }
         },
         {
@@ -13773,7 +13773,7 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "<b>Special qualities</b> cold-proof; spirit sight; no longer ages; needs little food/drink/ sleep; powerful will",
+            "en": "<b>Special qualities</b> cold-proof; spirit sight; no longer ages; needs little food/drink/sleep; powerful will",
             "de": "<b>Besondere Eigenschaften</b> kältefest; Geistersicht; altert nicht mehr; braucht wenig Essen/Trinken/Schlaf; mächtiger Wille"
           }
         },
@@ -14034,7 +14034,7 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "9 Impose a compulsion/command/ taboo upon a spirit",
+            "en": "9 Impose a compulsion/command/taboo upon a spirit",
             "de": "9 Einem Geist einen Zwang/Befehl/ein Tabu auferlegen"
           }
         },
@@ -14061,7 +14061,7 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "12 Absorb intense heat/energy/ power/force unharmed",
+            "en": "12 Absorb intense heat/energy/power/force unharmed",
             "de": "12 Große Hitze/Energie/Macht/Kraft unbeschadet aufnehmen"
           }
         }
@@ -14171,7 +14171,7 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "Eat away at someone's emotions/ memories/will",
+            "en": "Eat away at someone's emotions/memories/will",
             "de": "An den Gefühlen/Erinnerungen/dem Willen von jemandem zehren"
           }
         },
@@ -26179,7 +26179,7 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "Amass power through study/ sacrifice/rites",
+            "en": "Amass power through study/sacrifice/rites",
             "de": "Macht durch Studium/Opfer/Riten anhäufen"
           }
         },

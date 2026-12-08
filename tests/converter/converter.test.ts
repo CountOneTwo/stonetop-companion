@@ -881,6 +881,21 @@ describe('content audit against the books (2026-12-08)', () => {
     expect(burgle.miss?.en).toBe("You either make it back but with trouble in tow, or you're missing in action (your call).")
   })
 
+  it('keeps the box in Have What You Need, joins "a/ b" line breaks, and names the moves in German (Book I pp. 326, 464)', () => {
+    const expedition = text('src/content/book1/expedition-moves.json')
+    expect(expedition).toContain('mark an additional small item/slot (□).')
+    expect(expedition).toContain('ein zusätzliches Feld (□) anzukreuzen.')
+    expect(text('src/content/book1/follower-moves.json')).toContain('Resist acting on their instinct/tags/traits')
+    expect(text('src/content/book2/monsters.json')).toContain(' w/ advantage')
+    for (const [path, de] of [
+      ['src/content/book1/basic-moves.json', 'Erkenntnis suchen'],
+      ['src/content/book1/expedition-moves.json', 'Nahrung suchen'],
+      ['src/content/book1/homefront-moves.json', 'Einen Plan schmieden'],
+    ]) {
+      expect(text(path)).toContain(`"de": "${de}"`)
+    }
+  })
+
   it('gives All in the Wrist its two ammo circles and clean text (Book I p. 110)', () => {
     const wrist = (JSON.parse(text('src/content/book1/the-fox.json')).entries as Entry[]).find((e) => e.id === 'move/the-fox/all-in-the-wrist')!
     expect(wrist.blocks.find((b) => b.type === 'track')).toMatchObject({ maximum: 2, label: { en: 'a few left, out', de: 'ein paar übrig, leer' } })

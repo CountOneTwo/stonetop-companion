@@ -55,6 +55,14 @@ const corrected: Record<string, string> = {
   'Persuade (vs. NPCs)': 'Überzeugen (gegenüber NSC)',
   'Persuade (vs. PCs)': 'Überzeugen (gegenüber SC)',
   Supplies: 'Vorräte',
+  // Move names that took the verb form of the sentence they were read from (content audit 2026-12-08).
+  'Seek Insight': 'Erkenntnis suchen',
+  Requisition: 'Anfordern',
+  'Have What You Need': 'Das Nötige dabeihaben',
+  'Keep Company': 'Gesellschaft leisten',
+  'Make Camp': 'Ein Lager aufschlagen',
+  Forage: 'Nahrung suchen',
+  'Make a Plan': 'Einen Plan schmieden',
 }
 
 const byHand: Record<string, string> = germanByHand

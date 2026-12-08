@@ -1504,7 +1504,7 @@
           "type": "text",
           "style": "question",
           "text": {
-            "en": "Who in the village is the best weaver/ carpenter/___?",
+            "en": "Who in the village is the best weaver/carpenter/___?",
             "de": "Wer im Dorf ist der beste Weber/Zimmermann/___?"
           }
         },
@@ -7172,7 +7172,7 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "5 You cannot abide the sound of singing/the touch of loved ones/ food cooked by another/any gift freely given/some other thing that ties you to other people",
+            "en": "5 You cannot abide the sound of singing/the touch of loved ones/food cooked by another/any gift freely given/some other thing that ties you to other people",
             "de": "5 Du erträgst den Klang von Gesang/die Berührung geliebter Menschen/von anderen gekochtes Essen/jedes freiwillig gemachte Geschenk/irgendetwas anderes, das dich mit anderen Menschen verbindet, nicht mehr"
           },
           "hidden": true
@@ -10316,7 +10316,7 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "Nasty turn in the weather: lashing wind, bitter cold, blistering heat, sleet/ hail/rain/snow; lightning",
+            "en": "Nasty turn in the weather: lashing wind, bitter cold, blistering heat, sleet/hail/rain/snow; lightning",
             "de": "Ein übler Wetterumschwung: peitschender Wind, bittere Kälte, sengende Hitze, Graupel/Hagel/Regen/Schnee; Blitze"
           },
           "hidden": true
@@ -11494,8 +11494,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "1 A war party of 4-8 guardians and/ or monks, hunting something dangerous",
-            "de": "1 Ein Kriegstrupp von 4-8 Wächtern und/ oder Mönchen, der etwas Gefährliches jagt"
+            "en": "1 A war party of 4-8 guardians and/or monks, hunting something dangerous",
+            "de": "1 Ein Kriegstrupp von 4-8 Wächtern und/oder Mönchen, der etwas Gefährliches jagt"
           },
           "hidden": true
         },
@@ -11514,8 +11514,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "3 A monk and/or novice, on their own to study/practice/meditate/ make pilgrimage",
-            "de": "3 Ein Mönch und/oder Novize, allein unterwegs, um zu studieren/üben/meditieren/ zu pilgern"
+            "en": "3 A monk and/or novice, on their own to study/practice/meditate/make pilgrimage",
+            "de": "3 Ein Mönch und/oder Novize, allein unterwegs, um zu studieren/üben/meditieren/zu pilgern"
           },
           "hidden": true
         },
@@ -13203,7 +13203,7 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "In summer: swarms of midges/ mosquitos—annoying, distracting, painful, diseased",
+            "en": "In summer: swarms of midges/mosquitos—annoying, distracting, painful, diseased",
             "de": "Im Sommer: Schwärme von Mücken/Stechmücken – lästig, ablenkend, schmerzhaft, krankheitsübertragend"
           },
           "hidden": true
@@ -18080,7 +18080,7 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "1 Lava/hot springs/geysers/mudpots/ fumaroles",
+            "en": "1 Lava/hot springs/geysers/mudpots/fumaroles",
             "de": "1 Lava/heiße Quellen/Geysire/Schlammtöpfe/Fumarolen"
           }
         },
@@ -18098,7 +18098,7 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "3 Stream/river/waterfall/lake/ boggy soil",
+            "en": "3 Stream/river/waterfall/lake/boggy soil",
             "de": "3 Bach/Fluss/Wasserfall/See/sumpfiger Boden"
           }
         },
@@ -18125,7 +18125,7 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "8-9 Steep slope/switchback trails/ ridgeline",
+            "en": "8-9 Steep slope/switchback trails/ridgeline",
             "de": "8-9 Steiler Hang/Serpentinenpfade/Grat"
           }
         },
@@ -18420,7 +18420,7 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "5 A safe place to shelter/a shortcut/ an unexpected path",
+            "en": "5 A safe place to shelter/a shortcut/an unexpected path",
             "de": "5 Ein sicherer Unterschlupf/eine Abkürzung/ein unerwarteter Pfad"
           },
           "hidden": true
@@ -19644,8 +19644,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "8 Steep slope/awkward ridges/ undulating or ropy floor",
-            "de": "8 Steiler Hang/unwegsame Grate/ welliger oder strickartiger Boden"
+            "en": "8 Steep slope/awkward ridges/undulating or ropy floor",
+            "de": "8 Steiler Hang/unwegsame Grate/welliger oder strickartiger Boden"
           }
         },
         {
@@ -19929,8 +19929,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "1 A good place to rest/hide/ ambush foes",
-            "de": "1 Ein guter Ort zum Rasten/Verstecken/ für einen Hinterhalt"
+            "en": "1 A good place to rest/hide/ambush foes",
+            "de": "1 Ein guter Ort zum Rasten/Verstecken/für einen Hinterhalt"
           },
           "hidden": true
         },
@@ -21586,7 +21586,7 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "<i>For their first tableau, I roll a 7 for terrain (\"steps, terraces, ledges\") and an 11 for a feature (\"slippery mud/scree/oil/ ooze\"). For a theme, I get 12: \"Death/undeath/loss/grief… (skulls, tombs, pyres).\" Looking at the crux list, I just pick \"simulacra of known NPCs,\" and I roll a 5 for instinct (\"to trap or ensnare them\").</i>",
+            "en": "<i>For their first tableau, I roll a 7 for terrain (\"steps, terraces, ledges\") and an 11 for a feature (\"slippery mud/scree/oil/ooze\"). For a theme, I get 12: \"Death/undeath/loss/grief… (skulls, tombs, pyres).\" Looking at the crux list, I just pick \"simulacra of known NPCs,\" and I roll a 5 for instinct (\"to trap or ensnare them\").</i>",
             "de": "<i>Für ihr erstes Tableau würfle ich eine 7 für das Gelände („Stufen, Terrassen, Felsvorsprünge“) und eine 11 für ein Merkmal („rutschiger Schlamm/Geröll/Öl/ Schleim“). Als Thema bekomme ich 12: „Tod/Untod/Verlust/Trauer … (Schädel, Gräber, Scheiterhaufen).“ Aus der Kern-Liste wähle ich einfach „Abbilder bekannter NSC“, und für den Instinkt würfle ich eine 5 („sie zu fangen oder zu umgarnen“).</i>"
           }
         },
@@ -22150,7 +22150,7 @@
           "type": "text",
           "style": "question",
           "text": {
-            "en": "What game/pastime/food are Lygosi/ southerners known for?",
+            "en": "What game/pastime/food are Lygosi/southerners known for?",
             "de": "Für welches Spiel/welchen Zeitvertreib/welches Essen sind Lygosi/ Südländer bekannt?"
           }
         },
@@ -23435,8 +23435,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "3-4 Tight-lipped / unfriendly",
-            "de": "3-4 Wortkarg / unfreundlich"
+            "en": "3-4 Tight-lipped /unfriendly",
+            "de": "3-4 Wortkarg /unfreundlich"
           }
         },
         {
@@ -27117,7 +27117,7 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "Cart or sleigh (requires donkey/ horse/mule) · 2",
+            "en": "Cart or sleigh (requires donkey/horse/mule) · 2",
             "de": "Karren oder Schlitten (braucht Esel/Pferd/Maultier) · 2"
           }
         },
@@ -27497,7 +27497,7 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "Nasty turn in the weather: lashing wind, bitter cold, blistering heat, sleet/ hail/rain/snow; lightning",
+            "en": "Nasty turn in the weather: lashing wind, bitter cold, blistering heat, sleet/hail/rain/snow; lightning",
             "de": "Ein übler Wetterumschwung: peitschender Wind, bittere Kälte, sengende Hitze, Graupel/Hagel/Regen/Schnee; Blitze"
           },
           "hidden": true
@@ -28003,7 +28003,7 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "<b>Spring/Summer:</b> bright green shoots/ leaves bursting from black bark and mud",
+            "en": "<b>Spring/Summer:</b> bright green shoots/leaves bursting from black bark and mud",
             "de": "<b>Frühling/Sommer:</b> leuchtend grüne Triebe/ Blätter, die aus schwarzer Rinde und Schlamm hervorbrechen"
           }
         },
@@ -28839,7 +28839,7 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "<b>A shallow crater</b>, stretching ~400' from the tower's northeast edge. Grass/soil/ mud/standing water cover glassy, slaglike bedrock.",
+            "en": "<b>A shallow crater</b>, stretching ~400' from the tower's northeast edge. Grass/soil/mud/standing water cover glassy, slaglike bedrock.",
             "de": "<b>Ein flacher Krater</b>, der sich rund 120 m vom Nordostrand des Turms erstreckt. Gras, Erde, Schlamm und stehendes Wasser bedecken glasiges, schlackeartiges Grundgestein."
           }
         },
@@ -29595,7 +29595,7 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "5 Ancient writing or artwork, faded/ obscured but still legible (<i>immobile</i>, <i>fragile</i>, Value 0-2)",
+            "en": "5 Ancient writing or artwork, faded/obscured but still legible (<i>immobile</i>, <i>fragile</i>, Value 0-2)",
             "de": "5 Uralte Schrift oder Kunstwerke, verblasst/verdeckt, aber noch lesbar (<i>unbeweglich</i>, <i>zerbrechlich</i>, Wert 0-2)"
           }
         },
@@ -29919,7 +29919,7 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "Above ground, vitrified remains are mostly people (attackers or residents), with a few domesticated animals. Most are jagged lumps of black-grey glass, only vaguely recognizable as what they once were, and/ or broken by time or vandalism. These are covered in sharp edges (1d6 damage, <i>messy</i>,",
+            "en": "Above ground, vitrified remains are mostly people (attackers or residents), with a few domesticated animals. Most are jagged lumps of black-grey glass, only vaguely recognizable as what they once were, and/or broken by time or vandalism. These are covered in sharp edges (1d6 damage, <i>messy</i>,",
             "de": "Über der Erde sind die verglasten Überreste größtenteils Menschen (Angreifer oder Bewohner), dazu einige Haustiere. Die meisten sind zackige Klumpen aus schwarzgrauem Glas, nur noch vage als das zu erkennen, was sie einst waren, und/oder von der Zeit oder mutwilliger Zerstörung zerbrochen. Sie sind mit scharfen Kanten übersät (1d6 Schaden, <i>blutig</i>,"
           }
         },
@@ -31289,7 +31289,7 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "Metal bulkheads, rigged to drop and contain runaway spells/experiments/ prisoners",
+            "en": "Metal bulkheads, rigged to drop and contain runaway spells/experiments/prisoners",
             "de": "Metallschotten, die so eingerichtet sind, dass sie herabfallen und außer Kontrolle geratene Zauber/Experimente/Gefangene einschließen"
           }
         },
@@ -32799,7 +32799,7 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "Nasty turn in the weather: lashing wind, bitter cold, blistering heat, sleet/ hail/rain/snow; lightning",
+            "en": "Nasty turn in the weather: lashing wind, bitter cold, blistering heat, sleet/hail/rain/snow; lightning",
             "de": "Ein übler Wetterumschwung: peitschender Wind, bittere Kälte, sengende Hitze, Graupel/Hagel/Regen/Schnee; Blitze"
           },
           "hidden": true
@@ -39682,7 +39682,7 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "6-7 Infrastructure/bridge/aqueduct/ cistern/sewer*",
+            "en": "6-7 Infrastructure/bridge/aqueduct/cistern/sewer*",
             "de": "6-7 Infrastruktur/Brücke/Aquädukt/Zisterne/Abwasserkanal*"
           }
         },
@@ -40584,7 +40584,7 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "4 … a cloud of spores that blind/ sicken/choke/etc. (d4 damage, <i>debilitating</i>)",
+            "en": "4 … a cloud of spores that blind/sicken/choke/etc. (d4 damage, <i>debilitating</i>)",
             "de": "4 … einer Sporenwolke, die blendet/krank macht/erstickt usw. (d4 Schaden, <i>schwächend</i>)"
           },
           "hidden": true
@@ -41075,7 +41075,7 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "open your mind with drugs/alcohol/ delirium/exhaustion/etc.",
+            "en": "open your mind with drugs/alcohol/delirium/exhaustion/etc.",
             "de": "deinen Geist mit Drogen/Alkohol/Delirium/Erschöpfung/usw. öffnen."
           }
         },
@@ -42986,8 +42986,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "10 … stops to pray/sing/meditate/ dance at specific times each day",
-            "de": "10 … halten jeden Tag zu bestimmten Zeiten inne, um zu beten/singen/meditieren/ tanzen"
+            "en": "10 … stops to pray/sing/meditate/dance at specific times each day",
+            "de": "10 … halten jeden Tag zu bestimmten Zeiten inne, um zu beten/singen/meditieren/tanzen"
           }
         },
         {
@@ -44143,8 +44143,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "• Start them shivering, despite fire/ warm clothing",
-            "de": "• Lass sie trotz Feuer/ warmer Kleidung zittern"
+            "en": "• Start them shivering, despite fire/warm clothing",
+            "de": "• Lass sie trotz Feuer/warmer Kleidung zittern"
           },
           "hidden": true
         },

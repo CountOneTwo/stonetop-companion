@@ -427,7 +427,7 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "When a move says, \"hold X Currency (until/ while/so long as __),\" then note the Currency you hold and spend it as described by the move. Spending held Currency usually means you just do it, no roll required.",
+            "en": "When a move says, \"hold X Currency (until/while/so long as __),\" then note the Currency you hold and spend it as described by the move. Spending held Currency usually means you just do it, no roll required.",
             "de": "Wenn ein Spielzug sagt: „halte X [Ressource] (bis/während/solange __)“, dann notiere die Ressource, die du hältst, und gib sie so aus, wie der Spielzug es beschreibt. Gehaltene Ressourcen auszugeben heißt meist, dass du es einfach tust, ganz ohne Wurf."
           }
         },
