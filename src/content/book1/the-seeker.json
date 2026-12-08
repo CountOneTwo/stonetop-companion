@@ -2466,8 +2466,8 @@
           "id": "results",
           "type": "results",
           "strongHit": {
-            "en": "Pick 2",
-            "de": "Wähle 2"
+            "en": "Pick 2:\n• Interrupt or thwart their action(s)\n• Create an opportunity that grants you or an ally advantage on the next roll to exploit it\n• Deal damage appropriate to the source (d4 for bruises/scrapes, d6 for bloodshed, d8 if it'd break bones, d10 if it'd kill a common person)",
+            "de": "Wähle 2:\n• Ihre Handlung(en) unterbrechen oder vereiteln\n• Eine Gelegenheit schaffen, die dir oder einem Verbündeten Vorteil auf den nächsten Wurf gibt, sie zu nutzen\n• Schaden verursachen, der zur Quelle passt (d4 für Prellungen/Schrammen, d6 für Blutvergießen, d8, wenn es Knochen brechen würde, d10, wenn es einen gewöhnlichen Menschen töten würde)"
           },
           "weakHit": {
             "en": "Pick 1:\n• Interrupt or thwart their action(s)\n• Create an opportunity that grants you or an ally advantage on the next roll to exploit it\n• Deal damage appropriate to the source (d4 for bruises/scrapes, d6 for bloodshed, d8 if it'd break bones, d10 if it'd kill a common person)",

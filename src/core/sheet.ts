@@ -61,7 +61,9 @@ export function timesTicked(value: BlockValue | undefined, startsChecked = false
 
 /** The picked option ids of a choice: what's stored, or else what the book prints ticked. */
 export function pickedOptions(value: BlockValue | undefined, choice: ChoiceBlock): string[] {
-  if (Array.isArray(value)) return value
+  // A pick of an option the content no longer has (Initiates of Danu's joined options, split again on
+  // 2026-12-08) is left out, so it doesn't count as a pick and hide the options.
+  if (Array.isArray(value)) return value.filter((id) => choice.options.some((option) => option.id === id))
   return choice.options.filter((option) => option.startsChecked).map((option) => option.id)
 }
 

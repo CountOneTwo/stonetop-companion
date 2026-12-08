@@ -493,7 +493,19 @@ describe('inserts', () => {
     expect(afon.find((b) => b.type === 'stats')).toMatchObject({ baseHp: 8, armor: 2, damageDie: 'd6' })
     expect(afon.find((b) => b.id === 'afon/damage')).toMatchObject({ text: { en: '<b>Damage</b> bronze hatchet d6 (<i>hand</i>)' } })
     expect(afon.find((b): b is TrackBlock => b.id === 'afon/hp')?.maximum).toBe(8)
-    expect(afon.filter((b) => b.type === 'choice').map((b) => b.type === 'choice' && b.options.length)).toEqual([4, 2, 3, 3]) // pronouns: he, she, they, ___; "comes and goes in the Wood" is one option (p. 145)
+    expect(afon.filter((b) => b.type === 'choice').map((b) => b.type === 'choice' && b.options.length)).toEqual([4, 3, 3, 3]) // pronouns: he, she, they, ___; then "comes and goes / in the Wood / a hut near town" (p. 145)
+  })
+
+  it("splits the Initiates' where-they-live lines as printed, one box each (Book I p. 145, OQ 94 a)", () => {
+    const [initiates] = entries('initiates-of-danu')
+    const labels = (id: string) => block(initiates, 'choice', id).options.map((o) => o.label)
+    expect(labels('afon/line-2')).toEqual([
+      { en: 'comes and goes', de: 'kommt und geht' },
+      { en: 'in the Wood', de: 'im Wald' },
+      { en: 'a hut near town', de: 'eine Hütte nahe dem Dorf' },
+    ])
+    expect(labels('gwendyl/line-2').map((l) => l.en)).toEqual(['a big family', 'has taken you in', 'lives alone'])
+    expect(labels('gwendyl/line-2')[1].de).toBe('hat dich aufgenommen')
   })
 
   it('makes every printed line (___) in an option or box a blank to write in', () => {
@@ -876,8 +888,15 @@ describe('content audit against the books (2026-12-08)', () => {
     const wards = results('src/content/book1/the-blessed.json', 'move/the-blessed/wards-and-bindings')
     expect(wards.strongHit?.en).toBe('They will hold as long as the signs remain unmarred (and the affected creature can do nothing to affect them directly)')
     const burgle = results('src/content/book1/the-fox.json', 'move/the-fox/burgle')
-    expect(burgle.strongHit?.en).toContain('Also pick 2')
-    expect(burgle.weakHit?.en).toContain('• You got away clean, rousing no suspicion')
+    expect(burgle.strongHit?.en).toContain('Also pick 2:\n• You got away clean, rousing no suspicion')
+    expect(burgle.strongHit?.de).toContain('Wähle zusätzlich 2:\n• Du bist sauber davongekommen')
+    expect(burgle.weakHit?.en).toContain('Also pick 1:\n• You got away clean, rousing no suspicion')
+    // The list goes under the 10+ too in every move like it (OQ 92 b): Ambush, Forage, …
+    const ambush = results('src/content/book1/the-fox.json', 'move/the-fox/ambush')
+    expect(ambush.strongHit?.en).toBe(
+      'Deal your damage and pick 2:\n• Deal +1d4 damage\n• Stop them from making noise/raising an alarm\n• Slip away before they can react\n• Create an opportunity; you or an ally gains advantage on the next move to act on it',
+    )
+    expect(ambush.weakHit?.en).toContain('pick 1:\n• Deal +1d4 damage')
     expect(burgle.miss?.en).toBe("You either make it back but with trouble in tow, or you're missing in action (your call).")
   })
 

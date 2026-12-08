@@ -136,11 +136,14 @@ export function readResults(items: BodyItem[], roll: FoundRoll, idPrefix: string
   const list: string[] = []
   let current: BandKey | undefined
   let listOpen = false
+  /** Earlier bands of the same line that pick from the list too ("on a 10+, pick 2; on a 7-9, pick 1:"). */
+  let alsoListed: Exclude<BandKey, 'both'>[] = []
 
   const append = (key: Exclude<BandKey, 'both'>, html: string) => {
     texts[key] = texts[key] ? `${texts[key]}\n${html}` : html
   }
   const addBands = (bands: { key: BandKey; html: string }[]) => {
+    alsoListed = []
     for (const band of bands) {
       if (band.key === 'both') {
         append('strongHit', band.html)
@@ -148,6 +151,16 @@ export function readResults(items: BodyItem[], roll: FoundRoll, idPrefix: string
       } else append(band.key, band.html)
       current = band.key
       listOpen = band.html.endsWith(':')
+    }
+    // "On a 10+, pick 2; on a 7-9, pick 1:" + a list (Burgle and every move like it; decided 2026-12-08,
+    // OQ 92 b): the list goes under the 10+ too, which then reads "Also pick 2:".
+    if (listOpen && bands.length > 1) {
+      for (const band of bands.slice(0, -1)) {
+        if (band.key === 'both' || band.key === current || !/\b(pick|choose) (\d+|one|two|three)$/i.test(plainText(band.html))) continue
+        const key = band.key
+        texts[key] = `${texts[key]}:`
+        alsoListed.push(key)
+      }
     }
   }
 
@@ -178,7 +191,10 @@ export function readResults(items: BodyItem[], roll: FoundRoll, idPrefix: string
       if (current === 'both') {
         append('strongHit', line)
         append('weakHit', line)
-      } else append(current, line)
+      } else {
+        for (const key of alsoListed) append(key, line)
+        append(current, line)
+      }
     } else if (current) list.push(item.html)
     else break
   }

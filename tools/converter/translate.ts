@@ -220,6 +220,11 @@ export class Translator {
     const cleaned = cleanInline(english)
     const found = this.exact.get(cleaned) ?? this.byPlain.get(plainText(cleaned)) ?? this.joined(cleaned) ?? this.prefix(cleaned)
     if (found) return found
+    // "Also pick 2:" the converter ended with a colon (a 10+ that picks from the list too): its line without it.
+    if (/[^:]:$/.test(cleaned)) {
+      const german = this.german(cleaned.slice(0, -1))
+      if (german !== undefined) return `${german.replace(/[:.]$/, '')}:`
+    }
     // A piece the converter started with a capital ("On a 10+, your maneuver…" → "Your maneuver…").
     const lowered = cleaned.replace(/^(\p{Lu})(?=\p{Ll})/u, (c) => c.toLowerCase())
     if (lowered !== cleaned) {

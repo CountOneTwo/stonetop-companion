@@ -3902,8 +3902,8 @@
           "id": "rule-1/results",
           "type": "results",
           "strongHit": {
-            "en": "It answers\nPick 1",
-            "de": "Antwortet es\nWähle 1"
+            "en": "It answers\nPick 1:\n• The answer is cryptic, vague, or lacking crucial context\n• It takes a long time—hours or even days—to get the answer\n• Your mind is left reeling; take disadvantage on your next roll",
+            "de": "Antwortet es\nWähle 1:\n• Die Antwort ist kryptisch, vage oder es fehlt ihr entscheidender Zusammenhang\n• Es dauert lange – Stunden oder sogar Tage –, bis die Antwort kommt\n• Dein Geist taumelt danach; du hast Nachteil auf deinen nächsten Wurf"
           },
           "weakHit": {
             "en": "It answers\nPick 2:\n• The answer is cryptic, vague, or lacking crucial context\n• It takes a long time—hours or even days—to get the answer\n• Your mind is left reeling; take disadvantage on your next roll",
@@ -5718,8 +5718,8 @@
             "de": "Erleidet dein Ziel diesen Schaden vollständig"
           },
           "weakHit": {
-            "en": "Your target suffers that harm but pick 1",
-            "de": "Erleidet dein Ziel diesen Schaden, aber wähle 1"
+            "en": "Your target suffers that harm but pick 1:\n• They suffer only half the harm's effects/damage\n• You fully suffer the unleashed harm (you can't divert it via Surrogate Suffering)\n• Mark a consequence",
+            "de": "Erleidet dein Ziel diesen Schaden, aber wähle 1:\n• Es erleidet nur die halbe Wirkung bzw. den halben Schaden\n• Du erleidest den entfesselten Schaden vollständig (du kannst ihn nicht über Stellvertretendes Leiden umleiten)\n• Kreuze eine Konsequenz an"
           },
           "miss": {
             "en": "They suffer that harm but all 3 are true:\n• They suffer only half the harm's effects/damage\n• You fully suffer the unleashed harm (you can't divert it via Surrogate Suffering)\n• Mark a consequence",

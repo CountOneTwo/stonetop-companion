@@ -55,6 +55,11 @@ describe('ticks and picks', () => {
     expect(pickedOptions(undefined, pickTwo)).toEqual(['c'])
     expect(pickedOptions([], pickTwo)).toEqual([])
   })
+
+  it('leaves out a pick of an option the content no longer has (the Initiates\' joined options, split 2026-12-08)', () => {
+    expect(pickedOptions(['comes-and-goes-in-the-wood'], pickOne)).toEqual([])
+    expect(pickedOptions(['gone', 'a'], pickTwo)).toEqual(['a'])
+  })
 })
 
 describe('tracks', () => {

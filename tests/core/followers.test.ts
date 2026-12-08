@@ -112,14 +112,15 @@ describe('picking 2 or 3 Initiates', () => {
 describe('the Initiates’ lines to pick', () => {
   const initiates = get('insert/initiates-of-danu')
   const line = (id: string) => initiates.blocks.find((b): b is ChoiceBlock => b.type === 'choice' && b.id === id)!
-  it('each line has a lead-in, and the options cut in two are whole again', () => {
+  it('each line has a lead-in, and the options are split as printed (OQ 94 a, 2026-12-08)', () => {
     expect(line('enfys/line-2').label).toEqual({ en: 'Age', de: 'Alter' })
     expect(line('afon/line-4').label).toEqual({ en: 'Their rites', de: 'Ihre Riten' })
     expect(line('afon/line-2').options.map((o) => o.label)).toEqual([
-      { en: 'comes and goes in the Wood', de: 'kommt und geht im Wald' },
+      { en: 'comes and goes', de: 'kommt und geht' },
+      { en: 'in the Wood', de: 'im Wald' },
       { en: 'a hut near town', de: 'eine Hütte nahe dem Dorf' },
     ])
-    expect(line('gwendyl/line-2').options.map((o) => o.label.en)).toEqual(['a big family has taken you in', 'lives alone'])
+    expect(line('gwendyl/line-2').options.map((o) => o.label.en)).toEqual(['a big family', 'has taken you in', 'lives alone'])
     expect(line('enfys/line-2').options.map((o) => o.label.de)).toEqual(['noch ein Kind', 'an der Schwelle', 'jung erwachsen'])
     expect(line('olwin/line-3').options[0].label).toEqual({ en: 'contrary', de: 'widerborstig' })
   })

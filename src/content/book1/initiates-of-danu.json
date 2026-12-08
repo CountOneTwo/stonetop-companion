@@ -467,10 +467,17 @@
           "pick": 1,
           "options": [
             {
-              "id": "comes-and-goes-in-the-wood",
+              "id": "comes-and-goes",
               "label": {
-                "en": "comes and goes in the Wood",
-                "de": "kommt und geht im Wald"
+                "en": "comes and goes",
+                "de": "kommt und geht"
+              }
+            },
+            {
+              "id": "in-the-wood",
+              "label": {
+                "en": "in the Wood",
+                "de": "im Wald"
               }
             },
             {
@@ -717,10 +724,17 @@
           "pick": 1,
           "options": [
             {
-              "id": "a-big-family-has-taken-you-in",
+              "id": "a-big-family",
               "label": {
-                "en": "a big family has taken you in",
-                "de": "eine große Familie hat dich aufgenommen"
+                "en": "a big family",
+                "de": "eine große Familie"
+              }
+            },
+            {
+              "id": "has-taken-you-in",
+              "label": {
+                "en": "has taken you in",
+                "de": "hat dich aufgenommen"
               }
             },
             {

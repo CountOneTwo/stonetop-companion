@@ -649,8 +649,8 @@
           "id": "results",
           "type": "results",
           "strongHit": {
-            "en": "Pick 2",
-            "de": "Wähle 2"
+            "en": "Pick 2:\n• You acquire ◇ provisions (1d6 uses)\n• You acquire an extra 1d6 uses of provisions\n• You discover something interesting or useful\n• You avoid danger or risk (else, there is some)",
+            "de": "Wähle 2:\n• Du erhältst ◇ Proviant (1d6 Anwendungen)\n• Du erhältst zusätzlich 1d6 Anwendungen Proviant\n• Du entdeckst etwas Interessantes oder Nützliches\n• Du entgehst Gefahr oder Risiko (andernfalls gibt es welche)"
           },
           "weakHit": {
             "en": "Pick 1:\n• You acquire ◇ provisions (1d6 uses)\n• You acquire an extra 1d6 uses of provisions\n• You discover something interesting or useful\n• You avoid danger or risk (else, there is some)",

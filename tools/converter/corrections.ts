@@ -285,18 +285,17 @@ export const playbookCorrections: Record<string, PlaybookCorrections> = {
       'tormented rites of... blood fire sacred union': ['tormented', 'blood', 'fire', 'sacred union'],
       'imperious rites of... iron secret naming winter': ['imperious', 'iron', 'secret naming', 'winter'],
     },
-    // Checked against the book (p. 145, 2026-12-06): "comes and goes in the Wood" and "a big family
-    // has taken you in" are one option each; the German of some lines split differently.
-    joinOptions: [
-      ['comes and goes', 'in the Wood'],
-      ['a big family', 'has taken you in'],
-    ],
+    // Split as printed (Book I p. 145, a box before each part; decided 2026-12-08, OQ 94 a, reversing the
+    // join of 2026-12-06): Afon "comes and goes / in the Wood / a hut near town", Gwendyl "a big family /
+    // has taken you in / lives alone". The German of some lines split differently.
     optionGerman: {
       'just a child': 'noch ein Kind',
       'on the cusp': 'an der Schwelle',
-      'comes and goes in the Wood': 'kommt und geht im Wald',
+      'comes and goes': 'kommt und geht',
+      'in the Wood': 'im Wald',
       'a hut near town': 'eine Hütte nahe dem Dorf',
-      'a big family has taken you in': 'eine große Familie hat dich aufgenommen',
+      'a big family': 'eine große Familie',
+      'has taken you in': 'hat dich aufgenommen',
       contrary: 'widerborstig',
     },
     optionTypos: { contary: 'contrary' },
@@ -309,8 +308,8 @@ export const playbookCorrections: Record<string, PlaybookCorrections> = {
     },
     lineGroups: {
       enfys: [3, 3, 4],
-      afon: [2, 3, { label: 'rites of...', count: 3 }],
-      gwendyl: [2, 4, { label: 'rites of...', count: 3 }],
+      afon: [3, 3, { label: 'rites of...', count: 3 }],
+      gwendyl: [3, 4, { label: 'rites of...', count: 3 }],
       olwin: [4, 4, { label: 'rites of...', count: 3 }],
       seren: [4, 3, { label: 'rites of...', count: 3 }],
     },

@@ -1658,8 +1658,8 @@
           "id": "results",
           "type": "results",
           "strongHit": {
-            "en": "Deal your damage and pick 2",
-            "de": "Verursache deinen Schaden und wähle 2"
+            "en": "Deal your damage and pick 2:\n• Deal +1d4 damage\n• Stop them from making noise/raising an alarm\n• Slip away before they can react\n• Create an opportunity; you or an ally gains advantage on the next move to act on it",
+            "de": "Verursache deinen Schaden und wähle 2:\n• Verursache +1d4 Schaden\n• Hindere ihn daran, Lärm zu machen oder Alarm zu schlagen\n• Verschwinde, ehe er reagieren kann\n• Schaffe eine Gelegenheit; du oder ein Verbündeter erhält Vorteil auf den nächsten Spielzug, um sie zu nutzen"
           },
           "weakHit": {
             "en": "Deal damage and pick 1:\n• Deal +1d4 damage\n• Stop them from making noise/raising an alarm\n• Slip away before they can react\n• Create an opportunity; you or an ally gains advantage on the next move to act on it",
@@ -1778,8 +1778,8 @@
           "id": "results",
           "type": "results",
           "strongHit": {
-            "en": "You make it back, and the GM says where you got to and what you learned.\nAlso pick 2",
-            "de": "Schaffst du es zurück, und die SL sagt, wohin du gelangt bist und was du erfahren hast.\nWähle zusätzlich 2"
+            "en": "You make it back, and the GM says where you got to and what you learned.\nAlso pick 2:\n• You got away clean, rousing no suspicion\n• You swiped something valuable (GM's choice)\n• You set something up to exploit on your return\n• Ask a Seek Insight question about what you saw",
+            "de": "Schaffst du es zurück, und die SL sagt, wohin du gelangt bist und was du erfahren hast.\nWähle zusätzlich 2:\n• Du bist sauber davongekommen und hast keinen Verdacht erregt\n• Du hast etwas Wertvolles stibitzt (Wahl der SL)\n• Du hast etwas vorbereitet, das du bei deiner Rückkehr ausnutzen kannst\n• Stelle eine Frage aus Erkenntnis suchen über das, was du gesehen hast"
           },
           "weakHit": {
             "en": "You make it back, and the GM says where you got to and what you learned.\nAlso pick 1:\n• You got away clean, rousing no suspicion\n• You swiped something valuable (GM's choice)\n• You set something up to exploit on your return\n• Ask a Seek Insight question about what you saw",
