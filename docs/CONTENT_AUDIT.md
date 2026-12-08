@@ -47,10 +47,10 @@ How (tools in the run's scratchpad, not in the project):
 | 26 | Monster making | monsterMaking.json | II 46, 98–101, 137–142, 298–304, 416–417, 432 | done | 8 types, 30 tables | 0 | 0 | 0 |
 | 27 | Major arcana | book2/major-arcana.json | II 540–575 | done | 69 | 3 | 3 | 0 |
 | 28 | Minor arcana | book2/minor-arcana.json | II 508–539 | done | 64 | 5 | 5 | 0 |
-| 29 | Monsters, part 1 | book2/monsters.json | II 25–125 | open | | | | |
-| 30 | Monsters, part 2 | book2/monsters.json | II 126–250 | open | | | | |
-| 31 | Monsters, part 3 | book2/monsters.json | II 251–375 | open | | | | |
-| 32 | Monsters, part 4 | book2/monsters.json | II 376–495 | open | | | | |
+| 29 | Monsters, part 1 | book2/monsters.json | II 25–125 | done | (all 181 in one pass) | 1 | 1 | 0 |
+| 30 | Monsters, part 2 | book2/monsters.json | II 126–250 | done | (see part 1) | 3 | 3 | 0 |
+| 31 | Monsters, part 3 | book2/monsters.json | II 251–375 | done | (see part 1) | 1 | 1 | 0 |
+| 32 | Monsters, part 4 | book2/monsters.json | II 376–495 | done | (see part 1) | 0 | 0 | 0 |
 | 33 | Places | book2/places.json | II 12–480 | open | | | | |
 
 Entries checked = the playbook entry plus its moves. The moves' insert hints (insertHints.json) are checked with the inserts.
@@ -79,3 +79,5 @@ Entries checked = the playbook entry plus its moves. The moves' insert hints (in
 21. **Results ending in "but"/"and"** ("… max HP); **but**" on Laoj Daveth's Galvanic Infusion, "… (see below); **but**" / "First pick 1; **and**" on Searing Touch, and, found with them, the Seeker's Improvise "…as if you'd unlocked it; and" and a Great Wood monster's "…found there; but"): the word that leads into the next band ("but on a 7-9") stayed at the end of the previous result. **Fixed** after the German (convert.ts, both languages), test added.
 22. **Thunderous Bellow** (p. 510): the last option read "Stagger a few steps away from you 6" (the card number glued on); **Opening the Way** (p. 517): "acquire a pouch of powdered cinnabar ◇ (1d4+8 uses…" — the book prints the ◇ before "pouch". **Fixed** (`entryTextFixes`, both languages), tests added.
 23. Checked and fine: every arcanum's and move's text word for word (tag order and the drawn ◇/○ aside); German numbers (the descriptions' sizes are converted to metric in German on purpose: "30 inches" → "75 cm"). Box counts on the consequence pages were checked on 2026-12-07 (OPEN_QUESTIONS 81) and not redone. *Kept as text, no dice button:* rolls printed inside a list or an unlock step (Spirits of the Herd and Shadow Magic "After choosing an effect, roll +CON…", Ice Weaving, Dancing Wind Spirit, Make Pliant the Stone's unlock "rolling +CON") — the text and bands are complete.
+24. **Monsters, "Special quality"** (Crinwin p. 61, Ceirwmawr p. 205, Tal-gerdwyr p. 209, Spirit-talker p. 235): the book prints the singular where a monster has one quality; the app always wrote "Special qualities". **Fixed** (monsters.ts uses the label as printed; the German follows, *Besondere Eigenschaft*), test added. (Monster changes from other fixes: a Great Wood monster's result ending in "but", finding 21; slash line breaks, finding 9.)
+25. Checked and fine: all 181 monsters' text word for word (each against its page and the pages around it; the hits left were column order and the tag line of the Rime Lord, which wraps into the damage line on p. 330); every monster's HP, armor and first damage die as parsed match its printed line; German numbers. The type icons, instincts and chapters were checked on 2026-12-06 and not redone.

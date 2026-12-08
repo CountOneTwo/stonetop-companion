@@ -176,7 +176,9 @@ export function convertMonsters(text: string, file: string, corrections: Monster
     blocks.push(stats)
     text('hp-armor', [hp && `<b>HP</b> ${hp}`, armor && `<b>Armor</b> ${armor}`].filter(Boolean).join('; '))
     if (damage) text('damage', `<b>Damage</b> ${damage}`)
-    if (special) text('special-qualities', `<b>Special qualities</b> ${special}`)
+    // "Special quality" or "Special qualities", as printed (Crinwin, Book II p. 61; content audit 2026-12-08).
+    const specialLabel = parts.find((p) => /^Special/.test(p.label))?.label ?? 'Special qualities'
+    if (special) text('special-qualities', `<b>${specialLabel}</b> ${special}`)
     let instincts = 0
     if (instinctPart) text(`instinct`, `<b>${instinctPart.label}</b> ${instinctPart.value}`), instincts++
 

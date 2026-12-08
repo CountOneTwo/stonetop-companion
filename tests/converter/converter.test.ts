@@ -922,6 +922,13 @@ describe('content audit against the books (2026-12-08)', () => {
     expect(minor).toContain('acquire a ◇ pouch of powdered cinnabar (1d4+8 uses, Value 2)')
   })
 
+  it('writes "Special quality" where a monster has only one (Book II pp. 61, 205, 209, 235)', () => {
+    const monsters = text('src/content/book2/monsters.json')
+    expect(monsters).toContain('<b>Special quality</b> climbs and jumps like a squirrel')
+    expect(monsters).toContain('<b>Special quality</b> extremely long neck')
+    expect(monsters).toContain('<b>Special qualities</b> spirit sight; telepathic')
+  })
+
   it('words the steading improvements as printed (Book I pp. 156–159)', () => {
     const steading = readFileSync(join(__dirname, '../../src/content/steading.json'), 'utf8')
     expect(steading).toContain('the steading marks diminished (disadvantage to Deploy, Muster, or Pull Together)')
