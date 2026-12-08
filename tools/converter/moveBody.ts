@@ -27,7 +27,8 @@ export const rollPattern = new RegExp(
 )
 // "On a 6- either way" (Trade & Barter: buying or selling) is one marker, the miss.
 // The Blessed's Wards & Bindings prints "on 10+" without the "a" (Book I p. 107; content audit 2026-12-08).
-const bandPattern = /(?:<b>\s*)?(on (?:a )?10\+|on a 7-9|on a 7–9|on a 7\+|on a 6-(?:\s+either way)?|either way)(?:\s*<\/b>)?/gi
+// "(as on a 7-9)" inside a result points back to a band, it isn't one (Ring of Daagon, Book II p. 561; content audit 2026-12-08).
+const bandPattern = /(?<!\(as\s+(?:<b>\s*)?)(?:<b>\s*)?(?<!\(as\s+)(on (?:a )?10\+|on a 7-9|on a 7–9|on a 7\+|on a 6-(?:\s+either way)?|either way)(?:\s*<\/b>)?/gi
 
 type BandKey = 'strongHit' | 'weakHit' | 'both' | 'miss' | 'eitherWay'
 
@@ -154,6 +155,16 @@ export function readResults(items: BodyItem[], roll: FoundRoll, idPrefix: string
     if (item.kind === 'stat-line') continue
     if (item.kind === 'paragraph') {
       const split = splitBands(item.html)
+      // A sentence between the list and the miss ("Whatever you choose, the effect lasts…" then "On a 6-, …":
+      // the Staff of the Lidless Orb, Book II p. 574; content audit 2026-12-08) doesn't end the results.
+      if (split.bands.length === 0 && !texts.miss && !/^(When|While|If|Whenever)\b/.test(plainText(item.html))) {
+        const next = items.slice(j + 1).find((later) => later.kind === 'paragraph')
+        const nextSplit = next ? splitBands(next.html) : undefined
+        if (nextSplit && plainText(nextSplit.before).trim() === '' && nextSplit.bands[0]?.key === 'miss') {
+          listOpen = false
+          continue
+        }
+      }
       // "Then, on a 10+, also pick 2; on a 7-9, also pick 1:" (the Fox's Burgle, Book I p. 110) goes on with the same results.
       if (split.bands.length === 0 || !/^(Then,?)?$/.test(plainText(split.before).trim())) break
       addBands(split.bands)

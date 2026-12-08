@@ -3890,7 +3890,7 @@
           "hidden": true
         },
         {
-          "id": "text-4",
+          "id": "rule-1/text-8",
           "type": "text",
           "style": "paragraph",
           "text": {
@@ -4027,7 +4027,16 @@
           "shape": "circle"
         },
         {
-          "id": "text-5",
+          "id": "rule-1/trigger",
+          "type": "trigger",
+          "text": {
+            "en": "When you <b><i>interrupt the idyllic afterlife of the Green Lord bound to the jar and demand that it change your form,</i></b>",
+            "de": "Wenn du <b><i>das idyllische Nachleben des an das Gefäß gebundenen Grünen Herrn störst und verlangst, dass er deine Gestalt verwandelt,</i></b>"
+          },
+          "hidden": true
+        },
+        {
+          "id": "rule-1/text-1",
           "type": "text",
           "style": "paragraph",
           "text": {
@@ -4037,7 +4046,7 @@
           "hidden": true
         },
         {
-          "id": "text-6",
+          "id": "rule-1/text-2",
           "type": "text",
           "style": "bullet",
           "text": {
@@ -4047,7 +4056,7 @@
           "hidden": true
         },
         {
-          "id": "text-7",
+          "id": "rule-1/text-3",
           "type": "text",
           "style": "bullet",
           "text": {
@@ -4057,7 +4066,7 @@
           "hidden": true
         },
         {
-          "id": "text-8",
+          "id": "rule-1/text-4",
           "type": "text",
           "style": "bullet",
           "text": {
@@ -4067,7 +4076,7 @@
           "hidden": true
         },
         {
-          "id": "text-9",
+          "id": "rule-1/text-5",
           "type": "text",
           "style": "bullet",
           "text": {
@@ -4077,7 +4086,7 @@
           "hidden": true
         },
         {
-          "id": "rule-1/text-1",
+          "id": "rule-1/text-6",
           "type": "text",
           "style": "paragraph",
           "text": {
@@ -4237,6 +4246,16 @@
           "hidden": true
         },
         {
+          "id": "rule-1/text-2",
+          "type": "text",
+          "style": "paragraph",
+          "text": {
+            "en": "The spell lasts until you dismiss it or until you roll a 6- on any move. While it lasts, you need not sleep and remain highly alert and focused—gain advantage on any rolls with WIS.",
+            "de": "Der Zauber hält an, bis du ihn beendest oder bei irgendeinem Spielzug eine 6- würfelst. Solange er anhält, musst du nicht schlafen und bleibst hellwach und konzentriert – erhalte Vorteil auf alle Würfe mit WIS."
+          },
+          "hidden": true
+        },
+        {
           "id": "rule-1/roll",
           "type": "roll",
           "stats": [
@@ -4248,27 +4267,17 @@
           "id": "rule-1/results",
           "type": "results",
           "strongHit": {
-            "en": "You absorb the power and gain 1d8 HP (even if this puts you above your max HP); <b>but</b>",
-            "de": "Du nimmst die Kraft auf und erhältst 1d8 HP (selbst wenn du damit über deine max. HP kommst); <b>aber</b>"
+            "en": "You absorb the power and gain 1d8 HP (even if this puts you above your max HP)",
+            "de": "Du nimmst die Kraft auf und erhältst 1d8 HP (selbst wenn du damit über deine max. HP kommst)"
           },
           "weakHit": {
-            "en": "You absorb the power and gain 1d8 HP (even if this puts you above your max HP); <b>but</b>\nThe aetherium is drained and crumbles into a chalky mass of verdigris.",
-            "de": "Du nimmst die Kraft auf und erhältst 1d8 HP (selbst wenn du damit über deine max. HP kommst); <b>aber</b>\nDas Ätherium ist erschöpft und zerfällt zu einer kreidigen Masse aus Grünspan."
+            "en": "You absorb the power and gain 1d8 HP (even if this puts you above your max HP)\nThe aetherium is drained and crumbles into a chalky mass of verdigris.",
+            "de": "Du nimmst die Kraft auf und erhältst 1d8 HP (selbst wenn du damit über deine max. HP kommst)\nDas Ätherium ist erschöpft und zerfällt zu einer kreidigen Masse aus Grünspan."
           },
           "hidden": true
         },
         {
           "id": "text-4",
-          "type": "text",
-          "style": "paragraph",
-          "text": {
-            "en": "The spell lasts until you dismiss it or until you roll a 6- on any move. While it lasts, you need not sleep and remain highly alert and focused—gain advantage on any rolls with WIS.",
-            "de": "Der Zauber hält an, bis du ihn beendest oder bei irgendeinem Spielzug eine 6- würfelst. Solange er anhält, musst du nicht schlafen und bleibst hellwach und konzentriert – erhalte Vorteil auf alle Würfe mit WIS."
-          },
-          "hidden": true
-        },
-        {
-          "id": "text-5",
           "type": "text",
           "style": "paragraph",
           "text": {
@@ -4278,7 +4287,7 @@
           "hidden": true
         },
         {
-          "id": "text-6",
+          "id": "text-5",
           "type": "text",
           "style": "paragraph",
           "text": {
@@ -5542,8 +5551,8 @@
           "id": "unlock-4",
           "type": "checkbox",
           "label": {
-            "en": "acquire a pouch of powdered cinnabar ◇ (1d4+8 uses, Value 2).",
-            "de": "besorge einen Beutel Zinnoberpulver ◇ (1d4+8 Anwendungen, Wert 2)."
+            "en": "acquire a ◇ pouch of powdered cinnabar (1d4+8 uses, Value 2).",
+            "de": "besorge einen ◇ Beutel Zinnoberpulver (1d4+8 Anwendungen, Wert 2)."
           }
         },
         {
@@ -7073,12 +7082,12 @@
           "id": "rule-1/results",
           "type": "results",
           "strongHit": {
-            "en": "Your hands blaze like white-hot iron (see below); <b>but</b>\nFirst pick 1; <b>and</b>",
-            "de": "Deine Hände lodern wie weißglühendes Eisen (siehe unten); <b>aber</b>\nWähle zuerst 1; <b>und</b>"
+            "en": "Your hands blaze like white-hot iron (see below)\nFirst pick 1",
+            "de": "Deine Hände lodern wie weißglühendes Eisen (siehe unten)\nWähle zuerst 1"
           },
           "weakHit": {
-            "en": "Your hands blaze like white-hot iron (see below); <b>but</b>\nFirst pick 2:\n• It takes minutes of intense focus\n• It burns your life force; lose 2d4 HP\n• The pain is terrible; mark a debility",
-            "de": "Deine Hände lodern wie weißglühendes Eisen (siehe unten); <b>aber</b>\nWähle zuerst 2:\n• Es braucht Minuten intensiver Konzentration\n• Es verbrennt deine Lebenskraft; verliere 2d4 HP\n• Der Schmerz ist furchtbar; kreuze eine Schwäche an"
+            "en": "Your hands blaze like white-hot iron (see below)\nFirst pick 2:\n• It takes minutes of intense focus\n• It burns your life force; lose 2d4 HP\n• The pain is terrible; mark a debility",
+            "de": "Deine Hände lodern wie weißglühendes Eisen (siehe unten)\nWähle zuerst 2:\n• Es braucht Minuten intensiver Konzentration\n• Es verbrennt deine Lebenskraft; verliere 2d4 HP\n• Der Schmerz ist furchtbar; kreuze eine Schwäche an"
           },
           "miss": {
             "en": "Whatever else the GM says, you cannot do this again until you Convalesce.",
@@ -7394,6 +7403,16 @@
           "hidden": true
         },
         {
+          "id": "rule-1/text-3",
+          "type": "text",
+          "style": "paragraph",
+          "text": {
+            "en": "Your flesh can bind a number of souls equal to your CON. They manifest in dreams and struggle for control when your mind or body are weak. Write their names here:",
+            "de": "Dein Fleisch kann so viele Seelen binden, wie deine CON beträgt. Sie zeigen sich in Träumen und ringen um die Kontrolle, wenn dein Geist oder Körper schwach ist. Schreib ihre Namen hier auf:"
+          },
+          "hidden": true
+        },
+        {
           "id": "rule-1/roll",
           "type": "roll",
           "stats": [
@@ -7416,16 +7435,6 @@
         },
         {
           "id": "text-5",
-          "type": "text",
-          "style": "paragraph",
-          "text": {
-            "en": "Your flesh can bind a number of souls equal to your CON. They manifest in dreams and struggle for control when your mind or body are weak. Write their names here:",
-            "de": "Dein Fleisch kann so viele Seelen binden, wie deine CON beträgt. Sie zeigen sich in Träumen und ringen um die Kontrolle, wenn dein Geist oder Körper schwach ist. Schreib ihre Namen hier auf:"
-          },
-          "hidden": true
-        },
-        {
-          "id": "text-6",
           "type": "text",
           "style": "paragraph",
           "text": {
@@ -8104,7 +8113,16 @@
           "shape": "circle"
         },
         {
-          "id": "text-3",
+          "id": "rule-1/trigger",
+          "type": "trigger",
+          "text": {
+            "en": "When you <b><i>spend supplies (Value 2) and a full</i></b>",
+            "de": "Wenn du <b><i>Vorräte (Wert 2) und eine ganze</i></b>"
+          },
+          "hidden": true
+        },
+        {
+          "id": "rule-1/text-1",
           "type": "text",
           "style": "paragraph",
           "text": {
@@ -8114,7 +8132,7 @@
           "hidden": true
         },
         {
-          "id": "text-4",
+          "id": "rule-1/text-2",
           "type": "text",
           "style": "paragraph",
           "text": {
@@ -8124,12 +8142,52 @@
           "hidden": true
         },
         {
-          "id": "rule-1/text-1",
+          "id": "rule-1/text-3",
           "type": "text",
           "style": "paragraph",
           "text": {
             "en": "<b><i>all the while,</i></b> roll +WIS. No matter what, you've damaged your voice (mark a status above) but made a thing of true beauty (Value 4). <b>On a 10+</b>, pick 1, or 2 and further damage your voice; <b>on a 7-9</b>, pick 1 and further damage your voice.",
             "de": "<b><i>singst,</i></b> würfle +WIS. Was auch immer geschieht, du hast deiner Stimme geschadet (kreuze oben einen Zustand an), aber ein Ding von wahrer Schönheit geschaffen (Wert 4). <b>Bei 10+</b> wähle 1, oder 2 und schade deiner Stimme weiter; <b>bei 7-9</b> wähle 1 und schade deiner Stimme weiter."
+          },
+          "hidden": true
+        },
+        {
+          "id": "rule-1/text-4",
+          "type": "text",
+          "style": "bullet",
+          "text": {
+            "en": "Its beauty will persist through the ages",
+            "de": "Seine Schönheit überdauert die Zeitalter"
+          },
+          "hidden": true
+        },
+        {
+          "id": "rule-1/text-5",
+          "type": "text",
+          "style": "bullet",
+          "text": {
+            "en": "It eases pain and lifts grief",
+            "de": "Es lindert Schmerz und hebt die Trauer"
+          },
+          "hidden": true
+        },
+        {
+          "id": "rule-1/text-6",
+          "type": "text",
+          "style": "bullet",
+          "text": {
+            "en": "It inspires others to better themselves",
+            "de": "Es spornt andere an, sich zu bessern"
+          },
+          "hidden": true
+        },
+        {
+          "id": "rule-1/text-7",
+          "type": "text",
+          "style": "paragraph",
+          "text": {
+            "en": "<b>On a 6-</b>, it stokes greed in those who see it and fear in those who own it, worse if those qualities were already there. Expect bloodshed.",
+            "de": "<b>Bei 6-</b> schürt es Gier bei denen, die es sehen, und Furcht bei denen, die es besitzen, und noch schlimmer, wenn diese Eigenschaften schon vorhanden waren. Rechne mit Blutvergießen."
           },
           "hidden": true
         },
@@ -8152,50 +8210,28 @@
             "en": "Pick 1 and further damage your voice.",
             "de": "Wähle 1 und schade deiner Stimme weiter."
           },
-          "hidden": true
-        },
-        {
-          "id": "text-5",
-          "type": "text",
-          "style": "bullet",
-          "text": {
-            "en": "Its beauty will persist through the ages",
-            "de": "Seine Schönheit überdauert die Zeitalter"
+          "miss": {
+            "en": "It stokes greed in those who see it and fear in those who own it, worse if those qualities were already there. Expect bloodshed.",
+            "de": "Schürt es Gier bei denen, die es sehen, und Furcht bei denen, die es besitzen, und noch schlimmer, wenn diese Eigenschaften schon vorhanden waren. Rechne mit Blutvergießen."
           },
+          "list": [
+            {
+              "en": "Its beauty will persist through the ages",
+              "de": "Seine Schönheit überdauert die Zeitalter"
+            },
+            {
+              "en": "It eases pain and lifts grief",
+              "de": "Es lindert Schmerz und hebt die Trauer"
+            },
+            {
+              "en": "It inspires others to better themselves",
+              "de": "Es spornt andere an, sich zu bessern"
+            }
+          ],
           "hidden": true
         },
         {
-          "id": "text-6",
-          "type": "text",
-          "style": "bullet",
-          "text": {
-            "en": "It eases pain and lifts grief",
-            "de": "Es lindert Schmerz und hebt die Trauer"
-          },
-          "hidden": true
-        },
-        {
-          "id": "text-7",
-          "type": "text",
-          "style": "bullet",
-          "text": {
-            "en": "It inspires others to better themselves",
-            "de": "Es spornt andere an, sich zu bessern"
-          },
-          "hidden": true
-        },
-        {
-          "id": "text-8",
-          "type": "text",
-          "style": "paragraph",
-          "text": {
-            "en": "<b>On a 6-</b>, it stokes greed in those who see it and fear in those who own it, worse if those qualities were already there. Expect bloodshed.",
-            "de": "<b>Bei 6-</b> schürt es Gier bei denen, die es sehen, und Furcht bei denen, die es besitzen, und noch schlimmer, wenn diese Eigenschaften schon vorhanden waren. Rechne mit Blutvergießen."
-          },
-          "hidden": true
-        },
-        {
-          "id": "text-9",
+          "id": "text-3",
           "type": "text",
           "style": "paragraph",
           "text": {
@@ -8744,6 +8780,16 @@
           "hidden": true
         },
         {
+          "id": "rule-1/text-4",
+          "type": "text",
+          "style": "paragraph",
+          "text": {
+            "en": "So long as you hold Breath, you are unfazed and unharmed by extreme cold. Spend 1 Breath to go without air for as long as an hour.",
+            "de": "Solange du Atem hältst, macht dir extreme Kälte nichts aus und schadet dir nicht. Gib 1 Atem aus, um bis zu eine Stunde lang ohne Luft auszukommen."
+          },
+          "hidden": true
+        },
+        {
           "id": "rule-1/roll",
           "type": "roll",
           "stats": [
@@ -8766,16 +8812,6 @@
         },
         {
           "id": "text-3",
-          "type": "text",
-          "style": "paragraph",
-          "text": {
-            "en": "So long as you hold Breath, you are unfazed and unharmed by extreme cold. Spend 1 Breath to go without air for as long as an hour.",
-            "de": "Solange du Atem hältst, macht dir extreme Kälte nichts aus und schadet dir nicht. Gib 1 Atem aus, um bis zu eine Stunde lang ohne Luft auszukommen."
-          },
-          "hidden": true
-        },
-        {
-          "id": "text-4",
           "type": "text",
           "style": "paragraph",
           "text": {
@@ -9912,6 +9948,16 @@
           "hidden": true
         },
         {
+          "id": "rule-1/text-6",
+          "type": "text",
+          "style": "paragraph",
+          "text": {
+            "en": "Whatever you learn, it is limited by and filtered through the senses the forest.",
+            "de": "Was auch immer du erfährst, es ist durch die Sinne des Waldes begrenzt und gefiltert."
+          },
+          "hidden": true
+        },
+        {
           "id": "rule-1/roll",
           "type": "roll",
           "stats": [
@@ -9948,16 +9994,6 @@
               "de": "Du treibst nur etwa eine Stunde umher (sonst den ganzen Tag)"
             }
           ],
-          "hidden": true
-        },
-        {
-          "id": "text-3",
-          "type": "text",
-          "style": "paragraph",
-          "text": {
-            "en": "Whatever you learn, it is limited by and filtered through the senses the forest.",
-            "de": "Was auch immer du erfährst, es ist durch die Sinne des Waldes begrenzt und gefiltert."
-          },
           "hidden": true
         }
       ],
@@ -10391,8 +10427,8 @@
           "type": "text",
           "style": "bullet",
           "text": {
-            "en": "Stagger a few steps away from you 6",
-            "de": "Ein paar Schritte von dir wegtaumeln 6"
+            "en": "Stagger a few steps away from you",
+            "de": "Ein paar Schritte von dir wegtaumeln"
           },
           "hidden": true
         },
@@ -10425,8 +10461,8 @@
               "de": "Für ein paar Augenblicke taub und orientierungslos sein"
             },
             {
-              "en": "Stagger a few steps away from you 6",
-              "de": "Ein paar Schritte von dir wegtaumeln 6"
+              "en": "Stagger a few steps away from you",
+              "de": "Ein paar Schritte von dir wegtaumeln"
             }
           ],
           "hidden": true

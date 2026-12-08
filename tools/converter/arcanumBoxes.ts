@@ -28,9 +28,13 @@ type Fix = {
   toCheckbox?: boolean
   /** The block is replaced by these (built from it). */
   replace?: (block: Block) => Block[]
+  /** The results block gets its miss from this text block ("<b>On a 6-</b>, …"), which stays as printed. */
+  missFrom?: string
 }
 
 export const boxFixes: Fix[] = [
+  // The roll's line also holds the Acumen circles, which split the rule: its "On a 6-, …" (p. 546) is the miss (content audit 2026-12-08).
+  { entry: 'arcanum/norubas-ice-sphere', block: 'rule-1/results', missFrom: 'text-12' },
   // Printed as 3 blood drops under "(to a maximum of 3):", lost in the extraction (p. 558).
   { entry: 'arcanum/red-scepter', block: 'text-4', track: { id: 'charge', en: 'Charge', de: 'Ladung', maximum: 3 } },
   // 3 drops under "hold 1 Conduit (max 1 Conduit, at least to start)"; Greater Conduit raises the max to 3 (p. 570).
@@ -144,6 +148,16 @@ export function arcanumBoxes(entries: Entry[]): string[] {
       continue
     }
     let block = entry.blocks[index]
+    if (fix.missFrom) {
+      const source = entry.blocks.find((b) => b.id === fix.missFrom)
+      if (block.type !== 'results' || source?.type !== 'text') {
+        missing.push(`${fix.entry}#${fix.missFrom}`)
+        continue
+      }
+      const cut = (s: string) => s.replace(/^<b>(On a|Bei) 6-<\/b>,?\s*/, '').replace(/^(\p{Ll})/u, (c) => c.toUpperCase())
+      entry.blocks[index] = { ...block, miss: { en: cut(source.text.en), ...(source.text.de ? { de: cut(source.text.de) } : {}) } }
+      continue
+    }
     if (fix.replace) {
       entry.blocks.splice(index, 1, ...fix.replace(block))
       continue

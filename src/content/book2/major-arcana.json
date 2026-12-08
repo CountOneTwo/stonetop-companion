@@ -3902,12 +3902,12 @@
           "id": "rule-1/results",
           "type": "results",
           "strongHit": {
-            "en": "It answers but\nPick 1",
-            "de": "Antwortet es, aber\nWähle 1"
+            "en": "It answers\nPick 1",
+            "de": "Antwortet es\nWähle 1"
           },
           "weakHit": {
-            "en": "It answers but\nPick 2:\n• The answer is cryptic, vague, or lacking crucial context\n• It takes a long time—hours or even days—to get the answer\n• Your mind is left reeling; take disadvantage on your next roll",
-            "de": "Antwortet es, aber\nWähle 2:\n• Die Antwort ist kryptisch, vage oder es fehlt ihr entscheidender Zusammenhang\n• Es dauert lange – Stunden oder sogar Tage –, bis die Antwort kommt\n• Dein Geist taumelt danach; du hast Nachteil auf deinen nächsten Wurf"
+            "en": "It answers\nPick 2:\n• The answer is cryptic, vague, or lacking crucial context\n• It takes a long time—hours or even days—to get the answer\n• Your mind is left reeling; take disadvantage on your next roll",
+            "de": "Antwortet es\nWähle 2:\n• Die Antwort ist kryptisch, vage oder es fehlt ihr entscheidender Zusammenhang\n• Es dauert lange – Stunden oder sogar Tage –, bis die Antwort kommt\n• Dein Geist taumelt danach; du hast Nachteil auf deinen nächsten Wurf"
           },
           "miss": {
             "en": "Choose 1:\n• It wastes your time with irrelevant histories and data\n• It answers now, but refuses to answer further questions until you make progress towards restoring its body (or, if its body is assembled, until you pay its Cost).",
@@ -4322,6 +4322,10 @@
           "weakHit": {
             "en": "Hold 1. While acting on the GM's answer, you can spend Acumen 1-for-1 to:",
             "de": "Halte 1. Während du nach der Antwort der SL handelst, kannst du Scharfsinn 1 zu 1 ausgeben, um:"
+          },
+          "miss": {
+            "en": "Your connection to your body weakens—mark a debility and mark 1 circle. The debility lasts until you spend a few days living wholly in your body and averting your gaze from the Ice Sphere.",
+            "de": "Wird die Verbindung zu deinem Körper schwächer – kreuze eine Schwächung und 1 Kreis an. Die Schwächung hält an, bis du ein paar Tage ganz in deinem Körper lebst und den Blick von der Eissphäre abwendest."
           }
         },
         {
@@ -6274,12 +6278,12 @@
             "de": "Gehen sie, sofort"
           },
           "weakHit": {
-            "en": "They go, but take their time and likely do some harm on their way\n); otherwise, this batch breaks free of your control and are no longer followers.",
-            "de": "Sie gehen, lassen sich aber Zeit und richten auf dem Weg wahrscheinlich Schaden an\n); andernfalls entzieht sich dieser Trupp deiner Kontrolle und sind keine Gefolgsleute mehr."
+            "en": "They go, but take their time and likely do some harm on their way",
+            "de": "Gehen sie, lassen sich aber Zeit und richten auf dem Weg wahrscheinlich Schaden an"
           },
           "miss": {
-            "en": "Spend their Loyalty or mark a consequence and they'll eventually go (as",
-            "de": "Gib ihre Loyalität aus oder kreuze eine Konsequenz an, und sie gehen irgendwann (wie"
+            "en": "Spend their Loyalty or mark a consequence and they'll eventually go (as on a 7-9); otherwise, this batch breaks free of your control and are no longer followers.",
+            "de": "Gib ihre Loyalität aus oder kreuze eine Konsequenz an, dann gehen sie irgendwann (wie bei 7-9); andernfalls entzieht sich dieser Schwung deiner Kontrolle und sie sind keine Gefolgsleute mehr."
           },
           "hidden": true
         },
@@ -7298,6 +7302,24 @@
           }
         },
         {
+          "id": "rule-1/text-6",
+          "type": "text",
+          "style": "paragraph",
+          "text": {
+            "en": "Whatever you choose, the effect lasts until you open your eyes or let go of the staff.",
+            "de": "Was du auch wählst, die Wirkung hält an, bis du die Augen öffnest oder den Stab loslässt."
+          }
+        },
+        {
+          "id": "rule-1/text-7",
+          "type": "text",
+          "style": "paragraph",
+          "text": {
+            "en": "<b>On a 6-</b>, the orb shows you a terrible vision of some distant time or place. Mark 1 (or see below) and ask the GM what you see. While the vision lasts, you are oblivious to the world around you and have disadvantage on your first roll after coming to.",
+            "de": "<b>Bei 6-</b> zeigt dir die Kugel eine schreckliche Vision einer fernen Zeit oder eines fernen Ortes. Kreuze 1 an (oder siehe unten) und frag die SL, was du siehst. Solange die Vision andauert, nimmst du die Welt um dich herum nicht wahr und hast Nachteil auf deinen ersten Wurf, nachdem du wieder zu dir kommst."
+          }
+        },
+        {
           "id": "rule-1/roll",
           "type": "roll",
           "stats": [
@@ -7314,6 +7336,10 @@
           "weakHit": {
             "en": "Choose 1.",
             "de": "Wähle 1."
+          },
+          "miss": {
+            "en": "The orb shows you a terrible vision of some distant time or place. Mark 1 (or see below) and ask the GM what you see. While the vision lasts, you are oblivious to the world around you and have disadvantage on your first roll after coming to.",
+            "de": "Zeigt dir die Kugel eine schreckliche Vision einer fernen Zeit oder eines fernen Ortes. Kreuze 1 an (oder siehe unten) und frag die SL, was du siehst. Solange die Vision andauert, nimmst du die Welt um dich herum nicht wahr und hast Nachteil auf deinen ersten Wurf, nachdem du wieder zu dir kommst."
           },
           "list": [
             {
@@ -7335,24 +7361,6 @@
           ]
         },
         {
-          "id": "text-4",
-          "type": "text",
-          "style": "paragraph",
-          "text": {
-            "en": "Whatever you choose, the effect lasts until you open your eyes or let go of the staff.",
-            "de": "Was du auch wählst, die Wirkung hält an, bis du die Augen öffnest oder den Stab loslässt."
-          }
-        },
-        {
-          "id": "text-5",
-          "type": "text",
-          "style": "paragraph",
-          "text": {
-            "en": "<b>On a 6-</b>, the orb shows you a terrible vision of some distant time or place. Mark 1 (or see below) and ask the GM what you see. While the vision lasts, you are oblivious to the world around you and have disadvantage on your first roll after coming to.",
-            "de": "<b>Bei 6-</b> zeigt dir die Kugel eine schreckliche Vision einer fernen Zeit oder eines fernen Ortes. Kreuze 1 an (oder siehe unten) und frag die SL, was du siehst. Solange die Vision andauert, nimmst du die Welt um dich herum nicht wahr und hast Nachteil auf deinen ersten Wurf, nachdem du wieder zu dir kommst."
-          }
-        },
-        {
           "id": "marks",
           "type": "track",
           "label": {
@@ -7364,7 +7372,7 @@
           "shape": "circle"
         },
         {
-          "id": "text-6",
+          "id": "text-4",
           "type": "text",
           "style": "paragraph",
           "text": {
@@ -7373,7 +7381,7 @@
           }
         },
         {
-          "id": "text-7",
+          "id": "text-5",
           "type": "text",
           "style": "paragraph",
           "text": {

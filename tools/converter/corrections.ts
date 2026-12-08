@@ -198,6 +198,12 @@ export type RepeatPart = {
 export const entryTextFixes: Record<string, { en: [string, string]; de?: [string, string] }[]> = {
   // "mark an additional small item/slot (□)" (Book I p. 326): the source lost the box.
   'move/have-what-you-need': [{ en: ['small item/slot ( )', 'small item/slot (□)'], de: ['Feld ( ) anzukreuzen', 'Feld (□) anzukreuzen'] }],
+  // The card's number ("front 6 back") was glued to the last option (Book II p. 510).
+  'arcanum/thunderous-bellow': [{ en: ['Stagger a few steps away from you 6', 'Stagger a few steps away from you'], de: ['Ein paar Schritte von dir wegtaumeln 6', 'Ein paar Schritte von dir wegtaumeln'] }],
+  // "… acquire a ◇ pouch of powdered cinnabar (1d4+8 uses, Value 2)" (Book II p. 517): the ◇ stands before the pouch.
+  'arcanum/opening-the-way': [
+    { en: ['acquire a pouch of powdered cinnabar ◇ (1d4+8 uses', 'acquire a ◇ pouch of powdered cinnabar (1d4+8 uses'], de: ['besorge einen Beutel Zinnoberpulver ◇ (1d4+8', 'besorge einen ◇ Beutel Zinnoberpulver (1d4+8'] },
+  ],
 }
 
 /**

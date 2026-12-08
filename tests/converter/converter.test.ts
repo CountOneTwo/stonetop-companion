@@ -905,6 +905,23 @@ describe('content audit against the books (2026-12-08)', () => {
     expect(JSON.stringify(move('src/content/book1/the-seeker.json', 'playbook/the-seeker').blocks)).not.toContain('follow-up question of your choice')
   })
 
+  it('reads the arcana results as printed (Book II pp. 510–574)', () => {
+    const arcana = [...JSON.parse(text('src/content/book2/major-arcana.json')).entries, ...JSON.parse(text('src/content/book2/minor-arcana.json')).entries] as Entry[]
+    const results = (id: string, n = 0) => arcana.find((e) => e.id === id)!.blocks.filter((b) => b.type === 'results')[n] as Extract<Block, { type: 'results' }>
+    // "(as on a 7-9)" inside the miss is no band of its own.
+    expect(results('arcanum/ring-of-daagon').miss?.en).toBe("Spend their Loyalty or mark a consequence and they'll eventually go (as on a 7-9); otherwise, this batch breaks free of your control and are no longer followers.")
+    expect(results('arcanum/ring-of-daagon').weakHit?.en).toBe('They go, but take their time and likely do some harm on their way')
+    // A miss printed after the list (and after a sentence between).
+    expect(results('arcanum/staff-of-the-lidless-orb').miss?.en).toMatch(/^The orb shows you a terrible vision/)
+    expect(results('arcanum/sublime-words').miss?.en).toMatch(/^It stokes greed/)
+    expect(results('arcanum/norubas-ice-sphere').miss?.en).toMatch(/^Your connection to your body weakens/)
+    // No band ends in the "but"/"and" that leads into the next one.
+    expect(JSON.stringify(arcana.flatMap((e) => e.blocks.filter((b) => b.type === 'results')))).not.toMatch(/(<b>)?(but|and)(<\/b>)?(\\n|")/)
+    const minor = text('src/content/book2/minor-arcana.json')
+    expect(minor).toContain('"Stagger a few steps away from you"')
+    expect(minor).toContain('acquire a ◇ pouch of powdered cinnabar (1d4+8 uses, Value 2)')
+  })
+
   it('words the steading improvements as printed (Book I pp. 156–159)', () => {
     const steading = readFileSync(join(__dirname, '../../src/content/steading.json'), 'utf8')
     expect(steading).toContain('the steading marks diminished (disadvantage to Deploy, Muster, or Pull Together)')

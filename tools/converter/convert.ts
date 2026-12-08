@@ -150,6 +150,24 @@ export function convertAll(readSource: (path: string) => string): { outputs: Map
     if (!translator.addFile(readSource(path), readSource(`de/${path}`))) translationFlags.push({ file: `de/${path}`, message: 'the German file does not match the English one line for line' })
   }
   translator.translate(allEntries)
+  // "…max HP); <b>but on a 7-9</b>, …", "First pick 1; <b>and on a 10+</b>": a result line ending in the word
+  // that leads into the next band drops it (Laoj Daveth's Galvanic Infusion; content audit 2026-12-08).
+  const dangling = { en: /[;,]?\s*(<b>)?\s*(?<!\p{L})(but|and)\s*(<\/b>)?\s*$/u, de: /[;,]?\s*(<b>)?\s*(?<!\p{L})(aber|und|doch)\s*(<\/b>)?\s*$/u }
+  const eachResults = (blocks: Block[]) => {
+    for (const block of blocks) {
+      if (block.type === 'results') {
+        for (const key of ['strongHit', 'weakHit', 'miss', 'eitherWay'] as const) {
+          const text = block[key]
+          if (!text) continue
+          const trim = (s: string, lang: 'en' | 'de') => s.split('\n').map((line) => line.replace(dangling[lang], '')).join('\n')
+          block[key] = { en: trim(text.en, 'en'), ...(text.de ? { de: trim(text.de, 'de') } : {}) }
+        }
+      }
+      if (block.type === 'choice') for (const option of block.options) eachResults(option.details ?? [])
+      if (block.type === 'repeat') eachResults(block.blocks)
+    }
+  }
+  for (const entry of allEntries) eachResults(entry.blocks)
   // "instinct/ tags/traits", "consequences/ requirements": a line broken after a slash left a space
   // (the book prints "instinct/tags/traits"); "w/ advantage" in monsters' damage is printed so (content audit 2026-12-08).
   eachText(allEntries, (text) => {

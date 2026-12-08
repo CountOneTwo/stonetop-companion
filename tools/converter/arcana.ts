@@ -255,7 +255,13 @@ export function convertArcanum(text: string, file: string): ArcanumResult {
     }
     // Rules: "When you …" starts one; its results and lists belong to it.
     const startsRule = kind === 'paragraph' && /^(When|While|If|Whenever)\b/.test(plain)
-    const continuesRule = group.length > 0 && (kind !== 'paragraph' || /^(on a|On a|<b>on a)/.test(plain) || /^<b>[Oo]n a/.test(h) || /:$/.test(plainText(group[group.length - 1].html)))
+    // A rolling rule also keeps a plain sentence after its list, so a miss printed after it is still its own
+    // ("Whatever you choose, …" then "On a 6-, …"; content audit 2026-12-08).
+    const rolls = group.some((item) => /\broll \+/i.test(plainText(item.html)))
+    const continuesRule =
+      group.length > 0 &&
+      // A sentence the source broke over lines ("When you spend supplies (Value 2) and a full" / "season a-crafting…").
+      (kind !== 'paragraph' || /^(on a|On a|<b>on a)/.test(plain) || !/[.!?:)"”]$/.test(plainText(group[group.length - 1].html).trim()) || /^<b>[Oo]n a/.test(h) || /:$/.test(plainText(group[group.length - 1].html)) || (rolls && !startsRule && !group.some((item) => /^(<b>)?[Oo]n a 6-/.test(item.html))))
     if (startsRule || !continuesRule) flushGroup()
     group.push({ kind, html: h, line: m.line })
     if (!startsRule && !continuesRule && kind === 'paragraph') flushGroup()

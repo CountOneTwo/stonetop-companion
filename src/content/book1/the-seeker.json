@@ -2669,12 +2669,12 @@
           "id": "results",
           "type": "results",
           "strongHit": {
-            "en": "You get it to work this once—trigger the move or use the option as if you'd unlocked it; and\nAlso mark one step towards unlocking the arcanum's mysteries.",
-            "de": "Bringst du es dieses eine Mal zum Laufen – löse den Spielzug aus oder nutze die Option, als hättest du sie freigeschaltet; und\nKreuze außerdem einen Schritt zur Entschlüsselung der Geheimnisse des Arkanums an."
+            "en": "You get it to work this once—trigger the move or use the option as if you'd unlocked it\nAlso mark one step towards unlocking the arcanum's mysteries.",
+            "de": "Bringst du es dieses eine Mal zum Laufen – löse den Spielzug aus oder nutze die Option, als hättest du sie freigeschaltet\nKreuze außerdem einen Schritt zur Entschlüsselung der Geheimnisse des Arkanums an."
           },
           "weakHit": {
-            "en": "You get it to work this once—trigger the move or use the option as if you'd unlocked it; and",
-            "de": "Bringst du es dieses eine Mal zum Laufen – löse den Spielzug aus oder nutze die Option, als hättest du sie freigeschaltet; und"
+            "en": "You get it to work this once—trigger the move or use the option as if you'd unlocked it",
+            "de": "Bringst du es dieses eine Mal zum Laufen – löse den Spielzug aus oder nutze die Option, als hättest du sie freigeschaltet"
           }
         }
       ],
