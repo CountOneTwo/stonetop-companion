@@ -150,10 +150,10 @@
     {/if}
   </div>
 
-  {#snippet side()}
+  {#snippet side(sheet = false)}
     {#if opened}
       {@const entry = opened}
-      <aside class="side" aria-label={textIn(entry.name, lang)}>
+      <aside class="side" class:sheet aria-label={textIn(entry.name, lang)}>
         <div class="side-bar">
           <span class="muted">{t(`finder.entry.${entry.kind}`)}</span>
           <button type="button" class="quiet" aria-label={t('dice.close')} title={t('dice.close')} onclick={() => (boards.opened = undefined)}>✕</button>
@@ -179,7 +179,8 @@
       {@render side()}
     </div>
   {:else}
-    {@render side()}
+    <!-- Phones: the side view sits at the bottom of the screen like the dialogs (step 8.6 review). -->
+    {@render side(true)}
     <!-- Phones: the board as a list (GM_SCREEN.md, INTERFACE.md B1). -->
     <div class="list">
       {#each listOrder(board.cards) as card (card.id)}
@@ -241,6 +242,17 @@
     background: var(--color-card);
     padding: var(--space-2);
     margin-bottom: var(--space-2);
+  }
+  .side.sheet {
+    position: fixed;
+    left: var(--space-2);
+    right: var(--space-2);
+    bottom: var(--space-2);
+    max-height: 70vh;
+    overflow-y: auto;
+    z-index: 30;
+    margin: 0;
+    box-shadow: 0 -4px 16px rgb(0 0 0 / 0.35);
   }
   .with-side .side {
     height: calc(100vh - 13rem);

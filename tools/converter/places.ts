@@ -209,8 +209,23 @@ export function convertPlace(text: string, file: string, name: string, monsterId
   return { entry, flags: flags.flags, subheadings, values }
 }
 
-/** After the German: sub-headings in bold, value rows with their value ("· 2"). */
+/**
+ * Place names the source's German gets wrong as a name (a case ending, a missing article, "Der Eintrag
+ * zum Vorgebirge" for "The Foothills"): set by hand (OPEN_QUESTIONS 91).
+ */
+const germanNames: Record<string, string> = {
+  'The Foothills': 'Das Vorgebirge',
+  'The Golden Oak': 'Die Goldene Eiche',
+  'Huffel Peaks': 'Die Huffelgipfel',
+  'The Labyrinth': 'Das Labyrinth',
+  'Lygos and the South': 'Lygos und der Süden',
+  'The Flats': 'Das Flachland',
+}
+
+/** After the German: sub-headings in bold, value rows with their value ("· 2"), names fixed. */
 export function finishPlace(result: PlaceResult): void {
+  const name = germanNames[result.entry.name.en]
+  if (name) result.entry.name = { ...result.entry.name, de: name }
   const both = (block: TextBlock, change: (s: string) => string) => {
     block.text = { en: change(block.text.en), ...(block.text.de ? { de: change(block.text.de) } : {}) }
   }

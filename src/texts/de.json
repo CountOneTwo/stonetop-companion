@@ -935,5 +935,6 @@
   "library.newName.location": "Neuer Ort",
   "library.word.location": "Was hier ist, wer hier lebt, was hier vor sich geht.",
   "boards.suggestions": "Hier erwähnt:",
-  "boards.suggestAttach": "{name} an diese Karte hängen"
+  "boards.suggestAttach": "{name} an diese Karte hängen",
+  "boards.suggestMore": "+{count} weitere"
 }

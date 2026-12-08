@@ -88,6 +88,8 @@
   })
   const sized = $derived(free && card.height !== undefined && !card.collapsed)
   /** What a pinned place mentions and isn't attached yet (shown while the card is open). */
+  /** Many mentions (the Steplands name 17): the first six, then "+11 more". */
+  let allSuggested = $state(false)
   const suggested = $derived(entry && !card.collapsed ? attachSuggestions(entry, (card.attachments ?? []).map((a) => a.entryId), (id) => !!getEntry(id)).map((id) => getEntry(id)!) : [])
 </script>
 
@@ -168,12 +170,13 @@
   {#if suggested.length}
     <div class="chips suggestions" aria-label={t('boards.suggestions')}>
       <span class="muted">{t('boards.suggestions')}</span>
-      {#each suggested as mention (mention.id)}
+      {#each allSuggested ? suggested : suggested.slice(0, 6) as mention (mention.id)}
         {@const name = textIn(mention.name, lang)}
         <span class="chip suggest">
           <button type="button" class="open" title={t('boards.suggestAttach', { name })} onpointerdown={(event) => event.stopPropagation()} onclick={() => boards.attach(boardId, card.id, mention.id)}>+ <span aria-hidden="true">{chipIcon(mention.kind)}</span> {name}</button>
         </span>
       {/each}
+      {#if !allSuggested && suggested.length > 6}<button type="button" class="more" onpointerdown={(event) => event.stopPropagation()} onclick={() => (allSuggested = true)}>{t('boards.suggestMore', { count: suggested.length - 6 })}</button>{/if}
     </div>
   {/if}
   {#if sized || (free && !card.collapsed)}
@@ -211,6 +214,15 @@
   }
   .chip.suggest .open {
     padding-right: var(--space-2);
+  }
+  .more {
+    font: inherit;
+    font-size: var(--font-size-small);
+    border: none;
+    background: none;
+    color: var(--color-accent);
+    text-decoration: underline;
+    cursor: pointer;
   }
   .chip button {
     font: inherit;
