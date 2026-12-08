@@ -864,8 +864,8 @@
             {
               "id": "collected-offerings-uses",
               "label": {
-                "en": "Collected offerings (◇◇◇ uses)",
-                "de": "Gesammelte Opfergaben (◇◇◇ Anwendungen)"
+                "en": "Collected offerings (○○○ uses)",
+                "de": "Gesammelte Opfergaben (○○○ Anwendungen)"
               },
               "details": [
                 {
@@ -2487,6 +2487,10 @@
         {
           "id": "results",
           "type": "results",
+          "strongHit": {
+            "en": "They will hold as long as the signs remain unmarred (and the affected creature can do nothing to affect them directly)",
+            "de": "Halten sie, solange die Zeichen unversehrt bleiben (und das betroffene Wesen kann nichts tun, um sie unmittelbar zu beeinträchtigen)"
+          },
           "weakHit": {
             "en": "They hold for now but may be overcome through might or will.",
             "de": "Halten sie fürs Erste, können aber durch Kraft oder Willen überwunden werden."

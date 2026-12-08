@@ -1,0 +1,64 @@
+# Content audit against the books
+
+> **Status:** started 2026-12-08 (unattended runs). Resumable: continue with the first unit that isn't *done*.
+
+## Runs
+- **Run of 05:35 (started 08:13, 2026-12-08):** see the bottom of the table for where it stopped. *(Updated at the end of the run.)*
+
+## What is checked, and how
+Every entry of a unit is compared with its page in the user's PDFs (Book I / Book II, 2nd printing):
+1. name and page; 2. every piece of English text, word for word; 3. the rule data (moves vs. text, pick N and options, starting moves, requirements, times a move can be taken, rolls and result bands, hold, marks, boxes □, load ◇, uses ○, lines to write on, tags, HP, damage, armor, stats, level groups); 4. layout copied from the book (side by side vs. one per line, lead-ins, headings); 5. the German, only for rule terms (numbers, dice, stats, box glyphs).
+
+How (tools in the run's scratchpad, not in the project):
+- **Text:** the PDF pages are extracted in column order, and every English string of the unit is aligned against them (local alignment over word tokens). Listed: app words not found in place, book words skipped inside an aligned string, and book passages (3+ words) that no app string covers. Every hit is judged by eye.
+- **Rule data:** a dump of the unit's blocks (pick, timesTakeable, tracks, rolls, results, requirements) is read against the page; a script compares every "roll +STAT" in the text with the roll blocks and the result bands the text names.
+- **Boxes and marks** (drawn, not text): the pages are rendered with pdf.js in the built-in browser and looked at.
+- **German:** a script compares numbers, dice, stats and box glyphs between `en` and `de` of every text.
+- Not flagged: the app's own marked additions, layout decided in INTERFACE.md / OPEN_QUESTIONS.md, A–Z order within level groups, typesetting quirks of the PDF ("honest honest" printed twice on p. 113 is an overprint, not text).
+
+## Checklist
+| # | Unit | Content file | Book pages | Status | Entries checked | Problems | Fixed | Left for the user |
+|---|---|---|---|---|---|---|---|---|
+| 1 | The Blessed | book1/the-blessed.json | I 105–108 | done | 24 | 2 | 2 | 0 |
+| 2 | The Fox | book1/the-fox.json | I 109–112 | done | 25 | 3 | 3 | 0 |
+| 3 | The Heavy | book1/the-heavy.json | I 113–116 | done | 28 | 1 | 1 | 0 |
+| 4 | The Judge | book1/the-judge.json | I 117–120 | done | 28 | 0 | 0 | 0 |
+| 5 | The Lightbearer | book1/the-lightbearer.json | I 121–124 | done | 25 | 1 | 1 | 0 |
+| 6 | The Marshal | book1/the-marshal.json | I 125–128 | done | 25 | 1 | 1 | 0 |
+| 7 | The Ranger | book1/the-ranger.json | I 129–132 | done | 29 | 1 | 1 | 0 |
+| 8 | The Seeker | book1/the-seeker.json | I 133–136 | done | 26 | 2 | 2 | 0 |
+| 9 | The Would-be Hero | book1/the-would-be-hero.json | I 137–140 | done | 23 | 0 | 0 | 0 |
+| 10 | Basic moves | book1/basic-moves.json | I 210–228 | open | | | | |
+| 11 | Special moves | book1/special-moves.json | I 230–233 | open | | | | |
+| 12 | Expedition moves | book1/expedition-moves.json | I 302–339 | open | | | | |
+| 13 | Homefront moves | book1/homefront-moves.json | I 249–540 | open | | | | |
+| 14 | Follower moves | book1/follower-moves.json | I 462–464 | open | | | | |
+| 15 | Insert: Inventory | book1/inventory.json | I 142 | open | | | | |
+| 16 | Insert: Animal Companion | book1/animal-companion.json | I 143 | open | | | | |
+| 17 | Insert: Crew | book1/crew.json | I 144 | open | | | | |
+| 18 | Insert: Initiates of Danu | book1/initiates-of-danu.json | I 145 | open | | | | |
+| 19 | Insert: Invocations | book1/invocations.json | I 146 | open | | | | |
+| 20 | Insert: Followers | book1/followers.json | I 147 | open | | | | |
+| 21 | Insert: Ghost | book1/ghost.json | I 148–149 | open | | | | |
+| 22 | Insert: Revenant | book1/revenant.json | I 150–151 | open | | | | |
+| 23 | Insert: Thrall | book1/thrall.json | I 152–153 | open | | | | |
+| 24 | Steading | steading.json | I (steading playbook) | open | | | | |
+| 25 | GM: agenda, moves, principles | book1/gm.json | I 168–507 | open | | | | |
+| 26 | Monster making | monsterMaking.json | I (threats chapter) | open | | | | |
+| 27 | Major arcana | book2/major-arcana.json | II 540–575 | open | | | | |
+| 28 | Minor arcana | book2/minor-arcana.json | II 508–539 | open | | | | |
+| 29 | Monsters, part 1 | book2/monsters.json | II 25–125 | open | | | | |
+| 30 | Monsters, part 2 | book2/monsters.json | II 126–250 | open | | | | |
+| 31 | Monsters, part 3 | book2/monsters.json | II 251–375 | open | | | | |
+| 32 | Monsters, part 4 | book2/monsters.json | II 376–495 | open | | | | |
+| 33 | Places | book2/places.json | II 12–480 | open | | | | |
+
+Entries checked = the playbook entry plus its moves. The moves' insert hints (insertHints.json) are checked with the inserts.
+
+## Findings
+1. **Special possessions: uses and hours drawn as load** (the Blessed p. 107, Fox p. 111, Heavy p. 115, Lightbearer p. 123, Marshal p. 127, Ranger p. 131, Seeker p. 135). The app: "skins of fine whisky (◇◇ uses", "Hidden stash (◇◇◇ uses)", "a lantern (◇◇◇◇◇ hours", Collected offerings, Books & scrolls, Holy relics, Hideouts, Lay of the land, the Glassworks lanterns (17 texts, both languages). The book: circles (○○ uses, ○○○○○ hours); ◇ is load. **Fixed** in the converter (`usesCircles` in convert.ts, the same rule the Inventory already had), test added. *Not changed:* these uses still can't be ticked off in the app (no Uses track on a playbook possession) → OPEN_QUESTIONS 92 (c).
+2. **The Seeker, Collection** (p. 136). The app: "mark 1 or on the front of its insert.◇". The book: "mark 1 □ or ○ on the front of its insert." **Fixed** (corrections.ts `textFixes`, both languages), test added.
+3. **The Blessed, Wards & Bindings** (p. 107): the book prints "on 10+" (without "a"), so the app had **no 10+ result** (a roll of 10+ showed nothing). **Fixed** in the band reader (moveBody.ts), test added.
+4. **The Fox, Burgle** (p. 110): "Then, on a 10+, also pick 2; on a 7-9, also pick 1:", the list and "On a 6-, …" were not read: the app had **no 6- result** and no "also pick". **Fixed** in the result reader (a paragraph starting "Then," goes on with the results), test added. As everywhere in the app, the list after "pick 1:" goes with the last band named (7–9); the 10+ reads "Also pick 2".
+5. **The Fox, All in the Wrist** (p. 110): the book prints two ammo circles after the name, "○ *a few left* ○ *out*". The app: one circle, and the move's text began with "*a few left* ◇ *out*". **Fixed** (corrections.ts `textFixes` + `moveTracks`): the text starts "Any knife…", the row has 2 circles labelled "a few left, out" (German "ein paar übrig, leer"), test added.
+6. Checked and fine (no change): all text word for word in the nine playbooks; stats, damage dice and max HP; the six score values (the Would-be Hero +1, +0, +0, +0, +0, -1); every pick number (special possessions count the printed, pre-ticked item, as decided before); every "(Requires …)" against its rule; every move's boxes and circles on the rendered pages; every roll's stat and bands; German numbers, dice and stats.

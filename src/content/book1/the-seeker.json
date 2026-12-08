@@ -837,8 +837,8 @@
             {
               "id": "books-and-scrolls-uses",
               "label": {
-                "en": "Books & scrolls (◇◇◇◇◇ uses)",
-                "de": "Bücher & Schriftrollen (◇◇◇◇◇ Anwendungen)"
+                "en": "Books & scrolls (○○○○○ uses)",
+                "de": "Bücher & Schriftrollen (○○○○○ Anwendungen)"
               },
               "details": [
                 {
@@ -864,8 +864,8 @@
                   "type": "text",
                   "style": "paragraph",
                   "text": {
-                    "en": "skins of fine whisky (◇◇ uses, grants advantage to Persuade), copper tubes, malt, ◇◇ firkins, stills, barrels, etc.",
-                    "de": "Schläuche mit feinem Whisky (◇◇ Anwendungen, gewährt Vorteil beim Überzeugen), Kupferrohre, Malz, ◇◇ Fässchen, Brennkolben, Fässer usw."
+                    "en": "skins of fine whisky (○○ uses, grants advantage to Persuade), copper tubes, malt, ◇◇ firkins, stills, barrels, etc.",
+                    "de": "Schläuche mit feinem Whisky (○○ Anwendungen, gewährt Vorteil beim Überzeugen), Kupferrohre, Malz, ◇◇ Fässchen, Brennkolben, Fässer usw."
                   }
                 }
               ]
@@ -1143,8 +1143,8 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "You've begun to unlock the mysteries of your major arcanum; mark 1 or on the front of its insert.◇",
-            "de": "Du hast begonnen, die Geheimnisse deines großen Arkanums zu entschlüsseln; kreuze 1 auf der Vorderseite seines Beiblatts an.◇"
+            "en": "You've begun to unlock the mysteries of your major arcanum; mark 1 □ or ○ on the front of its insert.",
+            "de": "Du hast begonnen, die Geheimnisse deines großen Arkanums zu entschlüsseln; kreuze 1 □ oder ○ auf der Vorderseite seines Beiblatts an."
           }
         },
         {

@@ -26,7 +26,8 @@ export const rollPattern = new RegExp(
   'i',
 )
 // "On a 6- either way" (Trade & Barter: buying or selling) is one marker, the miss.
-const bandPattern = /(?:<b>\s*)?(on a 10\+|on a 7-9|on a 7–9|on a 7\+|on a 6-(?:\s+either way)?|either way)(?:\s*<\/b>)?/gi
+// The Blessed's Wards & Bindings prints "on 10+" without the "a" (Book I p. 107; content audit 2026-12-08).
+const bandPattern = /(?:<b>\s*)?(on (?:a )?10\+|on a 7-9|on a 7–9|on a 7\+|on a 6-(?:\s+either way)?|either way)(?:\s*<\/b>)?/gi
 
 type BandKey = 'strongHit' | 'weakHit' | 'both' | 'miss' | 'eitherWay'
 
@@ -153,7 +154,8 @@ export function readResults(items: BodyItem[], roll: FoundRoll, idPrefix: string
     if (item.kind === 'stat-line') continue
     if (item.kind === 'paragraph') {
       const split = splitBands(item.html)
-      if (split.bands.length === 0 || plainText(split.before) !== '') break
+      // "Then, on a 10+, also pick 2; on a 7-9, also pick 1:" (the Fox's Burgle, Book I p. 110) goes on with the same results.
+      if (split.bands.length === 0 || !/^(Then,?)?$/.test(plainText(split.before).trim())) break
       addBands(split.bands)
       continue
     }

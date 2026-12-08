@@ -848,3 +848,44 @@ describe('content fixes checked against the books (morning run 2026-12-07)', () 
     expect(blocks[at + 1]).toMatchObject({ type: 'entry-list', entryIds: ['move/ineffable-words/seal', 'move/ineffable-words/purify', 'move/ineffable-words/gather', 'move/ineffable-words/empower'] })
   })
 })
+
+describe('content audit against the books (2026-12-08)', () => {
+  const { outputs } = convertAll(readSourceFile)
+  const text = (path: string) => outputs.get(path) ?? ''
+
+  it("prints a possession's uses and a lantern's hours as circles, not as load (Book I pp. 107–135)", () => {
+    for (const name of playbookFiles) {
+      expect(text(`src/content/book1/${name}.json`)).not.toMatch(/\(◇+ (uses|hours|Anwendungen|Stunden)\b/)
+    }
+    expect(text('src/content/book1/the-heavy.json')).toContain('skins of fine whisky (○○ uses, grants advantage to Persuade), copper tubes, malt, ◇◇ firkins')
+    expect(text('src/content/book1/the-fox.json')).toContain('Hidden stash (○○○ uses)')
+    expect(text('src/content/book1/the-fox.json')).toContain('◇ a lantern (○○○○○ hours')
+    expect(text('src/content/book1/the-lightbearer.json')).toContain('Bücher & Schriftrollen (○○○○○ Anwendungen)')
+  })
+
+  it("gives the Seeker's major arcanum line its two boxes (Book I p. 136)", () => {
+    const seeker = text('src/content/book1/the-seeker.json')
+    expect(seeker).toContain('mark 1 □ or ○ on the front of its insert.')
+    expect(seeker).toContain('kreuze 1 □ oder ○ auf der Vorderseite seines Beiblatts an.')
+    expect(seeker).not.toContain('insert.◇')
+  })
+
+  it('reads Wards & Bindings\' "on 10+", and Burgle\'s "Then, on a 10+ …" and its miss (Book I pp. 107, 110)', () => {
+    const results = (path: string, id: string) =>
+      (JSON.parse(text(path)).entries as Entry[]).find((e) => e.id === id)!.blocks.find((b) => b.type === 'results') as Extract<Block, { type: 'results' }>
+    const wards = results('src/content/book1/the-blessed.json', 'move/the-blessed/wards-and-bindings')
+    expect(wards.strongHit?.en).toBe('They will hold as long as the signs remain unmarred (and the affected creature can do nothing to affect them directly)')
+    const burgle = results('src/content/book1/the-fox.json', 'move/the-fox/burgle')
+    expect(burgle.strongHit?.en).toContain('Also pick 2')
+    expect(burgle.weakHit?.en).toContain('• You got away clean, rousing no suspicion')
+    expect(burgle.miss?.en).toBe("You either make it back but with trouble in tow, or you're missing in action (your call).")
+  })
+
+  it('gives All in the Wrist its two ammo circles and clean text (Book I p. 110)', () => {
+    const wrist = (JSON.parse(text('src/content/book1/the-fox.json')).entries as Entry[]).find((e) => e.id === 'move/the-fox/all-in-the-wrist')!
+    expect(wrist.blocks.find((b) => b.type === 'track')).toMatchObject({ maximum: 2, label: { en: 'a few left, out', de: 'ein paar übrig, leer' } })
+    const first = wrist.blocks.find((b) => b.type === 'text') as Extract<Block, { type: 'text' }>
+    expect(first.text.en.startsWith('Any knife or dagger')).toBe(true)
+    expect(first.text.de?.startsWith('Jedes Messer')).toBe(true)
+  })
+})

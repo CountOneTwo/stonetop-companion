@@ -775,8 +775,8 @@
             {
               "id": "books-and-scrolls-uses",
               "label": {
-                "en": "Books & scrolls (◇◇◇◇◇ uses)",
-                "de": "Bücher & Schriftrollen (◇◇◇◇◇ Anwendungen)"
+                "en": "Books & scrolls (○○○○○ uses)",
+                "de": "Bücher & Schriftrollen (○○○○○ Anwendungen)"
               },
               "details": [
                 {
@@ -820,8 +820,8 @@
                   "type": "text",
                   "style": "paragraph",
                   "text": {
-                    "en": "skins of fine whisky (◇◇ uses, grants advantage to Persuade), copper tubes, malt, ◇◇ firkins, stills, barrels, etc.",
-                    "de": "Schläuche mit feinem Whisky (◇◇ Anwendungen, gewährt Vorteil beim Überzeugen), Kupferrohre, Malz, ◇◇ Fässchen, Brennkolben, Fässer usw."
+                    "en": "skins of fine whisky (○○ uses, grants advantage to Persuade), copper tubes, malt, ◇◇ firkins, stills, barrels, etc.",
+                    "de": "Schläuche mit feinem Whisky (○○ Anwendungen, gewährt Vorteil beim Überzeugen), Kupferrohre, Malz, ◇◇ Fässchen, Brennkolben, Fässer usw."
                   }
                 }
               ]
@@ -838,8 +838,8 @@
                   "type": "text",
                   "style": "paragraph",
                   "text": {
-                    "en": "vials, charms, lenses, sand, marbles, bellows, crucible, ◇ lanterns (◇◇◇◇◇ hours, <i>close</i>, <i>area</i>), etc.",
-                    "de": "Fläschchen, Amulette, Linsen, Sand, Murmeln, Blasebalg, Schmelztiegel, ◇ Laternen (◇◇◇◇◇ Stunden, <i>nah</i>, <i>Fläche</i>) usw."
+                    "en": "vials, charms, lenses, sand, marbles, bellows, crucible, ◇ lanterns (○○○○○ hours, <i>close</i>, <i>area</i>), etc.",
+                    "de": "Fläschchen, Amulette, Linsen, Sand, Murmeln, Blasebalg, Schmelztiegel, ◇ Laternen (○○○○○ Stunden, <i>nah</i>, <i>Fläche</i>) usw."
                   }
                 }
               ]
@@ -847,8 +847,8 @@
             {
               "id": "holy-relics-uses",
               "label": {
-                "en": "Holy relics (◇◇◇ uses)",
-                "de": "Heilige Reliquien (◇◇◇ Anwendungen)"
+                "en": "Holy relics (○○○ uses)",
+                "de": "Heilige Reliquien (○○○ Anwendungen)"
               },
               "details": [
                 {

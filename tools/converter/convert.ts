@@ -156,6 +156,16 @@ export function convertAll(readSource: (path: string) => string): { outputs: Map
   // After the German, as it joins texts (both languages).
   for (const p of playbooks) for (const entry of p.entries) markBorrowing(entry, appFlags)
   for (const p of playbooks) for (const entry of p.entries) stockTracks(entry.blocks)
+  for (const p of playbooks) {
+    for (const entry of p.entries) usesCircles(entry)
+    applyTextFixes(p.entries, playbookCorrections[p.name]?.textFixes ?? [], p.name)
+    for (const [id, track] of Object.entries(playbookCorrections[p.name]?.moveTracks ?? {})) {
+      const marks = p.entries.find((e) => e.id === id)?.blocks.find((b) => b.type === 'track')
+      if (marks?.type !== 'track') throw new Error(`moveTracks: no track in ${id}`)
+      marks.maximum = track.maximum
+      marks.label = { ...track.label }
+    }
+  }
   for (const missing of arcanumBoxes(arcana.flatMap((a) => a.entries))) appFlags.push({ file: 'tools/converter/arcanumBoxes.ts', message: `box fix finds no block ${missing}` })
   translationCoverage = { total: translator.total, translated: translator.translated, missed: translator.missed }
   const rollsAsText = new Set(chapterMoves.flatMap((c) => c.moves.filter((m) => m.rollsAsText).map((m) => `move/${slug(m.name)}`)))
@@ -222,6 +232,43 @@ export function markBorrowing(entry: Entry, flags: Flag[]): void {
     if (/[.!?:)]$/.test(a.text.en.trim())) continue
     a.text = { en: `${a.text.en.trim()} ${b.text.en.trim()}`, ...(a.text.de && b.text.de ? { de: `${a.text.de.trim()} ${b.text.de.trim()}` } : {}) }
     entry.blocks.splice(i + 1, 1)
+  }
+}
+
+/** Every English and German text inside a value (labels, texts, results), to change in place. */
+function eachText(value: unknown, change: (text: { en: string; de?: string }) => void): void {
+  if (Array.isArray(value)) value.forEach((v) => eachText(v, change))
+  else if (value && typeof value === 'object') {
+    if (typeof (value as { en?: unknown }).en === 'string') change(value as { en: string; de?: string })
+    else for (const v of Object.values(value)) eachText(v, change)
+  }
+}
+
+/**
+ * A possession's uses and a lantern's hours are printed as circles to mark off ("skins of fine whisky
+ * (○○ uses", "Hidden stash (○○○ uses)", "a lantern (○○○○○ hours"; Book I pp. 107, 111, 115, 123, 127,
+ * 131, 135); the source has ◇, which is the shape of load (content audit 2026-12-08). As on the Inventory.
+ */
+export function usesCircles(entry: Entry): void {
+  const circles = (s: string) => s.replace(/\((◇+)(?=\s+(?:uses|hours|Anwendungen|Stunden)\b)/g, (_, d: string) => `(${'○'.repeat(d.length)}`)
+  eachText(entry, (text) => {
+    text.en = circles(text.en)
+    if (text.de) text.de = circles(text.de)
+  })
+}
+
+/** corrections.ts → textFixes: exact pieces of text replaced in both languages. */
+function applyTextFixes(entries: Entry[], fixes: { en: [string, string]; de?: [string, string] }[], name: string): void {
+  for (const fix of fixes) {
+    let found = false
+    eachText(entries, (text) => {
+      if (text.en.includes(fix.en[0])) {
+        found = true
+        text.en = text.en.split(fix.en[0]).join(fix.en[1])
+        if (fix.de && text.de) text.de = text.de.split(fix.de[0]).join(fix.de[1])
+      }
+    })
+    if (!found) throw new Error(`textFixes (${name}): "${fix.en[0]}" not found`)
   }
 }
 

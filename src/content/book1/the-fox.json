@@ -809,8 +809,8 @@
                   "type": "text",
                   "style": "paragraph",
                   "text": {
-                    "en": "picks, files, snippers, wire, ◇ prybars, ◇ hacksaws, ◇ a lantern (◇◇◇◇◇ hours, <i>close</i>, <i>area</i>), ◇ a grappling hook, etc.",
-                    "de": "Dietriche, Feilen, Zwicker, Draht, ◇ Brechstangen, ◇ Metallsägen, ◇ eine Laterne (◇◇◇◇◇ Stunden, <i>nah</i>, <i>Fläche</i>), ◇ ein Wurfhaken usw."
+                    "en": "picks, files, snippers, wire, ◇ prybars, ◇ hacksaws, ◇ a lantern (○○○○○ hours, <i>close</i>, <i>area</i>), ◇ a grappling hook, etc.",
+                    "de": "Dietriche, Feilen, Zwicker, Draht, ◇ Brechstangen, ◇ Metallsägen, ◇ eine Laterne (○○○○○ Stunden, <i>nah</i>, <i>Fläche</i>), ◇ ein Wurfhaken usw."
                   }
                 }
               ]
@@ -845,8 +845,8 @@
                   "type": "text",
                   "style": "paragraph",
                   "text": {
-                    "en": "skins of fine whisky (◇◇ uses, grants advantage to Persuade), copper tubes, malt, ◇◇ firkins, stills, barrels, etc.",
-                    "de": "Schläuche mit feinem Whisky (◇◇ Anwendungen, gewährt Vorteil beim Überzeugen), Kupferrohre, Malz, ◇◇ Fässchen, Brennkolben, Fässer usw."
+                    "en": "skins of fine whisky (○○ uses, grants advantage to Persuade), copper tubes, malt, ◇◇ firkins, stills, barrels, etc.",
+                    "de": "Schläuche mit feinem Whisky (○○ Anwendungen, gewährt Vorteil beim Überzeugen), Kupferrohre, Malz, ◇◇ Fässchen, Brennkolben, Fässer usw."
                   }
                 }
               ]
@@ -854,8 +854,8 @@
             {
               "id": "hidden-stash-uses",
               "label": {
-                "en": "Hidden stash (◇◇◇ uses)",
-                "de": "Geheimes Versteck (◇◇◇ Anwendungen)"
+                "en": "Hidden stash (○○○ uses)",
+                "de": "Geheimes Versteck (○○○ Anwendungen)"
               },
               "details": [
                 {
@@ -1550,19 +1550,19 @@
           "type": "text",
           "style": "paragraph",
           "text": {
-            "en": "<i>a few left</i> ◇ <i>out</i> Any knife or dagger gets the <i>thrown</i> tag in your hands. Also, you keep a few iron throwing blades (<i>near</i>) on you; they don't take up space in your inventory. Reset your ammo whenever you Outfit.",
-            "de": "<i>ein paar übrig</i> ◇ <i>alle</i> Jedes Messer und jeder Dolch erhält in deinen Händen das Tag <i>Wurfwaffe</i>. Außerdem trägst du ein paar eiserne Wurfklingen (<i>kurz</i>) bei dir; sie belegen keinen Platz in deinem Inventar. Setze deine Munition zurück, wann immer du Ausrüstest."
+            "en": "Any knife or dagger gets the <i>thrown</i> tag in your hands. Also, you keep a few iron throwing blades (<i>near</i>) on you; they don't take up space in your inventory. Reset your ammo whenever you Outfit.",
+            "de": "Jedes Messer und jeder Dolch erhält in deinen Händen das Tag <i>Wurfwaffe</i>. Außerdem trägst du ein paar eiserne Wurfklingen (<i>kurz</i>) bei dir; sie belegen keinen Platz in deinem Inventar. Setze deine Munition zurück, wann immer du Ausrüstest."
           }
         },
         {
           "id": "marks",
           "type": "track",
           "label": {
-            "en": "All in the Wrist",
-            "de": "Aus dem Handgelenk"
+            "en": "a few left, out",
+            "de": "ein paar übrig, leer"
           },
           "style": "boxes",
-          "maximum": 1
+          "maximum": 2
         }
       ],
       "links": [
@@ -1778,12 +1778,16 @@
           "id": "results",
           "type": "results",
           "strongHit": {
-            "en": "You make it back, and the GM says where you got to and what you learned.",
-            "de": "Schaffst du es zurück, und die SL sagt, wohin du gelangt bist und was du erfahren hast."
+            "en": "You make it back, and the GM says where you got to and what you learned.\nAlso pick 2",
+            "de": "Schaffst du es zurück, und die SL sagt, wohin du gelangt bist und was du erfahren hast.\nWähle zusätzlich 2"
           },
           "weakHit": {
-            "en": "You make it back, and the GM says where you got to and what you learned.",
-            "de": "Schaffst du es zurück, und die SL sagt, wohin du gelangt bist und was du erfahren hast."
+            "en": "You make it back, and the GM says where you got to and what you learned.\nAlso pick 1:\n• You got away clean, rousing no suspicion\n• You swiped something valuable (GM's choice)\n• You set something up to exploit on your return\n• Ask a Seek Insight question about what you saw",
+            "de": "Schaffst du es zurück, und die SL sagt, wohin du gelangt bist und was du erfahren hast.\nWähle zusätzlich 1:\n• Du bist sauber davongekommen und hast keinen Verdacht erregt\n• Du hast etwas Wertvolles stibitzt (Wahl der SL)\n• Du hast etwas vorbereitet, das du bei deiner Rückkehr ausnutzen kannst\n• Stelle eine Frage aus Erkenntnis suchen über das, was du gesehen hast"
+          },
+          "miss": {
+            "en": "You either make it back but with trouble in tow, or you're missing in action (your call).",
+            "de": "Schaffst du es entweder zurück, aber mit Ärger im Schlepptau, oder du bist verschollen (deine Wahl)."
           }
         }
       ],

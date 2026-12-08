@@ -152,6 +152,13 @@ export type PlaybookCorrections = {
   optionGerman?: Record<string, string>
   /** Follower sheets: a typo in an option fixed ("contary" → "contrary"). */
   optionTypos?: Record<string, string>
+  /**
+   * Text the source garbled, fixed in both languages after the German is added: each pair is an exact
+   * piece of text and what it should read; it must be found at least once in the playbook's entries.
+   */
+  textFixes?: { en: [string, string]; de?: [string, string] }[]
+  /** A move's row of circles the source misread: its count and its label as printed (move id → track), set after the German. */
+  moveTracks?: Record<string, { maximum: number; label: { en: string; de: string } }>
 }
 
 /**
@@ -193,6 +200,15 @@ export const playbookCorrections: Record<string, PlaybookCorrections> = {
   // Sacred pouch: origin / material / decoration.
   'the-blessed': { optionGroups: { appearance: [3, 3, 5, 3], 'sacred-pouch': [3, 5, 4] }, optionGroupsChecked: ['appearance', 'sacred-pouch'] },
   'the-fox': {
+    // All in the Wrist prints two ammo circles after its name, "○ a few left ○ out" (Book I p. 110); the source
+    // put the words in front of the move's text and kept one circle (content audit 2026-12-08).
+    textFixes: [
+      {
+        en: ['<i>a few left</i> ◇ <i>out</i> Any knife', 'Any knife'],
+        de: ['<i>ein paar übrig</i> ◇ <i>alle</i> Jedes Messer', 'Jedes Messer'],
+      },
+    ],
+    moveTracks: { 'move/the-fox/all-in-the-wrist': { maximum: 2, label: { en: 'a few left, out', de: 'ein paar übrig, leer' } } },
     optionGroups: { appearance: [3, 3, 4, 3] },
     optionGroupsChecked: ['appearance'],
     // Tall tales, checked against the book by the user (2026-12-05): as many tales as the player likes;
@@ -312,6 +328,14 @@ export const playbookCorrections: Record<string, PlaybookCorrections> = {
   'the-seeker': {
     // Conduit of Power: "mark 1 box here", printed ☐☐☐ (Book I p. 134, checked 2026-12-07); the source lost the boxes.
     moveMarks: { 'move/the-seeker/conduit-of-power': 3 },
+    // Collection: "mark 1 □ or ○ on the front of its insert" (Book I p. 136); the source lost both boxes
+    // and left a ◇ at the end (content audit 2026-12-08).
+    textFixes: [
+      {
+        en: ['mark 1 or on the front of its insert.◇', 'mark 1 □ or ○ on the front of its insert.'],
+        de: ['kreuze 1 auf der Vorderseite seines Beiblatts an.◇', 'kreuze 1 □ oder ○ auf der Vorderseite seines Beiblatts an.'],
+      },
+    ],
     optionGroups: { appearance: [3, 3, 3, 4] },
     optionGroupsChecked: ['appearance'],
   },
