@@ -2053,8 +2053,8 @@
           "id": "results",
           "type": "results",
           "strongHit": {
-            "en": "You briefly glimpse your subject as if from a great height, and choose 2 from the list below",
-            "de": "Erhaschst du kurz einen Blick auf dein Ziel wie aus großer Höhe und wählst 2 aus der Liste unten"
+            "en": "You briefly glimpse your subject as if from a great height, and choose 2 from the list below:\n• The glimpse lasts as long as you wish\n• Your point of view shifts to very close range\n• You recover your vision quickly",
+            "de": "Erhaschst du kurz einen Blick auf dein Ziel wie aus großer Höhe und wählst 2 aus der Liste unten:\n• Der Blick dauert, solange du willst\n• Dein Blickwinkel rückt ganz nah heran\n• Du gewinnst dein Augenlicht schnell zurück"
           },
           "weakHit": {
             "en": "You briefly glimpse your subject as if from a great height, and choose 1:\n• The glimpse lasts as long as you wish\n• Your point of view shifts to very close range\n• You recover your vision quickly",

@@ -967,12 +967,50 @@
           }
         },
         {
+          "id": "text-3/roll",
+          "type": "roll",
+          "stats": [
+            "DEX"
+          ]
+        },
+        {
+          "id": "text-3/results",
+          "type": "results",
+          "strongHit": {
+            "en": "Deal your damage (<i>forceful</i>)",
+            "de": "Verursache deinen Schaden (<i>wuchtig</i>)"
+          },
+          "weakHit": {
+            "en": "Deal your damage (<i>forceful</i>) but lose 1d4 HP.",
+            "de": "Verursache deinen Schaden (<i>wuchtig</i>), aber verliere 1d4 HP."
+          }
+        },
+        {
           "id": "text-4",
           "type": "text",
           "style": "bullet",
           "text": {
             "en": "Attack someone with telekinetic force and roll +INT: <b>on a 10+</b>, fling them to a place you can see and pin them there, spending 1 HP each time they make a committed effort to break free; <b>on a 7-9</b>, as 10+, but you also lose 1d4 HP.",
             "de": "Jemanden mit telekinetischer Kraft anzugreifen und +INT zu würfeln: <b>bei 10+</b> schleudere ihn an einen Ort, den du sehen kannst, und halte ihn dort fest, wobei du jedes Mal 1 HP ausgibst, wenn er sich ernsthaft loszureißen versucht; <b>bei 7-9</b> wie bei 10+, aber du verlierst zusätzlich 1d4 HP."
+          }
+        },
+        {
+          "id": "text-4/roll",
+          "type": "roll",
+          "stats": [
+            "INT"
+          ]
+        },
+        {
+          "id": "text-4/results",
+          "type": "results",
+          "strongHit": {
+            "en": "Fling them to a place you can see and pin them there, spending 1 HP each time they make a committed effort to break free",
+            "de": "Schleudere ihn an einen Ort, den du sehen kannst, und halte ihn dort fest, wobei du jedes Mal 1 HP ausgibst, wenn er sich ernsthaft loszureißen versucht"
+          },
+          "weakHit": {
+            "en": "As 10+, but you also lose 1d4 HP.",
+            "de": "Wie bei 10+, aber du verlierst zusätzlich 1d4 HP."
           }
         },
         {

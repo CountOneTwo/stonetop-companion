@@ -20,7 +20,8 @@ export type BodyItem = {
 const statKeys: StatKey[] = ['STR', 'DEX', 'INT', 'WIS', 'CON', 'CHA']
 const steadingStats: SteadingStat[] = ['Fortunes', 'Prosperity', 'Population', 'Defenses']
 // "+STAT" (Struggle as One, "per Defy Danger") means any of the six.
-const statPattern = 'STR|DEX|INT|WIS|CON|CHA|STAT|nothing|Fortunes|Prosperity|Population|Defenses'
+// "+Favor" / "+Favor spent": the Thrall's track (9.2).
+const statPattern = 'STR|DEX|INT|WIS|CON|CHA|STAT|nothing|Fortunes|Prosperity|Population|Defenses|Favor spent|Favor'
 export const rollPattern = new RegExp(
   `\\broll\\s+(\\+(?:${statPattern})(?:\\s*(?:,|or)\\s*\\+(?:${statPattern}))*)(?!\\s+instead)`,
   'i',
@@ -29,8 +30,9 @@ export const rollPattern = new RegExp(
 // The Blessed's Wards & Bindings prints "on 10+" without the "a" (Book I p. 107; content audit 2026-12-08).
 // "In any case, they must answer truthfully" after the last band goes with every hit, like "either way" (the
 // Lightbearer's All Is Illuminated, Book I p. 122; content audit, second pass).
-// "(as on a 7-9)" inside a result points back to a band, it isn't one (Ring of Daagon, Book II p. 561; content audit 2026-12-08).
-const bandPattern = /(?<!\(as\s+(?:<b>\s*)?)(?:<b>\s*)?(?<!\(as\s+)(on (?:a )?10\+|on a 7-9|on a 7–9|on a 7\+|on a 6-(?:\s+either way)?|either way|in any case)(?:\s*<\/b>)?/gi
+// "(as on a 7-9)" inside a result points back to a band, it isn't one (Ring of Daagon, Book II p. 561; content audit 2026-12-08),
+// and so does "the effect lasts as on a 10+" without the bracket (Shadow Magic, Book II; 9.2).
+const bandPattern = /(?<!\bas\s+(?:<b>\s*)?)(?:<b>\s*)?(?<!\bas\s+)(on (?:a )?10\+|on a 7-9|on a 7–9|on a 7\+|on a 6-(?:\s+either way)?|either way|in any case)(?:\s*<\/b>)?/gi
 
 type BandKey = 'strongHit' | 'weakHit' | 'both' | 'miss' | 'eitherWay'
 
@@ -102,6 +104,12 @@ export function findRoll(items: BodyItem[], idPrefix: string): FoundRoll | undef
     if (named.some((s) => s.toLowerCase() === 'nothing')) block.allowNoStat = true
     const steading = steadingStats.find((s) => named.some((n) => n.toLowerCase() === s.toLowerCase()))
     if (steading) block.steadingStat = steading
+    // "roll +Favor" (Dark Succor) or "spend 1-3 Favor and roll +Favor spent" (Red Wrath): the track is found later (convert.ts).
+    const favor = named.find((n) => /^favor/i.test(n))
+    if (favor) {
+      const range = /spend (\d)\s*[-–]\s*(\d) Favor/i.exec(combinedPlain)
+      block.trackStat = { label: english('Favor'), entryId: '', blockId: '', ...(/spent/i.test(favor) ? { spend: { min: Number(range?.[1] ?? 1), max: Number(range?.[2] ?? 3) } } : {}) }
+    }
     // Only the part after the roll can hold results: find the same "roll" word in the markup.
     let rollAt = -1
     for (let n = 0; n <= match.wordsBefore; n++) rollAt = combinedHtml.toLowerCase().indexOf('roll', rollAt + 1)
@@ -136,8 +144,11 @@ export function readResults(items: BodyItem[], roll: FoundRoll, idPrefix: string
   const list: string[] = []
   let current: BandKey | undefined
   let listOpen = false
-  /** Earlier bands of the same line that pick from the list too ("on a 10+, pick 2; on a 7-9, pick 1:"). */
+  /** Earlier bands that pick from the list too ("on a 10+, pick 2; on a 7-9, pick 1:"). */
   let alsoListed: Exclude<BandKey, 'both'>[] = []
+  /** Bands read so far that end in "pick 2" (or "pick 1 from the list below") with no list of their own yet. */
+  const pending = new Set<Exclude<BandKey, 'both'>>()
+  const picks = /\b(pick|choose) (\d+|one|two|three)( from the list below)?$/i
 
   const append = (key: Exclude<BandKey, 'both'>, html: string) => {
     texts[key] = texts[key] ? `${texts[key]}\n${html}` : html
@@ -151,16 +162,14 @@ export function readResults(items: BodyItem[], roll: FoundRoll, idPrefix: string
       } else append(band.key, band.html)
       current = band.key
       listOpen = band.html.endsWith(':')
+      if (band.key !== 'both' && !listOpen && picks.test(plainText(band.html))) pending.add(band.key)
     }
     // "On a 10+, pick 2; on a 7-9, pick 1:" + a list (Burgle and every move like it; decided 2026-12-08,
-    // OQ 92 b): the list goes under the 10+ too, which then reads "Also pick 2:".
-    if (listOpen && bands.length > 1) {
-      for (const band of bands.slice(0, -1)) {
-        if (band.key === 'both' || band.key === current || !/\b(pick|choose) (\d+|one|two|three)$/i.test(plainText(band.html))) continue
-        const key = band.key
-        texts[key] = `${texts[key]}:`
-        alsoListed.push(key)
-      }
+    // OQ 92 b), also over two lines (Marshedge) or "pick 1 from the list below" (Vor Svetelik; 9.2): the
+    // list goes under the 10+ too, which then reads "Also pick 2:".
+    if (listOpen) {
+      for (const key of pending) if (key !== current) alsoListed.push(key)
+      pending.clear()
     }
   }
 
@@ -192,7 +201,11 @@ export function readResults(items: BodyItem[], roll: FoundRoll, idPrefix: string
         append('strongHit', line)
         append('weakHit', line)
       } else {
-        for (const key of alsoListed) append(key, line)
+        for (const key of alsoListed) {
+          // The colon goes on once the first line of the list goes under it.
+          if (!texts[key]?.endsWith(':') && !texts[key]?.includes('\n• ')) texts[key] = `${texts[key]}:`
+          append(key, line)
+        }
         append(current, line)
       }
     } else if (current) list.push(item.html)
@@ -200,6 +213,10 @@ export function readResults(items: BodyItem[], roll: FoundRoll, idPrefix: string
   }
 
   if (!current) return undefined
+  // "on a 6-, all 3 apply." before the list (Dark Succor): the miss shows the list too.
+  if (list.length && texts.miss && /\ball \d+ apply\.?$/i.test(plainText(texts.miss))) {
+    texts.miss = `${texts.miss.replace(/\.$/, '')}:\n${list.map((line) => `• ${line}`).join('\n')}`
+  }
   const block: ResultsBlock = { id: `${idPrefix}results`, type: 'results' }
   for (const key of ['strongHit', 'weakHit', 'miss', 'eitherWay'] as const) {
     const text = texts[key]

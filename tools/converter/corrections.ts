@@ -191,6 +191,21 @@ export type RepeatPart = {
 }
 
 /**
+ * Rolls printed inside a list or an unlock step (9.2, decided 2026-12-08, OQ 94 c; CONTENT_AUDIT finding 23):
+ * each gets its own 🎲 on that line. `withFollowing`: its bands go on in the next paragraphs.
+ */
+export const inlineRollSpots: { entryId: string; blockId: string; withFollowing?: boolean }[] = [
+  { entryId: 'move/ghost/poltergeist', blockId: 'text-3' },
+  { entryId: 'move/ghost/poltergeist', blockId: 'text-4' },
+  { entryId: 'move/shield-of-the-wisent-witch/spirits-of-the-herd', blockId: 'text-7' },
+  { entryId: 'move/whispering-rocks/shadow-magic', blockId: 'text-4' },
+  { entryId: 'arcanum/ice-weaving', blockId: 'rule-1/text-4' },
+  { entryId: 'arcanum/dancing-wind-spirit', blockId: 'text-3', withFollowing: true },
+  { entryId: 'arcanum/make-pliant-the-stone', blockId: 'unlock-1' },
+  { entryId: 'arcanum/make-pliant-the-stone', blockId: 'rule-1/text-1', withFollowing: true },
+]
+
+/**
  * Text the source garbled in any entry (moves, inserts, arcana, monsters), fixed in both languages
  * after the German is added: entry id → exact pieces of text and what they should read. Each must be
  * found in that entry (content audit 2026-12-08).

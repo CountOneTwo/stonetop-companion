@@ -13,7 +13,7 @@ const historyKey = (characterId: string) => `rolls/${characterId}`
 
 /** A roll tapped, waiting for the answer: advantage, normal or disadvantage. */
 export type RollRequest =
-  | { kind: 'stat'; stat: string; modifier: number; debility: boolean; move?: { entryId: string; rollId: string } }
+  | { kind: 'stat'; stat: string; modifier: number; debility: boolean; move?: { entryId: string; rollId: string }; rolled?: () => void }
   | { kind: 'damage'; die: string }
 
 class Dice {
@@ -30,6 +30,8 @@ class Dice {
   /** The panel shows the history instead of the result. */
   showHistory = $state(false)
   history: RollResult[] = $state([])
+  /** How many result panels are on screen: rolls outside a character (a place's moves on the GM screen) need one. */
+  panels = $state(0)
   /** Mark XP was tapped for the roll shown (so it can be undone). */
   xpMarked = $state(false)
   private characterId = ''
@@ -55,8 +57,9 @@ class Dice {
   }
 
   /** A stat roll, asked about first; from a move, `move` says which (its band text is shown, step 3.3). */
-  stat(stat: string, modifier: number, debility: boolean, move?: { entryId: string; rollId: string }): void {
-    this.asking = { kind: 'stat', stat, modifier, debility, ...(move ? { move } : {}) }
+  //  `rolled` runs once the dice are rolled, not when the question is cancelled (spending Favor, 9.2).
+  stat(stat: string, modifier: number, debility: boolean, move?: { entryId: string; rollId: string }, rolled?: () => void): void {
+    this.asking = { kind: 'stat', stat, modifier, debility, ...(move ? { move } : {}), ...(rolled ? { rolled } : {}) }
   }
 
   /** A damage roll, asked about first. */
@@ -79,6 +82,7 @@ class Dice {
     if (request.kind === 'stat') {
       const { stat, modifier, debility, move } = request
       this.keep({ ...rollStat(stat, modifier, debility, edge, fairRandom), ...(move ? { move } : {}), at: nowText() })
+      request.rolled?.()
       return
     }
     const weapon = this.weapon

@@ -8,7 +8,7 @@ import { convertArcanum } from './arcana'
 import { arcanumBoxes } from './arcanumBoxes'
 import { convertBasicMoves } from './basicMoves'
 import { markBlanks } from './blanks'
-import { basicMoveBoundaries, chapterMoves, entryTextFixes, monsterCorrections, playbookCorrections } from './corrections'
+import { basicMoveBoundaries, chapterMoves, entryTextFixes, inlineRollSpots, monsterCorrections, playbookCorrections } from './corrections'
 import type { Flag } from './flags'
 import { english, slug } from './inline'
 import { convertFollowerSheet } from './followerSheets'
@@ -23,6 +23,7 @@ import { renderPreview } from './preview'
 import { Translator } from './translate'
 import { applyGermanNameCase, type NameChange } from './germanCase'
 import { possessionUses } from './possessionUses'
+import { inlineRolls, placeRolls, resolveTrackStats } from './extraRolls'
 import { selfCheck } from './selfCheck'
 import { arcanaFiles, followerSheetFiles, gmFile, insertFiles, inventoryFile, monsterFiles, placeFiles, playbookFiles, sourceFiles, sourceFolder, sourceRepository, sourceVersion } from './sourceFiles'
 
@@ -147,6 +148,11 @@ export function convertAll(readSource: (path: string) => string): { outputs: Map
   ]
   const allEntries = groups.flatMap((g) => g.entries)
   markBlanks(allEntries)
+  // More dice buttons (9.2): the places' local moves, rolls inside a list, +Favor. Before the German.
+  const rollFlags: Flag[] = []
+  for (const p of places) placeRolls(p.entry)
+  inlineRolls(allEntries, inlineRollSpots, rollFlags)
+  resolveTrackStats(allEntries, rollFlags)
   // German (step 1.2e): every text gets the German of the lines it was made from.
   const translator = new Translator()
   const translationFlags: Flag[] = []
@@ -212,7 +218,7 @@ export function convertAll(readSource: (path: string) => string): { outputs: Map
   germanNameChanges = applyGermanNameCase(allEntries, germanTexts, eachText)
   translationCoverage = { total: translator.total, translated: translator.translated, missed: translator.missed }
   const rollsAsText = new Set(chapterMoves.flatMap((c) => c.moves.filter((m) => m.rollsAsText).map((m) => `move/${slug(m.name)}`)))
-  const flags: Flag[] = [...basic.flags, ...[...chapters.values()].flatMap((g) => g.flags), ...playbooks.flatMap((p) => p.flags), ...inserts.flatMap((i) => i.flags), ...followerSheets.flatMap((i) => i.flags), ...inventory.flags, ...arcana.flatMap((a) => a.flags), ...gm.flags, ...monsters.flatMap((r) => r.flags), ...places.flatMap((p) => p.flags), ...appFlags, ...translationFlags, ...selfCheck(allEntries, rollsAsText)]
+  const flags: Flag[] = [...basic.flags, ...[...chapters.values()].flatMap((g) => g.flags), ...playbooks.flatMap((p) => p.flags), ...inserts.flatMap((i) => i.flags), ...followerSheets.flatMap((i) => i.flags), ...inventory.flags, ...arcana.flatMap((a) => a.flags), ...gm.flags, ...monsters.flatMap((r) => r.flags), ...places.flatMap((p) => p.flags), ...appFlags, ...rollFlags, ...translationFlags, ...selfCheck(allEntries, rollsAsText)]
 
   const outputs = new Map<string, string>()
   outputs.set('src/content/book1/basic-moves.json', contentFile(basic.entries))

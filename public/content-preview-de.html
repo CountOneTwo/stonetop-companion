@@ -37,7 +37,7 @@
 <header>
 <h1>Content preview</h1>
 <p><a href="content-preview.html">English</a> · <b>Deutsch</b></p>
-<p>German: machine translation by the source project, attached line by line to the English text (step 1.2e). 13519 of 13519 texts (100%) have German; <span class="en-fallback">texts with a red underline</span> have none yet and stay English.</p>
+<p>German: machine translation by the source project, attached line by line to the English text (step 1.2e). 13583 of 13583 texts (100%) have German; <span class="en-fallback">texts with a red underline</span> have none yet and stay English.</p>
 <p>What the converter made from the book text. Book text as printed; <span class="rule"><span class="rule-label">rule data</span>blue boxes</span> are what the converter read out of it for dice and rule checks; <span class="hidden-part">parts with an orange line</span> are hidden until the GM reveals them; <span class="app-extra">parts with a green line</span> are not in the book and were added by the app.
 <label><input type="checkbox" checked onchange="document.body.classList.toggle('hide-rules', !this.checked)"> show rule data</label></p>
 <p>Text from <i>Stonetop</i> by Jeremy Strandberg, licensed <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Converted from https://github.com/Bryan-Legend/stonetop-generator, version e89510ba112b452ff2b1b972e833b90891e92918.</p>
@@ -1848,7 +1848,7 @@
 <p class="bullet">Dein Blickwinkel rückt ganz nah heran</p>
 <p class="bullet">Du gewinnst dein Augenlicht schnell zurück</p>
 <div class="rule"><span class="rule-label">roll</span>+WIS</div>
-<div class="rule"><span class="rule-label">results</span><table><tr><th>10+</th><td>Erhaschst du kurz einen Blick auf dein Ziel wie aus großer Höhe und wählst 2 aus der Liste unten</td></tr><tr><th>7–9</th><td>Erhaschst du kurz einen Blick auf dein Ziel wie aus großer Höhe und wählst 1:<br>• Der Blick dauert, solange du willst<br>• Dein Blickwinkel rückt ganz nah heran<br>• Du gewinnst dein Augenlicht schnell zurück</td></tr></table></div>
+<div class="rule"><span class="rule-label">results</span><table><tr><th>10+</th><td>Erhaschst du kurz einen Blick auf dein Ziel wie aus großer Höhe und wählst 2 aus der Liste unten:<br>• Der Blick dauert, solange du willst<br>• Dein Blickwinkel rückt ganz nah heran<br>• Du gewinnst dein Augenlicht schnell zurück</td></tr><tr><th>7–9</th><td>Erhaschst du kurz einen Blick auf dein Ziel wie aus großer Höhe und wählst 1:<br>• Der Blick dauert, solange du willst<br>• Dein Blickwinkel rückt ganz nah heran<br>• Du gewinnst dein Augenlicht schnell zurück</td></tr></table></div>
 </section>
 <section class="entry" id="move/the-lightbearer/improved-stat">
 <h2>Verbesserter Wert</h2>
@@ -3423,7 +3423,11 @@
 <p>Wenn du <b><i>zornig wirst</i></b>, verliere 1d4 HP und halte ebenso viel Zorn. Gib Zorn 1 zu 1 aus, um:</p>
 <p class="bullet">Eine Anzahl kleiner gewöhnlicher Gegenstände oder einen großen Gegenstand zu zerschmettern, zu zerbrechen oder zu zerstören.</p>
 <p class="bullet">Einen Gegenstand nach jemandem zu schleudern und +DEX zu würfeln: <b>bei 10+</b> verursache deinen Schaden (<i>wuchtig</i>); <b>bei 7-9</b> verursache deinen Schaden (<i>wuchtig</i>), aber verliere 1d4 HP.</p>
+<div class="rule"><span class="rule-label">roll</span>+DEX</div>
+<div class="rule"><span class="rule-label">results</span><table><tr><th>10+</th><td>Verursache deinen Schaden (<i>wuchtig</i>)</td></tr><tr><th>7–9</th><td>Verursache deinen Schaden (<i>wuchtig</i>), aber verliere 1d4 HP.</td></tr></table></div>
 <p class="bullet">Jemanden mit telekinetischer Kraft anzugreifen und +INT zu würfeln: <b>bei 10+</b> schleudere ihn an einen Ort, den du sehen kannst, und halte ihn dort fest, wobei du jedes Mal 1 HP ausgibst, wenn er sich ernsthaft loszureißen versucht; <b>bei 7-9</b> wie bei 10+, aber du verlierst zusätzlich 1d4 HP.</p>
+<div class="rule"><span class="rule-label">roll</span>+INT</div>
+<div class="rule"><span class="rule-label">results</span><table><tr><th>10+</th><td>Schleudere ihn an einen Ort, den du sehen kannst, und halte ihn dort fest, wobei du jedes Mal 1 HP ausgibst, wenn er sich ernsthaft loszureißen versucht</td></tr><tr><th>7–9</th><td>Wie bei 10+, aber du verlierst zusätzlich 1d4 HP.</td></tr></table></div>
 <p class="track">Poltergeist: ◇◇◇◇</p>
 </section>
 <section class="entry" id="move/ghost/quarry">
@@ -3637,6 +3641,8 @@
 <p class="bullet">Streiche ein Mal durch, das du nicht hast – du kannst es nie erhalten</p>
 <p class="bullet">Dein Meister gibt dir eine Aufgabe; bis du sie erfüllst, bleibt deine Gunst bei 0.</p>
 <p>In jedem Fall setze deine Gunst auf 0 zurück.</p>
+<div class="rule"><span class="rule-label">roll</span></div>
+<div class="rule"><span class="rule-label">results</span><table><tr><th>10+</th><td>Wähle 1</td></tr><tr><th>7–9</th><td>Wähle 2</td></tr><tr><th>6-</th><td>Alle 3 gelten:<br>• Erhalte ein neues Mal nach Wahl der SL<br>• Streiche ein Mal durch, das du nicht hast – du kannst es nie erhalten<br>• Dein Meister gibt dir eine Aufgabe; bis du sie erfüllst, bleibt deine Gunst bei 0.</td></tr></table><ul><li>Erhalte ein neues Mal nach Wahl der SL</li><li>Streiche ein Mal durch, das du nicht hast – du kannst es nie erhalten</li><li>Dein Meister gibt dir eine Aufgabe; bis du sie erfüllst, bleibt deine Gunst bei 0.</li></ul></div>
 </section>
 <section class="entry" id="move/thrall/unholy-vessel">
 <h2>Unheiliges Gefäss</h2>
@@ -3705,6 +3711,8 @@
 <p>Wenn <b><i>die SL dich zur Gewalt zwingt</i></b>, hast du Nachteil beim Widerstehen.</p>
 <p>Wenn <b><i>du deiner Wut freien Lauf lässt und auf jemanden losgehst</i></b> (<i>Hand</i>, <i>nah</i>), gib 1-3 Gunst aus und würfle +ausgegebene Gunst:</p>
 <p><b>bei 10+</b> verursache 2d8 Schaden (<i>blutig</i>, <i>wuchtig</i>) und erschüttere, ängstige oder beeindrucke alle Zuschauer; <b>bei 7-9</b> wie bei 10+, aber du greifst dein Opfer (oder seinen Leichnam) in blinder Raserei weiter an, ohne auf andere Gefahren zu achten.</p>
+<div class="rule"><span class="rule-label">roll</span></div>
+<div class="rule"><span class="rule-label">results</span><table><tr><th>10+</th><td>Verursache 2d8 Schaden (<i>blutig</i>, <i>wuchtig</i>) und erschüttere, ängstige oder beeindrucke alle Zuschauer</td></tr><tr><th>7–9</th><td>Wie bei 10+, aber du greifst dein Opfer (oder seinen Leichnam) in blinder Raserei weiter an, ohne auf andere Gefahren zu achten.</td></tr></table></div>
 </section>
 <section class="entry" id="move/thrall/shadows-cold-embrace">
 <h2>Kalte Umarmung des Schattens</h2>
@@ -3738,6 +3746,8 @@
 <p class="checkbox">☐ Segen der Qual</p>
 <p>Deine Wunden heilen langsam. Wenn du HP zurückgewinnst, erhältst du nur die Hälfte dessen, was dir zustünde. Dafür musst du nie wegen Schmerz, Blutverlust oder wundbedingter Schwäche Gefahr trotzen.</p>
 <p>Wenn du <b><i>ein Wort der Qual sprichst</i></b>, nenne jemanden in der Nähe, gib 1-3 Gunst aus und würfle +ausgegebene Gunst: <b>bei 10+</b> erleidet die Person 2d4 Schaden und wird von Schmerz geschüttelt – schwächere Opfer sind außer Gefecht, mächtige Feinde für einen Moment betäubt; <b>bei 7-9</b> erleidet sie 1d6 Schaden (ignoriert Rüstung), und schwächere Opfer sind für einen Moment betäubt.</p>
+<div class="rule"><span class="rule-label">roll</span></div>
+<div class="rule"><span class="rule-label">results</span><table><tr><th>10+</th><td>Erleidet die Person 2d4 Schaden und wird von Schmerz geschüttelt – schwächere Opfer sind außer Gefecht, mächtige Feinde für einen Moment betäubt</td></tr><tr><th>7–9</th><td>Erleidet sie 1d6 Schaden (ignoriert Rüstung), und schwächere Opfer sind für einen Moment betäubt.</td></tr></table></div>
 </section>
 <section class="entry" id="insert/initiates-of-danu">
 <h2>Eingeweihte der Danu</h2>
@@ -8917,6 +8927,8 @@
 <div class="hidden-part" title="hidden until the GM reveals it"><p class="bullet">An, über oder durch einen Gegner oder ein Hindernis zu walzen</p></div>
 <div class="hidden-part" title="hidden until the GM reveals it"><p class="bullet">Dich aus jeder körperlichen Fessel loszureißen</p></div>
 <div class="hidden-part" title="hidden until the GM reveals it"><p class="bullet">Einen körperlichen Schlag abzuschütteln, unbeeindruckt und unverletzt Nachdem du eine Wirkung gewählt hast, würfle +CON: <b>bei 10+</b> tritt die Wirkung wie beschrieben ein; <b>bei 7-9</b> tritt die Wirkung ein, aber nur, wenn du 1 Konsequenz ankreuzt; <b>bei 6-</b> kreuze 1 Konsequenz an, und die Wirkung tritt ein – aber die SL sagt dir, was schiefgeht.</p></div>
+<div class="hidden-part" title="hidden until the GM reveals it"><div class="rule"><span class="rule-label">roll</span>+CON</div></div>
+<div class="hidden-part" title="hidden until the GM reveals it"><div class="rule"><span class="rule-label">results</span><table><tr><th>10+</th><td>Tritt die Wirkung wie beschrieben ein</td></tr><tr><th>7–9</th><td>Tritt die Wirkung ein, aber nur, wenn du 1 Konsequenz ankreuzt</td></tr><tr><th>6-</th><td>Kreuze 1 Konsequenz an, und die Wirkung tritt ein – aber die SL sagt dir, was schiefgeht.</td></tr></table></div></div>
 </section>
 <section class="entry" id="arcanum/staff-of-the-lidless-orb">
 <h2>Der Stab des lidlosen Auges</h2>
@@ -9122,6 +9134,8 @@
 <div class="hidden-part" title="hidden until the GM reveals it"><p class="bullet">Hülle dich in Schatten und Stille und bewege dich ungesehen und unbemerkt, solange du keine Aufmerksamkeit auf dich ziehst und die Sonne oder heiliges Licht meidest</p></div>
 <div class="hidden-part" title="hidden until the GM reveals it"><p class="bullet">Nenne jemanden, den du kennst oder zu dem du eine arkane Verbindung hast (Haar, Kleidung oder dergleichen); du kannst ihn sehen, hören und ihm zuflüstern, als stündest du in einem Schatten in seiner Nähe</p></div>
 <div class="hidden-part" title="hidden until the GM reveals it"><p class="bullet">Nenne jemanden, den du sehen kannst; die Schatten in der Nähe umschlingen ihn, fügen ihm keinen Schaden zu, behindern aber Sicht und Bewegung Würfle dann +CON: <b>bei 10+</b> hält die Wirkung an, solange du willst, aber du hast Nachteil auf alle Würfe, solange du sie aufrechterhältst; <b>bei 7-9</b> kreuze entweder eine Konsequenz an und die Wirkung hält an wie bei 10+, oder die Wirkung erlischt nach wenigen Augenblicken (du wählst); <b>bei 6-</b> frag die SL, was passiert (was das Ankreuzen einer Konsequenz beinhalten kann oder nicht).</p></div>
+<div class="hidden-part" title="hidden until the GM reveals it"><div class="rule"><span class="rule-label">roll</span>+CON</div></div>
+<div class="hidden-part" title="hidden until the GM reveals it"><div class="rule"><span class="rule-label">results</span><table><tr><th>10+</th><td>Hält die Wirkung an, solange du willst, aber du hast Nachteil auf alle Würfe, solange du sie aufrechterhältst</td></tr><tr><th>7–9</th><td>Kreuze entweder eine Konsequenz an und die Wirkung hält an wie bei 10+, oder die Wirkung erlischt nach wenigen Augenblicken (du wählst)</td></tr><tr><th>6-</th><td>Frag die SL, was passiert (was das Ankreuzen einer Konsequenz beinhalten kann oder nicht).</td></tr></table></div></div>
 </section>
 <section class="entry" id="arcanum/aalz-galts-sudden-sinkhole">
 <h2>Aalz Galts plötzlicher Erdfall</h2>
@@ -9328,6 +9342,8 @@
 <p>Eine lange, dicke Flöte aus Rotholz geschnitzt, mit einem dünnen, aber sichtbaren Riss an der Unterseite. Sie fängt leicht den Wind ein und gibt einen pfeifenden Ton von sich.</p>
 <p>Wer ein paar Töne auf der Flöte spielt, merkt, dass hier Magie im Spiel ist.</p>
 <p>Wenn du <b><i>ein paar Tage übst und die Flöte spielst, wo der Wind dich hören kann</i></b>, würfle</p>
+<div class="rule"><span class="rule-label">roll</span>+CHA</div>
+<div class="rule"><span class="rule-label">results</span><table><tr><th>10+</th><td>Kreuze 1 Kreis an</td></tr><tr><th>7–9</th><td>Kreuze 1 Kreis an, aber du rufst einen gereizten Zephyrgeist herbei</td></tr><tr><th>6-</th><td>Machst du keine Fortschritte, rufst aber einen gereizten Zephyr herbei.</td></tr></table></div>
 <p>+CHA: <b>bei 10+</b> kreuze 1 Kreis an; <b>bei 7-9</b> kreuze 1 Kreis an, aber du rufst einen gereizten Zephyrgeist herbei;</p>
 <p><b>bei 6-</b> machst du keine Fortschritte, rufst aber einen gereizten Zephyr herbei.</p>
 <p class="track">Male: ◇◇◇</p>
@@ -9597,6 +9613,8 @@
 <div class="hidden-part" title="hidden until the GM reveals it"><p class="bullet">Es reicht, um eine kleine Mauer zu bilden oder eine Person einzuschließen (sonst ist es höchstens ◇◇)</p></div>
 <div class="hidden-part" title="hidden until the GM reveals it"><p class="bullet">Es ist hart wie Stein</p></div>
 <div class="hidden-part" title="hidden until the GM reveals it"><p class="bullet">Es ist für Geister fest und kann sie blockieren/verletzen/behindern Würfle dann +CON: <b>bei 10+</b> wähle 2; <b>bei 7-9</b> wähle 1, oder wähle 2 und verliere 2 weitere HP.</p></div>
+<div class="hidden-part" title="hidden until the GM reveals it"><div class="rule"><span class="rule-label">roll</span>+CON</div></div>
+<div class="hidden-part" title="hidden until the GM reveals it"><div class="rule"><span class="rule-label">results</span><table><tr><th>10+</th><td>Wähle 2</td></tr><tr><th>7–9</th><td>Wähle 1, oder wähle 2 und verliere 2 weitere HP.</td></tr></table></div></div>
 <div class="hidden-part" title="hidden until the GM reveals it"><p class="bullet">Es bildet sich schnell, sogar heftig (sonst dauert es Minuten, sogar Stunden)</p></div>
 <div class="hidden-part" title="hidden until the GM reveals it"><p class="bullet">Es bildet sich auf bis zu <i>kurze</i> Entfernung (sonst nur in Entfernung <i>Hand</i>)</p></div>
 <div class="hidden-part" title="hidden until the GM reveals it"><p class="bullet">Seine Form ist so kunstvoll, wie du sie dir vorstellen kannst (sonst ist es nur ein grober Block)</p></div>
@@ -9694,6 +9712,8 @@
 <p>Ein Zylinder, etwa 1,2 m lang und 7,5 cm breit, das Glas erstaunlich dünn. Sanft angeschlagen klingt er in einem vollen, sonoren Ton. Kräftig angeschlagen ist der Klang fast ohrenbetäubend und lässt auf der Oberfläche von Stein, Kristall oder gewöhnlichem Glas in der Nähe ein Wellenmuster erscheinen.</p>
 <p>Das Klangrohr ist ein mächtiges Werkzeug, wenn du seine Geheimnisse entschlüsseln kannst. Dazu …</p>
 <p class="checkbox">☐ ergreife ihn fest und führe einen kräftigen, mächtigen Schlag, würfle +CON: <b>bei 10+</b> hast du es geschafft; <b>bei 7–9</b> kreuze eine Schwäche an und du musst es erneut versuchen; <b>bei 6-</b> frag die SL, was furchtbar schiefgeht.</p>
+<div class="rule"><span class="rule-label">roll</span>+CON</div>
+<div class="rule"><span class="rule-label">results</span><table><tr><th>10+</th><td>Hast du es geschafft</td></tr><tr><th>7–9</th><td>Kreuze eine Schwächung an und du musst es erneut versuchen</td></tr><tr><th>6-</th><td>Frag die SL, was furchtbar schiefgeht.</td></tr></table></div>
 <p class="checkbox">☐ verbringe etwa eine Woche damit, den klingenden Ton beherrschen zu lernen.</p>
 <p class="checkbox">☐ du riskierst bleibende Schäden an deinem Gehör und große Schäden an allem in der Nähe, während du übst.</p>
 <div class="hidden-part" title="hidden until the GM reveals it"><h3>Den Stein erweichen</h3></div>
@@ -9703,6 +9723,8 @@
 <div class="hidden-part" title="hidden until the GM reveals it"><p><b>Bei 7-9</b> wähle 1:</p></div>
 <div class="hidden-part" title="hidden until the GM reveals it"><p class="bullet">Behalte die Kontrolle wie bei 10+, aber du musst dich ganz hineingeben – kreuze eine weitere Schwächung an</p></div>
 <div class="hidden-part" title="hidden until the GM reveals it"><p class="bullet">Erkenne, dass du es nicht beherrschen kannst, und dämpfe das Klangrohr, bevor es Schaden anrichtet (sag, wie)</p></div>
+<div class="hidden-part" title="hidden until the GM reveals it"><div class="rule"><span class="rule-label">roll</span>+CON</div></div>
+<div class="hidden-part" title="hidden until the GM reveals it"><div class="rule"><span class="rule-label">results</span><table><tr><th>10+</th><td>Behältst du die Kontrolle, und das Klangrohr klingt etwa eine Minute lang. Solange es klingt, wird jeder Stein, Kristall oder jedes Glas, das du mit dem Rohr berührst, weich und formbar, leicht zu gestalten und zu modellieren. Je länger die Berührung, desto mehr Material wird geschmeidig. Es wird wieder hart, wenn der Klang verstummt, behält aber seine aktuelle Form.</td></tr><tr><th>7–9</th><td>Wähle 1:<br>• Behalte die Kontrolle wie bei 10+, aber du musst dich ganz hineingeben – kreuze eine weitere Schwächung an<br>• Erkenne, dass du es nicht beherrschen kannst, und dämpfe das Klangrohr, bevor es Schaden anrichtet (sag, wie)</td></tr></table></div></div>
 </section>
 <section class="entry" id="arcanum/mantle-wraiths">
 <h2>Mantelgespenster</h2>
@@ -11109,6 +11131,8 @@
 <div class="hidden-part" title="hidden until the GM reveals it"><p class="bullet">Nenne etwas in deinem Besitz, das du liebst oder schätzt; es ist fort</p></div>
 <div class="hidden-part" title="hidden until the GM reveals it"><p class="bullet">Wähle etwas an dir, das dir wertvoll ist (einen Spielzug, deinen Instinkt, etwas an deinem Aussehen); du verlierst es</p></div>
 <div class="hidden-part" title="hidden until the GM reveals it"><p><b>Bei 6-</b> nimmst du entweder Daagon als deinen Herrn an (erhalte das Beiblatt Höriger) oder machst einen letzten Spielzug, bevor dich das <b>Maul des Daagon</b> (nächste Seite) verschlingt.</p></div>
+<div class="hidden-part" title="hidden until the GM reveals it"><div class="rule"><span class="rule-label">roll</span>+WIS</div></div>
+<div class="hidden-part" title="hidden until the GM reveals it"><div class="rule"><span class="rule-label">results</span><table><tr><th>10+</th><td>Du kehrst ruckartig in die Wirklichkeit zurück und hältst irgendwie 2 Atem. Aber außerdem:<br>Wähle 1:<br>• Du erhältst ein Mal (Seite 432) Daagons; du bist nun <i>verderbt</i><br>• Nenne etwas in deinem Besitz, das du liebst oder schätzt; es ist fort<br>• Wähle etwas an dir, das dir wertvoll ist (einen Spielzug, deinen Instinkt, etwas an deinem Aussehen); du verlierst es</td></tr><tr><th>7–9</th><td>Du kehrst ruckartig in die Wirklichkeit zurück und hältst irgendwie 2 Atem. Aber außerdem:<br>Wähle 2:<br>• Du erhältst ein Mal (Seite 432) Daagons; du bist nun <i>verderbt</i><br>• Nenne etwas in deinem Besitz, das du liebst oder schätzt; es ist fort<br>• Wähle etwas an dir, das dir wertvoll ist (einen Spielzug, deinen Instinkt, etwas an deinem Aussehen); du verlierst es</td></tr><tr><th>6-</th><td>Nimmst du entweder Daagon als deinen Herrn an (erhalte das Beiblatt Höriger) oder machst einen letzten Spielzug, bevor dich das <b>Maul des Daagon</b> (nächste Seite) verschlingt.</td></tr></table></div></div>
 <div class="hidden-part" title="hidden until the GM reveals it"><p><b>Der Ruf Daagons</b></p></div>
 <div class="hidden-part" title="hidden until the GM reveals it"><p><b>Daagon</b> (Seite 419) singt noch immer sein stummes Lied. Es ruft die Willensschwachen und jene, die Neid oder Gier in ihrer Seele nähren. Es flüstert ihnen aus der Ferne zu und zwingt sie zum Schwarzwassersee. Die Willensschwachen drängt es, ins Wasser zu gehen und sich verschlingen zu lassen. Den Neidischen und Gierigen bietet es Macht, Reichtum oder Unsterblichkeit. Gegen einen Preis, versteht sich.</p></div>
 <div class="hidden-part" title="hidden until the GM reveals it"><p><b>Maul des Daagon</b></p></div>
@@ -12154,12 +12178,16 @@
 <p class="bullet">Sie ist unvollständig, widersprüchlich oder unklar, aber die SL sagt dir, wie du mehr erfahren könntest</p>
 <p class="bullet">Es kostet dich einen weiteren Beutel Kupfermünzen</p>
 <p class="bullet">Du hast unerwünschte Aufmerksamkeit erregt oder dich in eine Lage nach Wahl der SL verstrickt</p>
+<div class="rule"><span class="rule-label">roll</span>+CHA</div>
+<div class="rule"><span class="rule-label">results</span><table><tr><th>10+</th><td>Bekommst du eine klare und nützliche Antwort</td></tr><tr><th>7–9</th><td>Bekommst du eine Antwort, aber wähle 1:<br>• Sie ist unvollständig, widersprüchlich oder unklar, aber die SL sagt dir, wie du mehr erfahren könntest<br>• Es kostet dich einen weiteren Beutel Kupfermünzen<br>• Du hast unerwünschte Aufmerksamkeit erregt oder dich in eine Lage nach Wahl der SL verstrickt</td></tr></table></div>
 <p><b>ZECHEN</b></p>
 <p>Wenn du <b><i>eine Handvoll Silbermünzen ausgibst, um es dir gut gehen zu lassen</i></b>, würfle +CHA: <b>bei 10+</b> wähle 2; <b>bei 7-9</b> wähle 1:</p>
 <p class="bullet">Du verbreitest ein Gerücht oder eine Geschichte weit und breit</p>
 <p class="bullet">Du gewinnst einen treuen neuen Freund</p>
 <p class="bullet">Du erfährst etwas Nützliches oder Pikantes</p>
 <p class="bullet">Du wirst nicht übers Ohr gehauen, hereingelegt oder in die Schwierigkeiten anderer verstrickt</p>
+<div class="rule"><span class="rule-label">roll</span>+CHA</div>
+<div class="rule"><span class="rule-label">results</span><table><tr><th>10+</th><td>Wähle 2:<br>• Du verbreitest ein Gerücht oder eine Geschichte weit und breit<br>• Du gewinnst einen treuen neuen Freund<br>• Du erfährst etwas Nützliches oder Pikantes<br>• Du wirst nicht übers Ohr gehauen, hereingelegt oder in die Schwierigkeiten anderer verstrickt</td></tr><tr><th>7–9</th><td>Wähle 1:<br>• Du verbreitest ein Gerücht oder eine Geschichte weit und breit<br>• Du gewinnst einen treuen neuen Freund<br>• Du erfährst etwas Nützliches oder Pikantes<br>• Du wirst nicht übers Ohr gehauen, hereingelegt oder in die Schwierigkeiten anderer verstrickt</td></tr></table></div>
 <p><b>ANWERBEN</b></p>
 <p>Wenn du <b><i>verbreiten lässt, dass du Leute anheuerst</i></b>, sag, wen du suchst, worum es bei der Arbeit geht und was du bietest (die SL legt ein Veto ein, wenn du unvernünftig bist). Dann würfle und addiere …</p>
 <p class="bullet">+1, wenn dein Angebot großzügig ist;</p>
@@ -13006,6 +13034,8 @@
 <p>Die Straßen haben Jahrhunderte ohne Instandhaltung überdauert. Raubtiere meiden sie. Wesen der Finsternis, des Chaos und des Todes werden abgestoßen und können sie im Allgemeinen weder überqueren noch betreten.</p>
 <p>Wenn du <b><i>versuchst, auf der Straße Gewalt auszuüben</i></b>, oder <b><i>der Straße oder irgendetwas darauf zu schaden</i></b>, zögerst du. Wenn du <b><i>dich zwingst weiterzumachen</i></b>, verliere 1d4 HP und würfle +WIS:</p>
 <p><b>bei 10+</b> leg los; <b>bei 7-9</b> handelst du, hast aber Nachteil auf alle Würfe, um Gewalt auszuüben (einschließlich Schaden); <b>bei 6-</b> gelingt es dir nicht zu handeln, und du kreuzt <i>benommen</i> an.</p>
+<div class="rule"><span class="rule-label">roll</span>+WIS</div>
+<div class="rule"><span class="rule-label">results</span><table><tr><th>10+</th><td>Nur zu</td></tr><tr><th>7–9</th><td>Handelst du, hast aber Nachteil auf alle Würfe, um Gewalt zu verüben (auch auf Schaden)</td></tr><tr><th>6-</th><td>Bringst du es nicht fertig und kreuzt <i>benommen</i> an.</td></tr></table></div>
 <h3>Die Wegkreuzung</h3>
 <p>Die Weststraße kreuzt die Fernstraße etwa 24 km vom Ort entfernt. In der Nähe wächst ein Gehölz aus <b>Doolbäumen</b> (Seite 73). Trotz der Schutzzauber hat die Wegkreuzung (Crossroads) etwas Beunruhigendes an sich. Alle spüren es. Niemand spricht gern darüber.</p>
 <p class="question">Was an diesem Ort sagt dir, dass der Schleier zwischen Leben und Tod hier dünn ist?</p>
@@ -13050,6 +13080,8 @@
 <p class="question">Mit wem warst du unterwegs? Wer von euch wurde von der Straße fortgelockt?</p>
 <p class="question">Was, glaubst du, sind die Nosgalau wirklich? Warum glaubst du das?</p>
 <p>Wenn du <b><i>den Ruf der Nosgalau hörst</i></b>, sag, wessen Stimme du im Wind hörst und warum du dich gedrängt fühlst, dich ihnen anzuschließen. Dann würfle +WIS: <b>Bei 10+</b> sag, wie du die Täuschung durchschaust, und du wirst ihren Ruf nie wieder hören; <b>bei 7-9</b> kreuze entweder XP an und folge dem Ruf, oder erzähl uns, wie du die Lüge dieses eine Mal erkennst; <b>bei 6-</b> folgst du dem Ruf und gehst zu den Nosgalau, es sei denn, deine Verbündeten halten dich zurück.</p>
+<div class="rule"><span class="rule-label">roll</span>+WIS</div>
+<div class="rule"><span class="rule-label">results</span><table><tr><th>10+</th><td>Sag, wie du die Täuschung durchschaust, und du wirst ihren Ruf nie wieder hören</td></tr><tr><th>7–9</th><td>Kreuze entweder XP an und folge dem Ruf, oder erzähl uns, wie du die Lüge dieses eine Mal erkennst</td></tr><tr><th>6-</th><td>Folgst du dem Ruf und gehst zu den Nosgalau, es sei denn, deine Verbündeten halten dich zurück.</td></tr></table></div>
 <p>Was ihren Opfern widerfährt, entscheidest du, aber es ist nichts Gutes. Vielleicht …</p>
 <p class="bullet">fallen sie einer alltäglichen Gefahr zum Opfer, etwa einem Sumpf oder einem <b>Rudeldraken</b> (Seite 134);</p>
 <p class="bullet">verschwinden sie in der Nacht (das Gras zu seltsamen Mustern verdreht), nur um anderswo wieder aufzutauchen, verdreckt, mit gehetztem Blick und lückenhaften Erinnerungen; oder</p>
@@ -13218,6 +13250,8 @@
 <p class="bullet">Sie ist unvollständig, widersprüchlich oder unklar; frag die SL, wie du mehr herausfinden könntest</p>
 <p class="bullet">Es kostet dich einen weiteren Beutel Kupfermünzen</p>
 <p class="bullet">Du hast unerwünschte Aufmerksamkeit erregt oder dich in eine Lage nach Wahl der SL verstrickt</p>
+<div class="rule"><span class="rule-label">roll</span>+CHA</div>
+<div class="rule"><span class="rule-label">results</span><table><tr><th>10+</th><td>Bekommst du eine klare und nützliche Antwort</td></tr><tr><th>7–9</th><td>Bekommst du eine Antwort, aber wähle 1:<br>• Sie ist unvollständig, widersprüchlich oder unklar; frag die SL, wie du mehr herausfinden könntest<br>• Es kostet dich einen weiteren Beutel Kupfermünzen<br>• Du hast unerwünschte Aufmerksamkeit erregt oder dich in eine Lage nach Wahl der SL verstrickt</td></tr></table></div>
 <p><b>ZECHEN</b></p>
 <p>Wenn du <b><i>eine Handvoll Silbermünzen ausgibst, um dir eine schöne Zeit zu machen</i></b>, würfle +CHA: <b>bei 10+</b> wähle 2;</p>
 <p><b>bei 7–9</b> wähle 1:</p>
@@ -13225,6 +13259,8 @@
 <p class="bullet">Du gewinnst einen treuen neuen Freund</p>
 <p class="bullet">Du erfährst etwas Nützliches oder Pikantes</p>
 <p class="bullet">Du wirst nicht übers Ohr gehauen, hereingelegt oder in die Schwierigkeiten anderer verstrickt</p>
+<div class="rule"><span class="rule-label">roll</span>+CHA</div>
+<div class="rule"><span class="rule-label">results</span><table><tr><th>10+</th><td>Wähle 2:<br>• Du verbreitest ein Gerücht oder eine Geschichte weit und breit<br>• Du gewinnst einen treuen neuen Freund<br>• Du erfährst etwas Nützliches oder Pikantes<br>• Du wirst nicht übers Ohr gehauen, hereingelegt oder in die Schwierigkeiten anderer verstrickt</td></tr><tr><th>7–9</th><td>Wähle 1:<br>• Du verbreitest ein Gerücht oder eine Geschichte weit und breit<br>• Du gewinnst einen treuen neuen Freund<br>• Du erfährst etwas Nützliches oder Pikantes<br>• Du wirst nicht übers Ohr gehauen, hereingelegt oder in die Schwierigkeiten anderer verstrickt</td></tr></table></div>
 <p><b>ANWERBEN</b></p>
 <p>Wenn du <b><i>verbreiten lässt, dass du Leute anheuerst</i></b>, sag, wen du suchst, worin die Arbeit besteht und was du bietest (die SL legt ihr Veto ein, wenn es unvernünftig ist). Würfle dann und addiere …</p>
 <p class="bullet">+1, wenn dein Angebot großzügig ist;</p>
@@ -14546,6 +14582,8 @@
 <div class="hidden-part" title="hidden until the GM reveals it"><p class="bullet"><b>Drohendes Verhängnis:</b> Sie werden in das Rohr gesaugt</p></div>
 <div class="hidden-part" title="hidden until the GM reveals it"><p>Wenn du <b><i>in das Rohr gesaugt wirst</i></b>, erleide</p></div>
 <div class="hidden-part" title="hidden until the GM reveals it"><p>1d10+2 Schaden mit Vorteil (ignoriert Rüstung) und würfle +CON: <b>Bei 10+</b> wirst du in den Fluss ausgespuckt, lebendig, aber durchnässt und übel zugerichtet (kreuze eine Schwächung an); <b>bei 7-9</b> wirst du ausgespuckt, kreuzt aber eine Schwächung an und verlierst 1d4 ◇ aus deinem Inventar und 1d4 kleine Gegenstände; <b>bei 6-</b> wie bei 7-9, aber zusätzlich bist du An der Schwelle des Todes.</p></div>
+<div class="hidden-part" title="hidden until the GM reveals it"><div class="rule"><span class="rule-label">roll</span>+CON</div></div>
+<div class="hidden-part" title="hidden until the GM reveals it"><div class="rule"><span class="rule-label">results</span><table><tr><th>10+</th><td>Wirst du in den Fluss ausgespuckt, lebendig, aber durchnässt und übel zugerichtet (kreuze eine Schwächung an)</td></tr><tr><th>7–9</th><td>Wirst du ausgespuckt, kreuzt aber eine Schwächung an und verlierst 1d4 ◇ aus deinem Inventar und 1d4 kleine Gegenstände</td></tr><tr><th>6-</th><td>Wie bei 7-9, aber zusätzlich bist du An der Schwelle des Todes.</td></tr></table></div></div>
 <div class="hidden-part" title="hidden until the GM reveals it"><p><b>Leute</b></p></div>
 <div class="hidden-part" title="hidden until the GM reveals it"><p class="bullet"><b>Hügelvolk</b> (Seite 228): verbannt, auf Patrouille, auf der Jagd, bei einem Übergangsritus usw.</p></div>
 <div class="hidden-part" title="hidden until the GM reveals it"><p class="bullet"><b>Altertumsforscher</b> (Seite 260), <b>Abenteurer</b> (Seite 260) oder <b>Legionäre</b> (Seite 263), die die Ruinen erkunden</p></div>
@@ -14886,6 +14924,8 @@
 <div class="hidden-part" title="hidden until the GM reveals it"><p class="bullet">Du ziehst die Aufmerksamkeit einer gefährlichen Urwesenheit auf dich, etwa eines <b>Archons</b> (Seite 302) oder einer <b>Leerfäule</b> (Seite 313)</p></div>
 <div class="hidden-part" title="hidden until the GM reveals it"><p class="bullet">Die Risse werden größer; spätere Versuche, dieses Portal zu benutzen, erhalten einen kumulativen Malus von -1</p></div>
 <div class="hidden-part" title="hidden until the GM reveals it"><p><b>Bei 6-</b> zerbirst das geborstene Portal mit Gewalt (1d10 Schaden, <i>Reichweite</i>, <i>Fläche</i>, <i>blutig</i>, <i>wuchtig</i>, ignoriert Rüstung) und hinterlässt an seiner Stelle einen <b>Riss</b> (Seite 311). Das andere Portal bekommt Risse (oder zerbirst, falls es schon geborsten war).</p></div>
+<div class="hidden-part" title="hidden until the GM reveals it"><div class="rule"><span class="rule-label">roll</span>+INT</div></div>
+<div class="hidden-part" title="hidden until the GM reveals it"><div class="rule"><span class="rule-label">results</span><table><tr><th>10+</th><td>Öffnet sich das Portal, aber wähle 1 aus der folgenden Liste:<br>• Alle, die es durchqueren, riskieren ernsten Schaden – 1d10 Schaden (<i>blutig</i>, ignoriert Rüstung)<br>• Du ziehst die Aufmerksamkeit einer gefährlichen Urwesenheit auf dich, etwa eines <b>Archons</b> (Seite 302) oder einer <b>Leerfäule</b> (Seite 313)<br>• Die Risse werden größer; spätere Versuche, dieses Portal zu benutzen, erhalten einen kumulativen Malus von -1</td></tr><tr><th>7–9</th><td>Öffnet sich das Portal, aber wähle 2:<br>• Alle, die es durchqueren, riskieren ernsten Schaden – 1d10 Schaden (<i>blutig</i>, ignoriert Rüstung)<br>• Du ziehst die Aufmerksamkeit einer gefährlichen Urwesenheit auf dich, etwa eines <b>Archons</b> (Seite 302) oder einer <b>Leerfäule</b> (Seite 313)<br>• Die Risse werden größer; spätere Versuche, dieses Portal zu benutzen, erhalten einen kumulativen Malus von -1</td></tr><tr><th>6-</th><td>Zerbirst das geborstene Portal mit Gewalt (1d10 Schaden, <i>Reichweite</i>, <i>Fläche</i>, <i>blutig</i>, <i>wuchtig</i>, ignoriert Rüstung) und hinterlässt an seiner Stelle einen <b>Riss</b> (Seite 311). Das andere Portal bekommt Risse (oder zerbirst, falls es schon geborsten war).</td></tr></table></div></div>
 <div class="hidden-part" title="hidden until the GM reveals it"><h3>Gefahren</h3></div>
 <div class="hidden-part" title="hidden until the GM reveals it"><p><b>Risiken</b></p></div>
 <div class="hidden-part" title="hidden until the GM reveals it"><p class="bullet">Boden, der unter den Füßen einbricht und (noch tiefer) in die Unterstadt stürzen lässt</p></div>
@@ -14917,6 +14957,8 @@
 <div class="hidden-part" title="hidden until the GM reveals it"><p class="bullet">Verliere Gegenstände im Umfang von 1d4 × ◇ oder wirf sie weg</p></div>
 <div class="hidden-part" title="hidden until the GM reveals it"><p class="bullet">Jemand anderes (der nicht in einer ähnlichen Lage steckt) muss dir helfen</p></div>
 <div class="hidden-part" title="hidden until the GM reveals it"><p><b>Bei 6-</b> erleidest du 1d6 Schaden (<i>blutig</i>, <i>packend</i>, ignoriert Rüstung), und die Ranken wachsen weiter, graben sich ein und schnüren dich ein. Jedes Mal, wenn sie Schaden verursachen, erhöhe den Schadenswürfel um eine Stufe.</p></div>
+<div class="hidden-part" title="hidden until the GM reveals it"><div class="rule"><span class="rule-label">roll</span>+STR or +DEX</div></div>
+<div class="hidden-part" title="hidden until the GM reveals it"><div class="rule"><span class="rule-label">results</span><table><tr><th>10+</th><td>Kannst du dich befreien, wenn du 1 aus der folgenden Liste wählst:<br>• Reiß die Ranken aus deinem Fleisch (1d8 Schaden, <i>blutig</i>, ignoriert Rüstung)<br>• Verliere Gegenstände im Umfang von 1d4 × ◇ oder wirf sie weg<br>• Jemand anderes (der nicht in einer ähnlichen Lage steckt) muss dir helfen</td></tr><tr><th>7–9</th><td>Kannst du dich befreien, wenn du 2 wählst:<br>• Reiß die Ranken aus deinem Fleisch (1d8 Schaden, <i>blutig</i>, ignoriert Rüstung)<br>• Verliere Gegenstände im Umfang von 1d4 × ◇ oder wirf sie weg<br>• Jemand anderes (der nicht in einer ähnlichen Lage steckt) muss dir helfen</td></tr><tr><th>6-</th><td>Erleidest du 1d6 Schaden (<i>blutig</i>, <i>packend</i>, ignoriert Rüstung), und die Ranken wachsen weiter, graben sich ein und schnüren dich ein. Jedes Mal, wenn sie Schaden verursachen, erhöhe den Schadenswürfel um eine Stufe.</td></tr></table></div></div>
 <div class="hidden-part" title="hidden until the GM reveals it"><p><b>Klingenwespen</b></p></div>
 <div class="hidden-part" title="hidden until the GM reveals it"><p>Wie Wespen, aber größer und mit eisendurchsetzten Stacheln. Hey, wenigstens sind sie nicht giftig.</p></div>
 <div class="hidden-part" title="hidden until the GM reveals it"><p>Wenn du <b><i>von einer einzelnen Klingenwespe gestochen wirst</i></b>, tut es weh, blutet, und es kostet einige Mühe, nicht aufzuschreien.</p></div>
@@ -14926,6 +14968,8 @@
 <div class="hidden-part" title="hidden until the GM reveals it"><p class="bullet">Kreuze wegen des Blutverlusts eine Schwächung an</p></div>
 <div class="hidden-part" title="hidden until the GM reveals it"><p class="bullet">Ein wichtiges Ausrüstungsstück geht verloren oder wird zerstört</p></div>
 <div class="hidden-part" title="hidden until the GM reveals it"><p class="bullet">Du läufst geradewegs in eine andere Gefahr</p></div>
+<div class="hidden-part" title="hidden until the GM reveals it"><div class="rule"><span class="rule-label">roll</span>+CON</div></div>
+<div class="hidden-part" title="hidden until the GM reveals it"><div class="rule"><span class="rule-label">results</span><table><tr><th>10+</th><td>Entkommst du dem Schwarm, aber wähle 1 aus der folgenden Liste:<br>• Erleide Schaden durch den Schwarm<br>• Kreuze wegen des Blutverlusts eine Schwächung an<br>• Ein wichtiges Ausrüstungsstück geht verloren oder wird zerstört<br>• Du läufst geradewegs in eine andere Gefahr</td></tr><tr><th>7–9</th><td>Entkommst du dem Schwarm, aber wähle 2:<br>• Erleide Schaden durch den Schwarm<br>• Kreuze wegen des Blutverlusts eine Schwächung an<br>• Ein wichtiges Ausrüstungsstück geht verloren oder wird zerstört<br>• Du läufst geradewegs in eine andere Gefahr</td></tr></table></div></div>
 <div class="hidden-part" title="hidden until the GM reveals it"><p><b>Die Untoten</b></p></div>
 <div class="hidden-part" title="hidden until the GM reveals it"><p class="bullet"><b>Geister</b> (Seite 76) sterblicher Soldaten, die uralte Schlachten nachspielen</p></div>
 <div class="hidden-part" title="hidden until the GM reveals it"><p class="bullet"><b>Erscheinungen</b> (Seite 79) derer, die den schrecklichsten Experimenten der Grünen Herren unterzogen wurden</p></div>
@@ -14962,6 +15006,8 @@
 <h3>Die Pfade beschreiten</h3>
 <p>Wenn du <b><i>den Fae-Pfad von einem Wegstein zum nächsten beschreitest</i></b>, würfle +WIS: <b>bei 6-</b> verirrst du dich und gerätst in Gefahr – erzähl uns, was dich vom Pfad jagt oder lockt;</p>
 <p><b>bei 7+</b> kommst du sicher an, und es sind erst wenige Minuten vergangen, aber erzähl uns zuerst, was versucht hat, dich vom Pfad zu jagen oder zu locken, und warum es gescheitert ist; <b>bei 10+</b> kannst du außerdem eingreifen und jemanden retten, der sich verirrt hat, aber nur, wenn du uns erzählen kannst, wie.</p>
+<div class="rule"><span class="rule-label">roll</span>+WIS</div>
+<div class="rule"><span class="rule-label">results</span><table><tr><th>10+</th><td>Kommst du sicher an, und es sind erst wenige Minuten vergangen, aber erzähl uns zuerst, was versucht hat, dich vom Pfad zu jagen oder zu locken, und warum es gescheitert ist<br>Kannst du außerdem eingreifen und jemanden retten, der sich verirrt hat, aber nur, wenn du uns erzählen kannst, wie.</td></tr><tr><th>7–9</th><td>Kommst du sicher an, und es sind erst wenige Minuten vergangen, aber erzähl uns zuerst, was versucht hat, dich vom Pfad zu jagen oder zu locken, und warum es gescheitert ist</td></tr><tr><th>6-</th><td>Verirrst du dich und gerätst in Gefahr – erzähl uns, was dich vom Pfad jagt oder lockt</td></tr></table></div>
 <p>Wenn du <b><i>eine 6- würfelst und jemand dich rettet</i></b>, kreuze kein XP an.</p>
 <p>Wenn du <b><i>dich verirrst und keiner deiner Verbündeten dich rettet</i></b>, entscheide, ob du diesen Charakter weiterspielen willst. Wenn ja, entkommst du aus den Reichen der Fae, und in der wirklichen Welt ist relativ wenig Zeit vergangen, doch für dich können es Tage, Monate oder sogar Jahre gewesen sein. Wähle 2:</p>
 <p class="bullet">Du bist jetzt anders. Ändere deinen Instinkt, ändere dein Aussehen und verliere einen deiner Spielzüge; ersetze ihn durch einen anderen Spielzug, der dir zur Verfügung steht.</p>

@@ -20,6 +20,8 @@ export type SheetContext = {
   readonly creating?: boolean
   /** The character's campaign (steading rolls are prefilled from its steading, step 8.3). */
   readonly campaignId?: string
+  /** No dice here (the search: its window would hide the result panel). */
+  readonly noRolls?: boolean
 }
 
 const key = Symbol('sheet')

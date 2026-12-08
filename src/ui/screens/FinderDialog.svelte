@@ -34,7 +34,7 @@
 
   let { open = $bindable(false) }: { open?: boolean } = $props()
   // The entries are shown read only here: the finder is for looking things up, not for the sheet.
-  provideSheet({ values: {}, readonly: true, set: () => {}, entry: getEntry })
+  provideSheet({ values: {}, readonly: true, set: () => {}, entry: getEntry, noRolls: true })
 
   let dialog: HTMLDialogElement | undefined = $state()
   let input: HTMLInputElement | undefined = $state()

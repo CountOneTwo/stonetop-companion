@@ -1659,6 +1659,29 @@
           }
         },
         {
+          "id": "text-3/roll",
+          "type": "roll",
+          "stats": [
+            "CHA"
+          ]
+        },
+        {
+          "id": "text-3/results",
+          "type": "results",
+          "strongHit": {
+            "en": "Mark 1 circle",
+            "de": "Kreuze 1 Kreis an"
+          },
+          "weakHit": {
+            "en": "Mark 1 circle, but you summon an irate zephyr spirit",
+            "de": "Kreuze 1 Kreis an, aber du rufst einen gereizten Zephyrgeist herbei"
+          },
+          "miss": {
+            "en": "You make no progress but do manage to summon an irate zephyr.",
+            "de": "Machst du keine Fortschritte, rufst aber einen gereizten Zephyr herbei."
+          }
+        },
+        {
           "id": "text-4",
           "type": "text",
           "style": "paragraph",
@@ -3860,6 +3883,27 @@
           "hidden": true
         },
         {
+          "id": "rule-1/text-4/roll",
+          "type": "roll",
+          "stats": [
+            "CON"
+          ],
+          "hidden": true
+        },
+        {
+          "id": "rule-1/text-4/results",
+          "type": "results",
+          "strongHit": {
+            "en": "Pick 2",
+            "de": "Wähle 2"
+          },
+          "weakHit": {
+            "en": "Pick 1, or pick 2 and lose 2 more HP.",
+            "de": "Wähle 1, oder wähle 2 und verliere 2 weitere HP."
+          },
+          "hidden": true
+        },
+        {
           "id": "rule-1/text-5",
           "type": "text",
           "style": "bullet",
@@ -4660,6 +4704,29 @@
           }
         },
         {
+          "id": "unlock-1/roll",
+          "type": "roll",
+          "stats": [
+            "CON"
+          ]
+        },
+        {
+          "id": "unlock-1/results",
+          "type": "results",
+          "strongHit": {
+            "en": "You've got it",
+            "de": "Hast du es geschafft"
+          },
+          "weakHit": {
+            "en": "Mark a debility and you'll need to try again",
+            "de": "Kreuze eine Schwächung an und du musst es erneut versuchen"
+          },
+          "miss": {
+            "en": "Ask the GM what goes terribly wrong.",
+            "de": "Frag die SL, was furchtbar schiefgeht."
+          }
+        },
+        {
           "id": "unlock-2",
           "type": "checkbox",
           "label": {
@@ -4741,6 +4808,27 @@
           "text": {
             "en": "Realize that you can't control it and dampen the chime before it causes any harm (say how)",
             "de": "Erkenne, dass du es nicht beherrschen kannst, und dämpfe das Klangrohr, bevor es Schaden anrichtet (sag, wie)"
+          },
+          "hidden": true
+        },
+        {
+          "id": "rule-1/text-1/roll",
+          "type": "roll",
+          "stats": [
+            "CON"
+          ],
+          "hidden": true
+        },
+        {
+          "id": "rule-1/text-1/results",
+          "type": "results",
+          "strongHit": {
+            "en": "You maintain control and the chime will ring for about a minute. While it rings, any stone, crystal, or glass you touch with the chime becomes soft and malleable, easily shaped and molded. The longer the contact, the more material becomes pliant. It regains its hardness when the ringing stops, but keeps its current shape.",
+            "de": "Behältst du die Kontrolle, und das Klangrohr klingt etwa eine Minute lang. Solange es klingt, wird jeder Stein, Kristall oder jedes Glas, das du mit dem Rohr berührst, weich und formbar, leicht zu gestalten und zu modellieren. Je länger die Berührung, desto mehr Material wird geschmeidig. Es wird wieder hart, wenn der Klang verstummt, behält aber seine aktuelle Form."
+          },
+          "weakHit": {
+            "en": "Pick 1:\n• Maintain control as per a 10+, but you must pour yourself into the effort—mark another debility\n• Realize that you can't control it and dampen the chime before it causes any harm (say how)",
+            "de": "Wähle 1:\n• Behalte die Kontrolle wie bei 10+, aber du musst dich ganz hineingeben – kreuze eine weitere Schwächung an\n• Erkenne, dass du es nicht beherrschen kannst, und dämpfe das Klangrohr, bevor es Schaden anrichtet (sag, wie)"
           },
           "hidden": true
         }

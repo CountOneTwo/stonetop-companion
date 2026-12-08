@@ -55,6 +55,12 @@ export type RollBlock = BlockBase & {
   allowNoStat?: boolean
   /** Rolled with the steading's stat instead (e.g. Muster: +Fortunes). */
   steadingStat?: SteadingStat
+  /**
+   * Rolled with a move's own track instead (9.2, decided 2026-12-08): its marks (the Thrall's Dark Succor:
+   * "roll +Favor"), or the number spent from it, which is then taken off (Red Wrath: "spend 1-3 Favor and
+   * roll +Favor spent"). The track is `blockId` in the entry `entryId`.
+   */
+  trackStat?: { label: LocalizedText; entryId: string; blockId: string; spend?: { min: number; max: number } }
 }
 
 /** The outcomes of a roll, as rule data for the dice. Any band the move doesn't mention is missing. */

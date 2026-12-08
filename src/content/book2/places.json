@@ -5387,6 +5387,31 @@
           "hidden": true
         },
         {
+          "id": "text-82/roll",
+          "type": "roll",
+          "stats": [
+            "WIS"
+          ],
+          "hidden": true
+        },
+        {
+          "id": "text-82/results",
+          "type": "results",
+          "strongHit": {
+            "en": "You snap back to reality, somehow holding 2 Breath. But also,\nChoose 1:\n• Gain a mark (page 432) of Daagon; you are now <i>corrupted</i>\n• Name something you possess that you love or treasure; it's gone\n• Choose something about yourself that you value (a move, your instinct, something about your appearance); lose it",
+            "de": "Du kehrst ruckartig in die Wirklichkeit zurück und hältst irgendwie 2 Atem. Aber außerdem:\nWähle 1:\n• Du erhältst ein Mal (Seite 432) Daagons; du bist nun <i>verderbt</i>\n• Nenne etwas in deinem Besitz, das du liebst oder schätzt; es ist fort\n• Wähle etwas an dir, das dir wertvoll ist (einen Spielzug, deinen Instinkt, etwas an deinem Aussehen); du verlierst es"
+          },
+          "weakHit": {
+            "en": "You snap back to reality, somehow holding 2 Breath. But also,\nChoose 2:\n• Gain a mark (page 432) of Daagon; you are now <i>corrupted</i>\n• Name something you possess that you love or treasure; it's gone\n• Choose something about yourself that you value (a move, your instinct, something about your appearance); lose it",
+            "de": "Du kehrst ruckartig in die Wirklichkeit zurück und hältst irgendwie 2 Atem. Aber außerdem:\nWähle 2:\n• Du erhältst ein Mal (Seite 432) Daagons; du bist nun <i>verderbt</i>\n• Nenne etwas in deinem Besitz, das du liebst oder schätzt; es ist fort\n• Wähle etwas an dir, das dir wertvoll ist (einen Spielzug, deinen Instinkt, etwas an deinem Aussehen); du verlierst es"
+          },
+          "miss": {
+            "en": "Either embrace Daagon as your master (gain the Thrall insert), or else make one last move before you are swallowed by the <b>Mouth of Daagon</b> (next page).",
+            "de": "Nimmst du entweder Daagon als deinen Herrn an (erhalte das Beiblatt Höriger) oder machst einen letzten Spielzug, bevor dich das <b>Maul des Daagon</b> (nächste Seite) verschlingt."
+          },
+          "hidden": true
+        },
+        {
           "id": "text-88",
           "type": "text",
           "style": "paragraph",
@@ -15153,6 +15178,25 @@
           }
         },
         {
+          "id": "text-106/roll",
+          "type": "roll",
+          "stats": [
+            "CHA"
+          ]
+        },
+        {
+          "id": "text-106/results",
+          "type": "results",
+          "strongHit": {
+            "en": "You get a clear and useful answer",
+            "de": "Bekommst du eine klare und nützliche Antwort"
+          },
+          "weakHit": {
+            "en": "You get an answer but pick 1:\n• It's incomplete, contradictory, or unclear, but the GM will say how you could learn more\n• It'll cost you another purse of coppers\n• You've drawn unwanted attention or gotten yourself embroiled in a situation of the GM's choosing",
+            "de": "Bekommst du eine Antwort, aber wähle 1:\n• Sie ist unvollständig, widersprüchlich oder unklar, aber die SL sagt dir, wie du mehr erfahren könntest\n• Es kostet dich einen weiteren Beutel Kupfermünzen\n• Du hast unerwünschte Aufmerksamkeit erregt oder dich in eine Lage nach Wahl der SL verstrickt"
+          }
+        },
+        {
           "id": "text-110",
           "type": "text",
           "style": "paragraph",
@@ -15204,6 +15248,25 @@
           "text": {
             "en": "You avoid getting swindled, tricked, or entangled in someone else's trouble",
             "de": "Du wirst nicht übers Ohr gehauen, hereingelegt oder in die Schwierigkeiten anderer verstrickt"
+          }
+        },
+        {
+          "id": "text-111/roll",
+          "type": "roll",
+          "stats": [
+            "CHA"
+          ]
+        },
+        {
+          "id": "text-111/results",
+          "type": "results",
+          "strongHit": {
+            "en": "Pick 2:\n• You spread a rumor or tale far and wide\n• You make a loyal new friend\n• You learn something useful or juicy\n• You avoid getting swindled, tricked, or entangled in someone else's trouble",
+            "de": "Wähle 2:\n• Du verbreitest ein Gerücht oder eine Geschichte weit und breit\n• Du gewinnst einen treuen neuen Freund\n• Du erfährst etwas Nützliches oder Pikantes\n• Du wirst nicht übers Ohr gehauen, hereingelegt oder in die Schwierigkeiten anderer verstrickt"
+          },
+          "weakHit": {
+            "en": "Pick 1:\n• You spread a rumor or tale far and wide\n• You make a loyal new friend\n• You learn something useful or juicy\n• You avoid getting swindled, tricked, or entangled in someone else's trouble",
+            "de": "Wähle 1:\n• Du verbreitest ein Gerücht oder eine Geschichte weit und breit\n• Du gewinnst einen treuen neuen Freund\n• Du erfährst etwas Nützliches oder Pikantes\n• Du wirst nicht übers Ohr gehauen, hereingelegt oder in die Schwierigkeiten anderer verstrickt"
           }
         },
         {
@@ -23116,6 +23179,29 @@
           }
         },
         {
+          "id": "text-13/roll",
+          "type": "roll",
+          "stats": [
+            "WIS"
+          ]
+        },
+        {
+          "id": "text-13/results",
+          "type": "results",
+          "strongHit": {
+            "en": "Go for it",
+            "de": "Nur zu"
+          },
+          "weakHit": {
+            "en": "You act but have disadvantage on any rolls to commit violence (including damage)",
+            "de": "Handelst du, hast aber Nachteil auf alle Würfe, um Gewalt zu verüben (auch auf Schaden)"
+          },
+          "miss": {
+            "en": "You fail to act and mark <i>dazed</i>.",
+            "de": "Bringst du es nicht fertig und kreuzt <i>benommen</i> an."
+          }
+        },
+        {
           "id": "text-15",
           "type": "text",
           "style": "heading",
@@ -23509,6 +23595,29 @@
           "text": {
             "en": "When you <b><i>hear the call of the nosgalau</i></b>, say whose voice you hear on the wind and why you feel compelled to join them. Then, roll +WIS: <b>on a 10+</b>, say how you see through the deception, and you'll never hear their call again; <b>on a 7-9</b>, either mark XP and follow the call, or tell us how you detect the lie this one time; <b>on a 6-</b>, you heed the call and go to the nosgalau, unless your allies restrain you.",
             "de": "Wenn du <b><i>den Ruf der Nosgalau hörst</i></b>, sag, wessen Stimme du im Wind hörst und warum du dich gedrängt fühlst, dich ihnen anzuschließen. Dann würfle +WIS: <b>Bei 10+</b> sag, wie du die Täuschung durchschaust, und du wirst ihren Ruf nie wieder hören; <b>bei 7-9</b> kreuze entweder XP an und folge dem Ruf, oder erzähl uns, wie du die Lüge dieses eine Mal erkennst; <b>bei 6-</b> folgst du dem Ruf und gehst zu den Nosgalau, es sei denn, deine Verbündeten halten dich zurück."
+          }
+        },
+        {
+          "id": "text-46/roll",
+          "type": "roll",
+          "stats": [
+            "WIS"
+          ]
+        },
+        {
+          "id": "text-46/results",
+          "type": "results",
+          "strongHit": {
+            "en": "Say how you see through the deception, and you'll never hear their call again",
+            "de": "Sag, wie du die Täuschung durchschaust, und du wirst ihren Ruf nie wieder hören"
+          },
+          "weakHit": {
+            "en": "Either mark XP and follow the call, or tell us how you detect the lie this one time",
+            "de": "Kreuze entweder XP an und folge dem Ruf, oder erzähl uns, wie du die Lüge dieses eine Mal erkennst"
+          },
+          "miss": {
+            "en": "You heed the call and go to the nosgalau, unless your allies restrain you.",
+            "de": "Folgst du dem Ruf und gehst zu den Nosgalau, es sei denn, deine Verbündeten halten dich zurück."
           }
         },
         {
@@ -25020,6 +25129,25 @@
           }
         },
         {
+          "id": "text-137/roll",
+          "type": "roll",
+          "stats": [
+            "CHA"
+          ]
+        },
+        {
+          "id": "text-137/results",
+          "type": "results",
+          "strongHit": {
+            "en": "You get a clear and useful answer",
+            "de": "Bekommst du eine klare und nützliche Antwort"
+          },
+          "weakHit": {
+            "en": "You get an answer but pick 1:\n• It's incomplete, contradictory, or unclear, ask the GM how you could learn more\n• It'll cost you another purse of coppers\n• You've drawn unwanted attention or gotten yourself embroiled in a situation of the GM's choosing",
+            "de": "Bekommst du eine Antwort, aber wähle 1:\n• Sie ist unvollständig, widersprüchlich oder unklar; frag die SL, wie du mehr herausfinden könntest\n• Es kostet dich einen weiteren Beutel Kupfermünzen\n• Du hast unerwünschte Aufmerksamkeit erregt oder dich in eine Lage nach Wahl der SL verstrickt"
+          }
+        },
+        {
           "id": "text-141",
           "type": "text",
           "style": "paragraph",
@@ -25080,6 +25208,25 @@
           "text": {
             "en": "You avoid getting swindled, tricked, or entangled in someone else's trouble",
             "de": "Du wirst nicht übers Ohr gehauen, hereingelegt oder in die Schwierigkeiten anderer verstrickt"
+          }
+        },
+        {
+          "id": "text-142/roll",
+          "type": "roll",
+          "stats": [
+            "CHA"
+          ]
+        },
+        {
+          "id": "text-142/results",
+          "type": "results",
+          "strongHit": {
+            "en": "Pick 2:\n• You spread a rumor or tale far and wide\n• You make a loyal new friend\n• You learn something useful or juicy\n• You avoid getting swindled, tricked, or entangled in someone else's trouble",
+            "de": "Wähle 2:\n• Du verbreitest ein Gerücht oder eine Geschichte weit und breit\n• Du gewinnst einen treuen neuen Freund\n• Du erfährst etwas Nützliches oder Pikantes\n• Du wirst nicht übers Ohr gehauen, hereingelegt oder in die Schwierigkeiten anderer verstrickt"
+          },
+          "weakHit": {
+            "en": "Pick 1:\n• You spread a rumor or tale far and wide\n• You make a loyal new friend\n• You learn something useful or juicy\n• You avoid getting swindled, tricked, or entangled in someone else's trouble",
+            "de": "Wähle 1:\n• Du verbreitest ein Gerücht oder eine Geschichte weit und breit\n• Du gewinnst einen treuen neuen Freund\n• Du erfährst etwas Nützliches oder Pikantes\n• Du wirst nicht übers Ohr gehauen, hereingelegt oder in die Schwierigkeiten anderer verstrickt"
           }
         },
         {
@@ -37246,6 +37393,31 @@
           "hidden": true
         },
         {
+          "id": "text-133/roll",
+          "type": "roll",
+          "stats": [
+            "CON"
+          ],
+          "hidden": true
+        },
+        {
+          "id": "text-133/results",
+          "type": "results",
+          "strongHit": {
+            "en": "You get spat out into the river, alive but soaked and beaten (mark a debility)",
+            "de": "Wirst du in den Fluss ausgespuckt, lebendig, aber durchnässt und übel zugerichtet (kreuze eine Schwächung an)"
+          },
+          "weakHit": {
+            "en": "You get spat out but mark a debility and lose 1d4 ◇ from your inventory and 1d4 small items",
+            "de": "Wirst du ausgespuckt, kreuzt aber eine Schwächung an und verlierst 1d4 ◇ aus deinem Inventar und 1d4 kleine Gegenstände"
+          },
+          "miss": {
+            "en": "As a 7-9 but also you are at Death's Door.",
+            "de": "Wie bei 7-9, aber zusätzlich bist du An der Schwelle des Todes."
+          },
+          "hidden": true
+        },
+        {
           "id": "text-134",
           "type": "text",
           "style": "paragraph",
@@ -40390,6 +40562,31 @@
           "hidden": true
         },
         {
+          "id": "text-49/roll",
+          "type": "roll",
+          "stats": [
+            "INT"
+          ],
+          "hidden": true
+        },
+        {
+          "id": "text-49/results",
+          "type": "results",
+          "strongHit": {
+            "en": "The portal opens but pick 1 from the list below:\n• Any who traverse it risk serious harm —1d10 damage (<i>messy</i>, ignores armor)\n• You draw the attention of some dangerous primordial entity, like an <b>archon</b> (page 302) or a <b>voidblight</b> (page 313)\n• The cracks grow bigger; subsequent attempts to use this portal will have a cumulative -1 penalty",
+            "de": "Öffnet sich das Portal, aber wähle 1 aus der folgenden Liste:\n• Alle, die es durchqueren, riskieren ernsten Schaden – 1d10 Schaden (<i>blutig</i>, ignoriert Rüstung)\n• Du ziehst die Aufmerksamkeit einer gefährlichen Urwesenheit auf dich, etwa eines <b>Archons</b> (Seite 302) oder einer <b>Leerfäule</b> (Seite 313)\n• Die Risse werden größer; spätere Versuche, dieses Portal zu benutzen, erhalten einen kumulativen Malus von -1"
+          },
+          "weakHit": {
+            "en": "The portal opens but pick 2:\n• Any who traverse it risk serious harm —1d10 damage (<i>messy</i>, ignores armor)\n• You draw the attention of some dangerous primordial entity, like an <b>archon</b> (page 302) or a <b>voidblight</b> (page 313)\n• The cracks grow bigger; subsequent attempts to use this portal will have a cumulative -1 penalty",
+            "de": "Öffnet sich das Portal, aber wähle 2:\n• Alle, die es durchqueren, riskieren ernsten Schaden – 1d10 Schaden (<i>blutig</i>, ignoriert Rüstung)\n• Du ziehst die Aufmerksamkeit einer gefährlichen Urwesenheit auf dich, etwa eines <b>Archons</b> (Seite 302) oder einer <b>Leerfäule</b> (Seite 313)\n• Die Risse werden größer; spätere Versuche, dieses Portal zu benutzen, erhalten einen kumulativen Malus von -1"
+          },
+          "miss": {
+            "en": "The cracked portal shatters violently (1d10 damage, <i>reach</i>, <i>area</i>, <i>messy</i>, <i>forceful</i>, ignores armor) and leaves a <b>rift</b> (page 311) in its place. The other portal cracks (or shatters, if it was already cracked).",
+            "de": "Zerbirst das geborstene Portal mit Gewalt (1d10 Schaden, <i>Reichweite</i>, <i>Fläche</i>, <i>blutig</i>, <i>wuchtig</i>, ignoriert Rüstung) und hinterlässt an seiner Stelle einen <b>Riss</b> (Seite 311). Das andere Portal bekommt Risse (oder zerbirst, falls es schon geborsten war)."
+          },
+          "hidden": true
+        },
+        {
           "id": "text-55",
           "type": "text",
           "style": "heading",
@@ -40700,6 +40897,32 @@
           "hidden": true
         },
         {
+          "id": "text-74/roll",
+          "type": "roll",
+          "stats": [
+            "STR",
+            "DEX"
+          ],
+          "hidden": true
+        },
+        {
+          "id": "text-74/results",
+          "type": "results",
+          "strongHit": {
+            "en": "You can get free if you pick 1 from the list below:\n• Tear vines from your flesh (1d8 damage, <i>messy</i>, ignores armor)\n• Lose/discard 1d4 × worth of items ◇\n• Someone else (who isn't in a similar plight) needs to help you",
+            "de": "Kannst du dich befreien, wenn du 1 aus der folgenden Liste wählst:\n• Reiß die Ranken aus deinem Fleisch (1d8 Schaden, <i>blutig</i>, ignoriert Rüstung)\n• Verliere Gegenstände im Umfang von 1d4 × ◇ oder wirf sie weg\n• Jemand anderes (der nicht in einer ähnlichen Lage steckt) muss dir helfen"
+          },
+          "weakHit": {
+            "en": "You can get free if you pick 2:\n• Tear vines from your flesh (1d8 damage, <i>messy</i>, ignores armor)\n• Lose/discard 1d4 × worth of items ◇\n• Someone else (who isn't in a similar plight) needs to help you",
+            "de": "Kannst du dich befreien, wenn du 2 wählst:\n• Reiß die Ranken aus deinem Fleisch (1d8 Schaden, <i>blutig</i>, ignoriert Rüstung)\n• Verliere Gegenstände im Umfang von 1d4 × ◇ oder wirf sie weg\n• Jemand anderes (der nicht in einer ähnlichen Lage steckt) muss dir helfen"
+          },
+          "miss": {
+            "en": "Take 1d6 damage (<i>messy</i>, <i>grabby</i>, ignores armor) and the vines continue to grow, burrow, and constrict. Each time they deal damage, increase the damage die by one step.",
+            "de": "Erleidest du 1d6 Schaden (<i>blutig</i>, <i>packend</i>, ignoriert Rüstung), und die Ranken wachsen weiter, graben sich ein und schnüren dich ein. Jedes Mal, wenn sie Schaden verursachen, erhöhe den Schadenswürfel um eine Stufe."
+          },
+          "hidden": true
+        },
+        {
           "id": "text-79",
           "type": "text",
           "style": "paragraph",
@@ -40786,6 +41009,27 @@
           "text": {
             "en": "You run straight into another danger",
             "de": "Du läufst geradewegs in eine andere Gefahr"
+          },
+          "hidden": true
+        },
+        {
+          "id": "text-83/roll",
+          "type": "roll",
+          "stats": [
+            "CON"
+          ],
+          "hidden": true
+        },
+        {
+          "id": "text-83/results",
+          "type": "results",
+          "strongHit": {
+            "en": "You escape the swarm but pick 1 from the list below:\n• Suffer damage from the swarm\n• Mark a debility from blood loss\n• An important piece of gear is lost or ruined\n• You run straight into another danger",
+            "de": "Entkommst du dem Schwarm, aber wähle 1 aus der folgenden Liste:\n• Erleide Schaden durch den Schwarm\n• Kreuze wegen des Blutverlusts eine Schwächung an\n• Ein wichtiges Ausrüstungsstück geht verloren oder wird zerstört\n• Du läufst geradewegs in eine andere Gefahr"
+          },
+          "weakHit": {
+            "en": "You escape the swarm but pick 2:\n• Suffer damage from the swarm\n• Mark a debility from blood loss\n• An important piece of gear is lost or ruined\n• You run straight into another danger",
+            "de": "Entkommst du dem Schwarm, aber wähle 2:\n• Erleide Schaden durch den Schwarm\n• Kreuze wegen des Blutverlusts eine Schwächung an\n• Ein wichtiges Ausrüstungsstück geht verloren oder wird zerstört\n• Du läufst geradewegs in eine andere Gefahr"
           },
           "hidden": true
         },
@@ -41122,6 +41366,29 @@
           "text": {
             "en": "<b>on a 7+</b>, you arrive safely, only a few minutes having passed, but first tell us what tried to chase or lure you from the path and why it failed; <b>on a 10+</b>, you can also intervene and save someone who has lost their way, but only if you can tell us how.",
             "de": "<b>bei 7+</b> kommst du sicher an, und es sind erst wenige Minuten vergangen, aber erzähl uns zuerst, was versucht hat, dich vom Pfad zu jagen oder zu locken, und warum es gescheitert ist; <b>bei 10+</b> kannst du außerdem eingreifen und jemanden retten, der sich verirrt hat, aber nur, wenn du uns erzählen kannst, wie."
+          }
+        },
+        {
+          "id": "text-13/roll",
+          "type": "roll",
+          "stats": [
+            "WIS"
+          ]
+        },
+        {
+          "id": "text-13/results",
+          "type": "results",
+          "strongHit": {
+            "en": "You arrive safely, only a few minutes having passed, but first tell us what tried to chase or lure you from the path and why it failed\nYou can also intervene and save someone who has lost their way, but only if you can tell us how.",
+            "de": "Kommst du sicher an, und es sind erst wenige Minuten vergangen, aber erzähl uns zuerst, was versucht hat, dich vom Pfad zu jagen oder zu locken, und warum es gescheitert ist\nKannst du außerdem eingreifen und jemanden retten, der sich verirrt hat, aber nur, wenn du uns erzählen kannst, wie."
+          },
+          "weakHit": {
+            "en": "You arrive safely, only a few minutes having passed, but first tell us what tried to chase or lure you from the path and why it failed",
+            "de": "Kommst du sicher an, und es sind erst wenige Minuten vergangen, aber erzähl uns zuerst, was versucht hat, dich vom Pfad zu jagen oder zu locken, und warum es gescheitert ist"
+          },
+          "miss": {
+            "en": "You lose your way and find yourself in peril—tell us what chases or lures you from the path",
+            "de": "Verirrst du dich und gerätst in Gefahr – erzähl uns, was dich vom Pfad jagt oder lockt"
           }
         },
         {

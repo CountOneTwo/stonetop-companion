@@ -26,6 +26,7 @@
   import RailCard from './RailCard.svelte'
   import { valueReference } from '../../core/sheet'
   import { useSheet } from './sheetContext'
+  import { dice } from '../dice.svelte'
 
   let { blocks, entryId, prefix = '', owner = '' }: { blocks: Block[]; entryId: string; prefix?: string; owner?: string } = $props()
   const sheet = useSheet()
@@ -34,7 +35,8 @@
   /** The hidden side, folded under a spoiler here (only outside a character). */
   const spoiler = $derived(hiddenMode() === 'spoiler' && !prefix ? blocks.filter((b) => b.hidden) : [])
   const groups = $derived(pickGroups(blocks, entryId, sheet.values, sheet.readonly))
-  const canRoll = $derived(!sheet.readonly && !!sheet.playbookId && !prefix)
+  // A place's local moves roll wherever a result panel is (the GM screen, 9.2).
+  const canRoll = $derived(((!sheet.readonly && !!sheet.playbookId) || ((entryId.startsWith('place/') || sheet.entry(entryId)?.kind === 'place') && dice.panels > 0 && !sheet.noRolls)) && !prefix)
   const drawn = $derived(blocks.filter((b) => (!b.hidden || showHidden) && (isDrawnInBookForm(b) || (b.type === 'roll' && canRoll)) && !isFolded(b, groups)))
   /** The first box of each group (or the heading drawn with it), where the count goes. */
   const barAt = $derived.by(() => {

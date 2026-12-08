@@ -3,10 +3,14 @@
   rolled with ("🎲 +DEX +2"), drawn red when a debility hinders it, greyed out while the stat has no
   score. "No stat" where the move allows it. A roll with a steading's stat (Muster: +Fortunes) has a
   number to set, prefilled from the campaign's steading (step 8.3; Prosperity 1 lower while lacking). The result panel shows the band's text.
-  Only on a character, never on a book page to look at.
+  Only on a character, never on a book page to look at; except a place's local moves (9.2), which can be
+  rolled wherever a result panel is (the GM screen) with a bonus set by hand. A roll "+Favor" (the Thrall)
+  uses the move's own track; "+Favor spent" asks how much (1–3) and takes it off the track.
 -->
 <script lang="ts">
-  import type { RollBlock, StatKey } from '../../core/model'
+  import { textIn, type RollBlock, type StatKey, type TrackBlock } from '../../core/model'
+  import { trackValue, valueReference } from '../../core/sheet'
+  import { bookLanguage } from '../../texts/language.svelte'
   import { characterStat, rollOptions } from '../../core/moveRolls'
   import { t } from '../../texts/texts'
   import { dice } from '../dice.svelte'
@@ -32,9 +36,64 @@
     const { score, debility } = characterStat(playbook, sheet.values, stat)
     if (score !== undefined) dice.stat(stat, score, debility, move)
   }
+
+  // "+Favor" (9.2): the marks on the move's own track; "+Favor spent": how much is spent, taken off the track.
+  const track = $derived.by(() => {
+    const stat = block.trackStat
+    const owner = stat ? sheet.entry(stat.entryId) : undefined
+    return owner?.blocks.find((b): b is TrackBlock => b.type === 'track' && b.id === stat!.blockId)
+  })
+  const trackAt = $derived(block.trackStat ? valueReference(block.trackStat.entryId, block.trackStat.blockId) : '')
+  const trackNow = $derived(track ? trackValue(sheet.values[trackAt], track) : 0)
+  const trackLabel = $derived(block.trackStat ? textIn(block.trackStat.label, bookLanguage()) : '')
+  let spend = $state(1)
+  const spendRange = $derived(block.trackStat?.spend ? Array.from({ length: block.trackStat.spend.max - block.trackStat.spend.min + 1 }, (_, i) => block.trackStat!.spend!.min + i) : [])
+  /** The amount shown and rolled: never more than the track holds. */
+  const spending = $derived(Math.max(block.trackStat?.spend?.min ?? 1, Math.min(spend, trackNow)))
+  function rollSpent() {
+    const amount = Math.min(spending, trackNow)
+    const at = trackAt
+    const kept = track!
+    dice.stat(t('roll.spent', { name: trackLabel }), amount, false, move, () => sheet.set(at, Math.max(0, trackValue(sheet.values[at], kept) - amount)))
+  }
+
+  // Outside a character (a place's local moves on the GM screen, 9.2): the bonus is set here, where a result panel shows the roll.
+  const anyone = $derived(!playbook && (entryId.startsWith('place/') || sheet.entry(entryId)?.kind === 'place') && dice.panels > 0 && !sheet.noRolls)
+  let bonus = $state(0)
 </script>
 
-{#if !sheet.readonly && playbook}
+{#if anyone}
+  <div class="rolls">
+    <label class="steading">
+      {t('roll.bonus')}
+      <select value={bonus} onchange={(event) => (bonus = Number(event.currentTarget.value))} aria-label={t('roll.bonus')}>
+        {#each [-3, -2, -1, 0, 1, 2, 3] as n (n)}<option value={n}>{signed(n)}</option>{/each}
+      </select>
+    </label>
+    {#each rollOptions(block) as stat (stat ?? 'none')}
+      <button type="button" title={t('roll.bonusHint')} onclick={() => dice.stat(stat ?? '', bonus, false, move)}>🎲 {stat ? `+${stat}` : t('roll.noStat')}</button>
+    {/each}
+  </div>
+{:else if !sheet.readonly && playbook && block.trackStat}
+  <div class="rolls">
+    {#if block.trackStat.spend}
+      <label class="steading">
+        {t('roll.spend', { name: trackLabel })}
+        <select value={spending} onchange={(event) => (spend = Number(event.currentTarget.value))} aria-label={t('roll.spend', { name: trackLabel })}>
+          {#each spendRange as n (n)}<option value={n} disabled={n > trackNow}>{n}</option>{/each}
+        </select>
+      </label>
+      <button type="button" disabled={trackNow < block.trackStat.spend.min} title={trackNow < block.trackStat.spend.min ? t('roll.notEnough', { name: trackLabel, now: trackNow }) : t('roll.spendHint', { name: trackLabel, now: trackNow })} onclick={rollSpent}>
+        🎲 +{spending} <span class="value">{t('roll.spentShort', { name: trackLabel })}</span>
+      </button>
+      <span class="lacking">{t('roll.trackNow', { name: trackLabel, now: trackNow })}</span>
+    {:else}
+      <button type="button" title={t('roll.trackHint', { name: trackLabel, now: trackNow })} onclick={() => dice.stat(trackLabel, trackNow, false, move)}>
+        🎲 +{trackLabel}<span class="value">{signed(trackNow)}</span>
+      </button>
+    {/if}
+  </div>
+{:else if !sheet.readonly && playbook}
   <div class="rolls">
     {#if block.steadingStat}
       <label class="steading">

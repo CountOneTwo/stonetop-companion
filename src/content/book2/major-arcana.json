@@ -7190,6 +7190,31 @@
             "de": "Einen körperlichen Schlag abzuschütteln, unbeeindruckt und unverletzt Nachdem du eine Wirkung gewählt hast, würfle +CON: <b>bei 10+</b> tritt die Wirkung wie beschrieben ein; <b>bei 7-9</b> tritt die Wirkung ein, aber nur, wenn du 1 Konsequenz ankreuzt; <b>bei 6-</b> kreuze 1 Konsequenz an, und die Wirkung tritt ein – aber die SL sagt dir, was schiefgeht."
           },
           "hidden": true
+        },
+        {
+          "id": "text-7/roll",
+          "type": "roll",
+          "stats": [
+            "CON"
+          ],
+          "hidden": true
+        },
+        {
+          "id": "text-7/results",
+          "type": "results",
+          "strongHit": {
+            "en": "The effect occurs as described",
+            "de": "Tritt die Wirkung wie beschrieben ein"
+          },
+          "weakHit": {
+            "en": "The effect occurs, but only if you mark 1 Consequence",
+            "de": "Tritt die Wirkung ein, aber nur, wenn du 1 Konsequenz ankreuzt"
+          },
+          "miss": {
+            "en": "Mark 1 Consequence, and the effect occurs—but the GM will tell you what goes wrong.",
+            "de": "Kreuze 1 Konsequenz an, und die Wirkung tritt ein – aber die SL sagt dir, was schiefgeht."
+          },
+          "hidden": true
         }
       ],
       "links": [
@@ -8878,6 +8903,31 @@
           "text": {
             "en": "Name someone you can see; the nearby shadows ensnare them, doing no harm but hampering their sight and movement Then, roll +CON: <b>on a 10+</b>, the effect lasts as long as you wish, but you have disadvantage on all rolls while you maintain it; <b>on a 7-9</b>, either mark a consequence and the effect lasts as on a 10+, or the effect flickers out after mere moments (your choice which); <b>on a 6-</b>, ask the GM what happens (which may or may not involve marking a consequence).",
             "de": "Nenne jemanden, den du sehen kannst; die Schatten in der Nähe umschlingen ihn, fügen ihm keinen Schaden zu, behindern aber Sicht und Bewegung Würfle dann +CON: <b>bei 10+</b> hält die Wirkung an, solange du willst, aber du hast Nachteil auf alle Würfe, solange du sie aufrechterhältst; <b>bei 7-9</b> kreuze entweder eine Konsequenz an und die Wirkung hält an wie bei 10+, oder die Wirkung erlischt nach wenigen Augenblicken (du wählst); <b>bei 6-</b> frag die SL, was passiert (was das Ankreuzen einer Konsequenz beinhalten kann oder nicht)."
+          },
+          "hidden": true
+        },
+        {
+          "id": "text-4/roll",
+          "type": "roll",
+          "stats": [
+            "CON"
+          ],
+          "hidden": true
+        },
+        {
+          "id": "text-4/results",
+          "type": "results",
+          "strongHit": {
+            "en": "The effect lasts as long as you wish, but you have disadvantage on all rolls while you maintain it",
+            "de": "Hält die Wirkung an, solange du willst, aber du hast Nachteil auf alle Würfe, solange du sie aufrechterhältst"
+          },
+          "weakHit": {
+            "en": "Either mark a consequence and the effect lasts as on a 10+, or the effect flickers out after mere moments (your choice which)",
+            "de": "Kreuze entweder eine Konsequenz an und die Wirkung hält an wie bei 10+, oder die Wirkung erlischt nach wenigen Augenblicken (du wählst)"
+          },
+          "miss": {
+            "en": "Ask the GM what happens (which may or may not involve marking a consequence).",
+            "de": "Frag die SL, was passiert (was das Ankreuzen einer Konsequenz beinhalten kann oder nicht)."
           },
           "hidden": true
         }

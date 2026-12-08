@@ -1047,3 +1047,39 @@ describe('content audit, second pass (2026-12-08)', () => {
     expect(results.strongHit?.en).toContain('if harmed or threatened.\nYou can hold their attention')
   })
 })
+
+describe('more dice buttons (9.2)', () => {
+  const { outputs } = convertAll(readSourceFile)
+  const entries = (file: string): Entry[] => JSON.parse(outputs.get(`src/content/${file}.json`) ?? '{"entries":[]}').entries
+
+  it('rolls the Thrall with its Favor track, and asks how much Favor is spent', () => {
+    const thrall = entries('book1/thrall')
+    const favor = { entryId: 'move/thrall/favor', blockId: 'marks' }
+    expect(block(entry(thrall, 'move/thrall/dark-succor'), 'roll').trackStat).toMatchObject({ ...favor, label: { en: 'Favor' } })
+    expect(block(entry(thrall, 'move/thrall/dark-succor'), 'roll').trackStat?.spend).toBeUndefined()
+    for (const id of ['red-wrath', 'torments-blessing']) {
+      expect(block(entry(thrall, `move/thrall/${id}`), 'roll').trackStat, id).toMatchObject({ ...favor, spend: { min: 1, max: 3 } })
+    }
+    block(entry(thrall, 'move/thrall/favor'), 'track', 'marks')
+  })
+
+  it('gives a roll printed inside a move its own dice button and results', () => {
+    const poltergeist = entry(entries('book1/ghost'), 'move/ghost/poltergeist')
+    const ids = poltergeist.blocks.map((b) => b.id)
+    expect(ids).toContain('text-3/roll')
+    expect(ids.indexOf('text-3/results')).toBe(ids.indexOf('text-3/roll') + 1)
+  })
+
+  it('gives the places their local moves with result bands', () => {
+    const places = entries('book2/places')
+    const rolls = places.flatMap((p) => p.blocks.filter((b) => b.type === 'roll').map((b) => ({ p, b })))
+    expect(rolls.length).toBeGreaterThanOrEqual(10)
+    for (const { p, b } of rolls) {
+      const next = p.blocks[p.blocks.indexOf(b) + 1]
+      expect(next?.type, `${p.id} ${b.id}`).toBe('results')
+    }
+    const marshedge = places.find((p) => p.id.includes('marshedge'))!
+    const lists = marshedge.blocks.filter((b): b is Extract<Block, { type: 'results' }> => b.type === 'results')
+    expect(lists.some((r) => /Pick 2:\n• /.test(r.strongHit?.en ?? ''))).toBe(true)
+  })
+})

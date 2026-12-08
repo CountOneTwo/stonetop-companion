@@ -21,7 +21,7 @@
   import { useSheet } from '../../blocks/sheetContext'
   import { dice } from '../../dice.svelte'
   import { reports } from '../../reports.svelte'
-  import { tick } from 'svelte'
+  import { tick, untrack } from 'svelte'
   import DamageCard from './DamageCard.svelte'
 
   /** Without a character: the GM's rolls on the GM screen (opponents' damage, step 6.4). */
@@ -29,6 +29,12 @@
   const sheet = useSheet()
   const signed = (value: number) => (value >= 0 ? `+${value}` : `${value}`)
   const time = (at: string) => new Date(at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+
+  // Rolls outside a character (a place's local moves) show their buttons only where a panel shows the result.
+  $effect(() => {
+    untrack(() => dice.panels++)
+    return () => untrack(() => dice.panels--)
+  })
 
   const xpTrack = $derived(character && getEntry(character.playbookId)?.blocks.find((b): b is TrackBlock => b.type === 'track' && b.id === 'xp'))
   const xpAt = $derived(character ? valueReference(character.playbookId, 'xp') : '')

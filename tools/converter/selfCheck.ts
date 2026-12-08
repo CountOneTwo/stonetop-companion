@@ -51,7 +51,8 @@ export function selfCheck(entries: Entry[], rollsAsText: Set<string> = new Set()
 
   for (const entry of entries) {
     for (const scope of scopes(entry.blocks, entry.name.en)) {
-      const texts = scope.blocks.flatMap((b) => (b.type === 'text' ? [normalize(b.text.en)] : []))
+      // A checkbox's label holds text too (an arcanum's unlock step, Make Pliant the Stone: "rolling +CON: on a 10+ …").
+      const texts = scope.blocks.flatMap((b) => (b.type === 'text' ? [normalize(b.text.en)] : b.type === 'checkbox' ? [normalize(b.label.en)] : []))
       const allText = texts.join(' ')
       const roll = scope.blocks.find((b) => b.type === 'roll')
       const results = scope.blocks.find((b) => b.type === 'results')
@@ -60,7 +61,7 @@ export function selfCheck(entries: Entry[], rollsAsText: Set<string> = new Set()
       // A roll in a list item belongs to that option (Poltergeist: "Hurl an object at someone and roll +DEX").
       const saysRoll = scope.blocks.some((b) => b.type === 'text' && b.style !== 'bullet' && findOwnRoll(plainText(b.text.en)) !== undefined)
       // A place's local moves ("When you Trade & Barter in Barrier Pass…") stay text there (step 8.6).
-      if (saysRoll && !roll && !rollsAsText.has(entry.id) && entry.kind !== 'place') add(entry, `${scope.where}: the text says "roll +…" but no roll was read.`)
+      if (saysRoll && !roll && !rollsAsText.has(entry.id)) add(entry, `${scope.where}: the text says "roll +…" but no roll was read.`)
       if (roll && !results) add(entry, `${scope.where}: a roll without results.`)
 
       // A move that says it can be taken again ("Each time you take this move", "a different playbook
