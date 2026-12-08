@@ -406,6 +406,57 @@
   .steading.narrow {
     grid-template-columns: minmax(0, 1fr);
   }
+  /* Buttons and fields in the app's own look, not the browser's grey (the user, 2026-12-08): buttons outlined
+     in the accent like "+ Monster" elsewhere, filled when they are the main action; fields like the editors'. */
+  button.compact {
+    font: inherit;
+    padding: var(--space-1) var(--space-3);
+    border-radius: var(--radius-small);
+    border: 1px solid var(--color-accent);
+    background: var(--color-card);
+    color: var(--color-accent);
+    cursor: pointer;
+  }
+  button.compact.quiet {
+    padding: var(--space-1) var(--space-2);
+  }
+  button.compact.primary {
+    background: var(--color-accent);
+    color: var(--color-on-accent);
+  }
+  button.compact:hover:not(:disabled) {
+    background: var(--color-tile);
+  }
+  button.compact.primary:hover:not(:disabled) {
+    background: var(--color-accent);
+    filter: brightness(1.1);
+  }
+  button.compact:disabled {
+    opacity: 0.45;
+    cursor: default;
+  }
+  input[type='text'],
+  input[type='number'],
+  select,
+  textarea {
+    font: inherit;
+    color: var(--color-ink);
+    background: var(--color-card);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-small);
+    padding: var(--space-1) var(--space-2);
+  }
+  input::placeholder,
+  textarea::placeholder {
+    color: var(--color-muted);
+  }
+  button.compact:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 1px;
+  }
   .card {
     border: 1px solid var(--color-line);
     border-radius: var(--radius);
