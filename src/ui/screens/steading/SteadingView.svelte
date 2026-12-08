@@ -23,6 +23,7 @@
     makeSteadingFile,
     markImprovementDone,
     newLineId,
+    npcOccupation,
     readSteadingFile,
     requirementsMet,
     steadingData,
@@ -352,7 +353,7 @@
                   <button type="button" class="quiet compact" aria-label={t('steading.removeLine')} title={t('steading.removeLine')} onclick={() => npcRemove(list, npc)}>×</button>
                 </span>
                 {#if list === 'neighbors'}<input type="text" value={npc.home ?? ''} placeholder={t('steading.npc.home')} aria-label={t('steading.npc.home')} list="steading-homes" oninput={(e) => npcChange(list, npc.id, { home: e.currentTarget.value })} />{/if}
-                <input type="text" value={npc.occupation ?? ''} placeholder={t('steading.npc.occupation')} aria-label={t('steading.npc.occupation')} oninput={(e) => npcChange(list, npc.id, { occupation: e.currentTarget.value })} />
+                <input type="text" value={npcOccupation(npc, lang)} placeholder={t('steading.npc.occupation')} aria-label={t('steading.npc.occupation')} oninput={(e) => npcChange(list, npc.id, { occupation: e.currentTarget.value })} />
                 <input type="text" value={npc.traits ?? ''} placeholder={t('steading.npc.traits')} aria-label={t('steading.npc.traits')} list="steading-traits" oninput={(e) => npcChange(list, npc.id, { traits: e.currentTarget.value })} />
               </li>
             {/each}

@@ -107,6 +107,17 @@ export function newSteading(): Steading {
   }
 }
 
+/**
+ * A resident's occupation in the language shown: the book's tradesfolk ("book-1" … with the printed English
+ * occupation, unchanged) read in German when German is shown; anything written by hand stays as written.
+ */
+export function npcOccupation(npc: SteadingNpc, language: 'en' | 'de'): string {
+  const book = /^book-(\d+)$/.exec(npc.id)
+  const printed = book ? steadingData.residentOccupations[Number(book[1]) - 1] : undefined
+  if (printed && npc.occupation === printed.en) return printed[language] ?? printed.en
+  return npc.occupation ?? ''
+}
+
 /** A stored steading with anything missing filled in (an older or hand-made file). */
 export function completeSteading(stored: Partial<Steading> | undefined): Steading {
   const fresh = newSteading()

@@ -1,9 +1,17 @@
 import { describe, expect, it } from 'vitest'
-import { completeSteading, groupMet, lineText, makeSteadingFile, markImprovementDone, newSteading, readSteadingFile, requirementsMet, rollValue, steadingData, tickKey, toggleTick, statBreakdown, improvementState, effectSummary, linesToAdd } from '../../src/core/steading'
+import { completeSteading, groupMet, lineText, makeSteadingFile, markImprovementDone, newSteading, npcOccupation, readSteadingFile, requirementsMet, rollValue, steadingData, tickKey, toggleTick, statBreakdown, improvementState, effectSummary, linesToAdd } from '../../src/core/steading'
 
 const improvement = (id: string) => steadingData.improvements.find((i) => i.id === id)!
 
 describe('steading (step 8.3)', () => {
+  it('shows the book tradesfolk in the language shown, a written occupation as written', () => {
+    const [publican] = newSteading().residents
+    expect(npcOccupation(publican, 'en')).toBe('publican')
+    expect(npcOccupation(publican, 'de')).toBe('Wirtsleute')
+    expect(npcOccupation({ ...publican, occupation: 'Brauerin' }, 'de')).toBe('Brauerin')
+    expect(npcOccupation({ id: 'x', name: '', occupation: 'publican' }, 'de')).toBe('publican')
+  })
+
   it('starts as the book prints it (Book I p. 154, 66–67)', () => {
     const s = newSteading()
     expect(s.size).toBe('village')
