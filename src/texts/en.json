@@ -921,5 +921,19 @@
   "steading.importError": "This is not a steading file.",
   "steading.importConfirm": "Replace this campaign's steading with the one in the file?",
   "steading.imported": "Steading imported.",
-  "campaign.columnsHint": "Columns shown (up to 3)"
+  "campaign.columnsHint": "Columns shown (up to 3)",
+  "finder.kind.places": "Places",
+  "finder.entry.place": "Place",
+  "place.region": "Region",
+  "place.aroundStonetop": "Stonetop and all around",
+  "place.gmOnly": "GM only",
+  "place.gmOnlyHint": "Left out when you give the place to a player, unless you reveal it",
+  "place.keepPicks": "Picks here last while the page is open. Pin the place to a board or copy it to keep them.",
+  "place.libraryTitle": "Places (Book II)",
+  "place.libraryHint": "The regions and sites of Book II. Tap one to read it; pin it to a board or copy it to change it.",
+  "library.new.location": "Location",
+  "library.newName.location": "New location",
+  "library.word.location": "What is here, who lives here, what is going on.",
+  "boards.suggestions": "Mentioned here:",
+  "boards.suggestAttach": "Attach {name} to this card"
 }

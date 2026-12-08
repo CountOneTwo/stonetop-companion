@@ -3,7 +3,7 @@
 import type { Block } from './blocks'
 import type { LocalizedText } from './text'
 
-/** The kinds of entries. More kinds (scene, place) come with scenario prep. */
+/** The kinds of entries. More kinds (scene) come with scenario prep. */
 export type EntryKind =
   | 'move'
   | 'playbook'
@@ -14,6 +14,8 @@ export type EntryKind =
   /** The GM's agenda and principles (GM moves are moves). */
   | 'principle'
   | 'note'
+  /** A region or site of Book II, or the GM's own location (step 8.6). */
+  | 'place'
 
 /** Where an entry comes from: one of the books, or the user's own library. */
 export type EntrySource =
@@ -32,6 +34,8 @@ export type Entry = {
   links: string[]
   /** A monster made with monster creation (step 6.5): the answers, so Edit opens the steps again. */
   making?: import('../monsterMaking').MonsterAnswers
+  /** A place's pick-or-roll tables on your copy (a library copy; step 8.6): option ids by table id. */
+  picks?: Record<string, string[]>
 }
 
 /** Builds the reference to one block of one entry, e.g. "move/battle-joy#results". */

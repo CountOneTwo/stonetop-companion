@@ -131,8 +131,20 @@ export const monsterFiles = [
   'three-coven-lake', 'tor-the-rain-maker', 'vor-svetelik',
 ]
 
+/**
+ * The Book II chapters about places (step 8.6, OPEN_QUESTIONS 85; places.ts): the regions of the World's End
+ * and the sites in them, one place entry each. Not places: the peoples, powers and creatures (Fae, Forge
+ * Lords, Hillfolk, Crinwin, the Crombil, …), the gods, the flora list and the appendices.
+ */
+export const placeFiles = [
+  'the-village-of-stonetop', 'barrier-pass', 'blackwater-lake', 'the-dread-river', 'ferriers-fen', 'the-flats', 'the-foothills',
+  'the-frozen-wastes', 'the-golden-oak', 'gordins-delve', 'the-great-wood', 'huffel-peaks', 'the-labyrinth', 'lygos-and-the-south',
+  'the-makers-roads', 'marshedge', 'the-maw', 'north-manmarch', 'red-groves', 'the-ruined-tower', 'south-manmarch', 'the-steplands',
+  'the-stream', 'three-coven-lake', 'titan-bones', 'ustrina', 'vor-svetelik', 'waystones', 'the-whitefang-mountains',
+]
+
 /** Files to fetch, as paths inside the source project's extracted/ folder. */
-export const sourceFiles = [
+export const sourceFiles = [...new Set([
   ...playbookFiles.map((name) => `book1/${name}.txt`),
   'book1/player-moves.txt',
   ...moveChapterFiles.map((name) => `book1/${name}.txt`),
@@ -142,7 +154,8 @@ export const sourceFiles = [
   ...arcanaFiles.map((name) => `book2/${name}.txt`),
   `book1/${gmFile}.txt`,
   ...monsterFiles.map((name) => `book2/${name}.txt`),
-]
+  ...placeFiles.map((name) => `book2/${name}.txt`),
+])]
 
 /** Where the fetched copies are kept in this project. */
 export const sourceFolder = 'tools/converter/source'

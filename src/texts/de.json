@@ -921,5 +921,19 @@
   "steading.importError": "Das ist keine Siedlungsdatei.",
   "steading.importConfirm": "Die Siedlung dieser Kampagne durch die aus der Datei ersetzen?",
   "steading.imported": "Siedlung importiert.",
-  "campaign.columnsHint": "Angezeigte Spalten (bis zu 3)"
+  "campaign.columnsHint": "Angezeigte Spalten (bis zu 3)",
+  "finder.kind.places": "Orte",
+  "finder.entry.place": "Ort",
+  "place.region": "Region",
+  "place.aroundStonetop": "Stonetop und überall",
+  "place.gmOnly": "Nur SL",
+  "place.gmOnlyHint": "Fehlt, wenn du den Ort einem Spieler gibst, außer du deckst ihn auf",
+  "place.keepPicks": "Was du hier wählst, gilt nur, solange die Seite offen ist. Heft den Ort an eine Tafel oder kopiere ihn, um es zu behalten.",
+  "place.libraryTitle": "Orte (Buch II)",
+  "place.libraryHint": "Die Regionen und Orte aus Buch II. Tippe einen an, um ihn zu lesen; heft ihn an eine Tafel oder kopiere ihn, um ihn zu ändern.",
+  "library.new.location": "Ort",
+  "library.newName.location": "Neuer Ort",
+  "library.word.location": "Was hier ist, wer hier lebt, was hier vor sich geht.",
+  "boards.suggestions": "Hier erwähnt:",
+  "boards.suggestAttach": "{name} an diese Karte hängen"
 }

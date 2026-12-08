@@ -55,6 +55,7 @@ export default defineConfig({
       },
     }),
   ],
-  // The book content makes the app file about 2 MB (0.5 MB compressed); that's expected.
-  build: { chunkSizeWarningLimit: 3000 },
+  // The book content makes the app file about 3.8 MB (1.1 MB compressed) since the Book II places
+  // (step 8.6); that's expected: everything is one file, stored for offline use.
+  build: { chunkSizeWarningLimit: 4500 },
 })

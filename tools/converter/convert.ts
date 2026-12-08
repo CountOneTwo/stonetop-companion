@@ -17,11 +17,12 @@ import { convertGm, convertGmMoves } from './gm'
 import { convertThreatMoves } from './threatMoves'
 import { convertInventory } from './inventory'
 import { convertMonsters } from './monsters'
+import { addSites, convertPlace, finishPlace, linkMentions } from './places'
 import { convertPlaybook } from './playbook'
 import { renderPreview } from './preview'
 import { Translator } from './translate'
 import { selfCheck } from './selfCheck'
-import { arcanaFiles, followerSheetFiles, gmFile, insertFiles, inventoryFile, monsterFiles, playbookFiles, sourceFiles, sourceFolder, sourceRepository, sourceVersion } from './sourceFiles'
+import { arcanaFiles, followerSheetFiles, gmFile, insertFiles, inventoryFile, monsterFiles, placeFiles, playbookFiles, sourceFiles, sourceFolder, sourceRepository, sourceVersion } from './sourceFiles'
 
 const projectRoot = join(dirname(fileURLToPath(import.meta.url)), '..', '..')
 
@@ -99,6 +100,12 @@ export function convertAll(readSource: (path: string) => string): { outputs: Map
       monsterIds.add(e.id)
     }
   }
+  // Places (step 8.6): one entry per region or site; a chapter's own monsters are linked, not repeated.
+  const places = placeFiles.map((name) => {
+    const chapter = monsters.find((r) => r.entries.some((e) => e.tags.includes(`region/${name}`)))
+    const ids = new Map((chapter?.entries ?? []).map((e) => [slug(e.name.en), e.id] as const))
+    return convertPlace(readSource(`book2/${name}.txt`), `book2/${name}.txt`, name, ids)
+  })
   const majorArcana = arcana.filter((a) => a.entries[0].tags.includes('major-arcanum'))
   const minorArcana = arcana.filter((a) => a.entries[0].tags.includes('minor-arcanum'))
   const appFlags: Flag[] = []
@@ -132,6 +139,7 @@ export function convertAll(readSource: (path: string) => string): { outputs: Map
     ...monsters.map((r) => ({ title: `Monsters: ${r.region}`, entries: r.entries })),
     { title: 'Major arcana', entries: majorArcana.flatMap((a) => a.entries) },
     { title: 'Minor arcana', entries: minorArcana.flatMap((a) => a.entries) },
+    ...places.map((p) => ({ title: `Place: ${p.entry.name.en}`, entries: [p.entry] })),
   ]
   const allEntries = groups.flatMap((g) => g.entries)
   markBlanks(allEntries)
@@ -142,13 +150,16 @@ export function convertAll(readSource: (path: string) => string): { outputs: Map
     if (!translator.addFile(readSource(path), readSource(`de/${path}`))) translationFlags.push({ file: `de/${path}`, message: 'the German file does not match the English one line for line' })
   }
   translator.translate(allEntries)
+  for (const p of places) finishPlace(p)
+  addSites(places.map((p) => p.entry))
+  for (const p of places) linkMentions(p.entry, monsters.flatMap((r) => r.entries), arcana.flatMap((a) => a.entries))
   // After the German, as it joins texts (both languages).
   for (const p of playbooks) for (const entry of p.entries) markBorrowing(entry, appFlags)
   for (const p of playbooks) for (const entry of p.entries) stockTracks(entry.blocks)
   for (const missing of arcanumBoxes(arcana.flatMap((a) => a.entries))) appFlags.push({ file: 'tools/converter/arcanumBoxes.ts', message: `box fix finds no block ${missing}` })
   translationCoverage = { total: translator.total, translated: translator.translated, missed: translator.missed }
   const rollsAsText = new Set(chapterMoves.flatMap((c) => c.moves.filter((m) => m.rollsAsText).map((m) => `move/${slug(m.name)}`)))
-  const flags: Flag[] = [...basic.flags, ...[...chapters.values()].flatMap((g) => g.flags), ...playbooks.flatMap((p) => p.flags), ...inserts.flatMap((i) => i.flags), ...followerSheets.flatMap((i) => i.flags), ...inventory.flags, ...arcana.flatMap((a) => a.flags), ...gm.flags, ...monsters.flatMap((r) => r.flags), ...appFlags, ...translationFlags, ...selfCheck(allEntries, rollsAsText)]
+  const flags: Flag[] = [...basic.flags, ...[...chapters.values()].flatMap((g) => g.flags), ...playbooks.flatMap((p) => p.flags), ...inserts.flatMap((i) => i.flags), ...followerSheets.flatMap((i) => i.flags), ...inventory.flags, ...arcana.flatMap((a) => a.flags), ...gm.flags, ...monsters.flatMap((r) => r.flags), ...places.flatMap((p) => p.flags), ...appFlags, ...translationFlags, ...selfCheck(allEntries, rollsAsText)]
 
   const outputs = new Map<string, string>()
   outputs.set('src/content/book1/basic-moves.json', contentFile(basic.entries))
@@ -161,6 +172,7 @@ export function convertAll(readSource: (path: string) => string): { outputs: Map
   outputs.set('src/content/book2/minor-arcana.json', contentFile(minorArcana.flatMap((a) => a.entries)))
   outputs.set('src/content/book1/gm.json', contentFile(gm.entries))
   outputs.set('src/content/book2/monsters.json', contentFile(monsters.flatMap((r) => r.entries)))
+  outputs.set('src/content/book2/places.json', contentFile(places.map((p) => p.entry)))
   outputs.set('public/content-preview.html', renderPreview(groups, flags, `Converted from ${attribution.source}.`))
   outputs.set('public/content-preview-de.html', renderPreview(groups, flags, `Converted from ${attribution.source}.`, 'de', translationCoverage))
   return { outputs, flags }

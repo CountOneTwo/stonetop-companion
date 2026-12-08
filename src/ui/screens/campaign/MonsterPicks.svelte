@@ -2,6 +2,7 @@
   A monster's pick-or-roll tables (GM_SCREEN.md 4a, decided 2026-12-06, the user): each table with
   its book heading, 🎲 to roll it, and its options as chips to pick (up to as many as it allows; a
   "roll twice" is rolled, not picked). Used when adding the monster and in ⚙ setting one up.
+  `tables`: other tables to show instead (a place's lists, one at a time where they stand; step 8.6).
 -->
 <script lang="ts">
   import type { Entry } from '../../../core/model'
@@ -9,8 +10,8 @@
   import { t } from '../../../texts/texts'
   import BookText from '../../blocks/BookText.svelte'
 
-  let { entry, picks = $bindable({}), onchange }: { entry: Entry; picks?: Record<string, string[]>; onchange?: () => void } = $props()
-  const tables = $derived(tablesOf(entry))
+  let { entry, picks = $bindable({}), onchange, tables: given }: { entry: Entry; picks?: Record<string, string[]>; onchange?: () => void; tables?: MonsterTable[] } = $props()
+  const tables = $derived(given ?? tablesOf(entry))
 
   function set(table: MonsterTable, ids: string[]) {
     picks = { ...picks, [table.id]: ids }

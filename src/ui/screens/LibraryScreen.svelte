@@ -4,6 +4,9 @@
   move) and opens it in the editor, or starts monster creation (step 6.5); "Copy and change" on a book entry comes from the finder (🔍).
   Each entry: edit, copy, export as a file (e.g. an arcanum for a player), delete (asks first).
   "Import file" takes in a library file; "Export all" writes the whole library.
+  Step 8.6: "+ Location" makes a place of your own; under your entries, "Places (Book II)" lists the
+  book's regions and sites by region (folded per region); a tap opens one in the finder (to read, pin,
+  copy and change, give to a player).
 -->
 <script lang="ts">
   import { copyEntry, newFromTemplate, templateKinds, type TemplateKind, type TemplateWords } from '../../core/libraryEntries'
@@ -17,8 +20,21 @@
   import { startMonster } from '../monsters'
   import { giving } from '../giving.svelte'
   import TopBar from './TopBar.svelte'
+  import { newLocation, placeGroups } from '../../core/places'
+  import { bookEntries } from '../../content/library'
+  import { finder } from '../finderState.svelte'
 
-  const kinds = ['item', 'arcanum', 'move', 'monster', 'insert', 'playbook', 'principle', 'note'] as const
+  const kinds = ['item', 'arcanum', 'move', 'monster', 'place', 'insert', 'playbook', 'principle', 'note'] as const
+  const bookPlaces = $derived(placeGroups([...bookEntries.values()].filter((e) => e.kind === 'place'), (e) => textIn(e.name, bookLanguage())))
+  function read(entry: Entry) {
+    finder.show = entry.id
+    finder.open = true
+  }
+  async function createLocation() {
+    const entry = newLocation(t('library.newName.location'), { text: t('library.word.location') })
+    await saveCustom(entry)
+    go({ screen: 'entry', entryId: entry.id })
+  }
   const sorted = $derived([...customLibrary.entries].sort((a, b) => textIn(a.name, bookLanguage()).localeCompare(textIn(b.name, bookLanguage()))))
   const groups = $derived(kinds.map((kind) => ({ kind, entries: sorted.filter((e) => e.kind === kind) })).filter((g) => g.entries.length))
 
@@ -74,6 +90,7 @@
       <button type="button" class="primary" onclick={() => create(template)}>+ {t(`library.new.${template}`)}</button>
     {/each}
     <button type="button" class="primary" onclick={() => startMonster()}>+ {t('library.new.monster')}</button>
+    <button type="button" class="primary" onclick={createLocation}>+ {t('library.new.location')}</button>
   </div>
   <div class="actions">
     <button type="button" class="secondary" onclick={() => fileInput?.click()}>{t('library.import')}</button>
@@ -102,6 +119,27 @@
   {:else}
     <p class="empty">{t('library.empty')}</p>
   {/each}
+
+  <section class="places">
+    <h2>{t('place.libraryTitle')}</h2>
+    <p class="hint">{t('place.libraryHint')}</p>
+    {#each bookPlaces as group (group.region?.id ?? 'loose')}
+      <details class="region" open={!group.region}>
+        <summary>{group.region ? textIn(group.region.name, bookLanguage()) : t('place.aroundStonetop')} <span class="count">({group.places.length})</span></summary>
+        <ul class="entries">
+          {#each group.places as entry (entry.id)}
+            <li>
+              <button type="button" class="name" onclick={() => read(entry)}><BookText text={entry.name} />{#if entry.id === group.region?.id}<span class="count"> · {t('place.region')}</span>{/if}</button>
+              <span class="tools">
+                <button type="button" class="quiet" onclick={() => copy(entry)}>{t('library.copyAndChange')}</button>
+                <button type="button" class="quiet" onclick={() => giving.give(entry)}>⇩ {t('give.button')}</button>
+              </span>
+            </li>
+          {/each}
+        </ul>
+      </details>
+    {/each}
+  </section>
 </main>
 
 <style>
@@ -125,6 +163,15 @@
     flex-wrap: wrap;
     gap: var(--space-2);
     margin-bottom: var(--space-2);
+  }
+  .region summary {
+    cursor: pointer;
+    font-weight: 700;
+    padding: var(--space-1) 0;
+  }
+  .count {
+    font-weight: normal;
+    color: var(--color-muted);
   }
   h2 {
     color: var(--color-accent);

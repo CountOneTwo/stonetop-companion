@@ -20,15 +20,19 @@ const hiddenPlaceholder = (): Block => ({ id: 'hidden', type: 'text', style: 'pa
 /**
  * The entry as a player gets it. Revealed: everything shown (no part hidden any more). Not revealed: the
  * hidden parts are left out (one hidden placeholder says something is there) and a minor arcanum goes by
- * its unknown side's name. Never the GM's own working data (a monster's creation answers).
+ * its unknown side's name. Never the GM's own working data (a monster's creation answers, a place's picks).
+ * A book place (step 8.6) comes as the player's own copy ("place/given-…"): the book's place, GM-only
+ * sections and all, is on every device, so only a copy can leave those out.
  */
 export function forPlayer(entry: Entry, reveal: boolean): Entry {
   const copy: Entry = JSON.parse(JSON.stringify(entry))
   delete copy.making
-  if (reveal) return { ...copy, blocks: copy.blocks.map(({ hidden: _hidden, ...block }) => block as Block) }
-  if (!copy.blocks.some((b) => b.hidden)) return copy
-  const blocks = copy.blocks.filter((b) => !b.hidden)
-  return { ...copy, name: shownName(entry, false), blocks: [...blocks, hiddenPlaceholder()] }
+  delete copy.picks
+  const own: Entry = copy.kind === 'place' && copy.source.type === 'book' ? { ...copy, id: copy.id.replace(/^place\//, 'place/given-'), source: { type: 'custom' } } : copy
+  if (reveal) return { ...own, blocks: own.blocks.map(({ hidden: _hidden, ...block }) => block as Block) }
+  if (!own.blocks.some((b) => b.hidden)) return own
+  const blocks = own.blocks.filter((b) => !b.hidden)
+  return { ...own, name: shownName(entry, false), blocks: [...blocks, hiddenPlaceholder()] }
 }
 
 export type GiveFile = { format: typeof libraryFileFormat; version: number; exportedAt: string; entries: Entry[]; given: true; revealed: boolean }

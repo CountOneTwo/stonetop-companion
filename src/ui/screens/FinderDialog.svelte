@@ -3,7 +3,8 @@
   entry: results as you type (names count most, small typos forgiven, names in both languages), filter
   chips to narrow by kind (none ticked: everything), each result with its kind, book page and a snippet
   of the text that matched. A tap opens the entry in full, read only; "‹ Results" goes back. Before
-  anything is typed: the entries opened recently (on this device).
+  anything is typed: the entries opened recently (on this device). With the Places chip on and nothing
+  typed (step 8.6): every place by region (core/places.ts placeGroups), Stonetop and the Roads first.
 -->
 <script lang="ts">
   import type { Entry } from '../../core/model'
@@ -28,6 +29,8 @@
   import { shownName } from '../../core/arcana'
   import { provideSheet } from '../blocks/sheetContext'
   import { loadPref, savePref } from '../devicePrefs'
+  import { placeGroups } from '../../core/places'
+  import { textIn } from '../../core/model'
 
   let { open = $bindable(false) }: { open?: boolean } = $props()
   // The entries are shown read only here: the finder is for looking things up, not for the sheet.
@@ -50,6 +53,7 @@
     return index
   }
   const results = $derived(open && query.trim() ? indexFor(bookLanguage(), customLibrary.version, gmMode.on).search(query, kinds.length ? kinds : undefined) : [])
+  const placeList = $derived(open && kinds.length === 1 && kinds[0] === 'places' ? placeGroups(allEntries().filter((e) => e.kind === 'place'), (e) => textIn(e.name, bookLanguage())) : [])
   const recentEntries = $derived(recent.map(getEntry).filter((e): e is Entry => !!e && (gmMode.on || !isGmEntry(e)) && (!kinds.length || kinds.includes(finderKindOf(e)))))
 
   $effect(() => {
@@ -190,6 +194,20 @@
       {:else}
         <p class="muted">{t('finder.none')}</p>
       {/if}
+    {:else if placeList.length}
+      {#each placeList as group (group.region?.id ?? 'loose')}
+        <p class="label">{group.region ? textIn(group.region.name, bookLanguage()) : t('place.aroundStonetop')}</p>
+        <ul class="results">
+          {#each group.places as entry (entry.id)}
+            <li>
+              <button type="button" onclick={() => show(entry)}>
+                <span class="name" class:region={entry.id === group.region?.id}><BookText text={entry.name} /></span>
+                <span class="meta">{entry.id === group.region?.id ? t('place.region') : t('finder.entry.place')}{pageOf(entry) ? ` · ${pageOf(entry)}` : ''}</span>
+              </button>
+            </li>
+          {/each}
+        </ul>
+      {/each}
     {:else if recentEntries.length}
       <p class="label">{t('finder.recent')}</p>
       <ul class="results">

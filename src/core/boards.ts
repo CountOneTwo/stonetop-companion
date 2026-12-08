@@ -29,6 +29,8 @@ export type BoardCard = {
   height?: number
   collapsed: boolean
   attachments?: Attachment[]
+  /** A pinned place's pick-or-roll results, kept on this card (step 8.6): option ids by table id. */
+  picks?: Record<string, string[]>
 }
 
 export type BoardLine = {

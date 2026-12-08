@@ -48,7 +48,7 @@
 </script>
 
 {#if hasStats}
-  <div class="pairs">
+  <div class="pairs-box"><div class="pairs">
     {#each statPairs as pair (pair[0])}
       {@const debility = block.debilities?.find((d) => d.stats.includes(pair[0]))}
       <div class="pair" class:hindered={debility && timesTicked(sheet.values[debilityReference(reference, debility.id)]) > 0}>
@@ -104,7 +104,7 @@
         {/if}
       </div>
     {/each}
-  </div>
+  </div></div>
   <RuleWarnings {warnings} />
   <!-- No hint lines on a character (decided 2026-12-06, the user: the buttons say it themselves);
        the roll history opens from the result card. A book page keeps the scores to assign. -->
@@ -139,6 +139,15 @@
 {/if}
 
 <style>
+  .pairs-box {
+    container: statpairs / inline-size;
+  }
+  /* A narrow column (several columns on a PC, step 8.5f): one pair per row, so names and debilities fit. */
+  @container statpairs (max-width: 18rem) {
+    .pairs {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
   .pairs {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));

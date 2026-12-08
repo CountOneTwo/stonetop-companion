@@ -21,6 +21,8 @@ Why this matters:
 - **One way to pin, link, search and export.** The GM screen pins entries by id; scenarios link entries by id; search goes through all entries.
 - **Custom = same structure.** A custom entry is an entry with `source: custom`, stored in your library instead of the book content.
 
+**Kind `place` (step 8.6):** a Book II region or site (tags `place`, `place/region` or `place/site`, `place-region/<region>` for a site in a region) or the GM's own location (`place/custom-…`). Its pick-or-roll lists are text blocks `table-N` (the heading, "1d12 terrain") and `table-N-row-K` (the rows, "8-9 Steep slope…"), read by `core/places.ts` placeTables. `links` holds the monsters and arcana it mentions. A copy may hold `picks` (option ids by table id); a board card holds its own (`BoardCard.picks`).
+
 ## 2. Blocks: the building pieces of a body
 | Block | What it is | Example |
 |---|---|---|
@@ -74,6 +76,7 @@ A **character** doesn't copy the book text. It stores *references* to entries pl
 - Any block can be marked **hidden** by the GM (e.g. an arcanum's secrets). The player sees that something is hidden, not what. The GM reveals it later; how the reveal reaches the player depends on sync (`SYNC.md`): by file in v1, live with sync.
 - **Arcana come with their second side hidden** (decided 2026-12-06, `GEAR.md` 4): every block from the minor arcanum's true name, or from the major arcanum's "Mysteries of …", is marked hidden, and so are the moves found there. A minor arcanum's entry name is its true name ("Flaming Sword"), so while its second side is hidden, the app shows the player its first heading instead ("A rusty steel blade").
 - **As built (step 5.3)**: an arcanum held by a character is an inventory copy with `revealed`; how hidden blocks are drawn is set by the screen (`hiddenContext`): folded under a spoiler (finder, reference), left out (on a character, not revealed), drawn (revealed). See `GEAR.md` 4a.
+- **Places (step 8.6)**: a place's GM-only sections are hidden blocks; outside a character each hidden section folds where it stands (`PlaceBody`, `HiddenSide` with a label). Given to a player, a book place becomes a custom copy `place/given-<slug>` without them (`core/exports.ts` forPlayer).
 
 ## 8. Notes (step 6.7, decided 2026-12-06, the user)
 - A note is an entry of kind `note` stored on the device (the `notes` table): `{ id, kind: 'note', campaignId, owner: { type: 'character', characterId } | { type: 'gm' }, title, sessionDate, text, linkedEntryIds, createdAt, updatedAt }`, plain text. Database **version 2** gave existing notes their kind and added a lookup by linked entry (`*linkedEntryIds`); every other table is kept as it was.

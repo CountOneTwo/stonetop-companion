@@ -3,6 +3,8 @@
   (collapsed: its name and key numbers; open: the full text), a text card of your own, one of the
   fight's opponents or a player (live: the same card as on the Overview). The bar on top moves it
   (on the free board), ▸/▾ folds it, ✕ takes it off the board; the corner resizes it.
+  A pinned place (step 8.6) keeps its picks on the card, and offers what it mentions (monsters, arcana)
+  as dashed chips under the attachments: one tap attaches it (core/places.ts attachSuggestions).
 -->
 <script lang="ts">
   import { giving } from '../../giving.svelte'
@@ -24,6 +26,7 @@
   import { fight } from '../../fight.svelte'
   import OpponentCard from './OpponentCard.svelte'
   import PlayerCard from './PlayerCard.svelte'
+  import { attachSuggestions } from '../../../core/places'
 
   let {
     card,
@@ -84,6 +87,8 @@
     return parts.filter(Boolean).join(' · ')
   })
   const sized = $derived(free && card.height !== undefined && !card.collapsed)
+  /** What a pinned place mentions and isn't attached yet (shown while the card is open). */
+  const suggested = $derived(entry && !card.collapsed ? attachSuggestions(entry, (card.attachments ?? []).map((a) => a.entryId), (id) => !!getEntry(id)).map((id) => getEntry(id)!) : [])
 </script>
 
 <div class="card" class:gone class:sized class:capped={free && !card.collapsed && card.height === undefined} style:height={sized ? `${card.height}px` : undefined}>
@@ -111,7 +116,7 @@
       {#if card.collapsed}
         <p class="muted">{numbers}</p>
       {:else}
-        <EntryCard {entry} />
+        <EntryCard {entry} picks={entry.kind === 'place' ? (card.picks ?? {}) : undefined} onpicks={entry.kind === 'place' ? (picks) => onchange({ picks }) : undefined} />
       {/if}
     {:else if opponent}
       {#if card.collapsed}
@@ -160,6 +165,17 @@
       {/each}
     </div>
   {/if}
+  {#if suggested.length}
+    <div class="chips suggestions" aria-label={t('boards.suggestions')}>
+      <span class="muted">{t('boards.suggestions')}</span>
+      {#each suggested as mention (mention.id)}
+        {@const name = textIn(mention.name, lang)}
+        <span class="chip suggest">
+          <button type="button" class="open" title={t('boards.suggestAttach', { name })} onpointerdown={(event) => event.stopPropagation()} onclick={() => boards.attach(boardId, card.id, mention.id)}>+ <span aria-hidden="true">{chipIcon(mention.kind)}</span> {name}</button>
+        </span>
+      {/each}
+    </div>
+  {/if}
   {#if sized || (free && !card.collapsed)}
     <span class="resize" onpointerdown={(event) => onresize?.(event)} role="presentation" title={t('boards.resize')}></span>
   {/if}
@@ -184,6 +200,17 @@
   }
   .chip.gone {
     opacity: 0.6;
+  }
+  .suggestions {
+    align-items: center;
+  }
+  .chip.suggest {
+    border-style: dashed;
+    border-color: var(--color-line);
+    opacity: 0.8;
+  }
+  .chip.suggest .open {
+    padding-right: var(--space-2);
   }
   .chip button {
     font: inherit;

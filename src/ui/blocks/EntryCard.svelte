@@ -13,6 +13,8 @@
   background option of a playbook); its blocks' values, rolls and notes belong to that entry.
   On a character (step 8.5f) the text is tailored to it (core/tailor.ts: Level Up's steps for other
   playbooks left out); elsewhere (library, finder) the full book text.
+  A place (step 8.6) draws its text with PlaceBody: its lists as pick-or-roll chips, its GM-only sections
+  folded. Picks are kept on a library copy (saved here) or wherever `onpicks` says (a board card).
 -->
 <script lang="ts">
   import type { CheckboxBlock, Entry, RollBlock } from '../../core/model'
@@ -29,17 +31,26 @@
   import RailCard from './RailCard.svelte'
   import RollButtons from './RollButtons.svelte'
   import { tailoredEntry } from '../../core/tailor'
+  import PlaceBody from './PlaceBody.svelte'
+  import { saveCustom } from '../customLibrary.svelte'
 
   let {
     entry: given,
     dimUntaken = false,
     part,
+    picks,
+    onpicks,
   }: {
     entry: Entry
     dimUntaken?: boolean
     /** A part of another entry: whose values the blocks use, the option they belong to, the note key. */
     part?: { entryId: string; owner?: string; noteKey: string }
+    /** A place's picks on the copy that holds them (a board card), and how to keep a change. */
+    picks?: Record<string, string[]>
+    onpicks?: (picks: Record<string, string[]>) => void
   } = $props()
+  /** A library copy of a place keeps its own picks. */
+  const keepPicks = $derived(onpicks ?? (given.kind === 'place' && given.source.type === 'custom' ? (next: Record<string, string[]>) => saveCustom({ ...(JSON.parse(JSON.stringify(given)) as Entry), picks: next }) : undefined))
   const sheet = useSheet()
   const entry = $derived(sheet.playbookId ? tailoredEntry(given, { playbookId: sheet.playbookId, insertIds: sheet.insertIds ?? [], values: sheet.values }, sheet.entry) : given)
   const valuesId = $derived(part?.entryId ?? entry.id)
@@ -74,7 +85,9 @@
       {:else}
         <h4><BookText text={title} /></h4>
       {/if}
-      <div class="body"><BlockList blocks={rest} entryId={valuesId} owner={part?.owner ?? ''} /></div>
+      <div class="body">
+        {#if entry.kind === 'place'}<PlaceBody entry={{ ...entry, blocks: rest }} {picks} onpicks={keepPicks} />{:else}<BlockList blocks={rest} entryId={valuesId} owner={part?.owner ?? ''} />{/if}
+      </div>
     </RailCard>
   {/if}
 </article>
