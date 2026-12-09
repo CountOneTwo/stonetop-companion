@@ -72,6 +72,8 @@
   "gear.fromUndefined": "Take {count} ◇ from Undefined (Have What You Need)?",
   "gear.fromUndefinedSmall": "Take it from the undefined small items (Have What You Need)?",
   "gear.take": "Take it",
+  "gear.fromBookList": "From the book's list ({count})",
+  "gear.noneMarked": "Nothing marked yet.",
   "gear.dontTake": "No",
   "common.cancel": "Cancel",
   "common.save": "Save",

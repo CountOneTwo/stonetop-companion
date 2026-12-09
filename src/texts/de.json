@@ -72,6 +72,8 @@
   "gear.fromUndefined": "{count} ◇ aus Unbestimmt nehmen (Das Nötige dabeihaben)?",
   "gear.fromUndefinedSmall": "Aus den unbestimmten kleinen Gegenständen nehmen (Das Nötige dabeihaben)?",
   "gear.take": "Nehmen",
+  "gear.fromBookList": "Aus der Liste im Buch ({count})",
+  "gear.noneMarked": "Noch nichts markiert.",
   "gear.dontTake": "Nein",
   "common.cancel": "Abbrechen",
   "common.save": "Speichern",

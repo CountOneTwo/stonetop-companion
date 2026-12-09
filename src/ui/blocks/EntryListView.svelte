@@ -11,6 +11,8 @@
   import { t } from '../../texts/texts'
   import EntryCard from './EntryCard.svelte'
   import ItemList from './ItemList.svelte'
+  import InventoryItems from './InventoryItems.svelte'
+  import { getEntry, inventoryInsertId } from '../../content/library'
   import MoveList from './MoveList.svelte'
   import SearchBox from './SearchBox.svelte'
   import MoveCount from './MoveCount.svelte'
@@ -23,6 +25,8 @@
   const moves = $derived(entries.length > 0 && entries.every((e) => e.kind === 'move'))
   /** The open character's own playbook moves: the move count shows on top (step 8.1). */
   const playbookMoves = $derived(moves && !!sheet.playbookId && block.entryIds.some((id) => sheet.entry(sheet.playbookId!)?.links.includes(id)) && block.id === 'moves')
+  /** The Inventory insert's item lists on a character: carried first, the book's list folded (step 10.2). */
+  const carriedFirst = $derived(items && !!sheet.playbookId && !!getEntry(inventoryInsertId)?.blocks.some((b) => b.type === 'entry-list' && b.id === block.id && b.entryIds[0] === block.entryIds[0]))
   let search = $state('')
   const nothingFound = $derived(search.trim() !== '' && !entries.some((e) => matchesSearch(e, search, bookLanguage())))
 </script>
@@ -32,6 +36,8 @@
   {#if entries.length >= 8}<SearchBox bind:value={search} label={t('moves.search')} />{/if}
   <MoveList {entries} {search} dimUntaken={!sheet.readonly} />
   {#if nothingFound}<p class="none">{t('moves.noMatch')}</p>{/if}
+{:else if carriedFirst}
+  <InventoryItems {block} {entries} />
 {:else if items}
   <ItemList {entries} groups={block.groups} />
 {:else}
