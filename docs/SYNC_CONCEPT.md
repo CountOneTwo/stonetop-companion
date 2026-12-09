@@ -266,3 +266,11 @@ Reviewed with Claude on 2026-12-09.
   - `campaign-gm.json` stays the GM's alone, never shared.
 - **The app keeps its local copy** (offline, instant taps, working without Google or with an expired sign-in) and writes to Drive automatically a few seconds after each change. For the user it is "the app saves to Drive". (Explained, not changed: 5.4 stays.)
 - **Sign-in about once an hour** is understood and accepted for now: one tap on "☁ Tap to reconnect"; nothing is lost meanwhile. The prototype checks whether renewal works without the tap. A small token-swap service would remove it, but counts as hosting.
+- **Google Drive, with file exchange kept** for anyone without a Google account (question 1).
+- **Players see each other's sheets, view only** (question 2; settles SYNC.md 4). Each player edits only their own character.
+- **Players may change the steading** (question 3), merged by stamps like everything else. So `campaign.json` (nothing secret in it) is **can edit** for every player.
+- **The GM's changes to a player's sheet apply at once, with a short notice** on the player's device, e.g. "GM: HP 14 → 9" (question 4).
+- **Order:** build phases 1–2 first (merge engine, merging imports, share sheet; no accounts), then the Google prototype (question 5). Built as **Phase 11** (`BUILD_PLAN.md`).
+- **Near-live (15–30 s) is enough**; no table mode planned (question 6).
+- **Players' private notes:** an optional private copy in the player's own Drive (hidden app folder, `drive.appdata`) (question 8).
+- **Each GM uses their own Drive** for their campaigns; players join by invite link. The **Google Cloud project** (the app's one registration with Google, whose support email shows on every consent screen) is decided at the prototype phase; recommended: a separate Google account just for the app (question 7, open).
