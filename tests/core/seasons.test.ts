@@ -1,7 +1,7 @@
 // Seasons Change (step 9.8): the summary's lines and what applying them does.
 import { describe, expect, it } from 'vitest'
 import { newSteading, type Steading } from '../../src/core/steading'
-import { applySeasonChanges, eatAgain, fortunesToRoll, gainsFor, nextSeason, pickWinterConsequence, seasonChanges, winterDie, type SeasonOutcome } from '../../src/core/seasons'
+import { applySeasonChanges, eatAgain, fortunesToRoll, gainsFor, nextSeason, pickWinterConsequence, seasonBlocks, seasonChanges, winterDie, winterPicks, type SeasonOutcome } from '../../src/core/seasons'
 import content from '../../src/content/book1/homefront-moves.json'
 
 let n = 0
@@ -21,6 +21,25 @@ describe('Seasons Change (9.8)', () => {
     const gains = move.blocks.filter((b) => b.id.startsWith('gain-'))
     expect(gains.map((b) => b.id)).toEqual(['gain-population-boom', 'gain-tor-s-blessing', 'gain-unexpected-bounty', 'gain-trade-opportunity', 'gain-interesting-news', 'gain-valuable-insight'])
     for (const gain of gains) expect((gain as { text: { de?: string } }).text.de).toBeTruthy()
+  })
+
+  it('finds the book text it shows by the move block ids (review 2026-12-09, finding 15)', () => {
+    const move = content.entries.find((e) => e.id === 'move/seasons-change')!
+    const text = (id: string) => {
+      const block = move.blocks.find((b) => b.id === id) as { text?: { en: string } } | undefined
+      return (block?.text?.en ?? '').replace(/<[^>]+>/g, '')
+    }
+    expect(text(seasonBlocks.spring[0])).toMatch(/^When spring/)
+    expect(text(seasonBlocks.summer[0])).toMatch(/^When the hot days of summer/)
+    expect(text(seasonBlocks.autumn[0])).toMatch(/^When autumn/)
+    expect(text(seasonBlocks.winter[0])).toMatch(/^When winter/)
+    expect(text('text-8')).toMatch(/^When the harvest is complete/)
+    // The four winter consequences, in the order of winterPicks.
+    expect(winterPicks).toEqual(['population', 'resource', 'npc', 'pc'])
+    expect(text('text-10')).toMatch(/^Reduce Population by 1/)
+    expect(text('text-11')).toMatch(/important resource/)
+    expect(text('text-12')).toMatch(/important NPC dies/)
+    expect(text('text-13')).toMatch(/PC dies/)
   })
 
   it('suggests the next season and counts gains as the book does', () => {

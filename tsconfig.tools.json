@@ -15,5 +15,5 @@
     "noUnusedParameters": true,
     "resolveJsonModule": true
   },
-  "include": ["tools/**/*.ts", "tests/converter/**/*.ts"]
+  "include": ["tools/**/*.ts", "tests/converter/**/*.ts", "tests/content/**/*.ts"]
 }

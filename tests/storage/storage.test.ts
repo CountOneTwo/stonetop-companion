@@ -218,3 +218,13 @@ describe('backup of everything (review 2026-12-09, finding 1)', () => {
     }
   })
 })
+
+describe('renamed content ids (review 2026-12-09, finding 3)', () => {
+  it('a character saved with an id renamed since comes back with the new ids', async () => {
+    const { character } = exampleCampaignWithCharacter()
+    await saveCharacter(database, { ...character, values: { ...character.values, 'insert/initiates-of-danu#gwendyl/line-2': ['a-big-family-has-taken-you-in'] } })
+    const loaded = await loadCharacter(database, character.id)
+    expect(loaded?.values['insert/initiates-of-danu#gwendyl/line-2']).toEqual(['a-big-family', 'has-taken-you-in'])
+    expect((await listCharacters(database, character.campaignId))[0].values['insert/initiates-of-danu#gwendyl/line-2']).toEqual(['a-big-family', 'has-taken-you-in'])
+  })
+})

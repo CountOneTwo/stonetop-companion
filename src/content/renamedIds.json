@@ -1,0 +1,18 @@
+{
+  "options": [
+    {
+      "reference": "insert/initiates-of-danu#afon/line-2",
+      "from": "comes-and-goes-in-the-wood",
+      "to": ["comes-and-goes", "in-the-wood"],
+      "why": "9.0a: the book prints two picks; the old combined option meant both"
+    },
+    {
+      "reference": "insert/initiates-of-danu#gwendyl/line-2",
+      "from": "a-big-family-has-taken-you-in",
+      "to": ["a-big-family", "has-taken-you-in"],
+      "why": "9.0a: the book prints two picks; the old combined option meant both"
+    }
+  ],
+  "references": [],
+  "entries": []
+}

@@ -18,5 +18,5 @@
     "moduleDetection": "force"
   },
   "include": ["src/**/*.ts", "src/**/*.js", "src/**/*.svelte", "tests/**/*.ts"],
-  "exclude": ["tests/converter/**"]
+  "exclude": ["tests/converter/**", "tests/content/**"]
 }

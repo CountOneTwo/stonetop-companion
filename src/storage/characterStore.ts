@@ -3,6 +3,10 @@
 import type { CharacterChange } from '../core/characters'
 import type { Change, Character } from '../core/model'
 import type { AppDatabase } from './database'
+import { migrateCharacter } from '../core/idMigration'
+
+/** A character as read: content ids that changed since it was saved are carried over (core/idMigration.ts). */
+const current = (character: Character): Character => migrateCharacter(character).character
 
 /** Saves a whole character (e.g. a new one, or one imported from a file). */
 export async function saveCharacter(database: AppDatabase, character: Character): Promise<void> {
@@ -11,12 +15,13 @@ export async function saveCharacter(database: AppDatabase, character: Character)
 
 /** One character, or undefined if it doesn't exist. */
 export async function loadCharacter(database: AppDatabase, characterId: string): Promise<Character | undefined> {
-  return database.characters.get(characterId)
+  const character = await database.characters.get(characterId)
+  return character && current(character)
 }
 
 /** All characters of a campaign, sorted by name. */
 export async function listCharacters(database: AppDatabase, campaignId: string): Promise<Character[]> {
-  const characters = await database.characters.where('campaignId').equals(campaignId).toArray()
+  const characters = (await database.characters.where('campaignId').equals(campaignId).toArray()).map(current)
   return characters.sort((a, b) => a.name.localeCompare(b.name))
 }
 

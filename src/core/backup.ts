@@ -7,6 +7,7 @@ import { nowText } from './ids'
 import type { Campaign, Character, Entry, Note } from './model'
 import { isCustomEntry } from './libraryEntries'
 import { completeNote, isCampaign, isCharacter, isNote } from './records'
+import { migrateCharacter } from './idMigration'
 
 export const backupFileFormat = 'stonetop-companion/backup'
 /** The file layout's version; a later layout gets a higher number and this app refuses it. */
@@ -52,7 +53,7 @@ export function readBackupFile(text: string): BackupContent & { exportedAt?: str
   if (!campaigns?.every(isCampaign) || !characters?.every(isCharacter) || !notes?.every(isNote) || !library?.every(isCustomEntry)) {
     throw new BackupFileError('damaged')
   }
-  return { campaigns, characters, notes: notes.map(completeNote), library, exportedAt: typeof data.exportedAt === 'string' ? data.exportedAt : undefined }
+  return { campaigns, characters: characters.map((c) => migrateCharacter(c).character), notes: notes.map(completeNote), library, exportedAt: typeof data.exportedAt === 'string' ? data.exportedAt : undefined }
 }
 
 /** How many of a backup's records are on this device already (by id), and how many are new. */

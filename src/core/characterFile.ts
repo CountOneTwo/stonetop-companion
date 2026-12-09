@@ -5,6 +5,7 @@ import { newId, nowText } from './ids'
 import type { Character, Entry, Note } from './model'
 import { isCustomEntry } from './libraryEntries'
 import { completeNote, isCharacter, isNote } from './records'
+import { migrateCharacter } from './idMigration'
 
 /** What the file says it is, so other files are refused. */
 export const characterFileFormat = 'stonetop-companion/characters'
@@ -62,7 +63,7 @@ export function readCharacterFile(text: string): { characters: Character[]; note
   if (!Array.isArray(data.characters) || !data.characters.every(isCharacter)) throw new CharacterFileError('damaged')
   if (data.notes !== undefined && (!Array.isArray(data.notes) || !data.notes.every(isNote))) throw new CharacterFileError('damaged')
   return {
-    characters: data.characters,
+    characters: data.characters.map((c) => migrateCharacter(c).character),
     notes: Array.isArray(data.notes) ? data.notes.map(completeNote) : [],
     // Entries that are not readable custom entries are left out rather than refusing the characters.
     library: Array.isArray(data.library) ? data.library.filter(isCustomEntry) : [],

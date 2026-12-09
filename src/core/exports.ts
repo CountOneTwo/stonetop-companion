@@ -9,6 +9,7 @@
 import { nowText } from './ids'
 import { backupFileFormat } from './backup'
 import { completeNote, isCampaign, isCharacter, isNote } from './records'
+import { migrateCharacter } from './idMigration'
 import { linkedEntries } from './notes'
 import { shownName } from './arcana'
 import type { Block, Campaign, Character, Entry, Note } from './model'
@@ -110,7 +111,7 @@ export function readCampaignFile(text: string): Omit<CampaignFile, 'format' | 'v
   return {
     campaign,
     // Everything joins this campaign, whatever the file says.
-    characters: data.characters.map((c) => ({ ...c, campaignId: campaign.id })),
+    characters: data.characters.map((c) => ({ ...migrateCharacter(c).character, campaignId: campaign.id })),
     notes: notes.map((n) => ({ ...completeNote(n), campaignId: campaign.id })),
     library: (Array.isArray(data.library) ? data.library : []).filter(isCustomEntry),
   }

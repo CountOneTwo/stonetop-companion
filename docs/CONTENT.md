@@ -23,6 +23,7 @@
 5. Each move keeps its **book text as printed** (what the full view shows) plus the **rule data** read from it: trigger, roll, results per band, hold, own marks, and for playbook moves the "(Requires …)" rules and how often a move can be taken.
 6. The app only reads our content files; it never reads the source format directly. So a different source could replace it later.
 7. The content files carry the attribution and license in their header.
+8. **Ids stay (code review fix, 2026-12-09):** characters store what is ticked by these ids, so an id that saved data can point at (an entry, a box, a choice and its options, a track, a fill-in, stats, hold, a repeat) must not disappear. `tests/content/ids.test.ts` checks every converter run against the list in `tests/content/ids.snapshot.txt`. If a fix really has to rename or split an id, add the rename to `src/content/renamedIds.json` (an option split into several picks becomes all of them). Characters are carried over when they are read, from this device or from a file (`src/core/idMigration.ts`). New ids join the list with `UPDATE_IDS=1 npx vitest run tests/content`. The first two renames are the Initiates of Danu options split in 9.0a.
 
 ## 4. Languages
 - **Decided 2026-12-05: English and German**, both for the game text and the app's own interface. More languages go to the Later list.
