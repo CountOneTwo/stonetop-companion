@@ -19,6 +19,7 @@
   import type { CharacterSession } from '../../characterSession.svelte'
   import { boards } from '../../boards.svelte'
   import BoardCardView from './BoardCardView.svelte'
+  import { loadPref, savePref } from '../../devicePrefs'
 
   let { board, sessions, fill = false, connecting = $bindable(false) }: { board: Board; sessions: CharacterSession[]; fill?: boolean; connecting?: boolean } = $props()
 
@@ -34,20 +35,27 @@
   let ghost: { label: string; x: number; y: number } | undefined = $state()
   const markerId = `arrow-${Math.random().toString(36).slice(2)}`
 
-  // A board shown for the first time fits its cards into view.
+  // A board opens where it was left (pan and zoom remembered per board on this device, step 10.4);
+  // the first time, at full size when its cards fit the column, else fitted to it.
   let shownId = ''
   $effect(() => {
     if (board.id === shownId) return
     shownId = board.id
     selectedLine = undefined
     connectFrom = undefined
-    const saved = views.get(board.id)
+    const saved = views.get(board.id) ?? loadPref<{ x: number; y: number; zoom: number } | undefined>(`board-view/${board.id}`, undefined)
     if (saved) view = { ...saved }
-    else requestAnimationFrame(() => fit())
+    else requestAnimationFrame(() => fitIfNeeded())
   })
+  let saveTimer: ReturnType<typeof setTimeout> | undefined
   $effect(() => {
-    views.set(board.id, { ...view })
+    const now = { ...view }
+    const id = board.id
+    views.set(id, now)
+    clearTimeout(saveTimer)
+    saveTimer = setTimeout(() => savePref(`board-view/${id}`, now), 400)
   })
+  onDestroy(() => clearTimeout(saveTimer))
   $effect(() => {
     if (!connecting) connectFrom = undefined
   })
@@ -69,6 +77,14 @@
     if (!viewport) return
     const box = bounds(board.cards.map(rectOf))
     view = box ? fitView(box, viewport.clientWidth, viewport.clientHeight) : { x: 0, y: 0, zoom: 1 }
+  }
+  /** At full size when every card fits the column, else fitted (step 10.4). */
+  function fitIfNeeded() {
+    if (!viewport) return
+    const box = bounds(board.cards.map(rectOf))
+    const margin = 24
+    if (box && box.width + 2 * margin <= viewport.clientWidth && box.height + 2 * margin <= viewport.clientHeight) view = { x: margin - box.x, y: margin - box.y, zoom: 1 }
+    else fit()
   }
   export function zoomBy(factor: number) {
     if (!viewport) return

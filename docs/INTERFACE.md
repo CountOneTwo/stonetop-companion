@@ -107,6 +107,11 @@ See the questions in the current discussion round; answers get folded in here.
 **Columns (step 8.4, decided 2026-12-07):** on a wide screen (768px and up), the five tabs (Overview, Boards, Notes, Reference, Steading) are switches, like the character screen's columns. Up to **3** can be shown side by side, in tab order, and at least one stays on. Switching on a fourth drops the one switched on longest ago. Boards get a double-width column. Opening a note from elsewhere switches its column on. The choice is kept on this device (`campaign-columns`). On a phone the tabs stay tabs.
 In split view (step 8.5b) the columns are as tall as the window below the tabs. Each scrolls on its own, the page itself doesn't scroll, and the board fills its column's full height.
 
+**Screen space (step 10.4, decided 2026-12-09, the user):**
+- **One wide column:** with only the Overview (or only Boards) switched on, the page uses the full width (no more centred 80em); from 1100px wide the Overview puts **Players** and **NPCs & monsters** side by side as two halves, so the whole fight is on one screen.
+- **Compact player rows:** a **Compact** chip next to *Import character file*. Each player becomes one row: ▸, the name (opens the sheet), HP − n/max +, armor, ☠ when at 0 HP; the debilities that are marked stand under it as red chips (a tap clears one). ▸ unfolds the row to the full card (▾ folds it again). Phones start compact, a PC with full cards; the choice is remembered on this device (`campaign-compact`).
+- **Phone tabs** in one scrolling row, Export in the top bar's ⋯ (see C0d).
+
 ### B3. Handing things to players
 - The GM can **export a single entry** (e.g. an arcanum with hidden parts, a custom item) as a file for a player to import (`GEAR.md` 3, `DATA_MODEL.md` 7).
 - Revealing a hidden part in v1: the GM reveals it and sends the updated entry/character file again.
@@ -161,7 +166,7 @@ It is saved in the campaign record (`campaign.steading`), so the campaign file a
 ### C0d. Phones and tablets (step 7.1, 2026-12-07)
 - **As built:** on a touch screen (`pointer: coarse`: phones and tablets) everything tapped is at least **44px** high (`--tap-size` in `theme/theme.css`): buttons, selects, folding headings; icon buttons (⚙ ⧉ ✕ ⚑ 📌 …) also 44px wide; the boxes to tick are 44px targets around the same small box; the XP bar 44px high. Text fields use **16px** type there, so a phone doesn't zoom the page when one is focused. A few controls stay smaller on purpose (class `compact`): the × in a stat's corner, the stat "Choose" select in creation, the note pills (🗒 title, + Note, 36px), the language switch (40px). With a mouse (a PC) nothing changed.
 - Character creation and monster creation: on a touch screen the numbered **step buttons are one row that scrolls sideways** (the current step kept in view) instead of wrapping onto two lines.
-- Campaign screen on a phone: the four tabs share one line; ⇩ Export campaign is on the next.
+- ~~Campaign screen on a phone: the four tabs share one line; ⇩ Export campaign is on the next.~~ **Step 10.4 (2026-12-09):** the five tabs are one row that scrolls sideways, like the character's; ⇩ Export campaign moved into a **⋯** in the top bar.
 - Tablet: on a screen under 1024px wide a character first opens with **two columns** (Sheet + Moves) instead of three, which are too narrow at 768px; a choice you made is kept.
 - Checked at 375×812 (phone) on every screen: no sideways scrolling anywhere, dialogs fit with their buttons reachable, the bottom tab bar and the roll result don't cover content.
 

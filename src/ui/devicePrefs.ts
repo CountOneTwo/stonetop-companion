@@ -16,7 +16,8 @@ export function loadPref<T>(key: string, fallback: T): T {
 /**
  * Forgets the choices remembered for a character or campaign that was deleted (code review 2026-12-09,
  * finding 11): its roll history (`rolls/<id>`, the GM's `rolls/gm:<id>`), the board shown
- * (`board/<id>`) and the Moves tab's order and folds (`moves-…/<id>`).
+ * (`board/<id>`) and the Moves tab's order and folds (`moves-…/<id>`); for a deleted board, its pan and
+ * zoom (`board-view/<board id>`, step 10.4).
  */
 export function forgetPrefsOf(id: string): void {
   try {

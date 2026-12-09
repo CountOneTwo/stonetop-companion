@@ -1,7 +1,7 @@
 // The GM boards of the campaign you run that is open (step 6.3): which board is shown (remembered on
 // this device per campaign), and the changes to them, saved with the campaign through `fight`.
 import { addCard, attach, newBoard, type Board } from '../core/boards'
-import { loadPref, savePref } from './devicePrefs'
+import { forgetPrefsOf, loadPref, savePref } from './devicePrefs'
 import { fight } from './fight.svelte'
 
 class Boards {
@@ -52,6 +52,7 @@ class Boards {
 
   remove(id: string): Promise<void> {
     if (this.chosen === id) this.chosen = undefined
+    forgetPrefsOf(id) // its pan and zoom (`board-view/<id>`, step 10.4)
     return fight.setBoards(this.all.filter((b) => b.id !== id))
   }
 

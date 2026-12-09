@@ -2,6 +2,8 @@
   One character on the GM's Players overview (step 6.1, decided 2026-12-06, the user): name, playbook,
   level; HP with − / + and the debilities to tick right here (damage in a fight); armor, XP, load,
   damage die; the weapons carried with their tags. The name opens the full sheet.
+  `compact` (step 10.4, decided 2026-12-09): one row (name, HP − n/max +, armor, the debilities marked);
+  ▸ unfolds it to the full card, ▾ folds it again.
 -->
 <script lang="ts">
   import RailCard from '../../blocks/RailCard.svelte'
@@ -18,7 +20,9 @@
   import type { CharacterSession } from '../../characterSession.svelte'
   import { go } from '../../router.svelte'
 
-  let { session }: { session: CharacterSession } = $props()
+  let { session, compact = false }: { session: CharacterSession; compact?: boolean } = $props()
+  /** A compact row unfolded to the full card. */
+  let open = $state(false)
   const character = $derived(session.character)
   const steadingNow = $derived(steadings.current[character.campaignId])
   const view = $derived(overviewOf(character, getEntry, undefined, steadingNow ? rollValue(steadingNow, 'Prosperity').value : undefined))
@@ -27,22 +31,40 @@
   let door = $state(false)
 </script>
 
-<article class="card" class:down>
-  <RailCard noteKey={linkKey({ kind: 'character', id: character.id })}>
-  <div class="inner">
-  <header>
-    <button type="button" class="name" onclick={() => go({ screen: 'character', characterId: character.id })}>{character.name || t('character.unnamed')}</button>
-    <span class="sub">{view.playbook ? textIn(view.playbook.name, bookLanguage()) : ''} · {t('character.level')} {view.level}</span>
-  </header>
-
-  {#if view.hp}
-    {@const hp = view.hp}
+{#snippet hpControl(hp: NonNullable<typeof view.hp>)}
     <div class="hp">
       <button type="button" class="step" aria-label={t('overview.hpDown')} title={t('overview.hpDown')} disabled={hp.value <= 0} onclick={() => session.set(hp.reference, hpAfter(hp, -1))}>−</button>
       <span class="value"><span class="lab">HP</span> <strong>{hp.value}</strong>{#if hp.maximum}<span class="of">/{hp.maximum}</span>{/if}</span>
       <button type="button" class="step" aria-label={t('overview.hpUp')} title={t('overview.hpUp')} disabled={hp.maximum !== undefined && hp.value >= hp.maximum} onclick={() => session.set(hp.reference, hpAfter(hp, 1))}>+</button>
     </div>
-  {/if}
+{/snippet}
+
+<article class="card" class:down class:row={compact && !open}>
+  <RailCard noteKey={linkKey({ kind: 'character', id: character.id })}>
+  <div class="inner">
+  {#if compact && !open}
+    <div class="line">
+      <button type="button" class="fold compact" aria-expanded="false" aria-label={t('overview.unfold')} title={t('overview.unfold')} onclick={() => (open = true)}><span class="chevron" aria-hidden="true"></span></button>
+      <button type="button" class="name" onclick={() => go({ screen: 'character', characterId: character.id })}>{character.name || t('character.unnamed')}</button>
+      {#if view.hp}{@render hpControl(view.hp)}{/if}
+      {#if view.armor !== undefined}<span class="armor" title={t('sheet.armor')}><span class="lab">{t('sheet.armor')}</span> <strong>{view.armor}</strong></span>{/if}
+      {#if down}<span class="skull" title={t('deathsDoor.title')}>☠</span>{/if}
+    </div>
+    {#if view.debilities.some((d) => d.marked)}
+    <div class="marked">
+      {#each view.debilities.filter((d) => d.marked) as debility (debility.id)}
+        <button type="button" class="chip on" aria-pressed="true" onclick={() => session.set(debility.reference, false)}><BookText text={debility.label} /></button>
+      {/each}
+    </div>
+    {/if}
+  {:else}
+  {#if compact}<button type="button" class="fold open compact" aria-expanded="true" aria-label={t('overview.fold')} title={t('overview.fold')} onclick={() => (open = false)}><span class="chevron" aria-hidden="true"></span></button>{/if}
+  <header>
+    <button type="button" class="name" onclick={() => go({ screen: 'character', characterId: character.id })}>{character.name || t('character.unnamed')}</button>
+    <span class="sub">{view.playbook ? textIn(view.playbook.name, bookLanguage()) : ''} · {t('character.level')} {view.level}</span>
+  </header>
+
+  {#if view.hp}{@render hpControl(view.hp)}{/if}
 
   {#if down && view.playbook}
     <button type="button" class="door" aria-expanded={door} onclick={() => (door = !door)}>☠ {t('deathsDoor.title')} {door ? '▾' : '▸'}</button>
@@ -71,6 +93,7 @@
       <p class="muted">{t('overview.noWeapons')}</p>
     {/each}
   </div>
+  {/if}
   {#if session.saveError}<p class="error" role="alert">{t('overview.saveError')}</p>{/if}
   </div>
   </RailCard>
@@ -208,6 +231,81 @@
   }
   .weapons p {
     margin: 0 0 2px;
+  }
+  /* The compact row (step 10.4). */
+  .card.row {
+    padding: var(--space-1) var(--space-2);
+  }
+  .marked {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1);
+    padding-left: 2rem;
+  }
+  .line {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: var(--space-1);
+  }
+  .line .name {
+    font-size: var(--font-size-normal);
+    flex: 0 1 auto;
+    min-width: 3rem;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .line .hp {
+    border: none;
+  }
+  .line .hp .value {
+    font-size: var(--font-size-normal);
+  }
+  .line .step {
+    width: 2rem;
+    min-height: 2rem;
+  }
+  .line .hp {
+    margin-left: auto;
+  }
+  .line .hp,
+  .armor {
+    flex: none;
+    white-space: nowrap;
+  }
+  .armor strong {
+    font-weight: 600;
+  }
+  .skull {
+    color: var(--color-bad);
+  }
+  .fold {
+    flex: none;
+    width: 2rem;
+    height: 2rem;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    background: none;
+    cursor: pointer;
+  }
+  .fold.open {
+    align-self: flex-end;
+    margin-bottom: calc(-1 * var(--space-4));
+  }
+  .chevron {
+    width: 0.45rem;
+    height: 0.45rem;
+    border-right: 2px solid var(--color-accent);
+    border-bottom: 2px solid var(--color-accent);
+    transform: rotate(-45deg);
+  }
+  .fold.open .chevron {
+    transform: rotate(45deg);
   }
   .error {
     color: var(--color-bad);

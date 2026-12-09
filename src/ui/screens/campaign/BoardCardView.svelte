@@ -30,6 +30,7 @@
   import OpponentCard from './OpponentCard.svelte'
   import PlayerCard from './PlayerCard.svelte'
   import { attachSuggestions, isTabled } from '../../../core/places'
+  import MoreMenu, { type MoreAction } from '../../blocks/MoreMenu.svelte'
 
   let {
     card,
@@ -80,6 +81,11 @@
     if (card.kind === 'text') return card.title || t('boards.untitled')
     return t('boards.gone')
   })
+  const cardActions: MoreAction[] = $derived([
+    ...(!gone ? [{ icon: '📎', label: t('boards.attach'), onclick: attachHere }] : []),
+    ...(entry ? [{ icon: '⇩', label: t('give.button'), onclick: () => entry && giving.give(entry) }] : []),
+    { icon: '✕', label: t('boards.unpinShort'), onclick: onremove, danger: true },
+  ])
   const icon = $derived({ entry: '📌', text: '✎', opponent: '⚔', player: '♥', note: '🗒' }[card.kind])
 
   /** A monster's key numbers for the folded card: HP, armor, damage. */
@@ -101,9 +107,8 @@
     <span class="icon" aria-hidden="true">{icon}</span>
     <span class="title">{title}</span>
     <button type="button" class="tool" aria-expanded={!card.collapsed} aria-label={card.collapsed ? t('boards.open') : t('boards.fold')} title={card.collapsed ? t('boards.open') : t('boards.fold')} onpointerdown={(event) => event.stopPropagation()} onclick={() => onchange({ collapsed: !card.collapsed })}>{card.collapsed ? '▸' : '▾'}</button>
-    {#if !gone}<button type="button" class="tool" aria-label={t('boards.attach')} title={t('boards.attach')} onpointerdown={(event) => event.stopPropagation()} onclick={attachHere}>📎</button>{/if}
-    {#if entry}{@const given = entry}<button type="button" class="tool" aria-label={t('give.button')} title={t('give.button')} onpointerdown={(event) => event.stopPropagation()} onclick={() => giving.give(given)}>⇩</button>{/if}
-    <button type="button" class="tool" aria-label={t('boards.unpin', { name: title })} title={t('boards.unpin', { name: title })} onpointerdown={(event) => event.stopPropagation()} onclick={onremove}>✕</button>
+    <!-- 📎 ⇩ ✕ behind ⋯ (step 10.4, decided 2026-12-09): ▾, the title and the note strip stay. -->
+    <span class="more" onpointerdown={(event) => event.stopPropagation()} role="presentation"><MoreMenu compact label={t('boards.cardActions', { name: title })} actions={cardActions} /></span>
   </div>
 
   <div class="body">

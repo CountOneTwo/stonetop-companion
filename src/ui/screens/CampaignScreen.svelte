@@ -46,6 +46,7 @@
   import { startMonster } from '../monsters'
   import { exportCampaign } from '../campaignFiles'
   import { announceChange, onOtherTabChange, reloadWhenIdle } from '../otherTabs'
+  import MoreMenu from '../blocks/MoreMenu.svelte'
 
   let { campaignId }: { campaignId: string } = $props()
   let campaign: Campaign | undefined = $state.raw()
@@ -151,6 +152,14 @@
     if (boards.opener === openBoards) boards.opener = undefined
   })
 
+  // Compact player rows (step 10.4, decided 2026-12-09): phones start compact, a PC with full cards;
+  // remembered on this device.
+  let compact = $state(loadPref<boolean>('campaign-compact', window.innerWidth < 768))
+  function toggleCompact() {
+    compact = !compact
+    savePref('campaign-compact', compact)
+  }
+
   // Opponents (step 6.4).
   const opponents = $derived(inOrder(fight.opponents))
   // Book II's monsters and your own (a monster made in your library shows here too, step 6.5).
@@ -215,8 +224,11 @@
   }
 </script>
 
-<TopBar title={campaign?.name ?? t('campaign.overview')} back />
-<main class="page">
+<TopBar title={campaign?.name ?? t('campaign.overview')} back>
+  <!-- On a phone, Export sits in the top bar's ⋯ (step 10.4); the tabs get the whole row. -->
+  {#if campaign && !wide}<MoreMenu actions={[{ icon: '⇩', label: t('campaignFile.export'), onclick: () => exportCampaign(campaignId) }]} />{/if}
+</TopBar>
+<main class="page" class:full={wide && shown.length === 1 && (shown[0] === 'players' || shown[0] === 'boards')}>
   {#if loaded && !campaign}
     <p>{t('common.notFound')}</p>
   {:else if campaign}
@@ -229,11 +241,10 @@
         <button type="button" class="export" onclick={() => exportCampaign(campaignId)}>⇩ {t('campaignFile.export')}</button>
       </div>
     {:else}
-      <div class="tabs" role="tablist">
+      <div class="tabs phone" role="tablist">
         {#each tabOrder as id (id)}
           <button type="button" role="tab" aria-selected={tab === id} class:on={tab === id} onclick={() => show(id)}>{tabLabel(id)}</button>
         {/each}
-        <button type="button" class="export" onclick={() => exportCampaign(campaignId)}>⇩ {t('campaignFile.export')}</button>
       </div>
     {/if}
     <div class="columns" class:split={shown.length > 1} bind:this={columnsBox} style:height={shown.length > 1 && splitHeight ? `${splitHeight}px` : undefined} style:grid-template-columns={shown.length > 1 ? shown.map((c) => (c === 'boards' ? 'minmax(0, 2fr)' : 'minmax(0, 1fr)')).join(' ') : undefined}>
@@ -248,19 +259,27 @@
     {:else if pane === 'notes'}
       <NoteList gm hint={t('notes.gmHint')} />
     {:else}
+    <!-- One wide column (step 10.4): Players and NPCs & monsters side by side. -->
+    <div class="overview" class:halves={wide && shown.length === 1}>
+    <div class="half">
     <header class="head">
       <h2>{t('campaign.players')}</h2>
-      <button type="button" class="secondary" onclick={() => fileInput?.click()}>{t('campaign.importPlayer')}</button>
+      <span class="buttons">
+        {#if sessions.length}<button type="button" class="pill" class:on={compact} aria-pressed={compact} onclick={toggleCompact}>{t('campaign.compact')}</button>{/if}
+        <button type="button" class="secondary" onclick={() => fileInput?.click()}>{t('campaign.importPlayer')}</button>
+      </span>
       <input bind:this={fileInput} type="file" accept=".json,application/json" hidden onchange={(event) => picked(event.currentTarget.files?.[0])} />
     </header>
     {#if message}<p class="message" role="status">{message}</p>{/if}
     {#if sessions.length}
-      <div class="grid">
-        {#each sessions as session (session.character.id)}<PlayerCard {session} />{/each}
+      <div class="grid" class:rows={compact}>
+        {#each sessions as session (session.character.id)}<PlayerCard {session} {compact} />{/each}
       </div>
     {:else}
       <p class="empty">{t('campaign.noPlayers')}</p>
     {/if}
+    </div>
+    <div class="half">
 
     <header class="head opponents">
       <h2>{t('fight.heading')}</h2>
@@ -280,6 +299,8 @@
     {:else}
       <p class="empty">{t('fight.none')}</p>
     {/if}
+    </div>
+    </div>
     {/if}
     </section>
     {/each}
@@ -347,15 +368,52 @@
     padding: var(--space-1) var(--space-3);
     align-self: center;
   }
-  /* Phones: the four tabs on one line, Export campaign on the next (step 7.1). */
-  @media (max-width: 767px) {
-    .tabs button[role='tab'] {
-      flex: 1 1 auto;
-      padding-inline: var(--space-2);
+  /* Phones: the five tabs as one row that scrolls sideways, like the character's (step 10.4). */
+  .tabs.phone {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    overscroll-behavior-x: contain;
+  }
+  .tabs.phone button {
+    flex: 1 0 auto;
+    white-space: nowrap;
+    padding-inline: var(--space-3);
+  }
+  .page.full {
+    max-width: none;
+  }
+  /* Players and NPCs & monsters as two halves on a wide single column. */
+  @media (min-width: 1100px) {
+    .overview.halves {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-6);
     }
-    .tabs .export {
-      margin-bottom: var(--space-1);
+    .overview.halves .half + .half .head.opponents {
+      margin-top: 0;
+      padding-top: 0;
+      border-top: none;
     }
+  }
+  .grid.rows {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 24rem), 1fr));
+    gap: var(--space-2);
+  }
+  .pill {
+    font: inherit;
+    font-size: var(--font-size-small);
+    min-height: 2rem;
+    padding: 2px var(--space-3);
+    border: 1px solid var(--color-line);
+    border-radius: 1rem;
+    background: var(--color-card);
+    color: var(--color-ink);
+    cursor: pointer;
+  }
+  .pill.on {
+    border-color: var(--color-accent);
+    box-shadow: inset 0 0 0 1px var(--color-accent);
   }
   .columns-hint {
     align-self: center;
