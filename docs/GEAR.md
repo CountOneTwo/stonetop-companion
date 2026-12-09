@@ -10,7 +10,7 @@
   - **custom items** (section 3)
 - Each item shows its name, tags, load and use boxes; tapping it shows the full text.
 - Picking an item adds it to the character's inventory.
-- **Every item of the general inventory is its own entry** (kind `item`, decided 2026-12-06): name, load, tags and use boxes, so the picker can add it. The Inventory insert's rules (load levels, Undefined, small items, the Prosperity row) stay a page to read.
+- **Every item of the general inventory is its own entry** (kind `item`, decided 2026-12-06): name, load, tags and use boxes, so the picker can add it. The Inventory insert's rules (load levels, Undefined, small items, the Prosperity row) stay a page to read. **In a campaign (9.7, decided 2026-12-08):** the Prosperity row follows the campaign's steading (this device's copy, 1 lower while lacking), read-only, with a hint where it comes from; the players' weapons on the GM screen use it too. Outside a campaign it is ticked by hand.
 - **Special possessions go into the inventory too** (decided 2026-12-06): picking one on the playbook adds it to the gear, with its load. Like any item, it counts toward the load only while the character carries it; possessions without ◇ (a goat herd, an herb garden) stay at home.
 
 ## 2. Inventory and load (decided 2026-12-05)

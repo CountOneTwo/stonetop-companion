@@ -34,6 +34,8 @@
   import NoteList from './notes/NoteList.svelte'
   import SteadingView from './steading/SteadingView.svelte'
   import { steadings } from '../steadings.svelte'
+  import { rollValue } from '../../core/steading'
+  import { withSteadingProsperity } from '../../core/load'
   import TopBar from './TopBar.svelte'
   import CreationFlow from './character/CreationFlow.svelte'
 
@@ -41,10 +43,20 @@
   let session: CharacterSession | undefined = $state()
   let missing = $state(false)
 
+  // The steading's Prosperity (9.7): in a campaign, the Inventory's Prosperity follows it (this device's copy).
+  const steadingProsperity = $derived.by(() => {
+    const kept = session?.character.campaignId ? steadings.current[session.character.campaignId] : undefined
+    return kept ? rollValue(kept, 'Prosperity') : undefined
+  })
+  const shownValues = $derived(withSteadingProsperity(session?.values ?? {}, steadingProsperity?.value))
+
   // The blocks read the open character through this; it follows the session once loaded.
   provideSheet({
     get values() {
-      return session?.values ?? {}
+      return shownValues
+    },
+    get prosperityFrom() {
+      return steadingProsperity
     },
     get readonly() {
       return !session

@@ -1,7 +1,7 @@
 // What a character carries, the load level it comes to, the weapons among it; followers on the Sheet.
 import { describe, expect, it } from 'vitest'
 import type { BlockValue, Entry, TrackBlock } from '../../src/core/model'
-import { carriedThings, isWeapon, loadLevel, prosperityOf, rangesOf, takeableFromUndefined, totalLoad, smallItemsMarked, trackMaximum, withPiercing, withProsperitySums, withoutCircles } from '../../src/core/load'
+import { carriedThings, isWeapon, loadLevel, prosperityOf, prosperityOptionId, rangesOf, takeableFromUndefined, totalLoad, smallItemsMarked, trackMaximum, withPiercing, withProsperitySums, withoutCircles, withSteadingProsperity } from '../../src/core/load'
 import { blocksFor, sheetParts } from '../../src/core/sheet'
 
 const files = import.meta.glob<{ entries: Entry[] }>('../../src/content/book1/*.json', { eager: true, import: 'default' })
@@ -183,5 +183,17 @@ describe('a track that grows on even levels', () => {
     expect(trackMaximum(stock, {}, 1)).toBe(3)
     expect(trackMaximum(stock, {}, 4)).toBe(5)
     expect(trackMaximum(stock, {}, 5)).toBe(5)
+  })
+})
+
+describe('Prosperity from the steading (9.7)', () => {
+  it('sets the Inventory row from the steading, clamped to -1…+3', () => {
+    expect(prosperityOptionId(2)).toBe('plus-2')
+    expect(prosperityOptionId(-3)).toBe('minus-1')
+    expect(prosperityOptionId(5)).toBe('plus-3')
+    const ticked = { 'insert/inventory#prosperity': ['plus-0'] }
+    expect(prosperityOf(withSteadingProsperity(ticked, 2))).toBe(2)
+    expect(prosperityOf(withSteadingProsperity(ticked, undefined))).toBe(0)
+    expect(prosperityOf(withSteadingProsperity({}, 1))).toBe(1)
   })
 })

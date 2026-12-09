@@ -23,7 +23,7 @@ export type Overview = {
   weapons: Weapon[]
 }
 
-export function overviewOf(character: Character, entryOf: EntryOf, inventoryId = 'insert/inventory'): Overview {
+export function overviewOf(character: Character, entryOf: EntryOf, inventoryId = 'insert/inventory', prosperity?: number): Overview {
   const playbook = entryOf(character.playbookId)
   const values = character.values
   const track = (id: string) => playbook?.blocks.find((b): b is TrackBlock => b.type === 'track' && b.id === id)
@@ -53,7 +53,8 @@ export function overviewOf(character: Character, entryOf: EntryOf, inventoryId =
       const reference = debilityReference(statsReference, d.id)
       return { id: d.id, label: d.label, reference, marked: timesTicked(values[reference]) > 0 }
     }),
-    weapons: weaponsCarried(carried, prosperityOf(values)),
+    // In a campaign, the steading's Prosperity (9.7); else the one ticked on the Inventory.
+    weapons: weaponsCarried(carried, prosperity ?? prosperityOf(values)),
   }
 }
 

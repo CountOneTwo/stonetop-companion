@@ -10,6 +10,7 @@
 -->
 <script lang="ts">
   import { onDestroy, onMount, untrack } from 'svelte'
+  import { steadings } from '../steadings.svelte'
   import { claimGmMode } from '../gmMode.svelte'
   import { loadPref, savePref } from '../devicePrefs'
   import GmReference from './campaign/GmReference.svelte'
@@ -71,6 +72,8 @@
   onMount(reload)
   // The GM's own rolls (opponents' damage), kept apart from any character's.
   onMount(() => dice.open(`gm:${campaignId}`))
+  // The steading's Prosperity goes into the players' weapons (9.7).
+  onMount(() => void steadings.load(campaignId))
   // GM mode while the campaign is open: the finder shows the GM's material (step 6.2).
   onDestroy(claimGmMode())
   // The GM's session notes of the campaign (step 6.7).

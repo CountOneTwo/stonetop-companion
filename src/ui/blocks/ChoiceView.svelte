@@ -22,7 +22,7 @@
   import ItemEditor from './ItemEditor.svelte'
   import TrackView from './TrackView.svelte'
   import { customItemOf, detailsOf, isGearLine, lineReference, usesTrackOf } from '../../core/customItems'
-  import { prosperityOf, withPiercing } from '../../core/load'
+  import { prosperityOf, prosperityReference, withPiercing } from '../../core/load'
   import { hintEffects, hintsOn } from '../../core/insertHints'
 
   let { block: given, entryId, prefix = '' }: { block: ChoiceBlock; entryId: string; prefix?: string } = $props()
@@ -36,6 +36,8 @@
   const reference = $derived(valueReference(entryId, block.id, prefix))
   const countReference = $derived(pickCountReference(reference))
   const picked = $derived(pickedOptions(sheet.values[reference], block))
+  /** The Inventory's Prosperity in a campaign: the steading's, not ticked here (9.7). */
+  const fromSteading = $derived(reference === prosperityReference ? sheet.prosperityFrom : undefined)
   const counts = $derived(sheet.readonly ? [] : pickCounts(block))
   const count = $derived(pickCount(sheet.values[countReference], block))
   const full = $derived(!sheet.readonly && picked.length >= count)
@@ -80,7 +82,7 @@
             <Tick
               {checked}
               shape={option.load ? 'diamond' : 'square'}
-              disabled={sheet.readonly}
+              disabled={sheet.readonly || !!fromSteading}
               label={textIn(option.label, bookLanguage())}
               onclick={() => sheet.set(reference, toggleOption(picked, option.id, block, count))}
             />
@@ -110,9 +112,16 @@
       {/if}
     {/each}
   </div>
+  {#if fromSteading}<p class="from-steading">{t(fromSteading.lacking ? 'inventory.prosperityLacking' : 'inventory.prosperityFromSteading', { value: fromSteading.value >= 0 ? `+${fromSteading.value}` : `${fromSteading.value}` })}</p>{/if}
 </fieldset>
 
 <style>
+  .from-steading {
+    grid-column: 2;
+    margin: 0;
+    font-size: var(--font-size-small);
+    color: var(--color-muted);
+  }
   .edit {
     font: inherit;
     flex: none;

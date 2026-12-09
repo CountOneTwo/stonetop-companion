@@ -20,6 +20,8 @@ export type SheetContext = {
   readonly creating?: boolean
   /** The character's campaign (steading rolls are prefilled from its steading, step 8.3). */
   readonly campaignId?: string
+  /** The Prosperity from the campaign's steading (9.7): the Inventory's row follows it, read-only. */
+  readonly prosperityFrom?: { value: number; lacking: boolean }
   /** No dice here (the search: its window would hide the result panel). */
   readonly noRolls?: boolean
 }

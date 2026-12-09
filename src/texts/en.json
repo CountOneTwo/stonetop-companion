@@ -946,6 +946,8 @@
   "lore.libraryTitle": "Lore (Book II)",
   "lore.libraryHint": "The gods, peoples, the Lords and the powers of the World’s End. Pin them to a board, or copy one to make it your own.",
   "lore.keepPicks": "Picks here last while the page is open. Pin the entry to a board or copy it to keep them.",
+  "inventory.prosperityFromSteading": "Prosperity {value}: from your campaign’s steading (as kept on this device). Change it on the Steading tab.",
+  "inventory.prosperityLacking": "Prosperity {value}: from your campaign’s steading (as kept on this device), 1 lower while it is lacking. Change it on the Steading tab.",
   "lore.group.gods": "Gods",
   "lore.group.peoples": "Peoples",
   "lore.group.lords": "The Lords (Makers)",

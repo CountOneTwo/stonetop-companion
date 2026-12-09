@@ -151,6 +151,20 @@ export function followersCarry(entry: Entry, values: Record<string, BlockValue>,
 /** Where the Inventory's Prosperity row is stored (-1 gear is crude … +3 x=3 piercing). */
 export const prosperityReference = 'insert/inventory#prosperity'
 
+/** The Inventory's Prosperity option for a number (-1 to +3, clamped): "minus-1", "plus-2". */
+export function prosperityOptionId(value: number): string {
+  const n = Math.max(-1, Math.min(3, value))
+  return n < 0 ? 'minus-1' : `plus-${n}`
+}
+
+/**
+ * The values with the Inventory's Prosperity set from the campaign's steading (9.7, decided 2026-12-08,
+ * OQ 97 b, 98 b): in a campaign it follows that device's copy of the steading, read-only.
+ */
+export function withSteadingProsperity(values: Record<string, BlockValue>, prosperity: number | undefined): Record<string, BlockValue> {
+  return prosperity === undefined ? values : { ...values, [prosperityReference]: [prosperityOptionId(prosperity)] }
+}
+
 /** The Prosperity ticked on the Inventory, -1 to +3, or undefined if none is (decided 2026-12-06). */
 export function prosperityOf(values: Record<string, BlockValue>): number | undefined {
   const picked = values[prosperityReference]

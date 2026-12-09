@@ -18,6 +18,8 @@
   import { textIn, type StatsBlock } from '../../../core/model'
   import { attackDice, changeOpponent, copyOpponent } from '../../../core/opponents'
   import { overviewOf } from '../../../core/overview'
+  import { steadings } from '../../steadings.svelte'
+  import { rollValue } from '../../../core/steading'
   import { getEntry } from '../../../content/library'
   import { bookLanguage } from '../../../texts/language.svelte'
   import { t } from '../../../texts/texts'
@@ -141,7 +143,8 @@
       {/if}
     {:else if session}
       {#if card.collapsed}
-        {@const view = overviewOf(session.character, getEntry)}
+        {@const kept = steadings.current[session.character.campaignId]}
+        {@const view = overviewOf(session.character, getEntry, undefined, kept ? rollValue(kept, 'Prosperity').value : undefined)}
         <p class="muted">{view.playbook ? textIn(view.playbook.name, lang) : ''}{view.hp ? ` · HP ${view.hp.value}${view.hp.maximum ? `/${view.hp.maximum}` : ''}` : ''}{view.armor !== undefined ? ` · ${t('sheet.armor')} ${view.armor}` : ''}</p>
       {:else}
         <PlayerCard {session} />

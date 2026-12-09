@@ -7,6 +7,8 @@
   import RailCard from '../../blocks/RailCard.svelte'
   import { linkKey } from '../../../core/notes'
   import { hpAfter, overviewOf } from '../../../core/overview'
+  import { steadings } from '../../steadings.svelte'
+  import { rollValue } from '../../../core/steading'
   import { textIn } from '../../../core/model'
   import { getEntry } from '../../../content/library'
   import { bookLanguage } from '../../../texts/language.svelte'
@@ -18,7 +20,8 @@
 
   let { session }: { session: CharacterSession } = $props()
   const character = $derived(session.character)
-  const view = $derived(overviewOf(character, getEntry))
+  const steadingNow = $derived(steadings.current[character.campaignId])
+  const view = $derived(overviewOf(character, getEntry, undefined, steadingNow ? rollValue(steadingNow, 'Prosperity').value : undefined))
   const down = $derived(view.hp ? view.hp.value === 0 : false)
   // At 0 HP the character is dying: Death's Door to unfold (decided 2026-12-06, the user).
   let door = $state(false)
