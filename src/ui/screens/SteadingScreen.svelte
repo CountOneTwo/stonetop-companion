@@ -9,8 +9,21 @@
   import { database } from '../database'
   import TopBar from './TopBar.svelte'
   import SteadingView from './steading/SteadingView.svelte'
+  import { provideSheet } from '../blocks/sheetContext'
+  import { getEntry } from '../../content/library'
 
   let { campaignId }: { campaignId: string } = $props()
+  // The book text in Seasons Change (9.8) is drawn by the sheet's blocks, which need a sheet: here a
+  // read-only one of the campaign (code review 2026-12-09, finding 17: without it the screen failed).
+  provideSheet({
+    values: {},
+    readonly: true,
+    set: () => {},
+    entry: getEntry,
+    get campaignId() {
+      return campaignId
+    },
+  })
   let name = $state('')
   let missing = $state(false)
   onMount(async () => {
