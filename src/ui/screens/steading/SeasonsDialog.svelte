@@ -108,7 +108,7 @@
     if (gains.length > gainCount) gains = gains.slice(0, gainCount)
   })
   $effect(() => {
-    if (summerReady && s) lines = seasonChanges(s, outcome, newLineId)
+    if (summerReady && s) lines = seasonChanges(s, outcome)
   })
 
   const roll = (count: number, sides: number) => Array.from({ length: count }, () => rollDie(sides, fairRandom)).reduce((a, b) => a + b, 0)
@@ -136,7 +136,7 @@
 
   function applyAll() {
     if (!s) return
-    steadings.change(campaignId, applySeasonChanges(s, lines, new Set(lines.map((l) => l.id).filter((id) => !unticked.includes(id)))))
+    steadings.change(campaignId, applySeasonChanges(s, lines, new Set(lines.map((l) => l.id).filter((id) => !unticked.includes(id))), newLineId))
     open = false
   }
   const toggleLine = (id: string) => (unticked = unticked.includes(id) ? unticked.filter((x) => x !== id) : [...unticked, id])

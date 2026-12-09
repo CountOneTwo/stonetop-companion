@@ -92,8 +92,13 @@ export type SeasonChange =
   | { id: 'clear-notes'; count: number }
   | { id: `note:${string}`; note: SeasonNote }
 
-/** The summary's lines for an outcome, from the steading as it is. Lines that change nothing are left out. */
-export function seasonChanges(steading: Steading, outcome: SeasonOutcome, newId: () => string): SeasonChange[] {
+/**
+ * The summary's lines for an outcome, from the steading as it is. Lines that change nothing are left
+ * out. Each line's id stays the same when the summary is worked out again (a reminder's is
+ * `note:<kind>`), so a line the GM unticked stays unticked when a die changes (code review
+ * 2026-12-09, finding 16); the reminders get their own ids when applied.
+ */
+export function seasonChanges(steading: Steading, outcome: SeasonOutcome): SeasonChange[] {
   const lines: SeasonChange[] = []
   const surplusParts: ChangePart[] = []
   let surplus = steading.surplus
@@ -140,16 +145,21 @@ export function seasonChanges(steading: Steading, outcome: SeasonOutcome, newId:
   if (old) lines.push({ id: 'clear-notes', count: old })
 
   const notes: SeasonNote[] = [
-    ...outcome.gains.filter((g) => g !== 'population-boom' && g !== 'unexpected-bounty').map((kind) => ({ id: newId(), kind, season: outcome.season })),
-    ...(meal?.short && outcome.winterPick && outcome.winterPick !== 'population' ? [{ id: newId(), kind: outcome.winterPick, season: outcome.season }] : []),
-    ...(outcome.season === 'winter' && (outcome.band === 'weak' || outcome.band === 'miss') ? [{ id: newId(), kind: 'winter-more' as const, season: outcome.season }] : []),
+    ...outcome.gains.filter((g) => g !== 'population-boom' && g !== 'unexpected-bounty').map((kind) => ({ id: '', kind, season: outcome.season })),
+    ...(meal?.short && outcome.winterPick && outcome.winterPick !== 'population' ? [{ id: '', kind: outcome.winterPick, season: outcome.season }] : []),
+    ...(outcome.season === 'winter' && (outcome.band === 'weak' || outcome.band === 'miss') ? [{ id: '', kind: 'winter-more' as const, season: outcome.season }] : []),
   ]
-  for (const note of notes) lines.push({ id: `note:${note.id}`, note })
+  const seen = new Map<string, number>()
+  for (const note of notes) {
+    const count = seen.get(note.kind) ?? 0
+    seen.set(note.kind, count + 1)
+    lines.push({ id: `note:${note.kind}${count ? `-${count + 1}` : ''}`, note })
+  }
   return lines
 }
 
-/** The steading with the ticked lines of the summary applied. */
-export function applySeasonChanges(steading: Steading, lines: SeasonChange[], ticked: Set<string>): Steading {
+/** The steading with the ticked lines of the summary applied; each reminder added gets an id from `newId`. */
+export function applySeasonChanges(steading: Steading, lines: SeasonChange[], ticked: Set<string>, newId: () => string): Steading {
   const next: Steading = { ...steading, stats: { ...steading.stats }, seasonNotes: [...(steading.seasonNotes ?? [])] }
   const on = lines.filter((l) => ticked.has(l.id))
   for (const line of on) {
@@ -159,7 +169,7 @@ export function applySeasonChanges(steading: Steading, lines: SeasonChange[], ti
     else if (line.id === 'season') next.season = line.to
     else if (line.id === 'clear-notes') next.seasonNotes = []
   }
-  for (const line of on) if ('note' in line) next.seasonNotes!.push(line.note)
+  for (const line of on) if ('note' in line) next.seasonNotes!.push({ ...line.note, id: newId() })
   return next
 }
 

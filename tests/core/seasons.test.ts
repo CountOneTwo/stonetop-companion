@@ -11,8 +11,8 @@ const steading = (update: Partial<Steading> = {}, stats: Partial<Steading['stats
   return { ...s, ...update, stats: { ...s.stats, ...stats } }
 }
 const apply = (s: Steading, outcome: SeasonOutcome) => {
-  const lines = seasonChanges(s, outcome, newId)
-  return { lines, after: applySeasonChanges(s, lines, new Set(lines.map((l) => l.id))) }
+  const lines = seasonChanges(s, outcome)
+  return { lines, after: applySeasonChanges(s, lines, new Set(lines.map((l) => l.id)), newId) }
 }
 
 describe('Seasons Change (9.8)', () => {
@@ -75,10 +75,24 @@ describe('Seasons Change (9.8)', () => {
     expect(after.seasonNotes!.map((x) => x.kind)).toEqual(['winter-more'])
   })
 
+  it('keeps the same line ids when worked out again, so an unticked reminder stays unticked (review finding 16)', () => {
+    const s = steading({ surplus: 4 }, { fortunes: 1, population: 1 })
+    const outcome = { season: 'summer', eaten: 0, band: 'strong', gains: ['trade-opportunity'] } as unknown as SeasonOutcome
+    const first = seasonChanges(s, outcome).map((l) => l.id)
+    const again = seasonChanges(s, { ...outcome, eaten: 2 }).map((l) => l.id)
+    expect(first.filter((id) => id.startsWith('note:'))).toEqual(again.filter((id) => id.startsWith('note:')))
+    const lines = seasonChanges(s, outcome)
+    const note = lines.find((l) => l.id.startsWith('note:'))!
+    const after = applySeasonChanges(s, lines, new Set(lines.map((l) => l.id).filter((id) => id !== note.id)), newId)
+    expect(after.seasonNotes).toEqual([])
+    const all = applySeasonChanges(s, lines, new Set(lines.map((l) => l.id)), newId)
+    expect(all.seasonNotes![0].id).toMatch(/^n[0-9]+$/)
+  })
+
   it('applies only the ticked lines', () => {
     const s = steading({ surplus: 4 }, { fortunes: 3, population: 1 })
-    const lines = seasonChanges(s, { season: 'winter', eaten: 1, band: 'strong', gains: [] }, newId)
-    const after = applySeasonChanges(s, lines, new Set(['surplus', 'season']))
+    const lines = seasonChanges(s, { season: 'winter', eaten: 1, band: 'strong', gains: [] })
+    const after = applySeasonChanges(s, lines, new Set(['surplus', 'season']), newId)
     expect(after.surplus).toBe(2) // 4 − (1 + Population 1)
     expect(after.stats.fortunes).toBe(3)
     expect(after.season).toBe('winter')
