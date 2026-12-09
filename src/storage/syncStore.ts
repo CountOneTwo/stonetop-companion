@@ -3,7 +3,7 @@
 // two tabs never stamp over each other. The first time, the stamps come from the change log.
 import type { Campaign, Character, Note } from '../core/model'
 import { deletedState, initialState, isDeletedState, needsStamp, stampRecord, stampedOf, stateAfterMerge, syncKey, type SyncRecordType, type SyncState } from '../core/syncState'
-import type { Stamped } from '../core/merge'
+import { compareStamps, deletedRecord, merge, type Stamp, type Stamped } from '../core/merge'
 import type { AppDatabase } from './database'
 
 type RecordOf<K extends SyncRecordType> = K extends 'character' ? Character : K extends 'campaign' ? Campaign : Note
@@ -101,4 +101,36 @@ export async function deletedHere(database: AppDatabase, keys: string[]): Promis
     out.set(state.key, state)
   }
   return out
+}
+
+/**
+ * A deletion from the Drive file (Phase 12): the record here is merged with the tombstone like any other
+ * copy. If nothing here is newer than the deletion, the record is deleted here too (with its change log)
+ * and keeps the tombstone; a newer change here keeps it (the change wins, and the next write puts it
+ * back into the file). A record not here just keeps the tombstone. Campaigns are never deleted this way
+ * (deleting a synced campaign only unlinks it on that device, PHASE12 decision 9).
+ * Call inside a transaction over the record tables, `changes` and `sync`.
+ */
+export async function applyTombstone(database: AppDatabase, recordType: SyncRecordType, recordId: string, stamp: Stamp): Promise<'deleted' | 'kept' | 'noted' | 'none'> {
+  if (recordType === 'campaign') return 'none'
+  const key = syncKey(recordType, recordId)
+  const local = await refreshStamps(database, recordType, recordId)
+  const state = await database.sync.get(key)
+  if (!local) {
+    if (isDeletedState(state) && compareStamps(state.stamps[''], stamp) >= 0) return 'none'
+    await database.sync.put(deletedState(state, recordType, recordId, undefined, stamp))
+    return 'noted'
+  }
+  const result = merge(local as Stamped<{ id: string }>, deletedRecord<{ id: string }>(stamp, local.base))
+  if (result.merged.record !== undefined) return 'kept'
+  await database.changes.where('recordId').equals(recordId).delete()
+  await tableOf(database, recordType).delete(recordId)
+  await database.sync.put(deletedState(state, recordType, recordId, local.record, stamp))
+  database.clock.observe([stamp])
+  return 'deleted'
+}
+
+/** This device's tombstones (records deleted here), as the Drive file and the backup carry them. */
+export async function localTombstones(database: AppDatabase): Promise<{ type: SyncRecordType; id: string; stamp: Stamp }[]> {
+  return (await database.sync.toArray()).filter((state) => isDeletedState(state)).map((state) => ({ type: state.recordType, id: state.recordId, stamp: state.stamps[''] }))
 }

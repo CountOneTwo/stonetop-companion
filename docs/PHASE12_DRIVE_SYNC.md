@@ -46,7 +46,7 @@ Made by Claude while building (the user was not asked again, so the build could 
 
 ## 5. Build steps and state
 
-- [ ] 12.1 Drive file content + applying tombstones (core, tests)
+- [x] 12.1 Drive file content + applying tombstones (core, tests) — `core/driveCampaign.ts`, `syncStore.applyTombstone`, `mergeInto({ byStamps })`, `campaignFileText`; tests `tests/ui/driveCampaign.test.ts`
 - [ ] 12.2 Auth state (token kept, reconnect)
 - [ ] 12.3 Sync loop (tests with a fake Drive)
 - [ ] 12.4 UI: connect, chip, dialog, open from Drive (phone and PC, light and dark)
@@ -56,3 +56,4 @@ Made by Claude while building (the user was not asked again, so the build could 
 ## 6. Progress log
 
 - 2026-12-09, late evening: plan written (this file). Branch `drive-prototype` in worktree `D:\Claude\StonetopCompanion-drive`; main is deployed from it by `git push origin drive-prototype:main` (fast-forward; check `git log HEAD..origin/main` first).
+- 12.1 done: the Drive file is a campaign file plus `deleted` tombstones. A deletion merges like any copy: nothing newer here → deleted here; a newer change here → kept (and written back). A record deleted here that the file changed *after* the deletion comes back (`byStamps`), so two devices never ping-pong a deleted record. Not on main yet (branch only) until the UI is there.

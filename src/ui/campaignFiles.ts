@@ -20,8 +20,14 @@ import { fileSyncOf } from './syncFiles'
 
 /** Downloads the campaign with its characters, notes and the custom entries it uses. */
 export async function exportCampaign(campaignId: string): Promise<void> {
+  const made = await campaignFileText(campaignId)
+  if (made) download(exportFileName(made.campaign.name).replace(/\.stonetop\.json$/, '.campaign.json'), made.text)
+}
+
+/** The campaign file's text (also the Drive file's core, Phase 12), and the records it holds by key. */
+export async function campaignFileText(campaignId: string): Promise<{ campaign: Campaign; text: string; keys: Set<string> } | undefined> {
   const campaign = await loadCampaign(database, campaignId)
-  if (!campaign) return
+  if (!campaign) return undefined
   const characters = await listCharacters(database, campaignId)
   const notes = await database.notes.where('campaignId').equals(campaignId).toArray()
   const library = campaignEntriesUsed(campaign, characters, notes, getEntry)
@@ -33,7 +39,7 @@ export async function exportCampaign(campaignId: string): Promise<void> {
       if (s) stamped[syncKey(type, record.id)] = s
     }
   }
-  download(exportFileName(campaign.name).replace(/\.stonetop\.json$/, '.campaign.json'), makeCampaignFile(campaign, characters, notes, library, fileSyncOf(campaign.role, stamped)))
+  return { campaign, text: makeCampaignFile(campaign, characters, notes, library, fileSyncOf(campaign.role, stamped)), keys: new Set(Object.keys(stamped)) }
 }
 
 export type CampaignImport = {
@@ -82,7 +88,7 @@ export const campaignImportAsks = (read: CampaignImport): boolean => !!read.exis
  * notes). What is already here is merged (Phase 11.2: for each value the newer one stays; this device
  * keeps its role), the rest added. All of it is written together, or nothing (review 2026-12-09, finding 9).
  */
-export async function applyCampaignImport(read: CampaignImport, keep: string[] = [], options: { replaceEntries?: boolean; restore?: string[] } = {}): Promise<{ campaign: Campaign; summary: MergeSummary; stayedDeleted?: boolean }> {
+export async function applyCampaignImport(read: CampaignImport, keep: string[] = [], options: { replaceEntries?: boolean; restore?: string[]; byStamps?: boolean } = {}): Promise<{ campaign: Campaign; summary: MergeSummary; stayedDeleted?: boolean }> {
   const { content } = read
   const summary = newSummary()
   const restore = restoreKeys(read.deleted, options.restore ?? [])
@@ -100,7 +106,7 @@ export async function applyCampaignImport(read: CampaignImport, keep: string[] =
     for (const character of content.characters) {
       if (keep.includes(character.id)) continue
       const key = syncKey('character', character.id)
-      await mergeInto('character', migrateStampedCharacter(stampedFromFile(character, info(key), content.exportedAt)), summary, { restore: restore.has(key) })
+      await mergeInto('character', migrateStampedCharacter(stampedFromFile(character, info(key), content.exportedAt)), summary, { restore: restore.has(key), byStamps: options.byStamps })
     }
     for (const note of content.notes) {
       const owner = ownerOf(note)
@@ -108,7 +114,7 @@ export async function applyCampaignImport(read: CampaignImport, keep: string[] =
       // A note of a character that stays deleted stays out too.
       if (owner && !(await database.characters.get(owner))) continue
       const key = syncKey('note', note.id)
-      await mergeInto('note', stampedFromFile(note, info(key), content.exportedAt), summary, { restore: restore.has(key) })
+      await mergeInto('note', stampedFromFile(note, info(key), content.exportedAt), summary, { restore: restore.has(key), byStamps: options.byStamps })
     }
   })
   await showTakenEntries(entries)

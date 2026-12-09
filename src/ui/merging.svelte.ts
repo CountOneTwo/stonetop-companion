@@ -3,9 +3,9 @@
 // "Merged: 12 changes from the file, 2 kept from this device", a clash with "Use mine", and on a
 // player's device what the GM changed on their character ("GM: HP 14 → 9").
 // Call `mergeInto` inside one transaction over `mergeTables()`, so an import is all or nothing.
-import { deletedAt, isDeletedState, mergeRecord, restoredStamped, syncKey, type SyncRecordType } from '../core/syncState'
+import { deletedAt, isDeletedState, mergeRecord, restoredStamped, stampedOf, syncKey, type SyncRecordType } from '../core/syncState'
 import { noteTitle } from '../core/notes'
-import { orderPath, withValueAt, type MergeResult, type Stamp, type Stamped } from '../core/merge'
+import { merge, orderPath, withValueAt, type MergeResult, type Stamp, type Stamped } from '../core/merge'
 import { nowText } from '../core/ids'
 import { pathLabel, valueLabel } from '../core/changeLabels'
 import type { Campaign, Character, Note } from '../core/model'
@@ -49,11 +49,20 @@ const nameOf = (recordType: SyncRecordType, record: AnyRecord): string =>
  * A record deleted on this device stays deleted (decided 2026-12-09, the user), unless `restore`
  * ("Bring it back anyway" in the import window): then it comes back, newer than its tombstone.
  */
-export async function mergeInto<T extends AnyRecord>(recordType: SyncRecordType, incoming: Stamped<T>, summary: MergeSummary, options: { gmNotice?: boolean; prepareNew?: (record: T) => T; restore?: boolean } = {}): Promise<MergeResult<T> | undefined> {
+export async function mergeInto<T extends AnyRecord>(recordType: SyncRecordType, incoming: Stamped<T>, summary: MergeSummary, options: { gmNotice?: boolean; prepareNew?: (record: T) => T; restore?: boolean; byStamps?: boolean } = {}): Promise<MergeResult<T> | undefined> {
   const local = (await refreshStamps(database, recordType, incoming.record.id)) as Stamped<T> | undefined
   if (!local) {
     const state = await loadSyncState(database, recordType, incoming.record.id)
     const record = options.prepareNew ? options.prepareNew(incoming.record) : incoming.record
+    if (isDeletedState(state) && options.byStamps) {
+      // Drive sync (Phase 12): the tombstone merges like any copy. A change in the file newer than the
+      // deletion brings the record back (as on the device that made it); otherwise it stays deleted, quietly.
+      const result = merge(stampedOf(state, undefined as unknown as T), { ...incoming, record })
+      if (result.merged.record === undefined) return undefined
+      await putMerged(database, recordType, result.merged)
+      summary.restored++
+      return undefined
+    }
     if (isDeletedState(state)) {
       if (!options.restore) {
         summary.heldBack.push(nameOf(recordType, incoming.record))
