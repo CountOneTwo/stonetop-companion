@@ -1,4 +1,6 @@
 // Starts the app: loads the look (theme) and puts the main component on the page.
+// First of all: coming back from Google's sign-in page (Drive test), before the address is read as a screen.
+import './drive/redirectReturn'
 import { mount } from 'svelte'
 import './theme/theme.css'
 import './theme/fonts.css'

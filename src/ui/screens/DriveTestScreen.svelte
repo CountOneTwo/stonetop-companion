@@ -8,12 +8,15 @@
 <script lang="ts">
   import { t } from '../../texts/texts'
   import TopBar from './TopBar.svelte'
-  import { deviceLabel, driveTest } from '../driveTest.svelte'
+  import { onMount } from 'svelte'
+  import { deviceLabel, driveTest, inAppBrowser } from '../driveTest.svelte'
 
   let { fileId }: { fileId?: string } = $props()
   $effect(() => {
     if (fileId) driveTest.join(fileId)
   })
+  onMount(() => void driveTest.pickUpReturn())
+  const embedded = inAppBrowser()
 
   let email = $state('')
   let copied = $state(false)
@@ -34,6 +37,7 @@
 <TopBar title={t('driveTest.title')} back />
 <main class="page">
   <p class="intro">{t('driveTest.intro')}</p>
+  {#if embedded}<p class="warning" role="alert">{t('driveTest.inAppBrowser')}</p>{/if}
 
   <section class="card">
     <h2>1 · {t('driveTest.signInTitle')}</h2>
@@ -46,8 +50,11 @@
       </div>
       <p class="hint">{t('driveTest.renewHint')}</p>
     {:else}
-      <button type="button" class="primary" disabled={driveTest.busy} onclick={() => driveTest.signIn()}>{t('driveTest.signIn')}</button>
-      <p class="hint">{t('driveTest.signInHint')}</p>
+      <div class="buttons">
+        <button type="button" class="primary" disabled={driveTest.busy} onclick={() => driveTest.signIn()}>{t('driveTest.signIn')}</button>
+        <button type="button" class="secondary" disabled={driveTest.busy} onclick={() => driveTest.signInOnPage()}>{t('driveTest.signInPage')}</button>
+      </div>
+      <p class="hint">{t('driveTest.signInHint')} {t('driveTest.signInPageHint')}</p>
     {/if}
   </section>
 
@@ -124,6 +131,12 @@
   }
   p {
     margin: var(--space-2) 0;
+  }
+  .warning {
+    border: 1px solid var(--color-warning);
+    border-radius: var(--radius-small);
+    padding: var(--space-2) var(--space-3);
+    margin: 0 0 var(--space-3);
   }
   .hint {
     color: var(--color-muted);

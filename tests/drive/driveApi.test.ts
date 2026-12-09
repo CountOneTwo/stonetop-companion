@@ -45,3 +45,30 @@ describe('the registration', () => {
     expect(googleAppId).toBe('703283111494')
   })
 })
+
+describe('signing in on Google’s page', () => {
+  const place = { origin: 'https://countonetwo.github.io', pathname: '/stonetop-companion/' }
+
+  it('goes to Google with the app’s own address to come back to', async () => {
+    const { signInPageUrl } = await import('../../src/drive/redirectSignIn')
+    const url = new URL(signInPageUrl(place))
+    expect(url.origin).toBe('https://accounts.google.com')
+    expect(url.searchParams.get('redirect_uri')).toBe('https://countonetwo.github.io/stonetop-companion/')
+    expect(url.searchParams.get('response_type')).toBe('token')
+    expect(url.searchParams.get('state')).toBe('drive-test')
+  })
+
+  it('reads the token Google brings back, and ignores the app’s own addresses', async () => {
+    const { readRedirect } = await import('../../src/drive/redirectSignIn')
+    expect(readRedirect('#access_token=abc&expires_in=3599&scope=x&state=drive-test', 0)).toEqual({ accessToken: 'abc', expiresAt: 3599000, scope: 'x' })
+    expect(readRedirect('#error=access_denied&state=drive-test')).toEqual({ error: 'access_denied' })
+    expect(readRedirect('#/campaign/abc')).toBeUndefined()
+    expect(readRedirect('#/drive-test')).toBeUndefined()
+  })
+
+  it('knows another app’s built-in browser', async () => {
+    const { inAppBrowser } = await import('../../src/ui/driveTest.svelte')
+    expect(inAppBrowser('Mozilla/5.0 (Linux; Android 14; Pixel 8 Build/AP2A; wv) AppleWebKit/537.36 Chrome/131.0 Mobile Safari/537.36')).toBe(true)
+    expect(inAppBrowser('Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 Chrome/131.0 Mobile Safari/537.36')).toBe(false)
+  })
+})

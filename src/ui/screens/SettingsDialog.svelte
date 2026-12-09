@@ -64,6 +64,7 @@
     </p>
     <p><a href="https://github.com/CountOneTwo/stonetop-companion" target="_blank" rel="noreferrer">{t('settings.code')}</a></p>
     <p><a href="#/about" onclick={() => (open = false)}>{t('about.link')} ›</a></p>
+    <p><a href="#/drive-test" onclick={() => (open = false)}>{t('driveTest.link')} ›</a></p>
     <p>{t('about.version', { version: __APP_VERSION__ })}</p>
   </section>
 </Dialog>

@@ -11,6 +11,7 @@ import type { Stamped } from '../core/merge'
 import { nowText } from '../core/ids'
 import { createFolder, createJsonFile, DriveError, fileInfo, listAppData, readFile, shareFile, whoAmI, writeFile } from '../drive/driveApi'
 import { GoogleAuthError, pickFile, pickerReady, requestToken, revokeToken, type GoogleToken } from '../drive/google'
+import { redirectTokenKey, signInPageUrl, type RedirectResult } from '../drive/redirectSignIn'
 import { database } from './database'
 import { loadPref, savePref } from './devicePrefs'
 
@@ -24,6 +25,9 @@ export function deviceLabel(agent = typeof navigator === 'undefined' ? '' : navi
   const installed = typeof matchMedia !== 'undefined' && matchMedia('(display-mode: standalone)').matches ? ' · app' : ''
   return `${system} · ${browser}${installed}`
 }
+
+/** Whether the page is open in another app's built-in browser (Discord, Instagram, an Android WebView): Google refuses to sign in there. */
+export const inAppBrowser = (agent = typeof navigator === 'undefined' ? '' : navigator.userAgent): boolean => /; wv\)|Discord|FBAN|FBAV|Instagram|Line\/|Snapchat|TikTok/.test(agent)
 
 const time = () => new Date().toLocaleTimeString()
 
@@ -65,12 +69,35 @@ class DriveTest {
     this.write(`${how}: token for ${minutes} min, scopes: ${token.scope.replace(/https:\/\/www.googleapis.com\/auth\//g, '')}`)
   }
 
+  private async whoIsIt(): Promise<void> {
+    const about = await whoAmI(this.token!.accessToken)
+    this.account = { name: about.user?.displayName, email: about.user?.emailAddress }
+    this.write(`signed in as ${this.account.email ?? '?'} on ${deviceLabel()}`)
+  }
+
   signIn(): Promise<void> {
     return this.step('sign in', async () => {
       this.took(await requestToken(this.account?.email ? '' : 'select_account', this.account?.email), 'sign in')
-      const about = await whoAmI(this.token!.accessToken)
-      this.account = { name: about.user?.displayName, email: about.user?.emailAddress }
-      this.write(`signed in as ${this.account.email ?? '?'} on ${deviceLabel()}`)
+      await this.whoIsIt()
+    })
+  }
+
+  /** Signs in on Google's own page: the app leaves and comes back (./drive/redirectReturn.ts). */
+  signInOnPage(): void {
+    this.write('going to Google’s sign-in page')
+    location.assign(signInPageUrl(location))
+  }
+
+  /** After coming back from Google's page: the token it brought (once). */
+  pickUpReturn(): Promise<void> | undefined {
+    const saved = sessionStorage.getItem(redirectTokenKey)
+    if (!saved) return undefined
+    sessionStorage.removeItem(redirectTokenKey)
+    const result = JSON.parse(saved) as RedirectResult
+    return this.step('sign in on Google’s page', async () => {
+      if ('error' in result) throw new GoogleAuthError(result.error)
+      this.took(result, 'sign in on page')
+      await this.whoIsIt()
     })
   }
 
