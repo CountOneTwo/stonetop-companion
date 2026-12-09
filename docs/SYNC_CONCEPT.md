@@ -231,7 +231,9 @@ Test page `#/drive-test` on branch `drive-prototype` (not deployed). Project in 
 | Second Google account through the Picker | open: the user has no second account; test with a player later (needs the API key) |
 | Android, installed app (Chrome) | ✅ pop-up sign-in 4.7 s, test file, sync 3.9 s; the hidden app folder is shared with the PC (3 files) |
 | Link opened from Discord | ❌ white screen: Google refuses sign-in in other apps' built-in browsers. The page now warns and says to open it in the browser; a second sign-in on Google's own page (redirect) exists as a fallback, not needed so far |
-| Phone and PC on the same file; renewal on the phone; iOS | open |
+| Phone (installed app) and PC (Firefox) on the same file | ✅ the phone joined through the invite link and synced; Firefox then merged the phone's visit (version 5 → 7) |
+| Renewal from a tap with `prompt: 'none'` on the phone | ✅ works, but **a window flashes up briefly** (the pop-up opens and closes). Confirms the decision below: a clear "☁ Tap to reconnect", no renewal hidden behind other taps |
+| iOS (Safari, installed app) | open |
 
 **Consequence for phase 4:** the token is renewed only from a tap. **Decided (2026-12-09, the user):** a clear message that asks you to reconnect ("☁ Tap to reconnect", one tap renews in under a second) rather than renewing on any tap behind the scenes — "I would prefer a message that prompts one to reconnect over a badly implemented automatic version." A sync that's due while access has run out waits for that tap; nothing is lost meanwhile.
 
