@@ -180,6 +180,13 @@ export type SyncImport = {
   /** Characters already here (merged) and new ones (added; from the GM's file: view only). */
   merging: string[]
   adding: string[]
+  /**
+   * The file's characters (for "Which one is yours?" on a player's device, decided 2026-12-09): each
+   * with whether it is here already and whether it is view only here.
+   */
+  characters: { id: string; name: string; here: boolean; viewOnly: boolean }[]
+  /** The one to suggest as yours: one of yours that is here and editable. */
+  suggestedMine?: string
   /** The file was made with other book content (renamed ids are carried over; texts may differ). */
   otherContent: boolean
   /** Custom entries in the file that differ from the ones in your library (replaced only if ticked). */
@@ -196,26 +203,37 @@ export async function readSyncImport(text: string): Promise<SyncImport | { error
   }
   const merging: string[] = []
   const adding: string[] = []
+  const characters: SyncImport['characters'] = []
   let target = await loadCampaign(database, file.campaign.id)
   for (const entry of file.records) {
     if (entry.type !== 'character') continue
     const here = await loadCharacter(database, entry.record.id)
+    const name = (here ?? (entry.record as Character)).name || t('character.unnamed')
+    characters.push({ id: entry.record.id, name, here: !!here, viewOnly: !!here?.viewOnly })
     if (here) {
-      merging.push(here.name || t('character.unnamed'))
+      merging.push(name)
       if (!target) target = await loadCampaign(database, here.campaignId)
-    } else adding.push((entry.record as Character).name || t('character.unnamed'))
+    } else adding.push(name)
   }
+  const suggestedMine = characters.find((c) => c.here && !c.viewOnly)?.id
   const wanted: CampaignRole = file.for === 'players' ? 'play' : 'run'
   const choices = target ? [] : (await database.campaigns.toArray()).filter((c) => c.role === wanted)
-  return { file, target, choices, merging, adding, otherContent: otherContent(contentVersion, file.contentVersion), changedEntries: changedEntries(file.library ?? []) }
+  return { file, target, choices, merging, adding, characters, suggestedMine, otherContent: otherContent(contentVersion, file.contentVersion), changedEntries: changedEntries(file.library ?? []) }
 }
+
+/** Whether a read sync file asks "Which one is yours?" (the GM's file with characters in it). */
+export const asksWhichIsMine = (read: SyncImport): boolean => read.file.for === 'players' && read.characters.length > 0
 
 /**
  * Merges a read sync file into a campaign (the one found, the one chosen, or a new one): its
- * campaign part (the steading, for players also the name), its characters (new ones from the GM's file
- * come in view only). All or nothing; then the notice shows clashes and what the GM changed.
+ * campaign part (the steading, for players also the name), its characters. All or nothing; then the
+ * notice shows clashes and what the GM changed.
+ * From the GM's file, `mine` is the player's answer to "Which one is yours?" (decided 2026-12-09, the
+ * user; `null`: none of them): that one is editable on this device (one that was view only here
+ * becomes editable); the others arriving new come in view only; ones already here stay as they are.
+ * Without an answer (`undefined`), every new one comes in view only.
  */
-export async function applySyncImport(read: SyncImport, chosenCampaignId?: string, options: { replaceEntries?: boolean } = {}): Promise<{ summary: MergeSummary; campaign: Campaign }> {
+export async function applySyncImport(read: SyncImport, chosenCampaignId?: string, options: { replaceEntries?: boolean; mine?: string | null } = {}): Promise<{ summary: MergeSummary; campaign: Campaign }> {
   const { file } = read
   const entries = entriesToTakeIn(file.library ?? [], options.replaceEntries ?? false)
   const summary = newSummary()
@@ -239,10 +257,20 @@ export async function applySyncImport(read: SyncImport, chosenCampaignId?: strin
         gmNameStamp = entry.stamps['/name'] ?? gmNameStamp
       } else if (entry.type === 'character') {
         const character = entry.record as Character
+        const isMine = options.mine === character.id
+        if (isMine && viewOnly.has(character.id)) {
+          // Picked as yours: editable from now on (viewOnly isn't merged, it is this device's own).
+          const here = await database.characters.get(character.id)
+          if (here) {
+            const { viewOnly: _viewOnly, ...rest } = here
+            await database.characters.put(rest)
+          }
+          viewOnly.delete(character.id)
+        }
         const gmNotice = file.writer.role === 'gm' && target.role === 'play' && !viewOnly.has(character.id)
         await mergeInto('character', { record: character, stamps: entry.stamps, base: entry.base, seen: entry.seen }, summary, {
           gmNotice,
-          prepareNew: (c) => ({ ...c, campaignId: target.id, lastTab: c.lastTab ?? 'sheet', ...(file.for === 'players' ? { viewOnly: true } : {}) }),
+          prepareNew: (c) => ({ ...c, campaignId: target.id, lastTab: c.lastTab ?? 'sheet', ...(file.for === 'players' && !isMine ? { viewOnly: true } : {}) }),
         })
       }
     }

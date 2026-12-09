@@ -33,7 +33,7 @@
   import { forgetPrefsOf, savePref } from '../devicePrefs'
   import { namesOnlyAtStart } from './character/moveCategories'
   import { applyBackupRestore, exportBackup, readBackupRestore, type BackupRestore } from '../backupFiles'
-  import { applySyncImport, readSyncImport, type SyncImport } from '../syncFiles'
+  import { applySyncImport, asksWhichIsMine, readSyncImport, type SyncImport } from '../syncFiles'
   import { summaryText } from '../merging.svelte'
   import SendDialog from './SendDialog.svelte'
 
@@ -187,6 +187,7 @@
       }
       syncImport = read
       syncCampaignId = read.choices[0]?.id ?? ''
+      syncMine = read.suggestedMine ?? ''
       replaceEntries = false
       syncImportOpen = true
       return
@@ -254,10 +255,14 @@
   let syncImport: SyncImport | undefined = $state.raw()
   let syncImportOpen = $state(false)
   let syncCampaignId = $state('')
+  /** "Which one is yours?" (decided 2026-12-09): a character's id, `none`, or '' while unanswered. */
+  let syncMine = $state('')
+  const syncMineMissing = $derived(!!syncImport && asksWhichIsMine(syncImport) && !syncMine)
   async function finishSyncImport() {
     if (!syncImport) return
     try {
-      const { summary, campaign } = await applySyncImport(syncImport, syncImport.target ? undefined : syncCampaignId || undefined, { replaceEntries })
+      const mine = asksWhichIsMine(syncImport) ? (syncMine === 'none' ? null : syncMine) : undefined
+      const { summary, campaign } = await applySyncImport(syncImport, syncImport.target ? undefined : syncCampaignId || undefined, { replaceEntries, mine })
       importMessage = `${t('syncFile.imported', { name: campaign.name })} ${summaryText(summary)}`
     } catch (error) {
       importMessage = `${t('syncFile.error.damaged')} ${String(error)}`
@@ -449,7 +454,7 @@
   {/if}
 </Dialog>
 
-<Dialog title={t('syncFile.title')} bind:open={syncImportOpen} confirmLabel={t('syncFile.confirm')} confirmDisabled={!!syncImport && !syncImport.target && syncImport.choices.length > 1 && !syncCampaignId} onconfirm={finishSyncImport}>
+<Dialog title={t('syncFile.title')} bind:open={syncImportOpen} confirmLabel={t('syncFile.confirm')} confirmDisabled={syncMineMissing || (!!syncImport && !syncImport.target && syncImport.choices.length > 1 && !syncCampaignId)} onconfirm={finishSyncImport}>
   {#if syncImport}
     {@const f = syncImport.file}
     <p>{f.writer.role === 'gm' ? t('syncFile.fromGm', { name: f.campaign.name, date: f.writtenAt.slice(0, 10) }) : t('syncFile.fromPlayer', { name: f.campaign.name, date: f.writtenAt.slice(0, 10) })}</p>
@@ -467,8 +472,20 @@
     {:else}
       <p>{t('syncFile.newCampaign', { name: f.campaign.name })}</p>
     {/if}
-    {#if syncImport.merging.length}<p>{t('syncFile.merging', { names: syncImport.merging.join(', ') })}</p>{/if}
-    {#if syncImport.adding.length}<p>{f.for === 'players' ? t('syncFile.addingViewOnly', { names: syncImport.adding.join(', ') }) : t('syncFile.adding', { names: syncImport.adding.join(', ') })}</p>{/if}
+    {#if asksWhichIsMine(syncImport)}
+      <!-- Which one is yours? (decided 2026-12-09, the user): that one stays editable, the others arriving are view only. -->
+      <fieldset class="roles">
+        <legend>{t('syncFile.whichIsMine')}</legend>
+        {#each syncImport.characters as c (c.id)}
+          <label class="radio"><input type="radio" bind:group={syncMine} value={c.id} /> {c.name}{#if c.here}<span class="hint">&nbsp;· {c.viewOnly ? t('syncFile.hereViewOnly') : t('syncFile.here')}</span>{/if}</label>
+        {/each}
+        <label class="radio"><input type="radio" bind:group={syncMine} value="none" /> {t('syncFile.noneMine')}</label>
+      </fieldset>
+      <p class="hint">{t('syncFile.mineHint')}</p>
+    {:else}
+      {#if syncImport.merging.length}<p>{t('syncFile.merging', { names: syncImport.merging.join(', ') })}</p>{/if}
+      {#if syncImport.adding.length}<p>{t('syncFile.adding', { names: syncImport.adding.join(', ') })}</p>{/if}
+    {/if}
     {#if f.records.some((r) => r.type === 'campaign')}<p>{t('syncFile.steading')}</p>{/if}
     <p class="hint">{t('syncFile.hint')}</p>
     {#if syncImport.otherContent}<p class="hint">{t('syncFile.otherContent')}</p>{/if}

@@ -114,6 +114,6 @@ Gone through with Claude on 2026-12-09.
 | 6 | Hidden steading improvements left out of the players' version | Confirmed. |
 | 7 | Lists without ids merge as one value ("Use mine" for the other) | Confirmed. |
 | 8 | A merged character stays in its own campaign | Confirmed. |
-| 9 | Characters arriving with the GM's file are view only | **Changed: ask which is mine.** On import of the GM's file, the player picks their own character (if any), which stays editable; the others are view only. "Change it here anyway" stays as the way out. |
+| 9 | Characters arriving with the GM's file are view only | **Changed: ask which is mine.** On import of the GM's file, the player picks their own character (if any), which stays editable; the others are view only. "Change it here anyway" stays as the way out. ✅ **Built** 2026-12-09: the GM's file asks "Which character is yours?" (each character, or None of them; one of yours already here is picked already). Yours stays editable, the others new here come in view only, ones already here stay as they are. |
 | 10 | A player sends only their own characters and the steading | Confirmed. |
 | 11 | Changes before the update count as made at the last save | Confirmed. |

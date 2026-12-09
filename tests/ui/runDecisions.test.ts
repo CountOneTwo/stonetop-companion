@@ -81,3 +81,41 @@ describe('the campaign name follows the GM (#1)', () => {
     expect((await database.campaigns.get(run.id))?.name).toBe('My table')
   })
 })
+
+describe('which one is yours? (#9)', () => {
+  it('keeps the picked one editable and brings the other new ones in view only', async () => {
+    // A new phone: nothing of the campaign here yet.
+    const gm = createCampaign('Winter in Stonetop', 'run')
+    created.campaigns.push(gm.id)
+    const brannoc = createCharacter(gm.id, 'Brannoc', 'playbook/the-heavy')
+    const wren = createCharacter(gm.id, 'Wren', 'playbook/the-fox')
+    created.characters.push(brannoc.id, wren.id)
+    const read = await readSyncImport(gmFile(gm, [characterEntry(brannoc), characterEntry(wren)]))
+    if ('error' in read) throw new Error(read.error)
+    expect(read.characters.map((c) => c.name)).toEqual(['Brannoc', 'Wren'])
+    expect(read.suggestedMine).toBeUndefined()
+    await applySyncImport(read, undefined, { mine: brannoc.id })
+    expect((await database.characters.get(brannoc.id))?.viewOnly).toBeUndefined()
+    expect((await database.characters.get(wren.id))?.viewOnly).toBe(true)
+
+    // The next file suggests Brannoc; picking Wren instead makes Wren editable, Brannoc stays as it is.
+    const next = await readSyncImport(gmFile(gm, [characterEntry(brannoc), characterEntry(wren)]))
+    if ('error' in next) throw new Error(next.error)
+    expect(next.suggestedMine).toBe(brannoc.id)
+    expect(next.characters.find((c) => c.id === wren.id)).toMatchObject({ here: true, viewOnly: true })
+    await applySyncImport(next, undefined, { mine: wren.id })
+    expect((await database.characters.get(wren.id))?.viewOnly).toBeUndefined()
+    expect((await database.characters.get(brannoc.id))?.viewOnly).toBeUndefined()
+  })
+
+  it('with "none of them", every new one is view only', async () => {
+    const gm = createCampaign('Winter in Stonetop', 'run')
+    created.campaigns.push(gm.id)
+    const wren = createCharacter(gm.id, 'Wren', 'playbook/the-fox')
+    created.characters.push(wren.id)
+    const read = await readSyncImport(gmFile(gm, [characterEntry(wren)]))
+    if ('error' in read) throw new Error(read.error)
+    await applySyncImport(read, undefined, { mine: null })
+    expect((await database.characters.get(wren.id))?.viewOnly).toBe(true)
+  })
+})
