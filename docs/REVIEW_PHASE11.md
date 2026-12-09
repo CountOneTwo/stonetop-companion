@@ -117,3 +117,14 @@ Gone through with Claude on 2026-12-09.
 | 9 | Characters arriving with the GM's file are view only | **Changed: ask which is mine.** On import of the GM's file, the player picks their own character (if any), which stays editable; the others are view only. "Change it here anyway" stays as the way out. ✅ **Built** 2026-12-09: the GM's file asks "Which character is yours?" (each character, or None of them; one of yours already here is picked already). Yours stays editable, the others new here come in view only, ones already here stay as they are. |
 | 10 | A player sends only their own characters and the steading | Confirmed. |
 | 11 | Changes before the update count as made at the last save | Confirmed. |
+
+### Built (2026-12-09, evening)
+
+The four changed decisions are live: `36c1d65` (#1 campaign name, #5 the import windows), `ca4c908` (#9 which character is yours), `e7194d5` (#4 deleted stays deleted). Tests: `tests/ui/runDecisions.test.ts`, the whole-record tombstone cases in `tests/core/merge.test.ts`; 532 tests, `svelte-check` and the build pass.
+
+Checked in the browser (one profile standing in for the player's device; files fed to the import as a GM or character file would arrive): the character window (Merge, Keep both) on a phone 375×812 in light and on a PC; "Which character is yours?", the GM's name and a deleted character held back on a phone in dark; brought back on a PC 1280×800 in light; Import steading's window. German texts were on.
+
+Not checked:
+- Two real devices exchanging the files (only one browser profile, with files made by the app's own code).
+- The backup window's "Bring back anyway" and the library screen's "Replace my versions" tick in the browser (both covered by tests only).
+- English texts in the browser (both languages are in `en.json` / `de.json`).
