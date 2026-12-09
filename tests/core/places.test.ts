@@ -1,7 +1,7 @@
 // Places (step 8.6): Book II's regions and sites converted, their tables, hidden parts, groups and auto-link.
 import { describe, expect, it } from 'vitest'
 import type { Entry, TextBlock } from '../../src/core/model'
-import { attachSuggestions, isRegion, newLocation, placeGroups, placeTables, regionOf, tableComplete, withPicks } from '../../src/core/places'
+import { attachSuggestions, isRegion, loreGroups, newLocation, placeGroups, placeTables, regionOf, tableComplete, withPicks } from '../../src/core/places'
 import { forPlayer } from '../../src/core/exports'
 import { rollTable } from '../../src/core/monsterOptions'
 import { convertPlace } from '../../tools/converter/places'
@@ -151,5 +151,38 @@ describe('place tools', () => {
     expect(own).toMatchObject({ kind: 'place', source: { type: 'custom' }, name: { en: 'The mill' } })
     expect(withPicks({ a: ['x'] }, 'b', ['y'])).toEqual({ a: ['x'], b: ['y'] })
     expect(withPicks({ a: ['x'] }, 'a', [])).toEqual({})
+  })
+})
+
+describe('Lore entries (9.6)', () => {
+  const lore = all.filter((e) => e.kind === 'lore')
+  const one = (id: string) => lore.find((e) => e.id === id)!
+
+  it('has the chapters about gods, peoples, the Lords and the powers, not places, appendices or flora', () => {
+    expect(lore).toHaveLength(23)
+    expect(lore.map((e) => e.id)).toEqual(expect.arrayContaining(['lore/danu-the-earth-mother', 'lore/hillfolk', 'lore/forest-folk', 'lore/rime-lords', 'lore/the-pale-hunter', 'lore/the-crombil', 'lore/gods-and-religion']))
+    expect(lore.some((e) => /flora|appendix|welcome/.test(e.id))).toBe(false)
+    expect(loreGroups(lore).map((g) => [g.group, g.entries.length])).toEqual([['gods', 5], ['peoples', 5], ['lords', 5], ['powers', 8]])
+    expect(one('lore/hillfolk').name.de).toBe('Das Hügelvolk')
+  })
+
+  it('hides nothing, and its tables work like the places’ tables', () => {
+    expect(lore.flatMap((e) => e.blocks).some((b) => b.hidden)).toBe(false)
+    const themes = placeTables(one('lore/danu-the-earth-mother'))[0]
+    expect(themes).toMatchObject({ die: 12, adds: true })
+    expect(tableComplete(themes)).toBe(true)
+    expect(lore.flatMap(placeTables).filter((t) => !tableComplete(t))).toEqual([])
+  })
+
+  it('shows a row’s own bullet lines with it (the Makers’ sites)', () => {
+    const sites = placeTables(one('lore/the-makers'))[0]
+    expect(sites.options).toHaveLength(6)
+    expect(sites.options[0].text?.en).toMatch(/^The <b>Forge Lords<\/b> \(page 156\): The <b>Huffel Peaks<\/b> \(page 236\) · <b>Gordin's Delve<\/b>/)
+    expect(sites.options[0].text?.de).toContain(' · ')
+  })
+
+  it('links the monsters and arcana it names', () => {
+    expect(one('lore/the-things-below').links.length).toBeGreaterThan(10)
+    expect(attachSuggestions(one('lore/fae'), [], (id) => ids.has(id)).length).toBeGreaterThan(0)
   })
 })

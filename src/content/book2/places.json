@@ -41029,7 +41029,7 @@
           },
           "weakHit": {
             "en": "You escape the swarm but pick 2:\n• Suffer damage from the swarm\n• Mark a debility from blood loss\n• An important piece of gear is lost or ruined\n• You run straight into another danger",
-            "de": "Entkommst du dem Schwarm, aber wähle 2:\n• Erleide Schaden durch den Schwarm\n• Kreuze wegen des Blutverlusts eine Schwächung an\n• Ein wichtiges Ausrüstungsstück geht verloren oder wird zerstört\n• Du läufst geradewegs in eine andere Gefahr"
+            "de": "Du entkommst dem Schwarm, aber wähle 2:\n• Erleide Schaden durch den Schwarm\n• Kreuze wegen des Blutverlusts eine Schwächung an\n• Ein wichtiges Ausrüstungsstück geht verloren oder wird zerstört\n• Du läufst geradewegs in eine andere Gefahr"
           },
           "hidden": true
         },

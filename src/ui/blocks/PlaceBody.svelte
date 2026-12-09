@@ -59,7 +59,7 @@
         current.pieces.push({ table: block.id })
         continue
       }
-      if (/^table-\d+-row-/.test(block.id) && tableAt.has(block.id.replace(/-row-\d+$/, ''))) continue
+      if (/^table-\d+-row-/.test(block.id) && tableAt.has(block.id.replace(/-row-\d+(?:-item-\d+)?$/, ''))) continue
       add(block)
     }
     if (current.heading || current.pieces.length) out.push(current)
@@ -82,7 +82,7 @@
   {/each}
 {/snippet}
 
-{#if tables.length && !kept}<p class="keep">{t('place.keepPicks')}</p>{/if}
+{#if tables.length && !kept}<p class="keep">{t(entry.kind === 'lore' ? 'lore.keepPicks' : 'place.keepPicks')}</p>{/if}
 {#each sections as section, index (section.heading?.id ?? `start-${index}`)}
   {#if show(section)}
     {#if section.hidden && hiddenMode() === 'spoiler'}

@@ -51,14 +51,14 @@ const tableRow = /^(\d+)(?:\s*[-–]\s*(\d+))?\s+\S/
 /** A row of a list inside a row ("1 … children"). */
 const subRow = /^\d+(?:\s*[-–]\s*\d+)?\s+(?:…|\.\.\.)/
 /** A roll the source broke off its row: "1d10 again" (after "… and roll"), "1d6 or pick)" (after "(roll"). */
-const brokenRoll = /^\d*d\d+ (?:again|or pick)\b/
+const brokenRoll = /^\d*d\d+ (?:again|or pick|twice)\b/
 /** A row that brings a list of its own: "… (roll d12)", "… (roll 1d6 or pick)", or broken off at "(roll". */
 const announcesList = /\(roll\s*(?:\d*d\d+(?:\s+or pick)?\))?\s*$/
 
 /**
  * `monsterIds`: this chapter's monsters by the slug of their name (their stat blocks are linked, not repeated).
  */
-export function convertPlace(text: string, file: string, name: string, monsterIds: Map<string, string>): PlaceResult {
+export function convertPlace(text: string, file: string, name: string, monsterIds: Map<string, string>, rowBullets = false): PlaceResult {
   const flags = new FlagList(file)
   const source = parseSource(text)
   const fileSlug = name
@@ -148,6 +148,14 @@ export function convertPlace(text: string, file: string, name: string, monsterId
         const next = markers[j]
         if (next.tag === 'HR' || next.tag === 'ICON') continue
         const line = html(next)
+        // A row's own bullets (the Makers' sites: "1 The Forge Lords:" then "• The Huffel Peaks", 9.6): lines of
+        // their own after the row (`table-N-row-K-item-X`), shown with it (src/core/places.ts placeTables).
+        // Lore only (`rowBullets`): the places keep their bullets as before, so their block ids stay.
+        if (rowBullets && next.tag === 'B' && k > 0) {
+          const items = blocks.filter((b) => b.id.startsWith(`table-${t}-row-${k}-item-`)).length
+          push('bullet', line, `table-${t}-row-${k}-item-${items + 1}`)
+          continue
+        }
         if (next.tag !== 'P') break
         const join = () => {
           const last = blocks.at(-1) as TextBlock
@@ -177,16 +185,21 @@ export function convertPlace(text: string, file: string, name: string, monsterId
         // The heading printed again at the top of the next column: the table goes on.
         if (k > 0 && plainText(line) === plainText(value)) continue
         // A row the source broke in two: a lower-case line ("1d10 again" after "… and roll"), or any
-        // line followed by another row of this table.
+        // line followed by another row of this table. Not "(page 438) …": a sidebar's text the source put
+        // after a row (Death and the Undying, 9.6).
         const following = after(j + 1)
-        const continues = /^[a-z(]/.test(plainText(line)) || (following?.tag === 'P' && (isRow(html(following)) || plainText(html(following)) === plainText(value)))
+        const continues = /^(?:[a-z]|\((?!page))/.test(plainText(line)) || (following?.tag === 'P' && (isRow(html(following)) || plainText(html(following)) === plainText(value)))
         if (k > 0 && continues && !tableHeading.test(plainText(line))) {
           join()
           continue
         }
         break
       }
-      if (k < 2) flags.add(`a table with ${k} row(s): "${plainText(value)}"`, m.line, `place/${fileSlug}`)
+      // "1d4 glass vials containing …" (loot, 9.6): a paragraph that only starts like a table heading.
+      if (k === 0) {
+        ;(blocks.at(-1) as TextBlock).id = `text-${++n}`
+        tables--
+      } else if (k < 2) flags.add(`a table with ${k} row(s): "${plainText(value)}"`, m.line, `place/${fileSlug}`)
       i = j - 1
       continue
     }
@@ -220,6 +233,12 @@ const germanNames: Record<string, string> = {
   'The Labyrinth': 'Das Labyrinth',
   'Lygos and the South': 'Lygos und der Süden',
   'The Flats': 'Das Flachland',
+  // Lore (9.6).
+  'Hillfolk': 'Das Hügelvolk',
+  'The Makers': 'Die Erbauer',
+  'Green Lords': 'Grüne Herren',
+  'Death and the Undying': 'Der Tod und die Untoten',
+  'Barrow Builders': 'Hügelgrabbauer',
 }
 
 /** After the German: sub-headings in bold, value rows with their value ("· 2"), names fixed. */

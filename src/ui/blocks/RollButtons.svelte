@@ -17,6 +17,7 @@
   import { useSheet } from './sheetContext'
   import { steadings } from '../steadings.svelte'
   import { rollValue } from '../../core/steading'
+  import { isTabled, tabledId } from '../../core/places'
 
   let { block, entryId }: { block: RollBlock; entryId: string } = $props()
   const sheet = useSheet()
@@ -58,7 +59,7 @@
   }
 
   // Outside a character (a place's local moves on the GM screen, 9.2): the bonus is set here, where a result panel shows the roll.
-  const anyone = $derived(!playbook && (entryId.startsWith('place/') || sheet.entry(entryId)?.kind === 'place') && dice.panels > 0 && !sheet.noRolls)
+  const anyone = $derived(!playbook && (tabledId(entryId) || isTabled(sheet.entry(entryId))) && dice.panels > 0 && !sheet.noRolls)
   let bonus = $state(0)
 </script>
 

@@ -8,6 +8,16 @@ import { customId } from './libraryEntries'
 import { covers, type MonsterOption, type MonsterTable } from './monsterOptions'
 
 export const isPlace = (entry: Entry | undefined): boolean => entry?.kind === 'place'
+/** A place or a lore entry (9.6): both have pick-or-roll tables, links and local moves. */
+export const isTabled = (entry: Entry | undefined): boolean => entry?.kind === 'place' || entry?.kind === 'lore'
+/** The same, from an id alone (a book place or lore entry). */
+export const tabledId = (id: string): boolean => id.startsWith('place/') || id.startsWith('lore/')
+
+/** The library's and the finder's lore groups (9.6), in order, by tag. */
+export const loreGroupOrder = ['gods', 'peoples', 'lords', 'powers'] as const
+export function loreGroups(lore: Entry[]): { group: (typeof loreGroupOrder)[number]; entries: Entry[] }[] {
+  return loreGroupOrder.map((group) => ({ group, entries: lore.filter((e) => e.tags.includes(`lore/${group}`)) })).filter((g) => g.entries.length)
+}
 export const isRegion = (entry: Entry): boolean => entry.tags.includes('place/region')
 
 /** The region a site lies in (its id), if any. */
@@ -19,6 +29,14 @@ export const regionOf = (entry: Entry): string | undefined => {
 const headingId = /^table-(\d+)$/
 const dieOf = (text: string) => Number(/^\s*(?:<[^>]+>)*\s*\d*d(\d+)\b/.exec(text)?.[1]) || 0
 const rollOf = (text: string) => /^\s*(?:<[^>]+>)*\s*(\d+)(?:\s*[-–]\s*(\d+))?\s/.exec(text)
+
+/** A row with its own bullet lines (the Makers' sites, 9.6): "The Forge Lords: The Huffel Peaks · Gordin's Delve · …". */
+function withItems(row: TextBlock, items: TextBlock[]): LocalizedText {
+  const head = (s: string) => s.replace(/^\s*\d+(?:-\d+)?\s+/, '')
+  const en = `${head(row.text.en)} ${items.map((i) => i.text.en).join(' · ')}`
+  const de = row.text.de && items.every((i) => i.text.de) ? `${head(row.text.de)} ${items.map((i) => i.text.de).join(' · ')}` : undefined
+  return de ? { en, de } : { en }
+}
 
 /** A row with a table printed inside it: "A dozen or so... (roll 1d6 or pick) 1 … children 2 …". */
 const nestedStart = /^(.*?\((?:[^()]*?\s)?d?\d*d(\d+)\b[^()]*\))\s+(\d+(?:-\d+)?\s.*)$/
@@ -63,7 +81,7 @@ function nestedTable(row: TextBlock): { head: LocalizedText; table: MonsterTable
  * row (`under`). Rows the die can't roll are left out. Picks are kept by row id, so old picks stay valid.
  */
 export function placeTables(entry: Entry): MonsterTable[] {
-  if (entry.kind !== 'place') return []
+  if (!isTabled(entry)) return []
   const tables: MonsterTable[] = []
   for (const block of entry.blocks) {
     const n = headingId.exec(block.id)?.[1]
@@ -71,13 +89,14 @@ export function placeTables(entry: Entry): MonsterTable[] {
     const die = dieOf(block.text.en)
     const nested: MonsterTable[] = []
     const options: MonsterOption[] = entry.blocks
-      .filter((b): b is TextBlock => b.type === 'text' && b.id.startsWith(`table-${n}-row-`))
+      .filter((b): b is TextBlock => b.type === 'text' && b.id.startsWith(`table-${n}-row-`) && !b.id.includes('-item-'))
       .flatMap((row) => {
         const m = rollOf(row.text.en)
         if (!m) return []
         const inner = nestedTable(row)
         if (inner) nested.push(inner.table)
-        return [{ id: row.id, roll: m[2] ? `${m[1]}-${m[2]}` : m[1], blocks: [row.id], ...(inner ? { text: inner.head } : {}) }]
+        const items = entry.blocks.filter((b): b is TextBlock => b.type === 'text' && b.id.startsWith(`${row.id}-item-`))
+        return [{ id: row.id, roll: m[2] ? `${m[1]}-${m[2]}` : m[1], blocks: [row.id], ...(inner ? { text: inner.head } : items.length ? { text: withItems(row, items) } : {}) }]
       })
     if (die && options.length) tables.push({ id: block.id, heading: block.id, die, pick: options.length, adds: true, options }, ...nested)
   }
@@ -110,7 +129,7 @@ export function newLocation(name: string, words: { text: string }): Entry {
  * the place's order. Entries that no longer exist are left out.
  */
 export function attachSuggestions(place: Entry | undefined, attached: string[], exists: (id: string) => boolean): string[] {
-  if (!place || place.kind !== 'place') return []
+  if (!place || !isTabled(place)) return []
   return place.links.filter((id) => !attached.includes(id) && exists(id))
 }
 

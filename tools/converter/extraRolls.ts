@@ -108,3 +108,29 @@ export function resolveTrackStats(entries: Entry[], flags: Flag[]): void {
     }
   }
 }
+
+/**
+ * Bands written by hand (corrections.ts bandListFixes, 9.6): each head, then the bullet lines between the
+ * move's paragraph and its roll. Before the German: the heads' German is in germanByHand.json, the
+ * bullets' comes from the source like any other line.
+ */
+export function fixBandLists(entries: Entry[], fixes: { entryId: string; resultsId: string; strongHit: string; weakHit: string }[], flags: Flag[]): void {
+  for (const fix of fixes) {
+    const entry = entries.find((e) => e.id === fix.entryId)
+    const at = entry?.blocks.findIndex((b) => b.id === fix.resultsId) ?? -1
+    const results = entry?.blocks[at]
+    if (!entry || results?.type !== 'results') {
+      flags.push({ file: 'tools/converter/corrections.ts', message: `bandListFixes: no results ${fix.resultsId} in ${fix.entryId}` })
+      continue
+    }
+    const bullets: string[] = []
+    for (let i = at - 2; i >= 0; i--) {
+      const block = entry.blocks[i]
+      if (block.type !== 'text' || block.style !== 'bullet') break
+      bullets.unshift(block.text.en)
+    }
+    const band = (head: string) => ({ en: `${head}:\n${bullets.map((b) => `• ${b}`).join('\n')}` })
+    results.strongHit = band(fix.strongHit)
+    results.weakHit = band(fix.weakHit)
+  }
+}

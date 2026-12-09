@@ -4,6 +4,9 @@ import type { Block, Entry } from '../../src/core/model'
 import type { Flag } from './flags'
 import { plainText } from './inline'
 import { findOwnRoll } from './moveBody'
+import { bandListFixes } from './corrections'
+
+const handBands = new Set(bandListFixes.map((f) => `${f.entryId}#${f.resultsId}`))
 
 /** Text compared loosely: no markup, no case, single spaces, no punctuation at the ends. */
 function normalize(html: string): string {
@@ -72,8 +75,8 @@ export function selfCheck(entries: Entry[], rollsAsText: Set<string> = new Set()
         add(entry, `${scope.where}: the text says it can be taken more than once, but no number of times was read.`)
       }
 
-      // Every result text must appear word for word in the move's text.
-      if (results) {
+      // Every result text must appear word for word in the move's text (not the bands written by hand: corrections.ts bandListFixes).
+      if (results && !handBands.has(`${entry.id}#${results.id}`)) {
         const bands = [results.strongHit, results.weakHit, results.miss, results.eitherWay, ...(results.list ?? [])]
         for (const band of bands) {
           // Sentence by sentence: a result can go on in the next paragraph (Trade & Barter's miss).

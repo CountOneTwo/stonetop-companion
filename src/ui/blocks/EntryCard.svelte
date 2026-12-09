@@ -32,6 +32,7 @@
   import RollButtons from './RollButtons.svelte'
   import { tailoredEntry } from '../../core/tailor'
   import PlaceBody from './PlaceBody.svelte'
+  import { isTabled } from '../../core/places'
   import { saveCustom } from '../customLibrary.svelte'
 
   let {
@@ -50,7 +51,7 @@
     onpicks?: (picks: Record<string, string[]>) => void
   } = $props()
   /** A library copy of a place keeps its own picks. */
-  const keepPicks = $derived(onpicks ?? (given.kind === 'place' && given.source.type === 'custom' ? (next: Record<string, string[]>) => saveCustom({ ...(JSON.parse(JSON.stringify(given)) as Entry), picks: next }) : undefined))
+  const keepPicks = $derived(onpicks ?? (isTabled(given) && given.source.type === 'custom' ? (next: Record<string, string[]>) => saveCustom({ ...(JSON.parse(JSON.stringify(given)) as Entry), picks: next }) : undefined))
   const sheet = useSheet()
   const entry = $derived(sheet.playbookId ? tailoredEntry(given, { playbookId: sheet.playbookId, insertIds: sheet.insertIds ?? [], values: sheet.values }, sheet.entry) : given)
   const valuesId = $derived(part?.entryId ?? entry.id)
@@ -86,7 +87,7 @@
         <h4><BookText text={title} /></h4>
       {/if}
       <div class="body">
-        {#if entry.kind === 'place'}<PlaceBody entry={{ ...entry, blocks: rest }} {picks} onpicks={keepPicks} />{:else}<BlockList blocks={rest} entryId={valuesId} owner={part?.owner ?? ''} />{/if}
+        {#if isTabled(entry)}<PlaceBody entry={{ ...entry, blocks: rest }} {picks} onpicks={keepPicks} />{:else}<BlockList blocks={rest} entryId={valuesId} owner={part?.owner ?? ''} />{/if}
       </div>
     </RailCard>
   {/if}

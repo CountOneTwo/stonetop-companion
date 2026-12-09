@@ -8,8 +8,8 @@ import { textIn } from './model'
 import { isGmEntry } from './gmReference'
 
 /** The filter chips (SEARCH.md 2); "gm" (agenda, principles, GM moves) only in campaigns you run (step 6.2). */
-export type FinderKind = 'moves' | 'gear' | 'arcana' | 'monsters' | 'places' | 'inserts' | 'gm' | 'other'
-export const finderKinds: FinderKind[] = ['moves', 'gear', 'arcana', 'monsters', 'places', 'inserts', 'gm', 'other']
+export type FinderKind = 'moves' | 'gear' | 'arcana' | 'monsters' | 'places' | 'lore' | 'inserts' | 'gm' | 'other'
+export const finderKinds: FinderKind[] = ['moves', 'gear', 'arcana', 'monsters', 'places', 'lore', 'inserts', 'gm', 'other']
 
 export function finderKindOf(entry: Entry): FinderKind {
   if (isGmEntry(entry)) return 'gm'
@@ -24,6 +24,8 @@ export function finderKindOf(entry: Entry): FinderKind {
       return 'monsters'
     case 'place':
       return 'places'
+    case 'lore':
+      return 'lore'
     case 'insert':
       return 'inserts'
     default:

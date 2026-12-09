@@ -8,7 +8,7 @@ import { convertArcanum } from './arcana'
 import { arcanumBoxes } from './arcanumBoxes'
 import { convertBasicMoves } from './basicMoves'
 import { markBlanks } from './blanks'
-import { basicMoveBoundaries, chapterMoves, entryTextFixes, inlineRollSpots, monsterCorrections, playbookCorrections } from './corrections'
+import { basicMoveBoundaries, chapterMoves, entryTextFixes, bandListFixes, inlineRollSpots, monsterCorrections, playbookCorrections } from './corrections'
 import type { Flag } from './flags'
 import { english, slug } from './inline'
 import { convertFollowerSheet } from './followerSheets'
@@ -18,14 +18,15 @@ import { convertThreatMoves } from './threatMoves'
 import { convertInventory } from './inventory'
 import { convertMonsters } from './monsters'
 import { addSites, convertPlace, finishPlace, linkMentions } from './places'
+import { asLore } from './lore'
 import { convertPlaybook } from './playbook'
 import { renderPreview } from './preview'
 import { Translator } from './translate'
 import { applyGermanNameCase, type NameChange } from './germanCase'
 import { possessionUses } from './possessionUses'
-import { inlineRolls, placeRolls, resolveTrackStats } from './extraRolls'
+import { fixBandLists, inlineRolls, placeRolls, resolveTrackStats } from './extraRolls'
 import { selfCheck } from './selfCheck'
-import { arcanaFiles, followerSheetFiles, gmFile, insertFiles, inventoryFile, monsterFiles, placeFiles, playbookFiles, sourceFiles, sourceFolder, sourceRepository, sourceVersion } from './sourceFiles'
+import { arcanaFiles, followerSheetFiles, gmFile, insertFiles, inventoryFile, loreFiles, monsterFiles, placeFiles, playbookFiles, sourceFiles, sourceFolder, sourceRepository, sourceVersion } from './sourceFiles'
 
 const projectRoot = join(dirname(fileURLToPath(import.meta.url)), '..', '..')
 
@@ -111,6 +112,14 @@ export function convertAll(readSource: (path: string) => string): { outputs: Map
     const ids = new Map((chapter?.entries ?? []).map((e) => [slug(e.name.en), e.id] as const))
     return convertPlace(readSource(`book2/${name}.txt`), `book2/${name}.txt`, name, ids)
   })
+  // Lore (9.6): the chapters about gods, peoples and powers, read like places, but nothing hidden.
+  const lore = loreFiles.map((name) => {
+    const chapter = monsters.find((r) => r.entries.some((e) => e.tags.includes(`region/${name}`)))
+    const ids = new Map((chapter?.entries ?? []).map((e) => [slug(e.name.en), e.id] as const))
+    const result = convertPlace(readSource(`book2/${name}.txt`), `book2/${name}.txt`, name, ids, true)
+    result.entry = asLore(result.entry, name)
+    return result
+  })
   const majorArcana = arcana.filter((a) => a.entries[0].tags.includes('major-arcanum'))
   const minorArcana = arcana.filter((a) => a.entries[0].tags.includes('minor-arcanum'))
   const appFlags: Flag[] = []
@@ -145,12 +154,13 @@ export function convertAll(readSource: (path: string) => string): { outputs: Map
     { title: 'Major arcana', entries: majorArcana.flatMap((a) => a.entries) },
     { title: 'Minor arcana', entries: minorArcana.flatMap((a) => a.entries) },
     ...places.map((p) => ({ title: `Place: ${p.entry.name.en}`, entries: [p.entry] })),
+    ...lore.map((p) => ({ title: `Lore: ${p.entry.name.en}`, entries: [p.entry] })),
   ]
   const allEntries = groups.flatMap((g) => g.entries)
   markBlanks(allEntries)
   // More dice buttons (9.2): the places' local moves, rolls inside a list, +Favor. Before the German.
   const rollFlags: Flag[] = []
-  for (const p of places) placeRolls(p.entry)
+  for (const p of [...places, ...lore]) placeRolls(p.entry)
   inlineRolls(allEntries, inlineRollSpots, rollFlags)
   resolveTrackStats(allEntries, rollFlags)
   // German (step 1.2e): every text gets the German of the lines it was made from.
@@ -159,6 +169,7 @@ export function convertAll(readSource: (path: string) => string): { outputs: Map
   for (const path of sourceFiles) {
     if (!translator.addFile(readSource(path), readSource(`de/${path}`))) translationFlags.push({ file: `de/${path}`, message: 'the German file does not match the English one line for line' })
   }
+  fixBandLists(allEntries, bandListFixes, rollFlags)
   translator.translate(allEntries)
   // "…max HP); <b>but on a 7-9</b>, …", "First pick 1; <b>and on a 10+</b>": a result line ending in the word
   // that leads into the next band drops it (Laoj Daveth's Galvanic Infusion; content audit 2026-12-08). The same for
@@ -191,9 +202,9 @@ export function convertAll(readSource: (path: string) => string): { outputs: Map
     if (target.length !== 1) throw new Error(`entryTextFixes: no entry ${id}`)
     applyTextFixes(target, fixes, id)
   }
-  for (const p of places) finishPlace(p)
+  for (const p of [...places, ...lore]) finishPlace(p)
   addSites(places.map((p) => p.entry))
-  for (const p of places) linkMentions(p.entry, monsters.flatMap((r) => r.entries), arcana.flatMap((a) => a.entries))
+  for (const p of [...places, ...lore]) linkMentions(p.entry, monsters.flatMap((r) => r.entries), arcana.flatMap((a) => a.entries))
   // After the German, as it joins texts (both languages).
   for (const p of playbooks) for (const entry of p.entries) markBorrowing(entry, appFlags)
   for (const p of playbooks) for (const entry of p.entries) stockTracks(entry.blocks)
@@ -211,14 +222,15 @@ export function convertAll(readSource: (path: string) => string): { outputs: Map
   // A possession's uses and hours: a row to tick (9.1, OQ 92 c).
   for (const entry of allEntries) possessionUses(entry)
   // German names in German capitalisation (decided 2026-12-08, OQ 93 b, 98 a), counted from all of the German.
+  // Counted without the lore (9.6), as when the names were accepted (GERMAN_NAMES.md): its German would tip some.
   const germanTexts: string[] = []
-  eachText(allEntries, (text) => {
+  eachText(allEntries.filter((e) => e.kind !== 'lore'), (text) => {
     if (text.de) germanTexts.push(text.de)
   })
   germanNameChanges = applyGermanNameCase(allEntries, germanTexts, eachText)
   translationCoverage = { total: translator.total, translated: translator.translated, missed: translator.missed }
   const rollsAsText = new Set(chapterMoves.flatMap((c) => c.moves.filter((m) => m.rollsAsText).map((m) => `move/${slug(m.name)}`)))
-  const flags: Flag[] = [...basic.flags, ...[...chapters.values()].flatMap((g) => g.flags), ...playbooks.flatMap((p) => p.flags), ...inserts.flatMap((i) => i.flags), ...followerSheets.flatMap((i) => i.flags), ...inventory.flags, ...arcana.flatMap((a) => a.flags), ...gm.flags, ...monsters.flatMap((r) => r.flags), ...places.flatMap((p) => p.flags), ...appFlags, ...rollFlags, ...translationFlags, ...selfCheck(allEntries, rollsAsText)]
+  const flags: Flag[] = [...basic.flags, ...[...chapters.values()].flatMap((g) => g.flags), ...playbooks.flatMap((p) => p.flags), ...inserts.flatMap((i) => i.flags), ...followerSheets.flatMap((i) => i.flags), ...inventory.flags, ...arcana.flatMap((a) => a.flags), ...gm.flags, ...monsters.flatMap((r) => r.flags), ...places.flatMap((p) => p.flags), ...lore.flatMap((p) => p.flags), ...appFlags, ...rollFlags, ...translationFlags, ...selfCheck(allEntries, rollsAsText)]
 
   const outputs = new Map<string, string>()
   outputs.set('src/content/book1/basic-moves.json', contentFile(basic.entries))
@@ -232,6 +244,7 @@ export function convertAll(readSource: (path: string) => string): { outputs: Map
   outputs.set('src/content/book1/gm.json', contentFile(gm.entries))
   outputs.set('src/content/book2/monsters.json', contentFile(monsters.flatMap((r) => r.entries)))
   outputs.set('src/content/book2/places.json', contentFile(places.map((p) => p.entry)))
+  outputs.set('src/content/book2/lore.json', contentFile(lore.map((p) => p.entry)))
   outputs.set('public/content-preview.html', renderPreview(groups, flags, `Converted from ${attribution.source}.`))
   outputs.set('public/content-preview-de.html', renderPreview(groups, flags, `Converted from ${attribution.source}.`, 'de', translationCoverage))
   return { outputs, flags }

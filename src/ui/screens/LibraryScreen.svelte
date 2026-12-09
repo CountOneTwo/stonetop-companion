@@ -20,11 +20,12 @@
   import { startMonster } from '../monsters'
   import { giving } from '../giving.svelte'
   import TopBar from './TopBar.svelte'
-  import { newLocation, placeGroups } from '../../core/places'
+  import { loreGroups, newLocation, placeGroups } from '../../core/places'
   import { bookEntries } from '../../content/library'
   import { finder } from '../finderState.svelte'
 
-  const kinds = ['item', 'arcanum', 'move', 'monster', 'place', 'insert', 'playbook', 'principle', 'note'] as const
+  const kinds = ['item', 'arcanum', 'move', 'monster', 'place', 'lore', 'insert', 'playbook', 'principle', 'note'] as const
+  const bookLore = $derived(loreGroups([...bookEntries.values()].filter((e) => e.kind === 'lore')))
   const bookPlaces = $derived(placeGroups([...bookEntries.values()].filter((e) => e.kind === 'place'), (e) => textIn(e.name, bookLanguage())))
   function read(entry: Entry) {
     finder.show = entry.id
@@ -130,6 +131,27 @@
           {#each group.places as entry (entry.id)}
             <li>
               <button type="button" class="name" onclick={() => read(entry)}><BookText text={entry.name} />{#if entry.id === group.region?.id}<span class="count"> · {t('place.region')}</span>{/if}</button>
+              <span class="tools">
+                <button type="button" class="quiet" onclick={() => copy(entry)}>{t('library.copyAndChange')}</button>
+                <button type="button" class="quiet" onclick={() => giving.give(entry)}>⇩ {t('give.button')}</button>
+              </span>
+            </li>
+          {/each}
+        </ul>
+      </details>
+    {/each}
+  </section>
+
+  <section class="places">
+    <h2>{t('lore.libraryTitle')}</h2>
+    <p class="hint">{t('lore.libraryHint')}</p>
+    {#each bookLore as group (group.group)}
+      <details class="region">
+        <summary>{t(`lore.group.${group.group}`)} <span class="count">({group.entries.length})</span></summary>
+        <ul class="entries">
+          {#each group.entries as entry (entry.id)}
+            <li>
+              <button type="button" class="name" onclick={() => read(entry)}><BookText text={entry.name} /></button>
               <span class="tools">
                 <button type="button" class="quiet" onclick={() => copy(entry)}>{t('library.copyAndChange')}</button>
                 <button type="button" class="quiet" onclick={() => giving.give(entry)}>⇩ {t('give.button')}</button>

@@ -143,6 +143,18 @@ export const placeFiles = [
   'the-stream', 'three-coven-lake', 'titan-bones', 'ustrina', 'vor-svetelik', 'waystones', 'the-whitefang-mountains',
 ]
 
+/**
+ * The Book II chapters about the world that aren't places (9.6, OPEN_QUESTIONS 85 b, 98 c; lore.ts): the
+ * gods, peoples, powers and creatures, one lore entry each. Not the appendices, the flora list or the
+ * welcome chapter.
+ */
+export const loreFiles = [
+  'gods-and-religion', 'aratis-the-lawkeeper', 'danu-the-earth-mother', 'helior-the-daybringer', 'tor-the-rain-maker',
+  'hillfolk', 'forest-folk', 'fae', 'the-makers', 'barrow-builders',
+  'rime-lords', 'stone-lords', 'tempest-lords', 'green-lords', 'forge-lords',
+  'primordial-powers', 'spirits-of-the-wild', 'the-things-below', 'death-and-the-undying', 'the-pale-hunter', 'fomoraij', 'crinwin', 'the-crombil',
+]
+
 /** Files to fetch, as paths inside the source project's extracted/ folder. */
 export const sourceFiles = [...new Set([
   ...playbookFiles.map((name) => `book1/${name}.txt`),
@@ -155,6 +167,7 @@ export const sourceFiles = [...new Set([
   `book1/${gmFile}.txt`,
   ...monsterFiles.map((name) => `book2/${name}.txt`),
   ...placeFiles.map((name) => `book2/${name}.txt`),
+  ...loreFiles.map((name) => `book2/${name}.txt`),
 ])]
 
 /** Where the fetched copies are kept in this project. */

@@ -29,7 +29,7 @@
   import { shownName } from '../../core/arcana'
   import { provideSheet } from '../blocks/sheetContext'
   import { loadPref, savePref } from '../devicePrefs'
-  import { placeGroups } from '../../core/places'
+  import { loreGroups, placeGroups } from '../../core/places'
   import { textIn } from '../../core/model'
 
   let { open = $bindable(false) }: { open?: boolean } = $props()
@@ -54,6 +54,7 @@
   }
   const results = $derived(open && query.trim() ? indexFor(bookLanguage(), customLibrary.version, gmMode.on).search(query, kinds.length ? kinds : undefined) : [])
   const placeList = $derived(open && kinds.length === 1 && kinds[0] === 'places' ? placeGroups(allEntries().filter((e) => e.kind === 'place'), (e) => textIn(e.name, bookLanguage())) : [])
+  const loreList = $derived(open && kinds.length === 1 && kinds[0] === 'lore' ? loreGroups(allEntries().filter((e) => e.kind === 'lore')) : [])
   const recentEntries = $derived(recent.map(getEntry).filter((e): e is Entry => !!e && (gmMode.on || !isGmEntry(e)) && (!kinds.length || kinds.includes(finderKindOf(e)))))
 
   $effect(() => {
@@ -203,6 +204,20 @@
               <button type="button" onclick={() => show(entry)}>
                 <span class="name" class:region={entry.id === group.region?.id}><BookText text={entry.name} /></span>
                 <span class="meta">{entry.id === group.region?.id ? t('place.region') : t('finder.entry.place')}{pageOf(entry) ? ` · ${pageOf(entry)}` : ''}</span>
+              </button>
+            </li>
+          {/each}
+        </ul>
+      {/each}
+    {:else if loreList.length}
+      {#each loreList as group (group.group)}
+        <p class="label">{t(`lore.group.${group.group}`)}</p>
+        <ul class="results">
+          {#each group.entries as entry (entry.id)}
+            <li>
+              <button type="button" onclick={() => show(entry)}>
+                <span class="name"><BookText text={entry.name} /></span>
+                <span class="meta">{t('finder.entry.lore')}{pageOf(entry) ? ` · ${pageOf(entry)}` : ''}</span>
               </button>
             </li>
           {/each}

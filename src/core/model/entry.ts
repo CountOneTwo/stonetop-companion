@@ -16,6 +16,8 @@ export type EntryKind =
   | 'note'
   /** A region or site of Book II, or the GM's own location (step 8.6). */
   | 'place'
+  /** A Book II chapter about the world that isn't a place: a god, a people, a power (9.6). */
+  | 'lore'
 
 /** Where an entry comes from: one of the books, or the user's own library. */
 export type EntrySource =

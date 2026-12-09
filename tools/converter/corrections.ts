@@ -191,6 +191,25 @@ export type RepeatPart = {
 }
 
 /**
+ * Bands the source prints in an order the reader can't take apart (9.6, the lore's local moves): the
+ * heads written by hand (checked against Book II), each followed by the move's own bullet list
+ * (the German of both: germanByHand.json and the source). The Fae's Treasure Hunt: "on a 7+ … But before you do, on a 10+ pick 1;
+ * on a 7-9 pick 3"; the Crinwin's swarm: "pick 1 (on a 10+) or 2 (on a 7-9)".
+ */
+export const bandListFixes: { entryId: string; resultsId: string; strongHit: string; weakHit: string }[] = [
+  {
+    entryId: 'lore/fae', resultsId: 'text-236/results',
+    strongHit: 'You find someone offering just the thing, and can Haggle for it. But before you do, you must first pick 1',
+    weakHit: 'You find someone offering just the thing, and can Haggle for it. But before you do, you must first pick 3',
+  },
+  {
+    entryId: 'lore/crinwin', resultsId: 'text-78/results',
+    strongHit: 'You escape the swarm but pick 1',
+    weakHit: 'You escape the swarm but pick 2',
+  },
+]
+
+/**
  * Rolls printed inside a list or an unlock step (9.2, decided 2026-12-08, OQ 94 c; CONTENT_AUDIT finding 23):
  * each gets its own 🎲 on that line. `withFollowing`: its bands go on in the next paragraphs.
  */

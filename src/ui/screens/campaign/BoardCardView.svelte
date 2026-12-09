@@ -26,7 +26,7 @@
   import { fight } from '../../fight.svelte'
   import OpponentCard from './OpponentCard.svelte'
   import PlayerCard from './PlayerCard.svelte'
-  import { attachSuggestions } from '../../../core/places'
+  import { attachSuggestions, isTabled } from '../../../core/places'
 
   let {
     card,
@@ -118,7 +118,7 @@
       {#if card.collapsed}
         <p class="muted">{numbers}</p>
       {:else}
-        <EntryCard {entry} picks={entry.kind === 'place' ? (card.picks ?? {}) : undefined} onpicks={entry.kind === 'place' ? (picks) => onchange({ picks }) : undefined} />
+        <EntryCard {entry} picks={isTabled(entry) ? (card.picks ?? {}) : undefined} onpicks={isTabled(entry) ? (picks) => onchange({ picks }) : undefined} />
       {/if}
     {:else if opponent}
       {#if card.collapsed}
