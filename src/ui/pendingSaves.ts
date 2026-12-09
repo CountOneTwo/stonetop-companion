@@ -77,3 +77,19 @@ export function saveWhileTyping(node: HTMLInputElement | HTMLTextAreaElement, sa
     },
   }
 }
+
+/**
+ * `saveWhileTyping` for a number field (HP, armor, coins): what is typed saves after a short pause, not
+ * only when the field loses focus (which on a phone may be much later: the change didn't reach Drive
+ * until the user switched tabs, Phase 12). An empty field (while retyping) saves nothing.
+ */
+export function saveNumberWhileTyping(node: HTMLInputElement, save: (value: number) => void) {
+  const wrap = (next: (value: number) => void) => (text: string) => {
+    if (text.trim() !== '' && Number.isFinite(Number(text))) next(Number(text))
+  }
+  const action = saveWhileTyping(node, wrap(save))
+  return {
+    update: (next: (value: number) => void) => action.update(wrap(next)),
+    destroy: () => action.destroy(),
+  }
+}

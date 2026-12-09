@@ -1,7 +1,7 @@
 // Saving what is typed (review 2026-12-09, findings 2 and 8): after a pause, on leaving the field, when
 // the field goes away and when the page is hidden; a steading reload never drops unsaved typing.
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { flushPendingSaves, saveWhileTyping, typingPause } from '../../src/ui/pendingSaves'
+import { flushPendingSaves, saveNumberWhileTyping, saveWhileTyping, typingPause } from '../../src/ui/pendingSaves'
 
 /** A stand-in text field: events and a value. */
 function field(value = ''): HTMLInputElement {
@@ -72,5 +72,22 @@ describe('steadings (finding 8)', () => {
     await new Promise((r) => setTimeout(r, 20))
     expect((await database.campaigns.get(campaign.id))?.steading?.notes).toBe('typed just now')
     await database.campaigns.delete(campaign.id)
+  })
+})
+
+describe('saveNumberWhileTyping (HP, coins)', () => {
+  beforeEach(() => vi.useFakeTimers())
+  afterEach(() => vi.useRealTimers())
+
+  it('saves a typed number after a pause, without leaving the field; an emptied field saves nothing', () => {
+    const saved: number[] = []
+    const node = field('14')
+    saveNumberWhileTyping(node, (value) => saved.push(value))
+    type(node, '')
+    vi.advanceTimersByTime(typingPause)
+    expect(saved).toEqual([])
+    type(node, '9')
+    vi.advanceTimersByTime(typingPause)
+    expect(saved).toEqual([9])
   })
 })

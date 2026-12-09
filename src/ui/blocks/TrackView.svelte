@@ -17,6 +17,7 @@
   import { armor, breakdownLine, maxHp, signedAmount, trackMaximumWithMoves, type Breakdown, type Holder } from '../../core/moveEffects'
   import { bookLanguage } from '../../texts/language.svelte'
   import { t } from '../../texts/texts'
+  import { saveNumberWhileTyping } from '../pendingSaves'
   import BookText from './BookText.svelte'
   import { useSheet } from './sheetContext'
   import Tick from './Tick.svelte'
@@ -87,7 +88,7 @@
         aria-label={name}
         value={value}
         disabled={sheet.readonly}
-        onchange={(event) => change(Number(event.currentTarget.value) || 0)}
+        use:saveNumberWhileTyping={(typed) => change(typed)}
       />
       <button type="button" aria-label={t('sheet.more', { name })} disabled={sheet.readonly || (shaped.maximum !== undefined && value >= shaped.maximum)} onclick={() => change(value + 1)}>+</button>
       {#if shaped.maximum !== undefined}<span class="maximum">/ {shaped.maximum}</span>{/if}

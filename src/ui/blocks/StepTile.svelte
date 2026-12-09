@@ -8,6 +8,7 @@
 <script lang="ts">
   import type { Snippet } from 'svelte'
   import { t } from '../../texts/texts'
+  import { saveNumberWhileTyping } from '../pendingSaves'
 
   let {
     name,
@@ -48,7 +49,7 @@
       {#if signed}
         <span class="number" aria-label={name}>{shown}</span>
       {:else}
-        <input type="number" inputmode="numeric" aria-label={name} {value} {disabled} onchange={(event) => onchange(Number(event.currentTarget.value) || 0)} />
+        <input type="number" inputmode="numeric" aria-label={name} {value} {disabled} use:saveNumberWhileTyping={(typed) => onchange(typed)} />
       {/if}
       {#if suffix}<span class="suffix">{suffix}</span>{/if}
     </span>

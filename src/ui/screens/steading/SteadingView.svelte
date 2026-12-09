@@ -38,6 +38,7 @@
     type ListName,
   } from '../../../core/steading'
   import StepTile from '../../blocks/StepTile.svelte'
+  import { saveNumberWhileTyping } from '../../pendingSaves'
   import { mergeSteadingFile, steadingSync } from '../../syncFiles'
   import { summaryText } from '../../merging.svelte'
   import Tick from '../../blocks/Tick.svelte'
@@ -354,7 +355,7 @@
           <div class="coins">
             <span class="metal">{t(`steading.${metal}`)}</span>
             {#each coinParts as part (part)}
-              <label>{t(`steading.coin.${part}`)} <input type="number" min="0" value={s[metal][part]} onchange={(e) => setCoin(metal, part, Number(e.currentTarget.value))} /></label>
+              <label>{t(`steading.coin.${part}`)} <input type="number" min="0" value={s[metal][part]} use:saveNumberWhileTyping={(typed) => setCoin(metal, part, typed)} /></label>
             {/each}
           </div>
         {/each}
