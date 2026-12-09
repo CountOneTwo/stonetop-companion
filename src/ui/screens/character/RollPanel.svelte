@@ -14,7 +14,7 @@
   import { trackValue, valueReference } from '../../../core/sheet'
   import { getEntry } from '../../../content/library'
   import { textIn } from '../../../core/model'
-  import { bandList, bandTexts, resultsFor, rollName } from '../../../core/moveRolls'
+  import { bandList, bandTexts, holdSpend, resultsFor, rollName } from '../../../core/moveRolls'
   import BookText from '../../blocks/BookText.svelte'
   import { bookLanguage } from '../../../texts/language.svelte'
   import { t } from '../../../texts/texts'
@@ -83,6 +83,11 @@
     const results = resultsFor(move, roll.move.rollId)
     return { texts: bandTexts(results, roll.band), list: bandList(results, roll.band) }
   }
+  /** The hold this roll gives and what it can be spent on (Defend's Readiness …), shown under the result. */
+  const spendOf = (roll: RollResult) => {
+    const move = moveOf(roll)
+    return roll.kind === 'stat' && move && roll.move ? holdSpend(move, roll.move.rollId, roll.band) : undefined
+  }
 </script>
 
 <svelte:window onkeydown={(event) => event.key === 'Escape' && (wide || placed) && !dice.asking && (dice.result || dice.showHistory) && dice.close()} />
@@ -150,6 +155,14 @@
         <div class="says">
           {#each says.texts as text, i (i)}<p><BookText {text} /></p>{/each}
           {#if says.list.length}<ul>{#each says.list as item, i (i)}<li><BookText text={item} /></li>{/each}</ul>{/if}
+        </div>
+      {/if}
+      {@const spend = spendOf(roll)}
+      {#if spend}
+        <div class="says spend">
+          <p><strong>{t('roll.spendList', { name: textIn(spend.name, bookLanguage()) })}</strong></p>
+          <ul>{#each spend.options as item, i (i)}<li><BookText text={item} /></li>{/each}</ul>
+          {#if spend.lostWhen}<p class="muted"><BookText text={spend.lostWhen} /></p>{/if}
         </div>
       {/if}
       {#if edgeText(roll)}<p class="muted">{edgeText(roll)}</p>{/if}

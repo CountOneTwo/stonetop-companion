@@ -289,6 +289,7 @@
   "roll.steadingStat.Population": "Population",
   "roll.steadingStat.Defenses": "Defenses",
   "roll.spend": "{name} to spend:",
+  "roll.spendList": "Spend {name} 1-for-1 to:",
   "roll.spent": "{name} spent",
   "roll.spentShort": "{name} spent",
   "roll.spendHint": "Rolls 2d6 + the {name} spent and takes it off your track (now {now})",

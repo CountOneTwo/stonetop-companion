@@ -86,6 +86,7 @@ Inserts are entries like everything else (`DATA_MODEL.md`), attached to a charac
 - **Built 2026-12-06 (step 3.3):** a move's roll is a row of small 🎲 buttons under its text, one per stat it names, with the character's score; the panel then shows the move's name and the book's text for the band.
 - The panel stays until you close it or roll again, so the table can read it. **Closing (2026-12-06, the user):** a tap anywhere on the card closes it, except on its buttons (history, ⚑, Mark XP, the damage options); no × button; Escape and a tap beside it close it too.
 - On a miss, the panel has a **Mark XP** button.
+- **Hold (2026-12-09, the user):** a hit on a move that gives hold to spend (Defend's Readiness, Silver Tongued's Nerve, the Demonhide Cloak's Guise) shows under the result what it can be spent on ("Spend Readiness 1-for-1 to:" and the book's list) and when it is lost (`core/moveRolls.ts` `holdSpend`). Hold without a printed list (Storm's Fury …) shows nothing extra.
 
 ### A4. Open questions
 See the questions in the current discussion round; answers get folded in here.

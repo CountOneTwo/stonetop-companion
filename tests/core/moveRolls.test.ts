@@ -1,7 +1,7 @@
 // Rolling from a move (step 3.3): the results that go with a roll, the band's text, the stat used.
 import { describe, expect, it } from 'vitest'
 import type { Entry } from '../../src/core/model'
-import { bandList, bandTexts, characterStat, resultsFor, rollOptions, rollName } from '../../src/core/moveRolls'
+import { bandList, bandTexts, characterStat, holdSpend, resultsFor, rollOptions, rollName } from '../../src/core/moveRolls'
 import { debilityReference, statReference, valueReference } from '../../src/core/sheet'
 
 const files = import.meta.glob<{ entries: Entry[] }>('../../src/content/book*/*.json', { eager: true, import: 'default' })
@@ -41,5 +41,18 @@ describe('move rolls', () => {
     expect(bandTexts(resultsFor(heavy, 'background/sheriff/roll'), 'strong').length).toBeGreaterThan(0)
     expect(rollName(heavy, 'background/sheriff/roll').en).toBe('Sheriff')
     expect(rollName(entry('move/defy-danger'), 'roll').en).toMatch(/defy danger/i)
+  })
+
+  it('says what the hold a hit gives can be spent on (Defend’s Readiness), not on a miss', () => {
+    const defend = entry('move/defend')
+    const strong = holdSpend(defend, 'roll', 'strong')!
+    expect(strong.name.en).toBe('Readiness')
+    expect(strong.amount).toBe(3)
+    expect(strong.options.map((o) => o.en)).toContain('Halve an attack’s effect or damage'.replace('’', "'"))
+    expect(strong.lostWhen?.en).toMatch(/lose any Readiness/)
+    expect(holdSpend(defend, 'roll', 'weak')?.amount).toBe(1)
+    expect(holdSpend(defend, 'roll', 'miss')).toBeUndefined()
+    // A hold the book lists no spending for (Storm's Fury) shows nothing extra.
+    expect(holdSpend(entry('move/storm-markings/storms-fury'), 'roll', 'strong')).toBeUndefined()
   })
 })

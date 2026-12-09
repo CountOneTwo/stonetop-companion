@@ -3,7 +3,7 @@
 // means. The result panel shows the band's text, the "either way" text on a hit, and the list a band
 // refers to ("ask 1 question from the list below").
 import type { Band } from './dice'
-import type { Block, Entry, LocalizedText, ResultsBlock, RollBlock, StatKey, StatsBlock, BlockValue } from './model'
+import type { Block, Entry, HoldBlock, LocalizedText, ResultsBlock, RollBlock, StatKey, StatsBlock, BlockValue } from './model'
 import { debilityReference, statReference, timesTicked, valueReference } from './sheet'
 
 /** Which roll of which move was rolled; kept in the history so the text can be shown again. */
@@ -48,6 +48,20 @@ export function bandTexts(results: ResultsBlock | undefined, band: Band): Locali
 /** The list a band refers to, shown on a hit (on a miss the GM makes a move). */
 export function bandList(results: ResultsBlock | undefined, band: Band): LocalizedText[] {
   return band !== 'miss' ? (results?.list ?? []) : []
+}
+
+/**
+ * What the hold a roll gives can be spent on (Defend's Readiness, decided 2026-12-09, the user: the
+ * roll card didn't say): the hold block next to the roll, when this band gives hold and the book lists
+ * ways to spend it. Its name, how much this band gives, the list, and when it is lost.
+ */
+export function holdSpend(entry: Entry, rollId: string, band: Band): { name: LocalizedText; amount: number; options: LocalizedText[]; lostWhen?: LocalizedText } | undefined {
+  const place = rollPlace(entry.blocks, rollId)
+  const hold = place?.blocks.find((b): b is HoldBlock => b.type === 'hold')
+  if (!hold || !hold.spendOptions.length) return undefined
+  const amount = band === 'strong' ? hold.gain.strongHit : band === 'weak' ? hold.gain.weakHit : (hold.gain.miss ?? 0)
+  if (!amount) return undefined
+  return { name: hold.name, amount, options: hold.spendOptions, ...(hold.lostWhen ? { lostWhen: hold.lostWhen } : {}) }
 }
 
 /** A character's score in a stat (undefined until given) and whether a debility hinders it. */
