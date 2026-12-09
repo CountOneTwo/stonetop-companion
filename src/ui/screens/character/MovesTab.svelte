@@ -37,7 +37,8 @@
   import BlockList from '../../blocks/BlockList.svelte'
   import ArcanumMoves from './ArcanumMoves.svelte'
   import { arcanumMoves } from '../../../core/arcana'
-  import { provideFold } from '../../blocks/foldContext'
+  import type { Fold } from '../../blocks/foldContext'
+  import FoldScope from '../../blocks/FoldScope.svelte'
   import { linkKey } from '../../../core/notes'
 
   let { character }: { character: Character } = $props()
@@ -59,27 +60,6 @@
     savePref(takenOnlyKey, takenOnly)
   }
 
-  const namesOnlyKey = $derived(`moves-names-only/${character.id}`)
-  const unfoldedKey = $derived(`moves-unfolded/${character.id}`)
-  let namesOnly = $state(false)
-  let unfolded: string[] = $state([])
-  $effect(() => {
-    namesOnly = loadPref<boolean>(namesOnlyKey, false)
-    unfolded = loadPref<string[]>(unfoldedKey, [])
-  })
-  function toggleNamesOnly() {
-    namesOnly = !namesOnly
-    savePref(namesOnlyKey, namesOnly)
-  }
-  provideFold({
-    on: () => namesOnly,
-    open: (id) => unfolded.includes(id),
-    toggle: (id) => {
-      unfolded = unfolded.includes(id) ? unfolded.filter((u) => u !== id) : [...unfolded, id]
-      savePref(unfoldedKey, unfolded)
-    },
-  })
-
   /** The order of the lists (and chips): the one saved, with any new category at its usual place. */
   const orderKey = $derived(`moves-order/${character.id}`)
   let saved: string[] = $state([])
@@ -97,6 +77,45 @@
     return out
   })
   const categoryOf = (id: string) => categories.find((c) => c.id === id)
+
+  // Names only, per category (step 10.1): the categories whose moves fold to their names. Saved before
+  // step 10.1 as one box for all (true / false); a new character starts with the basic, special and
+  // expedition moves folded (saved when it's made, StartScreen), so an existing one keeps its choice.
+  const namesOnlyKey = $derived(`moves-names-only/${character.id}`)
+  const unfoldedKey = $derived(`moves-unfolded/${character.id}`)
+  let namesOnlySaved = $state<string[] | boolean>(false)
+  let unfolded: string[] = $state([])
+  $effect(() => {
+    namesOnlySaved = loadPref<string[] | boolean>(namesOnlyKey, false)
+    unfolded = loadPref<string[]>(unfoldedKey, [])
+  })
+  const folded = $derived(namesOnlySaved === true ? order : namesOnlySaved === false ? [] : namesOnlySaved)
+  const allFolded = $derived(order.every((id) => folded.includes(id)))
+  const someFolded = $derived(order.some((id) => folded.includes(id)))
+  function saveFolded(next: string[]) {
+    namesOnlySaved = next
+    savePref(namesOnlyKey, next)
+  }
+  function toggleNamesOnly() {
+    saveFolded(allFolded ? [] : [...order])
+  }
+  function toggleCategoryFold(id: string) {
+    saveFolded(folded.includes(id) ? folded.filter((f) => f !== id) : [...folded, id])
+  }
+  function foldOf(id: string): Fold {
+    return {
+      on: () => folded.includes(id),
+      open: (entryId) => unfolded.includes(entryId),
+      toggle: (entryId) => {
+        unfolded = unfolded.includes(entryId) ? unfolded.filter((u) => u !== entryId) : [...unfolded, entryId]
+        savePref(unfoldedKey, unfolded)
+      },
+    }
+  }
+  /** The category boxes (show/hide, drag order) open under the filter line. */
+  let categoriesOpen = $state(false)
+  const shownCount = $derived(order.filter((id) => !hidden.includes(id)).length)
+
 
   // Dragging a chip: past a few pixels with a mouse, after a long press on a touch screen.
   let dragging: string | undefined = $state()
@@ -194,39 +213,57 @@
   }
 </script>
 
-<div class="filters" role="group" aria-label={t('moves.show')}>
-  {#each order as id (id)}
-    {@const category = categoryOf(id)}
-    <label class="chip" class:off={hidden.includes(id)} class:dragging={dragging === id} data-chip={id} title={t('moves.dragHint')} onpointerdown={(e) => chipDown(e, id)} onclickcapture={chipClick}>
-      <input type="checkbox" checked={!hidden.includes(id)} onchange={() => toggle(id)} />
-      {category ? titleOf(category) : t('moves.fromBackground')}
+<!-- One filter line (step 10.1): search, the categories behind a chip, Names only, Taken only, the move count. -->
+<div class="line">
+  <SearchBox bind:value={search} label={t('moves.search')} />
+  <div class="toggles">
+    <button type="button" class="pill" class:on={categoriesOpen} aria-expanded={categoriesOpen} onclick={() => (categoriesOpen = !categoriesOpen)}>
+      {t('moves.showCount', { shown: shownCount, all: order.length })} <span class="caret" aria-hidden="true">{categoriesOpen ? '▴' : '▾'}</span>
+    </button>
+    <label class="pill" class:on={allFolded} class:some={someFolded && !allFolded} title={someFolded && !allFolded ? t('moves.namesOnlySome') : undefined}>
+      <input type="checkbox" checked={allFolded} indeterminate={someFolded && !allFolded} onchange={toggleNamesOnly} />
+      {t('moves.namesOnly')}
     </label>
-  {/each}
-  <label class="names-only" class:off={!namesOnly}>
-    <input type="checkbox" checked={namesOnly} onchange={toggleNamesOnly} />
-    {t('moves.namesOnly')}
-  </label>
-  <label class="taken-only" class:off={!takenOnly}>
-    <input type="checkbox" checked={takenOnly} onchange={toggleTakenOnly} />
-    {t('moves.takenOnly')}
-  </label>
+    <label class="pill" class:on={takenOnly} title={t('moves.takenOnly')}>
+      <input type="checkbox" checked={takenOnly} onchange={toggleTakenOnly} />
+      {t('moves.takenOnlyChip')}
+    </label>
+    <MoveCount compact />
+  </div>
 </div>
 
-<SearchBox bind:value={search} label={t('moves.search')} />
-<MoveCount />
+{#if categoriesOpen}
+  <div class="filters" role="group" aria-label={t('moves.show')}>
+    {#each order as id (id)}
+      {@const category = categoryOf(id)}
+      <label class="chip" class:off={hidden.includes(id)} class:dragging={dragging === id} data-chip={id} title={t('moves.dragHint')} onpointerdown={(e) => chipDown(e, id)} onclickcapture={chipClick}>
+        <input type="checkbox" checked={!hidden.includes(id)} onchange={() => toggle(id)} />
+        {category ? titleOf(category) : t('moves.fromBackground')}
+      </label>
+    {/each}
+    <p class="drag-hint">{t('moves.dragHint')}</p>
+  </div>
+{/if}
+
+{#snippet foldToggle(id: string)}
+  <button type="button" class="fold-cat compact" class:on={folded.includes(id)} aria-pressed={folded.includes(id)} title={t(folded.includes(id) ? 'moves.unfoldCategory' : 'moves.foldCategory')} onclick={() => toggleCategoryFold(id)}>{t('moves.namesOnly')}</button>
+{/snippet}
 
 {#each order as id (id)}
 {#if id === 'background'}
 {#if background && backgroundShown}
   <section>
     <h3>
-      {t('moves.fromBackground')}
+      <span class="title">{t('moves.fromBackground')}</span>
       {#if hidden.includes('background')}
         <span class="hidden-note">{t('moves.hiddenCategory')}</span>
         <button type="button" class="show" onclick={() => toggle('background')}>{t('moves.showCategory')}</button>
       {/if}
+      {@render foldToggle('background')}
     </h3>
-    <EntryCard entry={background.card} part={{ entryId: background.playbook.id, owner: background.option.label.en, noteKey: linkKey({ kind: 'block', entryId: background.playbook.id, blockId: 'background' }) }} />
+    <FoldScope fold={foldOf('background')}>
+      <EntryCard entry={background.card} part={{ entryId: background.playbook.id, owner: background.option.label.en, noteKey: linkKey({ kind: 'block', entryId: background.playbook.id, blockId: 'background' }) }} />
+    </FoldScope>
   </section>
 {/if}
 {:else if categoryOf(id) && listed.includes(categoryOf(id)!)}
@@ -235,12 +272,14 @@
   {#if taken.length || rest.length || rules || (category.arcanum && !search.trim())}
   <section>
     <h3>
-      {titleOf(category)}
+      <span class="title">{titleOf(category)}</span>
       {#if hidden.includes(category.id)}
         <span class="hidden-note">{t('moves.hiddenCategory')}</span>
         <button type="button" class="show" onclick={() => toggle(category.id)}>{t('moves.showCategory')}</button>
       {/if}
+      {@render foldToggle(category.id)}
     </h3>
+    <FoldScope fold={foldOf(category.id)}>
     {#if category.arcanum}
       <ArcanumMoves item={category.arcanum.item} {rules} {taken} {rest} searching={search.trim() !== ''} />
     {:else if category.own}
@@ -253,6 +292,7 @@
         {/each}
       </div>
     {/if}
+    </FoldScope>
   </section>
   {/if}
 {/if}
@@ -263,12 +303,70 @@
 {/if}
 
 <style>
+  .line {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-1) var(--space-2);
+    margin-bottom: var(--space-2);
+  }
+  .line :global(.search) {
+    flex: 1 1 12rem;
+    margin: 0;
+  }
+  .toggles {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-1);
+  }
+  /* The filter line's chips: the look of the app's chips (TagPicker), brown when on. */
+  .pill {
+    font: inherit;
+    font-size: var(--font-size-small);
+    min-height: 2rem;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+    padding: 2px var(--space-2);
+    border: 1px solid var(--color-line);
+    border-radius: 1rem;
+    background: var(--color-card);
+    color: var(--color-ink);
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .pill input {
+    margin: 0;
+    accent-color: var(--color-accent);
+  }
+  .pill.on {
+    border-color: var(--color-accent);
+    box-shadow: inset 0 0 0 1px var(--color-accent);
+  }
+  .pill.some {
+    border-color: var(--color-accent);
+    border-style: dashed;
+  }
+  .caret {
+    color: var(--color-muted);
+  }
   .filters {
     display: flex;
     flex-wrap: wrap;
     gap: var(--space-1);
+    padding: var(--space-2);
+    margin-bottom: var(--space-2);
+    background: var(--color-tile);
+    border-radius: var(--radius);
   }
-  label {
+  .drag-hint {
+    flex-basis: 100%;
+    margin: 0;
+    font-size: var(--font-size-small);
+    color: var(--color-muted);
+  }
+  .chip {
     display: inline-flex;
     align-items: center;
     gap: var(--space-1);
@@ -278,13 +376,6 @@
     background: var(--color-card);
     font-size: var(--font-size-small);
     cursor: pointer;
-  }
-  .names-only {
-    margin-left: auto;
-    border-style: dashed;
-  }
-  .taken-only {
-    border-style: dashed;
   }
   /* Chips can be dragged into another order (a long press first on a touch screen). */
   .chip {
@@ -303,9 +394,34 @@
     background: transparent;
   }
   h3 {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0 var(--space-1);
     color: var(--color-accent);
     border-bottom: 1px solid var(--color-line);
     margin: var(--space-4) 0 var(--space-2);
+  }
+  /* Names only for this category (step 10.1): a small chip at the heading's end. */
+  .fold-cat {
+    margin-left: auto;
+    align-self: center;
+    font: inherit;
+    font-size: var(--font-size-small);
+    font-weight: normal;
+    padding: 0 var(--space-2);
+    min-height: 1.5rem;
+    border: 1px dashed var(--color-line);
+    border-radius: 1rem;
+    background: transparent;
+    color: var(--color-muted);
+    cursor: pointer;
+  }
+  .fold-cat.on {
+    border-style: solid;
+    border-color: var(--color-accent);
+    color: var(--color-ink);
+    background: var(--color-card);
   }
   .hidden-note {
     font-size: var(--font-size-small);

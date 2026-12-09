@@ -28,7 +28,8 @@
   import BookText from '../blocks/BookText.svelte'
   import { changeTimes } from '../../core/backup'
   import { announceChange, onOtherTabChange } from '../otherTabs'
-  import { forgetPrefsOf } from '../devicePrefs'
+  import { forgetPrefsOf, savePref } from '../devicePrefs'
+  import { namesOnlyAtStart } from './character/moveCategories'
   import { applyBackupRestore, exportBackup, readBackupRestore, type BackupRestore } from '../backupFiles'
 
   let campaigns: { campaign: Campaign; characters: Character[] }[] = $state.raw([])
@@ -95,6 +96,8 @@
   async function createCharacterFromDialog() {
     const character = newCharacter(characterCampaignId, characterName.trim(), characterPlaybookId, characterGuided)
     await saveCharacter(database, character)
+    // The Moves tab starts with the moves a player rereads least folded to their names (step 10.1).
+    savePref(`moves-names-only/${character.id}`, namesOnlyAtStart)
     askToKeepData()
     go({ screen: 'character', characterId: character.id })
   }

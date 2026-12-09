@@ -35,3 +35,9 @@ export function moveCategories(character: Character): MoveCategory[] {
   const shared = sharedGroups.map((tag) => ({ id: tag, title: { textKey: `moves.group.${tag}` }, entryIds: entriesTagged(tag).map((e) => e.id), own: false }))
   return playbook ? [...own, ...arcana, ...shared] : shared
 }
+
+/**
+ * The categories a new character's Moves tab shows in Names only (step 10.1, decided 2026-12-09): the
+ * moves everyone has, which a player rereads least. The playbook's and the inserts' stay in full.
+ */
+export const namesOnlyAtStart = ['basic-move', 'special-move', 'expedition-move']
