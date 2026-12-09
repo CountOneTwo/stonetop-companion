@@ -5,10 +5,12 @@
 //   - a move: the moves it requires (all, or one of them), the level, a stat, all marks of another
 //     move; a move that replaces another while both are ticked; ticked more often than it can be taken;
 //   - the stats: once all six have a score, they must be the playbook's scores, raised by 1 for each
-//     Improved Stat taken (to a max of +2) and Superior Stat (to a max of +3).
+//     Improved Stat taken (to a max of +2) and Superior Stat (to a max of +3), and changed by the boxes
+//     that change a stat (Potential for Greatness +1, the Bittersweet Elixir −1; statRaise.ts).
 // "Pick N" needs no check: a choice hides its other options once N are picked.
 import type { BlockValue, CheckboxBlock, CheckboxRule, Entry, StatKey, StatsBlock } from './model'
 import { keyNumbers, listedEntryIds, statReference, timesTicked, valueReference } from './sheet'
+import { boxStatShift } from './statRaise'
 
 type EntryOf = (id: string) => Entry | undefined
 
@@ -94,8 +96,10 @@ export function statWarnings(playbook: Entry, values: Record<string, BlockValue>
   const start = block.valuesToAssign.slice().sort((a, b) => b - a)
   const { improved, superior } = statMovesTaken(playbook, values, entryOf)
   const raised = given.reduce((a, b) => a + b, 0) - start.reduce((a, b) => a + b, 0)
+  const { shift, lowered } = boxStatShift(values)
   const out: RuleWarning[] = []
-  if (given.some((s, i) => s < start[i]) || raised !== improved + superior) out.push({ key: 'rules.stats', count: improved + superior })
+  // A stat lowered (the Bittersweet Elixir) may go below its starting score.
+  if ((!lowered && given.some((s, i) => s < start[i])) || raised !== improved + superior + shift) out.push({ key: 'rules.stats', count: improved + superior })
   const highest = given[0]
   if (highest > 3) out.push({ key: 'rules.statsMax', maximum: 3 })
   else if (highest === 3 && !superior && start[0] < 3) out.push({ key: 'rules.statsSuperior' })

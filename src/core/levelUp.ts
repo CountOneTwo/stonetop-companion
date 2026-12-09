@@ -6,6 +6,7 @@
 // per level after the first; fewer moves taken in all (playbook and level-picked insert moves) is a
 // quiet note, "1 move left to pick" (step 8.1, decided 2026-12-07).
 import type { BlockValue, CheckboxBlock, Entry, StartingMovesBlock, TrackBlock } from './model'
+import { stockFromMoves } from './moveEffects'
 import { startingRules, type ValueChange } from './creation'
 import { isTaken, unmetRequirements, type RuleWarning } from './ruleChecks'
 import { keyNumbers, listedEntryIds, timesTicked, trackValue, valueReference, xpNeeded } from './sheet'
@@ -83,11 +84,13 @@ export function evenLevelExtras(playbook: Entry, inserts: Entry[], values: Value
       })
   }
   const base = /"evenLevelUses":\{"base":(\d+)\}/.exec(JSON.stringify(playbook.blocks))
-  if (base) out.stock = Number(base[1]) + Math.floor(level / 2)
+  // Big Magic adds 2 each time taken (moveEffects.ts).
+  const bigMagic = stockFromMoves({ values, entryOf })
+  if (base) out.stock = Number(base[1]) + Math.floor(level / 2) + bigMagic
   // The Seeker's pouch from Initiate of the Secret Arts, "as per the Blessed" (82 f, decided 2026-12-08): the same
   // 3, +1 per even level; it has no boxes on the sheet, so the dialog says the number.
   const secretArts = boxOf(entryOf(secretArtsId))
-  if (!base && secretArts && timesTicked(values[valueReference(secretArtsId, secretArts.id)], false) > 0) out.seekerStock = 3 + Math.floor(level / 2)
+  if (!base && secretArts && timesTicked(values[valueReference(secretArtsId, secretArts.id)], false) > 0) out.seekerStock = 3 + Math.floor(level / 2) + bigMagic
   return out
 }
 

@@ -13,11 +13,14 @@
   the one the attack is made with (one at a time); its "+N damage" goes into the roll and
   its piercing (x from the Prosperity ticked on the Inventory) is shown with the result.
   `inline`: drawn inside a move's roll result (Clash, Let Fly … on a hit), to roll the damage right there.
+  The die follows the moves that change it (Potential for Greatness: d8; 2026-12-09, core/moveEffects.ts),
+  with the move named under it.
 -->
 <script lang="ts">
   import { arcanaCarried } from '../../../core/arcana'
   import { damageBonuses, weaponsCarried, type DamageBonus, type Weapon } from '../../../core/damage'
   import { carriedThings, prosperityOf } from '../../../core/load'
+  import { damageDie, holderOf } from '../../../core/moveEffects'
   import { textIn, type Character, type StatsBlock } from '../../../core/model'
   import { getEntry, inventoryInsertId } from '../../../content/library'
   import { bookLanguage } from '../../../texts/language.svelte'
@@ -30,7 +33,10 @@
   const sheet = useSheet()
   const playbook = $derived(getEntry(character.playbookId))
   const inserts = $derived(character.insertIds.map(getEntry).filter((e) => e !== undefined))
-  const die = $derived(playbook?.blocks.find((b): b is StatsBlock => b.type === 'stats')?.damageDie)
+  const printedDie = $derived(playbook?.blocks.find((b): b is StatsBlock => b.type === 'stats')?.damageDie)
+  const dieWithMoves = $derived(printedDie ? damageDie(printedDie, holderOf(character, getEntry, sheet.values)) : undefined)
+  const die = $derived(dieWithMoves?.die)
+  const dieNote = $derived(dieWithMoves?.source ? t('effects.damageDie', { die: dieWithMoves.die, source: textIn(dieWithMoves.source, bookLanguage()), base: dieWithMoves.base }) : '')
   const carried = $derived([...carriedThings([playbook, ...inserts, getEntry(inventoryInsertId)].filter((e) => e !== undefined), sheet.values, getEntry), ...arcanaCarried(character.inventory, getEntry)])
   const found = $derived(damageBonuses(playbook, inserts, sheet.values, getEntry))
   const weapons = $derived(weaponsCarried(carried, prosperityOf(sheet.values)))
@@ -57,10 +63,11 @@
   <section class="damage" class:inline>
     {#if !bare}<h4>{inline ? t('damage.followUp') : t('damage.title')}</h4>{/if}
     <div class="grid">
-      <button type="button" class="roll" aria-label={`${t('damage.roll')} ${summary}`} onclick={() => dice.damage(die)}>
+      <button type="button" class="roll" aria-label={`${t('damage.roll')} ${summary}`} title={dieNote} onclick={() => dice.damage(die)}>
         <span class="icon" aria-hidden="true">🎲</span>
         <span class="what">{t('damage.roll')}</span>
         <strong class="dice-text">{die}</strong>
+        {#if dieNote}<span class="extra">{dieNote}</span>{/if}
         {#if dice.extras().length}<span class="extra">{dice.extras().join(' ')}</span>{/if}
         {#if typeof dice.weapon?.piercing === 'number' && dice.weapon.piercing > 0}<span class="extra">{t('sheet.piercing', { count: dice.weapon.piercing })}</span>{/if}
       </button>

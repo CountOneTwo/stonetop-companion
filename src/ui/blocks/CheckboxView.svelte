@@ -4,7 +4,8 @@
   move picked for it (the picks are drawn under the move by MoveList). On a character, a ticked box
   whose rule isn't met gets a warning with the reason (step 4.1, RULE_CHECKS.md).
   Improved/Superior Stat on a character (decided 2026-12-06): ticking asks which stat to raise and
-  adds the +1; unticking takes the last +1 off again (core/statRaise.ts).
+  adds the +1; unticking takes the last +1 off again (core/statRaise.ts). The same for boxes that change
+  a stat (Potential for Greatness +1, the Bittersweet Elixir −1; 2026-12-09).
 -->
 <script lang="ts">
   import type { CheckboxBlock } from '../../core/model'
@@ -18,7 +19,7 @@
   import Tick from './Tick.svelte'
   import RuleWarnings from './RuleWarnings.svelte'
   import { boxWarnings } from '../../core/ruleChecks'
-  import { lowerChanges, raisableStats, raiseChanges, statRaiseMax } from '../../core/statRaise'
+  import { lowerChanges, raisableStats, raiseChanges, statChangeOf } from '../../core/statRaise'
   import type { StatKey } from '../../core/model'
   import { characterStat } from '../../core/moveRolls'
   import { t } from '../../texts/texts'
@@ -35,17 +36,17 @@
     return entry && playbook ? boxWarnings(entry, block, playbook, sheet.values, sheet.entry) : []
   })
 
-  /** A move that raises a stat, on a character: the playbook, the move and its maximum. */
+  /** A box that changes a stat, on a character: the playbook, the move and the change (+1 up to, −1 down to). */
   const raise = $derived.by(() => {
     if (sheet.readonly || prefix || !sheet.playbookId) return undefined
     const entry = sheet.entry(entryId)
     const playbook = sheet.entry(sheet.playbookId)
-    const max = statRaiseMax(entry)
-    return entry && playbook && max !== undefined ? { entry, playbook, max } : undefined
+    const change = statChangeOf(entry, block)
+    return entry && playbook && change ? { entry, playbook, change, max: change.limit } : undefined
   })
   /** Asking which stat to raise (the box isn't ticked until one is picked). */
   let asking = $state(false)
-  const raisable = $derived(raise ? raisableStats(raise.playbook, sheet.values, raise.max) : [])
+  const raisable = $derived(raise ? raisableStats(raise.playbook, sheet.values, raise.change) : [])
   const signed = (value: number) => (value >= 0 ? `+${value}` : `${value}`)
   const scoreOf = (stat: StatKey) => characterStat(raise?.playbook, sheet.values, stat).score ?? 0
   function raiseStat(stat: StatKey) {
@@ -80,12 +81,12 @@
 {#if asking}
   <div class="raise" role="group" aria-label={t('statRaise.which')}>
     {#if raisable.length}
-      <span>{t('statRaise.which')}</span>
+      <span>{raise?.change.step === -1 ? t('statRaise.whichLower') : t('statRaise.which')}</span>
       {#each raisable as stat (stat)}
-        <button type="button" onclick={() => raiseStat(stat)}>{stat} {signed(scoreOf(stat))} → {signed(scoreOf(stat) + 1)}</button>
+        <button type="button" onclick={() => raiseStat(stat)}>{stat} {signed(scoreOf(stat))} → {signed(scoreOf(stat) + (raise?.change.step ?? 1))}</button>
       {/each}
     {:else}
-      <span>{t('statRaise.none', { max: signed(raise?.max ?? 0) })}</span>
+      <span>{raise?.change.step === -1 ? t('statRaise.noneLower', { min: signed(raise.max) }) : t('statRaise.none', { max: signed(raise?.max ?? 0) })}</span>
     {/if}
     <button type="button" class="cancel" onclick={() => (asking = false)}>{t('common.cancel')}</button>
   </div>

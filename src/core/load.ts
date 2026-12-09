@@ -243,8 +243,13 @@ export function totalLoad(carried: Carried[]): number {
  * (4–6), 2 heavy (7–9), 3 more than the book allows.
  */
 export function loadLevel(total: number): 0 | 1 | 2 | 3 {
-  if (total <= 3) return 0
-  if (total <= 6) return 1
-  if (total <= 9) return 2
+  return loadLevelWithin(total, [3, 6, 9])
+}
+
+/** The load level with other limits, as a move gives them (the Ranger's Pack Horse: 4, 7, 10; moveEffects.ts `loadLimits`). */
+export function loadLevelWithin(total: number, limits: [number, number, number]): 0 | 1 | 2 | 3 {
+  if (total <= limits[0]) return 0
+  if (total <= limits[1]) return 1
+  if (total <= limits[2]) return 2
   return 3
 }

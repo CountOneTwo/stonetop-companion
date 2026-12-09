@@ -257,12 +257,20 @@ export function listedEntryIds(entry: Entry): string[] {
   return entry.blocks.flatMap((block) => (block.type === 'entry-list' ? block.entryIds : []))
 }
 
-/** A character's key numbers for its card on the start screen, read from its playbook's blocks. */
-export function keyNumbers(playbook: Entry | undefined, values: Record<string, BlockValue>): { level: number; hp?: number; maximumHp?: number } {
-  const track = (id: string) => playbook?.blocks.find((block): block is TrackBlock => block.type === 'track' && block.id === id)
+/**
+ * A character's key numbers for its card on the start screen, read from its playbook's blocks.
+ * `hpMaximum`: the max HP with the moves that change it (core/moveEffects.ts `maxHp`), from the printed one.
+ */
+export function keyNumbers(playbook: Entry | undefined, values: Record<string, BlockValue>, hpMaximum?: (printed: number) => number): { level: number; hp?: number; maximumHp?: number } {
+  const track = (id: string) => {
+    const block = playbook?.blocks.find((b): b is TrackBlock => b.type === 'track' && b.id === id)
+    return block && id === 'hp' && hpMaximum && block.maximum !== undefined ? { ...block, maximum: hpMaximum(block.maximum) } : block
+  }
   const read = (id: string) => {
     const block = track(id)
-    return block && playbook ? trackValue(values[valueReference(playbook.id, block.id)], block) : undefined
+    if (!block || !playbook) return undefined
+    const value = trackValue(values[valueReference(playbook.id, block.id)], block)
+    return block.maximum !== undefined && id === 'hp' ? Math.min(value, block.maximum) : value
   }
   return { level: read('level') ?? 1, hp: read('hp'), maximumHp: track('hp')?.maximum }
 }

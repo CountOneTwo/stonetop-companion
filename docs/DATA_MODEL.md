@@ -82,4 +82,11 @@ A **character** doesn't copy the book text. It stores *references* to entries pl
 - A note is an entry of kind `note` stored on the device (the `notes` table): `{ id, kind: 'note', campaignId, owner: { type: 'character', characterId } | { type: 'gm' }, title, sessionDate, text, linkedEntryIds, createdAt, updatedAt }`, plain text. Database **version 2** gave existing notes their kind and added a lookup by linked entry (`*linkedEntryIds`); every other table is kept as it was.
 - A player's notes stay with the player (not in the character file); the GM's are in the campaign file, never in a file for players (`INTERFACE.md` C1).
 
+## 9. Numbers that moves change (2026-12-09)
+- Nothing new is stored: the derived numbers (max HP, armor, damage die, load limits, Stock, Conduit) are worked out from the boxes ticked (`entry#box` as always) by the table in `core/moveEffects.ts`. Unticking a box takes its change off, because nothing was written into another value.
+- **Armor** `playbook/…#armor` keeps only the part **set by hand** (armor worn, a shield); the armor from moves is added on top when shown. A character from before keeps its stored number as the hand part, so armor someone already added by hand for Cut from Granite counts twice until they take it off.
+- **HP** `playbook/…#hp` is the current HP as before; a never-changed HP starts at the derived maximum, and a stored HP above a lowered maximum is shown as the maximum.
+- **Stats** changed by a box (Potential for Greatness +1, the Bittersweet Elixir −1) go onto the score itself, like Improved Stat, and the stat is remembered at `entry#box:raised` (one per tick), so unticking undoes it.
+- An arcanum's consequence counts only while the arcanum is in the character's inventory.
+
 **Status of this document:** the entry/block model is agreed (2026-12-05).

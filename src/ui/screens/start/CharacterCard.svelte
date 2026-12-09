@@ -1,18 +1,21 @@
 <!--
   A character on the start screen (INTERFACE.md A1): name, playbook, level, HP. Tap to open;
-  buttons to duplicate and delete (asks first).
+  one ⋯ for export, copy and delete (asks first; step 10.5, decided 2026-12-09: was three stacked buttons).
 -->
 <script lang="ts">
   import { textIn, type Character } from '../../../core/model'
   import { keyNumbers } from '../../../core/sheet'
+  import { holderOf, maxHp } from '../../../core/moveEffects'
   import { getEntry } from '../../../content/library'
   import { bookLanguage } from '../../../texts/language.svelte'
   import { t } from '../../../texts/texts'
   import { go } from '../../router.svelte'
+  import MoreMenu from '../../blocks/MoreMenu.svelte'
 
   let { character, onduplicate, ondelete, onexport }: { character: Character; onduplicate: () => void; ondelete: () => void; onexport?: () => void } = $props()
   const playbook = $derived(getEntry(character.playbookId))
-  const numbers = $derived(keyNumbers(playbook, character.values))
+  // Max HP with the moves that change it (Carved Out of Wood …, core/moveEffects.ts).
+  const numbers = $derived(keyNumbers(playbook, character.values, (printed) => maxHp(printed, holderOf(character, getEntry)).value))
 </script>
 
 <div class="card">
@@ -25,9 +28,14 @@
     </span>
   </button>
   <div class="actions">
-    {#if onexport}<button type="button" onclick={onexport} title={t('character.export')} aria-label={t('character.export')}>⇩</button>{/if}
-    <button type="button" onclick={onduplicate} title={t('character.duplicate')} aria-label={t('character.duplicate')}>⧉</button>
-    <button type="button" onclick={ondelete} title={t('character.delete')} aria-label={t('character.delete')}>🗑</button>
+    <MoreMenu
+      label={t('character.actions', { name: character.name || t('character.unnamed') })}
+      actions={[
+        ...(onexport ? [{ icon: '⇩', label: t('character.export'), onclick: onexport }] : []),
+        { icon: '⧉', label: t('character.duplicate'), onclick: onduplicate },
+        { icon: '🗑', label: t('character.delete'), onclick: ondelete, danger: true },
+      ]}
+    />
   </div>
 </div>
 
@@ -37,7 +45,6 @@
     background: var(--color-card);
     border: 1px solid var(--color-line);
     border-radius: var(--radius);
-    overflow: hidden;
   }
   .open {
     flex: 1;
@@ -66,19 +73,7 @@
   }
   .actions {
     display: flex;
-    flex-direction: column;
-    border-left: 1px solid var(--color-line);
-  }
-  .actions button {
-    flex: 1;
-    width: 2.75rem;
-    border: none;
-    background: none;
-    cursor: pointer;
-    color: var(--color-muted);
-    font-size: 1rem;
-  }
-  .actions button + button {
-    border-top: 1px solid var(--color-line);
+    align-items: center;
+    padding: var(--space-2);
   }
 </style>

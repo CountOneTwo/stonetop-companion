@@ -16,6 +16,8 @@ export type SheetContext = {
   readonly playbookId?: string
   /** The character's attached inserts (levelling up offers their moves too). */
   readonly insertIds?: string[]
+  /** The arcana the character carries (their consequences change max HP or armor, core/moveEffects.ts). */
+  readonly heldArcana?: string[]
   /** The character is still in guided creation (move counts aren't checked yet). */
   readonly creating?: boolean
   /** The character's campaign (steading rolls are prefilled from its steading, step 8.3). */

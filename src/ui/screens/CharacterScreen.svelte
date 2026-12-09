@@ -71,6 +71,9 @@
     get insertIds() {
       return session?.character.insertIds
     },
+    get heldArcana() {
+      return session?.character.inventory.map((item) => item.entryId)
+    },
     get campaignId() {
       return session?.character.campaignId
     },

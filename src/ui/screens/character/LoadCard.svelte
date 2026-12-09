@@ -3,11 +3,15 @@
   what is marked, with uses, ammo and hours to tick off, and what the Prosperity ticked on the
   Inventory does to the gear (crude, or x in "x piercing"; decided 2026-12-06). The same card on the Sheet tab (what you
   have during play) and on top of the Gear tab (where things are picked), decided 2026-12-06.
+  The load limits follow the Ranger's Pack Horse (light up to 4 ◇ …; 2026-12-09, core/moveEffects.ts), named under the level.
 -->
 <script lang="ts">
   import { arcanaCarried } from '../../../core/arcana'
   import type { Character } from '../../../core/model'
-  import { carriedThings, loadLevel, prosperityOf, totalLoad } from '../../../core/load'
+  import { carriedThings, loadLevelWithin, prosperityOf, totalLoad } from '../../../core/load'
+  import { holderOf, loadLimits } from '../../../core/moveEffects'
+  import { textIn } from '../../../core/model'
+  import { bookLanguage } from '../../../texts/language.svelte'
   import { getEntry, inventoryInsertId } from '../../../content/library'
   import { t } from '../../../texts/texts'
   import BookText from '../../blocks/BookText.svelte'
@@ -23,7 +27,9 @@
 
   const carried = $derived([...carriedThings([playbook, ...inserts, inventory].filter((e) => e !== undefined), sheet.values, getEntry), ...arcanaCarried(character.inventory, getEntry)])
   const total = $derived(totalLoad(carried))
-  const level = $derived(loadLevel(total))
+  const limits = $derived(loadLimits(holderOf(character, getEntry, sheet.values)))
+  const level = $derived(loadLevelWithin(total, limits.limits))
+  const limitsNote = $derived(limits.source ? t('effects.loadLimits', { source: textIn(limits.source, bookLanguage()), light: String(limits.limits[0]), normal: String(limits.limits[1]), heavy: String(limits.limits[2]) }) : '')
   const prosperity = $derived(prosperityOf(sheet.values))
   // In plain words, not the book's shorthand "+2 x=2 piercing" (asked by the user, 2026-12-06).
   const prosperityText = $derived(
@@ -45,6 +51,7 @@
   <p class="level">
     {#if level < 3 && levelLabel}<BookText text={levelLabel} />{:else}{t('gear.overLoad')}{/if}
   </p>
+  {#if limitsNote}<p class="note limits"><span aria-hidden="true">ⓘ</span> {limitsNote}</p>{/if}
   <p class="prosperity" class:bad={prosperity !== undefined && prosperity < 0}>
     {t('gear.prosperity')}:
     {#if prosperityText}{prosperityText}{:else}<span class="muted">{t('gear.noProsperity')}</span>{/if}
@@ -99,5 +106,8 @@
   .note {
     font-size: var(--font-size-small);
     margin-bottom: 0;
+  }
+  .note.limits {
+    margin: 0 0 var(--space-2);
   }
 </style>

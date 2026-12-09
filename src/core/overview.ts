@@ -5,7 +5,8 @@
 // Read from the character's values the same way its own sheet does.
 import { arcanaCarried } from './arcana'
 import { weaponsCarried, type Weapon } from './damage'
-import { carriedThings, loadLevel, prosperityOf, totalLoad } from './load'
+import { carriedThings, loadLevelWithin, prosperityOf, totalLoad } from './load'
+import { armor, damageDie, holderOf, loadLimits, maxHp } from './moveEffects'
 import type { Character, Entry, LocalizedText, StatsBlock, TrackBlock } from './model'
 import { debilityReference, timesTicked, trackValue, valueReference, xpNeeded } from './sheet'
 
@@ -32,8 +33,12 @@ export function overviewOf(character: Character, entryOf: EntryOf, inventoryId =
     return block && playbook ? trackValue(values[valueReference(playbook.id, block.id)], block) : undefined
   }
   const level = read('level') ?? 1
-  const hpTrack = track('hp')
-  const hp = read('hp')
+  // Max HP, armor, damage die and load limits with the moves that change them (moveEffects.ts).
+  const holder = holderOf(character, entryOf)
+  const printedHp = track('hp')
+  const hpTrack = printedHp?.maximum !== undefined ? { ...printedHp, maximum: maxHp(printedHp.maximum, holder).value } : printedHp
+  const hpStored = hpTrack && playbook ? trackValue(values[valueReference(playbook.id, hpTrack.id)], hpTrack) : undefined
+  const hp = hpStored !== undefined && hpTrack?.maximum !== undefined ? Math.min(hpStored, hpTrack.maximum) : hpStored
   const xp = read('xp')
   const stats = playbook?.blocks.find((b): b is StatsBlock => b.type === 'stats')
   const statsReference = playbook && stats ? valueReference(playbook.id, stats.id) : ''
@@ -45,10 +50,10 @@ export function overviewOf(character: Character, entryOf: EntryOf, inventoryId =
     ...(playbook ? { playbook } : {}),
     level,
     ...(playbook && hpTrack && hp !== undefined ? { hp: { value: hp, ...(hpTrack.maximum ? { maximum: hpTrack.maximum } : {}), reference: valueReference(playbook.id, hpTrack.id) } } : {}),
-    ...(track('armor') ? { armor: read('armor') ?? 0 } : {}),
+    ...(track('armor') ? { armor: armor(read('armor') ?? 0, holder).value } : {}),
     ...(xp !== undefined ? { xp: { value: xp, needed: xpNeeded(level) } } : {}),
-    load: { total, level: loadLevel(total) },
-    ...(stats?.damageDie ? { damageDie: stats.damageDie } : {}),
+    load: { total, level: loadLevelWithin(total, loadLimits(holder).limits) },
+    ...(stats?.damageDie ? { damageDie: damageDie(stats.damageDie, holder).die } : {}),
     debilities: (stats?.debilities ?? []).map((d) => {
       const reference = debilityReference(statsReference, d.id)
       return { id: d.id, label: d.label, reference, marked: timesTicked(values[reference]) > 0 }
