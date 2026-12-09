@@ -10,6 +10,8 @@
   import { setLastTab } from '../../core/characters'
   import type { CharacterTab } from '../../core/model'
   import { getEntry } from '../../content/library'
+  import { textIn } from '../../core/model'
+  import { bookLanguage } from '../../texts/language.svelte'
   import { listCharacters, loadCharacter } from '../../storage/characterStore'
   import { loadCampaign } from '../../storage/campaignStore'
   import { go, goInstead } from '../router.svelte'
@@ -176,6 +178,21 @@
   $effect(() => {
     void session?.character.lastTab
     bottomBar?.querySelector('.active')?.scrollIntoView({ block: 'nearest', inline: 'nearest' })
+    updateFade()
+  })
+  // A soft fade at the edge where the bar scrolls on (step 10.3): Steading and Story are off-screen on a phone.
+  let fadeStart = $state(false)
+  let fadeEnd = $state(false)
+  function updateFade() {
+    if (!bottomBar) return
+    const { scrollLeft, clientWidth, scrollWidth } = bottomBar
+    fadeStart = scrollLeft > 2
+    fadeEnd = scrollLeft + clientWidth < scrollWidth - 2
+  }
+  /** The playbook under the name in the top bar (step 10.3). */
+  const playbookName = $derived.by(() => {
+    const playbook = session ? getEntry(session.character.playbookId) : undefined
+    return playbook ? textIn(playbook.name, bookLanguage()) : undefined
   })
   const shown: CharacterTab[] = $derived(wide ? columns : session ? [session.character.lastTab] : [])
 </script>
@@ -183,6 +200,7 @@
 <div class="screen" class:wide>
   <TopBar
     title={session ? session.character.name || t('character.unnamed') : ''}
+    subtitle={playbookName}
     back
     onhistory={session
       ? (event) => {
@@ -243,7 +261,8 @@
     <RollAskDialog />
 
     {#if !wide}
-      <nav class="bottom-tabs" aria-label={t('tabs.label')} bind:this={bottomBar}>
+      <div class="bottom-bar">
+      <nav class="bottom-tabs" class:fade-start={fadeStart} class:fade-end={fadeEnd} aria-label={t('tabs.label')} bind:this={bottomBar} onscroll={updateFade}>
         {#each tabs as tab (tab.id)}
           <button type="button" class:active={session.character.lastTab === tab.id} aria-current={session.character.lastTab === tab.id ? 'page' : undefined} onclick={() => openTab(tab.id)}>
             <span class="icon" aria-hidden="true">{tab.icon}</span>
@@ -251,6 +270,7 @@
           </button>
         {/each}
       </nav>
+      </div>
     {/if}
   {/if}
 </div>
@@ -288,13 +308,18 @@
   .column {
     padding: var(--space-3) var(--space-4) calc(4.5rem + env(safe-area-inset-bottom));
   }
+  /* A 14px gap in the page colour between the columns, each edged by a line, so they read as separate pages (step 10.3). */
   .wide .columns {
     display: grid;
+    column-gap: 0.875rem;
   }
   .wide .column {
     min-width: 0;
     padding-bottom: var(--space-6);
-    border-right: 1px solid var(--color-line);
+    border-inline: 1px solid var(--color-line);
+  }
+  .wide .column:first-child {
+    border-left: none;
   }
   .wide .column:last-child {
     border-right: none;
@@ -318,20 +343,31 @@
     border-color: var(--color-accent);
     color: var(--color-on-accent);
   }
-  .bottom-tabs {
+  .bottom-bar {
     position: fixed;
     left: 0;
     right: 0;
     bottom: 0;
     z-index: 10;
+    background: var(--color-card);
+    border-top: 1px solid var(--color-line);
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .bottom-tabs {
     /* Eight tabs: the bar scrolls sideways where they don't fit (step 8.5d, decided 2026-12-07, the user). */
     display: flex;
     overflow-x: auto;
     scrollbar-width: none;
     overscroll-behavior-x: contain;
-    background: var(--color-card);
-    border-top: 1px solid var(--color-line);
-    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .bottom-tabs.fade-end {
+    mask-image: linear-gradient(to right, #000 calc(100% - 3rem), transparent);
+  }
+  .bottom-tabs.fade-start {
+    mask-image: linear-gradient(to left, #000 calc(100% - 3rem), transparent);
+  }
+  .bottom-tabs.fade-start.fade-end {
+    mask-image: linear-gradient(to right, transparent, #000 3rem, #000 calc(100% - 3rem), transparent);
   }
   .bottom-tabs button {
     display: flex;

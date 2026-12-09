@@ -12,8 +12,9 @@
   import FinderDialog from './FinderDialog.svelte'
   import { finder } from '../finderState.svelte'
 
+  /** `subtitle`: a second small line under the title (a character's playbook, step 10.3). */
   /** `onhistory`: on a character, the roll history button (📜, next to the finder; decided 2026-12-06). */
-  let { title, back = false, children, onhistory }: { title: string; back?: boolean; children?: Snippet; onhistory?: (event: MouseEvent) => void } = $props()
+  let { title, subtitle, back = false, children, onhistory }: { title: string; subtitle?: string; back?: boolean; children?: Snippet; onhistory?: (event: MouseEvent) => void } = $props()
   let settingsOpen = $state(false)
   function onkeydown(event: KeyboardEvent) {
     if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
@@ -28,7 +29,11 @@
   {#if back}
     <button type="button" class="back" aria-label={t('common.back')} onclick={() => (history.length > 1 ? history.back() : go({ screen: 'start' }))}>‹</button>
   {/if}
-  <h1>{title}</h1>
+  {#if subtitle}
+    <h1 class="two"><span class="main">{title}</span><span class="sub">{subtitle}</span></h1>
+  {:else}
+    <h1>{title}</h1>
+  {/if}
   <div class="right">
     {@render children?.()}
     {#if onhistory}<button type="button" class="settings" title={t('dice.history')} aria-label={t('dice.history')} onclick={onhistory}>📜</button>{/if}
@@ -72,6 +77,25 @@
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
+  }
+  /* Two small lines: the name, the playbook under it. */
+  h1.two {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.2;
+  }
+  h1.two span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  h1.two .main {
+    font-size: 1rem;
+  }
+  h1.two .sub {
+    font-size: var(--font-size-small);
+    font-weight: normal;
+    color: var(--color-muted);
   }
   .back {
     font-size: 1.75rem;

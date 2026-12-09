@@ -230,6 +230,10 @@
     top: 3px;
     right: 3px;
   }
+  /* The × sits in its own row above the stat's name, so it never covers it ("ST×", step 10.3). */
+  .stat.rollable:has(.clear.corner) .stat-roll {
+    padding-top: 1.35rem;
+  }
   .stat-name {
     font-size: var(--font-size-small);
     color: var(--color-muted);

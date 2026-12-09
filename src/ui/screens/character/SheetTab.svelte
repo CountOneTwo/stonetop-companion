@@ -10,11 +10,10 @@
 -->
 <script lang="ts">
   import { linkKey } from '../../../core/notes'
-  import { textIn, type Block, type Character, type TrackBlock } from '../../../core/model'
+  import type { Block, Character, TrackBlock } from '../../../core/model'
   import { followerCards, isFollowerSheet } from '../../../core/followers'
   import { blocksFor, sheetParts } from '../../../core/sheet'
   import { getEntry } from '../../../content/library'
-  import { bookLanguage } from '../../../texts/language.svelte'
   import { t } from '../../../texts/texts'
   import BlockView from '../../blocks/BlockView.svelte'
   import BookText from '../../blocks/BookText.svelte'
@@ -42,10 +41,7 @@
 </script>
 
 {#if playbook}
-  <header class="who">
-    <span class="name">{character.name}</span>
-    <span class="playbook">{textIn(playbook.name, bookLanguage())}</span>
-  </header>
+  <!-- The name and playbook stand in the top bar (step 10.3: one name, not two). -->
   <!-- Grouped into zones (decided 2026-12-06, the user): Stats, Condition, Fight, Gear (SheetZone). -->
   {#each blocks as block (block.id)}
     {#if block === tiles[0]}
@@ -105,19 +101,6 @@
 {/each}
 
 <style>
-  .who {
-    display: flex;
-    align-items: baseline;
-    gap: var(--space-2);
-    flex-wrap: wrap;
-  }
-  .name {
-    font-size: 1.4rem;
-    font-weight: 700;
-  }
-  .playbook {
-    color: var(--color-accent);
-  }
   .tiles {
     container: tiles / inline-size;
     display: grid;
