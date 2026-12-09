@@ -2,7 +2,7 @@
 // one file in your Drive (core/driveCampaign.ts). A round: wait until nothing is still saving here →
 // look at the file's version → if it changed, read it and merge it in (the campaign import without a
 // window, deletions by stamps) → build the file from this device → write it only if this device has
-// something the file lacks → remember the version. Rounds run 5 s after a change saved here, every 30 s
+// something the file lacks → remember the version. Rounds run 2 s after a change saved here, every 10 s
 // while the app is visible, when it comes back to the front, and on "Sync now"; never while hidden.
 // The link between a campaign and its file is this device's own (device prefs, decision 4).
 import { CampaignFileError } from '../core/exports'
@@ -45,8 +45,8 @@ export type DriveStatus =
 
 const linkKey = (campaignId: string) => `drive-link/${campaignId}`
 const indexKey = 'drive/linked'
-const afterChange = 5_000
-const checkEvery = 30_000
+const afterChange = 2_000
+const checkEvery = 10_000
 
 class DriveSync {
   /** The campaigns linked on this device. */

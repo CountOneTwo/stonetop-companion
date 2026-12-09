@@ -1136,7 +1136,7 @@
   "drive.chip.problem": "☁ Problem",
   "drive.chip.update": "☁ Update the app",
   "drive.dialog.title": "Google Drive",
-  "drive.dialog.how": "Every change is saved on this device first and goes to Drive a few seconds later. While the app is open it looks for changes from your other devices every 30 seconds. Google's access lasts about an hour, then “☁ Tap to reconnect” asks for one tap.",
+  "drive.dialog.how": "Every change is saved on this device first and goes to Drive about 2 seconds later. While the app is open it looks for changes from your other devices every 10 seconds. Google's access lasts about an hour, then “☁ Tap to reconnect” asks for one tap.",
   "drive.account": "Signed in as {email}",
   "drive.lastSync": "Last synced {time}",
   "drive.syncNow": "Sync now",

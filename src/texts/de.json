@@ -1135,7 +1135,7 @@
   "drive.chip.problem": "☁ Problem",
   "drive.chip.update": "☁ App aktualisieren",
   "drive.dialog.title": "Google Drive",
-  "drive.dialog.how": "Jede Änderung wird zuerst auf diesem Gerät gespeichert und geht ein paar Sekunden später nach Drive. Solange die App offen ist, schaut sie alle 30 Sekunden nach Änderungen von deinen anderen Geräten. Googles Zugriff hält etwa eine Stunde, dann bittet „☁ Tippen zum Verbinden“ um einmal Tippen.",
+  "drive.dialog.how": "Jede Änderung wird zuerst auf diesem Gerät gespeichert und geht etwa 2 Sekunden später nach Drive. Solange die App offen ist, schaut sie alle 10 Sekunden nach Änderungen von deinen anderen Geräten. Googles Zugriff hält etwa eine Stunde, dann bittet „☁ Tippen zum Verbinden“ um einmal Tippen.",
   "drive.account": "Angemeldet als {email}",
   "drive.lastSync": "Zuletzt abgeglichen {time}",
   "drive.syncNow": "Jetzt abgleichen",

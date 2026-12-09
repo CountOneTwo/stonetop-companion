@@ -38,7 +38,7 @@ fontMode.start()
 // Your library's custom entries first, so every screen can find them (step 5.4).
 loadCustomLibrary().then(() => mount(App, { target: document.getElementById('app')! }))
 
-// Drive sync of linked campaigns (Phase 12): 5 s after a change, every 30 s while visible, on coming back.
+// Drive sync of linked campaigns (Phase 12): 2 s after a change, every 10 s while visible, on coming back.
 driveSync.start()
 
 // A while after starting, the change log is trimmed (review 2026-12-09, finding 10).
