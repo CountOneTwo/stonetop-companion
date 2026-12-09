@@ -148,3 +148,8 @@ export async function pickFile(token: string, fileId: string, title: string): Pr
       .setVisible(true)
   })
 }
+
+/** Starts loading Google's sign-in script, so a tap that needs it opens Google's window at once. */
+export function preloadGoogle(): void {
+  void loadScript(gisUrl).catch(() => undefined)
+}

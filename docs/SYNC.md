@@ -29,6 +29,7 @@ The GM makes a Drive folder shared by link and hands each player a small campaig
 - ~~Who sees what~~: players see each other's sheets, view only; the GM's changes to a player's sheet apply at once, with a notice (decided 2026-12-09).
 
 ## 5. As built: merging files (Phase 11, 2026-12-09)
+
 - **Every import that meets a record already here merges it** (character file, campaign file, steading file, sync file): for each value the newer one stays (`DATA_MODEL.md` 10). The import still asks first and writes all or nothing; other tabs read again afterwards. The message says what happened: "Merged: 12 change(s) from the file, 2 kept from this device." Where both sides changed one value since they last met, the newer stays and the bar at the bottom offers **Use mine** (`INTERFACE.md` C0).
 - **The GM's change to a player's character** arrives with the GM's file and applies at once; the player's device shows "Changed by the GM · GM: HP 14 → 9" at the bottom.
 - **Send to GM** (a player, start screen) and **Send to players** (the GM, campaign screen) make a sync file and open the phone's share sheet (Web Share with files); where the browser can't share files (most PCs), the file is downloaded. The first send holds everything; later ones, with the tick on, only what changed since the last send (a whole record each: a character, the steading).
@@ -38,3 +39,12 @@ The GM makes a Drive folder shared by link and hands each player a small campaig
 - **The campaign's name always follows the GM's** (decided 2026-12-09, the user, run decision 1): every file from the GM sets the players' campaign to the GM's name, even if the player renamed it later (the sync file's envelope always holds the name, also when only the changes were sent). The import window says so ("It takes the GM's name for the campaign: …"). A player's own name for it is never sent to the GM.
 - **Deleted stays deleted** (decided 2026-12-09, the user, run decision 4): a deleted character, note or campaign keeps a tombstone for the whole record (`DATA_MODEL.md` 10). A character, campaign, sent or backup file that still holds it doesn't bring it back: its import window lists it ("Deleted on this device, so it stays deleted: …") with a tick **Bring back anyway** each (off). A deleted campaign takes its deleted characters and notes with it under one tick; left unticked, nothing of that campaign's file comes in. The message says "Not brought back, deleted on this device: …" or "1 brought back". Tombstones are kept as long as the device keeps its data, and backups carry them.
 - **Not yet:** automatic sync (Google Drive, `SYNC_CONCEPT.md` 5.10 phases 3–5), which will merge the same tombstones.
+
+## 6. As built: Google Drive for the GM's own devices (Phase 12, 2026-12-09)
+
+Plan, decisions to review and progress: `PHASE12_DRIVE_SYNC.md`. In short:
+- A campaign you run can be synced through **your own Google Drive** (scopes `drive.file` + `drive.appdata` only). The app makes a folder "Stonetop – <name>" with `campaign-gm.json`: the campaign file (as ⇩ Export campaign, with stamps) plus the deleted records (tombstones). It is still importable by hand as a campaign file.
+- **Sync round:** wait until nothing is still saving → check the file's version → if it changed, read it and merge it in (the campaign import without a window; deletions merge by stamps, so a newer change beats an older deletion on every device) → write only if this device has something the file lacks (a fingerprint that ignores what differs between devices by design). Rounds: 5 s after a change saved here, every 30 s while visible, on coming back to the app, on **Sync now**; never while hidden.
+- **Signed in for Google's hour:** the token is kept on the device until it runs out; then one tap (**Reconnect**). Nothing is lost meanwhile.
+- **Each device links itself** (device prefs): **☁ Open from Drive** on the other device. **Stop syncing here** and deleting the campaign on a device only unlink that device; the file in Drive stays.
+- Players are not part of it yet (phase 5: invites, sharing, the Picker). Their file exchange works as before.

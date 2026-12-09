@@ -49,8 +49,8 @@ Made by Claude while building (the user was not asked again, so the build could 
 - [x] 12.1 Drive file content + applying tombstones (core, tests) — `core/driveCampaign.ts`, `syncStore.applyTombstone`, `mergeInto({ byStamps })`, `campaignFileText`; tests `tests/ui/driveCampaign.test.ts`
 - [x] 12.2 Auth state (token kept, reconnect) — `src/drive/driveAuth.svelte.ts`
 - [x] 12.3 Sync loop (tests with a fake Drive) — `src/ui/driveSync.svelte.ts` (`syncRound`, `driveSync`), `fingerprintOf` in `core/driveCampaign.ts`, `onLocalChange`/`reloadEverywhere` in `otherTabs.ts`; tests `tests/ui/driveSync.test.ts`
-- [ ] 12.4 UI: connect, chip, dialog, open from Drive (phone and PC, light and dark)
-- [ ] 12.5 Spec docs (SYNC.md, INTERFACE.md, DATA_MODEL.md), review sheet, deploy
+- [x] 12.4 UI: connect, chip, dialog, open from Drive (phone and PC, light and dark) — `DriveChip.svelte`, `OpenFromDrive.svelte`, the reconnect bar in `SaveBanner.svelte`, `driveSync.start()` in `main.ts`; texts `drive.*`
+- [x] 12.5 Spec docs (SYNC.md 6, INTERFACE.md A1, DATA_MODEL.md 11), review sheet (section 7 below), deploy
 - [ ] 12.6 The user tries it on PC + phone (needs the user)
 
 ## 6. Progress log
@@ -58,3 +58,24 @@ Made by Claude while building (the user was not asked again, so the build could 
 - 2026-12-09, late evening: plan written (this file). Branch `drive-prototype` in worktree `D:\Claude\StonetopCompanion-drive`; main is deployed from it by `git push origin drive-prototype:main` (fast-forward; check `git log HEAD..origin/main` first).
 - 12.1 done: the Drive file is a campaign file plus `deleted` tombstones. A deletion merges like any copy: nothing newer here → deleted here; a newer change here → kept (and written back). A record deleted here that the file changed *after* the deletion comes back (`byStamps`), so two devices never ping-pong a deleted record. Not on main yet (branch only) until the UI is there.
 - 12.2–12.3 done. **How a round decides to write:** it compares a *fingerprint* of what this device would write with the fingerprint of what Drive holds (from the last read or write). The fingerprint leaves out what differs between devices by design (fields in `notMerged`, `seen`/`base`, writer and time, the custom library entries, stamps about to be pruned). Without that, two devices would rewrite the file back and forth every 30 s. A write that a near-simultaneous write by the other device overwrote heals itself: that device sees a new version, reads, finds its stamps missing (its fingerprint differs) and writes again. **Known limits:** a custom library entry changed on one device only travels with the next write of something else, and the other device keeps its own version of an entry it already has (as Import campaign does).
+- 12.4 done. Changed while checking on a 375 px phone: the chip sits **on its own line under the campaign's name** (in the header a long state squeezed the name), in the campaign's top bar it is **just a coloured ☁** (words in its label), and **"Tap to reconnect" is a bar at the bottom of every screen** (as the save problem and update bars), so it's seen wherever the GM is. Checked in the browser (phone and PC, light and dark): the not-synced chip and its window, a linked campaign whose token Google refuses (401 → token dropped → "☁ Tap to reconnect" chip and bar). Test data deleted by id. **Not checked:** a real sign-in and sync (Google's window can't be opened from my side), "Open from Drive", and two devices — that's 12.6 with the user.
+- 12.5 done: SYNC.md 6, INTERFACE.md A1, DATA_MODEL.md 11, and the review sheet below.
+
+## 7. Review sheet (for the user)
+
+**Try it (12.6):**
+1. Reload or reopen the app on PC and phone (the new version).
+2. PC: on a campaign you run, tap **☁ Drive** → **Sign in and sync**. The chip becomes "☁ Synced 14:32"; **Open the folder in Drive** shows "Stonetop – <name>" with `campaign-gm.json`.
+3. Phone: start screen → **☁ Open from Drive** → tap the campaign. It opens and says it's synced.
+4. Change something on one device (HP, a note, a board card); within about 5–35 s it shows on the other (the other device looks every 30 s while open; reopening it looks at once).
+5. Change the same value on both while one is offline; when both are online, the later change stays, with the usual "Use mine" bar.
+6. Delete a character on one device: it disappears on the other.
+7. After about an hour: the bar "☁ Google Drive: tap to reconnect" → **Reconnect**.
+
+**Decisions to review** (section 3): 1 only campaigns you run · 2 one file `campaign-gm.json` per campaign in its own folder · 3 Open from Drive by a Drive search, no Picker · 4 links per device · 5 5 s / 30 s / foreground · 6 the loop (nothing written over a file that can't be read) · 7 the token kept on the device for its hour · 8 the chip, its window, and the bottom bar · 9 deleting a synced campaign only unlinks that device · 10 no automatic backup download before the first sync · 11 the test page stays for now · 12 only visible tabs sync.
+
+**Known limits:**
+- A custom library entry changed on one device travels only with the next write of something else, and a device keeps its own version of an entry it already has (as Import campaign does).
+- While the chip says "Tap to reconnect", tapping it reconnects at once; "Stop syncing here" is reachable only after reconnecting (or by deleting the campaign on that device).
+- Two copies of the app open on one device both sync while visible; they read and write the same file, which the merge handles, but it's more Drive traffic.
+- iOS isn't tested; Google's window may behave differently in an installed app there.

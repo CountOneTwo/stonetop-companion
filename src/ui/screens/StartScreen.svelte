@@ -37,6 +37,9 @@
   import { applySyncImport, asksWhichIsMine, readSyncImport, type SyncImport } from '../syncFiles'
   import { restoreKeys, summaryText } from '../merging.svelte'
   import SendDialog from './SendDialog.svelte'
+  import DriveChip from './DriveChip.svelte'
+  import OpenFromDrive from './OpenFromDrive.svelte'
+  import { driveSync } from '../driveSync.svelte'
 
   let campaigns: { campaign: Campaign; characters: Character[] }[] = $state.raw([])
   let loaded = $state(false)
@@ -82,6 +85,8 @@
     if (!confirm(t('campaign.deleteConfirm', { name: campaign.name, count }))) return
     const characterIds = (campaigns.find((c) => c.campaign.id === campaign.id)?.characters ?? []).map((c) => c.id)
     await deleteCampaign(database, campaign.id)
+    // A synced campaign deleted here only stops syncing here; its file in Drive stays (Phase 12, decision 9).
+    driveSync.unlink(campaign.id)
     for (const id of [campaign.id, ...characterIds]) forgetPrefsOf(id)
     await changed()
   }
@@ -347,10 +352,13 @@
         <header>
           <h2>{campaign.name}</h2>
           <span class="role">{t(`campaign.role.${campaign.role}`)}</span>
+
           <button type="button" class="icon" title={t('campaign.edit')} aria-label={t('campaign.edit')} onclick={() => openCampaignDialog(campaign)}>✎</button>
           <button type="button" class="icon" title={t('campaign.delete')} aria-label={t('campaign.delete')} onclick={() => removeCampaign(campaign, characters.length)}>🗑</button>
         </header>
         {#if campaign.role === 'run'}
+          <!-- Drive sync (Phase 12): on its own line, so a long state never squeezes the name. -->
+          <div class="drive-line"><DriveChip campaignId={campaign.id} /></div>
           <!-- The way into running the game (decided 2026-12-06, the user: a clearer button than "Players overview"). -->
           <button type="button" class="gm-screen" onclick={() => go({ screen: 'campaign', campaignId: campaign.id })}>
             <span class="gm-title">🎲 {t('campaign.openGmScreen')} ›</span>
@@ -377,6 +385,7 @@
       <button type="button" class="secondary" onclick={() => fileInput?.click()}>{t('import.button')}</button>
       <button type="button" class="secondary" onclick={() => fileInput?.click()}>{t('campaignFile.import')}</button>
       {#if campaigns.length || customLibrary.entries.length}<button type="button" class="secondary" onclick={backUpAll}>{t('backup.all')}</button>{/if}
+      <OpenFromDrive onopened={(message) => { importMessage = message; void reload() }} />
       <input bind:this={fileInput} type="file" accept=".json,application/json" hidden onchange={(event) => filePicked(event.currentTarget.files?.[0])} />
     </div>
 
@@ -585,6 +594,13 @@
   .campaign h2 {
     flex: 1;
     min-width: 0;
+  }
+  .drive-line {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2);
+    margin: 0 0 var(--space-2);
   }
   .role {
     font-size: var(--font-size-small);

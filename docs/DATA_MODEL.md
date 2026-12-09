@@ -102,3 +102,7 @@ A **character** doesn't copy the book text. It stores *references* to entries pl
 - **Another player's sheet** (`Character.viewOnly`): a character that came in with the GM's "Send to players" file, wasn't on this device before and wasn't picked as "yours" in its import window (decided 2026-12-09). Shown, never changed here (a tick does nothing), unless "Change it here anyway" (or it is picked as yours on a later import). Not merged: it is this device's own.
 
 **Status of this document:** the entry/block model is agreed (2026-12-05).
+
+## 11. The Drive campaign file (Phase 12, 2026-12-09)
+
+`campaign-gm.json` in the GM's Drive (`core/driveCampaign.ts`) is the campaign file (`stonetop-companion/campaign`, version 1, with its `sync` part) plus `deleted: [{ type, id, stamp }]` (the backup's tombstone shape) for records of the campaign deleted on some device. The file's Drive labels (`appProperties`): `stonetopKind: campaign-gm`, `campaignId`, `campaignName`. On each device, the link to it is a device pref (`drive-link/<campaign id>`: file id, folder id, the last Drive version seen and a fingerprint of what it held, the record keys and tombstones it held, last sync time) and the list `drive/linked`; the Google token (`drive/token`, until it runs out) and the account address (`drive/account`). None of these are in the backup or any file.

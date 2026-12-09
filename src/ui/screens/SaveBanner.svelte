@@ -11,10 +11,37 @@
   import { appUpdate, dismissUpdate, reloadForUpdate } from '../appUpdate.svelte'
   import { valueLabel } from '../../core/changeLabels'
   import { dismissMergeNotice, mergeNotice, useMine } from '../merging.svelte'
+  import { driveAuth } from '../../drive/driveAuth.svelte'
+  import { driveSync } from '../driveSync.svelte'
+  import { GoogleAuthError } from '../../drive/google'
   let usingMine = $state(false)
+
+  // Drive sync needs one tap after Google's hour (Phase 12; the user's decision: a clear message, no
+  // hidden renewal). Hidden with ✕ until the app is next opened; the chips still say it.
+  let driveLater = $state(false)
+  let driveError = $state('')
+  async function reconnectDrive() {
+    driveError = ''
+    try {
+      await driveAuth.connect()
+      driveSync.syncAll()
+    } catch (e) {
+      driveError = e instanceof GoogleAuthError && e.reason === 'popup_failed_to_open' ? t('drive.error.popup') : e instanceof GoogleAuthError && e.reason === 'popup_closed' ? t('drive.error.cancelled') : t('drive.error.other')
+    }
+  }
 </script>
 
 <div class="bottom-bars">
+{#if driveSync.linked.length && driveAuth.needsReconnect && !driveLater}
+  <div class="save-banner update-banner" role="status">
+    <p>
+      <strong>{t('drive.bar.title')}</strong>
+      <span class="hint">{driveError || t('drive.bar.hint')}</span>
+    </p>
+    <button type="button" class="primary" onclick={() => void reconnectDrive()}>{t('drive.bar.reconnect')}</button>
+    <button type="button" class="dismiss" aria-label={t('update.later')} title={t('update.later')} onclick={() => (driveLater = true)}>✕</button>
+  </div>
+{/if}
 {#if (appUpdate.ready || appUpdate.database) && !appUpdate.dismissed}
   <div class="save-banner update-banner" role="status">
     <p>
