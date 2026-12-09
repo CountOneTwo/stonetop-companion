@@ -6,6 +6,7 @@ import type { Character, Entry, Note } from './model'
 import { isCustomEntry } from './libraryEntries'
 import { completeNote, isCharacter, isNote } from './records'
 import { migrateCharacter } from './idMigration'
+import { readSyncPart, type FileSync } from './syncFile'
 
 /** What the file says it is, so other files are refused. */
 export const characterFileFormat = 'stonetop-companion/characters'
@@ -27,10 +28,12 @@ export type CharacterFile = {
    * they show on the other device too (step 5.4). Left out when there are none.
    */
   library?: Entry[]
+  /** The characters' stamps and who wrote the file (Phase 11.2): an import merges by them. Older files have none. */
+  sync?: FileSync
 }
 
 /** Builds the file's text. Only the characters' own notes are included, never the GM's. */
-export function makeCharacterFile(characters: Character[], notes: Note[] = [], library: Entry[] = []): string {
+export function makeCharacterFile(characters: Character[], notes: Note[] = [], library: Entry[] = [], sync?: FileSync): string {
   const ids = new Set(characters.map((c) => c.id))
   const file: CharacterFile = {
     format: characterFileFormat,
@@ -39,6 +42,7 @@ export function makeCharacterFile(characters: Character[], notes: Note[] = [], l
     characters,
     notes: notes.filter((note) => note.owner.type === 'character' && ids.has(note.owner.characterId)),
     ...(library.length ? { library } : {}),
+    ...(sync ? { sync } : {}),
   }
   return `${JSON.stringify(file, null, 2)}\n`
 }
@@ -51,7 +55,7 @@ export class CharacterFileError extends Error {
 }
 
 /** Reads a file's text; throws a CharacterFileError when it isn't a character file this app can read. */
-export function readCharacterFile(text: string): { characters: Character[]; notes: Note[]; library: Entry[] } {
+export function readCharacterFile(text: string): { characters: Character[]; notes: Note[]; library: Entry[]; sync?: FileSync; exportedAt?: string } {
   let data: Partial<CharacterFile>
   try {
     data = JSON.parse(text)
@@ -67,6 +71,8 @@ export function readCharacterFile(text: string): { characters: Character[]; note
     notes: Array.isArray(data.notes) ? data.notes.map(completeNote) : [],
     // Entries that are not readable custom entries are left out rather than refusing the characters.
     library: Array.isArray(data.library) ? data.library.filter(isCustomEntry) : [],
+    sync: readSyncPart(data.sync),
+    exportedAt: typeof data.exportedAt === 'string' ? data.exportedAt : undefined,
   }
 }
 

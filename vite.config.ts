@@ -19,6 +19,15 @@ const commit = (() => {
   }
 })()
 
+// The book content's version for files (Phase 11.1, SYNC_CONCEPT.md 5.2): the last commit that changed src/content.
+const contentVersion = (() => {
+  try {
+    return execSync('git log -1 --format=%h -- src/content').toString().trim() || 'dev'
+  } catch {
+    return 'dev'
+  }
+})()
+
 // Files larger than this are not stored for offline use (the service worker skips them without a word).
 const offlineLimit = 8 * 1024 * 1024
 // The build stops when a file comes near it (code review 2026-12-09, finding 7), so the offline app
@@ -42,7 +51,7 @@ function offlineSizeGuard(): Plugin {
 
 export default defineConfig({
   base: basePath,
-  define: { __APP_VERSION__: JSON.stringify(`${packageVersion} (${commit})`) },
+  define: { __APP_VERSION__: JSON.stringify(`${packageVersion} (${commit})`), __CONTENT_VERSION__: JSON.stringify(contentVersion) },
   plugins: [
     svelte(),
     offlineSizeGuard(),

@@ -45,6 +45,7 @@
   import { customLibrary } from '../customLibrary.svelte'
   import { startMonster } from '../monsters'
   import { exportCampaign } from '../campaignFiles'
+  import SendDialog from './SendDialog.svelte'
   import { announceChange, onOtherTabChange, reloadWhenIdle } from '../otherTabs'
   import MoreMenu from '../blocks/MoreMenu.svelte'
 
@@ -222,23 +223,29 @@
     announceChange('everything')
     await reload()
   }
+  // Send to players (Phase 11.3).
+  let sendOpen = $state(false)
+  let sendMessage = $state('')
 </script>
 
 <TopBar title={campaign?.name ?? t('campaign.overview')} back>
   <!-- On a phone, Export sits in the top bar's ⋯ (step 10.4); the tabs get the whole row. -->
-  {#if campaign && !wide}<MoreMenu actions={[{ icon: '⇩', label: t('campaignFile.export'), onclick: () => exportCampaign(campaignId) }]} />{/if}
+  {#if campaign && !wide}<MoreMenu actions={[{ icon: '⇪', label: t('send.toPlayers'), onclick: () => (sendOpen = true) }, { icon: '⇩', label: t('campaignFile.export'), onclick: () => exportCampaign(campaignId) }]} />{/if}
 </TopBar>
+<SendDialog {campaignId} bind:open={sendOpen} onsent={(message) => (sendMessage = message)} />
 <main class="page" class:full={wide && shown.length === 1 && (shown[0] === 'players' || shown[0] === 'boards')}>
   {#if loaded && !campaign}
     <p>{t('common.notFound')}</p>
   {:else if campaign}
+    {#if sendMessage}<p class="send-message" role="status">{sendMessage} <button type="button" class="dismiss" aria-label={t('save.dismiss')} onclick={() => (sendMessage = '')}>✕</button></p>{/if}
     {#if wide}
       <div class="tabs" role="group" aria-label={t('tabs.columns')}>
         {#each tabOrder as id (id)}
           <button type="button" class="toggle" aria-pressed={columns.includes(id)} class:on={columns.includes(id)} onclick={() => toggleColumn(id)}>{tabLabel(id)}</button>
         {/each}
         <span class="columns-hint">{t('campaign.columnsHint')}</span>
-        <button type="button" class="export" onclick={() => exportCampaign(campaignId)}>⇩ {t('campaignFile.export')}</button>
+        <button type="button" class="export" onclick={() => (sendOpen = true)}>⇪ {t('send.toPlayers')}</button>
+        <button type="button" class="export next" onclick={() => exportCampaign(campaignId)}>⇩ {t('campaignFile.export')}</button>
       </div>
     {:else}
       <div class="tabs phone" role="tablist">
@@ -359,6 +366,23 @@
     background: none;
     color: var(--color-muted);
     cursor: pointer;
+  }
+  .send-message {
+    margin: 0 0 var(--space-2);
+    padding: var(--space-2) var(--space-3);
+    background: var(--color-card);
+    border-left: 4px solid var(--color-good);
+    border-radius: var(--radius-small);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-2);
+  }
+  .send-message .dismiss {
+    flex: none;
+  }
+  .tabs .export.next {
+    margin-left: var(--space-2);
   }
   .tabs .export {
     margin-left: auto;

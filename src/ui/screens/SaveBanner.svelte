@@ -2,12 +2,16 @@
   Something wasn't saved (code review 2026-12-09, finding 6), or something went wrong in the background
   (finding 5): a bar at the bottom of every screen until dismissed. What is on screen is still there,
   so the user can try again or copy it. Above it, when a new version of the app is ready or another tab
-  changed the database (finding 12): a bar with Reload.
+  changed the database (finding 12): a bar with Reload. After an import that merged (Phase 11.2): what the
+  GM changed on your character ("GM: HP 14 → 9"), and values both sides changed, with "Use mine".
 -->
 <script lang="ts">
   import { t } from '../../texts/texts'
   import { dismissSaveProblem, saveStatus } from '../saveStatus.svelte'
   import { appUpdate, dismissUpdate, reloadForUpdate } from '../appUpdate.svelte'
+  import { valueLabel } from '../../core/changeLabels'
+  import { dismissMergeNotice, mergeNotice, useMine } from '../merging.svelte'
+  let usingMine = $state(false)
 </script>
 
 <div class="bottom-bars">
@@ -19,6 +23,27 @@
     </p>
     <button type="button" class="primary" onclick={() => void reloadForUpdate()}>{t('update.reload')}</button>
     <button type="button" class="dismiss" aria-label={t('update.later')} title={t('update.later')} onclick={dismissUpdate}>✕</button>
+  </div>
+{/if}
+{#if mergeNotice.gm.length}
+  <div class="save-banner update-banner" role="status">
+    <p>
+      <strong>{t('merge.gmTitle')}</strong>
+      {#each mergeNotice.gm.slice(0, 6) as line, i (i)}<span class="hint">{line}</span>{/each}
+      {#if mergeNotice.gm.length > 6}<span class="detail">{t('merge.more', { count: mergeNotice.gm.length - 6 })}</span>{/if}
+    </p>
+    {#if !mergeNotice.clashes.length}<button type="button" class="dismiss" aria-label={t('save.dismiss')} title={t('save.dismiss')} onclick={dismissMergeNotice}>✕</button>{/if}
+  </div>
+{/if}
+{#if mergeNotice.clashes.length}
+  <div class="save-banner update-banner" role="status">
+    <p>
+      <strong>{t('merge.clashTitle', { count: mergeNotice.clashes.length })}</strong>
+      {#each mergeNotice.clashes.slice(0, 4) as clash, i (i)}<span class="hint">{t('merge.clashLine', { what: clash.label, kept: valueLabel(clash.kept), mine: valueLabel(clash.mine) })}</span>{/each}
+      {#if mergeNotice.clashes.length > 4}<span class="detail">{t('merge.more', { count: mergeNotice.clashes.length - 4 })}</span>{/if}
+    </p>
+    <button type="button" class="primary" disabled={usingMine} onclick={async () => { usingMine = true; try { await useMine() } finally { usingMine = false } }}>{t('merge.useMine')}</button>
+    <button type="button" class="dismiss" aria-label={t('merge.keepFile')} title={t('merge.keepFile')} onclick={dismissMergeNotice}>✕</button>
   </div>
 {/if}
 {#if saveStatus.problem}

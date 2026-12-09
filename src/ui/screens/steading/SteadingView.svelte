@@ -38,6 +38,8 @@
     type ListName,
   } from '../../../core/steading'
   import StepTile from '../../blocks/StepTile.svelte'
+  import { mergeSteadingFile, steadingSync } from '../../syncFiles'
+  import { summaryText } from '../../merging.svelte'
   import Tick from '../../blocks/Tick.svelte'
   import RailCard from '../../blocks/RailCard.svelte'
   import { textIn } from '../../../core/model'
@@ -136,18 +138,26 @@
   // The steading's own file.
   let fileInput: HTMLInputElement | undefined = $state()
   let message = $state('')
-  function exportFile() {
+  async function exportFile() {
     if (!s) return
     const name = steadings.names[campaignId] ?? 'steading'
-    download(exportFileName(name).replace(/\.stonetop\.json$/, '.steading.json'), makeSteadingFile(name, s))
+    // With the steading's stamps (Phase 11.2), so the other side's import merges.
+    await steadings.flush(campaignId)
+    const sync = await steadingSync(campaignId)
+    download(exportFileName(name).replace(/\.stonetop\.json$/, '.steading.json'), makeSteadingFile(name, s, sync))
   }
   async function importFile(file: File | undefined) {
     if (!file) return
-    const read = readSteadingFile(await file.text())
-    if (!read) message = t('steading.importError')
+    const text = await file.text()
+    // Merged, not replaced (Phase 11.2): for each value the newer one stays; it asks first.
+    if (!readSteadingFile(text)) message = t('steading.importError')
     else if (confirm(t('steading.importConfirm'))) {
-      steadings.change(campaignId, read)
-      message = t('steading.imported')
+      try {
+        const summary = await mergeSteadingFile(campaignId, text)
+        message = summary ? `${t('steading.imported')} ${summaryText(summary)}` : t('steading.importError')
+      } catch (error) {
+        message = `${t('steading.importError')} ${String(error)}`
+      }
     }
     if (fileInput) fileInput.value = ''
   }

@@ -14,7 +14,7 @@ class Steadings {
   names: Record<string, string> = $state({})
   /** By campaign id: how many changes were made here (a load that started before one is dropped). */
   private changes = new Map<string, number>()
-  private timers = new Map<string, { timer: ReturnType<typeof setTimeout>; save: () => void; release: () => void }>()
+  private timers = new Map<string, { timer: ReturnType<typeof setTimeout>; save: () => Promise<void>; release: () => void }>()
 
   /** Loads (again) a campaign's steading from the database. */
   async load(campaignId: string): Promise<void> {
@@ -26,6 +26,11 @@ class Steadings {
     if (!campaign || this.timers.has(campaignId) || (this.changes.get(campaignId) ?? 0) !== before) return
     this.current[campaignId] = completeSteading(campaign.steading)
     this.names[campaignId] = campaign.name
+  }
+
+  /** Saves typing still waiting for its pause now (before an import merges into the steading). */
+  async flush(campaignId: string): Promise<void> {
+    await this.timers.get(campaignId)?.save()
   }
 
   /** Changes a campaign's steading; saved now, or after a short pause while typing (`soon`). */
@@ -46,11 +51,11 @@ class Steadings {
         this.timers.delete(campaignId)
       }
       const steading = JSON.parse(JSON.stringify(this.current[campaignId])) as Steading
-      saving('steading', () => database.campaigns.update(campaignId, { steading, updatedAt: new Date().toISOString() }), ['campaign', campaignId]).catch(() => {})
+      return saving('steading', () => database.campaigns.update(campaignId, { steading, updatedAt: new Date().toISOString() }), ['campaign', campaignId]).then(() => {}, () => {})
     }
     // Waiting saves are saved at once when the page is hidden or closed (ui/pendingSaves.ts).
-    if (soon) this.timers.set(campaignId, { timer: setTimeout(save, 400), save, release: holdPendingSave(save) })
-    else save()
+    if (soon) this.timers.set(campaignId, { timer: setTimeout(save, 400), save, release: holdPendingSave(() => void save()) })
+    else void save()
   }
 }
 

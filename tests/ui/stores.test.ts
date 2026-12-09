@@ -71,13 +71,14 @@ describe('the steading', () => {
 describe('importing characters', () => {
   const fileOf = (text: string) => ({ text: () => Promise.resolve(text) }) as File
 
-  it('replaces one already here when you say so, else brings it in as a copy', async () => {
+  it('merges into one already here when you say so (Phase 11.2), else brings it in as a copy', async () => {
     const character = createCharacter('c-import', 'Brannoc', 'playbook/the-fox')
     await database.characters.put({ ...character, name: 'Brannoc here' })
-    const text = makeCharacterFile([character], [], [])
+    // The file's copy was saved later (an old file without stamps: the newer copy's values win).
+    const text = makeCharacterFile([{ ...character, updatedAt: '2099-01-01T00:00:00.000Z' }], [], [])
 
     vi.stubGlobal('confirm', () => true)
-    expect(await importCharacters(fileOf(text), 'c-import')).toEqual({ imported: 1 })
+    expect(await importCharacters(fileOf(text), 'c-import')).toMatchObject({ imported: 1, summary: { taken: 1 } })
     expect((await database.characters.get(character.id))?.name).toBe('Brannoc')
 
     vi.stubGlobal('confirm', () => false)

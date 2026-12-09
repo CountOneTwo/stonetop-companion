@@ -41,6 +41,11 @@ export type Character = {
    * is at, from 0. Not set once creation is finished, or for a character made without the guide.
    */
   creationStep?: number
+  /**
+   * Another player's sheet, from the GM's file (Phase 11.3; decided 2026-12-09: players see each
+   * other's sheets, view only). Shown, never changed on this device. Not merged: this device's own say.
+   */
+  viewOnly?: boolean
   createdAt: string
   updatedAt: string
 }

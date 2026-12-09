@@ -10,6 +10,7 @@ import { nowText } from './ids'
 import { backupFileFormat } from './backup'
 import { completeNote, isCampaign, isCharacter, isNote } from './records'
 import { migrateCharacter } from './idMigration'
+import { readSyncPart, syncFileFormat, type FileSync } from './syncFile'
 import { linkedEntries } from './notes'
 import { shownName } from './arcana'
 import type { Block, Campaign, Character, Entry, Note } from './model'
@@ -64,6 +65,8 @@ export type CampaignFile = {
   notes: Note[]
   /** The custom entries the campaign uses (characters, opponents, board cards, linked from notes). */
   library: Entry[]
+  /** The records' stamps and who wrote the file (Phase 11.2): an import merges by them. Older files have none. */
+  sync?: FileSync
 }
 
 /** The custom entries a campaign uses: its characters', its opponents' monsters, its board cards and their attachments, its notes' links. */
@@ -82,8 +85,8 @@ export function campaignEntriesUsed(campaign: Campaign, characters: Character[],
   return [...used.values()]
 }
 
-export function makeCampaignFile(campaign: Campaign, characters: Character[], notes: Note[], library: Entry[]): string {
-  const file: CampaignFile = { format: campaignFileFormat, version: campaignFileVersion, exportedAt: nowText(), campaign, characters, notes, library }
+export function makeCampaignFile(campaign: Campaign, characters: Character[], notes: Note[], library: Entry[], sync?: FileSync): string {
+  const file: CampaignFile = { format: campaignFileFormat, version: campaignFileVersion, exportedAt: nowText(), campaign, characters, notes, library, ...(sync ? { sync } : {}) }
   return `${JSON.stringify(file, null, 2)}\n`
 }
 
@@ -94,7 +97,7 @@ export class CampaignFileError extends Error {
 }
 
 /** Reads a campaign file; throws a CampaignFileError when it isn't one this app can read. */
-export function readCampaignFile(text: string): Omit<CampaignFile, 'format' | 'version' | 'exportedAt'> {
+export function readCampaignFile(text: string): Omit<CampaignFile, 'format' | 'version' | 'exportedAt'> & { exportedAt?: string } {
   let data: Partial<CampaignFile>
   try {
     data = JSON.parse(text)
@@ -114,17 +117,20 @@ export function readCampaignFile(text: string): Omit<CampaignFile, 'format' | 'v
     characters: data.characters.map((c) => ({ ...migrateCharacter(c).character, campaignId: campaign.id })),
     notes: notes.map((n) => ({ ...completeNote(n), campaignId: campaign.id })),
     library: (Array.isArray(data.library) ? data.library : []).filter(isCustomEntry),
+    sync: readSyncPart(data.sync),
+    exportedAt: typeof data.exportedAt === 'string' ? data.exportedAt : undefined,
   }
 }
 
 /** Which kind of file a text is, by its format line (the start screen's one Import button reads all three). */
-export function fileKind(text: string): 'characters' | 'library' | 'campaign' | 'backup' | undefined {
+export function fileKind(text: string): 'characters' | 'library' | 'campaign' | 'backup' | 'sync' | undefined {
   try {
     const format = (JSON.parse(text) as { format?: string })?.format
     if (format === 'stonetop-companion/characters') return 'characters'
     if (format === libraryFileFormat) return 'library'
     if (format === campaignFileFormat) return 'campaign'
     if (format === backupFileFormat) return 'backup'
+    if (format === syncFileFormat) return 'sync'
   } catch {
     // not JSON: the importers say so
   }

@@ -302,7 +302,7 @@ The decisions are in `SCREEN_SPACE.md` ("Decided (2026-12-09)"), with the measur
 - **10.6 Visual clarity** (8a–8e): brown fills only for things to tap, headings in ink with a brown rule; untaken moves look different from disabled controls (dashed edge, "not taken" in Names only); short labels next to ⧉ ⇩ 📎 on PC; "/ 20" and EN·DE raised to 4.5:1 and the muted text checked in dark mode; a ⓘ breakdown for the Sheet's Load and the Crew's worked-out numbers.
 - **10.7 The screens the concept run didn't see:** tablet sizes, the Inserts/Story/Notes tabs, campaign Notes and Reference, the board on a phone, Level Up, the entry editor: look at them after 10.1–10.6 and list what's worth changing in the review sheet (don't build new changes without the user).
 
-## Phase 11: Sync, part 1: merging without accounts (decided 2026-12-09, the user)
+## Phase 11: Sync, part 1: merging without accounts (decided 2026-12-09, the user; built 2026-12-09, `REVIEW_PHASE11.md`)
 
 The concept and decisions are in `SYNC_CONCEPT.md` (sections 5.2–5.3, 5.10 phases 1–2, and "Decided (2026-12-09)"). Direct writing was chosen: every device reads, merges by stamps and writes; there are no `apply` lists. This phase needs no account; it builds the merge engine Drive sync will use later. Each piece goes live on main once tested (vitest, svelte-check, build, browser check on phone and PC). A review sheet at the end.
 

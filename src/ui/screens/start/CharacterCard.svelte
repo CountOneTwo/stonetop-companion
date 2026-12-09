@@ -20,7 +20,7 @@
 
 <div class="card">
   <button type="button" class="open" onclick={() => go({ screen: 'character', characterId: character.id })}>
-    <span class="name">{character.name || t('character.unnamed')}</span>
+    <span class="name">{character.name || t('character.unnamed')}{#if character.viewOnly} <span class="chip">{t('character.viewOnly')}</span>{/if}</span>
     <span class="playbook">{playbook ? textIn(playbook.name, bookLanguage()) : character.playbookId}</span>
     <span class="numbers">
       {t('character.level')} {numbers.level}
@@ -40,6 +40,15 @@
 </div>
 
 <style>
+  /* Another player's sheet from the GM's file (Phase 11.3), styled like the campaign's role chip. */
+  .chip {
+    font-size: var(--font-size-small);
+    font-weight: normal;
+    color: var(--color-muted);
+    border: 1px solid var(--color-line);
+    border-radius: 999px;
+    padding: 0 var(--space-2);
+  }
   .card {
     display: flex;
     background: var(--color-card);

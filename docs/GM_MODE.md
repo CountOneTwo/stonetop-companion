@@ -4,7 +4,8 @@
 
 ## 1. How characters get to the GM
 - Each player **exports their character as a file** (`CHARACTER_SHEET.md` 2) and sends it to the GM however they like.
-- The GM **imports** the files. Importing a newer file of the same character replaces the old one.
+- The GM **imports** the files. A file of a character already here is **merged** into it (Phase 11.2, `SYNC.md` 5): for each value the newer one stays, so the GM's damage isn't lost when the player's file comes in. Where both changed one value, the newer stays and "Use mine" brings the other back.
+- **Send to players** (Phase 11.3): the GM's file for the players, with every character and the steading, nothing GM-only.
 
 ## 2. Flipping through characters
 - The GM sees a list of the imported characters and can flip between them quickly.

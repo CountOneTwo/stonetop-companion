@@ -10,6 +10,12 @@ import { loadCharacter, saveCharacter } from '../storage/characterStore'
 import { listCharacterNotes, saveNote } from '../storage/noteStore'
 import { t } from '../texts/texts'
 import { database } from './database'
+import { refreshStamps } from '../storage/syncStore'
+import { syncKey } from '../core/syncState'
+import { migrateStampedCharacter, stampedFromFile } from '../core/syncFile'
+import type { Stamped } from '../core/merge'
+import { mergeInto, mergeTables, newSummary, showMergeNotice, type MergeSummary } from './merging.svelte'
+import { fileSyncOf } from './syncFiles'
 
 /** Device setting: when everything was last exported (for the backup reminder). */
 export const lastBackupPref = 'last-backup'
@@ -36,7 +42,18 @@ export function download(fileName: string, text: string): void {
 export async function exportCharacters(characters: Character[], withNotes = false): Promise<void> {
   const notes: Note[] = withNotes ? (await Promise.all(characters.map((c) => listCharacterNotes(database, c.id)))).flat() : []
   const name = characters.length === 1 ? characters[0].name : 'characters'
-  download(exportFileName(name), makeCharacterFile(characters, notes, customEntriesUsed(characters, getEntry)))
+  // The stamps go with them (Phase 11.2), so the other side's import merges.
+  const stamped: Record<string, Stamped<unknown>> = {}
+  for (const c of characters) {
+    const s = await refreshStamps(database, 'character', c.id)
+    if (s) stamped[syncKey('character', c.id)] = s
+  }
+  for (const note of notes) {
+    const s = await refreshStamps(database, 'note', note.id)
+    if (s) stamped[syncKey('note', note.id)] = s
+  }
+  const campaign = characters[0] && (await database.campaigns.get(characters[0].campaignId))
+  download(exportFileName(name), makeCharacterFile(characters, notes, customEntriesUsed(characters, getEntry), fileSyncOf(campaign?.role ?? 'play', stamped)))
 }
 
 /** Whether a character has session notes of their own (then exporting offers to include them). */
@@ -46,11 +63,12 @@ export async function hasNotes(characterId: string): Promise<boolean> {
 
 /**
  * Imports the characters of a file into a campaign. A character that is already on this device is
- * replaced only if the user says so; otherwise it comes in as a copy next to it. Every question is
- * asked first; then everything is written together, or nothing (review 2026-12-09, finding 9).
- * Returns how many were imported, or the text of what went wrong.
+ * merged into it if the user says so (Phase 11.2: for each value the newer one stays; it stays in its
+ * campaign); otherwise it comes in as a copy next to it. Every question is asked first; then
+ * everything is written together, or nothing (review 2026-12-09, finding 9). Returns how many were
+ * imported (and, when something merged, what the merge did), or the text of what went wrong.
  */
-export async function importCharacters(file: File, campaignId: string): Promise<{ imported: number } | { error: string }> {
+export async function importCharacters(file: File, campaignId: string): Promise<{ imported: number; summary?: MergeSummary } | { error: string }> {
   let content: ReturnType<typeof readCharacterFile>
   try {
     content = readCharacterFile(await file.text())
@@ -59,19 +77,34 @@ export async function importCharacters(file: File, campaignId: string): Promise<
   }
   // The custom entries they use (one that differs from yours: asks), and each character already here.
   const entries = entriesToTakeIn(content.library)
-  const prepared: ReturnType<typeof prepareImport>[] = []
+  const prepared: (ReturnType<typeof prepareImport> & { merge: boolean; asCopy: boolean })[] = []
   for (const incoming of content.characters) {
     const existing = await loadCharacter(database, incoming.id)
-    const asCopy = existing !== undefined && !confirm(t('import.replaceConfirm', { name: existing.name }))
-    prepared.push(prepareImport(incoming, content.notes, campaignId, asCopy))
+    const merge = existing !== undefined && confirm(t('import.mergeConfirm', { name: existing.name || t('character.unnamed') }))
+    const asCopy = existing !== undefined && !merge
+    prepared.push({ ...prepareImport(incoming, content.notes, campaignId, asCopy), merge, asCopy })
   }
-  await database.transaction('rw', [database.library, database.characters, database.notes], async () => {
+  const summary = newSummary()
+  const info = (key: string) => content.sync?.records[key]
+  await database.transaction('rw', mergeTables(), async () => {
     for (const entry of entries) await saveLibraryEntry(database, entry)
-    for (const { character, notes } of prepared) {
-      await saveCharacter(database, character)
-      for (const note of notes) await saveNote(database, note)
+    for (const { character, notes, merge, asCopy } of prepared) {
+      if (asCopy) {
+        // A copy has new ids: no stamps of its own yet (they start with its first change).
+        await saveCharacter(database, character)
+        for (const note of notes) await saveNote(database, note)
+        continue
+      }
+      // Merged into the one here, or new with the file's stamps (so the next import merges precisely).
+      const incoming = migrateStampedCharacter(stampedFromFile(character, info(syncKey('character', character.id)), content.exportedAt))
+      const here = await loadCharacter(database, character.id)
+      if (merge || !here) await mergeInto('character', incoming, summary)
+      // A merged character stays in its campaign; its notes go with it.
+      const notesCampaign = here?.campaignId ?? character.campaignId
+      for (const note of notes) await mergeInto('note', stampedFromFile({ ...note, campaignId: notesCampaign }, info(syncKey('note', note.id)), content.exportedAt), summary)
     }
   })
   await showTakenEntries(entries)
-  return { imported: content.characters.length }
+  if (summary.clashes.length) showMergeNotice(summary)
+  return { imported: content.characters.length, ...(prepared.some((p) => p.merge) ? { summary } : {}) }
 }

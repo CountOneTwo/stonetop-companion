@@ -7,6 +7,7 @@
 import data from '../content/steading.json'
 import type { LocalizedText, SteadingStat } from './model'
 import type { Season, SeasonNote } from './seasons'
+import { readSyncPart, type FileSync } from './syncFile'
 
 export type SteadingStatId = 'fortunes' | 'population' | 'prosperity' | 'defenses'
 
@@ -264,16 +265,22 @@ export const newLineId = () => (globalThis.crypto?.randomUUID?.() ?? `line-${Dat
 export const steadingFileFormat = 'stonetop-companion/steading'
 export const steadingFileVersion = 1
 
-export function makeSteadingFile(campaignName: string, steading: Steading): string {
-  return JSON.stringify({ format: steadingFileFormat, version: steadingFileVersion, exportedAt: new Date().toISOString(), campaign: campaignName, steading }, null, 2)
+/** The file's text; `sync` (Phase 11.2) carries the steading's stamps under "steading", so an import merges. */
+export function makeSteadingFile(campaignName: string, steading: Steading, sync?: FileSync): string {
+  return JSON.stringify({ format: steadingFileFormat, version: steadingFileVersion, exportedAt: new Date().toISOString(), campaign: campaignName, steading, ...(sync ? { sync } : {}) }, null, 2)
 }
 
 /** Reads a steading file; undefined when it isn't one. */
 export function readSteadingFile(text: string): Steading | undefined {
+  return readSteadingFileWithSync(text)?.steading
+}
+
+/** Reads a steading file with its stamps (if any) and when it was written; undefined when it isn't one. */
+export function readSteadingFileWithSync(text: string): { steading: Steading; sync?: FileSync; exportedAt?: string } | undefined {
   try {
     const data = JSON.parse(text)
     if (data?.format !== steadingFileFormat || typeof data.version !== 'number' || data.version > steadingFileVersion) return undefined
-    return completeSteading(data.steading)
+    return { steading: completeSteading(data.steading), sync: readSyncPart(data.sync), exportedAt: typeof data.exportedAt === 'string' ? data.exportedAt : undefined }
   } catch {
     return undefined
   }

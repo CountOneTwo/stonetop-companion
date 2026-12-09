@@ -1,7 +1,7 @@
 // The character that is open on screen: keeps it in memory for the screen, and saves every change
 // on the device straight away, in order (CHARACTER_SHEET.md 2: saved automatically).
 import type { CharacterChange } from '../core/characters'
-import { setValueKeepingName } from '../core/characters'
+import { setValueKeepingName, unloggedActions } from '../core/characters'
 import type { BlockValue, Character } from '../core/model'
 import { getEntry } from '../content/library'
 import { applyCharacterChange, loadCharacter } from '../storage/characterStore'
@@ -41,7 +41,9 @@ export class CharacterSession implements SheetContext {
 
   /** Takes the results of rules from core/characters.ts: shows the new character and saves each change in order. */
   apply(changes: CharacterChange | CharacterChange[]): void {
-    const list = Array.isArray(changes) ? changes : [changes]
+    // Another player's sheet from the GM's file is shown, never changed here (Phase 11.3); only the open tab is remembered.
+    const all = Array.isArray(changes) ? changes : [changes]
+    const list = this.character.viewOnly ? all.filter((c) => unloggedActions.has(c.change.action)) : all
     if (!list.length) return
     this.character = list[list.length - 1].character
     for (const change of list) {
@@ -57,6 +59,13 @@ export class CharacterSession implements SheetContext {
         })
         .finally(() => this.pending--)
     }
+  }
+
+  /** Lets this device change another player's sheet after all (it then counts as this device's own copy). */
+  async makeEditable(): Promise<void> {
+    const { viewOnly: _viewOnly, ...rest } = this.character
+    this.character = rest
+    await saving('character', () => database.characters.put($state.snapshot(rest) as Character), ['character', rest.id])
   }
 
   /**

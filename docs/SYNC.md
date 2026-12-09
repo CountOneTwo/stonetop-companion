@@ -1,6 +1,6 @@
 # Campaign Sync
 
-> **Status:** **Later** (decided 2026-12-05). v1 works fully offline with file export/import; v1 is built so sync can be added (section 3). The sync technology is chosen when this is picked up.
+> **Status:** **Part 1 built (Phase 11, 2026-12-09):** files merge instead of replacing, with stamps per value (`DATA_MODEL.md` 10); "Send to GM" / "Send to players" through the share sheet (section 5). The technology for automatic sync is chosen: **Google Drive**, direct writing (`SYNC_CONCEPT.md`, "Decided (2026-12-09)"); its prototype comes next. Originally **Later** (decided 2026-12-05).
 
 ## 1. The wish
 A shared **campaign**: every player's character and the GM's material live in one shared place. The GM sees changes to a playbook **the moment they happen** (HP, ticks, gear), and reveals (hidden arcana parts, `DATA_MODEL.md` 7) reach the player directly. Today's plan, exporting and importing files, stays as the fallback.
@@ -25,5 +25,13 @@ The GM makes a Drive folder shared by link and hands each player a small campaig
 - A **campaign** exists as a concept from the start: a group of characters, the GM's boards and (later) scenarios (`INTERFACE.md` A0). In v1, a campaign is exported/imported as files.
 
 ## 4. Open when picked up
-- Which option (A, B, C or another).
-- Who sees what: can players see each other's sheets? May the GM edit a player's sheet directly (e.g. apply damage)?
+- ~~Which option (A, B, C or another).~~ Google Drive (B), decided 2026-12-09.
+- ~~Who sees what~~: players see each other's sheets, view only; the GM's changes to a player's sheet apply at once, with a notice (decided 2026-12-09).
+
+## 5. As built: merging files (Phase 11, 2026-12-09)
+- **Every import that meets a record already here merges it** (character file, campaign file, steading file, sync file): for each value the newer one stays (`DATA_MODEL.md` 10). The import still asks first and writes all or nothing; other tabs read again afterwards. The message says what happened: "Merged: 12 change(s) from the file, 2 kept from this device." Where both sides changed one value since they last met, the newer stays and the bar at the bottom offers **Use mine** (`INTERFACE.md` C0).
+- **The GM's change to a player's character** arrives with the GM's file and applies at once; the player's device shows "Changed by the GM · GM: HP 14 → 9" at the bottom.
+- **Send to GM** (a player, start screen) and **Send to players** (the GM, campaign screen) make a sync file and open the phone's share sheet (Web Share with files); where the browser can't share files (most PCs), the file is downloaded. The first send holds everything; later ones, with the tick on, only what changed since the last send (a whole record each: a character, the steading).
+- **The players' version** holds the campaign's name, the steading (without the improvements the GM hid) and every character, and the custom entries they use as a player gets them (`forPlayer`: hidden parts left out unless an arcanum is revealed on a character). Never boards, the fight, notes or the campaign's role.
+- **Where a sent file goes:** the campaign with its id, else the one holding its characters (a player's campaign and the GM's have different ids), else a new one (from the GM: a campaign you play in; from a player: you choose among the campaigns you run).
+- **Not yet:** automatic sync (Google Drive, `SYNC_CONCEPT.md` 5.10 phases 3–5); a deleted character or note still comes back when a file holding it is imported, as before (record-level tombstones come with Drive sync).

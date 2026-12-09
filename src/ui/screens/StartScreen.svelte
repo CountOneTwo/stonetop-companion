@@ -31,6 +31,9 @@
   import { forgetPrefsOf, savePref } from '../devicePrefs'
   import { namesOnlyAtStart } from './character/moveCategories'
   import { applyBackupRestore, exportBackup, readBackupRestore, type BackupRestore } from '../backupFiles'
+  import { applySyncImport, readSyncImport, type SyncImport } from '../syncFiles'
+  import { summaryText } from '../merging.svelte'
+  import SendDialog from './SendDialog.svelte'
 
   let campaigns: { campaign: Campaign; characters: Character[] }[] = $state.raw([])
   let loaded = $state(false)
@@ -168,6 +171,19 @@
       campaignImportOpen = true
       return
     }
+    if (kind === 'sync') {
+      // Sent by the GM or a player (Phase 11.3): merged into the campaign it belongs to, after asking.
+      const read = await readSyncImport(text)
+      if (fileInput) fileInput.value = ''
+      if ('error' in read) {
+        importMessage = read.error
+        return
+      }
+      syncImport = read
+      syncCampaignId = read.choices[0]?.id ?? ''
+      syncImportOpen = true
+      return
+    }
     if (kind === 'library') {
       const read = readLibraryText(text)
       if (fileInput) fileInput.value = ''
@@ -213,8 +229,8 @@
   async function finishCampaignImport(read: CampaignImport | undefined, keep: string[] = []) {
     if (!read) return
     try {
-      const campaign = await applyCampaignImport(read, keep)
-      importMessage = t('campaignFile.imported', { name: campaign.name })
+      const { campaign, summary } = await applyCampaignImport(read, keep)
+      importMessage = `${t('campaignFile.imported', { name: campaign.name })} ${summaryText(summary)}`
     } catch (error) {
       // Nothing was written (one transaction): say so instead of failing without a word.
       importMessage = `${t('campaignFile.error.damaged')} ${String(error)}`
@@ -222,6 +238,26 @@
     askToKeepData()
     await changed()
   }
+  // A file sent by the GM or a player (Phase 11.3): one question, then merged all or nothing.
+  let syncImport: SyncImport | undefined = $state.raw()
+  let syncImportOpen = $state(false)
+  let syncCampaignId = $state('')
+  async function finishSyncImport() {
+    if (!syncImport) return
+    try {
+      const { summary, campaign } = await applySyncImport(syncImport, syncImport.target ? undefined : syncCampaignId || undefined)
+      importMessage = `${t('syncFile.imported', { name: campaign.name })} ${summaryText(summary)}`
+    } catch (error) {
+      importMessage = `${t('syncFile.error.damaged')} ${String(error)}`
+    }
+    syncImport = undefined
+    askToKeepData()
+    await changed()
+  }
+  // Send to GM (Phase 11.3), from a campaign you play in.
+  let sendCampaignId = $state('')
+  let sendOpen = $state(false)
+
   // Entries from a library file or given by the GM (step 6.6): into the library, or onto a character.
   let takeIn: { entries: Entry[]; given: boolean; revealed: boolean } | undefined = $state.raw()
   let takeInOpen = $state(false)
@@ -250,7 +286,7 @@
     if (!pickedFile) return
     try {
       const result = await importCharacters(pickedFile, campaignId)
-      importMessage = 'error' in result ? result.error : t('import.done', { count: result.imported })
+      importMessage = 'error' in result ? result.error : [t('import.done', { count: result.imported }), result.summary ? summaryText(result.summary) : ''].join(' ').trim()
     } catch (error) {
       importMessage = `${t('import.error.damaged')} ${String(error)}`
     }
@@ -291,7 +327,10 @@
           </button>
         {:else}
           <!-- A campaign you play in: its steading as this device keeps it (step 8.3). -->
-          <button type="button" class="steading-link secondary" onclick={() => go({ screen: 'steading', campaignId: campaign.id })}>🏘 {t('steading.open')} ›</button>
+          <div class="play-links">
+            <button type="button" class="steading-link secondary" onclick={() => go({ screen: 'steading', campaignId: campaign.id })}>🏘 {t('steading.open')} ›</button>
+            {#if characters.some((c) => !c.viewOnly)}<button type="button" class="steading-link secondary" onclick={() => { sendCampaignId = campaign.id; sendOpen = true }}>⇪ {t('send.toGm')}</button>{/if}
+          </div>
         {/if}
         <div class="cards">
           {#each characters as character (character.id)}
@@ -394,6 +433,33 @@
     {/if}
   {/if}
 </Dialog>
+
+<Dialog title={t('syncFile.title')} bind:open={syncImportOpen} confirmLabel={t('syncFile.confirm')} confirmDisabled={!!syncImport && !syncImport.target && syncImport.choices.length > 1 && !syncCampaignId} onconfirm={finishSyncImport}>
+  {#if syncImport}
+    {@const f = syncImport.file}
+    <p>{f.writer.role === 'gm' ? t('syncFile.fromGm', { name: f.campaign.name, date: f.writtenAt.slice(0, 10) }) : t('syncFile.fromPlayer', { name: f.campaign.name, date: f.writtenAt.slice(0, 10) })}</p>
+    {#if syncImport.target}
+      <p>{t('syncFile.into', { name: syncImport.target.name })}</p>
+    {:else if syncImport.choices.length > 1}
+      <label>{t('import.into')}
+        <select bind:value={syncCampaignId}>
+          {#each syncImport.choices as c (c.id)}<option value={c.id}>{c.name}</option>{/each}
+        </select>
+      </label>
+    {:else if syncImport.choices.length === 1}
+      <p>{t('syncFile.into', { name: syncImport.choices[0].name })}</p>
+    {:else}
+      <p>{t('syncFile.newCampaign', { name: f.campaign.name })}</p>
+    {/if}
+    {#if syncImport.merging.length}<p>{t('syncFile.merging', { names: syncImport.merging.join(', ') })}</p>{/if}
+    {#if syncImport.adding.length}<p>{f.for === 'players' ? t('syncFile.addingViewOnly', { names: syncImport.adding.join(', ') }) : t('syncFile.adding', { names: syncImport.adding.join(', ') })}</p>{/if}
+    {#if f.records.some((r) => r.type === 'campaign')}<p>{t('syncFile.steading')}</p>{/if}
+    <p class="hint">{t('syncFile.hint')}</p>
+    {#if syncImport.otherContent}<p class="hint">{t('syncFile.otherContent')}</p>{/if}
+  {/if}
+</Dialog>
+
+{#if sendCampaignId}<SendDialog campaignId={sendCampaignId} bind:open={sendOpen} onsent={(message) => (importMessage = message)} />{/if}
 
 <Dialog title={t('give.takeInTitle')} bind:open={takeInOpen} confirmLabel={t('import.confirm')} onconfirm={finishTakeIn}>
   {#if takeIn}
@@ -520,6 +586,11 @@
   }
   .steading-link {
     margin-bottom: var(--space-2);
+  }
+  .play-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
   }
   .gm-screen {
     display: flex;

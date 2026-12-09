@@ -61,7 +61,7 @@
       return steadingProsperity
     },
     get readonly() {
-      return !session
+      return !session || !!session.character.viewOnly
     },
     set: (reference, value) => session?.set(reference, value),
     entry: getEntry,
@@ -236,6 +236,9 @@
     <div class="creation"><CreationFlow {session} /></div>
   {:else if session}
     {#if session.saveError}<p class="message error">{t('character.saveError')} {session.saveError}</p>{/if}
+    {#if session.character.viewOnly}
+      <p class="message view-only">{t('character.viewOnlyHint')} <button type="button" class="secondary" onclick={() => { if (confirm(t('character.makeEditableConfirm'))) void session?.makeEditable() }}>{t('character.makeEditable')}</button></p>
+    {/if}
     <div class="columns" style:grid-template-columns={wide ? shown.map((tab) => (tab === 'playbook' ? 'minmax(0, 2fr)' : 'minmax(0, 1fr)')).join(' ') : undefined}>
       {#each shown as tab (tab)}
         <section class="column" class:playbook={tab === 'playbook'} aria-label={t(`tabs.${tab}`)}>
@@ -307,6 +310,26 @@
   }
   .error {
     color: var(--color-bad);
+  }
+  /* Another player's sheet from the GM's file (Phase 11.3). */
+  .message.view-only {
+    margin: 0;
+    padding: var(--space-2) var(--space-4);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2);
+    color: var(--color-muted);
+    font-size: var(--font-size-small);
+  }
+  .view-only button {
+    font: inherit;
+    padding: var(--space-1) var(--space-3);
+    border-radius: var(--radius-small);
+    background: var(--color-card);
+    color: var(--color-accent);
+    border: 1px solid var(--color-accent);
+    cursor: pointer;
   }
   .column {
     padding: var(--space-3) var(--space-4) calc(4.5rem + env(safe-area-inset-bottom));
