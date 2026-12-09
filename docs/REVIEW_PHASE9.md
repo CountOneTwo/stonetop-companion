@@ -2,7 +2,7 @@
 
 Built from `BUILD_PLAN.md` "Phase 9" (the decisions of 2026-12-08, OPEN_QUESTIONS 82–98), in the order 9.9, then 9.0 → 9.8. One commit per piece. Each piece was checked with `npm run check` (0 errors, 0 warnings), the tests (422 passing at the end) and `npm run build`, then looked at in the browser on the local dev server (PC width and, where layout changed, phone width).
 
-**Live or not:** 9.9 through 9.3 are pushed and live. **9.4 to 9.8 are committed on `main` locally but not pushed yet.** Pushing them needs your OK (the go-ahead came through another session, so the push wasn't allowed without you).
+**Live:** all of Phase 9 is pushed and live (pushed 2026-12-09).
 
 ## What changed, piece by piece
 
@@ -14,11 +14,11 @@ Built from `BUILD_PLAN.md` "Phase 9" (the decisions of 2026-12-08, OPEN_QUESTION
 | 9.1 Possessions | `513e24d` | "(○○○ uses)" / "hours" on playbook possessions become a row to tick. | Hidden stash, a workshop's whisky, lanterns. |
 | 9.2 Dice | `a874acd` | Thrall: +Favor and "Favor spent" (taken off the track only once rolled). Places' local moves roll (with a bonus set by hand on the GM screen). Rolls inside lists get dice. | Thrall's Red Wrath; Gordin's Delve on a board. |
 | 9.3 Level Up | `e4b62bf` | On an even level the dialog says how much Stock the Seeker's sacred pouch holds (3 + 1 per even level). Arcana moves don't count toward "moves left" (documented, tested). | A Seeker with Initiate of the Secret Arts levelling to 4. |
-| 9.4 Note strip | `8636d38` *(local)* | The 🗒+ strip floats in the top right of every card, so text uses the full width. | Any card on PC and phone. |
-| 9.5 Place tables | `9812bd2` *(local)* | A place's list can have several picks; a row with its own "(roll 1d6)" list shows that list under the chip; rolling adds a pick instead of replacing. | Ustrina's tables. |
-| 9.6 Lore | `7b46517` *(local)* | 23 Book II chapters as a new kind, **Lore / Wissen**: gods, peoples, the Lords, powers and creatures. Finder chip (grouped list), a Library section, tables like places, links to monsters/arcana. No GM-only parts. | Finder → Wissen; "Die Erbauer" pinned to a board. |
-| 9.7 Prosperity | `1a2367c` *(local)* | In a campaign the Inventory's Prosperity is the steading's (this device's copy, 1 lower while lacking), read-only with a hint; the GM's player cards use it for weapons. | A character in a campaign: Gear → Inventory → Prosperity. |
-| 9.8 Seasons | `50d77ca` *(local)* | **Seasons change** as a flow. See below. | Steading tab → Season card. |
+| 9.4 Note strip | `8636d38` | The 🗒+ strip floats in the top right of every card, so text uses the full width. | Any card on PC and phone. |
+| 9.5 Place tables | `9812bd2` | A place's list can have several picks; a row with its own "(roll 1d6)" list shows that list under the chip; rolling adds a pick instead of replacing. | Ustrina's tables. |
+| 9.6 Lore | `7b46517` | 23 Book II chapters as a new kind, **Lore / Wissen**: gods, peoples, the Lords, powers and creatures. Finder chip (grouped list), a Library section, tables like places, links to monsters/arcana. No GM-only parts. | Finder → Wissen; "Die Erbauer" pinned to a board. |
+| 9.7 Prosperity | `1a2367c` | In a campaign the Inventory's Prosperity is the steading's (this device's copy, 1 lower while lacking), read-only with a hint; the GM's player cards use it for weapons. | A character in a campaign: Gear → Inventory → Prosperity. |
+| 9.8 Seasons | `50d77ca` | **Seasons change** as a flow. See below. | Steading tab → Season card. |
 
 ### 9.8 in short
 
