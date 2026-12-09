@@ -4,7 +4,7 @@ import { unloggedActions, type CharacterChange } from '../core/characters'
 import type { Change, Character } from '../core/model'
 import type { AppDatabase } from './database'
 import { migrateCharacter } from '../core/idMigration'
-import { syncKey } from '../core/syncState'
+import { markDeleted } from './syncStore'
 
 /** A character as read: content ids that changed since it was saved are carried over (core/idMigration.ts). */
 const current = (character: Character): Character => migrateCharacter(character).character
@@ -70,7 +70,10 @@ export async function listCharacterChanges(database: AppDatabase, characterId: s
 export async function deleteCharacter(database: AppDatabase, characterId: string): Promise<void> {
   await database.transaction('rw', [database.characters, database.notes, database.changes, database.sync], async () => {
     const noteIds = (await database.notes.where('owner.characterId').equals(characterId).primaryKeys()) as string[]
-    await database.sync.bulkDelete([syncKey('character', characterId), ...noteIds.map((id) => syncKey('note', id))])
+    // Deleted stays deleted (decided 2026-12-09): a tombstone for each, so an imported file doesn't bring them back.
+    const stamp = database.clock.tick()
+    await markDeleted(database, 'character', [characterId], stamp)
+    await markDeleted(database, 'note', noteIds, stamp)
     await database.notes.where('owner.characterId').equals(characterId).delete()
     await database.changes.where('recordId').equals(characterId).delete()
     await database.characters.delete(characterId)

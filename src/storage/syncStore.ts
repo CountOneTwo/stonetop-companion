@@ -2,7 +2,7 @@
 // compares the record with its last stamped version and stamps what changed, in one transaction, so
 // two tabs never stamp over each other. The first time, the stamps come from the change log.
 import type { Campaign, Character, Note } from '../core/model'
-import { initialState, needsStamp, stampRecord, stampedOf, stateAfterMerge, syncKey, type SyncRecordType, type SyncState } from '../core/syncState'
+import { deletedState, initialState, isDeletedState, needsStamp, stampRecord, stampedOf, stateAfterMerge, syncKey, type SyncRecordType, type SyncState } from '../core/syncState'
 import type { Stamped } from '../core/merge'
 import type { AppDatabase } from './database'
 
@@ -74,7 +74,31 @@ export async function markSent(database: AppDatabase, recordType: SyncRecordType
   })
 }
 
-/** Forgets the stamps of deleted records. */
-export async function deleteSyncStates(database: AppDatabase, keys: string[]): Promise<void> {
-  if (keys.length) await database.sync.bulkDelete(keys)
+/**
+ * Keeps a tombstone in place of a deleted record's stamps (decided 2026-12-09: deleted stays deleted).
+ * Call inside the transaction that deletes the record (it must include `sync`).
+ */
+export async function markDeleted(database: AppDatabase, recordType: SyncRecordType, recordIds: string[], stamp: string): Promise<void> {
+  for (const recordId of recordIds) {
+    const key = syncKey(recordType, recordId)
+    const state = await database.sync.get(key)
+    const record = await tableOf(database, recordType).get(recordId)
+    await database.sync.put(deletedState(state, recordType, recordId, record, stamp))
+  }
+}
+
+/**
+ * The tombstones among some records ("character:<id>", …): deleted on this device and not there now.
+ * By key.
+ */
+export async function deletedHere(database: AppDatabase, keys: string[]): Promise<Map<string, SyncState>> {
+  const out = new Map<string, SyncState>()
+  if (!keys.length) return out
+  const states = await database.sync.bulkGet(keys)
+  for (const state of states) {
+    if (!isDeletedState(state)) continue
+    if (await tableOf(database, state.recordType).get(state.recordId)) continue
+    out.set(state.key, state)
+  }
+  return out
 }

@@ -13,11 +13,21 @@ export const backupFileFormat = 'stonetop-companion/backup'
 /** The file layout's version; a later layout gets a higher number and this app refuses it. */
 export const backupFileVersion = 1
 
+/** A record deleted on the device the backup was made on (its tombstone), so it stays deleted where the backup is restored. */
+export type BackupTombstone = { type: 'campaign' | 'character' | 'note'; id: string; stamp: string }
+
 export type BackupContent = {
   campaigns: Campaign[]
   characters: Character[]
   notes: Note[]
   library: Entry[]
+  /** Optional (decided 2026-12-09: deleted stays deleted); an older app ignores it. */
+  deleted?: BackupTombstone[]
+}
+
+const isTombstone = (value: unknown): value is BackupTombstone => {
+  const v = value as Partial<BackupTombstone> | null
+  return typeof v === 'object' && v !== null && (v.type === 'campaign' || v.type === 'character' || v.type === 'note') && typeof v.id === 'string' && typeof v.stamp === 'string'
 }
 
 export type BackupFile = BackupContent & { format: typeof backupFileFormat; version: number; exportedAt: string }
@@ -53,7 +63,16 @@ export function readBackupFile(text: string): BackupContent & { exportedAt?: str
   if (!campaigns?.every(isCampaign) || !characters?.every(isCharacter) || !notes?.every(isNote) || !library?.every(isCustomEntry)) {
     throw new BackupFileError('damaged')
   }
-  return { campaigns, characters: characters.map((c) => migrateCharacter(c).character), notes: notes.map(completeNote), library, exportedAt: typeof data.exportedAt === 'string' ? data.exportedAt : undefined }
+  // Tombstones are a help, not a must: a damaged one is left out instead of refusing the backup.
+  const deleted = Array.isArray(data.deleted) ? data.deleted.filter(isTombstone) : []
+  return {
+    campaigns,
+    characters: characters.map((c) => migrateCharacter(c).character),
+    notes: notes.map(completeNote),
+    library,
+    ...(deleted.length ? { deleted } : {}),
+    exportedAt: typeof data.exportedAt === 'string' ? data.exportedAt : undefined,
+  }
 }
 
 /** How many of a backup's records are on this device already (by id), and how many are new. */
@@ -75,6 +94,7 @@ export function backupClashes(content: BackupContent, here: { campaigns: Set<str
 export function recordsToRestore(content: BackupContent, here: { campaigns: Set<string>; characters: Set<string>; notes: Set<string>; library: Set<string> }, mode: 'replace' | 'keep'): BackupContent {
   if (mode === 'replace') return content
   return {
+    ...(content.deleted ? { deleted: content.deleted } : {}),
     campaigns: content.campaigns.filter((c) => !here.campaigns.has(c.id)),
     characters: content.characters.filter((c) => !here.characters.has(c.id)),
     notes: content.notes.filter((n) => !here.notes.has(n.id)),

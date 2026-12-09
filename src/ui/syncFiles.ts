@@ -28,7 +28,7 @@ import { t } from '../texts/texts'
 import { download } from './characterFiles'
 import { database } from './database'
 import { changedEntries, entriesToTakeIn, showTakenEntries } from './libraryFiles'
-import { mergeInto, mergeTables, newSummary, showMergeNotice, takeName, type MergeSummary } from './merging.svelte'
+import { findDeleted, mergeInto, mergeTables, newSummary, restoreKeys, showMergeNotice, takeName, type DeletedInFile, type MergeSummary } from './merging.svelte'
 import { announceChange } from './otherTabs'
 
 export const appVersion = typeof __APP_VERSION__ !== 'undefined' ? __APP_VERSION__ : 'dev'
@@ -184,13 +184,18 @@ export type SyncImport = {
    * The file's characters (for "Which one is yours?" on a player's device, decided 2026-12-09): each
    * with whether it is here already and whether it is view only here.
    */
-  characters: { id: string; name: string; here: boolean; viewOnly: boolean }[]
+  characters: { id: string; name: string; here: boolean; viewOnly: boolean; deleted?: boolean }[]
   /** The one to suggest as yours: one of yours that is here and editable. */
   suggestedMine?: string
   /** The file was made with other book content (renamed ids are carried over; texts may differ). */
   otherContent: boolean
   /** Custom entries in the file that differ from the ones in your library (replaced only if ticked). */
   changedEntries: Entry[]
+  /**
+   * Records in the file deleted on this device (characters; the campaign when it would be made anew):
+   * they stay deleted unless ticked (decided 2026-12-09, the user).
+   */
+  deleted: DeletedInFile[]
 }
 
 /** Reads a sync file and finds where it goes. */
@@ -202,7 +207,6 @@ export async function readSyncImport(text: string): Promise<SyncImport | { error
     return { error: t(`syncFile.error.${error instanceof SyncFileError ? error.reason : 'damaged'}`) }
   }
   const merging: string[] = []
-  const adding: string[] = []
   const characters: SyncImport['characters'] = []
   let target = await loadCampaign(database, file.campaign.id)
   for (const entry of file.records) {
@@ -213,12 +217,27 @@ export async function readSyncImport(text: string): Promise<SyncImport | { error
     if (here) {
       merging.push(name)
       if (!target) target = await loadCampaign(database, here.campaignId)
-    } else adding.push(name)
+    }
   }
   const suggestedMine = characters.find((c) => c.here && !c.viewOnly)?.id
   const wanted: CampaignRole = file.for === 'players' ? 'play' : 'run'
   const choices = target ? [] : (await database.campaigns.toArray()).filter((c) => c.role === wanted)
-  return { file, target, choices, merging, adding, characters, suggestedMine, otherContent: otherContent(contentVersion, file.contentVersion), changedEntries: changedEntries(file.library ?? []) }
+  // The campaign counts as deleted only where it would be made anew with the file's id.
+  const campaignRecord = !target && !choices.length ? [{ type: 'campaign' as const, record: { id: file.campaign.id, name: file.campaign.name } as Campaign, label: file.campaign.name }] : []
+  const deleted = await findDeleted([...campaignRecord, ...file.records.filter((e) => e.type === 'character').map((e) => ({ type: 'character' as const, record: e.record }))])
+  const isDeleted = new Set(deleted.flatMap((d) => d.keys))
+  return {
+    file,
+    target,
+    choices,
+    merging,
+    adding: characters.filter((c) => !c.here && !isDeleted.has(syncKey('character', c.id))).map((c) => c.name),
+    characters: characters.map((c) => ({ ...c, deleted: isDeleted.has(syncKey('character', c.id)) })),
+    suggestedMine,
+    otherContent: otherContent(contentVersion, file.contentVersion),
+    changedEntries: changedEntries(file.library ?? []),
+    deleted,
+  }
 }
 
 /** Whether a read sync file asks "Which one is yours?" (the GM's file with characters in it). */
@@ -233,11 +252,18 @@ export const asksWhichIsMine = (read: SyncImport): boolean => read.file.for === 
  * becomes editable); the others arriving new come in view only; ones already here stay as they are.
  * Without an answer (`undefined`), every new one comes in view only.
  */
-export async function applySyncImport(read: SyncImport, chosenCampaignId?: string, options: { replaceEntries?: boolean; mine?: string | null } = {}): Promise<{ summary: MergeSummary; campaign: Campaign }> {
+export async function applySyncImport(read: SyncImport, chosenCampaignId?: string, options: { replaceEntries?: boolean; mine?: string | null; restore?: string[] } = {}): Promise<{ summary: MergeSummary; campaign: Campaign; stayedDeleted?: boolean }> {
   const { file } = read
-  const entries = entriesToTakeIn(file.library ?? [], options.replaceEntries ?? false)
   const summary = newSummary()
+  const restore = restoreKeys(read.deleted, options.restore ?? [])
   let campaign = read.target ?? (chosenCampaignId ? await loadCampaign(database, chosenCampaignId) : undefined)
+  const campaignKey = syncKey('campaign', file.campaign.id)
+  if (!campaign && read.deleted.some((d) => d.key === campaignKey) && !restore.has(campaignKey)) {
+    // The campaign was deleted here and stays deleted (decided 2026-12-09): nothing of the file comes in.
+    summary.heldBack.push(file.campaign.name)
+    return { summary, campaign: { id: file.campaign.id, name: file.campaign.name, role: 'play', createdAt: '', updatedAt: '' }, stayedDeleted: true }
+  }
+  const entries = entriesToTakeIn(file.library ?? [], options.replaceEntries ?? false)
   const viewOnly = new Set((await Promise.all(file.records.filter((e) => e.type === 'character').map((e) => loadCharacter(database, e.record.id)))).filter((c) => c?.viewOnly).map((c) => c!.id))
   await database.transaction('rw', mergeTables(), async () => {
     for (const entry of entries) await saveLibraryEntry(database, entry)
@@ -270,6 +296,7 @@ export async function applySyncImport(read: SyncImport, chosenCampaignId?: strin
         const gmNotice = file.writer.role === 'gm' && target.role === 'play' && !viewOnly.has(character.id)
         await mergeInto('character', { record: character, stamps: entry.stamps, base: entry.base, seen: entry.seen }, summary, {
           gmNotice,
+          restore: restore.has(syncKey('character', character.id)),
           prepareNew: (c) => ({ ...c, campaignId: target.id, lastTab: c.lastTab ?? 'sheet', ...(file.for === 'players' && !isMine ? { viewOnly: true } : {}) }),
         })
       }

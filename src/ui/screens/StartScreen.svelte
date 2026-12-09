@@ -25,7 +25,8 @@
   import { customLibrary } from '../customLibrary.svelte'
   import { fileKind, goesOnCharacter } from '../../core/exports'
   import type { Entry } from '../../core/model'
-  import { applyCampaignImport, readCampaignImport, type CampaignImport } from '../campaignFiles'
+  import { applyCampaignImport, campaignImportAsks, readCampaignImport, type CampaignImport } from '../campaignFiles'
+  import DeletedTicks from './DeletedTicks.svelte'
   import { changedEntries, entryNames, giveToCharacter, readLibraryText, takeInEntries } from '../libraryFiles'
   import BookText from '../blocks/BookText.svelte'
   import { changeTimes } from '../../core/backup'
@@ -34,7 +35,7 @@
   import { namesOnlyAtStart } from './character/moveCategories'
   import { applyBackupRestore, exportBackup, readBackupRestore, type BackupRestore } from '../backupFiles'
   import { applySyncImport, asksWhichIsMine, readSyncImport, type SyncImport } from '../syncFiles'
-  import { summaryText } from '../merging.svelte'
+  import { restoreKeys, summaryText } from '../merging.svelte'
   import SendDialog from './SendDialog.svelte'
 
   let campaigns: { campaign: Campaign; characters: Character[] }[] = $state.raw([])
@@ -141,6 +142,8 @@
   let characterImport: CharacterImport | undefined = $state.raw()
   /** Every import window's tick: custom entries that differ from yours replace them (off). */
   let replaceEntries = $state(false)
+  /** Records deleted on this device that the window's ticks bring back anyway (none by default). */
+  let restoreDeleted: string[] = $state([])
 
   /**
    * After picking a file: a campaign file (step 6.6) comes in as a campaign; a library file or an entry
@@ -160,6 +163,7 @@
       }
       backupRestore = read
       restoreMode = 'keep'
+      restoreDeleted = []
       restoreOpen = true
       return
     }
@@ -170,9 +174,10 @@
         importMessage = read.error
         return
       }
-      if (!read.existing && !read.clashes.length && !read.changedEntries.length) return finishCampaignImport(read)
+      if (!campaignImportAsks(read)) return finishCampaignImport(read)
       campaignImport = read
       keepHere = []
+      restoreDeleted = []
       replaceEntries = false
       campaignImportOpen = true
       return
@@ -189,6 +194,7 @@
       syncCampaignId = read.choices[0]?.id ?? ''
       syncMine = read.suggestedMine ?? ''
       replaceEntries = false
+      restoreDeleted = []
       syncImportOpen = true
       return
     }
@@ -226,7 +232,7 @@
   async function finishRestore() {
     if (!backupRestore) return
     try {
-      const count = await applyBackupRestore(backupRestore, restoreMode)
+      const count = await applyBackupRestore(backupRestore, restoreMode, $state.snapshot(restoreDeleted))
       importMessage = t('backupFile.restored', { count })
     } catch (error) {
       importMessage = `${t('backupFile.error.damaged')} ${String(error)}`
@@ -242,8 +248,8 @@
   async function finishCampaignImport(read: CampaignImport | undefined, keep: string[] = []) {
     if (!read) return
     try {
-      const { campaign, summary } = await applyCampaignImport(read, keep, { replaceEntries })
-      importMessage = `${t('campaignFile.imported', { name: campaign.name })} ${summaryText(summary)}`
+      const { campaign, summary, stayedDeleted } = await applyCampaignImport(read, keep, { replaceEntries, restore: $state.snapshot(restoreDeleted) })
+      importMessage = stayedDeleted ? t('merge.heldBack', { names: summary.heldBack.join(', ') }) : `${t('campaignFile.imported', { name: campaign.name })} ${summaryText(summary)}`
     } catch (error) {
       // Nothing was written (one transaction): say so instead of failing without a word.
       importMessage = `${t('campaignFile.error.damaged')} ${String(error)}`
@@ -262,8 +268,8 @@
     if (!syncImport) return
     try {
       const mine = asksWhichIsMine(syncImport) ? (syncMine === 'none' ? null : syncMine) : undefined
-      const { summary, campaign } = await applySyncImport(syncImport, syncImport.target ? undefined : syncCampaignId || undefined, { replaceEntries, mine })
-      importMessage = `${t('syncFile.imported', { name: campaign.name })} ${summaryText(summary)}`
+      const { summary, campaign, stayedDeleted } = await applySyncImport(syncImport, syncImport.target ? undefined : syncCampaignId || undefined, { replaceEntries, mine, restore: $state.snapshot(restoreDeleted) })
+      importMessage = stayedDeleted ? t('merge.heldBack', { names: summary.heldBack.join(', ') }) : `${t('syncFile.imported', { name: campaign.name })} ${summaryText(summary)}`
     } catch (error) {
       importMessage = `${t('syncFile.error.damaged')} ${String(error)}`
     }
@@ -300,7 +306,7 @@
   }
 
   /** Imports the read character file: `merge` merges the ones already here, else they come in as copies (Keep both). */
-  async function finishImport(merge: boolean, replace = false) {
+  async function finishImport(merge: boolean, replace = false, restore: string[] = []) {
     const read = characterImport
     if (!read) return
     characterImport = undefined
@@ -312,7 +318,7 @@
         await saveCampaign(database, campaign)
         campaignId = campaign.id
       }
-      const result = await applyCharacterImport(read, campaignId, { merge, replaceEntries: replace })
+      const result = await applyCharacterImport(read, campaignId, { merge, replaceEntries: replace, restore })
       importMessage = [t('import.done', { count: result.imported }), result.summary ? summaryText(result.summary) : ''].join(' ').trim()
     } catch (error) {
       importMessage = `${t('import.error.damaged')} ${String(error)}`
@@ -417,7 +423,7 @@
 </Dialog>
 
 <!-- A character file (decided 2026-12-09, the user): Merge / Keep both / Cancel in the app's own window. -->
-<CharacterImportDialog read={characterImport} bind:open={importDialogOpen} campaigns={campaigns.map((c) => c.campaign)} bind:campaignId={importCampaignId} onfinish={(choice) => finishImport(choice.merge, choice.replaceEntries)} />
+<CharacterImportDialog read={characterImport} bind:open={importDialogOpen} campaigns={campaigns.map((c) => c.campaign)} bind:campaignId={importCampaignId} onfinish={(choice) => finishImport(choice.merge, choice.replaceEntries, choice.restore)} />
 
 <Dialog title={t('export.title', { name: exporting?.name || t('character.unnamed') })} bind:open={exportOpen} confirmLabel={t('export.confirm')} onconfirm={() => exporting && exportCharacters([exporting], exportNotes)}>
   <label class="radio"><input type="checkbox" bind:checked={exportNotes} /> {t('export.withNotes')}</label>
@@ -435,12 +441,16 @@
         <label class="radio"><input type="radio" bind:group={restoreMode} value="replace" /> {t('backupFile.replace')}</label>
       </fieldset>
     {/if}
+    <DeletedTicks deleted={backupRestore.deleted} bind:ticked={restoreDeleted} />
   {/if}
 </Dialog>
 
 <Dialog title={t('campaignFile.import')} bind:open={campaignImportOpen} confirmLabel={t('import.confirm')} onconfirm={() => finishCampaignImport(campaignImport, $state.snapshot(keepHere))}>
   {#if campaignImport}
-    <p>{campaignImport.existing ? t('campaignFile.replaceIntro', { name: campaignImport.existing.name }) : t('campaignFile.clashIntro')}</p>
+    {#if campaignImport.existing}<p>{t('campaignFile.replaceIntro', { name: campaignImport.existing.name })}</p>
+    {:else if campaignImport.clashes.length}<p>{t('campaignFile.clashIntro')}</p>
+    {:else}<p>{t('campaignFile.intro', { name: campaignImport.content.campaign.name })}</p>{/if}
+    <DeletedTicks deleted={campaignImport.deleted} bind:ticked={restoreDeleted} />
     {#if campaignImport.clashes.length}
       <fieldset class="roles">
         <legend>{t('campaignFile.clashes')}</legend>
@@ -476,7 +486,8 @@
       <!-- Which one is yours? (decided 2026-12-09, the user): that one stays editable, the others arriving are view only. -->
       <fieldset class="roles">
         <legend>{t('syncFile.whichIsMine')}</legend>
-        {#each syncImport.characters as c (c.id)}
+
+        {#each syncImport.characters.filter((c) => !c.deleted || restoreKeys(syncImport!.deleted, restoreDeleted).has(`character:${c.id}`)) as c (c.id)}
           <label class="radio"><input type="radio" bind:group={syncMine} value={c.id} /> {c.name}{#if c.here}<span class="hint">&nbsp;· {c.viewOnly ? t('syncFile.hereViewOnly') : t('syncFile.here')}</span>{/if}</label>
         {/each}
         <label class="radio"><input type="radio" bind:group={syncMine} value="none" /> {t('syncFile.noneMine')}</label>
@@ -486,6 +497,7 @@
       {#if syncImport.merging.length}<p>{t('syncFile.merging', { names: syncImport.merging.join(', ') })}</p>{/if}
       {#if syncImport.adding.length}<p>{t('syncFile.adding', { names: syncImport.adding.join(', ') })}</p>{/if}
     {/if}
+    <DeletedTicks deleted={syncImport.deleted} bind:ticked={restoreDeleted} />
     {#if f.records.some((r) => r.type === 'campaign')}<p>{t('syncFile.steading')}</p>{/if}
     <p class="hint">{t('syncFile.hint')}</p>
     {#if syncImport.otherContent}<p class="hint">{t('syncFile.otherContent')}</p>{/if}

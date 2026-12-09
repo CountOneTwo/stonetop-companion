@@ -9,6 +9,7 @@ import { saveCampaign, deleteCampaign } from '../../src/storage/campaignStore'
 import { applyCharacterChange, deleteCharacter, saveCharacter } from '../../src/storage/characterStore'
 import { type AppDatabase, openDatabase } from '../../src/storage/database'
 import { loadSyncState, markSent, refreshStamps } from '../../src/storage/syncStore'
+import { isDeletedState, syncKey } from '../../src/core/syncState'
 
 let database: AppDatabase
 let now = Date.UTC(2026, 11, 12, 20, 0)
@@ -58,7 +59,7 @@ describe('stamps next to the records', () => {
     expect(stamped?.stamps).toEqual({ '/steading': makeStamp(now, 'dev') })
   })
 
-  it('remembers what was sent, and forgets the stamps of deleted records', async () => {
+  it('remembers what was sent, and keeps a tombstone in place of a deleted record (decided 2026-12-09)', async () => {
     const campaign = createCampaign('Winter', 'play')
     await saveCampaign(database, campaign)
     const character = createCharacter(campaign.id, 'Brannoc', 'playbook/the-heavy')
@@ -68,8 +69,15 @@ describe('stamps next to the records', () => {
     await markSent(database, 'character', character.id, 'gm', makeStamp(now, 'dev'))
     expect((await loadSyncState(database, 'character', character.id))?.sent).toEqual({ gm: makeStamp(now, 'dev') })
     await deleteCharacter(database, character.id)
-    expect(await loadSyncState(database, 'character', character.id)).toBeUndefined()
+    const tombstone = await loadSyncState(database, 'character', character.id)
+    expect(isDeletedState(tombstone)).toBe(true)
+    expect(tombstone?.snapshot).toBeUndefined()
+    expect(Object.keys(tombstone?.stamps ?? {})).toEqual([''])
+    expect(tombstone?.sent).toBeUndefined()
     await deleteCampaign(database, campaign.id)
+    expect(isDeletedState(await loadSyncState(database, 'campaign', campaign.id))).toBe(true)
+    // Only this test's tombstones, by key.
+    await database.sync.bulkDelete([syncKey('character', character.id), syncKey('campaign', campaign.id)])
     expect(await database.sync.count()).toBe(0)
   })
 })

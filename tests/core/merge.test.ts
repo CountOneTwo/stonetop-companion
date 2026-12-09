@@ -5,6 +5,9 @@ import {
   HybridClock,
   changedPaths,
   compareStamps,
+  deletedRecord,
+  deletedStampOf,
+  seenOf,
   makeStamp,
   merge,
   notIn,
@@ -345,5 +348,39 @@ describe('helpers', () => {
     expect(notIn(mine, theirs, 'p')).toEqual(['/values/hp'])
     // A part set as a whole later on the other side counts as having it.
     expect(notIn({ '/steading/size': at(3, 'p') }, { '/steading': at(4, 'gm') })).toEqual([])
+  })
+})
+
+describe('a deleted record (decided 2026-12-09: deleted stays deleted)', () => {
+  const t1 = makeStamp('2026-12-01T10:00:00.000Z', 'd-a')
+  const t2 = makeStamp('2026-12-02T10:00:00.000Z', 'd-b')
+  const t3 = makeStamp('2026-12-03T10:00:00.000Z', 'd-a')
+  const base = makeStamp('2026-11-01T00:00:00.000Z', '')
+  const copy = (stamp: Stamp): Stamped<{ id: string; name: string; hp: number }> => ({ record: { id: 'c1', name: 'Brannoc', hp: 9 }, stamps: { '/hp': stamp }, base, seen: seenOf({ x: stamp }) })
+
+  it('stays deleted against an older copy, whichever side merges', () => {
+    const deleted = deletedRecord<{ id: string; name: string; hp: number }>(t2, base)
+    const a = merge(deleted, copy(t1))
+    const b = merge(copy(t1), deleted)
+    expect(a.merged.record).toBeUndefined()
+    expect(b.merged.record).toBeUndefined()
+    expect(a.merged.stamps).toEqual({ '': t2 })
+    expect(b.merged.stamps).toEqual({ '': t2 })
+    expect(deletedStampOf(a.merged)).toBe(t2)
+    // Merging again changes nothing.
+    expect(merge(a.merged, copy(t1)).merged.record).toBeUndefined()
+  })
+
+  it('comes back with a change made after the deletion (nothing typed is lost)', () => {
+    const deleted = deletedRecord<{ id: string; name: string; hp: number }>(t2, base)
+    expect(merge(deleted, copy(t3)).merged.record).toEqual({ id: 'c1', name: 'Brannoc', hp: 9 })
+    expect(merge(copy(t3), deleted).merged.record).toEqual({ id: 'c1', name: 'Brannoc', hp: 9 })
+  })
+
+  it('two deletions keep the newer tombstone', () => {
+    const a = deletedRecord<{ id: string }>(t1, base)
+    const b = deletedRecord<{ id: string }>(t2, base)
+    expect(merge(a, b).merged.stamps).toEqual({ '': t2 })
+    expect(merge(b, a).merged.stamps).toEqual({ '': t2 })
   })
 })

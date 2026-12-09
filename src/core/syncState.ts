@@ -3,7 +3,7 @@
 // After every save the record is compared with the snapshot and what changed gets a stamp (stampRecord).
 // The first time, the stamps come from the change log (core/model/change.ts). No saving here.
 import type { Change } from './model'
-import { merge, changedPaths, notMerged, type MergeResult, makeStamp, pruneTombstones, seenOf, mergeSeen, stampChanges, valueAt, valuePath, childPath, orderPath, sameValue, type Stamp, type Stamped } from './merge'
+import { merge, changedPaths, notMerged, type MergeResult, makeStamp, pruneTombstones, seenOf, mergeSeen, stampChanges, valueAt, valuePath, childPath, orderPath, sameValue, deletedRecord, deletedStampOf, newerStamp, type Stamp, type Stamped } from './merge'
 
 export type SyncRecordType = 'character' | 'campaign' | 'note'
 
@@ -98,6 +98,33 @@ export function stampRecord(state: SyncState, record: unknown, stamp: Stamp, now
   const stamps = stampChanges(state.stamps, state.snapshot, record, stamp, skip)
   if (stamps === state.stamps) return sameValue(state.snapshot, record) ? state : { ...state, snapshot: record }
   return { ...state, snapshot: record, stamps: pruneTombstones(stamps, record, now), seen: mergeSeen(state.seen, seenOf({ s: stamp })) }
+}
+
+// --- Deleted records (decided 2026-12-09, the user: deleted stays deleted) ---------------------------
+
+/**
+ * The state of a deleted record: no snapshot, a tombstone at the root (core/merge.ts deletedRecord),
+ * kept in place of its stamps. An imported copy of the record doesn't bring it back; Drive sync merges
+ * it like any other record. Kept as long as the device keeps its data (it is one small entry).
+ */
+export function deletedState(state: SyncState | undefined, recordType: SyncRecordType, recordId: string, record: { updatedAt?: string; createdAt?: string } | undefined, stamp: Stamp): SyncState {
+  const tombstone = deletedRecord(stamp, state?.base ?? baseStampOf(record ?? {}), state?.seen ?? {})
+  return { key: syncKey(recordType, recordId), recordType, recordId, snapshot: undefined, stamps: tombstone.stamps, base: tombstone.base, seen: tombstone.seen }
+}
+
+/** Whether a sync state is a deleted record's tombstone. */
+export const isDeletedState = (state: SyncState | undefined): state is SyncState => !!state && deletedStampOf(state) !== undefined
+
+/** When a deleted record was deleted (ISO time), from its tombstone. */
+export const deletedAt = (state: SyncState): string => (state.stamps[''] ?? '').split('@')[0]
+
+/**
+ * A deleted record brought back anyway ("Bring it back anyway"): the incoming copy with a root stamp
+ * made now (newer than the tombstone, so the comeback also wins on other devices that have the
+ * tombstone; the values keep their own stamps and still merge one by one).
+ */
+export function restoredStamped<T>(state: SyncState, incoming: Stamped<T>, stamp: Stamp): Stamped<T> {
+  return { record: incoming.record, stamps: { ...incoming.stamps, '': stamp }, base: newerStamp(state.base, incoming.base) as Stamp, seen: mergeSeen(mergeSeen(state.seen, incoming.seen), seenOf({ '': stamp })) }
 }
 
 /** Whether a record has changes since its snapshot that need a stamp. */

@@ -225,9 +225,9 @@
     }
     characterImport = read
     if (characterImportAsks(read, 1)) characterImportOpen = true
-    else await finishImport({ merge: true, replaceEntries: false })
+    else await finishImport({ merge: true, replaceEntries: false, restore: [] })
   }
-  async function finishImport(choice: { merge: boolean; replaceEntries: boolean }) {
+  async function finishImport(choice: { merge: boolean; replaceEntries: boolean; restore: string[] }) {
     const read = characterImport
     if (!read) return
     characterImport = undefined

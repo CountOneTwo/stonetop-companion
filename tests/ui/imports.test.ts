@@ -11,7 +11,7 @@ import { database } from '../../src/ui/database'
 function campaignRead(notes: Note[]): CampaignImport {
   const campaign = createCampaign('Import test', 'run')
   const character = createCharacter(campaign.id, 'Brannoc', 'playbook/the-fox')
-  return { content: { campaign, characters: [character], notes, library: [] } as CampaignImport['content'], clashes: [], changedEntries: [] }
+  return { content: { campaign, characters: [character], notes, library: [] } as CampaignImport['content'], clashes: [], changedEntries: [], deleted: [] }
 }
 
 describe('importing a campaign', () => {

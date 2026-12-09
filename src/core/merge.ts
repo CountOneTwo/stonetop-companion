@@ -13,6 +13,9 @@
 //
 // A removed value or item leaves a stamp where it was (a *tombstone*), so an older copy that still
 // has it doesn't bring it back. Tombstones older than `tombstoneDays` are dropped (pruneTombstones).
+// A whole deleted record is the same thing at the root: no record, and a stamp at the path ''
+// (`deletedRecord`). Merged with a copy that still has the record, the newer side wins, as for any
+// part; those are kept as long as the device keeps its data (decided 2026-12-09, see DATA_MODEL.md 10).
 // A value with no stamp anywhere (a file from before Phase 11) counts as changed at the copy's `base`.
 
 /** "ISO time@device". Compared by time, then device. A base stamp of an old file has an empty device. */
@@ -403,8 +406,25 @@ export function merge<T extends object>(local: Stamped<T>, incoming: Stamped<T>,
     skip,
   ) as T
   const seen = mergeSeen(mergeSeen(local.seen, incoming.seen), seenOf(ctx.stamps))
-  return { merged: { record, stamps: ctx.stamps, base: mergedBase, seen }, taken: ctx.taken, keptHere: ctx.keptHere, clashes: ctx.clashes }
+  // A deleted record that stays deleted has no record (undefined, see deletedRecord).
+  const kept = (record as unknown) === ABSENT ? (undefined as unknown as T) : record
+  return { merged: { record: kept, stamps: ctx.stamps, base: mergedBase, seen }, taken: ctx.taken, keptHere: ctx.keptHere, clashes: ctx.clashes }
 }
+
+/**
+ * A whole record deleted at `stamp`, as the merge takes it: no record and a tombstone at the root. A
+ * copy that still has the record and nothing newer than the deletion stays deleted when merged with it.
+ */
+export const deletedRecord = <T>(stamp: Stamp, base: Stamp, seen: Record<string, Stamp> = {}): Stamped<T> => ({
+  record: undefined as unknown as T,
+  stamps: { '': stamp },
+  base,
+  seen: mergeSeen(seen, seenOf({ '': stamp })),
+})
+
+/** When a record was deleted (its root tombstone), or undefined when it wasn't. */
+export const deletedStampOf = (stamped: { record?: unknown; snapshot?: unknown; stamps: Record<string, Stamp> }): Stamp | undefined =>
+  ('record' in stamped ? stamped.record : stamped.snapshot) === undefined ? stamped.stamps[''] : undefined
 
 const withoutSkipped = (stamps: Record<string, Stamp>, skip: readonly string[]): Record<string, Stamp> =>
   skip.length ? Object.fromEntries(Object.entries(stamps).filter(([path]) => !skip.includes(pathSegments(path)[0] ?? ''))) : stamps

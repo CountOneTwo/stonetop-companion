@@ -1,7 +1,7 @@
 // Saving and loading campaigns. Creating and changing them is in core/campaigns.ts.
 import type { Campaign } from '../core/model'
 import type { AppDatabase } from './database'
-import { syncKey } from '../core/syncState'
+import { markDeleted } from './syncStore'
 
 /** Saves a new or changed campaign. */
 export async function saveCampaign(database: AppDatabase, campaign: Campaign): Promise<void> {
@@ -23,7 +23,11 @@ export async function deleteCampaign(database: AppDatabase, campaignId: string):
   await database.transaction('rw', [database.campaigns, database.characters, database.notes, database.changes, database.sync], async () => {
     const characterIds = (await database.characters.where('campaignId').equals(campaignId).primaryKeys()) as string[]
     const noteIds = (await database.notes.where('campaignId').equals(campaignId).primaryKeys()) as string[]
-    await database.sync.bulkDelete([syncKey('campaign', campaignId), ...characterIds.map((id) => syncKey('character', id)), ...noteIds.map((id) => syncKey('note', id))])
+    // Deleted stays deleted (decided 2026-12-09): a tombstone for each, so an imported file doesn't bring them back.
+    const stamp = database.clock.tick()
+    await markDeleted(database, 'campaign', [campaignId], stamp)
+    await markDeleted(database, 'character', characterIds, stamp)
+    await markDeleted(database, 'note', noteIds, stamp)
     await database.changes.where('recordId').anyOf([campaignId, ...characterIds]).delete()
     await database.characters.where('campaignId').equals(campaignId).delete()
     await database.notes.where('campaignId').equals(campaignId).delete()

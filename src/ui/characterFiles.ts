@@ -15,7 +15,7 @@ import { refreshStamps } from '../storage/syncStore'
 import { syncKey } from '../core/syncState'
 import { migrateStampedCharacter, stampedFromFile } from '../core/syncFile'
 import type { Stamped } from '../core/merge'
-import { mergeInto, mergeTables, newSummary, showMergeNotice, type MergeSummary } from './merging.svelte'
+import { findDeleted, mergeInto, mergeTables, newSummary, restoreKeys, showMergeNotice, type DeletedInFile, type MergeSummary } from './merging.svelte'
 import { fileSyncOf } from './syncFiles'
 
 /** Device setting: when everything was last exported (for the backup reminder). */
@@ -69,6 +69,8 @@ export type CharacterImport = {
   here: { id: string; name: string }[]
   /** Custom entries in the file that differ from the ones in your library. */
   changedEntries: Entry[]
+  /** Characters (and notes) in the file that were deleted on this device: they stay deleted unless ticked. */
+  deleted: DeletedInFile[]
 }
 
 /** Reads a character file and finds what its import window has to ask (or the text of what went wrong). */
@@ -84,22 +86,26 @@ export async function readCharacterImport(text: string): Promise<CharacterImport
     const existing = await loadCharacter(database, incoming.id)
     if (existing) here.push({ id: existing.id, name: existing.name || t('character.unnamed') })
   }
-  return { content, here, changedEntries: changedEntries(content.library) }
+  const deleted = await findDeleted([...content.characters.map((record) => ({ type: 'character' as const, record })), ...content.notes.map((record) => ({ type: 'note' as const, record }))])
+  return { content, here, changedEntries: changedEntries(content.library), deleted }
 }
 
 /** Whether a read character file needs its window (else it imports straight away). */
-export const characterImportAsks = (read: CharacterImport, campaignCount: number): boolean => campaignCount > 1 || read.here.length > 0 || read.changedEntries.length > 0
+export const characterImportAsks = (read: CharacterImport, campaignCount: number): boolean =>
+  campaignCount > 1 || read.here.length > 0 || read.changedEntries.length > 0 || read.deleted.length > 0
 
 /**
  * Imports the characters of a read file into a campaign, as the window decided (decided 2026-12-09, the
  * user: the app's own window, Merge / Keep both / Cancel, instead of the browser's yes/no box):
  * - `merge`: a character already on this device is merged into it (Phase 11.2: for each value the
  *   newer one stays; it stays in its campaign); otherwise it comes in as a copy next to it;
- * - `replaceEntries`: custom entries that differ from yours replace them.
+ * - `replaceEntries`: custom entries that differ from yours replace them;
+ * - `restore`: the ticked "Bring back anyway" of records deleted on this device (the rest stay deleted).
  * Everything is written together, or nothing (review 2026-12-09, finding 9). Returns how many were
  * imported and, when something merged, what the merge did.
  */
-export async function applyCharacterImport(read: CharacterImport, campaignId: string, choice: { merge: boolean; replaceEntries?: boolean }): Promise<{ imported: number; summary?: MergeSummary }> {
+export async function applyCharacterImport(read: CharacterImport, campaignId: string, choice: { merge: boolean; replaceEntries?: boolean; restore?: string[] }): Promise<{ imported: number; summary?: MergeSummary }> {
+  const restore = restoreKeys(read.deleted, choice.restore ?? [])
   const { content } = read
   const entries = entriesToTakeIn(content.library, choice.replaceEntries ?? false)
   const isHere = new Set(read.here.map((h) => h.id))
@@ -124,13 +130,16 @@ export async function applyCharacterImport(read: CharacterImport, campaignId: st
       // Merged into the one here, or new with the file's stamps (so the next import merges precisely).
       const incoming = migrateStampedCharacter(stampedFromFile(character, info(syncKey('character', character.id)), content.exportedAt))
       const here = await loadCharacter(database, character.id)
-      if (merge || !here) await mergeInto('character', incoming, summary)
+      if (merge || !here) await mergeInto('character', incoming, summary, { restore: restore.has(syncKey('character', character.id)) })
+      // A character deleted here that stays deleted takes its notes with it.
+      if (!(await loadCharacter(database, character.id))) continue
       // A merged character stays in its campaign; its notes go with it.
       const notesCampaign = here?.campaignId ?? character.campaignId
-      for (const note of notes) await mergeInto('note', stampedFromFile({ ...note, campaignId: notesCampaign }, info(syncKey('note', note.id)), content.exportedAt), summary)
+      for (const note of notes) await mergeInto('note', stampedFromFile({ ...note, campaignId: notesCampaign }, info(syncKey('note', note.id)), content.exportedAt), summary, { restore: restore.has(syncKey('note', note.id)) })
     }
   })
   await showTakenEntries(entries)
   if (summary.clashes.length) showMergeNotice(summary)
-  return { imported: content.characters.length, ...(prepared.some((p) => p.merge) ? { summary } : {}) }
+  const imported = content.characters.length - read.deleted.filter((d) => d.key.startsWith('character:') && !restore.has(d.key)).length
+  return { imported, ...(prepared.some((p) => p.merge) || summary.heldBack.length || summary.restored ? { summary } : {}) }
 }
