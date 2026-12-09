@@ -13,7 +13,7 @@ export class DriveError extends Error {
   }
 }
 
-export type DriveFile = { id: string; name?: string; modifiedTime?: string; version?: string; webViewLink?: string; owners?: { emailAddress?: string; displayName?: string }[] }
+export type DriveFile = { id: string; name?: string; modifiedTime?: string; version?: string; webViewLink?: string; parents?: string[]; appProperties?: Record<string, string>; owners?: { emailAddress?: string; displayName?: string }[] }
 
 type Fetch = typeof fetch
 
@@ -33,7 +33,7 @@ async function call<T>(token: string, url: string, init: RequestInit = {}, fetch
   return (type.includes('application/json') ? response.json() : response.text()) as Promise<T>
 }
 
-const fileFields = 'id,name,modifiedTime,version,webViewLink,owners(emailAddress,displayName)'
+const fileFields = 'id,name,modifiedTime,version,webViewLink,parents,appProperties,owners(emailAddress,displayName)'
 
 /** Who is signed in. */
 export const whoAmI = (token: string, fetcher?: Fetch) =>
@@ -43,10 +43,13 @@ export const whoAmI = (token: string, fetcher?: Fetch) =>
 export const createFolder = (token: string, name: string, parent?: string, fetcher?: Fetch) =>
   call<DriveFile>(token, `${api}/files?fields=${fileFields}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name, mimeType: 'application/vnd.google-apps.folder', ...(parent ? { parents: [parent] } : {}) }) }, fetcher)
 
-/** Makes a JSON file with its content in one request. `parent` 'appDataFolder': the hidden app folder. */
-export function createJsonFile(token: string, name: string, text: string, parent?: string, fetcher?: Fetch): Promise<DriveFile> {
+/**
+ * Makes a JSON file with its content in one request. `parent` 'appDataFolder': the hidden app folder.
+ * `appProperties`: private labels only this app sees (to find its files again).
+ */
+export function createJsonFile(token: string, name: string, text: string, parent?: string, fetcher?: Fetch, appProperties?: Record<string, string>): Promise<DriveFile> {
   const boundary = `stonetop-${Math.random().toString(36).slice(2)}`
-  const metadata = { name, mimeType: 'application/json', ...(parent ? { parents: [parent] } : {}) }
+  const metadata = { name, mimeType: 'application/json', ...(parent ? { parents: [parent] } : {}), ...(appProperties ? { appProperties } : {}) }
   const body = `--${boundary}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n${JSON.stringify(metadata)}\r\n--${boundary}\r\nContent-Type: application/json\r\n\r\n${text}\r\n--${boundary}--`
   return call<DriveFile>(token, `${upload}/files?uploadType=multipart&fields=${fileFields}`, { method: 'POST', headers: { 'Content-Type': `multipart/related; boundary=${boundary}` }, body }, fetcher)
 }
@@ -64,6 +67,16 @@ export const fileInfo = (token: string, fileId: string, fetcher?: Fetch) => call
 /** Shares a file with a Google account (Google sends them an email). */
 export const shareFile = (token: string, fileId: string, email: string, role: 'reader' | 'writer', fetcher?: Fetch) =>
   call<{ id: string }>(token, `${api}/files/${encodeURIComponent(fileId)}/permissions?sendNotificationEmail=true&fields=id`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ type: 'user', role, emailAddress: email }) }, fetcher)
+
+/** Changes a file's labels (appProperties), e.g. the campaign name shown in "Open from Drive". */
+export const setAppProperties = (token: string, fileId: string, appProperties: Record<string, string>, fetcher?: Fetch) =>
+  call<DriveFile>(token, `${api}/files/${encodeURIComponent(fileId)}?fields=${fileFields}`, { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ appProperties }) }, fetcher)
+
+/** The app's files that carry a label (with `drive.file`: only files this app made or was given), not in the bin. */
+export function findByAppProperty(token: string, key: string, value: string, fetcher?: Fetch): Promise<DriveFile[]> {
+  const q = `appProperties has { key='${key.replace(/'/g, "\'")}' and value='${value.replace(/'/g, "\'")}' } and trashed=false`
+  return call<{ files?: DriveFile[] }>(token, `${api}/files?q=${encodeURIComponent(q)}&orderBy=modifiedTime desc&pageSize=100&fields=files(${fileFields})`, {}, fetcher).then((r) => r.files ?? [])
+}
 
 /** The files in the hidden app folder. */
 export const listAppData = (token: string, fetcher?: Fetch) => call<{ files?: DriveFile[] }>(token, `${api}/files?spaces=appDataFolder&fields=files(id,name,modifiedTime)`, {}, fetcher)

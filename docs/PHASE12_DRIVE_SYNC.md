@@ -47,8 +47,8 @@ Made by Claude while building (the user was not asked again, so the build could 
 ## 5. Build steps and state
 
 - [x] 12.1 Drive file content + applying tombstones (core, tests) — `core/driveCampaign.ts`, `syncStore.applyTombstone`, `mergeInto({ byStamps })`, `campaignFileText`; tests `tests/ui/driveCampaign.test.ts`
-- [ ] 12.2 Auth state (token kept, reconnect)
-- [ ] 12.3 Sync loop (tests with a fake Drive)
+- [x] 12.2 Auth state (token kept, reconnect) — `src/drive/driveAuth.svelte.ts`
+- [x] 12.3 Sync loop (tests with a fake Drive) — `src/ui/driveSync.svelte.ts` (`syncRound`, `driveSync`), `fingerprintOf` in `core/driveCampaign.ts`, `onLocalChange`/`reloadEverywhere` in `otherTabs.ts`; tests `tests/ui/driveSync.test.ts`
 - [ ] 12.4 UI: connect, chip, dialog, open from Drive (phone and PC, light and dark)
 - [ ] 12.5 Spec docs (SYNC.md, INTERFACE.md, DATA_MODEL.md), review sheet, deploy
 - [ ] 12.6 The user tries it on PC + phone (needs the user)
@@ -57,3 +57,4 @@ Made by Claude while building (the user was not asked again, so the build could 
 
 - 2026-12-09, late evening: plan written (this file). Branch `drive-prototype` in worktree `D:\Claude\StonetopCompanion-drive`; main is deployed from it by `git push origin drive-prototype:main` (fast-forward; check `git log HEAD..origin/main` first).
 - 12.1 done: the Drive file is a campaign file plus `deleted` tombstones. A deletion merges like any copy: nothing newer here → deleted here; a newer change here → kept (and written back). A record deleted here that the file changed *after* the deletion comes back (`byStamps`), so two devices never ping-pong a deleted record. Not on main yet (branch only) until the UI is there.
+- 12.2–12.3 done. **How a round decides to write:** it compares a *fingerprint* of what this device would write with the fingerprint of what Drive holds (from the last read or write). The fingerprint leaves out what differs between devices by design (fields in `notMerged`, `seen`/`base`, writer and time, the custom library entries, stamps about to be pruned). Without that, two devices would rewrite the file back and forth every 30 s. A write that a near-simultaneous write by the other device overwrote heals itself: that device sees a new version, reads, finds its stamps missing (its fingerprint differs) and writes again. **Known limits:** a custom library entry changed on one device only travels with the next write of something else, and the other device keeps its own version of an entry it already has (as Import campaign does).

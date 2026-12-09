@@ -20,9 +20,27 @@ channel?.addEventListener('message', (event: MessageEvent<Message>) => {
   for (const listener of [...listeners]) listener(kind, id)
 })
 
-/** Tells the other open copies that something was saved. */
+const localListeners = new Set<(kind: ChangedKind, id: string) => void>()
+
+/** Tells the other open copies that something was saved (and this copy's Drive sync, Phase 12). */
 export function announceChange(kind: ChangedKind, id = ''): void {
   channel?.postMessage({ kind, id, from: me } satisfies Message)
+  for (const listener of [...localListeners]) listener(kind, id)
+}
+
+/** Listens for saves made in this copy (Drive sync sends them a few seconds later); call what it returns to stop. */
+export function onLocalChange(listener: (kind: ChangedKind, id: string) => void): () => void {
+  localListeners.add(listener)
+  return () => localListeners.delete(listener)
+}
+
+/**
+ * Drive sync merged changes into the database (Phase 12): the open screens of this copy read them again,
+ * exactly as after another tab's save (and the other tabs are told too).
+ */
+export function reloadEverywhere(kind: ChangedKind, id = ''): void {
+  channel?.postMessage({ kind, id, from: me } satisfies Message)
+  for (const listener of [...listeners]) listener(kind, id)
 }
 
 /** Listens for changes saved by another open copy; call what it returns to stop. */
