@@ -254,3 +254,15 @@ Phases 1 and 2 need no account and are worth doing even if Drive never comes.
 - Google, *Drive API usage limits*: https://developers.google.com/workspace/drive/api/guides/limits
 - Google, *Store application-specific data* (`appDataFolder`): https://developers.google.com/workspace/drive/api/guides/appdata
 - Dropbox, OneDrive, Gist and WebRTC statements are from general knowledge, not checked in this run. Check them before choosing any of those.
+
+## Decided (2026-12-09, the user)
+
+Reviewed with Claude on 2026-12-09.
+
+- **Direct writing instead of one writer per file** (changes 5.1 and 5.3):
+  - Every device may write every file it has access to. Before each write it **reads the file, merges by stamps, writes**, and afterwards checks on its next read that its changes are in. A change that a near-simultaneous write overwrote is written again, and the stamps decide which value is newest.
+  - The `apply` lists (5.2, 5.3) go away. The GM's change to a character (HP, a revealed arcanum) is written straight into that character's file, and the player's app sees it on its next check.
+  - Sharing: the GM gets **can edit** on the players' character files; players get write access to what they may change (see the open questions 2–3).
+  - `campaign-gm.json` stays the GM's alone, never shared.
+- **The app keeps its local copy** (offline, instant taps, working without Google or with an expired sign-in) and writes to Drive automatically a few seconds after each change. For the user it is "the app saves to Drive". (Explained, not changed: 5.4 stays.)
+- **Sign-in about once an hour** is understood and accepted for now: one tap on "☁ Tap to reconnect"; nothing is lost meanwhile. The prototype checks whether renewal works without the tap. A small token-swap service would remove it, but counts as hosting.
