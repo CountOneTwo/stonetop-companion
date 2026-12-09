@@ -231,7 +231,7 @@ Test page `#/drive-test` on branch `drive-prototype` (not deployed). Project in 
 | Second Google account through the Picker | open: the user has no second account; test with a player later (needs the API key) |
 | Phone, installed app, iOS | open: needs the test page online |
 
-**Consequence for phase 4:** the token is renewed only from a tap, but any tap will do: when the token is close to running out, the next tap anywhere in the app (or on "☁ Tap to reconnect") renews it in under a second, before it's needed. A sync that's due while no one taps waits for the next tap; nothing is lost meanwhile.
+**Consequence for phase 4:** the token is renewed only from a tap. **Decided (2026-12-09, the user):** a clear message that asks you to reconnect ("☁ Tap to reconnect", one tap renews in under a second) rather than renewing on any tap behind the scenes — "I would prefer a message that prompts one to reconnect over a badly implemented automatic version." A sync that's due while access has run out waits for that tap; nothing is lost meanwhile.
 
 ---
 
