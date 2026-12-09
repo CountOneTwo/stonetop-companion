@@ -5,6 +5,7 @@ import { completeSteading, type Steading } from '../core/steading'
 import { database } from './database'
 import { holdPendingSave } from './pendingSaves'
 import { saving } from './saveStatus.svelte'
+import { onOtherTabChange } from './otherTabs'
 
 class Steadings {
   /** By campaign id: the steading once loaded. */
@@ -45,7 +46,7 @@ class Steadings {
         this.timers.delete(campaignId)
       }
       const steading = JSON.parse(JSON.stringify(this.current[campaignId])) as Steading
-      saving('steading', () => database.campaigns.update(campaignId, { steading, updatedAt: new Date().toISOString() })).catch(() => {})
+      saving('steading', () => database.campaigns.update(campaignId, { steading, updatedAt: new Date().toISOString() }), ['campaign', campaignId]).catch(() => {})
     }
     // Waiting saves are saved at once when the page is hidden or closed (ui/pendingSaves.ts).
     if (soon) this.timers.set(campaignId, { timer: setTimeout(save, 400), save, release: holdPendingSave(save) })
@@ -54,3 +55,10 @@ class Steadings {
 }
 
 export const steadings = new Steadings()
+
+// Changed in another open copy of the app (review 2026-12-09, finding 4): the steadings loaded here are
+// read again (`load` leaves one alone while typing in it is still waiting to be saved).
+onOtherTabChange((kind, id) => {
+  if (kind === 'campaign' && id in steadings.current) void steadings.load(id)
+  if (kind === 'everything') for (const campaignId of Object.keys(steadings.current)) void steadings.load(campaignId)
+})

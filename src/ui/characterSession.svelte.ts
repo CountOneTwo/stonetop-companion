@@ -4,10 +4,11 @@ import type { CharacterChange } from '../core/characters'
 import { setValueKeepingName } from '../core/characters'
 import type { BlockValue, Character } from '../core/model'
 import { getEntry } from '../content/library'
-import { applyCharacterChange } from '../storage/characterStore'
+import { applyCharacterChange, loadCharacter } from '../storage/characterStore'
 import type { SheetContext } from './blocks/sheetContext'
 import { database } from './database'
 import { saving } from './saveStatus.svelte'
+import { onOtherTabChange, reloadWhenIdle } from './otherTabs'
 
 export class CharacterSession implements SheetContext {
   character: Character = $state.raw()!
@@ -15,6 +16,12 @@ export class CharacterSession implements SheetContext {
   saveError: string | undefined = $state()
   readonly readonly = false
   private saving: Promise<void> = Promise.resolve()
+  /** Saves not finished yet. */
+  private pending = 0
+  /** Whether changes are still being saved. */
+  get busy(): boolean {
+    return this.pending > 0
+  }
 
   constructor(character: Character) {
     this.character = character
@@ -38,8 +45,9 @@ export class CharacterSession implements SheetContext {
     if (!list.length) return
     this.character = list[list.length - 1].character
     for (const change of list) {
+      this.pending++
       this.saving = this.saving
-        .then(() => saving('character', () => applyCharacterChange(database, change)))
+        .then(() => saving('character', () => applyCharacterChange(database, change), ['character', change.character.id]))
         .then(() => {
           // Saving works again: the message goes away.
           if (this.saveError) this.saveError = undefined
@@ -47,6 +55,22 @@ export class CharacterSession implements SheetContext {
         .catch((error: unknown) => {
           this.saveError = String(error)
         })
+        .finally(() => this.pending--)
     }
+  }
+
+  /**
+   * Follows changes made to this character in another open copy of the app (review 2026-12-09,
+   * finding 4): reads it again once nothing here is waiting to be saved. Call what it returns to stop.
+   */
+  followOtherTabs(): () => void {
+    return onOtherTabChange((kind, id) => {
+      if (kind !== 'everything' && (kind !== 'character' || id !== this.character.id)) return
+      reloadWhenIdle(() => this.pending > 0, () => {
+        loadCharacter(database, this.character.id).then((fresh) => {
+          if (fresh && this.pending === 0) this.character = fresh
+        }).catch(() => {})
+      })
+    })
   }
 }

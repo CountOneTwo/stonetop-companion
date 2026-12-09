@@ -82,6 +82,7 @@
   let releaseFight = () => {}
   let releaseNotes = () => {}
   let releaseOpener = () => {}
+  let releaseFollow = () => {}
   let closed = false
   onDestroy(() => {
     closed = true
@@ -89,6 +90,7 @@
     releaseFight()
     releaseNotes()
     releaseOpener()
+    releaseFollow()
   })
   const place = $derived(siblings.findIndex((s) => s.id === characterId))
   const flip = (by: number) => goInstead({ screen: 'character', characterId: siblings[(place + by + siblings.length) % siblings.length].id })
@@ -97,6 +99,10 @@
     const character = await loadCharacter(database, characterId)
     if (character) {
       session = new CharacterSession(character)
+      // Changes made to it in another open copy of the app show here (review 2026-12-09, finding 4).
+      const follow = session.followOtherTabs()
+      if (closed) follow()
+      else releaseFollow = follow
       // Steading rolls are prefilled from the campaign's steading (step 8.3).
       void steadings.load(character.campaignId)
       // In a campaign you run, ‹ › flip through its characters (step 6.1), in the overview's order.

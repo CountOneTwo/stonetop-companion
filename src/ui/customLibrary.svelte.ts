@@ -7,6 +7,7 @@ import { customEntries } from '../content/library'
 import { deleteLibraryEntry, listLibraryEntries, saveLibraryEntry } from '../storage/libraryStore'
 import { database } from './database'
 import { saving } from './saveStatus.svelte'
+import { onOtherTabChange } from './otherTabs'
 
 export const customLibrary = $state<{ entries: Entry[]; version: number }>({ entries: [], version: 0 })
 
@@ -34,14 +35,19 @@ export async function reloadCustomLibrary(): Promise<void> {
 /** Saves a new or changed custom entry. */
 export async function saveCustom(entry: Entry): Promise<void> {
   const plain = $state.snapshot(entry) as Entry
-  await saving('library', () => saveLibraryEntry(database, plain))
+  await saving('library', () => saveLibraryEntry(database, plain), ['library'])
   customEntries.set(plain.id, plain)
   refresh()
 }
 
 /** Deletes a custom entry (characters that use it keep their ticks; the entry just isn't shown). */
 export async function deleteCustom(id: string): Promise<void> {
-  await saving('library', () => deleteLibraryEntry(database, id))
+  await saving('library', () => deleteLibraryEntry(database, id), ['library'])
   customEntries.delete(id)
   refresh()
 }
+
+// Changed in another open copy of the app (review 2026-12-09, finding 4).
+onOtherTabChange((kind) => {
+  if (kind === 'library' || kind === 'everything') void reloadCustomLibrary()
+})

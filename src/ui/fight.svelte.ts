@@ -7,6 +7,7 @@ import type { Campaign, Entry } from '../core/model'
 import { addOpponents, type Opponent } from '../core/opponents'
 import { database } from './database'
 import { saving } from './saveStatus.svelte'
+import { onOtherTabChange, reloadWhenIdle } from './otherTabs'
 
 class Fight {
   campaign: Campaign | undefined = $state.raw()
@@ -21,7 +22,17 @@ class Fight {
     const owner = {}
     this.owner = owner
     this.campaign = campaign
+    // Changed in another open copy of the app (review 2026-12-09, finding 4): read it again.
+    const stop = onOtherTabChange((kind, id) => {
+      if (kind !== 'everything' && (kind !== 'campaign' || id !== campaign.id)) return
+      reloadWhenIdle(() => this.pending > 0, () => {
+        database.campaigns.get(campaign.id).then((fresh) => {
+          if (fresh && this.owner === owner && this.pending === 0) this.campaign = fresh
+        }).catch(() => {})
+      })
+    })
     return () => {
+      stop()
       // The next screen may have opened its own already: only let go of this one.
       if (this.owner !== owner) return
       this.owner = undefined
@@ -35,6 +46,8 @@ class Fight {
 
   /** Changes the campaign (opponents, boards) and saves it. Saves run one after the other, in order. */
   private saving: Promise<void> = Promise.resolve()
+  /** Saves not finished yet. */
+  private pending = 0
   change(update: { opponents?: Opponent[]; boards?: Board[] }): Promise<void> {
     if (!this.campaign) return Promise.resolve()
     this.campaign = updateCampaign(this.campaign, JSON.parse(JSON.stringify(update)))
@@ -42,7 +55,12 @@ class Fight {
     const changed = JSON.parse(JSON.stringify(update)) as typeof update
     // Only the fields changed (step 8.3): the steading, saved on its own, stays as it is.
     // A failure is shown on screen (saveStatus); the next change tries again.
-    this.saving = this.saving.then(() => saving('campaign', () => database.campaigns.update(id, { ...changed, updatedAt }))).then(() => {}).catch(() => {})
+    this.pending++
+    this.saving = this.saving
+      .then(() => saving('campaign', () => database.campaigns.update(id, { ...changed, updatedAt }), ['campaign', id]))
+      .then(() => {})
+      .catch(() => {})
+      .finally(() => this.pending--)
     return this.saving
   }
 

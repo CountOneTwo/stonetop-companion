@@ -4,6 +4,7 @@
 // version in another tab, or by iOS after a long time in the background); if it still fails, the
 // banner at the bottom of every screen (SaveBanner) says what wasn't saved.
 import { database } from './database'
+import { announceChange, type ChangedKind } from './otherTabs'
 
 export type SaveProblem = { what: string; error: string }
 
@@ -23,16 +24,21 @@ const connectionLost = (error: unknown) => error instanceof Error && /DatabaseCl
 
 /**
  * Runs a save; if the database connection was lost, reopens it and tries once more. A failure that
- * remains is shown (`what`: what wasn't saved, e.g. "notes") and passed on.
+ * remains is shown (`what`: what wasn't saved, e.g. "notes") and passed on. Once saved, other open
+ * copies of the app are told what changed (`changed`: ui/otherTabs.ts).
  */
-export async function saving<T>(what: string, save: () => Promise<T>): Promise<T> {
+export async function saving<T>(what: string, save: () => Promise<T>, changed?: [ChangedKind, string?]): Promise<T> {
+  const saved = (result: T) => {
+    if (changed) announceChange(...changed)
+    return result
+  }
   try {
-    return await save()
+    return saved(await save())
   } catch (first) {
     if (connectionLost(first)) {
       try {
         if (!database.isOpen()) await database.open()
-        return await save()
+        return saved(await save())
       } catch (second) {
         reportSaveProblem(what, second)
         throw second

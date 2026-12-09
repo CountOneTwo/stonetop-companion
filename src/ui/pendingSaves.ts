@@ -11,6 +11,11 @@ export function flushPendingSaves(): void {
   for (const flush of [...waiting]) flush()
 }
 
+/** Whether anything typed is still waiting to be saved. */
+export function hasPendingSaves(): boolean {
+  return waiting.size > 0
+}
+
 /** Keeps a save that is waiting so it isn't lost when the page goes away; call what it returns once it ran. */
 export function holdPendingSave(flush: () => void): () => void {
   waiting.add(flush)

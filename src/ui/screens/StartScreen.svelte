@@ -27,6 +27,7 @@
   import { giveToCharacter, readLibraryText, takeInEntries } from '../libraryFiles'
   import BookText from '../blocks/BookText.svelte'
   import { changeTimes } from '../../core/backup'
+  import { announceChange, onOtherTabChange } from '../otherTabs'
   import { applyBackupRestore, exportBackup, readBackupRestore, type BackupRestore } from '../backupFiles'
 
   let campaigns: { campaign: Campaign; characters: Character[] }[] = $state.raw([])
@@ -43,6 +44,13 @@
     loaded = true
   }
   onMount(reload)
+  /** After a change here: other open copies of the app are told (review 2026-12-09, finding 4). */
+  async function changed() {
+    announceChange('everything')
+    await reload()
+  }
+  // …and a change made in one of them shows here.
+  onMount(() => onOtherTabChange(() => void reload()))
 
   // The "new campaign" / "rename campaign" window.
   let campaignDialogOpen = $state(false)
@@ -60,12 +68,12 @@
     const name = campaignName.trim()
     await saveCampaign(database, editedCampaign ? updateCampaign(editedCampaign, { name, role: campaignRole }) : createCampaign(name, campaignRole))
     askToKeepData()
-    await reload()
+    await changed()
   }
   async function removeCampaign(campaign: Campaign, count: number) {
     if (!confirm(t('campaign.deleteConfirm', { name: campaign.name, count }))) return
     await deleteCampaign(database, campaign.id)
-    await reload()
+    await changed()
   }
 
   // The "new character" window.
@@ -89,19 +97,19 @@
   }
   async function duplicate(character: Character) {
     await saveCharacter(database, duplicateCharacter(character, t('character.copyName', { name: character.name })))
-    await reload()
+    await changed()
   }
   async function remove(character: Character) {
     if (!confirm(t('character.deleteConfirm', { name: character.name }))) return
     await deleteCharacter(database, character.id)
-    await reload()
+    await changed()
   }
 
   // Export and import (step 2.3).
   const allCharacters = $derived(campaigns.flatMap((c) => c.characters))
   async function backUpAll() {
     await exportBackup()
-    await reload()
+    await changed()
   }
   // Exporting one character: with session notes of their own, a tick offers to include them (off).
   let exporting: Character | undefined = $state.raw()
@@ -189,7 +197,7 @@
     }
     backupRestore = undefined
     askToKeepData()
-    await reload()
+    await changed()
   }
   // Import campaign over what's here: per character, a tick to keep the one on this device.
   let campaignImport: CampaignImport | undefined = $state.raw()
@@ -200,7 +208,7 @@
     const campaign = await applyCampaignImport(read, keep)
     importMessage = t('campaignFile.imported', { name: campaign.name })
     askToKeepData()
-    await reload()
+    await changed()
   }
   // Entries from a library file or given by the GM (step 6.6): into the library, or onto a character.
   let takeIn: { entries: Entry[]; given: boolean; revealed: boolean } | undefined = $state.raw()
@@ -219,7 +227,7 @@
     }
     takeIn = undefined
     askToKeepData()
-    await reload()
+    await changed()
   }
 
   async function finishImport(campaignId: string) {
@@ -229,7 +237,7 @@
     pickedFile = undefined
     if (fileInput) fileInput.value = ''
     askToKeepData()
-    await reload()
+    await changed()
   }
 </script>
 

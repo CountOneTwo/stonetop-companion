@@ -45,6 +45,7 @@
   import { customLibrary } from '../customLibrary.svelte'
   import { startMonster } from '../monsters'
   import { exportCampaign } from '../campaignFiles'
+  import { announceChange, onOtherTabChange, reloadWhenIdle } from '../otherTabs'
 
   let { campaignId }: { campaignId: string } = $props()
   let campaign: Campaign | undefined = $state.raw()
@@ -79,6 +80,13 @@
     loaded = true
   }
   onMount(reload)
+  // Changed in another open copy of the app (review 2026-12-09, finding 4): its characters, read again.
+  onMount(() =>
+    onOtherTabChange((kind, id) => {
+      if (kind === 'everything' || (kind === 'character' && sessions.some((s) => s.character.id === id)) || (kind === 'campaign' && id === campaignId))
+        reloadWhenIdle(() => sessions.some((s) => s.busy), () => void reload())
+    }),
+  )
   // The GM's own rolls (opponents' damage), kept apart from any character's.
   onMount(() => dice.open(`gm:${campaignId}`))
   // The steading's Prosperity goes into the players' weapons (9.7).
@@ -198,6 +206,7 @@
     message = 'error' in result ? result.error : t('import.done', { count: result.imported })
     if (fileInput) fileInput.value = ''
     askToKeepData()
+    announceChange('everything')
     await reload()
   }
 </script>

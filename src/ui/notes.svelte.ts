@@ -8,6 +8,7 @@ import { deleteNote, listCharacterNotes, listGmNotes, saveNote } from '../storag
 import { database } from './database'
 import { finder } from './finderState.svelte'
 import { saving } from './saveStatus.svelte'
+import { onOtherTabChange, reloadWhenIdle } from './otherTabs'
 
 type Scope = { campaignId: string; owner: NoteOwner }
 
@@ -36,6 +37,17 @@ class Notes {
   }
   private holder: object | undefined
   private saving: Promise<void> = Promise.resolve()
+  /** Saves not finished yet. */
+  private pending = 0
+  private queue(save: () => Promise<unknown>): Promise<void> {
+    this.pending++
+    this.saving = this.saving
+      .then(() => saving('notes', save, ['notes', this.scope?.campaignId ?? '']))
+      .then(() => {})
+      .catch(() => {})
+      .finally(() => this.pending--)
+    return this.saving
+  }
 
   /** A screen opens its notes; call what it returns when it closes. */
   open(scope: Scope): () => void {
@@ -47,7 +59,18 @@ class Notes {
     load.then((list) => {
       if (this.holder === holder) this.list = list
     }).catch(() => {})
+    // Changed in another open copy of the app (review 2026-12-09, finding 4): read them again.
+    const stop = onOtherTabChange((kind, id) => {
+      if (kind !== 'everything' && (kind !== 'notes' || id !== scope.campaignId)) return
+      reloadWhenIdle(() => this.pending > 0, () => {
+        const again = scope.owner.type === 'gm' ? listGmNotes(database, scope.campaignId) : listCharacterNotes(database, scope.owner.characterId)
+        again.then((list) => {
+          if (this.holder === holder && this.pending === 0) this.list = list
+        }).catch(() => {})
+      })
+    })
     return () => {
+      stop()
       if (this.holder !== holder) return
       this.holder = undefined
       this.scope = undefined
@@ -72,8 +95,7 @@ class Notes {
   private put(note: Note): Promise<void> {
     const plain: Note = JSON.parse(JSON.stringify(note))
     this.list = this.list.some((n) => n.id === plain.id) ? this.list.map((n) => (n.id === plain.id ? plain : n)) : [...this.list, plain]
-    this.saving = this.saving.then(() => saving('notes', () => saveNote(database, plain))).catch(() => {})
-    return this.saving
+    return this.queue(() => saveNote(database, plain))
   }
 
   /** "+ New session note": today's, titled by the date until you give it one. */
@@ -101,8 +123,7 @@ class Notes {
 
   async remove(id: string): Promise<void> {
     this.list = this.list.filter((n) => n.id !== id)
-    this.saving = this.saving.then(() => saving('notes', () => deleteNote(database, id))).catch(() => {})
-    await this.saving
+    await this.queue(() => deleteNote(database, id))
   }
 }
 

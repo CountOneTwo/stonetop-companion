@@ -82,7 +82,7 @@
         ],
         links: [],
       }
-      saving('library', () => saveLibraryEntry(database, entry)).catch(() => {})
+      saving('library', () => saveLibraryEntry(database, entry), ['library']).catch(() => {})
     }
   }
   function clear() {
