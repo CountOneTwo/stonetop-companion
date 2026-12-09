@@ -1,7 +1,6 @@
 // Exporting characters to a file and importing them again, for the start screen (step 2.3).
 // The file format itself is in core/characterFile.ts.
 import { CharacterFileError, exportFileName, makeCharacterFile, prepareImport, readCharacterFile } from '../core/characterFile'
-import { nowText } from '../core/ids'
 import type { Character, Note } from '../core/model'
 import { customEntriesUsed } from '../core/libraryEntries'
 import { getEntry } from '../content/library'
@@ -11,7 +10,6 @@ import { loadCharacter, saveCharacter } from '../storage/characterStore'
 import { listCharacterNotes, saveNote } from '../storage/noteStore'
 import { t } from '../texts/texts'
 import { database } from './database'
-import { savePref } from './devicePrefs'
 
 /** Device setting: when everything was last exported (for the backup reminder). */
 export const lastBackupPref = 'last-backup'
@@ -31,16 +29,14 @@ export function download(fileName: string, text: string): void {
 }
 
 /**
- * Exports characters with the custom entries they use. Exporting all of them counts as a backup. A
- * player's session notes are private (step 6.7, INTERFACE.md C1): they stay out of a character file,
- * except in your own backup of everything, or when you tick "Include my session notes" (decided
- * 2026-12-07, the user; off by default).
+ * Exports characters with the custom entries they use. A player's session notes are private (step 6.7,
+ * INTERFACE.md C1): they stay out of a character file unless you tick "Include my session notes"
+ * (decided 2026-12-07, the user; off by default). The backup of everything is ui/backupFiles.ts.
  */
-export async function exportCharacters(characters: Character[], isBackup: boolean, withNotes = false): Promise<void> {
-  const notes: Note[] = isBackup || withNotes ? (await Promise.all(characters.map((c) => listCharacterNotes(database, c.id)))).flat() : []
-  const name = isBackup ? `backup-${nowText().slice(0, 10)}` : characters.length === 1 ? characters[0].name : 'characters'
+export async function exportCharacters(characters: Character[], withNotes = false): Promise<void> {
+  const notes: Note[] = withNotes ? (await Promise.all(characters.map((c) => listCharacterNotes(database, c.id)))).flat() : []
+  const name = characters.length === 1 ? characters[0].name : 'characters'
   download(exportFileName(name), makeCharacterFile(characters, notes, customEntriesUsed(characters, getEntry)))
-  if (isBackup) savePref(lastBackupPref, nowText())
 }
 
 /** Whether a character has session notes of their own (then exporting offers to include them). */

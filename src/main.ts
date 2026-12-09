@@ -10,6 +10,8 @@ import { loadCustomLibrary } from './ui/customLibrary.svelte'
 import { reportSaveProblem } from './ui/saveStatus.svelte'
 import { registerSW } from 'virtual:pwa-register'
 import { updateReady } from './ui/appUpdate.svelte'
+import { pruneChangeLog } from './storage/characterStore'
+import { database } from './ui/database'
 
 // Something that went wrong in the background is shown, not just lost in the console (review 2026-12-09, finding 5).
 window.addEventListener('unhandledrejection', (event) => reportSaveProblem('unexpected', event.reason))
@@ -32,3 +34,6 @@ fontMode.start()
 
 // Your library's custom entries first, so every screen can find them (step 5.4).
 loadCustomLibrary().then(() => mount(App, { target: document.getElementById('app')! }))
+
+// A while after starting, the change log is trimmed (review 2026-12-09, finding 10).
+setTimeout(() => void pruneChangeLog(database).catch(() => {}), 10_000)

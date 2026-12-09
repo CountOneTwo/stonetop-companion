@@ -1,7 +1,7 @@
 // Checks saving on the device (src/storage/). Uses a stand-in browser database,
 // and a fresh database for every test, so tests never see each other's data.
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
-import { setBlockValue } from '../../src/core/characters'
+import { setBlockValue, setLastTab } from '../../src/core/characters'
 import { createCampaign } from '../../src/core/campaigns'
 import { createNote } from '../../src/core/notes'
 import type { Entry } from '../../src/core/model'
@@ -11,6 +11,7 @@ import {
   deleteCharacter,
   listCharacterChanges,
   listCharacters,
+  pruneChangeLog,
   loadCharacter,
   saveCharacter,
 } from '../../src/storage/characterStore'
@@ -226,5 +227,34 @@ describe('renamed content ids (review 2026-12-09, finding 3)', () => {
     const loaded = await loadCharacter(database, character.id)
     expect(loaded?.values['insert/initiates-of-danu#gwendyl/line-2']).toEqual(['a-big-family', 'has-taken-you-in'])
     expect((await listCharacters(database, character.campaignId))[0].values['insert/initiates-of-danu#gwendyl/line-2']).toEqual(['a-big-family', 'has-taken-you-in'])
+  })
+})
+
+describe('the change log (review 2026-12-09, finding 10)', () => {
+  it('leaves out tab switches, and goes with its character or campaign', async () => {
+    const { campaign, character } = exampleCampaignWithCharacter()
+    await saveCampaign(database, campaign)
+    await saveCharacter(database, character)
+    await applyCharacterChange(database, setLastTab(character, 'moves'))
+    expect(await listCharacterChanges(database, character.id)).toEqual([])
+    expect((await loadCharacter(database, character.id))?.lastTab).toBe('moves')
+    await applyCharacterChange(database, setBlockValue(character, 'x#y', true))
+    expect(await listCharacterChanges(database, character.id)).toHaveLength(1)
+    await deleteCampaign(database, campaign.id)
+    expect(await database.changes.count()).toBe(0)
+  })
+
+  it('keeps only the newest changes of each character, and none of characters gone', async () => {
+    const { character } = exampleCampaignWithCharacter()
+    await saveCharacter(database, character)
+    let current = character
+    for (let i = 0; i < 5; i++) {
+      const result = setBlockValue(current, `x#n${i}`, i)
+      current = result.character
+      await applyCharacterChange(database, result)
+    }
+    await database.changes.add({ id: 'orphan', at: '2026-01-01T00:00:00.000Z', recordType: 'character', recordId: 'gone', action: 'set-value', path: 'x', before: 1, after: 2 })
+    expect(await pruneChangeLog(database, 3)).toBe(3)
+    expect((await listCharacterChanges(database, character.id)).map((c) => c.path)).toEqual(['x#n2', 'x#n3', 'x#n4'])
   })
 })

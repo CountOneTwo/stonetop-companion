@@ -1,6 +1,6 @@
 // Saving and loading characters. Changes go through applyCharacterChange,
 // which saves the character and its change log entry together.
-import type { CharacterChange } from '../core/characters'
+import { unloggedActions, type CharacterChange } from '../core/characters'
 import type { Change, Character } from '../core/model'
 import type { AppDatabase } from './database'
 import { migrateCharacter } from '../core/idMigration'
@@ -25,12 +25,38 @@ export async function listCharacters(database: AppDatabase, campaignId: string):
   return characters.sort((a, b) => a.name.localeCompare(b.name))
 }
 
-/** Saves a changed character and records the change, both or neither. */
+/** Saves a changed character and records the change, both or neither (a tab switch isn't recorded). */
 export async function applyCharacterChange(database: AppDatabase, result: CharacterChange): Promise<void> {
   await database.transaction('rw', database.characters, database.changes, async () => {
     await database.characters.put(result.character)
-    await database.changes.add(result.change)
+    if (!unloggedActions.has(result.change.action)) await database.changes.add(result.change)
   })
+}
+
+/** How many changes are kept per character; older ones are dropped (pruneChangeLog). */
+export const changesKept = 2000
+
+/**
+ * Keeps the change log from only growing (code review 2026-12-09, finding 10): drops the changes of
+ * characters that no longer exist, and all but the newest `keep` of each character. Nothing reads
+ * the log yet; sync (SYNC.md 3) will need the recent changes only. Returns how many were dropped.
+ */
+export async function pruneChangeLog(database: AppDatabase, keep = changesKept): Promise<number> {
+  let dropped = 0
+  const recordIds = (await database.changes.orderBy('recordId').uniqueKeys()) as string[]
+  for (const recordId of recordIds) {
+    const changes = database.changes.where('recordId').equals(recordId)
+    if (!(await database.characters.get(recordId))) {
+      dropped += await changes.delete()
+      continue
+    }
+    const count = await changes.count()
+    if (count <= keep) continue
+    const oldest = (await changes.toArray()).sort((a, b) => a.at.localeCompare(b.at)).slice(0, count - keep)
+    await database.changes.bulkDelete(oldest.map((c) => c.id))
+    dropped += oldest.length
+  }
+  return dropped
 }
 
 /** The recorded changes of one character, oldest first. */
@@ -39,10 +65,11 @@ export async function listCharacterChanges(database: AppDatabase, characterId: s
   return changes.sort((a, b) => a.at.localeCompare(b.at))
 }
 
-/** Deletes a character with its own notes. The screen asks first (INTERFACE.md C0). */
+/** Deletes a character with its own notes and its change log. The screen asks first (INTERFACE.md C0). */
 export async function deleteCharacter(database: AppDatabase, characterId: string): Promise<void> {
-  await database.transaction('rw', database.characters, database.notes, async () => {
+  await database.transaction('rw', database.characters, database.notes, database.changes, async () => {
     await database.notes.where('owner.characterId').equals(characterId).delete()
+    await database.changes.where('recordId').equals(characterId).delete()
     await database.characters.delete(characterId)
   })
 }

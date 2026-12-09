@@ -28,6 +28,7 @@
   import BookText from '../blocks/BookText.svelte'
   import { changeTimes } from '../../core/backup'
   import { announceChange, onOtherTabChange } from '../otherTabs'
+  import { forgetPrefsOf } from '../devicePrefs'
   import { applyBackupRestore, exportBackup, readBackupRestore, type BackupRestore } from '../backupFiles'
 
   let campaigns: { campaign: Campaign; characters: Character[] }[] = $state.raw([])
@@ -72,7 +73,9 @@
   }
   async function removeCampaign(campaign: Campaign, count: number) {
     if (!confirm(t('campaign.deleteConfirm', { name: campaign.name, count }))) return
+    const characterIds = (campaigns.find((c) => c.campaign.id === campaign.id)?.characters ?? []).map((c) => c.id)
     await deleteCampaign(database, campaign.id)
+    for (const id of [campaign.id, ...characterIds]) forgetPrefsOf(id)
     await changed()
   }
 
@@ -102,6 +105,7 @@
   async function remove(character: Character) {
     if (!confirm(t('character.deleteConfirm', { name: character.name }))) return
     await deleteCharacter(database, character.id)
+    forgetPrefsOf(character.id)
     await changed()
   }
 
@@ -116,7 +120,7 @@
   let exportOpen = $state(false)
   let exportNotes = $state(false)
   async function exportOne(character: Character) {
-    if (!(await hasNotes(character.id))) return exportCharacters([character], false)
+    if (!(await hasNotes(character.id))) return exportCharacters([character])
     exporting = character
     exportNotes = false
     exportOpen = true
@@ -354,7 +358,7 @@
   </label>
 </Dialog>
 
-<Dialog title={t('export.title', { name: exporting?.name || t('character.unnamed') })} bind:open={exportOpen} confirmLabel={t('export.confirm')} onconfirm={() => exporting && exportCharacters([exporting], false, exportNotes)}>
+<Dialog title={t('export.title', { name: exporting?.name || t('character.unnamed') })} bind:open={exportOpen} confirmLabel={t('export.confirm')} onconfirm={() => exporting && exportCharacters([exporting], exportNotes)}>
   <label class="radio"><input type="checkbox" bind:checked={exportNotes} /> {t('export.withNotes')}</label>
   <p class="hint">{t('export.notesHint')}</p>
 </Dialog>

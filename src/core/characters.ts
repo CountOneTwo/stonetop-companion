@@ -156,7 +156,13 @@ export function setCreationStep(character: Character, step: number | undefined):
   return recordChange(character, step === undefined ? rest : { ...rest, creationStep: step }, 'set-creation-step', 'creationStep', character.creationStep, step)
 }
 
-/** Remembers which tab was open last (INTERFACE.md A2). */
+/**
+ * Changes that are saved but not written to the change log: which tab is open is a view choice, and
+ * logging every tab switch only filled the log (code review 2026-12-09, finding 10).
+ */
+export const unloggedActions: ReadonlySet<string> = new Set(['set-tab'])
+
+/** Remembers which tab was open last (INTERFACE.md A2). Not logged (unloggedActions). */
 export function setLastTab(character: Character, tab: CharacterTab): CharacterChange {
   return recordChange(character, { ...character, lastTab: tab }, 'set-tab', 'lastTab', character.lastTab, tab)
 }

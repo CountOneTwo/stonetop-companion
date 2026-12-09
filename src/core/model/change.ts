@@ -1,6 +1,7 @@
 // A change: one small edit, recorded as it happens ("HP set to 14").
-// Kept in a change log on the device. It's what undo (INTERFACE.md C0) and
-// later sync (SYNC.md 3) build on.
+// Kept in a change log on the device, for later sync (SYNC.md 3) to build on. Nothing reads it yet:
+// Undo (INTERFACE.md C0) keeps what it needs itself. Tab switches aren't logged, and the log is
+// trimmed (storage/characterStore.ts pruneChangeLog; code review 2026-12-09, findings 10 and 13).
 
 export type ChangedRecordType = 'campaign' | 'character' | 'note' | 'entry'
 
