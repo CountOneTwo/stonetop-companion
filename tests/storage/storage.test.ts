@@ -184,3 +184,37 @@ describe('database version 2 (step 6.7)', () => {
     await upgraded.delete()
   })
 })
+
+describe('backup of everything (review 2026-12-09, finding 1)', () => {
+  it('a whole device goes out and comes back on an empty one, all or nothing', async () => {
+    const { makeBackupFile, readBackupFile, recordsToRestore } = await import('../../src/core/backup')
+    const { idsHere, readEverything, writeEverything } = await import('../../src/storage/backupStore')
+    const { campaign, character } = exampleCampaignWithCharacter()
+    const run = { ...createCampaign('GM table', 'run'), boards: [{ id: 'b1', name: 'Map', group: '', cards: [], lines: [] }] }
+    await saveCampaign(database, campaign)
+    await saveCampaign(database, run)
+    await saveCharacter(database, character)
+    await saveNote(database, createNote(run.id, { type: 'gm' }, 'GM', '2026-12-01'))
+    await saveNote(database, createNote(campaign.id, { type: 'character', characterId: character.id }, 'Mine', '2026-12-02'))
+    const entry: Entry = { id: 'item/custom-1', kind: 'item', source: { type: 'custom' }, name: { en: 'Unused rope' }, tags: [], links: [], blocks: [] }
+    await saveLibraryEntry(database, entry)
+
+    const text = makeBackupFile(await readEverything(database))
+    const other = openDatabase(`${database.name}-other`)
+    try {
+      const { exportedAt: _, ...read } = readBackupFile(text)
+      await writeEverything(other, recordsToRestore(read, await idsHere(other), 'keep'))
+      expect((await listCampaigns(other)).map((c) => c.name).sort()).toEqual(['GM table', 'Winter in Stonetop'])
+      expect((await loadCampaign(other, run.id))?.boards?.[0].name).toBe('Map')
+      expect((await loadCharacter(other, character.id))?.campaignId).toBe(campaign.id)
+      expect(await listGmNotes(other, run.id)).toHaveLength(1)
+      expect(await listCharacterNotes(other, character.id)).toHaveLength(1)
+      expect((await listLibraryEntries(other)).map((e) => e.id)).toEqual(['item/custom-1'])
+      // Restoring again with "keep" changes nothing; everything is already there.
+      const again = recordsToRestore(read, await idsHere(other), 'keep')
+      expect(again.campaigns.length + again.characters.length + again.notes.length + again.library.length).toBe(0)
+    } finally {
+      await other.delete()
+    }
+  })
+})

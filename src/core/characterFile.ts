@@ -4,6 +4,7 @@
 import { newId, nowText } from './ids'
 import type { Character, Entry, Note } from './model'
 import { isCustomEntry } from './libraryEntries'
+import { completeNote, isCharacter, isNote } from './records'
 
 /** What the file says it is, so other files are refused. */
 export const characterFileFormat = 'stonetop-companion/characters'
@@ -48,16 +49,6 @@ export class CharacterFileError extends Error {
   }
 }
 
-function isCharacter(value: unknown): value is Character {
-  const c = value as Character
-  return (
-    typeof c === 'object' && c !== null &&
-    typeof c.id === 'string' && typeof c.name === 'string' && typeof c.playbookId === 'string' &&
-    typeof c.values === 'object' && c.values !== null && !Array.isArray(c.values) &&
-    Array.isArray(c.insertIds) && Array.isArray(c.inventory)
-  )
-}
-
 /** Reads a file's text; throws a CharacterFileError when it isn't a character file this app can read. */
 export function readCharacterFile(text: string): { characters: Character[]; notes: Note[]; library: Entry[] } {
   let data: Partial<CharacterFile>
@@ -69,9 +60,10 @@ export function readCharacterFile(text: string): { characters: Character[]; note
   if (data?.format !== characterFileFormat) throw new CharacterFileError('not-a-character-file')
   if (typeof data.version !== 'number' || data.version > characterFileVersion) throw new CharacterFileError('newer-version')
   if (!Array.isArray(data.characters) || !data.characters.every(isCharacter)) throw new CharacterFileError('damaged')
+  if (data.notes !== undefined && (!Array.isArray(data.notes) || !data.notes.every(isNote))) throw new CharacterFileError('damaged')
   return {
     characters: data.characters,
-    notes: Array.isArray(data.notes) ? data.notes : [],
+    notes: Array.isArray(data.notes) ? data.notes.map(completeNote) : [],
     // Entries that are not readable custom entries are left out rather than refusing the characters.
     library: Array.isArray(data.library) ? data.library.filter(isCustomEntry) : [],
   }

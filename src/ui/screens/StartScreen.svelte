@@ -26,14 +26,20 @@
   import { applyCampaignImport, readCampaignImport, type CampaignImport } from '../campaignFiles'
   import { giveToCharacter, readLibraryText, takeInEntries } from '../libraryFiles'
   import BookText from '../blocks/BookText.svelte'
+  import { changeTimes } from '../../core/backup'
+  import { applyBackupRestore, exportBackup, readBackupRestore, type BackupRestore } from '../backupFiles'
 
   let campaigns: { campaign: Campaign; characters: Character[] }[] = $state.raw([])
   let loaded = $state(false)
+  /** When something on the device was first made and last changed, for the backup reminder. */
+  let times: { firstChangeAt?: string; lastChangeAt?: string } = $state.raw({})
 
   /** Reads everything from the device again (after each change). */
   async function reload() {
     const list = await listCampaigns(database)
     campaigns = await Promise.all(list.map(async (campaign) => ({ campaign, characters: await listCharacters(database, campaign.id) })))
+    const notes = await database.notes.toArray()
+    times = changeTimes([...list, ...campaigns.flatMap((c) => c.characters), ...notes])
     loaded = true
   }
   onMount(reload)
@@ -94,7 +100,7 @@
   // Export and import (step 2.3).
   const allCharacters = $derived(campaigns.flatMap((c) => c.characters))
   async function backUpAll() {
-    await exportCharacters(allCharacters, true)
+    await exportBackup()
     await reload()
   }
   // Exporting one character: with session notes of their own, a tick offers to include them (off).
@@ -122,6 +128,18 @@
     if (!file) return
     const text = await file.text()
     const kind = fileKind(text)
+    if (kind === 'backup') {
+      const read = await readBackupRestore(text)
+      if (fileInput) fileInput.value = ''
+      if ('error' in read) {
+        importMessage = read.error
+        return
+      }
+      backupRestore = read
+      restoreMode = 'keep'
+      restoreOpen = true
+      return
+    }
     if (kind === 'campaign') {
       const read = await readCampaignImport(text)
       if (fileInput) fileInput.value = ''
@@ -156,6 +174,22 @@
     }
     importCampaignId = campaigns[0].campaign.id
     importDialogOpen = true
+  }
+  // Restoring a backup of everything (review 2026-12-09, finding 1): one question when some of it is here already.
+  let backupRestore: BackupRestore | undefined = $state.raw()
+  let restoreOpen = $state(false)
+  let restoreMode: 'keep' | 'replace' = $state('keep')
+  async function finishRestore() {
+    if (!backupRestore) return
+    try {
+      const count = await applyBackupRestore(backupRestore, restoreMode)
+      importMessage = t('backupFile.restored', { count })
+    } catch (error) {
+      importMessage = `${t('backupFile.error.damaged')} ${String(error)}`
+    }
+    backupRestore = undefined
+    askToKeepData()
+    await reload()
   }
   // Import campaign over what's here: per character, a tick to keep the one on this device.
   let campaignImport: CampaignImport | undefined = $state.raw()
@@ -203,7 +237,7 @@
   <TopBar title={t('app.title')} />
 
   <main class="content">
-    <BackupReminder characters={allCharacters} onbackup={backUpAll} />
+    <BackupReminder {times} onbackup={backUpAll} />
     {#if importMessage}<p class="message" role="status">{importMessage}</p>{/if}
     {#if loaded && campaigns.length === 0}
       <div class="empty">
@@ -244,7 +278,7 @@
       <button type="button" class="primary" onclick={() => openCampaignDialog()}>+ {t('campaign.new')}</button>
       <button type="button" class="secondary" onclick={() => fileInput?.click()}>{t('import.button')}</button>
       <button type="button" class="secondary" onclick={() => fileInput?.click()}>{t('campaignFile.import')}</button>
-      {#if allCharacters.length}<button type="button" class="secondary" onclick={backUpAll}>{t('backup.all')}</button>{/if}
+      {#if campaigns.length || customLibrary.entries.length}<button type="button" class="secondary" onclick={backUpAll}>{t('backup.all')}</button>{/if}
       <input bind:this={fileInput} type="file" accept=".json,application/json" hidden onchange={(event) => filePicked(event.currentTarget.files?.[0])} />
     </div>
 
@@ -302,6 +336,20 @@
 <Dialog title={t('export.title', { name: exporting?.name || t('character.unnamed') })} bind:open={exportOpen} confirmLabel={t('export.confirm')} onconfirm={() => exporting && exportCharacters([exporting], false, exportNotes)}>
   <label class="radio"><input type="checkbox" bind:checked={exportNotes} /> {t('export.withNotes')}</label>
   <p class="hint">{t('export.notesHint')}</p>
+</Dialog>
+
+<Dialog title={t('backupFile.restoreTitle')} bind:open={restoreOpen} confirmLabel={t('backupFile.restore')} onconfirm={finishRestore}>
+  {#if backupRestore}
+    {@const c = backupRestore.content}
+    <p>{t('backupFile.restoreIntro', { date: backupRestore.exportedAt?.slice(0, 10) ?? '?', campaigns: c.campaigns.length, characters: c.characters.length, notes: c.notes.length, library: c.library.length })}</p>
+    {#if backupRestore.clashing}
+      <fieldset class="roles">
+        <legend>{t('backupFile.clashing', { count: backupRestore.clashing })}</legend>
+        <label class="radio"><input type="radio" bind:group={restoreMode} value="keep" /> {t('backupFile.keep')}</label>
+        <label class="radio"><input type="radio" bind:group={restoreMode} value="replace" /> {t('backupFile.replace')}</label>
+      </fieldset>
+    {/if}
+  {/if}
 </Dialog>
 
 <Dialog title={t('campaignFile.import')} bind:open={campaignImportOpen} confirmLabel={t('import.confirm')} onconfirm={() => finishCampaignImport(campaignImport, $state.snapshot(keepHere))}>

@@ -24,6 +24,12 @@ export async function loadCustomLibrary(): Promise<void> {
   refresh()
 }
 
+/** Reads the library again after it was written to directly (restoring a backup). */
+export async function reloadCustomLibrary(): Promise<void> {
+  customEntries.clear()
+  await loadCustomLibrary()
+}
+
 /** Saves a new or changed custom entry. */
 export async function saveCustom(entry: Entry): Promise<void> {
   const plain = $state.snapshot(entry) as Entry

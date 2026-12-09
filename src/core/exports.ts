@@ -7,6 +7,8 @@
 //     screen asks before replacing a campaign with the same id. No player version yet (SYNC.md 2a).
 // No saving or downloading here.
 import { nowText } from './ids'
+import { backupFileFormat } from './backup'
+import { completeNote, isCampaign, isCharacter, isNote } from './records'
 import { linkedEntries } from './notes'
 import { shownName } from './arcana'
 import type { Block, Campaign, Character, Entry, Note } from './model'
@@ -101,25 +103,27 @@ export function readCampaignFile(text: string): Omit<CampaignFile, 'format' | 'v
   if (data?.format !== campaignFileFormat) throw new CampaignFileError('not-a-campaign-file')
   if (typeof data.version !== 'number' || data.version > campaignFileVersion) throw new CampaignFileError('newer-version')
   const campaign = data.campaign
-  if (!campaign || typeof campaign.id !== 'string' || typeof campaign.name !== 'string' || !Array.isArray(data.characters)) throw new CampaignFileError('damaged')
-  const characters = data.characters.filter((c) => typeof c?.id === 'string' && typeof c.playbookId === 'string')
-  if (characters.length !== data.characters.length) throw new CampaignFileError('damaged')
+  // Every record is checked before anything is saved: a damaged file is refused as a whole (review finding 9).
+  if (!isCampaign(campaign) || !Array.isArray(data.characters) || !data.characters.every(isCharacter)) throw new CampaignFileError('damaged')
+  const notes = data.notes === undefined ? [] : data.notes
+  if (!Array.isArray(notes) || !notes.every(isNote)) throw new CampaignFileError('damaged')
   return {
     campaign,
     // Everything joins this campaign, whatever the file says.
-    characters: characters.map((c) => ({ ...c, campaignId: campaign.id })),
-    notes: (Array.isArray(data.notes) ? data.notes : []).filter((n) => typeof n?.id === 'string').map((n) => ({ ...n, campaignId: campaign.id })),
+    characters: data.characters.map((c) => ({ ...c, campaignId: campaign.id })),
+    notes: notes.map((n) => ({ ...completeNote(n), campaignId: campaign.id })),
     library: (Array.isArray(data.library) ? data.library : []).filter(isCustomEntry),
   }
 }
 
 /** Which kind of file a text is, by its format line (the start screen's one Import button reads all three). */
-export function fileKind(text: string): 'characters' | 'library' | 'campaign' | undefined {
+export function fileKind(text: string): 'characters' | 'library' | 'campaign' | 'backup' | undefined {
   try {
     const format = (JSON.parse(text) as { format?: string })?.format
     if (format === 'stonetop-companion/characters') return 'characters'
     if (format === libraryFileFormat) return 'library'
     if (format === campaignFileFormat) return 'campaign'
+    if (format === backupFileFormat) return 'backup'
   } catch {
     // not JSON: the importers say so
   }

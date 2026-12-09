@@ -4,19 +4,18 @@
 -->
 <script lang="ts">
   import { backupDue } from '../../../core/characterFile'
-  import type { Character } from '../../../core/model'
   import { t } from '../../../texts/texts'
   import { backupSnoozePref, lastBackupPref } from '../../characterFiles'
   import { loadPref, savePref } from '../../devicePrefs'
 
-  let { characters, onbackup }: { characters: Character[]; onbackup: () => void } = $props()
+  // When something on the device was first made and last changed (campaigns, characters, notes).
+  let { times, onbackup }: { times: { firstChangeAt?: string; lastChangeAt?: string }; onbackup: () => void } = $props()
   let snoozedUntil = $state(loadPref<string | undefined>(backupSnoozePref, undefined))
   const due = $derived(
     backupDue(
       {
         lastBackupAt: loadPref<string | undefined>(lastBackupPref, undefined),
-        firstChangeAt: characters.map((c) => c.createdAt).sort()[0],
-        lastChangeAt: characters.map((c) => c.updatedAt).sort().at(-1),
+        ...times,
         snoozedUntil,
       },
       new Date(),
