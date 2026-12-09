@@ -78,6 +78,7 @@
   {#if folded}
     <div class="line">
       <button type="button" class="name" aria-expanded="false" title={t('moves.unfold')} onclick={() => fold?.toggle(entry.id)}><BookText text={title} /></button>
+      {#if dimUntaken && !taken}<span class="untaken">{t('moves.notTaken')}</span>{/if}
       {#if noteCount}<span class="has-notes" title={t('moves.hasNotes', { count: noteCount })}>🗒</span>{/if}
       {#each rolls as roll (roll.id)}<RollButtons block={roll} entryId={valuesId} />{/each}
     </div>
@@ -108,12 +109,22 @@
     border-radius: var(--radius);
     padding: var(--space-1) var(--space-3) var(--space-2);
   }
+  /* Not taken (step 10.6): a dashed edge and a little faded, so "not yours" doesn't read as "can't tap". */
   .dim {
-    opacity: 0.55;
+    opacity: 0.75;
+    border-style: dashed;
+    border-color: color-mix(in srgb, var(--color-muted) 60%, transparent);
   }
+  .untaken {
+    font-size: var(--font-size-small);
+    color: var(--color-muted);
+    font-style: italic;
+    white-space: nowrap;
+  }
+  /* Headings in ink; brown is for things to tap (step 10.6). */
   h4 {
     margin: var(--space-2) 0 0;
-    color: var(--color-accent);
+    color: var(--color-ink);
   }
   .body :global(p) {
     margin: var(--space-1) 0;

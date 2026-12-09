@@ -155,9 +155,10 @@
   .group > summary::-webkit-details-marker {
     display: none;
   }
+  /* Headings in ink; brown is for things to tap (step 10.6). */
   h3 {
     margin: 0;
-    color: var(--color-accent);
+    color: var(--color-ink);
   }
   .page {
     font-size: var(--font-size-small);

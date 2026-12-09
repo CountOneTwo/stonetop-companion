@@ -3,6 +3,7 @@
   what is marked, with uses, ammo and hours to tick off, and what the Prosperity ticked on the
   Inventory does to the gear (crude, or x in "x piercing"; decided 2026-12-06). The same card on the Sheet tab (what you
   have during play) and on top of the Gear tab (where things are picked), decided 2026-12-06.
+  ⓘ next to the total (step 10.6, decided 2026-12-09): how it adds up (each ◇ thing) and the limits.
   The load limits follow the Ranger's Pack Horse (light up to 4 ◇ …; 2026-12-09, core/moveEffects.ts), named under the level.
 -->
 <script lang="ts">
@@ -41,13 +42,29 @@
           ? t('gear.prosperityNone')
           : t('gear.prosperityPiercing', { value: `+${prosperity}`, x: String(prosperity) }),
   )
+  /** The breakdown behind ⓘ: "3 ◇ = Supplies 1 + Rope 1 + Torch 1". */
+  let why = $state(false)
+  const whyLine = $derived(
+    carried
+      .filter((thing) => thing.load > 0)
+      .map((thing) => `${thing.written !== undefined ? thing.written || t('gear.blankLine') : textIn(thing.name, bookLanguage()).replace(/<[^>]+>/g, '')} ${thing.load}`)
+      .join(' + '),
+  )
   const levelLabel = $derived(loadChoice?.type === 'choice' ? loadChoice.options[level]?.label : undefined)
 </script>
 
 <section class="load-card" class:over={level === 3}>
   <h3>
     {t('gear.load')}: <span class="total">{total} ◇</span>
+    <button type="button" class="why compact" aria-expanded={why} aria-label={t('gear.loadWhyLabel')} title={t('gear.loadWhyLabel')} onclick={() => (why = !why)}>ⓘ</button>
   </h3>
+  {#if why}
+    <div class="why-panel" role="note">
+      <p><strong>{whyLine ? t('gear.loadWhy', { total: String(total), line: whyLine }) : t('gear.loadWhyNone')}</strong></p>
+      <p>{t('gear.loadLevels', { light: String(limits.limits[0]), normal: String(limits.limits[1]), heavy: String(limits.limits[2]) })}</p>
+      <p class="hint">{t('gear.loadWhyHint')}</p>
+    </div>
+  {/if}
   <p class="level">
     {#if level < 3 && levelLabel}<BookText text={levelLabel} />{:else}{t('gear.overLoad')}{/if}
   </p>
@@ -72,12 +89,40 @@
   .load-card.over {
     border-color: var(--color-bad, #b3261e);
   }
+  /* Headings in ink; brown is for things to tap (step 10.6). */
   h3 {
     margin: 0;
-    color: var(--color-accent);
+    color: var(--color-ink);
   }
   .total {
     color: var(--color-ink);
+  }
+  /* ⓘ and its panel: the look of the HP / Armor breakdown (TrackView). */
+  .why {
+    font: inherit;
+    font-size: var(--font-size-normal);
+    font-weight: normal;
+    border: none;
+    background: none;
+    color: var(--color-accent);
+    cursor: pointer;
+    padding: 0 var(--space-1);
+    min-height: 1.75rem;
+  }
+  .why-panel {
+    border: 1px solid var(--color-line);
+    border-left: 3px solid var(--color-accent);
+    border-radius: var(--radius-small);
+    background: var(--color-paper);
+    padding: var(--space-1) var(--space-3);
+    margin: var(--space-1) 0;
+    font-size: var(--font-size-small);
+  }
+  .why-panel p {
+    margin: var(--space-1) 0;
+  }
+  .why-panel .hint {
+    color: var(--color-muted);
   }
   .level {
     margin: var(--space-1) 0 var(--space-2);

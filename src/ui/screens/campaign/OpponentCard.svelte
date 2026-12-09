@@ -51,7 +51,7 @@
     {/if}
     <span class="tools">
       <button type="button" class="remove" aria-label={t('fight.setUp', { name })} title={t('fight.setUp', { name })} onclick={() => (setupOpen = true)}>⚙</button>
-      <button type="button" class="remove" aria-label={t('fight.copy', { name })} title={t('fight.copy', { name })} onclick={oncopy}>⧉</button>
+      <button type="button" class="remove" aria-label={t('fight.copy', { name })} title={t('fight.copy', { name })} onclick={oncopy}>⧉<span class="pc-label">{t('fight.copyShort')}</span></button>
       <button type="button" class="remove" aria-label={t('fight.remove', { name })} title={t('fight.remove', { name })} onclick={onremove}>✕</button>
     </span>
   </header>

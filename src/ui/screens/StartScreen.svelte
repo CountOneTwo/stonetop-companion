@@ -463,9 +463,10 @@
     align-items: center;
     gap: var(--space-2);
   }
+  /* Headings in ink; brown is for things to tap (step 10.6). */
   h2 {
     font-size: var(--font-size-large);
-    color: var(--color-accent);
+    color: var(--color-ink);
     margin: var(--space-4) 0 var(--space-2);
   }
   .campaign h2 {

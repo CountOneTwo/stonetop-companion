@@ -33,9 +33,10 @@
     justify-content: space-between;
     gap: var(--space-2);
   }
+  /* Headings in ink; brown is for things to tap (step 10.6). */
   h2 {
     margin: var(--space-2) 0;
-    color: var(--color-accent);
+    color: var(--color-ink);
     font-size: 1.5rem;
   }
   .source {

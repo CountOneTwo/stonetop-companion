@@ -124,9 +124,10 @@
     border-radius: 0;
     background: none;
   }
+  /* Headings in ink; brown is for things to tap (step 10.6). */
   h4 {
     margin: 0 0 var(--space-2);
-    color: var(--color-accent);
+    color: var(--color-ink);
   }
   button {
     font: inherit;

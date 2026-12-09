@@ -21,10 +21,11 @@
 {/if}
 
 <style>
+  /* Headings in ink with a brown rule; brown is for things to tap (step 10.6). */
   h3 {
-    color: var(--color-accent);
+    color: var(--color-ink);
     font-size: var(--font-size-large);
-    border-bottom: 1px solid var(--color-line);
+    border-bottom: 1px solid var(--color-accent);
     margin: var(--space-4) 0 var(--space-2);
   }
   p {

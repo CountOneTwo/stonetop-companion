@@ -161,8 +161,9 @@
     margin: 0 0 var(--space-2);
     font-size: var(--font-size-large);
   }
+  /* Headings in ink; brown is for things to tap (step 10.6). */
   h3 {
-    color: var(--color-accent);
+    color: var(--color-ink);
     margin: var(--space-3) 0 var(--space-1);
     font-size: var(--font-size-normal);
   }

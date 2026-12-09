@@ -66,6 +66,13 @@ describe('follower cards', () => {
     expect([card.armor, card.damage, card.hp?.maximum, card.load]).toEqual([2, 'd6', 6, 5])
     expect(en(card.weapons)).toEqual(['Spear'])
     expect(card.individuals).toEqual([{ en: 'Eira (big)', de: 'Eira (groß)' }])
+    // The ⓘ breakdown (step 10.6): each part adds up to the number shown.
+    const why = card.why!
+    const sum = (parts: { amount: number }[]) => parts.reduce((total, part) => total + part.amount, 0)
+    expect([sum(why.hp), sum(why.armor), sum(why.load)]).toEqual([card.hp?.maximum, card.armor, card.load])
+    expect(why.hp).toEqual([{ amount: 6 }])
+    expect(why.armor.map((part) => part.name?.en ?? 'printed')).toEqual(['printed', 'Shield', 'Thick hides'])
+    expect(why.damage).toEqual({ printed: 'd6', moves: [] })
   })
 })
 

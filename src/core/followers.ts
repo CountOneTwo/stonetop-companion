@@ -39,7 +39,16 @@ export type FollowerCard = {
   rites?: LocalizedText
   /** Their cost, picked or printed: paying it earns Loyalty (Strengthen Your Bond). */
   cost?: LocalizedText
+  /**
+   * How the Crew's numbers are worked out (step 10.6, the ⓘ on its card): the printed value first (no
+   * name), then each move or piece of gear that adds to it; the damage die as printed and the moves that
+   * change it; each ◇ thing they carry.
+   */
+  why?: { hp: WhyPart[]; armor: WhyPart[]; damage: { printed?: string; moves: LocalizedText[] }; load: WhyPart[] }
 }
+
+/** One part of a worked-out number: the printed value (no name), or what adds to it. */
+export type WhyPart = { name?: LocalizedText; amount: number }
 
 const plain = (html = '') => html.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim()
 const same = (text: string): LocalizedText => ({ en: text, de: text })
@@ -153,7 +162,11 @@ function groupCard(entry: Entry, values: Record<string, BlockValue>, entryOf: (i
   if (!stats?.baseHp) return undefined
   const gear = followersCarry(entry, values, entryOf)
   // Veteran Crew and Heroes to the Last, where applied (step 8.2): + HP each, a bigger damage die.
-  const changed = hintEffects(hintsOn(entry.id, values, entryOf), stats.damageDie)
+  const states = hintsOn(entry.id, values, entryOf)
+  const changed = hintEffects(states, stats.damageDie)
+  const applied = states.filter((st) => st.state === 'applied' && st.hint.apply)
+  const moveName = (id: string): LocalizedText => entryOf(id)?.name ?? same(id)
+  const armorOf = (thing: { name: LocalizedText }) => Number(/\+?(\d+) armor/.exec(plain(thing.name.en))?.[1] ?? 0)
   // Armor from their gear: "Shield (+1 armor …)", "Thick hides (1 armor, warm)".
   const armorFromGear = gear.reduce((sum, thing) => sum + Number(/\+?(\d+) armor/.exec(plain(thing.name.en))?.[1] ?? 0), 0)
   const tagsChoice = find(entry.blocks, 'tags', 'choice')
@@ -197,6 +210,12 @@ function groupCard(entry: Entry, values: Record<string, BlockValue>, entryOf: (i
     instinct: instinctOf(entry, values),
     cost: costOf(entry, values),
     moves: [],
+    why: {
+      hp: [{ amount: stats.baseHp }, ...applied.filter((st) => st.hint.apply!.hp).map((st) => ({ name: moveName(st.hint.move), amount: st.hint.apply!.hp! }))],
+      armor: [{ amount: stats.armor ?? 0 }, ...gear.filter((thing) => armorOf(thing) > 0).map((thing) => ({ name: weaponName(thing.name), amount: armorOf(thing) }))],
+      damage: { printed: stats.damageDie, moves: [...new Set(applied.filter((st) => st.hint.apply!.damageDie || st.hint.apply!.damageStep).map((st) => st.hint.move))].map(moveName) },
+      load: gear.filter((thing) => thing.load > 0).map((thing) => ({ name: thing.written !== undefined ? same(thing.written) : weaponName(thing.name), amount: thing.load })),
+    },
   }
 }
 

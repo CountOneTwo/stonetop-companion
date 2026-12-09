@@ -4,18 +4,24 @@
   weapon and tags, their tags, their instinct, their cost (what to do to keep their Loyalty, with a
   short reminder of Strengthen Your Bond); for the Crew also their weapons, their own load and the
   individuals; for the Initiates their moves and the rites picked.
+  The Crew's worked-out numbers explain themselves (step 10.6): ⓘ after armor and damage opens how max HP,
+  armor, damage and load come about ("Max HP 8 = 6 + Veteran Crew 2"), like the HP / Armor breakdown.
 -->
 <script lang="ts">
   import RailCard from '../../blocks/RailCard.svelte'
   import { loadLevel } from '../../../core/load'
   import { textIn } from '../../../core/model'
-  import type { FollowerCard } from '../../../core/followers'
+  import type { FollowerCard, WhyPart } from '../../../core/followers'
   import { bookLanguage } from '../../../texts/language.svelte'
   import { t } from '../../../texts/texts'
   import TrackView from '../../blocks/TrackView.svelte'
 
   let { card }: { card: FollowerCard } = $props()
   const words = (list: { en: string; de?: string }[]) => list.map((text) => textIn(text, bookLanguage())).join(', ')
+  let whyOpen = $state(false)
+  /** "6 + Veteran Crew 2": the printed value bare, the rest named. */
+  const line = (parts: WhyPart[]) => parts.map((part) => (part.name ? `${textIn(part.name, bookLanguage())} ${part.amount}` : String(part.amount))).join(' + ')
+  const sum = (parts: WhyPart[]) => parts.reduce((total, part) => total + part.amount, 0)
 </script>
 
 <div class="follower">
@@ -34,7 +40,17 @@
         {#if card.damageTags.length}<em>({words(card.damageTags)})</em>{/if}
       </span>
     {/if}
+    {#if card.why}<button type="button" class="why-button compact" aria-expanded={whyOpen} aria-label={t('follower.whyLabel')} title={t('follower.whyLabel')} onclick={() => (whyOpen = !whyOpen)}>ⓘ</button>{/if}
   </p>
+  {#if card.why && whyOpen}
+    {@const why = card.why}
+    <div class="why-panel" role="note">
+      <p>{t('follower.whyHp', { value: String(sum(why.hp)), line: line(why.hp) })}</p>
+      <p>{t('follower.whyArmor', { value: String(sum(why.armor)), line: line(why.armor) })}</p>
+      {#if card.damage}<p>{why.damage.moves.length ? t('follower.whyDamage', { value: card.damage, printed: why.damage.printed ?? '–', moves: words(why.damage.moves) }) : t('follower.whyDamagePrinted', { value: card.damage })}</p>{/if}
+      <p>{why.load.length ? t('follower.whyLoad', { value: String(sum(why.load)), line: line(why.load) }) : t('follower.whyLoadNone')}</p>
+    </div>
+  {/if}
   {#if card.tags.length}<p class="tags"><strong>{t('follower.tags')}</strong> <em>{words(card.tags)}</em></p>{/if}
   {#if card.instinct}<p class="tags"><strong>{t('follower.instinct')}</strong> {textIn(card.instinct, bookLanguage())}</p>{/if}
   {#if card.moves.length}
@@ -89,6 +105,26 @@
     display: block;
     color: var(--color-muted);
     font-size: var(--font-size-small);
+  }
+  .why-button {
+    font: inherit;
+    border: none;
+    background: none;
+    color: var(--color-accent);
+    cursor: pointer;
+    padding: 0 var(--space-1);
+  }
+  .why-panel {
+    border: 1px solid var(--color-line);
+    border-left: 3px solid var(--color-accent);
+    border-radius: var(--radius-small);
+    background: var(--color-paper);
+    padding: var(--space-1) var(--space-3);
+    margin: var(--space-1) 0;
+    font-size: var(--font-size-small);
+  }
+  .why-panel p {
+    margin: var(--space-1) 0;
   }
   .moves {
     margin: 0;

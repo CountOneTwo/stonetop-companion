@@ -209,9 +209,10 @@
     font-weight: normal;
     color: var(--color-muted);
   }
+  /* Headings in ink with a brown rule; brown is for things to tap (step 10.6). */
   h2 {
-    color: var(--color-accent);
-    border-bottom: 1px solid var(--color-line);
+    color: var(--color-ink);
+    border-bottom: 1px solid var(--color-accent);
     margin: var(--space-4) 0 var(--space-2);
   }
   .entries {

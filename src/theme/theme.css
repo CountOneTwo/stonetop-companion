@@ -9,7 +9,8 @@
 :root {
   /* Colors */
   --color-ink: #2b2b2b;
-  --color-muted: #7d7768;
+  /* Darkened from #7d7768 (step 10.6): 4.8:1 on the tiles, 5.2:1 on the paper. */
+  --color-muted: #6e685a;
   --color-line: #d8d2c6;
   --color-paper: #faf8f3;
   --color-card: #ffffff;
@@ -96,6 +97,18 @@ body {
   font-size: var(--font-size-normal);
   line-height: 1.45;
   -webkit-text-size-adjust: 100%;
+}
+
+/* A short word next to an icon button (⧉ Copy), shown on a PC only (step 10.6, decided 2026-12-09). */
+.pc-label {
+  display: none;
+}
+@media (pointer: fine) and (min-width: 768px) {
+  .pc-label {
+    display: inline;
+    margin-left: 0.25em;
+    font-size: var(--font-size-small);
+  }
 }
 
 /*
