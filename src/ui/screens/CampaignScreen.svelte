@@ -54,7 +54,16 @@
   let fileInput: HTMLInputElement | undefined = $state()
 
   // The monsters' full text unfolds read-only on their cards.
-  provideSheet({ values: {}, readonly: true, set: () => {}, entry: getEntry })
+  // The campaign: the steading's numbers in rolls, Seasons Change on its move card (9.8).
+  provideSheet({
+    values: {},
+    readonly: true,
+    set: () => {},
+    entry: getEntry,
+    get campaignId() {
+      return campaignId
+    },
+  })
 
   let releaseFight: (() => void) | undefined
   let closed = false

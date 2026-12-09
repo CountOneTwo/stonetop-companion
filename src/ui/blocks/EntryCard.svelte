@@ -34,6 +34,7 @@
   import PlaceBody from './PlaceBody.svelte'
   import { isTabled } from '../../core/places'
   import { saveCustom } from '../customLibrary.svelte'
+  import SeasonsDialog from '../screens/steading/SeasonsDialog.svelte'
 
   let {
     entry: given,
@@ -53,6 +54,7 @@
   /** A library copy of a place keeps its own picks. */
   const keepPicks = $derived(onpicks ?? (isTabled(given) && given.source.type === 'custom' ? (next: Record<string, string[]>) => saveCustom({ ...(JSON.parse(JSON.stringify(given)) as Entry), picks: next }) : undefined))
   const sheet = useSheet()
+  let seasonsOpen = $state(false)
   const entry = $derived(sheet.playbookId ? tailoredEntry(given, { playbookId: sheet.playbookId, insertIds: sheet.insertIds ?? [], values: sheet.values }, sheet.entry) : given)
   const valuesId = $derived(part?.entryId ?? entry.id)
   const noteKey = $derived(part?.noteKey ?? entry.id)
@@ -88,6 +90,11 @@
       {/if}
       <div class="body">
         {#if isTabled(entry)}<PlaceBody entry={{ ...entry, blocks: rest }} {picks} onpicks={keepPicks} />{:else}<BlockList blocks={rest} entryId={valuesId} owner={part?.owner ?? ''} />{/if}
+        {#if entry.id === 'move/seasons-change' && sheet.campaignId}
+          <!-- Seasons Change as a flow (9.8), for the campaign's steading. -->
+          <p class="seasons"><button type="button" onclick={() => (seasonsOpen = true)}>🍂 {t('seasons.button')}</button></p>
+          <SeasonsDialog campaignId={sheet.campaignId} bind:open={seasonsOpen} />
+        {/if}
       </div>
     </RailCard>
   {/if}

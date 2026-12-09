@@ -134,3 +134,27 @@ export function fixBandLists(entries: Entry[], fixes: { entryId: string; results
     results.weakHit = band(fix.weakHit)
   }
 }
+
+/**
+ * The six seasonal gains (Book I p. 518) put on Seasons Change (9.8, decided 2026-12-08): a heading and
+ * one bullet each, `gain-<slug>` ("gain-population-boom"), read from the "Seasonal gains" list of the
+ * GM's part of the chapter. The app applies two of them (population boom, unexpected bounty).
+ */
+export function addSeasonalGains(entries: Entry[], source: string): void {
+  const move = entries.find((e) => e.id === 'move/seasons-change')
+  if (!move) throw new Error('addSeasonalGains: no move/seasons-change')
+  const lines = source.split(/\r?\n/)
+  const start = lines.findIndex((l) => l === 'H3\tSeasonal gains')
+  if (start < 0) throw new Error('addSeasonalGains: no "Seasonal gains" heading')
+  const gains: Entry['blocks'] = []
+  for (const line of lines.slice(start + 1)) {
+    if (line.startsWith('P\t') && !gains.length) continue
+    if (!line.startsWith('B\t')) break
+    const text = line.slice(2)
+    const name = /^<b>([^<:]+):<\/b>/.exec(text)?.[1]
+    if (!name) throw new Error('addSeasonalGains: a gain without its name: ' + text)
+    gains.push({ id: 'gain-' + name.toLowerCase().replace(/[^a-z]+/g, '-'), type: 'text', style: 'bullet', text: { en: text } })
+  }
+  if (gains.length !== 6) throw new Error('addSeasonalGains: expected 6 gains, found ' + gains.length)
+  move.blocks.push({ id: 'gains', type: 'text', style: 'heading', text: { en: 'Seasonal gains' } }, ...gains)
+}

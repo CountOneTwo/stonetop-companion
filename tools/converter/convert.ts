@@ -24,7 +24,7 @@ import { renderPreview } from './preview'
 import { Translator } from './translate'
 import { applyGermanNameCase, type NameChange } from './germanCase'
 import { possessionUses } from './possessionUses'
-import { fixBandLists, inlineRolls, placeRolls, resolveTrackStats } from './extraRolls'
+import { addSeasonalGains, fixBandLists, inlineRolls, placeRolls, resolveTrackStats } from './extraRolls'
 import { selfCheck } from './selfCheck'
 import { arcanaFiles, followerSheetFiles, gmFile, insertFiles, inventoryFile, loreFiles, monsterFiles, placeFiles, playbookFiles, sourceFiles, sourceFolder, sourceRepository, sourceVersion } from './sourceFiles'
 
@@ -66,6 +66,8 @@ export function convertAll(readSource: (path: string) => string): { outputs: Map
     group.flags.push(...result.flags)
     chapters.set(chapter.output, group)
   }
+  // The six seasonal gains (Book I p. 518, from the GM's part of the chapter) on Seasons Change (9.8).
+  addSeasonalGains(chapters.get('homefront-moves')!.entries, readSource('book1/homefront.txt'))
   const convert = (name: string, otherMoves?: Map<string, string>) =>
     convertPlaybook(readSource(`book1/${name}.txt`), `book1/${name}.txt`, playbookCorrections[name], otherMoves)
   // A first pass finds every playbook's moves, so a requirement can name another playbook's move.

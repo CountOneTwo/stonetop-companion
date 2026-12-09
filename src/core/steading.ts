@@ -6,6 +6,7 @@
 // The book's text is data (src/content/steading.json, written by tools/content/steading.mjs).
 import data from '../content/steading.json'
 import type { LocalizedText, SteadingStat } from './model'
+import type { Season, SeasonNote } from './seasons'
 
 export type SteadingStatId = 'fortunes' | 'population' | 'prosperity' | 'defenses'
 
@@ -42,6 +43,10 @@ export type Steading = {
   neighbors: SteadingNpc[]
   content: { excluded: string; veiled: string; special: string }
   notes: string
+  /** The season now (9.8), once Seasons Change was gone through here. */
+  season?: Season
+  /** Reminders from Seasons Change: gains to play out, winter consequences, the winter's second meal. */
+  seasonNotes?: SeasonNote[]
 }
 
 export type RequirementGroup = { need: number | 'all'; heading?: LocalizedText; items: LocalizedText[] }

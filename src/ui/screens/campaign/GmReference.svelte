@@ -22,7 +22,16 @@
   import { textIn } from '../../../core/model'
   import { bookLanguage } from '../../../texts/language.svelte'
 
-  provideSheet({ values: {}, readonly: true, set: () => {}, entry: getEntry })
+  // The campaign open: its steading in rolls, Seasons Change on its move (9.8).
+  provideSheet({
+    values: {},
+    readonly: true,
+    set: () => {},
+    entry: getEntry,
+    get campaignId() {
+      return fight.campaign?.id
+    },
+  })
   const groups = gmReference([...bookEntries.values()])
   // 📌 pins a GM move to the board shown (step 6.3); ✓ for a moment after.
   let pinned = $state('')

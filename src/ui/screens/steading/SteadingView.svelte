@@ -47,6 +47,7 @@
   import BookText from '../../blocks/BookText.svelte'
   import { download } from '../../characterFiles'
   import { steadings } from '../../steadings.svelte'
+  import SeasonCard from './SeasonCard.svelte'
 
   let { campaignId, narrow = false, gm = false }: { campaignId: string; narrow?: boolean; gm?: boolean } = $props()
   onMount(() => {
@@ -205,6 +206,9 @@
         </ul>
       </RailCard>
     </section>
+
+    <!-- The season, Seasons Change and its reminders (9.8) -->
+    <section class="card"><SeasonCard {campaignId} /></section>
 
     <!-- Resources, fortifications, places, assets -->
     {#snippet lines(list: ListName, heading: string, note?: string)}
