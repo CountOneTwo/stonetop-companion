@@ -42,6 +42,8 @@ The app needs a web address so phones can open it. The candidates are free "stat
 
 Either way: after a change is uploaded, the site updates within a minute or two; installed apps pick up the new version the next time they're opened. If the hosting ever disappears, an installed app keeps working offline.
 
+**Size of the app file (code review fix, 2026-12-09):** the book content ships inside the app, so its main file is large (about 5.0 MB, 1.5 MB compressed). The offline copy only stores files up to 8 MB and skips larger ones without a word, so the build stops with a message once a file passes 6.5 MB (`vite.config.ts`, `offlineSizeGuard`). Then the content should be split into its own files.
+
 ## 5. Important: data on the device
 - Data lives **in that browser on that device**. Another browser or device doesn't see it (until sync, `SYNC.md`).
 - **Clearing the browser's site data deletes it.** Safari on iPhone/iPad may also clear data of websites not used for a few weeks, unless the app is added to the home screen.

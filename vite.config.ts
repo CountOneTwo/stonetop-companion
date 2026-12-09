@@ -1,6 +1,6 @@
 // Build setup for the app (Vite). Plain-language overview: docs/TECHNICAL.md.
 import { svelte } from '@sveltejs/vite-plugin-svelte'
-import { defineConfig } from 'vite'
+import { defineConfig, type Plugin } from 'vite'
 import { VitePWA } from 'vite-plugin-pwa'
 import { execSync } from 'node:child_process'
 import { readFileSync } from 'node:fs'
@@ -19,11 +19,33 @@ const commit = (() => {
   }
 })()
 
+// Files larger than this are not stored for offline use (the service worker skips them without a word).
+const offlineLimit = 8 * 1024 * 1024
+// The build stops when a file comes near it (code review 2026-12-09, finding 7), so the offline app
+// never silently loses its main file. The app file is about 5.0 MB since the Book II content (9.x).
+const sizeAlarm = 6.5 * 1024 * 1024
+
+/** Stops the build when a file would be too large to be stored for offline use. */
+function offlineSizeGuard(): Plugin {
+  return {
+    name: 'offline-size-guard',
+    apply: 'build',
+    generateBundle(_, bundle) {
+      for (const file of Object.values(bundle)) {
+        const size = file.type === 'chunk' ? Buffer.byteLength(file.code) : typeof file.source === 'string' ? Buffer.byteLength(file.source) : file.source.byteLength
+        if (size > sizeAlarm)
+          this.error(`${file.fileName} is ${(size / 1024 / 1024).toFixed(1)} MB: near the ${offlineLimit / 1024 / 1024} MB limit for offline use (vite.config.ts). Split the content into chunks, or raise both limits.`)
+      }
+    },
+  }
+}
+
 export default defineConfig({
   base: basePath,
   define: { __APP_VERSION__: JSON.stringify(`${packageVersion} (${commit})`) },
   plugins: [
     svelte(),
+    offlineSizeGuard(),
     // Makes the app installable ("add to home screen") and usable offline.
     VitePWA({
       registerType: 'autoUpdate',
@@ -35,9 +57,9 @@ export default defineConfig({
         // don't answer it with the app, and don't store it for offline use.
         navigateFallbackDenylist: [/content-preview\.html$/],
         globIgnores: ['**/content-preview.html', '**/content-preview-de.html'],
-        // The book content ships inside the app (about 3 MB), so the app file is larger than
-        // the usual 2 MB limit for offline storage.
-        maximumFileSizeToCacheInBytes: 8 * 1024 * 1024,
+        // The book content ships inside the app (about 5 MB), so the app file is larger than
+        // the usual 2 MB limit for offline storage. offlineSizeGuard stops the build well before it.
+        maximumFileSizeToCacheInBytes: offlineLimit,
       },
       manifest: {
         name: 'Stonetop Companion',
@@ -57,7 +79,8 @@ export default defineConfig({
       },
     }),
   ],
-  // The book content makes the app file about 3.8 MB (1.1 MB compressed) since the Book II places
-  // (step 8.6); that's expected: everything is one file, stored for offline use.
-  build: { chunkSizeWarningLimit: 4500 },
+  // The book content makes the app file about 5.0 MB (about 1.5 MB compressed) since the Book II
+  // content (phase 9); that's expected: everything is one file, stored for offline use. Vite's own
+  // warning comes at 5.5 MB; offlineSizeGuard stops the build at 6.5 MB.
+  build: { chunkSizeWarningLimit: 5500 },
 })
