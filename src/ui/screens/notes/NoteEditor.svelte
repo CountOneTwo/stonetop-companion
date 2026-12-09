@@ -22,6 +22,7 @@
   import { t } from '../../../texts/texts'
   import { boards } from '../../boards.svelte'
   import { notes } from '../../notes.svelte'
+  import { holdPendingSave } from '../../pendingSaves'
 
   let { note, gm = false, rows = 6, autofocus = false, onremoved }: { note: Note; gm?: boolean; rows?: number; autofocus?: boolean; onremoved?: () => void } = $props()
   const shown = $derived(notes.sorted)
@@ -37,16 +38,24 @@
     pending.set(id, { ...pending.get(id), ...update })
     clearTimeout(timers.get(id))
     timers.set(id, setTimeout(() => flush(id), 400))
+    // Saved at once if the page is hidden or closed before the pause (review 2026-12-09, finding 2).
+    releaseHold ??= holdPendingSave(flushAll)
+  }
+  let releaseHold: (() => void) | undefined
+  function flushAll() {
+    for (const id of [...pending.keys()]) flush(id)
   }
   function flush(id: string) {
     const update = pending.get(id)
     pending.delete(id)
     clearTimeout(timers.get(id))
     if (update) void notes.change(id, update)
+    if (!pending.size) {
+      releaseHold?.()
+      releaseHold = undefined
+    }
   }
-  onDestroy(() => {
-    for (const id of [...pending.keys()]) flush(id)
-  })
+  onDestroy(flushAll)
 
 
   // Linked entries (step 6.8): a player sees an arcanum by its unknown side's name.

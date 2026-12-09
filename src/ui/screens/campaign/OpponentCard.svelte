@@ -8,6 +8,7 @@
   numbers, attacks, moves), ⧉ copies it with its setup.
 -->
 <script lang="ts">
+  import { saveWhileTyping } from '../../pendingSaves'
   import { germanTag } from '../../../core/customItems'
   import RailCard from '../../blocks/RailCard.svelte'
   import { textIn } from '../../../core/model'
@@ -96,7 +97,7 @@
     </div>
   {/if}
 
-  <input class="note" type="text" value={opponent.note} placeholder={t('fight.note')} aria-label={t('fight.note')} onchange={(event) => onchange({ note: event.currentTarget.value })} />
+  <input class="note" type="text" value={opponent.note} placeholder={t('fight.note')} aria-label={t('fight.note')} use:saveWhileTyping={(note) => onchange({ note })} />
 
   {#if open && entry}<div class="full"><EntryCard {entry} /></div>{/if}
   </div>

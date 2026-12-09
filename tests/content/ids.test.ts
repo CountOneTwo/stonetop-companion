@@ -57,12 +57,13 @@ function renamedAway(): Set<string> {
 describe('content ids', () => {
   const now = currentIds()
   if (process.env.UPDATE_IDS) {
-    const kept = readFileSync(snapshotPath, 'utf8').split('\n').filter(Boolean)
+    const kept = readFileSync(snapshotPath, 'utf8').split(/\r?\n/).filter(Boolean)
     writeFileSync(snapshotPath, `${[...new Set([...kept.filter((id) => now.has(id) || renamedAway().has(id)), ...now])].sort().join('\n')}\n`)
   }
 
   it('no id that saved data can point at disappears without a rename (src/content/renamedIds.json)', () => {
-    const snapshot = readFileSync(snapshotPath, 'utf8').split('\n').filter(Boolean)
+    // Line ends as the checkout made them (CRLF on Windows).
+    const snapshot = readFileSync(snapshotPath, 'utf8').split(/\r?\n/).filter(Boolean)
     const away = renamedAway()
     const gone = snapshot.filter((id) => !now.has(id) && !away.has(id))
     expect(gone, 'These ids are gone: add a rename to src/content/renamedIds.json (or restore the id)').toEqual([])

@@ -1,8 +1,9 @@
 <!--
-  A blank line (___) printed in a box or option, to write on. Saved when you leave the field.
+  A blank line (___) printed in a box or option, to write on. Saved as you type (after a short pause) and when it goes away.
   Framed like every other text field (FillInView).
 -->
 <script lang="ts">
+  import { saveWhileTyping } from '../pendingSaves'
   import { useSheet } from './sheetContext'
 
   let { reference, label }: { reference: string; label: string } = $props()
@@ -16,7 +17,7 @@
   aria-label={label}
   value={typeof value === 'string' ? value : ''}
   disabled={sheet.readonly}
-  onchange={(event) => sheet.set(reference, event.currentTarget.value || undefined)}
+  use:saveWhileTyping={(text) => sheet.set(reference, text || undefined)}
 />
 
 <style>

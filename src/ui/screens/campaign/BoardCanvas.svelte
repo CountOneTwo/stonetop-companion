@@ -12,6 +12,7 @@
 </script>
 
 <script lang="ts">
+  import { saveWhileTyping } from '../../pendingSaves'
   import { onDestroy } from 'svelte'
   import { bounds, changeCard, detach, moveAttachment, changeLine, connect, edgePoint, fitView, removeCard, removeLine, toFront, zoomAt, type Attachment, type Board, type BoardCard } from '../../../core/boards'
   import { t } from '../../../texts/texts'
@@ -302,7 +303,7 @@
 
   {#if selected && editorAt}
     <div class="line-editor" style:left={`${editorAt.x}px`} style:top={`${editorAt.y}px`} onpointerdown={(event) => event.stopPropagation()} role="dialog" tabindex="-1" aria-label={t('boards.line')}>
-      <input type="text" value={selected.label ?? ''} placeholder={t('boards.lineLabel')} aria-label={t('boards.lineLabel')} onchange={(event) => save(changeLine(board, selected.id, { label: event.currentTarget.value.trim() || undefined }))} />
+      <input type="text" value={selected.label ?? ''} placeholder={t('boards.lineLabel')} aria-label={t('boards.lineLabel')} use:saveWhileTyping={(label) => save(changeLine(board, selected.id, { label: label.trim() || undefined }))} />
       <label><input type="checkbox" checked={!!selected.dashed} onchange={(event) => save(changeLine(board, selected.id, { dashed: event.currentTarget.checked || undefined }))} /> {t('boards.dashed')}</label>
       <label><input type="checkbox" checked={!!selected.arrow} onchange={(event) => save(changeLine(board, selected.id, { arrow: event.currentTarget.checked || undefined }))} /> {t('boards.arrow')}</label>
       <button

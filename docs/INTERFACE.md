@@ -137,6 +137,7 @@ It is saved in the campaign record (`campaign.steading`), so the campaign file a
 - After an automatic or one-tap change (Mark XP, a roll filling in hold, spending, ✕ dropping hold), a short **"Undo"** message appears at the bottom for a few seconds.
 - Rolls themselves stay in the roll history; they aren't undone (re-rolling a bad result isn't the point), but anything a roll changed can be.
 - Deleting something bigger (a character, a campaign, an insert, a board) asks first.
+- **Typing is kept (code review fix, 2026-12-09):** every free-text field (the sheet's fill-ins and blank lines, board text cards, line labels, opponent notes, session notes, the steading's fields) saves after a short pause in typing (about half a second), when you leave the field, when the screen closes (also by the phone's back button) and when the app is put in the background or closed.
 
 ### C0b. Light and dark (decided 2026-12-06)
 - The user found the bright sheet tiring over a long session. **Settings → Appearance: Auto / Light / Dark**, Auto by default (follows the device). Remembered on this device only. Dark is a warm dark (dark brown-grey paper, warm off-white ink, a softer brown accent), not pure black, so it keeps the parchment feel. All colours live in theme/theme.css; text on coloured buttons uses its own colour (on-accent) so it stays readable in both.

@@ -1,10 +1,12 @@
 <!--
-  A free text field from the book: name, look, notes. Saved when you leave the field.
+  A free text field from the book: name, look, notes. Saved as you type (after a short pause), when you
+  leave the field, and when the screen or app closes (review 2026-12-09, finding 2).
   Every text field looks the same (decided 2026-12-06, corrected the same day): a framed box, as the
   introduction answers had first. A longer answer (multiline) is a box of three lines that can be
   made taller.
 -->
 <script lang="ts">
+  import { saveWhileTyping } from '../pendingSaves'
   import { textIn, type FillInBlock } from '../../core/model'
   import { valueReference } from '../../core/sheet'
   import { bookLanguage } from '../../texts/language.svelte'
@@ -26,9 +28,9 @@
 <label class="fill-in" class:multiline={block.multiline}>
   <span class="label"><BookText text={block.label} /></span>
   {#if block.multiline}
-    <textarea rows="3" aria-label={name} value={text} disabled={sheet.readonly} onchange={(event) => save(event.currentTarget.value)}></textarea>
+    <textarea rows="3" aria-label={name} value={text} disabled={sheet.readonly} use:saveWhileTyping={save}></textarea>
   {:else}
-    <input type="text" aria-label={name} value={text} disabled={sheet.readonly} onchange={(event) => save(event.currentTarget.value)} />
+    <input type="text" aria-label={name} value={text} disabled={sheet.readonly} use:saveWhileTyping={save} />
   {/if}
 </label>
 

@@ -7,6 +7,7 @@
   as dashed chips under the attachments: one tap attaches it (core/places.ts attachSuggestions).
 -->
 <script lang="ts">
+  import { saveWhileTyping } from '../../pendingSaves'
   import { giving } from '../../giving.svelte'
   import { finder } from '../../finderState.svelte'
   import { boards } from '../../boards.svelte'
@@ -113,8 +114,8 @@
       {#if card.collapsed}
         {#if card.text}<p class="muted one">{card.text}</p>{/if}
       {:else}
-        <input class="text-title" type="text" value={card.title ?? ''} placeholder={t('boards.textTitle')} aria-label={t('boards.textTitle')} onchange={(event) => onchange({ title: event.currentTarget.value })} />
-        <textarea rows="4" value={card.text ?? ''} placeholder={t('boards.textBody')} aria-label={t('boards.textBody')} onchange={(event) => onchange({ text: event.currentTarget.value })}></textarea>
+        <input class="text-title" type="text" value={card.title ?? ''} placeholder={t('boards.textTitle')} aria-label={t('boards.textTitle')} use:saveWhileTyping={(title) => onchange({ title })} />
+        <textarea rows="4" value={card.text ?? ''} placeholder={t('boards.textBody')} aria-label={t('boards.textBody')} use:saveWhileTyping={(text) => onchange({ text })}></textarea>
       {/if}
     {:else if entry}
       {#if card.collapsed}
