@@ -4,6 +4,7 @@
 import { completeSteading, type Steading } from '../core/steading'
 import { database } from './database'
 import { holdPendingSave } from './pendingSaves'
+import { saving } from './saveStatus.svelte'
 
 class Steadings {
   /** By campaign id: the steading once loaded. */
@@ -44,7 +45,7 @@ class Steadings {
         this.timers.delete(campaignId)
       }
       const steading = JSON.parse(JSON.stringify(this.current[campaignId])) as Steading
-      void database.campaigns.update(campaignId, { steading, updatedAt: new Date().toISOString() })
+      saving('steading', () => database.campaigns.update(campaignId, { steading, updatedAt: new Date().toISOString() })).catch(() => {})
     }
     // Waiting saves are saved at once when the page is hidden or closed (ui/pendingSaves.ts).
     if (soon) this.timers.set(campaignId, { timer: setTimeout(save, 400), save, release: holdPendingSave(save) })

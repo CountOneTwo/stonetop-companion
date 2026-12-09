@@ -7,6 +7,7 @@ import type { Note, NoteOwner } from '../core/model'
 import { deleteNote, listCharacterNotes, listGmNotes, saveNote } from '../storage/noteStore'
 import { database } from './database'
 import { finder } from './finderState.svelte'
+import { saving } from './saveStatus.svelte'
 
 type Scope = { campaignId: string; owner: NoteOwner }
 
@@ -71,7 +72,7 @@ class Notes {
   private put(note: Note): Promise<void> {
     const plain: Note = JSON.parse(JSON.stringify(note))
     this.list = this.list.some((n) => n.id === plain.id) ? this.list.map((n) => (n.id === plain.id ? plain : n)) : [...this.list, plain]
-    this.saving = this.saving.then(() => saveNote(database, plain)).catch(() => {})
+    this.saving = this.saving.then(() => saving('notes', () => saveNote(database, plain))).catch(() => {})
     return this.saving
   }
 
@@ -100,7 +101,7 @@ class Notes {
 
   async remove(id: string): Promise<void> {
     this.list = this.list.filter((n) => n.id !== id)
-    this.saving = this.saving.then(() => deleteNote(database, id)).catch(() => {})
+    this.saving = this.saving.then(() => saving('notes', () => deleteNote(database, id))).catch(() => {})
     await this.saving
   }
 }

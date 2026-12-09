@@ -13,6 +13,7 @@
   import { pickedOptions } from '../../core/sheet'
   import { bookEntries } from '../../content/library'
   import { listLibraryEntries, saveLibraryEntry } from '../../storage/libraryStore'
+  import { saving } from '../saveStatus.svelte'
   import { bookLanguage } from '../../texts/language.svelte'
   import { t } from '../../texts/texts'
   import { database } from '../database'
@@ -81,7 +82,7 @@
         ],
         links: [],
       }
-      saveLibraryEntry(database, entry).catch(() => {})
+      saving('library', () => saveLibraryEntry(database, entry)).catch(() => {})
     }
   }
   function clear() {

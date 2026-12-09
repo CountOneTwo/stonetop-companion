@@ -6,6 +6,7 @@ import type { Board } from '../core/boards'
 import type { Campaign, Entry } from '../core/model'
 import { addOpponents, type Opponent } from '../core/opponents'
 import { database } from './database'
+import { saving } from './saveStatus.svelte'
 
 class Fight {
   campaign: Campaign | undefined = $state.raw()
@@ -40,7 +41,8 @@ class Fight {
     const { id, updatedAt } = this.campaign
     const changed = JSON.parse(JSON.stringify(update)) as typeof update
     // Only the fields changed (step 8.3): the steading, saved on its own, stays as it is.
-    this.saving = this.saving.then(() => database.campaigns.update(id, { ...changed, updatedAt })).then(() => {}).catch(() => {})
+    // A failure is shown on screen (saveStatus); the next change tries again.
+    this.saving = this.saving.then(() => saving('campaign', () => database.campaigns.update(id, { ...changed, updatedAt }))).then(() => {}).catch(() => {})
     return this.saving
   }
 

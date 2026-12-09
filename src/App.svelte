@@ -16,8 +16,13 @@
   import NotePopup from './ui/screens/notes/NotePopup.svelte'
   import AboutScreen from './ui/screens/AboutScreen.svelte'
   import SteadingScreen from './ui/screens/SteadingScreen.svelte'
+  import SaveBanner from './ui/screens/SaveBanner.svelte'
+  import ScreenError from './ui/screens/ScreenError.svelte'
 </script>
 
+<!-- A screen that fails to draw shows what went wrong and a way back, not a blank page (review 2026-12-09, finding 5). -->
+{#key JSON.stringify(router.route)}
+<svelte:boundary onerror={(error) => console.error(error)}>
 {#if router.route.screen === 'playbook'}
   {#key router.route.playbookId}<PlaybookScreen playbookId={router.route.playbookId} />{/key}
 {:else if router.route.screen === 'character'}
@@ -37,6 +42,10 @@
 {:else}
   <StartScreen />
 {/if}
+{#snippet failed(error, reset)}<ScreenError {error} {reset} />{/snippet}
+</svelte:boundary>
+{/key}
 <ReportDialogs />
 <GiveDialog />
 <NotePopup />
+<SaveBanner />

@@ -18,12 +18,15 @@
   import TrackView from './TrackView.svelte'
   import XpTrack from './XpTrack.svelte'
   import { useSheet } from './sheetContext'
+  import { t } from '../../texts/texts'
 
   let { block, entryId, prefix = '' }: { block: Block; entryId: string; prefix?: string } = $props()
   const sheet = useSheet()
   const stats = $derived(isFollowerHp(block) && !prefix ? followerStats(sheet.entry(entryId), sheet.values) : undefined)
 </script>
 
+<!-- One block that can't be drawn (e.g. a value of the wrong kind from an old file) leaves the rest of the sheet as it is (review 2026-12-09, finding 5). -->
+<svelte:boundary onerror={(error) => console.error(block.id, error)}>
 {#if block.type === 'text'}
   <TextView {block} />
 {:else if block.type === 'checkbox'}
@@ -49,3 +52,12 @@
 {:else if block.type === 'roll' && !prefix}
   <RollButtons {block} {entryId} />
 {/if}
+{#snippet failed()}<p class="block-error" role="alert">{t('error.block')}</p>{/snippet}
+</svelte:boundary>
+
+<style>
+  .block-error {
+    color: var(--color-warning);
+    font-size: var(--font-size-small);
+  }
+</style>

@@ -7,6 +7,10 @@ import { languageState } from './texts/language.svelte'
 import { theme } from './ui/theme.svelte'
 import { fontMode } from './ui/fontMode.svelte'
 import { loadCustomLibrary } from './ui/customLibrary.svelte'
+import { reportSaveProblem } from './ui/saveStatus.svelte'
+
+// Something that went wrong in the background is shown, not just lost in the console (review 2026-12-09, finding 5).
+window.addEventListener('unhandledrejection', (event) => reportSaveProblem('unexpected', event.reason))
 
 // The page's language, for screen readers and hyphenation.
 document.documentElement.lang = languageState.code

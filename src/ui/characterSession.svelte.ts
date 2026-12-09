@@ -7,6 +7,7 @@ import { getEntry } from '../content/library'
 import { applyCharacterChange } from '../storage/characterStore'
 import type { SheetContext } from './blocks/sheetContext'
 import { database } from './database'
+import { saving } from './saveStatus.svelte'
 
 export class CharacterSession implements SheetContext {
   character: Character = $state.raw()!
@@ -38,7 +39,11 @@ export class CharacterSession implements SheetContext {
     this.character = list[list.length - 1].character
     for (const change of list) {
       this.saving = this.saving
-        .then(() => applyCharacterChange(database, change))
+        .then(() => saving('character', () => applyCharacterChange(database, change)))
+        .then(() => {
+          // Saving works again: the message goes away.
+          if (this.saveError) this.saveError = undefined
+        })
         .catch((error: unknown) => {
           this.saveError = String(error)
         })
