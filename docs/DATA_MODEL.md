@@ -88,5 +88,6 @@ A **character** doesn't copy the book text. It stores *references* to entries pl
 - **HP** `playbook/…#hp` is the current HP as before; a never-changed HP starts at the derived maximum, and a stored HP above a lowered maximum is shown as the maximum.
 - **Stats** changed by a box (Potential for Greatness +1, the Bittersweet Elixir −1) go onto the score itself, like Improved Stat, and the stat is remembered at `entry#box:raised` (one per tick), so unticking undoes it.
 - An arcanum's consequence counts only while the arcanum is in the character's inventory.
+- A box that lowers max HP by a roll (the Twisted Spear's 1d4+1) keeps the roll at `entry#box:rolled`; unticking clears it.
 
 **Status of this document:** the entry/block model is agreed (2026-12-05).

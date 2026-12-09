@@ -404,6 +404,7 @@
   "effects.maxHpLine": "Max HP {value} = {line}",
   "effects.armorLine": "Armor {value} = {line}",
   "effects.byHand": "set by hand",
+  "effects.rollAsk": "What did the {dice} come to? Your max HP goes down by that.",
   "effects.damageDie": "{die} from {source} (playbook: {base})",
   "effects.loadLimits": "{source}: light up to {light} ◇, normal up to {normal}, heavy up to {heavy}.",
   "sheet.less": "{name} −1",

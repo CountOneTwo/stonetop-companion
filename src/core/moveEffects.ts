@@ -6,7 +6,7 @@
 //   - max HP: Carved Out of Wood (+4) and Cut from Granite (+2) of the Heavy; Potential for Greatness
 //     (+4, one of its boxes) of the Would-be Hero; the Thrall's five changes (−2 each); the
 //     consequences of the Hungering Maw of Hlad (−4) and the Redwood Effigy (+4); The Flesh Is Like
-//     Clay's unholy resilience (+2);
+//     Clay's unholy resilience (+2); the Twisted Spear's last task (−1d4+1, the roll asked when ticked);
 //   - armor: Cut from Granite (+1, "stacks with other sources"); the consequences of the Hec'tumel
 //     Codex, the Redwood Effigy and the Staff of the Lidless Orb (+1 each);
 //   - damage die: Potential for Greatness ("increase your damage die to a d8");
@@ -39,7 +39,15 @@ export type MoveEffect = {
   stock?: number
   /** A track of the same entry with fewer boxes unless this is ticked (Conduit: 1, or 3 with Greater Conduit). */
   track?: { entry: string; block: string; without: number }
+  /**
+   * Max HP lowered by a roll made once when the box is ticked (the Twisted Spear's 1d4+1, decided
+   * 2026-12-09, the user): ticking asks what the roll came to, kept at `entry#box:rolled`.
+   */
+  maxHpRolled?: { dice: string; min: number; max: number }
 }
+
+/** Where the roll a box asked for is kept (`maxHpRolled`). */
+export const rolledReference = (boxReference: string) => `${boxReference}:rolled`
 
 const thrall = ['child-of-the-deeps', 'quicksilver-dreams', 'red-wrath', 'shadows-cold-embrace', 'speak-truth-whisper-secrets']
 
@@ -57,6 +65,7 @@ export const moveEffects: MoveEffect[] = [
   { entry: 'arcanum/staff-of-the-lidless-orb', box: 'consequence-3', armor: 1 },
   { entry: 'move/the-ranger/pack-horse', load: [4, 7, 10] },
   { entry: 'move/the-blessed/big-magic', perTime: true, stock: 2 },
+  { entry: 'arcanum/twisted-spear', box: 'task-5', maxHpRolled: { dice: '1d4+1', min: 2, max: 5 } },
   { entry: 'move/redwood-effigy/greater-conduit', track: { entry: 'arcanum/redwood-effigy', block: 'conduit', without: 1 } },
 ]
 
@@ -68,7 +77,6 @@ export const situationalEffects: SituationalEffect[] = [
   { entry: 'move/the-lightbearer/a-candle-against-the-dark', on: 'armor', text: { en: '2 armor while you wield a holy light and are otherwise unarmed', de: '2 Rüstung, solange du ein heiliges Licht führst und sonst unbewaffnet bist' } },
   { entry: 'move/the-would-be-hero/undaunted', on: 'armor', text: { en: '+1 armor when outnumbered or facing a bigger foe', de: '+1 Rüstung, wenn du in der Unterzahl bist oder einem größeren Gegner gegenüberstehst' } },
   { entry: 'arcanum/the-flesh-is-like-clay', box: 'box-gain-unholy-resilience-increas', on: 'armor', text: { en: '+1 armor against anything but bronze', de: '+1 Rüstung gegen alles außer Bronze' } },
-  { entry: 'arcanum/twisted-spear', box: 'task-5', on: 'maxHp', text: { en: 'Lower your max HP by the 1d4+1 you rolled (the app doesn’t know the roll)', de: 'Senke deine maximalen HP um die gewürfelten 1d4+1 (den Wurf kennt die App nicht)' } },
 ]
 
 /** What the character holds, for the rules here: its values, and the arcana it carries (unknown: all count). */
@@ -119,9 +127,23 @@ export type Breakdown = { value: number; base: number; sources: EffectSource[]; 
 const hintsOn = (on: SituationalEffect['on'], holder: Holder): LocalizedText[] =>
   situationalEffects.filter((s) => s.on === on && timesInEffect(s, holder)).map((s) => s.text)
 
+/** The roll a box asked for, if it is one that asks (`maxHpRolled`): its dice and range. */
+export function rolledEffectFor(entryId: string, boxId: string): MoveEffect['maxHpRolled'] {
+  return moveEffects.find((e) => e.entry === entryId && e.box === boxId)?.maxHpRolled
+}
+
+/** The rolls entered for ticked boxes, as max HP sources (−the roll). */
+function rolledSources(holder: Holder): EffectSource[] {
+  return inForce(holder).flatMap(({ effect, entry }) => {
+    if (!effect.maxHpRolled || !effect.box) return []
+    const rolled = holder.values[rolledReference(valueReference(entry.id, effect.box))]
+    return typeof rolled === 'number' ? [{ key: `${effect.entry}#${effect.box}`, name: entry.name, amount: -rolled }] : []
+  })
+}
+
 /** Max HP: the playbook's base HP plus the moves that change it (never below 1). */
 export function maxHp(base: number, holder: Holder): Breakdown {
-  const sources = sourcesOf(holder, (e) => e.maxHp)
+  const sources = [...sourcesOf(holder, (e) => e.maxHp), ...rolledSources(holder)]
   return { value: Math.max(1, base + sources.reduce((sum, s) => sum + s.amount, 0)), base, sources, hints: hintsOn('maxHp', holder) }
 }
 

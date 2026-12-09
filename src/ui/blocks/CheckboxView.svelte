@@ -5,7 +5,8 @@
   whose rule isn't met gets a warning with the reason (step 4.1, RULE_CHECKS.md).
   Improved/Superior Stat on a character (decided 2026-12-06): ticking asks which stat to raise and
   adds the +1; unticking takes the last +1 off again (core/statRaise.ts). The same for boxes that change
-  a stat (Potential for Greatness +1, the Bittersweet Elixir −1; 2026-12-09).
+  a stat (Potential for Greatness +1, the Bittersweet Elixir −1; 2026-12-09). A box that lowers max HP
+  by a roll (the Twisted Spear's 1d4+1) asks what the roll came to; unticking forgets it (core/moveEffects.ts).
 -->
 <script lang="ts">
   import type { CheckboxBlock } from '../../core/model'
@@ -22,6 +23,7 @@
   import { lowerChanges, raisableStats, raiseChanges, statChangeOf } from '../../core/statRaise'
   import type { StatKey } from '../../core/model'
   import { characterStat } from '../../core/moveRolls'
+  import { rolledEffectFor, rolledReference } from '../../core/moveEffects'
   import { t } from '../../texts/texts'
 
   let { block, entryId, prefix = '', big = false }: { block: CheckboxBlock; entryId: string; prefix?: string; big?: boolean } = $props()
@@ -55,9 +57,26 @@
     asking = false
   }
 
+  /** A box that lowers max HP by a roll, on a character: its dice and range. */
+  const rolled = $derived(sheet.readonly || prefix || !sheet.playbookId ? undefined : rolledEffectFor(entryId, block.id))
+  let askingRoll = $state(false)
+  function setRoll(value: number) {
+    sheet.set(rolledReference(reference), value)
+    sheet.set(reference, true)
+    askingRoll = false
+  }
+
   /** Ticking box n sets the count to n; ticking the last ticked box again unticks it. */
   function tick(box: number) {
     const count = ticked === box ? box - 1 : box
+    if (rolled) {
+      if (count > ticked) askingRoll = !askingRoll
+      else {
+        sheet.set(reference, false)
+        sheet.set(rolledReference(reference), undefined)
+      }
+      return
+    }
     if (raise) {
       if (count > ticked) asking = !asking
       else for (let n = ticked; n > count; n--) for (const [ref, value] of lowerChanges(raise.entry, block, raise.playbook, sheet.values)) sheet.set(ref, value)
@@ -89,6 +108,15 @@
       <span>{raise?.change.step === -1 ? t('statRaise.noneLower', { min: signed(raise.max) }) : t('statRaise.none', { max: signed(raise?.max ?? 0) })}</span>
     {/if}
     <button type="button" class="cancel" onclick={() => (asking = false)}>{t('common.cancel')}</button>
+  </div>
+{/if}
+{#if askingRoll && rolled}
+  <div class="raise" role="group" aria-label={t('effects.rollAsk', { dice: rolled.dice })}>
+    <span>{t('effects.rollAsk', { dice: rolled.dice })}</span>
+    {#each { length: rolled.max - rolled.min + 1 } as _, index (index)}
+      <button type="button" onclick={() => setRoll(rolled.min + index)}>{rolled.min + index}</button>
+    {/each}
+    <button type="button" class="cancel" onclick={() => (askingRoll = false)}>{t('common.cancel')}</button>
   </div>
 {/if}
 <RuleWarnings {warnings} />

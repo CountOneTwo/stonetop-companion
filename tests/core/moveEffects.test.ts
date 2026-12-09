@@ -10,6 +10,8 @@ import {
   loadLimits,
   maxHp,
   moveEffects,
+  rolledEffectFor,
+  rolledReference,
   situationalEffects,
   stockFromMoves,
   trackMaximumWithMoves,
@@ -79,10 +81,13 @@ describe('max HP', () => {
     expect(armor(0, h).value).toBe(0)
     expect(armor(0, h).hints.map((x) => x.en)).toEqual(['+1 armor against anything but bronze'])
   })
-  it('the Twisted Spear’s 1d4+1 is a hint: the roll isn’t known', () => {
-    const b = maxHp(18, holder({ 'arcanum/twisted-spear#task-5': true }))
-    expect(b.value).toBe(18)
-    expect(b.hints).toHaveLength(1)
+  it('the Twisted Spear’s last task: −the 1d4+1 rolled when ticked; nothing until the roll is entered', () => {
+    expect(rolledEffectFor('arcanum/twisted-spear', 'task-5')).toEqual({ dice: '1d4+1', min: 2, max: 5 })
+    expect(maxHp(18, holder({ 'arcanum/twisted-spear#task-5': true })).value).toBe(18)
+    const b = maxHp(18, holder({ 'arcanum/twisted-spear#task-5': true, [rolledReference('arcanum/twisted-spear#task-5')]: 4 }))
+    expect(b.value).toBe(14)
+    expect(breakdownLine(b, 'en')).toBe('18 − Twisted Spear 4')
+    expect(maxHp(18, holder({ 'arcanum/twisted-spear#task-5': false, 'arcanum/twisted-spear#task-5:rolled': 4 })).value).toBe(18)
   })
   it('the start screen and the GM overview use it too, and HP starts full at the new maximum', () => {
     const character = { ...createCharacter('c', 'Test', 'playbook/the-heavy'), values: { 'move/the-heavy/carved-out-of-wood#taken': true } }
