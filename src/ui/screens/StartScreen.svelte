@@ -205,8 +205,13 @@
   let keepHere: string[] = $state([])
   async function finishCampaignImport(read: CampaignImport | undefined, keep: string[] = []) {
     if (!read) return
-    const campaign = await applyCampaignImport(read, keep)
-    importMessage = t('campaignFile.imported', { name: campaign.name })
+    try {
+      const campaign = await applyCampaignImport(read, keep)
+      importMessage = t('campaignFile.imported', { name: campaign.name })
+    } catch (error) {
+      // Nothing was written (one transaction): say so instead of failing without a word.
+      importMessage = `${t('campaignFile.error.damaged')} ${String(error)}`
+    }
     askToKeepData()
     await changed()
   }
@@ -218,12 +223,16 @@
   async function finishTakeIn() {
     if (!takeIn) return
     const character = takeInTo ? allCharacters.find((c) => c.id === takeInTo) : undefined
-    if (character && canGoOnCharacter) {
-      const done = await giveToCharacter(takeIn.entries[0], takeIn.revealed, character)
-      importMessage = done ? t('give.onCharacter', { name: character.name }) : t('library.error.damaged')
-    } else {
-      const count = await takeInEntries(takeIn.entries)
-      importMessage = t('library.imported', { count: String(count) })
+    try {
+      if (character && canGoOnCharacter) {
+        const done = await giveToCharacter(takeIn.entries[0], takeIn.revealed, character)
+        importMessage = done ? t('give.onCharacter', { name: character.name }) : t('library.error.damaged')
+      } else {
+        const count = await takeInEntries(takeIn.entries)
+        importMessage = t('library.imported', { count: String(count) })
+      }
+    } catch (error) {
+      importMessage = `${t('library.error.damaged')} ${String(error)}`
     }
     takeIn = undefined
     askToKeepData()
@@ -232,8 +241,12 @@
 
   async function finishImport(campaignId: string) {
     if (!pickedFile) return
-    const result = await importCharacters(pickedFile, campaignId)
-    importMessage = 'error' in result ? result.error : t('import.done', { count: result.imported })
+    try {
+      const result = await importCharacters(pickedFile, campaignId)
+      importMessage = 'error' in result ? result.error : t('import.done', { count: result.imported })
+    } catch (error) {
+      importMessage = `${t('import.error.damaged')} ${String(error)}`
+    }
     pickedFile = undefined
     if (fileInput) fileInput.value = ''
     askToKeepData()

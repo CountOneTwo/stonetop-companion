@@ -202,8 +202,12 @@
 
   async function picked(file: File | undefined) {
     if (!file) return
-    const result = await importCharacters(file, campaignId)
-    message = 'error' in result ? result.error : t('import.done', { count: result.imported })
+    try {
+      const result = await importCharacters(file, campaignId)
+      message = 'error' in result ? result.error : t('import.done', { count: result.imported })
+    } catch (error) {
+      message = `${t('import.error.damaged')} ${String(error)}`
+    }
     if (fileInput) fileInput.value = ''
     askToKeepData()
     announceChange('everything')

@@ -75,8 +75,12 @@
   }
   async function picked(file: File | undefined) {
     if (!file) return
-    const result = await importLibraryFile(file)
-    message = 'error' in result ? result.error : t('library.imported', { count: String(result.imported) })
+    try {
+      const result = await importLibraryFile(file)
+      message = 'error' in result ? result.error : t('library.imported', { count: String(result.imported) })
+    } catch (error) {
+      message = `${t('library.error.damaged')} ${String(error)}`
+    }
     if (fileInput) fileInput.value = ''
   }
 </script>

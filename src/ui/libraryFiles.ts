@@ -12,7 +12,7 @@ import type { Entry } from '../core/model'
 import { getEntry } from '../content/library'
 import { t } from '../texts/texts'
 import { download } from './characterFiles'
-import { saveCustom } from './customLibrary.svelte'
+import { reloadCustomLibrary, saveCustom } from './customLibrary.svelte'
 
 /** Downloads entries as a library file, named after the one entry or "library". */
 export function exportEntries(entries: Entry[], name?: string): void {
@@ -25,12 +25,25 @@ export function exportEntries(entries: Entry[], name?: string): void {
  * Returns how many came in.
  */
 export async function takeInEntries(incoming: Entry[]): Promise<number> {
+  const taken = entriesToTakeIn(incoming)
+  for (const entry of taken) await saveCustom(entry)
+  return taken.length
+}
+
+/**
+ * Which incoming custom entries to take in: the new ones, and the ones that differ from yours if the
+ * user says so (asked here, before anything is written).
+ */
+export function entriesToTakeIn(incoming: Entry[]): Entry[] {
   // A book entry (given by the GM) is on this device already.
   const { added, changed } = sortIncoming(incoming.filter((e) => e.source.type === 'custom'), getEntry)
   const replace = changed.length > 0 && confirm(t('library.replaceConfirm', { count: String(changed.length), names: changed.map((e) => e.name.en).join(', ') }))
-  const taken = [...added, ...(replace ? changed : [])]
-  for (const entry of taken) await saveCustom(entry)
-  return taken.length
+  return [...added, ...(replace ? changed : [])]
+}
+
+/** After entries were written straight to the database (in an import's transaction): show them. */
+export async function showTakenEntries(taken: Entry[]): Promise<void> {
+  if (taken.length) await reloadCustomLibrary()
 }
 
 /** Reads a library file (or one entry given by the GM), or says what went wrong. */

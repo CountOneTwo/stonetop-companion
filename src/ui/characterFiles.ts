@@ -5,7 +5,8 @@ import { nowText } from '../core/ids'
 import type { Character, Note } from '../core/model'
 import { customEntriesUsed } from '../core/libraryEntries'
 import { getEntry } from '../content/library'
-import { takeInEntries } from './libraryFiles'
+import { entriesToTakeIn, showTakenEntries } from './libraryFiles'
+import { saveLibraryEntry } from '../storage/libraryStore'
 import { loadCharacter, saveCharacter } from '../storage/characterStore'
 import { listCharacterNotes, saveNote } from '../storage/noteStore'
 import { t } from '../texts/texts'
@@ -42,16 +43,17 @@ export async function exportCharacters(characters: Character[], isBackup: boolea
   if (isBackup) savePref(lastBackupPref, nowText())
 }
 
-/**
- * Imports the characters of a file into a campaign. A character that is already on this device is
- * replaced only if the user says so; otherwise it comes in as a copy next to it.
- * Returns how many were imported, or the text of what went wrong.
- */
 /** Whether a character has session notes of their own (then exporting offers to include them). */
 export async function hasNotes(characterId: string): Promise<boolean> {
   return (await listCharacterNotes(database, characterId)).length > 0
 }
 
+/**
+ * Imports the characters of a file into a campaign. A character that is already on this device is
+ * replaced only if the user says so; otherwise it comes in as a copy next to it. Every question is
+ * asked first; then everything is written together, or nothing (review 2026-12-09, finding 9).
+ * Returns how many were imported, or the text of what went wrong.
+ */
 export async function importCharacters(file: File, campaignId: string): Promise<{ imported: number } | { error: string }> {
   let content: ReturnType<typeof readCharacterFile>
   try {
@@ -59,14 +61,21 @@ export async function importCharacters(file: File, campaignId: string): Promise<
   } catch (error) {
     return { error: t(`import.error.${error instanceof CharacterFileError ? error.reason : 'damaged'}`) }
   }
-  // The custom entries they use first, so they show at once (one that differs from yours: asks).
-  if (content.library.length) await takeInEntries(content.library)
+  // The custom entries they use (one that differs from yours: asks), and each character already here.
+  const entries = entriesToTakeIn(content.library)
+  const prepared: ReturnType<typeof prepareImport>[] = []
   for (const incoming of content.characters) {
     const existing = await loadCharacter(database, incoming.id)
     const asCopy = existing !== undefined && !confirm(t('import.replaceConfirm', { name: existing.name }))
-    const prepared = prepareImport(incoming, content.notes, campaignId, asCopy)
-    await saveCharacter(database, prepared.character)
-    for (const note of prepared.notes) await saveNote(database, note)
+    prepared.push(prepareImport(incoming, content.notes, campaignId, asCopy))
   }
+  await database.transaction('rw', [database.library, database.characters, database.notes], async () => {
+    for (const entry of entries) await saveLibraryEntry(database, entry)
+    for (const { character, notes } of prepared) {
+      await saveCharacter(database, character)
+      for (const note of notes) await saveNote(database, note)
+    }
+  })
+  await showTakenEntries(entries)
   return { imported: content.characters.length }
 }

@@ -7,10 +7,11 @@ import { getEntry } from '../content/library'
 import { loadCampaign, saveCampaign } from '../storage/campaignStore'
 import { listCharacters, loadCharacter, saveCharacter } from '../storage/characterStore'
 import { saveNote } from '../storage/noteStore'
+import { saveLibraryEntry } from '../storage/libraryStore'
 import { t } from '../texts/texts'
 import { download } from './characterFiles'
 import { database } from './database'
-import { takeInEntries } from './libraryFiles'
+import { entriesToTakeIn, showTakenEntries } from './libraryFiles'
 
 /** Downloads the campaign with its characters, notes and the custom entries it uses. */
 export async function exportCampaign(campaignId: string): Promise<void> {
@@ -51,18 +52,22 @@ export async function readCampaignImport(text: string): Promise<CampaignImport |
 }
 
 /**
- * Imports a read campaign file: the custom entries first (one that differs from yours: asks), then the
+ * Imports a read campaign file: the custom entries (one that differs from yours: asks first), the
  * campaign, its characters and notes, except the characters to keep as they are here (and their own
- * notes).
+ * notes). All of it is written together, or nothing (review 2026-12-09, finding 9).
  */
 export async function applyCampaignImport(read: CampaignImport, keep: string[] = []): Promise<Campaign> {
   const { content } = read
-  if (content.library.length) await takeInEntries(content.library)
-  await saveCampaign(database, content.campaign)
-  for (const character of content.characters) if (!keep.includes(character.id)) await saveCharacter(database, character)
-  for (const note of content.notes) {
-    if (note.owner.type === 'character' && keep.includes(note.owner.characterId)) continue
-    await saveNote(database, note)
-  }
+  const entries = entriesToTakeIn(content.library)
+  await database.transaction('rw', [database.library, database.campaigns, database.characters, database.notes], async () => {
+    for (const entry of entries) await saveLibraryEntry(database, entry)
+    await saveCampaign(database, content.campaign)
+    for (const character of content.characters) if (!keep.includes(character.id)) await saveCharacter(database, character)
+    for (const note of content.notes) {
+      if (note.owner.type === 'character' && keep.includes(note.owner.characterId)) continue
+      await saveNote(database, note)
+    }
+  })
+  await showTakenEntries(entries)
   return content.campaign
 }
