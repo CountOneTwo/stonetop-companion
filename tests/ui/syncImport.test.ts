@@ -86,7 +86,7 @@ describe("the GM's file on a player's device", () => {
     expect(otherSheet?.campaignId).toBe(mine.id)
     const campaign = await database.campaigns.get(mine.id)
     expect(campaign?.steading?.surplus).toBe(3)
-    expect(campaign?.name).toBe('Thursday group') // this device's own name was changed later than the base
+    expect(campaign?.name).toBe('Winter in Stonetop') // the name always follows the GM's (decided 2026-12-09)
 
     // "Use mine" brings 11 back, as a change made now (so it wins the next merge too).
     await useMine()

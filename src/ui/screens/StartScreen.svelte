@@ -16,7 +16,9 @@
   import Dialog from '../blocks/Dialog.svelte'
   import { askToKeepData, database } from '../database'
   import { go } from '../router.svelte'
-  import { exportCharacters, hasNotes, importCharacters } from '../characterFiles'
+  import { applyCharacterImport, characterImportAsks, exportCharacters, hasNotes, readCharacterImport, type CharacterImport } from '../characterFiles'
+  import TickLine from '../blocks/TickLine.svelte'
+  import CharacterImportDialog from './CharacterImportDialog.svelte'
   import BackupReminder from './start/BackupReminder.svelte'
   import CharacterCard from './start/CharacterCard.svelte'
   import TopBar from './TopBar.svelte'
@@ -24,7 +26,7 @@
   import { fileKind, goesOnCharacter } from '../../core/exports'
   import type { Entry } from '../../core/model'
   import { applyCampaignImport, readCampaignImport, type CampaignImport } from '../campaignFiles'
-  import { giveToCharacter, readLibraryText, takeInEntries } from '../libraryFiles'
+  import { changedEntries, entryNames, giveToCharacter, readLibraryText, takeInEntries } from '../libraryFiles'
   import BookText from '../blocks/BookText.svelte'
   import { changeTimes } from '../../core/backup'
   import { announceChange, onOtherTabChange } from '../otherTabs'
@@ -132,10 +134,13 @@
     exportOpen = true
   }
   let fileInput: HTMLInputElement | undefined = $state()
-  let pickedFile: File | undefined = $state.raw()
   let importDialogOpen = $state(false)
   let importCampaignId = $state('')
   let importMessage = $state('')
+  /** A read character file, while its window is open. */
+  let characterImport: CharacterImport | undefined = $state.raw()
+  /** Every import window's tick: custom entries that differ from yours replace them (off). */
+  let replaceEntries = $state(false)
 
   /**
    * After picking a file: a campaign file (step 6.6) comes in as a campaign; a library file or an entry
@@ -165,9 +170,10 @@
         importMessage = read.error
         return
       }
-      if (!read.existing && !read.clashes.length) return finishCampaignImport(read)
+      if (!read.existing && !read.clashes.length && !read.changedEntries.length) return finishCampaignImport(read)
       campaignImport = read
       keepHere = []
+      replaceEntries = false
       campaignImportOpen = true
       return
     }
@@ -181,6 +187,7 @@
       }
       syncImport = read
       syncCampaignId = read.choices[0]?.id ?? ''
+      replaceEntries = false
       syncImportOpen = true
       return
     }
@@ -193,17 +200,22 @@
       }
       takeIn = read
       takeInTo = ''
+      replaceEntries = false
       takeInOpen = true
       return
     }
-    pickedFile = file
-    if (campaigns.length === 1) return finishImport(campaigns[0].campaign.id)
-    if (campaigns.length === 0) {
-      const campaign = createCampaign(t('import.campaignName'), 'play')
-      await saveCampaign(database, campaign)
-      return finishImport(campaign.id)
+    // A character file: its own window (decided 2026-12-09, the user) when there is something to ask:
+    // which campaign, Merge / Keep both for one already here, your library's other versions.
+    const read = await readCharacterImport(text)
+    if (fileInput) fileInput.value = ''
+    if ('error' in read) {
+      importMessage = read.error
+      return
     }
-    importCampaignId = campaigns[0].campaign.id
+    characterImport = read
+    replaceEntries = false
+    importCampaignId = campaigns[0]?.campaign.id ?? ''
+    if (!characterImportAsks(read, campaigns.length)) return finishImport(true)
     importDialogOpen = true
   }
   // Restoring a backup of everything (review 2026-12-09, finding 1): one question when some of it is here already.
@@ -229,7 +241,7 @@
   async function finishCampaignImport(read: CampaignImport | undefined, keep: string[] = []) {
     if (!read) return
     try {
-      const { campaign, summary } = await applyCampaignImport(read, keep)
+      const { campaign, summary } = await applyCampaignImport(read, keep, { replaceEntries })
       importMessage = `${t('campaignFile.imported', { name: campaign.name })} ${summaryText(summary)}`
     } catch (error) {
       // Nothing was written (one transaction): say so instead of failing without a word.
@@ -245,7 +257,7 @@
   async function finishSyncImport() {
     if (!syncImport) return
     try {
-      const { summary, campaign } = await applySyncImport(syncImport, syncImport.target ? undefined : syncCampaignId || undefined)
+      const { summary, campaign } = await applySyncImport(syncImport, syncImport.target ? undefined : syncCampaignId || undefined, { replaceEntries })
       importMessage = `${t('syncFile.imported', { name: campaign.name })} ${summaryText(summary)}`
     } catch (error) {
       importMessage = `${t('syncFile.error.damaged')} ${String(error)}`
@@ -268,10 +280,10 @@
     const character = takeInTo ? allCharacters.find((c) => c.id === takeInTo) : undefined
     try {
       if (character && canGoOnCharacter) {
-        const done = await giveToCharacter(takeIn.entries[0], takeIn.revealed, character)
+        const done = await giveToCharacter(takeIn.entries[0], takeIn.revealed, character, replaceEntries)
         importMessage = done ? t('give.onCharacter', { name: character.name }) : t('library.error.damaged')
       } else {
-        const count = await takeInEntries(takeIn.entries)
+        const count = await takeInEntries(takeIn.entries, replaceEntries)
         importMessage = t('library.imported', { count: String(count) })
       }
     } catch (error) {
@@ -282,16 +294,24 @@
     await changed()
   }
 
-  async function finishImport(campaignId: string) {
-    if (!pickedFile) return
+  /** Imports the read character file: `merge` merges the ones already here, else they come in as copies (Keep both). */
+  async function finishImport(merge: boolean, replace = false) {
+    const read = characterImport
+    if (!read) return
+    characterImport = undefined
     try {
-      const result = await importCharacters(pickedFile, campaignId)
-      importMessage = 'error' in result ? result.error : [t('import.done', { count: result.imported }), result.summary ? summaryText(result.summary) : ''].join(' ').trim()
+      let campaignId = importCampaignId
+      if (!campaigns.some((c) => c.campaign.id === campaignId)) {
+        // No campaign yet: one is made for them.
+        const campaign = createCampaign(t('import.campaignName'), 'play')
+        await saveCampaign(database, campaign)
+        campaignId = campaign.id
+      }
+      const result = await applyCharacterImport(read, campaignId, { merge, replaceEntries: replace })
+      importMessage = [t('import.done', { count: result.imported }), result.summary ? summaryText(result.summary) : ''].join(' ').trim()
     } catch (error) {
       importMessage = `${t('import.error.damaged')} ${String(error)}`
     }
-    pickedFile = undefined
-    if (fileInput) fileInput.value = ''
     askToKeepData()
     await changed()
   }
@@ -391,14 +411,8 @@
   </fieldset>
 </Dialog>
 
-<Dialog title={t('import.title')} bind:open={importDialogOpen} confirmLabel={t('import.confirm')} onconfirm={() => finishImport(importCampaignId)}>
-  <label>
-    {t('import.into')}
-    <select bind:value={importCampaignId}>
-      {#each campaigns as { campaign } (campaign.id)}<option value={campaign.id}>{campaign.name}</option>{/each}
-    </select>
-  </label>
-</Dialog>
+<!-- A character file (decided 2026-12-09, the user): Merge / Keep both / Cancel in the app's own window. -->
+<CharacterImportDialog read={characterImport} bind:open={importDialogOpen} campaigns={campaigns.map((c) => c.campaign)} bind:campaignId={importCampaignId} onfinish={(choice) => finishImport(choice.merge, choice.replaceEntries)} />
 
 <Dialog title={t('export.title', { name: exporting?.name || t('character.unnamed') })} bind:open={exportOpen} confirmLabel={t('export.confirm')} onconfirm={() => exporting && exportCharacters([exporting], exportNotes)}>
   <label class="radio"><input type="checkbox" bind:checked={exportNotes} /> {t('export.withNotes')}</label>
@@ -431,6 +445,7 @@
       </fieldset>
       <p class="hint">{t('campaignFile.keepHint')}</p>
     {/if}
+    {#if campaignImport.changedEntries.length}<TickLine bind:checked={replaceEntries} label={t('library.replaceTick', { names: entryNames(campaignImport.changedEntries) })} hint={t('library.replaceHint')} />{/if}
   {/if}
 </Dialog>
 
@@ -440,6 +455,7 @@
     <p>{f.writer.role === 'gm' ? t('syncFile.fromGm', { name: f.campaign.name, date: f.writtenAt.slice(0, 10) }) : t('syncFile.fromPlayer', { name: f.campaign.name, date: f.writtenAt.slice(0, 10) })}</p>
     {#if syncImport.target}
       <p>{t('syncFile.into', { name: syncImport.target.name })}</p>
+      {#if f.for === 'players' && syncImport.target.role === 'play' && syncImport.target.name !== f.campaign.name}<p>{t('syncFile.gmName', { name: f.campaign.name })}</p>{/if}
     {:else if syncImport.choices.length > 1}
       <label>{t('import.into')}
         <select bind:value={syncCampaignId}>
@@ -456,6 +472,7 @@
     {#if f.records.some((r) => r.type === 'campaign')}<p>{t('syncFile.steading')}</p>{/if}
     <p class="hint">{t('syncFile.hint')}</p>
     {#if syncImport.otherContent}<p class="hint">{t('syncFile.otherContent')}</p>{/if}
+    {#if syncImport.changedEntries.length}<TickLine bind:checked={replaceEntries} label={t('library.replaceTick', { names: entryNames(syncImport.changedEntries) })} hint={t('library.replaceHint')} />{/if}
   {/if}
 </Dialog>
 
@@ -475,6 +492,7 @@
     {:else}
       <p class="hint">{t('give.intoLibrary')}</p>
     {/if}
+    {#if changedEntries(takeIn.entries).length}<TickLine bind:checked={replaceEntries} label={t('library.replaceTick', { names: entryNames(changedEntries(takeIn.entries)) })} hint={t('library.replaceHint')} />{/if}
   {/if}
 </Dialog>
 

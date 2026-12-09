@@ -41,6 +41,7 @@
   import { mergeSteadingFile, steadingSync } from '../../syncFiles'
   import { summaryText } from '../../merging.svelte'
   import Tick from '../../blocks/Tick.svelte'
+  import Dialog from '../../blocks/Dialog.svelte'
   import RailCard from '../../blocks/RailCard.svelte'
   import { textIn } from '../../../core/model'
   import { exportFileName } from '../../../core/characterFile'
@@ -146,20 +147,29 @@
     const sync = await steadingSync(campaignId)
     download(exportFileName(name).replace(/\.stonetop\.json$/, '.steading.json'), makeSteadingFile(name, s, sync))
   }
+  // Merged, not replaced (Phase 11.2): for each value the newer one stays. It asks first, in the app's
+  // own window (decided 2026-12-09, never the browser's yes/no box).
+  let steadingText = ''
+  let steadingImportOpen = $state(false)
   async function importFile(file: File | undefined) {
     if (!file) return
     const text = await file.text()
-    // Merged, not replaced (Phase 11.2): for each value the newer one stays; it asks first.
-    if (!readSteadingFile(text)) message = t('steading.importError')
-    else if (confirm(t('steading.importConfirm'))) {
-      try {
-        const summary = await mergeSteadingFile(campaignId, text)
-        message = summary ? `${t('steading.imported')} ${summaryText(summary)}` : t('steading.importError')
-      } catch (error) {
-        message = `${t('steading.importError')} ${String(error)}`
-      }
-    }
     if (fileInput) fileInput.value = ''
+    if (!readSteadingFile(text)) {
+      message = t('steading.importError')
+      return
+    }
+    steadingText = text
+    steadingImportOpen = true
+  }
+  async function mergeImported() {
+    try {
+      const summary = await mergeSteadingFile(campaignId, steadingText)
+      message = summary ? `${t('steading.imported')} ${summaryText(summary)}` : t('steading.importError')
+    } catch (error) {
+      message = `${t('steading.importError')} ${String(error)}`
+    }
+    steadingText = ''
   }
 </script>
 
@@ -410,6 +420,10 @@
 {:else}
   <p class="hint">{t('common.loading')}</p>
 {/if}
+
+<Dialog title={t('steading.import')} bind:open={steadingImportOpen} confirmLabel={t('syncFile.confirm')} onconfirm={mergeImported}>
+  <p>{t('steading.importConfirm')}</p>
+</Dialog>
 
 <style>
   .steading {

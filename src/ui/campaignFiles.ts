@@ -2,7 +2,7 @@
 // move it to another device. The file format is in core/exports.ts.
 import { CampaignFileError, campaignEntriesUsed, makeCampaignFile, readCampaignFile } from '../core/exports'
 import { exportFileName } from '../core/characterFile'
-import type { Campaign } from '../core/model'
+import type { Campaign, Entry } from '../core/model'
 import { getEntry } from '../content/library'
 import { loadCampaign } from '../storage/campaignStore'
 import { listCharacters, loadCharacter } from '../storage/characterStore'
@@ -10,7 +10,7 @@ import { saveLibraryEntry } from '../storage/libraryStore'
 import { t } from '../texts/texts'
 import { download } from './characterFiles'
 import { database } from './database'
-import { entriesToTakeIn, showTakenEntries } from './libraryFiles'
+import { changedEntries, entriesToTakeIn, showTakenEntries } from './libraryFiles'
 import { refreshStamps } from '../storage/syncStore'
 import { syncKey } from '../core/syncState'
 import { migrateStampedCharacter, stampedFromFile } from '../core/syncFile'
@@ -42,6 +42,8 @@ export type CampaignImport = {
   existing?: Campaign
   /** Characters in the file that are already on this device (by id), with the name they have here. */
   clashes: { id: string; name: string; incomingName: string }[]
+  /** Custom entries in the file that differ from the ones in your library (replaced only if ticked). */
+  changedEntries: Entry[]
 }
 
 /**
@@ -61,7 +63,7 @@ export async function readCampaignImport(text: string): Promise<CampaignImport |
     const here = await loadCharacter(database, character.id)
     if (here) clashes.push({ id: character.id, name: here.name, incomingName: character.name })
   }
-  return { content, existing, clashes }
+  return { content, existing, clashes, changedEntries: changedEntries(content.library) }
 }
 
 /**
@@ -70,9 +72,9 @@ export async function readCampaignImport(text: string): Promise<CampaignImport |
  * notes). What is already here is merged (Phase 11.2: for each value the newer one stays; this device
  * keeps its role), the rest added. All of it is written together, or nothing (review 2026-12-09, finding 9).
  */
-export async function applyCampaignImport(read: CampaignImport, keep: string[] = []): Promise<{ campaign: Campaign; summary: MergeSummary }> {
+export async function applyCampaignImport(read: CampaignImport, keep: string[] = [], options: { replaceEntries?: boolean } = {}): Promise<{ campaign: Campaign; summary: MergeSummary }> {
   const { content } = read
-  const entries = entriesToTakeIn(content.library)
+  const entries = entriesToTakeIn(content.library, options.replaceEntries ?? false)
   const summary = newSummary()
   const info = (key: string) => content.sync?.records[key]
   await database.transaction('rw', mergeTables(), async () => {

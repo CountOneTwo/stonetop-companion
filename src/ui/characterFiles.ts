@@ -4,7 +4,8 @@ import { CharacterFileError, exportFileName, makeCharacterFile, prepareImport, r
 import type { Character, Note } from '../core/model'
 import { customEntriesUsed } from '../core/libraryEntries'
 import { getEntry } from '../content/library'
-import { entriesToTakeIn, showTakenEntries } from './libraryFiles'
+import { changedEntries, entriesToTakeIn, showTakenEntries } from './libraryFiles'
+import type { Entry } from '../core/model'
 import { saveLibraryEntry } from '../storage/libraryStore'
 import { loadCharacter, saveCharacter } from '../storage/characterStore'
 import { listCharacterNotes, saveNote } from '../storage/noteStore'
@@ -61,27 +62,52 @@ export async function hasNotes(characterId: string): Promise<boolean> {
   return (await listCharacterNotes(database, characterId)).length > 0
 }
 
-/**
- * Imports the characters of a file into a campaign. A character that is already on this device is
- * merged into it if the user says so (Phase 11.2: for each value the newer one stays; it stays in its
- * campaign); otherwise it comes in as a copy next to it. Every question is asked first; then
- * everything is written together, or nothing (review 2026-12-09, finding 9). Returns how many were
- * imported (and, when something merged, what the merge did), or the text of what went wrong.
- */
-export async function importCharacters(file: File, campaignId: string): Promise<{ imported: number; summary?: MergeSummary } | { error: string }> {
+/** A read character file and what its window asks about. */
+export type CharacterImport = {
+  content: ReturnType<typeof readCharacterFile>
+  /** Characters in the file that are on this device already (by id), with the name they have here. */
+  here: { id: string; name: string }[]
+  /** Custom entries in the file that differ from the ones in your library. */
+  changedEntries: Entry[]
+}
+
+/** Reads a character file and finds what its import window has to ask (or the text of what went wrong). */
+export async function readCharacterImport(text: string): Promise<CharacterImport | { error: string }> {
   let content: ReturnType<typeof readCharacterFile>
   try {
-    content = readCharacterFile(await file.text())
+    content = readCharacterFile(text)
   } catch (error) {
     return { error: t(`import.error.${error instanceof CharacterFileError ? error.reason : 'damaged'}`) }
   }
-  // The custom entries they use (one that differs from yours: asks), and each character already here.
-  const entries = entriesToTakeIn(content.library)
-  const prepared: (ReturnType<typeof prepareImport> & { merge: boolean; asCopy: boolean })[] = []
+  const here: CharacterImport['here'] = []
   for (const incoming of content.characters) {
     const existing = await loadCharacter(database, incoming.id)
-    const merge = existing !== undefined && confirm(t('import.mergeConfirm', { name: existing.name || t('character.unnamed') }))
-    const asCopy = existing !== undefined && !merge
+    if (existing) here.push({ id: existing.id, name: existing.name || t('character.unnamed') })
+  }
+  return { content, here, changedEntries: changedEntries(content.library) }
+}
+
+/** Whether a read character file needs its window (else it imports straight away). */
+export const characterImportAsks = (read: CharacterImport, campaignCount: number): boolean => campaignCount > 1 || read.here.length > 0 || read.changedEntries.length > 0
+
+/**
+ * Imports the characters of a read file into a campaign, as the window decided (decided 2026-12-09, the
+ * user: the app's own window, Merge / Keep both / Cancel, instead of the browser's yes/no box):
+ * - `merge`: a character already on this device is merged into it (Phase 11.2: for each value the
+ *   newer one stays; it stays in its campaign); otherwise it comes in as a copy next to it;
+ * - `replaceEntries`: custom entries that differ from yours replace them.
+ * Everything is written together, or nothing (review 2026-12-09, finding 9). Returns how many were
+ * imported and, when something merged, what the merge did.
+ */
+export async function applyCharacterImport(read: CharacterImport, campaignId: string, choice: { merge: boolean; replaceEntries?: boolean }): Promise<{ imported: number; summary?: MergeSummary }> {
+  const { content } = read
+  const entries = entriesToTakeIn(content.library, choice.replaceEntries ?? false)
+  const isHere = new Set(read.here.map((h) => h.id))
+  const prepared: (ReturnType<typeof prepareImport> & { merge: boolean; asCopy: boolean })[] = []
+  for (const incoming of content.characters) {
+    const existing = isHere.has(incoming.id) && (await loadCharacter(database, incoming.id)) !== undefined
+    const merge = existing && choice.merge
+    const asCopy = existing && !merge
     prepared.push({ ...prepareImport(incoming, content.notes, campaignId, asCopy), merge, asCopy })
   }
   const summary = newSummary()

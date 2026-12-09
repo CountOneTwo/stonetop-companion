@@ -4,7 +4,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 import { CharacterSession } from '../../src/ui/characterSession.svelte'
 import { fight } from '../../src/ui/fight.svelte'
 import { steadings } from '../../src/ui/steadings.svelte'
-import { importCharacters } from '../../src/ui/characterFiles'
+import { applyCharacterImport, characterImportAsks, readCharacterImport } from '../../src/ui/characterFiles'
 import { createCampaign } from '../../src/core/campaigns'
 import { createCharacter, setBlockValue } from '../../src/core/characters'
 import { makeCharacterFile } from '../../src/core/characterFile'
@@ -69,22 +69,39 @@ describe('the steading', () => {
 })
 
 describe('importing characters', () => {
-  const fileOf = (text: string) => ({ text: () => Promise.resolve(text) }) as File
-
-  it('merges into one already here when you say so (Phase 11.2), else brings it in as a copy', async () => {
+  it('asks in its own window: Merge merges into the one here (Phase 11.2), Keep both brings it in as a copy', async () => {
+    // Never the browser's yes/no box (decided 2026-12-09).
+    const noBox = vi.fn(() => true)
+    vi.stubGlobal('confirm', noBox)
     const character = createCharacter('c-import', 'Brannoc', 'playbook/the-fox')
     await database.characters.put({ ...character, name: 'Brannoc here' })
     // The file's copy was saved later (an old file without stamps: the newer copy's values win).
     const text = makeCharacterFile([{ ...character, updatedAt: '2099-01-01T00:00:00.000Z' }], [], [])
 
-    vi.stubGlobal('confirm', () => true)
-    expect(await importCharacters(fileOf(text), 'c-import')).toMatchObject({ imported: 1, summary: { taken: 1 } })
+    const read = await readCharacterImport(text)
+    if ('error' in read) throw new Error(read.error)
+    expect(read.here).toEqual([{ id: character.id, name: 'Brannoc here' }])
+    expect(characterImportAsks(read, 1)).toBe(true)
+    expect(await applyCharacterImport(read, 'c-import', { merge: true })).toMatchObject({ imported: 1, summary: { taken: 1 } })
     expect((await database.characters.get(character.id))?.name).toBe('Brannoc')
 
-    vi.stubGlobal('confirm', () => false)
-    await importCharacters(fileOf(text), 'c-import')
+    const again = await readCharacterImport(text)
+    if ('error' in again) throw new Error(again.error)
+    await applyCharacterImport(again, 'c-import', { merge: false })
     const all = await database.characters.where('campaignId').equals('c-import').toArray()
     expect(all).toHaveLength(2)
+    expect(noBox).not.toHaveBeenCalled()
     await database.characters.bulkDelete(all.map((c) => c.id))
+    await database.sync.bulkDelete(all.map((c) => `character:${c.id}`))
+    vi.unstubAllGlobals()
+  })
+
+  it('imports straight away when there is nothing to ask', async () => {
+    const character = createCharacter('c-import-2', 'Wren', 'playbook/the-fox')
+    const read = await readCharacterImport(makeCharacterFile([character], [], []))
+    if ('error' in read) throw new Error(read.error)
+    expect(characterImportAsks(read, 1)).toBe(false)
+    expect(characterImportAsks(read, 2)).toBe(true) // which campaign?
+    await database.characters.bulkDelete([character.id])
   })
 })

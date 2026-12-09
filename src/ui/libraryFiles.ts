@@ -21,25 +21,32 @@ export function exportEntries(entries: Entry[], name?: string): void {
 
 /**
  * Takes in custom entries (from a library file, or the ones a character file brought along): new ones
- * join the library; one that differs from the entry here replaces it only if the user says so.
- * Returns how many came in.
+ * join the library; one that differs from the entry here replaces it only with `replace` (the import
+ * window's tick "Replace my versions", asked before). Returns how many came in.
  */
-export async function takeInEntries(incoming: Entry[]): Promise<number> {
-  const taken = entriesToTakeIn(incoming)
+export async function takeInEntries(incoming: Entry[], replace = false): Promise<number> {
+  const taken = entriesToTakeIn(incoming, replace)
   for (const entry of taken) await saveCustom(entry)
   return taken.length
 }
 
 /**
- * Which incoming custom entries to take in: the new ones, and the ones that differ from yours if the
- * user says so (asked here, before anything is written).
+ * Which incoming custom entries to take in: the new ones, and with `replace` the ones that differ from
+ * yours. The question is the import window's (never the browser's yes/no box, decided 2026-12-09).
  */
-export function entriesToTakeIn(incoming: Entry[]): Entry[] {
+export function entriesToTakeIn(incoming: Entry[], replace = false): Entry[] {
   // A book entry (given by the GM) is on this device already.
   const { added, changed } = sortIncoming(incoming.filter((e) => e.source.type === 'custom'), getEntry)
-  const replace = changed.length > 0 && confirm(t('library.replaceConfirm', { count: String(changed.length), names: changed.map((e) => e.name.en).join(', ') }))
   return [...added, ...(replace ? changed : [])]
 }
+
+/** The incoming custom entries that differ from the ones in your library (the window asks about these). */
+export function changedEntries(incoming: Entry[]): Entry[] {
+  return sortIncoming(incoming.filter((e) => e.source.type === 'custom'), getEntry).changed
+}
+
+/** Their names, for the window ("Replace my versions of: …"). */
+export const entryNames = (entries: Entry[]): string => entries.map((e) => e.name.en).join(', ')
 
 /** After entries were written straight to the database (in an import's transaction): show them. */
 export async function showTakenEntries(taken: Entry[]): Promise<void> {
@@ -55,12 +62,7 @@ export function readLibraryText(text: string): { entries: Entry[]; given: boolea
   }
 }
 
-/** Imports a library file. Returns how many entries came in, or the text of what went wrong. */
-export async function importLibraryFile(file: File): Promise<{ imported: number } | { error: string }> {
-  const read = readLibraryText(await file.text())
-  if ('error' in read) return read
-  return { imported: await takeInEntries(read.entries) }
-}
+
 
 /** ⇩ Give to player (step 6.6): one entry as a file, its hidden parts left out unless revealed. */
 export function giveEntry(entry: Entry, reveal: boolean): void {
@@ -72,9 +74,9 @@ export function giveEntry(entry: Entry, reveal: boolean): void {
  * A given entry put straight onto a character (step 6.6): a custom one joins the library first, then a
  * carried copy goes to the Gear (an arcanum kept on the character, revealed if the GM revealed it).
  */
-export async function giveToCharacter(entry: Entry, revealed: boolean, character: Character): Promise<boolean> {
+export async function giveToCharacter(entry: Entry, revealed: boolean, character: Character, replace = false): Promise<boolean> {
   if (!goesOnCharacter(entry)) return false
-  if (entry.source.type === 'custom') await takeInEntries([entry])
+  if (entry.source.type === 'custom') await takeInEntries([entry], replace)
   if (!getEntry(entry.id)) return false
   const plain: Character = JSON.parse(JSON.stringify(character))
   await applyCharacterChange(database, addInventoryItem(plain, entry.id, entry.kind === 'arcanum' ? { equipped: true, revealed } : {}))

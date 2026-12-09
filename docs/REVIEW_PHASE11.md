@@ -106,11 +106,11 @@ Gone through with Claude on 2026-12-09.
 
 | # | Decision | Answer |
 |---|---|---|
-| 1 | Players' campaign name | **Changed: always follows the GM's name** (a player's rename is overwritten by the next file from the GM). |
+| 1 | Players' campaign name | **Changed: always follows the GM's name** (a player's rename is overwritten by the next file from the GM). ✅ **Built** 2026-12-09: every file from the GM sets the name (also an "only the changes" file); the import window says so. |
 | 2 | Only whole changed records are sent | Confirmed. |
 | 3 | Files stay version 1 with an optional `sync` part | Confirmed. |
 | 4 | A deleted character or note comes back from an older file | **Changed: deleted stays deleted now.** Keep a deletion marker (tombstone) for whole records; an imported file holding it doesn't bring it back, and the import window offers to restore it anyway. |
-| 5 | Character-file question in the browser's yes/no box | **Changed: the app's own window**, as for the sent-file import: Merge / Keep both / Cancel. |
+| 5 | Character-file question in the browser's yes/no box | **Changed: the app's own window**, as for the sent-file import: Merge / Keep both / Cancel. ✅ **Built** 2026-12-09: one window for the file (campaign choice, "Already on this device", Cancel · Keep both · Merge), on the start screen and the campaign screen. The other `confirm()` boxes the imports still had are gone too: "replace my versions" of custom entries is a tick in each import window, and Import steading asks in a window. |
 | 6 | Hidden steading improvements left out of the players' version | Confirmed. |
 | 7 | Lists without ids merge as one value ("Use mine" for the other) | Confirmed. |
 | 8 | A merged character stays in its own campaign | Confirmed. |

@@ -1,6 +1,7 @@
 <!--
   A small window over the screen for a short form (new campaign, new character, …).
-  Closes with Cancel, Escape or a tap outside.
+  Closes with Cancel, Escape or a tap outside. An optional second answer (`secondaryLabel`) sits
+  between Cancel and the main one, e.g. Cancel · Keep both · Merge.
 -->
 <script lang="ts">
   import type { Snippet } from 'svelte'
@@ -13,9 +14,22 @@
     confirmDisabled = false,
     hideCancel = false,
     wide = false,
+    secondaryLabel,
+    onsecondary,
     onconfirm,
     children,
-  }: { title: string; open?: boolean; confirmLabel: string; confirmDisabled?: boolean; hideCancel?: boolean; wide?: boolean; onconfirm: () => void; children: Snippet } = $props()
+  }: {
+    title: string
+    open?: boolean
+    confirmLabel: string
+    confirmDisabled?: boolean
+    hideCancel?: boolean
+    wide?: boolean
+    secondaryLabel?: string
+    onsecondary?: () => void
+    onconfirm: () => void
+    children: Snippet
+  } = $props()
 
   let dialog: HTMLDialogElement | undefined = $state()
 
@@ -46,6 +60,7 @@
     <div class="body">{@render children()}</div>
     <div class="actions">
       {#if !hideCancel}<button type="button" class="quiet" onclick={() => (open = false)}>{t('common.cancel')}</button>{/if}
+      {#if secondaryLabel && onsecondary}<button type="button" class="secondary" disabled={confirmDisabled} onclick={() => { onsecondary(); open = false }}>{secondaryLabel}</button>{/if}
       <button type="submit" class="primary" disabled={confirmDisabled}>{confirmLabel}</button>
     </div>
   </form>
@@ -108,8 +123,14 @@
     border-radius: var(--radius-small);
     background: var(--color-card);
   }
+  /* Native radios and ticks in a window in the app's brown, not the browser's grey or blue. */
+  .body :global(input[type='radio']),
+  .body :global(input[type='checkbox']) {
+    accent-color: var(--color-accent);
+  }
   .actions {
     display: flex;
+    flex-wrap: wrap;
     justify-content: flex-end;
     gap: var(--space-2);
     margin-top: var(--space-4);
@@ -125,7 +146,13 @@
     color: var(--color-on-accent);
     border: 1px solid var(--color-accent);
   }
-  .primary:disabled {
+  .secondary {
+    background: var(--color-card);
+    color: var(--color-accent);
+    border: 1px solid var(--color-accent);
+  }
+  .primary:disabled,
+  .secondary:disabled {
     opacity: 0.5;
     cursor: default;
   }

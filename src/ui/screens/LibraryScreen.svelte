@@ -18,7 +18,9 @@
   import { t } from '../../texts/texts'
   import BookText from '../blocks/BookText.svelte'
   import { customLibrary, deleteCustom, saveCustom } from '../customLibrary.svelte'
-  import { exportEntries, importLibraryFile } from '../libraryFiles'
+  import { changedEntries, entryNames, exportEntries, readLibraryText, takeInEntries } from '../libraryFiles'
+  import Dialog from '../blocks/Dialog.svelte'
+  import TickLine from '../blocks/TickLine.svelte'
   import { go } from '../router.svelte'
   import { startMonster } from '../monsters'
   import { giving } from '../giving.svelte'
@@ -94,15 +96,32 @@
   async function remove(entry: Entry) {
     if (confirm(t('library.deleteConfirm', { name: textIn(entry.name, bookLanguage()) }))) await deleteCustom(entry.id)
   }
+  // A library file: entries that differ from yours are replaced only if ticked in the window
+  // (decided 2026-12-09: the app's own window, never the browser's yes/no box).
+  let incoming: Entry[] = $state.raw([])
+  let differing: Entry[] = $state.raw([])
+  let replaceOpen = $state(false)
+  let replaceEntries = $state(false)
   async function picked(file: File | undefined) {
     if (!file) return
+    const read = readLibraryText(await file.text())
+    if (fileInput) fileInput.value = ''
+    if ('error' in read) {
+      message = read.error
+      return
+    }
+    incoming = read.entries
+    differing = changedEntries(read.entries)
+    replaceEntries = false
+    if (differing.length) replaceOpen = true
+    else await takeIn()
+  }
+  async function takeIn() {
     try {
-      const result = await importLibraryFile(file)
-      message = 'error' in result ? result.error : t('library.imported', { count: String(result.imported) })
+      message = t('library.imported', { count: String(await takeInEntries(incoming, replaceEntries)) })
     } catch (error) {
       message = `${t('library.error.damaged')} ${String(error)}`
     }
-    if (fileInput) fileInput.value = ''
   }
 </script>
 
@@ -177,6 +196,11 @@
     {/each}
   </section>
 </main>
+
+<Dialog title={t('library.import')} bind:open={replaceOpen} confirmLabel={t('import.confirm')} onconfirm={takeIn}>
+  <p>{t('library.importIntro', { count: String(incoming.length) })}</p>
+  <TickLine bind:checked={replaceEntries} label={t('library.replaceTick', { names: entryNames(differing) })} hint={t('library.replaceHint')} />
+</Dialog>
 
 <style>
   .page {

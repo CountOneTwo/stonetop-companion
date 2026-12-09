@@ -23,7 +23,9 @@
   import { listCharacters } from '../../storage/characterStore'
   import { t } from '../../texts/texts'
   import { CharacterSession } from '../characterSession.svelte'
-  import { importCharacters } from '../characterFiles'
+  import { applyCharacterImport, characterImportAsks, readCharacterImport, type CharacterImport } from '../characterFiles'
+  import CharacterImportDialog from './CharacterImportDialog.svelte'
+  import { summaryText } from '../merging.svelte'
   import { askToKeepData, database } from '../database'
   import PlayerCard from './campaign/PlayerCard.svelte'
   import TopBar from './TopBar.svelte'
@@ -210,15 +212,31 @@
     if (confirm(t('fight.clearConfirm', { count: fight.opponents.length }))) await fight.set([])
   }
 
+  // A player's character file: its own window when something needs asking (decided 2026-12-09).
+  let characterImport: CharacterImport | undefined = $state.raw()
+  let characterImportOpen = $state(false)
   async function picked(file: File | undefined) {
     if (!file) return
+    const read = await readCharacterImport(await file.text())
+    if (fileInput) fileInput.value = ''
+    if ('error' in read) {
+      message = read.error
+      return
+    }
+    characterImport = read
+    if (characterImportAsks(read, 1)) characterImportOpen = true
+    else await finishImport({ merge: true, replaceEntries: false })
+  }
+  async function finishImport(choice: { merge: boolean; replaceEntries: boolean }) {
+    const read = characterImport
+    if (!read) return
+    characterImport = undefined
     try {
-      const result = await importCharacters(file, campaignId)
-      message = 'error' in result ? result.error : t('import.done', { count: result.imported })
+      const result = await applyCharacterImport(read, campaignId, choice)
+      message = [t('import.done', { count: result.imported }), result.summary ? summaryText(result.summary) : ''].join(' ').trim()
     } catch (error) {
       message = `${t('import.error.damaged')} ${String(error)}`
     }
-    if (fileInput) fileInput.value = ''
     askToKeepData()
     announceChange('everything')
     await reload()
@@ -335,6 +353,8 @@
     {#key monsterPicked.id}<MonsterPicks entry={monsterPicked} bind:picks={monsterPicks} />{/key}
   {/if}
 </Dialog>
+
+<CharacterImportDialog read={characterImport} bind:open={characterImportOpen} onfinish={finishImport} />
 
 <Dialog title={t('fight.addOwn')} bind:open={quickOpen} confirmLabel={t('fight.add')} confirmDisabled={!quickName.trim()} onconfirm={addQuick}>
   <label class="field">{t('campaign.name')} <input type="text" bind:value={quickName} placeholder={t('fight.ownPlaceholder')} /></label>

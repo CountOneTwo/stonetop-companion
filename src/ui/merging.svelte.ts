@@ -4,7 +4,8 @@
 // player's device what the GM changed on their character ("GM: HP 14 → 9").
 // Call `mergeInto` inside one transaction over `mergeTables()`, so an import is all or nothing.
 import { mergeRecord, type SyncRecordType } from '../core/syncState'
-import { orderPath, withValueAt, type MergeResult, type Stamped } from '../core/merge'
+import { orderPath, withValueAt, type MergeResult, type Stamp, type Stamped } from '../core/merge'
+import { nowText } from '../core/ids'
 import { pathLabel, valueLabel } from '../core/changeLabels'
 import type { Campaign, Character, Note } from '../core/model'
 import { textIn } from '../core/model'
@@ -66,6 +67,17 @@ export async function mergeInto<T extends AnyRecord>(recordType: SyncRecordType,
     }
   }
   return result
+}
+
+/**
+ * Sets a campaign's name to the one from the GM's file (the players' campaign name always follows the
+ * GM's, decided 2026-12-09), with the stamp it had there. Counts as a change from the file.
+ */
+export async function takeName(campaignId: string, name: string, stamp: Stamp, summary: MergeSummary): Promise<void> {
+  const local = await refreshStamps(database, 'campaign', campaignId)
+  if (!local || local.record.name === name) return
+  await putMerged(database, 'campaign', { ...local, record: { ...local.record, name, updatedAt: nowText() }, stamps: { ...local.stamps, '/name': stamp } })
+  summary.taken++
 }
 
 /** The line for the import message: "Merged: 12 changes from the file, 2 kept from this device." */

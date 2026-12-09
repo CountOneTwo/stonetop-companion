@@ -10,7 +10,7 @@
 // The file format is in core/syncFile.ts; merging in ui/merging.svelte.ts.
 import { forPlayer } from '../core/exports'
 import { customEntriesUsed } from '../core/libraryEntries'
-import { changedSince, newestStamp, stampsAt, stampsBelow, type Stamped } from '../core/merge'
+import { changedSince, makeStamp, newestStamp, stampsAt, stampsBelow, type Stamped } from '../core/merge'
 import { readSteadingFileWithSync } from '../core/steading'
 import { baseStampOf } from '../core/syncState'
 import { steadings } from './steadings.svelte'
@@ -27,8 +27,8 @@ import { nowText } from '../core/ids'
 import { t } from '../texts/texts'
 import { download } from './characterFiles'
 import { database } from './database'
-import { entriesToTakeIn, showTakenEntries } from './libraryFiles'
-import { mergeInto, mergeTables, newSummary, showMergeNotice, type MergeSummary } from './merging.svelte'
+import { changedEntries, entriesToTakeIn, showTakenEntries } from './libraryFiles'
+import { mergeInto, mergeTables, newSummary, showMergeNotice, takeName, type MergeSummary } from './merging.svelte'
 import { announceChange } from './otherTabs'
 
 export const appVersion = typeof __APP_VERSION__ !== 'undefined' ? __APP_VERSION__ : 'dev'
@@ -182,6 +182,8 @@ export type SyncImport = {
   adding: string[]
   /** The file was made with other book content (renamed ids are carried over; texts may differ). */
   otherContent: boolean
+  /** Custom entries in the file that differ from the ones in your library (replaced only if ticked). */
+  changedEntries: Entry[]
 }
 
 /** Reads a sync file and finds where it goes. */
@@ -205,7 +207,7 @@ export async function readSyncImport(text: string): Promise<SyncImport | { error
   }
   const wanted: CampaignRole = file.for === 'players' ? 'play' : 'run'
   const choices = target ? [] : (await database.campaigns.toArray()).filter((c) => c.role === wanted)
-  return { file, target, choices, merging, adding, otherContent: otherContent(contentVersion, file.contentVersion) }
+  return { file, target, choices, merging, adding, otherContent: otherContent(contentVersion, file.contentVersion), changedEntries: changedEntries(file.library ?? []) }
 }
 
 /**
@@ -213,9 +215,9 @@ export async function readSyncImport(text: string): Promise<SyncImport | { error
  * campaign part (the steading, for players also the name), its characters (new ones from the GM's file
  * come in view only). All or nothing; then the notice shows clashes and what the GM changed.
  */
-export async function applySyncImport(read: SyncImport, chosenCampaignId?: string): Promise<{ summary: MergeSummary; campaign: Campaign }> {
+export async function applySyncImport(read: SyncImport, chosenCampaignId?: string, options: { replaceEntries?: boolean } = {}): Promise<{ summary: MergeSummary; campaign: Campaign }> {
   const { file } = read
-  const entries = entriesToTakeIn(file.library ?? [])
+  const entries = entriesToTakeIn(file.library ?? [], options.replaceEntries ?? false)
   const summary = newSummary()
   let campaign = read.target ?? (chosenCampaignId ? await loadCampaign(database, chosenCampaignId) : undefined)
   const viewOnly = new Set((await Promise.all(file.records.filter((e) => e.type === 'character').map((e) => loadCharacter(database, e.record.id)))).filter((c) => c?.viewOnly).map((c) => c!.id))
@@ -227,9 +229,14 @@ export async function applySyncImport(read: SyncImport, chosenCampaignId?: strin
       await database.campaigns.put(campaign)
     }
     const target = campaign
+    // The campaign's name always follows the GM's (decided 2026-12-09, the user): a player's rename is
+    // overwritten by the next file from the GM. The envelope always holds the name, even when only the
+    // changes were sent.
+    let gmNameStamp = makeStamp(file.writtenAt || nowText(), file.writer.device)
     for (const entry of file.records) {
       if (entry.type === 'campaign') {
         await mergeInto('campaign', { record: { ...(entry.record as Campaign), id: target.id }, stamps: entry.stamps, base: entry.base, seen: entry.seen }, summary)
+        gmNameStamp = entry.stamps['/name'] ?? gmNameStamp
       } else if (entry.type === 'character') {
         const character = entry.record as Character
         const gmNotice = file.writer.role === 'gm' && target.role === 'play' && !viewOnly.has(character.id)
@@ -239,6 +246,7 @@ export async function applySyncImport(read: SyncImport, chosenCampaignId?: strin
         })
       }
     }
+    if (file.for === 'players' && file.writer.role === 'gm' && target.role === 'play') await takeName(target.id, file.campaign.name, gmNameStamp, summary)
   })
   await showTakenEntries(entries)
   showMergeNotice(summary)
