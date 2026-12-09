@@ -50,6 +50,7 @@ describe('the Drive campaign file', () => {
   })
 
   it('keeps the tombstones that concern the file, the newer one per record, none for a record it holds', () => {
+    const later = (minutes: number) => makeStamp(Date.UTC(2026, 11, 9, 22, minutes), 'd-other')
     const fileDeleted: DriveTombstone[] = [{ type: 'note', id: 'a', stamp: later(1) }]
     const local: DriveTombstone[] = [
       { type: 'note', id: 'a', stamp: later(2) },
