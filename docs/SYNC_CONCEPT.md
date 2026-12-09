@@ -215,6 +215,24 @@ Each file is the record as the app keeps it today, plus a small envelope:
 
 Phases 1 and 2 need no account and are worth doing even if Drive never comes.
 
+#### Prototype results (2026-12-09, the user, Windows: Firefox and Edge, one Google account)
+
+Test page `#/drive-test` on branch `drive-prototype` (not deployed). Project in **Testing** mode with `drive.file` + `drive.appdata`.
+
+| To prove | Result |
+|---|---|
+| Sign-in with only the two scopes | ✅ Google's window, "unverified app" step, then a 1-hour token with exactly `drive.file drive.appdata` |
+| Create a folder and file in the user's Drive | ✅ about 2.7 s |
+| Read, merge, write, read back (real merge engine) | ✅ about 3–4 s per round; nothing lost on read-back |
+| Second device, same account, opens the file without the Picker | ✅ Edge opened Firefox's file from the invite link and merged 1 value from it; Firefox then merged Edge's visit |
+| Hidden app folder | ✅ both browsers see the same folder (2 files) |
+| **Renewal on its own (timer, no tap)** | ❌ `popup_failed_to_open`: Google's token request always goes through a pop-up, and browsers allow a pop-up only from a tap. **Renewal can never happen in the background.** |
+| Renewal from a tap with `prompt: 'none'` | ✅ 0.8 s, new 1-hour token, no sign-in asked |
+| Second Google account through the Picker | open: the user has no second account; test with a player later (needs the API key) |
+| Phone, installed app, iOS | open: needs the test page online |
+
+**Consequence for phase 4:** the token is renewed only from a tap, but any tap will do: when the token is close to running out, the next tap anywhere in the app (or on "☁ Tap to reconnect") renews it in under a second, before it's needed. A sync that's due while no one taps waits for the next tap; nothing is lost meanwhile.
+
 ---
 
 ## 6. Risks
