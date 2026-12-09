@@ -168,3 +168,33 @@ Small fixes to do along the way: **3d** (the × on the stat label), **2c** (load
 5. **GM overview (5b):** compact player rows as a switch, or as the phone's default?
 6. **Names only (1b):** fold basic, special and expedition moves by default on a phone, or leave the default as it is?
 7. Should the next run cover what this one didn't (tablet sizes, the Inserts/Story/Notes tabs, campaign Notes and Reference, the board on a phone, Level Up, the entry editor)?
+
+## Decided (2026-12-09, the user)
+
+Reviewed with Claude on 2026-12-09. Built as **Phase 10** (`BUILD_PLAN.md`).
+
+| Suggestion | Decision |
+|---|---|
+| 2a Gear: carried first | **Yes, everywhere:** the Inventory insert shows what's marked, with the book's full list folded below ("From the book's list (37) ▸"), on the Gear tab **and** the Inserts tab. Changes INTERFACE A2/A2b "in book form" for the Inventory's item list. |
+| 2b Uses in the name line, 2c load card once | Not chosen. |
+| 4a Short PC column sticks | **No:** the columns keep scrolling together (2026-12-06 stays). |
+| 4b Line length on wide screens | Not chosen. |
+| 4c Gap between PC columns | **Yes** (12–16px in the page colour). |
+| 3a One name, not two | **Yes.** |
+| 3b Phone Sheet order / HP row | **No**, leave as is. |
+| 3c Roll result on a phone | **No**, stays where the advantage window was. |
+| 3d Stat × off the label | **Yes.** |
+| 3e Range table folded on a phone, 3f bottom-bar fade | **Yes.** |
+| 1a Moves filters in one line | **Yes.** |
+| 1b Basic/special/expedition moves in Names only by default | **Yes** (for new characters; per category, the per-character choice stays). |
+| 1c "Taken only" chip | **Yes.** |
+| 5a Wide single campaign column | **Yes.** |
+| 5b Compact player rows | **Yes, as a switch:** a Compact chip; phones start compact, PC starts with full cards; remembered per device. |
+| 5c Board card icons in ⋯, 5d Fit all | **Yes.** |
+| 5e Campaign phone tabs on one line | **Yes.** |
+| 6a/6b ⋯ menus, one action style | **Yes**, start screen and library. |
+| 7a/7b Phone choices side by side, count above | Not chosen. |
+| 8a Headings in ink | **Yes.** |
+| 8b Untaken ≠ disabled, 8c labels on PC | **Yes.** |
+| 8d Contrast, 8e ⓘ for Load and Crew | **Yes** (including a dark-mode contrast check). |
+| Question 7: screens not covered | **Look at them while building** (tablet, Inserts/Story/Notes tabs, campaign Notes and Reference, the board on a phone, Level Up, the entry editor); findings go in the phase's review sheet. |
