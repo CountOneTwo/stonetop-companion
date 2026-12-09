@@ -48,7 +48,10 @@ export default defineConfig({
     offlineSizeGuard(),
     // Makes the app installable ("add to home screen") and usable offline.
     VitePWA({
-      registerType: 'autoUpdate',
+      // A new version waits for "Reload" on the update bar (ui/appUpdate.svelte.ts) or the next start,
+      // instead of taking over an open page silently (review 2026-12-09, finding 12). main.ts registers it.
+      registerType: 'prompt',
+      injectRegister: false,
       includeAssets: ['favicon.ico', 'icon.svg', 'apple-touch-icon-180x180.png'],
       workbox: {
         // The bundled fonts (theme/fonts.css) are stored for offline use too.
