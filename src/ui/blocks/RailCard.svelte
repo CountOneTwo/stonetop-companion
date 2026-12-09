@@ -1,8 +1,8 @@
 <!--
-  A card's content with the strip down its right edge (step 8.5c, decided 2026-12-07, the user): the ⚑
-  (Report a problem, for book entries), under it a faint 🗒+ to link a note, then the linked notes
-  stacked downward. Nothing appears or moves on hover; with many notes the strip grows and the card
-  gets taller. Used by every card that can take notes; a card inside another card (a move's choice)
+  A card's content with its strip (step 8.5c, decided 2026-12-07, the user): the ⚑ (Report a problem,
+  for book entries), a faint 🗒+ to link a note, then the linked notes. Since 9.4 (97 d) the strip is a
+  row at the top right, in the card's label line, never a column down the edge. Nothing appears or
+  moves on hover. Used by every card that can take notes; a card inside another card (a move's choice)
   draws no second strip.
   `header` (step 8.5f, the Sheet tab's zones): the strip lies in that header line instead, as a row at
   its right end, so it takes no width from the content below (the Stats zone on a phone).
@@ -55,20 +55,25 @@
   {@render children()}
 {:else}
   <div class="rail-card">
-    <div class="main">{@render children()}</div>
-    <div class="strip">
+    <div class="strip row float">
       {#if flag}<button type="button" class="report" title={t('report.button')} aria-label={t('report.button')} onclick={() => reports.open(flag)}>⚑</button>{/if}
-      <NoteLinks entryId={noteKey} {also} rail />
+      <NoteLinks entryId={noteKey} {also} rail row />
     </div>
+    {@render children()}
   </div>
 {/if}
 
 <style>
+  /* The strip floats at the top right, in the card's label line (9.4, decided 2026-12-08): the title
+     wraps beside it, everything below gets the card's full width. */
   .rail-card {
     container: railcard / inline-size;
-    display: flex;
-    gap: var(--space-1);
-    align-items: flex-start;
+    display: flow-root;
+  }
+  .strip.float {
+    float: right;
+    max-width: 60%;
+    margin: 0 calc(-1 * var(--space-1)) 0 var(--space-1);
   }
   .main {
     flex: 1;
