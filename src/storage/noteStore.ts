@@ -1,6 +1,7 @@
 // Saving and loading notes (session notes of players, campaign notes of the GM).
 import type { Note } from '../core/model'
 import type { AppDatabase } from './database'
+import { syncKey } from '../core/syncState'
 
 /** Saves a new or changed note. */
 export async function saveNote(database: AppDatabase, note: Note): Promise<void> {
@@ -31,5 +32,8 @@ export async function notesLinkedTo(database: AppDatabase, entryId: string): Pro
 
 /** Deletes a note. */
 export async function deleteNote(database: AppDatabase, noteId: string): Promise<void> {
-  await database.notes.delete(noteId)
+  await database.transaction('rw', database.notes, database.sync, async () => {
+    await database.notes.delete(noteId)
+    await database.sync.delete(syncKey('note', noteId))
+  })
 }

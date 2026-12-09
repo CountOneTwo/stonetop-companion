@@ -1,6 +1,7 @@
 // Saving and loading campaigns. Creating and changing them is in core/campaigns.ts.
 import type { Campaign } from '../core/model'
 import type { AppDatabase } from './database'
+import { syncKey } from '../core/syncState'
 
 /** Saves a new or changed campaign. */
 export async function saveCampaign(database: AppDatabase, campaign: Campaign): Promise<void> {
@@ -19,8 +20,10 @@ export async function loadCampaign(database: AppDatabase, campaignId: string): P
 
 /** Deletes a campaign with all its characters, notes and change log. The screen asks first (INTERFACE.md C0). */
 export async function deleteCampaign(database: AppDatabase, campaignId: string): Promise<void> {
-  await database.transaction('rw', [database.campaigns, database.characters, database.notes, database.changes], async () => {
+  await database.transaction('rw', [database.campaigns, database.characters, database.notes, database.changes, database.sync], async () => {
     const characterIds = (await database.characters.where('campaignId').equals(campaignId).primaryKeys()) as string[]
+    const noteIds = (await database.notes.where('campaignId').equals(campaignId).primaryKeys()) as string[]
+    await database.sync.bulkDelete([syncKey('campaign', campaignId), ...characterIds.map((id) => syncKey('character', id)), ...noteIds.map((id) => syncKey('note', id))])
     await database.changes.where('recordId').anyOf([campaignId, ...characterIds]).delete()
     await database.characters.where('campaignId').equals(campaignId).delete()
     await database.notes.where('campaignId').equals(campaignId).delete()

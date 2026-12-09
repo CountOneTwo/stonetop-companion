@@ -5,6 +5,16 @@
 // banner at the bottom of every screen (SaveBanner) says what wasn't saved.
 import { database } from './database'
 import { announceChange, type ChangedKind } from './otherTabs'
+import { refreshNoteStamps, refreshStamps } from '../storage/syncStore'
+
+/**
+ * After a save, what changed gets its stamp (Phase 11.1: compared with the record as last stamped).
+ * In the background: a failure here costs only precision (the next save stamps it), never the save.
+ */
+function stampAfterSave(kind: ChangedKind, id = ''): void {
+  const done = kind === 'character' && id ? refreshStamps(database, 'character', id) : kind === 'campaign' && id ? refreshStamps(database, 'campaign', id) : kind === 'notes' && id ? refreshNoteStamps(database, id) : undefined
+  done?.catch(() => {})
+}
 
 export type SaveProblem = { what: string; error: string }
 
@@ -29,7 +39,10 @@ const connectionLost = (error: unknown) => error instanceof Error && /DatabaseCl
  */
 export async function saving<T>(what: string, save: () => Promise<T>, changed?: [ChangedKind, string?]): Promise<T> {
   const saved = (result: T) => {
-    if (changed) announceChange(...changed)
+    if (changed) {
+      announceChange(...changed)
+      stampAfterSave(changed[0], changed[1])
+    }
     return result
   }
   try {

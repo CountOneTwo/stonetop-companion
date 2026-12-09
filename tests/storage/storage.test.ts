@@ -181,7 +181,7 @@ describe('database version 2 (step 6.7)', () => {
     expect(await upgraded.settings.get('k')).toEqual({ key: 'k', value: 1 })
     expect(await upgraded.notes.get('n-old')).toEqual({ ...oldNote, kind: 'note' })
     expect((await notesLinkedTo(upgraded, 'move/defy-danger')).map((n) => n.id)).toEqual(['n-old'])
-    expect(upgraded.verno).toBe(2)
+    expect(upgraded.verno).toBe(3)
     await upgraded.delete()
   })
 })

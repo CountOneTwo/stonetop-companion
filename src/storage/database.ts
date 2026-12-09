@@ -2,6 +2,8 @@
 // It holds everything the user creates; the book content is not stored here (it ships with the app).
 import Dexie, { type Table } from 'dexie'
 import type { Campaign, Change, Character, Entry, Note } from '../core/model'
+import { HybridClock } from '../core/merge'
+import type { SyncState } from '../core/syncState'
 
 /** A small setting stored on this device, e.g. the language or a reminder date. */
 export type Setting = {
@@ -18,6 +20,13 @@ export class AppDatabase extends Dexie {
   /** The change log (core/model/change.ts). */
   changes!: Table<Change, string>
   settings!: Table<Setting, string>
+  /** What merging needs to know per record: its stamps (core/syncState.ts, Phase 11). */
+  sync!: Table<SyncState, string>
+  /**
+   * The clock that stamps changes saved through this connection. The screens give it this device's
+   * id and remembered time (ui/database.ts); tests get one of their own.
+   */
+  clock = new HybridClock({ device: 'd-' + Math.random().toString(36).slice(2, 8), last: 0 })
 
   constructor(name: string) {
     super(name)
@@ -44,6 +53,8 @@ export class AppDatabase extends Dexie {
             if (!Array.isArray(note.linkedEntryIds)) note.linkedEntryIds = []
           }),
       )
+    // Version 3 (Phase 11.1): the stamps kept next to each record for merging. Nothing else changes.
+    this.version(3).stores({ sync: 'key, recordId' })
   }
 }
 

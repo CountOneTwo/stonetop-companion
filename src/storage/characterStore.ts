@@ -4,6 +4,7 @@ import { unloggedActions, type CharacterChange } from '../core/characters'
 import type { Change, Character } from '../core/model'
 import type { AppDatabase } from './database'
 import { migrateCharacter } from '../core/idMigration'
+import { syncKey } from '../core/syncState'
 
 /** A character as read: content ids that changed since it was saved are carried over (core/idMigration.ts). */
 const current = (character: Character): Character => migrateCharacter(character).character
@@ -67,7 +68,9 @@ export async function listCharacterChanges(database: AppDatabase, characterId: s
 
 /** Deletes a character with its own notes and its change log. The screen asks first (INTERFACE.md C0). */
 export async function deleteCharacter(database: AppDatabase, characterId: string): Promise<void> {
-  await database.transaction('rw', database.characters, database.notes, database.changes, async () => {
+  await database.transaction('rw', [database.characters, database.notes, database.changes, database.sync], async () => {
+    const noteIds = (await database.notes.where('owner.characterId').equals(characterId).primaryKeys()) as string[]
+    await database.sync.bulkDelete([syncKey('character', characterId), ...noteIds.map((id) => syncKey('note', id))])
     await database.notes.where('owner.characterId').equals(characterId).delete()
     await database.changes.where('recordId').equals(characterId).delete()
     await database.characters.delete(characterId)
