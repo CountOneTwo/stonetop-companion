@@ -1,0 +1,58 @@
+# Phase 12: Drive sync for the GM's own devices
+
+> **Status:** being built, started 2026-12-09 late evening. The user said: "you can start, but document everything well in case the tokens run out." So this file is the plan **and** the hand-over: what is decided, the design, the build steps with their state, and a progress log at the end. Anyone (or any Claude session) picking this up: read this file first, then `SYNC_CONCEPT.md` (5.1–5.9, "Prototype results", "Decided").
+
+## 1. Goal
+
+A GM's campaign is kept in a file in **their own Google Drive** and synced automatically between **their own devices** (laptop and phone), with the same merge the file imports use (Phase 11). This is `SYNC_CONCEPT.md` 5.10 phase 4. Players (invites, sharing, joining, the Picker) are phase 5, not here.
+
+For the user it is: "☁ Sync with Google Drive" on a campaign, then the app saves to Drive by itself; on the other device "Open a campaign from Drive"; a chip shows the state; after about an hour "☁ Tap to reconnect".
+
+## 2. What the prototype proved (2026-12-09, details in SYNC_CONCEPT 5.10 "Prototype results")
+
+- Sign-in with only `drive.file` + `drive.appdata` works on PC (Firefox, Edge) and in the installed Android app (pop-up, ~4–12 s).
+- A file the app created is readable and writable from every device signed in with the same account, without the Picker (by id). Read, merge, write, read back: ~3–4 s.
+- **Renewal never works without a tap** (the pop-up needs a user gesture), and even with a tap a window flashes. **Decided (the user):** a clear "☁ Tap to reconnect", no hidden renewal.
+- Links opened inside Discord etc. can't sign in (Google blocks embedded browsers).
+
+## 3. Decisions for this phase
+
+Made by Claude while building (the user was not asked again, so the build could start); each is marked **to review** and listed again in the review sheet at the end. The user's earlier decisions (SYNC_CONCEPT "Decided") are followed as they are.
+
+1. **Only campaigns you run (role *run*)** sync in this phase. A player's campaign syncs in phase 5, when it comes from the GM's Drive. *To review.*
+2. **One file per campaign, in a folder** "Stonetop – <campaign name>" in My Drive, file `campaign-gm.json`. Its content is the existing **campaign file** (`stonetop-companion/campaign`, `core/exports.ts`, the same as ⇩ Export campaign, with stamps), plus the **deleted records** (tombstones, as in the backup), so a deletion on one device reaches the other. Phase 5 adds `campaign.json` (what players see; the "Send to players" content) and the character files to the same folder, so this layout grows without moving anything. The file carries `appProperties` (`stonetopKind: campaign-gm`, `campaignId`), so the app can find it again. *To review.*
+3. **Opening on the second device:** "☁ Open a campaign from Drive" on the start screen lists the campaign files this app made in your Drive (a Drive search, allowed under `drive.file`); one tap imports it (the existing campaign import, merging if it's already here) and links it. No Picker needed for your own devices. *To review.*
+4. **The link between a campaign and its Drive file is per device** (device prefs: file id, folder id, last synced Drive version, last sync time). Linking is a choice on each device, never synced. *To review.*
+5. **When it syncs:** a few seconds (5 s) after a change saved on this device; every 30 s while the app is visible (a cheap check of the file's version first; the full read only if it changed); at once when the app comes back to the foreground; on "Sync now". Never while hidden. *To review.*
+6. **The loop** (SYNC_CONCEPT "Decided": direct writing): wait until nothing is still saving here → read the Drive file → merge it in (the campaign import with no window: a record deleted here stays deleted; a custom library entry that differs keeps yours; new ones are added) → build the file from this device → write it → read back the version, and on the next round re-send what a near-simultaneous write lost (stamps make it repeatable). Nothing is written to Drive if the Drive file can't be read or is damaged (then the chip says so); nothing local is changed then either.
+7. **The access token is kept on the device for its hour** (localStorage, with its end time), so reopening the app within the hour needs no tap. After that: "☁ Tap to reconnect". The Google account's address is kept to pre-select it (`login_hint`). *To review* (the alternative, memory only, would mean a tap every time the app is opened).
+8. **The chip** on the campaign's card (start screen) and in the campaign's top bar: "☁ Synced · 2 min ago", "☁ Syncing …", "☁ Waiting" (offline or a change not yet sent), "☁ Tap to reconnect", "☁ Problem" (with the reason in the dialog), "☁ Update the app" (newer file format). A tap opens the sync dialog (existing `Dialog`): account, last sync, **Sync now**, **Open in Drive**, **Stop syncing on this device**.
+9. **Deleting a synced campaign** on a device deletes it there and stops syncing it there; the Drive file stays (and the other devices keep it). Deleted characters and notes inside it travel as tombstones. *To review.*
+10. **Safety:** before the first sync of a campaign that already exists on this device, nothing is replaced: the merge keeps the newer value per field, as an import does. Drive itself keeps old versions of the file (about 30 days). No automatic backup download (it would pop up a file on every connect). *To review.*
+11. **The test page** `#/drive-test` and its Settings link stay until this phase is live, then go (or stay hidden). *To review.*
+12. **Several tabs:** only the tab that's visible syncs; after a sync that took changes, the open screens reload what changed (the same mechanism as another tab's save, `otherTabs.ts`).
+
+## 4. Design (code)
+
+| Piece | File | What |
+|---|---|---|
+| Drive calls | `src/drive/driveApi.ts` (exists) | + `findFiles(query)`, `createJsonFile` with `appProperties`, `fileInfo` (version) |
+| Sign-in | `src/drive/google.ts` (exists) | token client; `src/drive/driveAuth.svelte.ts` (new): token kept for its hour, account, `connected` / `needsReconnect` state, `connect()` (tap) |
+| File content | `src/core/driveCampaign.ts` (new, pure) | the Drive file = campaign file + `deleted` tombstones; read/make; which tombstones belong to a campaign |
+| Applying | `src/ui/campaignFiles.ts` | `campaignFileText(campaignId)` (export without download), `applyCampaignImport` used without a window; tombstones from the file applied through the merge engine (`mergeDeletion`) |
+| Sync loop | `src/ui/driveSync.svelte.ts` (new) | per-campaign links (device prefs), the schedule (5 s after a change, 30 s check, foreground), read → merge → write → read back, status per campaign for the chip |
+| UI | `src/ui/screens/DriveChip.svelte`, `DriveDialog.svelte`, `OpenFromDrive.svelte` (new) | chip, dialog, list of campaign files; texts in `en.json` and `de.json` (`drive.*`) |
+| Hooks | `otherTabs.ts` | `announceChange` also tells this tab's sync (`onLocalChange`), and a sync that took changes reloads the open screens |
+
+## 5. Build steps and state
+
+- [ ] 12.1 Drive file content + applying tombstones (core, tests)
+- [ ] 12.2 Auth state (token kept, reconnect)
+- [ ] 12.3 Sync loop (tests with a fake Drive)
+- [ ] 12.4 UI: connect, chip, dialog, open from Drive (phone and PC, light and dark)
+- [ ] 12.5 Spec docs (SYNC.md, INTERFACE.md, DATA_MODEL.md), review sheet, deploy
+- [ ] 12.6 The user tries it on PC + phone (needs the user)
+
+## 6. Progress log
+
+- 2026-12-09, late evening: plan written (this file). Branch `drive-prototype` in worktree `D:\Claude\StonetopCompanion-drive`; main is deployed from it by `git push origin drive-prototype:main` (fast-forward; check `git log HEAD..origin/main` first).

@@ -310,3 +310,7 @@ The concept and decisions are in `SYNC_CONCEPT.md` (sections 5.2–5.3, 5.10 pha
 - **11.2 Imports merge instead of replacing:** character files, campaign files and the steading file merge into the existing record ("Merged: 12 changes from the file, 2 kept from this device"). On a clash (both sides changed one value since they last met), the newer wins and the Undo/"Not saved" bar offers "Use mine". A GM's change to a player's character shows the player a short notice ("GM: HP 14 → 9") when it arrives. Imports stay atomic and ask first (code review #9); other tabs follow (#4).
 - **11.3 Smoother file exchange:** "Send to GM" (player) and "Send to players" (GM) through the phone's share sheet (Web Share with files; a download on PCs without it); a small update file holding only the changes since the last send; the player's version of the campaign file (`forPlayer`, nothing GM-only, the steading players may edit). Test the share sheet on a phone if possible; note what wasn't.
 - **Then (not in this phase):** the Google prototype (5.10 phase 3), with the Google project owner decided first.
+
+## Phase 12: Sync, part 2: Google Drive for the GM's own devices (started 2026-12-09, the user: "you can start, but document everything well")
+
+Plan, decisions to review, build state and progress log: `PHASE12_DRIVE_SYNC.md`. Builds on the prototype results (`SYNC_CONCEPT.md` 5.10) and on the user's decision for a clear "☁ Tap to reconnect".
