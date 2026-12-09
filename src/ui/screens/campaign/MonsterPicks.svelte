@@ -3,6 +3,8 @@
   its book heading, 🎲 to roll it, and its options as chips to pick (up to as many as it allows; a
   "roll twice" is rolled, not picked). Used when adding the monster and in ⚙ setting one up.
   `tables`: other tables to show instead (a place's lists, one at a time where they stand; step 8.6).
+  A place's tables (9.5): several picks, 🎲 adds the rolled row; a table printed inside a row is drawn
+  under that row's chip (`under`).
 -->
 <script lang="ts">
   import type { Entry } from '../../../core/model'
@@ -12,6 +14,8 @@
 
   let { entry, picks = $bindable({}), onchange, tables: given }: { entry: Entry; picks?: Record<string, string[]>; onchange?: () => void; tables?: MonsterTable[] } = $props()
   const tables = $derived(given ?? tablesOf(entry))
+  const top = $derived(tables.filter((table) => !table.under))
+  const inside = (optionId: string) => tables.filter((table) => table.under === optionId)
 
   function set(table: MonsterTable, ids: string[]) {
     picks = { ...picks, [table.id]: ids }
@@ -23,23 +27,30 @@
     if (now.includes(id)) set(table, now.filter((p) => p !== id))
     else set(table, [...now, id].slice(-table.pick))
   }
+  function roll(table: MonsterTable) {
+    const rolled = rollTable(table)
+    set(table, table.adds ? [...new Set([...(picks[table.id] ?? []), ...rolled])] : rolled)
+  }
 </script>
 
-{#each tables as table (table.id)}
-  <fieldset class="table">
+{#snippet tableView(table: MonsterTable)}
+  <fieldset class="table" class:nested={!!table.under}>
     <legend>
       <BookText text={tableHeading(entry, table)} />
-      {#if table.pick > 1}<span class="muted">· {t('fight.pickUpTo', { count: table.pick })}</span>{/if}
-      <button type="button" class="roll" title={t('fight.rollTable')} aria-label={t('fight.rollTable')} onclick={() => set(table, rollTable(table))}>🎲</button>
+      {#if table.adds}<span class="muted">· {t('place.pickSeveral')}</span>{:else if table.pick > 1}<span class="muted">· {t('fight.pickUpTo', { count: table.pick })}</span>{/if}
+      <button type="button" class="roll" title={t(table.adds ? 'place.rollAdds' : 'fight.rollTable')} aria-label={t(table.adds ? 'place.rollAdds' : 'fight.rollTable')} onclick={() => roll(table)}>🎲</button>
     </legend>
     <div class="options">
       {#each table.options.filter((o) => !o.rollTwice) as option (option.id)}
         {@const on = (picks[table.id] ?? []).includes(option.id)}
         <button type="button" class="chip" class:on aria-pressed={on} onclick={() => toggle(table, option.id)}><span class="roll-no">{option.roll}</span> <BookText text={optionText(entry, option)} /></button>
+        {#each inside(option.id) as inner (inner.id)}{@render tableView(inner)}{/each}
       {/each}
     </div>
   </fieldset>
-{/each}
+{/snippet}
+
+{#each top as table (table.id)}{@render tableView(table)}{/each}
 
 <style>
   .table {
@@ -47,6 +58,9 @@
     border-radius: var(--radius-small);
     margin: 0 0 var(--space-2);
     padding: var(--space-1) var(--space-2) var(--space-2);
+  }
+  .table.nested {
+    margin: 0 0 0 var(--space-3);
   }
   legend {
     font-weight: 700;

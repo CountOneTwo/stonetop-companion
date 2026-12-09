@@ -946,6 +946,8 @@
   "place.gmOnly": "Nur SL",
   "place.gmOnlyHint": "Fehlt, wenn du den Ort einem Spieler gibst, außer du deckst ihn auf",
   "place.keepPicks": "Was du hier wählst, gilt nur, solange die Seite offen ist. Heft den Ort an eine Tafel oder kopiere ihn, um es zu behalten.",
+  "place.pickSeveral": "tippen zum Wählen oder Abwählen",
+  "place.rollAdds": "Würfeln: fügt die gewürfelte Zeile zu den gewählten hinzu",
   "place.libraryTitle": "Orte (Buch II)",
   "place.libraryHint": "Die Regionen und Orte aus Buch II. Tippe einen an, um ihn zu lesen; heft ihn an eine Tafel oder kopiere ihn, um ihn zu ändern.",
   "library.new.location": "Ort",

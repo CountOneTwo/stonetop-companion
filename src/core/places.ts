@@ -20,10 +20,47 @@ const headingId = /^table-(\d+)$/
 const dieOf = (text: string) => Number(/^\s*(?:<[^>]+>)*\s*\d*d(\d+)\b/.exec(text)?.[1]) || 0
 const rollOf = (text: string) => /^\s*(?:<[^>]+>)*\s*(\d+)(?:\s*[-–]\s*(\d+))?\s/.exec(text)
 
+/** A row with a table printed inside it: "A dozen or so... (roll 1d6 or pick) 1 … children 2 …". */
+const nestedStart = /^(.*?\((?:[^()]*?\s)?d?\d*d(\d+)\b[^()]*\))\s+(\d+(?:-\d+)?\s.*)$/
+/** Splits "1 … a 2 … b 5-6 … c" into its numbered items (a number before ")" is a page, not an item). */
+const nestedItems = (text: string): { roll: string; text: string }[] =>
+  text.split(/\s(?=\d+(?:-\d+)?\s)/).flatMap((part) => {
+    const m = /^(\d+(?:-\d+)?)\s+(.*)$/.exec(part.trim())
+    return m ? [{ roll: m[1], text: m[2].trim() }] : []
+  })
+
+/** The table inside a row, if the row prints one (both languages split alike, or English only). */
+function nestedTable(row: TextBlock): { head: LocalizedText; table: MonsterTable } | undefined {
+  const en = nestedStart.exec(row.text.en)
+  if (!en) return undefined
+  const items = nestedItems(en[3])
+  const die = Number(en[2])
+  if (items.length < 2) return undefined
+  const de = row.text.de ? nestedStart.exec(row.text.de) : null
+  const itemsDe = de ? nestedItems(de[3]) : []
+  const both = itemsDe.length === items.length
+  const id = `${row.id}/nested`
+  const strip = (s: string) => s.replace(/^\s*\d+(?:-\d+)?\s+/, '')
+  return {
+    head: both && de ? { en: strip(en[1]), de: strip(de[1]) } : { en: strip(en[1]) },
+    table: {
+      id,
+      heading: row.id,
+      headingText: { en: `1d${die}`, ...(both ? { de: `1W${die}` } : {}) },
+      die,
+      pick: items.length,
+      adds: true,
+      under: row.id,
+      options: items.map((item, i) => ({ id: `${id}-${i + 1}`, roll: item.roll, blocks: [row.id], text: both ? { en: item.text, de: itemsDe[i].text } : { en: item.text } })),
+    },
+  }
+}
+
 /**
  * A place's pick-or-roll tables, read from its blocks: the heading `table-N` ("1d12 terrain"), its rows
- * `table-N-row-K` ("8-9 Steep slope…"). One pick each (the book: "pick 1 or combine 2, or roll"; a second
- * is a tap away by rolling again). Rows the die can't roll are left out.
+ * `table-N-row-K` ("8-9 Steep slope…"). Several picks each (9.5, decided 2026-12-08): tap to pick or
+ * unpick, 🎲 adds the rolled row. A table printed inside a row is a table of its own, drawn under that
+ * row (`under`). Rows the die can't roll are left out. Picks are kept by row id, so old picks stay valid.
  */
 export function placeTables(entry: Entry): MonsterTable[] {
   if (entry.kind !== 'place') return []
@@ -32,13 +69,17 @@ export function placeTables(entry: Entry): MonsterTable[] {
     const n = headingId.exec(block.id)?.[1]
     if (!n || block.type !== 'text') continue
     const die = dieOf(block.text.en)
+    const nested: MonsterTable[] = []
     const options: MonsterOption[] = entry.blocks
       .filter((b): b is TextBlock => b.type === 'text' && b.id.startsWith(`table-${n}-row-`))
       .flatMap((row) => {
         const m = rollOf(row.text.en)
-        return m ? [{ id: row.id, roll: m[2] ? `${m[1]}-${m[2]}` : m[1], blocks: [row.id] }] : []
+        if (!m) return []
+        const inner = nestedTable(row)
+        if (inner) nested.push(inner.table)
+        return [{ id: row.id, roll: m[2] ? `${m[1]}-${m[2]}` : m[1], blocks: [row.id], ...(inner ? { text: inner.head } : {}) }]
       })
-    if (die && options.length) tables.push({ id: block.id, heading: block.id, die, pick: 1, options })
+    if (die && options.length) tables.push({ id: block.id, heading: block.id, die, pick: options.length, adds: true, options }, ...nested)
   }
   return tables
 }

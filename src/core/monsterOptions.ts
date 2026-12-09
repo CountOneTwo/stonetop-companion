@@ -38,6 +38,8 @@ export type MonsterOption = {
   effect?: OptionEffect
   /** "Roll again twice": not picked itself; rolling it rolls twice more. */
   rollTwice?: true
+  /** Its own text instead of the lines' (a nested table's option, read out of its row: 9.5). */
+  text?: LocalizedText
 }
 
 export type MonsterTable = {
@@ -48,6 +50,12 @@ export type MonsterTable = {
   /** How many can be picked (the most). */
   pick: number
   options: MonsterOption[]
+  /** 🎲 adds the rolled option to the picks instead of replacing them (a place's tables, 9.5). */
+  adds?: true
+  /** A table printed inside a row: that row's option id; drawn under it (9.5). */
+  under?: string
+  /** Its own heading text instead of the heading line's. */
+  headingText?: LocalizedText
 }
 
 const opt = (id: string, roll: string, blocks: string | string[], rest: Partial<MonsterOption> = {}): MonsterOption => ({ id, roll, blocks: typeof blocks === 'string' ? [blocks] : blocks, ...rest })
@@ -231,8 +239,8 @@ export const withoutRoll = (text: LocalizedText): LocalizedText => {
 }
 
 /** An option's text as shown (without its roll). */
-export const optionText = (entry: Entry, option: MonsterOption): LocalizedText => withoutRoll(linesText(entry, option.blocks))
-export const tableHeading = (entry: Entry, table: MonsterTable): LocalizedText => linesText(entry, [table.heading])
+export const optionText = (entry: Entry, option: MonsterOption): LocalizedText => option.text ?? withoutRoll(linesText(entry, option.blocks))
+export const tableHeading = (entry: Entry, table: MonsterTable): LocalizedText => table.headingText ?? linesText(entry, [table.heading])
 
 /** Whether a roll ("4-9") covers the number rolled. */
 export function covers(roll: string, n: number): boolean {
@@ -258,7 +266,8 @@ export function rollTable(table: MonsterTable, random: () => number = Math.rando
   }
   once(0)
   // A table to pick several from (the Servants' traits: 1d4 of them) rolls 1…pick times.
-  if (table.pick > 1 && !table.options.some((o) => o.rollTwice)) {
+  // (A place's table, which only takes picks one by one, rolls once: each 🎲 adds one row, 9.5.)
+  if (table.pick > 1 && !table.adds && !table.options.some((o) => o.rollTwice)) {
     const times = 1 + Math.floor(random() * table.pick)
     for (let i = 1; i < times * 3 && picked.length < times; i++) once(0)
   }

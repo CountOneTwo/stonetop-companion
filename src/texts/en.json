@@ -946,6 +946,8 @@
   "place.gmOnly": "GM only",
   "place.gmOnlyHint": "Left out when you give the place to a player, unless you reveal it",
   "place.keepPicks": "Picks here last while the page is open. Pin the place to a board or copy it to keep them.",
+  "place.pickSeveral": "tap to pick or unpick",
+  "place.rollAdds": "Roll: adds the rolled row to the picks",
   "place.libraryTitle": "Places (Book II)",
   "place.libraryHint": "The regions and sites of Book II. Tap one to read it; pin it to a board or copy it to change it.",
   "library.new.location": "Location",

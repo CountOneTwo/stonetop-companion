@@ -32,6 +32,31 @@ describe('Book II places', () => {
     expect(picked).toEqual(['table-1-row-8'])
   })
 
+  it('takes several picks per table, and a roll adds one row (9.5)', () => {
+    const terrain = placeTables(place('place/the-steplands'))[0]
+    expect(terrain).toMatchObject({ adds: true, pick: terrain.options.length })
+    expect(rollTable(terrain, () => 0.6)).toEqual(['table-1-row-8'])
+    // Old picks are kept by row id: still an option of the table.
+    expect(terrain.options.map((o) => o.id)).toContain('table-1-row-8')
+  })
+
+  it('makes a table printed inside a row a table of its own under that row (9.5)', () => {
+    const tables = placeTables(place('place/ustrina'))
+    const dozen = tables.find((t) => t.id === 'table-2-row-1/nested')!
+    expect(dozen).toMatchObject({ under: 'table-2-row-1', die: 6, adds: true })
+    expect(dozen.options.map((o) => o.roll)).toEqual(['1', '2', '3', '4', '5', '6'])
+    expect(dozen.options[0].text).toEqual({ en: '… children/infants/newborns', de: '… Kinder/Säuglinge/Neugeborene' })
+    const row = tables.find((t) => t.id === 'table-2')!.options.find((o) => o.id === 'table-2-row-1')!
+    expect(row.text?.en).toBe('A dozen or so... (roll 1d6 or pick)')
+    const oak = placeTables(place('place/the-golden-oak')).find((t) => t.id === 'table-2-row-6/nested')!
+    expect(oak.options.map((o) => o.roll)).toEqual(['1-7', '8-11', '12'])
+    expect(oak.options[2].text?.de).toBe('<b>Dinge in der Tiefe</b> (Things Below; Seite 412)')
+    expect(tableComplete(oak)).toBe(true)
+    // "(roll 1d6 for condition)" with nothing listed after it is no table.
+    expect(placeTables(place('place/blackwater-lake')).some((t) => t.under)).toBe(false)
+    expect(places.flatMap(placeTables).filter((t) => t.under)).toHaveLength(4)
+  })
+
   it('hides the GM-only sections, and Give to player leaves them out unless revealed', () => {
     const pass = place('place/barrier-pass')
     const secrets = pass.blocks.findIndex((b) => b.type === 'text' && b.style === 'heading' && b.text.en === 'Secrets')

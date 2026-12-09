@@ -22,6 +22,11 @@
   const hiddenMode = useHidden()
   const tables = $derived(placeTables(entry))
   const tableAt = $derived(new Map(tables.map((table) => [table.id, table])))
+  /** A table with the tables printed inside its rows (9.5). */
+  const withNested = (id: string) => {
+    const table = tableAt.get(id)!
+    return [table, ...tables.filter((inner) => inner.under && table.options.some((o) => o.id === inner.under))]
+  }
 
   // The picks shown: the copy's, or (a book page) kept while it is open.
   let working: Record<string, string[]> = $state({})
@@ -69,7 +74,7 @@
   {#each section.pieces as piece, index (index)}
     {#if 'table' in piece}
       <div class="table">
-        <MonsterPicks {entry} tables={[tableAt.get(piece.table)!]} bind:picks={working} onchange={changed} />
+        <MonsterPicks {entry} tables={withNested(piece.table)} bind:picks={working} onchange={changed} />
       </div>
     {:else}
       <BlockList blocks={plain(piece.blocks)} entryId={entry.id} />
