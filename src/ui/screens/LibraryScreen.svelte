@@ -7,6 +7,9 @@
   Step 8.6: "+ Location" makes a place of your own; under your entries, "Places (Book II)" lists the
   book's regions and sites by region (folded per region); a tap opens one in the finder (to read, pin,
   copy and change, give to a player).
+  Step 10.5 (decided 2026-12-09, "one action style"): the six "+ …" buttons are one **+ New ▾**; each of
+  your entries has an Edit button and a ⋯ (copy, export, give to a player, delete); a book place or lore
+  entry has a ⋯ (copy and change, give to a player).
 -->
 <script lang="ts">
   import { copyEntry, newFromTemplate, templateKinds, type TemplateKind, type TemplateWords } from '../../core/libraryEntries'
@@ -23,6 +26,7 @@
   import { loreGroups, newLocation, placeGroups } from '../../core/places'
   import { bookEntries } from '../../content/library'
   import { finder } from '../finderState.svelte'
+  import MoreMenu, { type MoreAction } from '../blocks/MoreMenu.svelte'
 
   const kinds = ['item', 'arcanum', 'move', 'monster', 'place', 'lore', 'insert', 'playbook', 'principle', 'note'] as const
   const bookLore = $derived(loreGroups([...bookEntries.values()].filter((e) => e.kind === 'lore')))
@@ -38,6 +42,23 @@
   }
   const sorted = $derived([...customLibrary.entries].sort((a, b) => textIn(a.name, bookLanguage()).localeCompare(textIn(b.name, bookLanguage()))))
   const groups = $derived(kinds.map((kind) => ({ kind, entries: sorted.filter((e) => e.kind === kind) })).filter((g) => g.entries.length))
+
+  /** + New ▾ (step 10.5): the templates, a monster, a location. */
+  const newActions: MoreAction[] = $derived([
+    ...templateKinds.map((template) => ({ icon: '+', label: t(`library.new.${template}`), onclick: () => create(template) })),
+    { icon: '+', label: t('library.new.monster'), onclick: () => startMonster() },
+    { icon: '+', label: t('library.new.location'), onclick: createLocation },
+  ])
+  const ownActions = (entry: Entry): MoreAction[] => [
+    { icon: '⧉', label: t('library.copy'), onclick: () => copy(entry) },
+    { icon: '⤓', label: t('library.export'), onclick: () => exportEntries([entry], entry.name.en) },
+    { icon: '⇩', label: t('give.button'), onclick: () => giving.give(entry) },
+    { icon: '🗑', label: t('library.delete'), onclick: () => remove(entry), danger: true },
+  ]
+  const bookActions = (entry: Entry): MoreAction[] => [
+    { icon: '⧉', label: t('library.copyAndChange'), onclick: () => copy(entry) },
+    { icon: '⇩', label: t('give.button'), onclick: () => giving.give(entry) },
+  ]
 
   let message = $state('')
   let fileInput: HTMLInputElement | undefined = $state()
@@ -91,13 +112,7 @@
   {#if message}<p class="message" role="status">{message}</p>{/if}
 
   <div class="actions">
-    {#each templateKinds as template (template)}
-      <button type="button" class="primary" onclick={() => create(template)}>+ {t(`library.new.${template}`)}</button>
-    {/each}
-    <button type="button" class="primary" onclick={() => startMonster()}>+ {t('library.new.monster')}</button>
-    <button type="button" class="primary" onclick={createLocation}>+ {t('library.new.location')}</button>
-  </div>
-  <div class="actions">
+    <MoreMenu text={`+ ${t('library.newMenu')}`} actions={newActions} />
     <button type="button" class="secondary" onclick={() => fileInput?.click()}>{t('library.import')}</button>
     {#if sorted.length}<button type="button" class="secondary" onclick={() => exportEntries(sorted)}>{t('library.exportAll')}</button>{/if}
     <input bind:this={fileInput} type="file" accept=".json,application/json" hidden onchange={(event) => picked(event.currentTarget.files?.[0])} />
@@ -111,11 +126,8 @@
           <li>
             <button type="button" class="name" onclick={() => open(entry)}><BookText text={entry.name} /></button>
             <span class="tools">
-              <button type="button" class="quiet" onclick={() => open(entry)}>{t('library.edit')}</button>
-              <button type="button" class="quiet" onclick={() => copy(entry)}>{t('library.copy')}</button>
-              <button type="button" class="quiet" onclick={() => exportEntries([entry], entry.name.en)}>{t('library.export')}</button>
-              <button type="button" class="quiet" onclick={() => giving.give(entry)}>⇩ {t('give.button')}</button>
-              <button type="button" class="quiet" onclick={() => remove(entry)}>{t('library.delete')}</button>
+              <button type="button" class="secondary small" onclick={() => open(entry)}>{t('library.edit')}</button>
+              <MoreMenu label={t('library.actions', { name: textIn(entry.name, bookLanguage()) })} actions={ownActions(entry)} />
             </span>
           </li>
         {/each}
@@ -136,8 +148,7 @@
             <li>
               <button type="button" class="name" onclick={() => read(entry)}><BookText text={entry.name} />{#if entry.id === group.region?.id}<span class="count"> · {t('place.region')}</span>{/if}</button>
               <span class="tools">
-                <button type="button" class="quiet" onclick={() => copy(entry)}>{t('library.copyAndChange')}</button>
-                <button type="button" class="quiet" onclick={() => giving.give(entry)}>⇩ {t('give.button')}</button>
+                <MoreMenu label={t('library.actions', { name: textIn(entry.name, bookLanguage()) })} actions={bookActions(entry)} />
               </span>
             </li>
           {/each}
@@ -157,8 +168,7 @@
             <li>
               <button type="button" class="name" onclick={() => read(entry)}><BookText text={entry.name} /></button>
               <span class="tools">
-                <button type="button" class="quiet" onclick={() => copy(entry)}>{t('library.copyAndChange')}</button>
-                <button type="button" class="quiet" onclick={() => giving.give(entry)}>⇩ {t('give.button')}</button>
+                <MoreMenu label={t('library.actions', { name: textIn(entry.name, bookLanguage()) })} actions={bookActions(entry)} />
               </span>
             </li>
           {/each}
@@ -230,10 +240,13 @@
   }
   .tools {
     display: flex;
-    gap: var(--space-3);
-    font-size: var(--font-size-small);
+    align-items: center;
+    gap: var(--space-2);
   }
-  .primary,
+  .secondary.small {
+    font-size: var(--font-size-small);
+    padding: var(--space-1) var(--space-3);
+  }
   .secondary {
     font: inherit;
     padding: var(--space-2) var(--space-4);
@@ -241,21 +254,8 @@
     border: 1px solid var(--color-accent);
     cursor: pointer;
   }
-  .primary {
-    background: var(--color-accent);
-    color: var(--color-on-accent);
-  }
   .secondary {
     background: var(--color-card);
     color: var(--color-accent);
-  }
-  .quiet {
-    border: none;
-    background: none;
-    color: var(--color-muted);
-    text-decoration: underline;
-    cursor: pointer;
-    padding: 0;
-    font: inherit;
   }
 </style>

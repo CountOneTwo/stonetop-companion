@@ -3,7 +3,8 @@
   action style"): board card actions, the campaign's Export on a phone, the start screen's character
   cards, library entries. Each action has an icon and a word; a dangerous one (delete) is red. Closes
   on a pick, a tap outside or Escape. The list opens under the button, right-aligned, or above it
-  when there is no room below.
+  when there is no room below. With `text` the button is a brown one with that text ("+ New ▾" in the
+  library) and the list opens left-aligned under it.
 -->
 <script lang="ts" module>
   export type MoreAction = { icon: string; label: string; onclick: () => void; danger?: boolean; disabled?: boolean }
@@ -11,7 +12,7 @@
 
 <script lang="ts">
   import { t } from '../../texts/texts'
-  let { actions, label = t('common.more'), compact = false }: { actions: MoreAction[]; label?: string; compact?: boolean } = $props()
+  let { actions, label = t('common.more'), compact = false, text }: { actions: MoreAction[]; label?: string; compact?: boolean; text?: string } = $props()
   let open = $state(false)
   let up = $state(false)
   let box: HTMLElement | undefined = $state()
@@ -38,9 +39,13 @@
 
 <svelte:window onpointerdown={outside} {onkeydown} />
 <span class="menu" bind:this={box}>
-  <button type="button" class="more" class:compact aria-label={label} title={label} aria-haspopup="menu" aria-expanded={open} onclick={toggle}>⋯</button>
+  {#if text}
+    <button type="button" class="more primary" aria-haspopup="menu" aria-expanded={open} onclick={toggle}>{text} <span aria-hidden="true">{open ? '▴' : '▾'}</span></button>
+  {:else}
+    <button type="button" class="more" class:compact aria-label={label} title={label} aria-haspopup="menu" aria-expanded={open} onclick={toggle}>⋯</button>
+  {/if}
   {#if open}
-    <span class="list" class:up role="menu">
+    <span class="list" class:up class:left={!!text} role="menu">
       {#each actions as action (action.label)}
         <button type="button" role="menuitem" class:danger={action.danger} disabled={action.disabled} onclick={(e) => { e.stopPropagation(); pick(action) }}>
           <span class="icon" aria-hidden="true">{action.icon}</span>{action.label}
@@ -91,6 +96,18 @@
     border: 1px solid var(--color-line);
     border-radius: var(--radius);
     box-shadow: 0 4px 16px rgb(0 0 0 / 0.25);
+  }
+  .more.primary {
+    font-size: inherit;
+    padding: var(--space-2) var(--space-4);
+    background: var(--color-accent);
+    border-color: var(--color-accent);
+    color: var(--color-on-accent);
+    font-weight: 600;
+  }
+  .list.left {
+    right: auto;
+    left: 0;
   }
   .list.up {
     top: auto;
