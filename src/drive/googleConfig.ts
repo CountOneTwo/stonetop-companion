@@ -8,8 +8,8 @@ export const googleClientId = '703283111494-t7oqug35pqco29bt1q4ol65g5gua7nl5.app
 /** The Google Cloud project number: the Picker's app id (it's the client ID's first part). */
 export const googleAppId = googleClientId.split('-')[0]
 
-/** API key for the Picker, restricted to the app's addresses and to the Picker and Drive APIs. Empty: not set up yet. */
-export const googleApiKey = ''
+/** API key for the Picker (made 2026-12-10), restricted to the app's addresses and to the Picker and Drive APIs; public by design. Empty: not set up. */
+export const googleApiKey: string = 'AIzaSyDcKHH8G8wf0JT0IoDuFnnUaEc5hKo5vVU'
 
 /**
  * Exactly the scopes on the consent screen (else Google shows its "unverified app" screen): files this
