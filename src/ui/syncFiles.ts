@@ -80,7 +80,7 @@ export type SendItem = { key: string; label: string; changed: boolean; entry: Sy
 export type SendPlan = { campaign: Campaign; to: 'gm' | 'players'; items: SendItem[]; library: Entry[]; lastSent?: string }
 
 /** The players' steading leaves out the improvements the GM hid (and their stamps). */
-function forPlayers(entry: SyncEntry): SyncEntry {
+export function forPlayers(entry: SyncEntry): SyncEntry {
   const record = { ...(entry.record as Campaign) }
   if (record.steading) {
     const steading = { ...record.steading } as Partial<NonNullable<Campaign['steading']>>
@@ -252,7 +252,7 @@ export const asksWhichIsMine = (read: SyncImport): boolean => read.file.for === 
  * becomes editable); the others arriving new come in view only; ones already here stay as they are.
  * Without an answer (`undefined`), every new one comes in view only.
  */
-export async function applySyncImport(read: SyncImport, chosenCampaignId?: string, options: { replaceEntries?: boolean; mine?: string | null; restore?: string[] } = {}): Promise<{ summary: MergeSummary; campaign: Campaign; stayedDeleted?: boolean }> {
+export async function applySyncImport(read: SyncImport, chosenCampaignId?: string, options: { replaceEntries?: boolean; mine?: string | null; restore?: string[]; byStamps?: boolean; gmBy?: (stamp: string) => boolean; campaignParts?: readonly string[] } = {}): Promise<{ summary: MergeSummary; campaign: Campaign; stayedDeleted?: boolean }> {
   const { file } = read
   const summary = newSummary()
   const restore = restoreKeys(read.deleted, options.restore ?? [])
@@ -279,7 +279,9 @@ export async function applySyncImport(read: SyncImport, chosenCampaignId?: strin
     let gmNameStamp = makeStamp(file.writtenAt || nowText(), file.writer.device)
     for (const entry of file.records) {
       if (entry.type === 'campaign') {
-        await mergeInto('campaign', { record: { ...(entry.record as Campaign), id: target.id }, stamps: entry.stamps, base: entry.base, seen: entry.seen }, summary)
+        // At the GM, the players' file brings only what players may change (the steading, Phase 13).
+        const part = options.campaignParts ? campaignPart({ record: entry.record as Campaign, stamps: entry.stamps, base: entry.base, seen: entry.seen }, options.campaignParts) : entry
+        await mergeInto('campaign', { record: { ...(part.record as Campaign), id: target.id }, stamps: part.stamps, base: part.base, seen: part.seen }, summary)
         gmNameStamp = entry.stamps['/name'] ?? gmNameStamp
       } else if (entry.type === 'character') {
         const character = entry.record as Character
@@ -293,15 +295,17 @@ export async function applySyncImport(read: SyncImport, chosenCampaignId?: strin
           }
           viewOnly.delete(character.id)
         }
-        const gmNotice = file.writer.role === 'gm' && target.role === 'play' && !viewOnly.has(character.id)
+        // Phase 13: in the players' file, the GM's changes are told apart by the device that made them.
+        const gmNotice = target.role === 'play' && !viewOnly.has(character.id) ? (options.gmBy ?? file.writer.role === 'gm') : false
         await mergeInto('character', { record: character, stamps: entry.stamps, base: entry.base, seen: entry.seen }, summary, {
           gmNotice,
           restore: restore.has(syncKey('character', character.id)),
-          prepareNew: (c) => ({ ...c, campaignId: target.id, lastTab: c.lastTab ?? 'sheet', ...(file.for === 'players' && !isMine ? { viewOnly: true } : {}) }),
+          byStamps: options.byStamps,
+          prepareNew: (c) => ({ ...c, campaignId: target.id, lastTab: c.lastTab ?? 'sheet', ...(file.for === 'players' && target.role === 'play' && !isMine ? { viewOnly: true } : {}) }),
         })
       }
     }
-    if (file.for === 'players' && file.writer.role === 'gm' && target.role === 'play') await takeName(target.id, file.campaign.name, gmNameStamp, summary)
+    if (file.for === 'players' && (file.writer.role === 'gm' || options.gmBy) && target.role === 'play') await takeName(target.id, file.campaign.name, gmNameStamp, summary)
   })
   await showTakenEntries(entries)
   showMergeNotice(summary)

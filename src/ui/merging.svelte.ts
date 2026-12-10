@@ -45,11 +45,12 @@ const nameOf = (recordType: SyncRecordType, record: AnyRecord): string =>
 
 /**
  * Merges an incoming copy into the record here (or adds it, with its stamps, when it isn't here) and
- * writes it. `gmNotice`: the file is the GM's and this is the player's own character (11.2 notice).
+ * writes it. `gmNotice`: the file is the GM's and this is the player's own character (11.2 notice); as a
+ * function, it tells per change whether the GM made it (Phase 13: the players' file has many writers).
  * A record deleted on this device stays deleted (decided 2026-12-09, the user), unless `restore`
  * ("Bring it back anyway" in the import window): then it comes back, newer than its tombstone.
  */
-export async function mergeInto<T extends AnyRecord>(recordType: SyncRecordType, incoming: Stamped<T>, summary: MergeSummary, options: { gmNotice?: boolean; prepareNew?: (record: T) => T; restore?: boolean; byStamps?: boolean } = {}): Promise<MergeResult<T> | undefined> {
+export async function mergeInto<T extends AnyRecord>(recordType: SyncRecordType, incoming: Stamped<T>, summary: MergeSummary, options: { gmNotice?: boolean | ((stamp: Stamp) => boolean); prepareNew?: (record: T) => T; restore?: boolean; byStamps?: boolean } = {}): Promise<MergeResult<T> | undefined> {
   const local = (await refreshStamps(database, recordType, incoming.record.id)) as Stamped<T> | undefined
   if (!local) {
     const state = await loadSyncState(database, recordType, incoming.record.id)
@@ -87,6 +88,7 @@ export async function mergeInto<T extends AnyRecord>(recordType: SyncRecordType,
   if (options.gmNotice) {
     for (const change of result.taken) {
       if (change.path.endsWith(orderPath(''))) continue
+      if (typeof options.gmNotice === 'function' && !options.gmNotice(change.stamp)) continue
       const isItem = /^\/inventory\/[^/]+$/.test(change.path)
       if (isItem) {
         const item = (change.after ?? change.before) as { entryId?: string } | undefined

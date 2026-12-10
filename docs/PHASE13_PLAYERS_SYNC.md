@@ -125,7 +125,7 @@ The questions as asked:
 
 - [x] 13.0a The user's answers (section 4); homepage and privacy page (`public/home.html`, `public/privacy.html`, linked from Sources & license)
 - [ ] 13.0b The user publishes the app and sends the API key (section 7); the key in `googleConfig.ts`; the Picker tried with a player
-- [ ] 13.1 Players' file format and merge parts (core, tests)
+- [x] 13.1 Players' file format and merge parts (core, tests) — `core/playersFile.ts`, `ui/playersSync.ts` (`gmPlayersFile`, `playerPlayersFile`, `applyPlayersFileAtGm`, `applyPlayersFileAtPlayer`); `applySyncImport` gained `byStamps`, `gmBy`, `campaignParts`; Campaign gained `playersFile`, `invites` (GM-only); tests `tests/ui/playersSync.test.ts`
 - [ ] 13.2 The GM's round writes and reads `campaign.json` (tests with a fake Drive)
 - [ ] 13.3 Invite: share by address, the invite link, the card states; Stop sharing
 - [ ] 13.4 Join: `#/join`, sign-in, Picker, "which one is yours?", the player's round, wrong account
@@ -174,3 +174,4 @@ Open https://console.cloud.google.com and pick the project **Stonetop Companion*
 3. The test-user list doesn't matter any more.
 
 Players will still see Google's normal sign-in window with the app's name. If Google shows "Google hasn't verified this app" to them, tell Claude: that shouldn't happen with these permissions.
+- 13.1 done. The players' file is the sync file for players plus `deleted` (characters the GM deleted) and `gmDevices` (so the "GM: HP 14 → 9" notice is decided per change by the device that made it, whoever wrote the file last). A player writes back the file as read with their steading and characters merged in; they never write deletions and never change the name. At the GM only characters and the steading come in (tested: a player's rename of the campaign and GM-only parts stay out). The fingerprint ignores placeholder stamps without a device (found by the "no endless rewriting" test).

@@ -56,13 +56,13 @@ export function recordKeysOf(content: { campaign: { id: string }; characters: { 
 }
 
 /** JSON with object keys sorted, so two copies with the same content give the same text. */
-function stable(value: unknown): string {
+export function stable(value: unknown): string {
   if (Array.isArray(value)) return `[${value.map(stable).join(',')}]`
   if (value && typeof value === 'object') return `{${Object.keys(value).sort().filter((k) => (value as Record<string, unknown>)[k] !== undefined).map((k) => `${JSON.stringify(k)}:${stable((value as Record<string, unknown>)[k])}`).join(',')}}`
   return JSON.stringify(value) ?? 'null'
 }
 
-const without = (record: object, fields: readonly string[]) => Object.fromEntries(Object.entries(record).filter(([k]) => !fields.includes(k)))
+export const without = (record: object, fields: readonly string[]) => Object.fromEntries(Object.entries(record).filter(([k]) => !fields.includes(k)))
 
 /**
  * What a Drive file holds, for telling whether this device has anything the file lacks (then it
