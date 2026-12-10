@@ -28,6 +28,7 @@
   import { summaryText } from '../merging.svelte'
   import { askToKeepData, database } from '../database'
   import PlayerCard from './campaign/PlayerCard.svelte'
+  import InviteDialog from './campaign/InviteDialog.svelte'
   import TopBar from './TopBar.svelte'
   import Dialog from '../blocks/Dialog.svelte'
   import BookText from '../blocks/BookText.svelte'
@@ -55,6 +56,9 @@
 
   let { campaignId }: { campaignId: string } = $props()
   let campaign: Campaign | undefined = $state.raw()
+  // Phase 13.3: the character whose Invite window is open.
+  let inviting: string | undefined = $state()
+  let inviteOpen = $state(false)
   let sessions: CharacterSession[] = $state.raw([])
   let loaded = $state(false)
   let message = $state('')
@@ -79,6 +83,7 @@
     releaseFight?.()
   })
 
+  const invitingCharacter = $derived(sessions.find((s) => s.character.id === inviting)?.character)
   async function reload() {
     campaign = await loadCampaign(database, campaignId)
     if (campaign && !releaseFight && !closed) releaseFight = fight.open(campaign)
@@ -253,6 +258,7 @@
   <!-- On a phone, Export sits in the top bar's ⋯ (step 10.4); the tabs get the whole row. -->
   {#if campaign && !wide}<MoreMenu actions={[{ icon: '⇪', label: t('send.toPlayers'), onclick: () => (sendOpen = true) }, { icon: '⇩', label: t('campaignFile.export'), onclick: () => exportCampaign(campaignId) }]} />{/if}
 </TopBar>
+{#if campaign && invitingCharacter}<InviteDialog bind:open={inviteOpen} {campaign} character={invitingCharacter} onchanged={() => void reload()} />{/if}
 <SendDialog {campaignId} bind:open={sendOpen} onsent={(message) => (sendMessage = message)} />
 <main class="page" class:full={wide && shown.length === 1 && (shown[0] === 'players' || shown[0] === 'boards')}>
   {#if loaded && !campaign}
@@ -301,7 +307,7 @@
     {#if message}<p class="message" role="status">{message}</p>{/if}
     {#if sessions.length}
       <div class="grid" class:rows={compact}>
-        {#each sessions as session (session.character.id)}<PlayerCard {session} {compact} />{/each}
+        {#each sessions as session (session.character.id)}<PlayerCard {session} {compact} invite={campaign?.invites?.[session.character.id]} oninvite={campaign?.role === 'run' ? () => { inviting = session.character.id; inviteOpen = true } : undefined} />{/each}
       </div>
     {:else}
       <p class="empty">{t('campaign.noPlayers')}</p>

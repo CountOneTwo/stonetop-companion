@@ -9,7 +9,7 @@ import { CampaignFileError } from '../core/exports'
 import { SyncFileError } from '../core/syncFile'
 import { driveCampaignFileName, driveCampaignKind, driveFolderName, fingerprintOf, makeDriveCampaign, readDriveCampaign, recordKeysOf, tombstonesToWrite, type DriveTombstone } from '../core/driveCampaign'
 import type { Campaign } from '../core/model'
-import { createFolder, createJsonFile, DriveError, fileInfo, findByAppProperty, readFile, setAppProperties, writeFile, type DriveFile } from '../drive/driveApi'
+import { createFolder, createJsonFile, deletePermission, DriveError, shareFile, fileInfo, findByAppProperty, readFile, setAppProperties, writeFile, type DriveFile } from '../drive/driveApi'
 import { driveAuth, ReconnectNeeded } from '../drive/driveAuth.svelte'
 import { GoogleAuthError } from '../drive/google'
 import { loadCampaign } from '../storage/campaignStore'
@@ -21,6 +21,9 @@ import { mergeTables } from './merging.svelte'
 import { onLocalChange, reloadEverywhere } from './otherTabs'
 import { hasPendingSaves } from './pendingSaves'
 import { playersRound, type PlayersState } from './playersRound'
+import { playersFileKind, playersFileName } from '../core/playersFile'
+import { gmPlayersFile } from './playersSync'
+import { saving } from './saveStatus.svelte'
 
 /** A campaign's file in Drive, as this device knows it. */
 export type DriveLink = {
@@ -215,6 +218,51 @@ class DriveSync {
     return loadCampaign(database, campaign.id)
   }
 
+  /**
+   * "Invite" on a player card (Phase 13.3, from a tap): makes the players' file if there is none yet
+   * (next to the campaign's own file), shares it with the address as "can edit" (Google emails them),
+   * and remembers the invite on the campaign (GM-only). Returns the link to send the player.
+   */
+  async invite(campaignId: string, characterId: string, email: string): Promise<string> {
+    if (!driveAuth.connected) await driveAuth.connect()
+    if (!this.linkOf(campaignId)) await this.connect(campaignId)
+    const link = this.linkOf(campaignId)
+    const campaign = await loadCampaign(database, campaignId)
+    if (!link || !campaign) throw new Error('not-linked')
+    const token = await this.token()
+    let fileId = campaign.playersFile
+    if (!fileId) {
+      const built = await gmPlayersFile(campaignId)
+      if (!built) throw new Error('campaign-gone')
+      const file = await createJsonFile(token, playersFileName, built.text, link.folderId, undefined, { stonetopKind: playersFileKind, campaignId, campaignName: campaign.name.slice(0, 100) })
+      fileId = file.id
+      await saveDriveFields(campaignId, { playersFile: fileId })
+    }
+    const permission = await shareFile(token, fileId, email.trim(), 'writer')
+    const now = (await loadCampaign(database, campaignId))?.invites ?? {}
+    await saveDriveFields(campaignId, { invites: { ...now, [characterId]: { email: email.trim(), permissionId: permission.id, at: new Date().toISOString() } } })
+    void this.sync(campaignId)
+    return joinLink(fileId, characterId)
+  }
+
+  /** "Stop sharing with them" (Phase 13.3): the address loses the players' file; the character stays. */
+  async stopSharing(campaignId: string, characterId: string): Promise<void> {
+    const campaign = await loadCampaign(database, campaignId)
+    const invite = campaign?.invites?.[characterId]
+    if (!campaign || !invite) return
+    if (!driveAuth.connected) await driveAuth.connect()
+    if (campaign.playersFile) {
+      try {
+        await deletePermission(await this.token(), campaign.playersFile, invite.permissionId)
+      } catch (error) {
+        if (!(error instanceof DriveError && error.status === 404)) throw error
+      }
+    }
+    const rest = { ...campaign.invites }
+    delete rest[characterId]
+    await saveDriveFields(campaignId, { invites: rest })
+  }
+
   /** "Stop syncing on this device": the link goes; the campaign here and the file in Drive stay. */
   unlink(campaignId: string): void {
     this.setLink(campaignId, undefined)
@@ -224,6 +272,17 @@ class DriveSync {
 
 /** The file's private labels: what it is and which campaign (its name for "Open from Drive"). */
 const labels = (campaign: Campaign): Record<string, string> => ({ stonetopKind: driveCampaignKind, campaignId: campaign.id, campaignName: campaign.name.slice(0, 100) })
+
+/** The link a player opens to join (only ids: access comes from Drive's sharing). */
+export function joinLink(fileId: string, characterId: string): string {
+  const base = typeof location === 'undefined' ? '' : `${location.origin}${import.meta.env.BASE_URL}`
+  return `${base}#/join/${fileId}/${characterId}`
+}
+
+/** Saves the campaign's Drive fields (stamped and announced like any change, so they sync). */
+async function saveDriveFields(campaignId: string, fields: Pick<Campaign, 'playersFile'> | Pick<Campaign, 'invites'>): Promise<void> {
+  await saving('campaign', () => database.campaigns.update(campaignId, { ...fields, updatedAt: new Date().toISOString() }), ['campaign', campaignId])
+}
 
 /** Waits (up to 20 s) until nothing typed or tapped here is still waiting to be saved. */
 async function untilSaved(): Promise<void> {

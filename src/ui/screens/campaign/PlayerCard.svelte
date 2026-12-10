@@ -19,8 +19,12 @@
   import DeathsDoorText from '../../blocks/DeathsDoorText.svelte'
   import type { CharacterSession } from '../../characterSession.svelte'
   import { go } from '../../router.svelte'
+  import MoreMenu from '../../blocks/MoreMenu.svelte'
+  import type { DriveInvite } from '../../../core/model'
 
-  let { session, compact = false }: { session: CharacterSession; compact?: boolean } = $props()
+  // Phase 13.3: oninvite opens the Invite window for this character; invite: whom it is shared with.
+  let { session, compact = false, invite, oninvite }: { session: CharacterSession; compact?: boolean; invite?: DriveInvite; oninvite?: () => void } = $props()
+  const actions = $derived(oninvite ? [{ icon: '☁', label: invite ? t('drive.invite.menuInvited') : t('drive.invite.menu'), onclick: oninvite }] : [])
   /** A compact row unfolded to the full card. */
   let open = $state(false)
   const character = $derived(session.character)
@@ -49,6 +53,8 @@
       {#if view.hp}{@render hpControl(view.hp)}{/if}
       {#if view.armor !== undefined}<span class="armor" title={t('sheet.armor')}><span class="lab">{t('sheet.armor')}</span> <strong>{view.armor}</strong></span>{/if}
       {#if down}<span class="skull" title={t('deathsDoor.title')}>☠</span>{/if}
+      {#if invite}<button type="button" class="invited" title={invite.email} onclick={oninvite}>☁</button>{/if}
+      {#if actions.length}<span class="more-slot"><MoreMenu compact label={t('boards.cardActions', { name: character.name || t('character.unnamed') })} actions={actions} /></span>{/if}
     </div>
     {#if view.debilities.some((d) => d.marked)}
     <div class="marked">
@@ -62,6 +68,8 @@
   <header>
     <button type="button" class="name" onclick={() => go({ screen: 'character', characterId: character.id })}>{character.name || t('character.unnamed')}</button>
     <span class="sub">{view.playbook ? textIn(view.playbook.name, bookLanguage()) : ''} · {t('character.level')} {view.level}</span>
+    {#if invite}<button type="button" class="invited" title={invite.email} onclick={oninvite}>{t('drive.invite.chip')}</button>{/if}
+    {#if actions.length}<span class="more-slot"><MoreMenu compact label={t('boards.cardActions', { name: character.name || t('character.unnamed') })} actions={actions} /></span>{/if}
   </header>
 
   {#if view.hp}{@render hpControl(view.hp)}{/if}
@@ -100,6 +108,20 @@
 </article>
 
 <style>
+  .invited {
+    font: inherit;
+    font-size: 0.8rem;
+    border: 1px solid var(--color-line);
+    border-radius: 999px;
+    background: var(--color-card);
+    color: var(--color-accent);
+    padding: 0 var(--space-2);
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .more-slot {
+    margin-left: auto;
+  }
   .inner {
     display: flex;
     flex-direction: column;
@@ -122,6 +144,14 @@
   header {
     display: flex;
     flex-direction: column;
+    align-items: flex-start;
+    position: relative;
+    padding-right: 2.2rem;
+  }
+  header .more-slot {
+    position: absolute;
+    top: 0;
+    right: 0;
   }
   .name {
     border: none;

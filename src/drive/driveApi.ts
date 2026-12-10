@@ -80,3 +80,7 @@ export function findByAppProperty(token: string, key: string, value: string, fet
 
 /** The files in the hidden app folder. */
 export const listAppData = (token: string, fetcher?: Fetch) => call<{ files?: DriveFile[] }>(token, `${api}/files?spaces=appDataFolder&fields=files(id,name,modifiedTime)`, {}, fetcher)
+
+/** Takes a sharing away again (Phase 13: "Stop sharing with them"). */
+export const deletePermission = (token: string, fileId: string, permissionId: string, fetcher?: Fetch) =>
+  call<string>(token, `${api}/files/${encodeURIComponent(fileId)}/permissions/${encodeURIComponent(permissionId)}`, { method: 'DELETE' }, fetcher)
