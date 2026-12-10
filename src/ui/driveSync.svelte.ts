@@ -6,6 +6,7 @@
 // while the app is visible, when it comes back to the front, and on "Sync now"; never while hidden.
 // The link between a campaign and its file is this device's own (device prefs, decision 4).
 import { CampaignFileError } from '../core/exports'
+import { SyncFileError } from '../core/syncFile'
 import { driveCampaignFileName, driveCampaignKind, driveFolderName, fingerprintOf, makeDriveCampaign, readDriveCampaign, recordKeysOf, tombstonesToWrite, type DriveTombstone } from '../core/driveCampaign'
 import type { Campaign } from '../core/model'
 import { createFolder, createJsonFile, DriveError, fileInfo, findByAppProperty, readFile, setAppProperties, writeFile, type DriveFile } from '../drive/driveApi'
@@ -19,9 +20,15 @@ import { loadPref, savePref } from './devicePrefs'
 import { mergeTables } from './merging.svelte'
 import { onLocalChange, reloadEverywhere } from './otherTabs'
 import { hasPendingSaves } from './pendingSaves'
+import { playersRound, type PlayersState } from './playersRound'
 
 /** A campaign's file in Drive, as this device knows it. */
 export type DriveLink = {
+  /**
+   * gm (default): the campaign's own file (Phase 12), and the players' file when there is one; player:
+   * a campaign you play, linked to the GM's players' file (Phase 13), which fileId then is.
+   */
+  kind?: 'gm' | 'player'
   fileId: string
   folderId?: string
   link?: string
@@ -32,6 +39,8 @@ export type DriveLink = {
   keys?: string[]
   deleted?: DriveTombstone[]
   syncedAt?: string
+  /** The players' file after this device's last round with it (Phase 13). */
+  players?: PlayersState
 }
 
 /** What the chip shows. */
@@ -119,6 +128,7 @@ class DriveSync {
     else if (error instanceof DriveError && (error.status === 403 || error.status === 429 || error.status >= 500)) this.status[campaignId] = { state: 'waiting', reason: `drive-${error.status}` }
     else if (error instanceof CampaignFileError && error.reason === 'newer-version') this.status[campaignId] = { state: 'update' }
     else if (error instanceof CampaignFileError) this.status[campaignId] = { state: 'problem', reason: 'damaged' }
+    else if (error instanceof SyncFileError) this.status[campaignId] = error.reason === 'newer-version' ? { state: 'update' } : { state: 'problem', reason: 'damaged' }
     else if (error instanceof GoogleAuthError) this.status[campaignId] = { state: 'reconnect' }
     else if (error instanceof TypeError || (typeof navigator !== 'undefined' && !navigator.onLine)) this.status[campaignId] = { state: 'waiting', reason: 'offline' }
     else {
@@ -140,7 +150,16 @@ class DriveSync {
       const token = await this.token()
       if (!quiet || this.status[campaignId]?.state !== 'synced') this.status[campaignId] = { state: 'syncing' }
       await untilSaved()
-      const next = await syncRound(token, campaignId, link)
+      let next: DriveLink
+      if (link.kind === 'player') {
+        const players = await playersRound(token, 'player', campaignId, link.fileId, link.players ?? {})
+        next = { ...link, players, syncedAt: players.syncedAt }
+      } else {
+        next = await syncRound(token, campaignId, link)
+        // The players' file, once the GM invited someone (its id comes with the campaign, Phase 13).
+        const playersFile = (await loadCampaign(database, campaignId))?.playersFile
+        if (playersFile) next = { ...next, players: await playersRound(token, 'gm', campaignId, playersFile, next.players ?? {}) }
+      }
       this.setLink(campaignId, next)
       this.status[campaignId] = { state: 'synced', at: next.syncedAt }
     } catch (error) {
