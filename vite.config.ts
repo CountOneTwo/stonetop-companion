@@ -67,7 +67,7 @@ export default defineConfig({
         globPatterns: ['**/*.{js,wasm,css,html,woff2}'],
         // The content preview page (tools/converter) is a separate page, not part of the offline app:
         // don't answer it with the app, and don't store it for offline use.
-        navigateFallbackDenylist: [/content-preview\.html$/],
+        navigateFallbackDenylist: [/content-preview\.html$/, /privacy\.html$/, /home\.html$/],
         globIgnores: ['**/content-preview.html', '**/content-preview-de.html'],
         // The book content ships inside the app (about 5 MB), so the app file is larger than
         // the usual 2 MB limit for offline storage. offlineSizeGuard stops the build well before it.

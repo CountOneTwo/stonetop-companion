@@ -105,6 +105,10 @@ A player's own notes for the campaign as one file in their hidden app folder (`d
 
 ## 4. Questions for the user (asked 2026-12-10, before building)
 
+**Answered by the user, 2026-12-10:** 1 **A**, one shared players' file `campaign.json` that all invited players can edit. 2 **B**, publish the app: Claude writes the homepage (`public/home.html`) and privacy page (`public/privacy.html`); the user clicks Publish, creates the API key and enables the Picker API, with exact step-by-step instructions when it's their turn (section 7). 3 **A**, the GM types the player's Google address and the app shares the file.
+
+The questions as asked:
+
 1. **Files:**
    - **A (recommended):** one shared players' file `campaign.json` that every player can edit.
    - **B:** one file per character, as in the concept's first draft.
@@ -119,7 +123,8 @@ A player's own notes for the campaign as one file in their hidden app folder (`d
 
 ## 5. Build steps and state
 
-- [ ] 13.0 The user's answers (section 4); the API key in `googleConfig.ts`; the Picker tried with a second account (a player)
+- [x] 13.0a The user's answers (section 4); homepage and privacy page (`public/home.html`, `public/privacy.html`, linked from Sources & license)
+- [ ] 13.0b The user publishes the app and sends the API key (section 7); the key in `googleConfig.ts`; the Picker tried with a player
 - [ ] 13.1 Players' file format and merge parts (core, tests)
 - [ ] 13.2 The GM's round writes and reads `campaign.json` (tests with a fake Drive)
 - [ ] 13.3 Invite: share by address, the invite link, the card states; Stop sharing
@@ -133,3 +138,4 @@ Each piece: vitest, svelte-check, build, a browser check (phone 375 px and PC, l
 ## 6. Progress log
 
 - 2026-12-10: plan written (this file), questions in section 4 sent to the user. Nothing built yet.
+- 2026-12-10: answers in (1 A, 2 B, 3 A). Homepage and privacy page written as static pages (`public/`, kept out of the app's offline fallback in `vite.config.ts`), so Google can read them. Building 13.1 on.

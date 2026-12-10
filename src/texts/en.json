@@ -1126,6 +1126,7 @@
   "drive.bar.title": "☁ Google Drive: tap to reconnect",
   "drive.bar.hint": "Google's access ran out (it lasts about an hour). Your changes are saved here and go to Drive after one tap.",
   "drive.bar.reconnect": "Reconnect",
+  "about.privacy": "Privacy policy",
   "drive.chip.off": "☁ Drive",
   "drive.chip.title": "Sync with Google Drive",
   "drive.chip.synced": "☁ Synced {time}",

@@ -8,6 +8,7 @@
 <script lang="ts">
   import { t } from '../../texts/texts'
   import TopBar from './TopBar.svelte'
+  import { languageState } from '../../texts/language.svelte'
 
   const license = 'https://creativecommons.org/licenses/by-sa/4.0/'
   const generator = 'https://github.com/Bryan-Legend/stonetop-generator'
@@ -53,6 +54,7 @@
   <section>
     <h2>{t('about.appTitle')}</h2>
     <p class="link"><a href={repository} target="_blank" rel="noreferrer">{t('about.repository')}</a></p>
+    <p class="link"><a href="{import.meta.env.BASE_URL}privacy.html{languageState.code === 'de' ? '#de' : ''}" target="_blank" rel="noreferrer">{t('about.privacy')}</a></p>
     <p class="muted">{t('about.fonts')} <a href={ofl} target="_blank" rel="noreferrer">SIL Open Font License 1.1</a>{t('about.fontsEnd')}</p>
     <p class="muted">{t('about.version', { version: __APP_VERSION__ })}</p>
   </section>

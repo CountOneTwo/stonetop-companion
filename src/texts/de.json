@@ -1125,6 +1125,7 @@
   "drive.bar.title": "☁ Google Drive: Tippen zum Verbinden",
   "drive.bar.hint": "Googles Zugriff ist abgelaufen (er hält etwa eine Stunde). Deine Änderungen sind hier gespeichert und gehen nach einmal Tippen nach Drive.",
   "drive.bar.reconnect": "Verbinden",
+  "about.privacy": "Datenschutzerklärung",
   "drive.chip.off": "☁ Drive",
   "drive.chip.title": "Mit Google Drive abgleichen",
   "drive.chip.synced": "☁ Abgeglichen {time}",
