@@ -59,7 +59,8 @@ export async function playerPlayersFile(campaignId: string, remote: PlayersFile)
   const remoteCampaign = campaignEntryOf(remote)
   const steading = campaignPart(stamped, campaignPartsFromPlayer)
   const otherStamps = Object.fromEntries(Object.entries(remoteCampaign?.stamps ?? {}).filter(([path]) => !path.startsWith('/steading')))
-  const record = { ...((remoteCampaign?.record as unknown as Record<string, unknown>) ?? { id: campaignId }), id: campaignId } as Record<string, unknown>
+  // The file's campaign id (a player who used files before may keep the campaign under another id here).
+  const record = { ...((remoteCampaign?.record as unknown as Record<string, unknown>) ?? {}), id: remote.campaign.id } as Record<string, unknown>
   if ((steading.record as Campaign).steading) record.steading = (steading.record as Campaign).steading
   records.push({
     type: 'campaign',

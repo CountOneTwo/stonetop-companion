@@ -21,8 +21,9 @@ import { mergeTables } from './merging.svelte'
 import { onLocalChange, reloadEverywhere } from './otherTabs'
 import { hasPendingSaves } from './pendingSaves'
 import { playersRound, type PlayersState } from './playersRound'
-import { playersFileKind, playersFileName } from '../core/playersFile'
-import { gmPlayersFile } from './playersSync'
+import { playersFileKind, playersFileName, readPlayersFile } from '../core/playersFile'
+import { applyPlayersFileAtPlayer, gmPlayersFile } from './playersSync'
+import { readSyncImport, type SyncImport } from './syncFiles'
 import { saving } from './saveStatus.svelte'
 
 /** A campaign's file in Drive, as this device knows it. */
@@ -54,6 +55,8 @@ export type DriveStatus =
   | { state: 'reconnect' }
   | { state: 'problem'; reason: string }
   | { state: 'update' }
+  /** A player's campaign whose players' file the GM stopped sharing with them (Phase 13.5). */
+  | { state: 'unshared' }
 
 const linkKey = (campaignId: string) => `drive-link/${campaignId}`
 const indexKey = 'drive/linked'
@@ -123,7 +126,9 @@ class DriveSync {
 
   /** Puts a failure into the chip's words; true when it was handled. */
   private failed(campaignId: string, error: unknown): void {
-    if (error instanceof ReconnectNeeded) this.status[campaignId] = { state: 'reconnect' }
+    // A player's file that can't be seen any more: the GM stopped sharing it (or deleted it).
+    if (this.linkOf(campaignId)?.kind === 'player' && error instanceof DriveError && (error.status === 404 || (error.status === 403 && !/rate|limit/i.test(error.reason)))) this.status[campaignId] = { state: 'unshared' }
+    else if (error instanceof ReconnectNeeded) this.status[campaignId] = { state: 'reconnect' }
     else if (error instanceof DriveError && error.status === 401) {
       driveAuth.dropToken()
       this.status[campaignId] = { state: 'reconnect' }
@@ -148,6 +153,8 @@ class DriveSync {
     }
     const link = this.linkOf(campaignId)
     if (!link) return
+    // No longer shared: background checks stop; "Sync now" still tries.
+    if (quiet && this.status[campaignId]?.state === 'unshared') return
     this.running.add(campaignId)
     try {
       const token = await this.token()
@@ -261,6 +268,29 @@ class DriveSync {
     const rest = { ...campaign.invites }
     delete rest[characterId]
     await saveDriveFields(campaignId, { invites: rest })
+  }
+
+  /**
+   * Joining (Phase 13.4): reads the players' file. Throws DriveError 404 when this account can't open it
+   * (not picked in Google's window yet, or not the invited account).
+   */
+  async readForJoin(fileId: string): Promise<{ text: string; read: SyncImport }> {
+    const text = await readFile(await this.token(), fileId)
+    readPlayersFile(text)
+    const read = await readSyncImport(text)
+    if ('error' in read) throw new SyncFileError('damaged')
+    return { text, read }
+  }
+
+  /** "Join": merges the file in (mine: the character picked as yours), links the campaign, syncs once. */
+  async join(fileId: string, text: string, mine: string | null): Promise<Campaign> {
+    const { campaign } = await applyPlayersFileAtPlayer(text, undefined, { mine, restore: true })
+    const info = await fileInfo(await this.token(), fileId).catch(() => undefined)
+    this.setLink(campaign.id, { kind: 'player', fileId, link: info?.webViewLink, players: {} })
+    delete this.status[campaign.id]
+    reloadEverywhere('everything')
+    await this.sync(campaign.id)
+    return campaign
   }
 
   /** "Stop syncing on this device": the link goes; the campaign here and the file in Drive stay. */

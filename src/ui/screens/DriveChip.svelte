@@ -30,6 +30,7 @@
 
   const label = $derived.by(() => {
     if (!status) return t('drive.chip.off')
+    if (status.state === 'unshared') return t('drive.chip.unshared')
     if (status.state === 'synced') return status.at ? t('drive.chip.synced', { time: when(status.at) }) : t('drive.chip.syncedNever')
     return t(`drive.chip.${status.state}`)
   })
@@ -82,6 +83,7 @@
     <p>{status.state === 'synced' && status.at ? t('drive.lastSync', { time: when(status.at) }) : label}</p>
     {#if status.state === 'waiting' || status.state === 'problem'}<p class="note">{reasonText(status.reason)}</p>{/if}
     {#if status.state === 'update'}<p class="note">{t('drive.reason.update')}</p>{/if}
+    {#if status.state === 'unshared'}<p class="note">{t('drive.reason.unshared')}</p>{/if}
     {#if link?.link}<p><a href={link.link} target="_blank" rel="noreferrer">{t('drive.openInDrive')} ↗</a></p>{/if}
     <p class="note">{t('drive.dialog.how')}</p>
     <p class="note">{t('drive.stopHint')}</p>
@@ -113,6 +115,7 @@
     color: var(--color-good);
     border-color: var(--color-good);
   }
+  .chip.unshared,
   .chip.reconnect,
   .chip.waiting,
   .chip.update {

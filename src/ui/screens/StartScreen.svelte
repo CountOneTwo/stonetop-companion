@@ -356,6 +356,7 @@
           <button type="button" class="icon" title={t('campaign.edit')} aria-label={t('campaign.edit')} onclick={() => openCampaignDialog(campaign)}>✎</button>
           <button type="button" class="icon" title={t('campaign.delete')} aria-label={t('campaign.delete')} onclick={() => removeCampaign(campaign, characters.length)}>🗑</button>
         </header>
+        {#if campaign.role === 'play' && driveSync.linked.includes(campaign.id)}<div class="drive-line"><DriveChip campaignId={campaign.id} /></div>{/if}
         {#if campaign.role === 'run'}
           <!-- Drive sync (Phase 12): on its own line, so a long state never squeezes the name. -->
           <div class="drive-line"><DriveChip campaignId={campaign.id} /></div>

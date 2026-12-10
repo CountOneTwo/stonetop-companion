@@ -254,7 +254,7 @@
 </script>
 
 <TopBar title={campaign?.name ?? t('campaign.overview')} back>
-  {#if campaign?.role === 'run' && driveSync.linked.includes(campaignId)}<DriveChip {campaignId} compact />{/if}
+  {#if campaign && driveSync.linked.includes(campaignId)}<DriveChip {campaignId} compact />{/if}
   <!-- On a phone, Export sits in the top bar's ⋯ (step 10.4); the tabs get the whole row. -->
   {#if campaign && !wide}<MoreMenu actions={[{ icon: '⇪', label: t('send.toPlayers'), onclick: () => (sendOpen = true) }, { icon: '⇩', label: t('campaignFile.export'), onclick: () => exportCampaign(campaignId) }]} />{/if}
 </TopBar>

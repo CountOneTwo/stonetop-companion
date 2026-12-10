@@ -45,7 +45,7 @@ export async function playersRound(token: string, role: PlayersRole, campaignId:
   if (state.version && info.version === state.version && before === state.local) return { ...state, syncedAt: now }
   const text = await drive.readFile(token, fileId)
   const remote = readPlayersFile(text)
-  if (remote.campaign.id !== campaignId) throw new Error('other-campaign')
+  if (role === 'gm' && remote.campaign.id !== campaignId) throw new Error('other-campaign')
   const { summary } = role === 'gm' ? { summary: await applyPlayersFileAtGm(text, campaignId) } : await applyPlayersFileAtPlayer(text, campaignId)
   if (summary.taken || summary.added || summary.restored) reloadEverywhere('everything')
   const built = role === 'gm' ? await gmPlayersFile(campaignId, remote) : await playerPlayersFile(campaignId, remote)

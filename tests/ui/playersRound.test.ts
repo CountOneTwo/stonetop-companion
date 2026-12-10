@@ -81,3 +81,25 @@ describe("a round with the players' file", () => {
     expect(drive.writes).toBe(1)
   })
 })
+
+describe("a player's round", () => {
+  it('after joining: writes nothing until the player changes something, then writes it', async () => {
+    const { campaign, ash, drive, api } = await setUp()
+    // This device becomes the player's: the GM's campaign goes, the player joins from the file.
+    await database.characters.delete(ash.id)
+    await database.campaigns.delete(campaign.id)
+    await database.sync.bulkDelete([syncKey('campaign', campaign.id), syncKey('character', ash.id)])
+    const { applyPlayersFileAtPlayer } = await import('../../src/ui/playersSync')
+    await applyPlayersFileAtPlayer(drive.text, undefined, { mine: ash.id })
+    let state = await playersRound('t', 'player', campaign.id, 'f', {}, api)
+    expect(drive.writes).toBe(0)
+    state = await playersRound('t', 'player', campaign.id, 'f', state, api)
+    expect(drive.writes).toBe(0)
+    await saveCharacter(database, { ...(await database.characters.get(ash.id))!, name: 'Ash, played' })
+    await playersRound('t', 'player', campaign.id, 'f', state, api)
+    expect(drive.writes).toBe(1)
+    expect(readPlayersFile(drive.text).campaign.name).toBe('Round group')
+    expect(drive.text).toContain('Ash, played')
+    expect(readPlayersFile(drive.text).gmDevices).toEqual([database.clock.device])
+  })
+})

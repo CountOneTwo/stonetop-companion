@@ -16,6 +16,7 @@
   import NotePopup from './ui/screens/notes/NotePopup.svelte'
   import AboutScreen from './ui/screens/AboutScreen.svelte'
   import DriveTestScreen from './ui/screens/DriveTestScreen.svelte'
+  import JoinScreen from './ui/screens/JoinScreen.svelte'
   import SteadingScreen from './ui/screens/SteadingScreen.svelte'
   import SaveBanner from './ui/screens/SaveBanner.svelte'
   import ScreenError from './ui/screens/ScreenError.svelte'
@@ -30,6 +31,8 @@
   {#key router.route.characterId}<CharacterScreen characterId={router.route.characterId} />{/key}
 {:else if router.route.screen === 'about'}
   <AboutScreen />
+{:else if router.route.screen === 'join'}
+  <JoinScreen fileId={router.route.fileId} characterId={router.route.characterId} />
 {:else if router.route.screen === 'drive-test'}
   <DriveTestScreen fileId={router.route.fileId} />
 {:else if router.route.screen === 'library'}
