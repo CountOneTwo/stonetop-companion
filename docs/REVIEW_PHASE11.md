@@ -92,7 +92,7 @@ This scenario (steps 1–11) ran automatically in two throwaway headless Edge pr
 - iOS Safari and the installed PWA in general for these screens.
 - **German:** all new texts are in `de.json`, but the browser check ran in English.
 - **Theme:** only the dark theme was looked at (screenshots); the light theme wasn't.
-- A real PC and a real phone exchanging through a messenger (the files are plain JSON, so this should work).
+- A real PC and a real phone exchanging through a messenger (the files are plain JSON, so this should work). **Tested by the user 2026-12-10: works.**
 - Large campaigns: the speed of stamping after each save with many boards. The check is per save and small, but wasn't measured on a big campaign.
 
 ## 5. Next
@@ -125,6 +125,6 @@ The four changed decisions are live: `36c1d65` (#1 campaign name, #5 the import 
 Checked in the browser (one profile standing in for the player's device; files fed to the import as a GM or character file would arrive): the character window (Merge, Keep both) on a phone 375×812 in light and on a PC; "Which character is yours?", the GM's name and a deleted character held back on a phone in dark; brought back on a PC 1280×800 in light; Import steading's window. German texts were on.
 
 Not checked:
-- Two real devices exchanging the files (only one browser profile, with files made by the app's own code).
+- Two real devices exchanging the files (only one browser profile, with files made by the app's own code). **Tested by the user 2026-12-10: the exchange between two devices and the app's own import window work.**
 - The backup window's "Bring back anyway" and the library screen's "Replace my versions" tick in the browser (both covered by tests only).
 - English texts in the browser (both languages are in `en.json` / `de.json`).
