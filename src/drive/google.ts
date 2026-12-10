@@ -18,7 +18,7 @@ type GoogleAccounts = {
 }
 type PickerDoc = { id: string; name?: string }
 type PickerNamespace = {
-  DocsView: new (viewId?: string) => { setFileIds(ids: string): unknown; setMode(mode: string): unknown; setIncludeFolders(on: boolean): unknown }
+  DocsView: new (viewId?: string) => { setFileIds(ids: string): unknown; setMode(mode: string): unknown; setIncludeFolders(on: boolean): unknown; setOwnedByMe(on: boolean): unknown; setMimeTypes(types: string): unknown; setQuery(query: string): unknown; setLabel(label: string): unknown }
   ViewId: { DOCS: string }
   DocsViewMode: { LIST: string }
   Action: { PICKED: string; CANCEL: string }
@@ -32,6 +32,7 @@ type PickerBuilderChain = {
   addView(view: unknown): PickerBuilderChain
   setCallback(callback: (data: { action: string; docs?: PickerDoc[] }) => void): PickerBuilderChain
   setTitle(title: string): PickerBuilderChain
+  setOrigin(origin: string): PickerBuilderChain
   build(): { setVisible(on: boolean): void }
 }
 declare global {
@@ -134,11 +135,20 @@ export async function pickFile(token: string, fileId: string, title: string): Pr
     const view = new picker.DocsView(picker.ViewId.DOCS)
     view.setFileIds(fileId)
     view.setMode(picker.DocsViewMode.LIST)
+    // A second tab, in case Google's window can't show the file by its id (seen 2026-12-10: "no
+    // documents"): the JSON files shared with this account.
+    const shared = new picker.DocsView(picker.ViewId.DOCS)
+    shared.setOwnedByMe(false)
+    shared.setIncludeFolders(false)
+    shared.setMimeTypes('application/json')
+    shared.setMode(picker.DocsViewMode.LIST)
     new picker.PickerBuilder()
       .setAppId(googleAppId)
       .setOAuthToken(token)
       .setDeveloperKey(googleApiKey)
       .addView(view)
+      .addView(shared)
+      .setOrigin(window.location.origin)
       .setTitle(title)
       .setCallback((data) => {
         if (data.action === picker.Action.PICKED) resolve(data.docs?.[0])
