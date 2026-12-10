@@ -139,3 +139,38 @@ Each piece: vitest, svelte-check, build, a browser check (phone 375 px and PC, l
 
 - 2026-12-10: plan written (this file), questions in section 4 sent to the user. Nothing built yet.
 - 2026-12-10: answers in (1 A, 2 B, 3 A). Homepage and privacy page written as static pages (`public/`, kept out of the app's offline fallback in `vite.config.ts`), so Google can read them. Building 13.1 on.
+
+## 7. The user's steps in Google Cloud (13.0b)
+
+Open https://console.cloud.google.com and pick the project **Stonetop Companion** at the top.
+
+**A. Turn on the Picker** (Google's window where a player picks the shared file)
+1. Menu ☰ → **APIs & Services** → **Library**.
+2. Search **Google Picker API** → open it → **Enable**.
+
+**B. Make the API key** (public by design, like the client ID; it only works from the app's addresses)
+1. Menu ☰ → **APIs & Services** → **Credentials** → **+ Create credentials** → **API key**. Copy it when it's shown, then **Edit API key** (or click the new key in the list).
+2. Name: `Stonetop Picker`.
+3. **Application restrictions:** **Websites**, then **Add** each of:
+   - `https://countonetwo.github.io/*`
+   - `http://localhost:5173/*`
+4. **API restrictions:** **Restrict key**, then tick **Google Picker API** and **Google Drive API**.
+5. **Save**, and send the key to Claude.
+
+**C. Branding** (what players see in Google's sign-in window)
+1. Menu ☰ → **Google Auth Platform** (or "OAuth consent screen") → **Branding**.
+2. App name `Stonetop Companion`; user support email: yours.
+3. **App home page:** `https://countonetwo.github.io/stonetop-companion/home.html`
+4. **App privacy policy link:** `https://countonetwo.github.io/stonetop-companion/privacy.html`
+5. Terms of service: leave empty. **App logo: leave empty** (a logo makes Google review the brand).
+6. **Authorized domains:** `countonetwo.github.io`. If Google refuses it or asks to verify the domain, stop and tell Claude.
+7. Developer contact email: yours. **Save**.
+
+**D. Check the permissions:** **Data access** should list only `.../auth/drive.file` and `.../auth/drive.appdata`. Nothing else.
+
+**E. Publish**
+1. **Audience** → Publishing status **Testing** → **Publish app** → **Confirm**.
+2. Status: **In production**. Because both permissions are non-sensitive, Google needs no review. If it asks for verification anyway, stop and tell Claude.
+3. The test-user list doesn't matter any more.
+
+Players will still see Google's normal sign-in window with the app's name. If Google shows "Google hasn't verified this app" to them, tell Claude: that shouldn't happen with these permissions.
