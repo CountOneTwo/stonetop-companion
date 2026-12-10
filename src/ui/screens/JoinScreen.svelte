@@ -97,7 +97,12 @@
       }
       const picked = await pickFile(await driveAuth.accessToken(), fileId, t('drive.join.pickTitle'))
       if (!picked) return
-      if (!(await tryRead())) wrongAccount = true
+      // Google may need a moment before the picked file opens for this app: try a few times.
+      for (let attempt = 0; attempt < 5; attempt++) {
+        if (await tryRead()) return
+        await new Promise((resolve) => setTimeout(resolve, 1500))
+      }
+      wrongAccount = true
     } catch (e) {
       error = e instanceof GoogleAuthError ? authMessage(e) : t('drive.join.error.read')
     } finally {
