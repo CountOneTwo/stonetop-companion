@@ -81,3 +81,11 @@ Made by Claude while building (the user was not asked again, so the build could 
 - iOS isn't tested; Google's window may behave differently in an installed app there.
 - 2026-12-09, the user tried it on PC and phone: **it works**, but HP typed into the field reached the other device only after switching tabs on the phone. Cause: number fields (HP and other tracks, `StepTile`, `TrackView`; the steading's coins) saved only on `change`, which on a phone fires when the field loses focus. Fixed: `saveNumberWhileTyping` (`pendingSaves.ts`) saves a typed number after a 400 ms pause, like text fields since review finding 2; an emptied field saves nothing. The − / + buttons always saved at once.
 - 2026-12-09, the user: "can we make those syncs tighter?" → 2 s after a change (was 5 s), a check every 10 s while visible (was 30 s). Cost: a check is one small metadata request (about 6 per minute per open device), far inside Drive's per-user limits; writes still happen only when this device has something the file lacks. A change now shows on the other device within about 2–15 s.
+
+## 8. Reviewed by the user (2026-12-10)
+
+Gone through with Claude on 2026-12-10.
+
+- **Confirmed as built:** 1 only campaigns you run · 2 one folder with `campaign-gm.json` per campaign · 3 Open from Drive by a Drive search · 4 links per device · 6 the loop · 7 the token kept on the device for its hour · 8 the chip, its window and the bar · 9 deleting a synced campaign only unlinks that device · 10 no automatic backup download · 12 only visible tabs sync.
+- **11 The test page** `#/drive-test` and its Settings link **stay as they are**.
+- **5 Faster:** the user asked "can we make it even faster?". Drive can't push changes to a browser app without a server of ours, so devices keep asking. Now a change is sent **0.5 s** after it's saved and an open app checks **every 3 s** (was 2 s / 10 s), so a change shows on the other device in about 1–5 s. That is about 20 tiny metadata requests per minute per open device, far inside Drive's per-user limits. Background checks (the 3 s timer, coming back to the app) keep the chip on "☁ Synced" instead of flashing "Syncing …" every few seconds.

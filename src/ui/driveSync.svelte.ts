@@ -2,7 +2,7 @@
 // one file in your Drive (core/driveCampaign.ts). A round: wait until nothing is still saving here →
 // look at the file's version → if it changed, read it and merge it in (the campaign import without a
 // window, deletions by stamps) → build the file from this device → write it only if this device has
-// something the file lacks → remember the version. Rounds run 2 s after a change saved here, every 10 s
+// something the file lacks → remember the version. Rounds run 0.5 s after a change saved here, every 3 s
 // while the app is visible, when it comes back to the front, and on "Sync now"; never while hidden.
 // The link between a campaign and its file is this device's own (device prefs, decision 4).
 import { CampaignFileError } from '../core/exports'
@@ -45,8 +45,8 @@ export type DriveStatus =
 
 const linkKey = (campaignId: string) => `drive-link/${campaignId}`
 const indexKey = 'drive/linked'
-const afterChange = 2_000
-const checkEvery = 10_000
+const afterChange = 500
+const checkEvery = 3_000
 
 class DriveSync {
   /** The campaigns linked on this device. */
@@ -83,10 +83,10 @@ class DriveSync {
     this.started = true
     onLocalChange(() => this.syncSoon())
     setInterval(() => {
-      if (document.visibilityState === 'visible') this.syncAll()
+      if (document.visibilityState === 'visible') this.syncAll(true)
     }, checkEvery)
     document.addEventListener('visibilitychange', () => {
-      if (document.visibilityState === 'visible') this.syncAll()
+      if (document.visibilityState === 'visible') this.syncAll(true)
     })
     window.addEventListener('online', () => this.syncAll())
     this.syncAll()
@@ -99,9 +99,10 @@ class DriveSync {
     this.soon = setTimeout(() => this.syncAll(), afterChange)
   }
 
-  syncAll(): void {
+  /** quiet: a background check, which keeps the chip on "Synced" instead of flashing "Syncing …". */
+  syncAll(quiet = false): void {
     if (!driveAuth.connected) return
-    for (const id of this.linked) void this.sync(id)
+    for (const id of this.linked) void this.sync(id, quiet)
   }
 
   private async token(): Promise<string> {
@@ -127,7 +128,7 @@ class DriveSync {
   }
 
   /** One round for one campaign (a second call while it runs waits for the next round). */
-  async sync(campaignId: string): Promise<void> {
+  async sync(campaignId: string, quiet = false): Promise<void> {
     if (this.running.has(campaignId)) {
       this.again.add(campaignId)
       return
@@ -137,7 +138,7 @@ class DriveSync {
     this.running.add(campaignId)
     try {
       const token = await this.token()
-      this.status[campaignId] = { state: 'syncing' }
+      if (!quiet || this.status[campaignId]?.state !== 'synced') this.status[campaignId] = { state: 'syncing' }
       await untilSaved()
       const next = await syncRound(token, campaignId, link)
       this.setLink(campaignId, next)
