@@ -22,6 +22,8 @@
   import type { SyncImport } from '../syncFiles'
 
   let { fileId, characterId }: { fileId: string; characterId?: string } = $props()
+  // The file to join: the link's, or the one picked in Google's window when that differs and reads as a players' file.
+  let activeId = $state(fileId)
 
   const embedded = inAppBrowser()
   type Step = 'signin' | 'pick' | 'choose' | 'own' | 'joined'
@@ -46,9 +48,10 @@
   }
 
   /** Reads the file if this account may; false when it can't (yet). */
-  async function tryRead(): Promise<boolean> {
+  async function tryRead(id: string = activeId): Promise<boolean> {
     try {
-      const got = await driveSync.readForJoin(fileId)
+      const got = await driveSync.readForJoin(id)
+      activeId = id
       text = got.text
       read = got.read
       if (read.target?.role === 'run') {
@@ -98,8 +101,10 @@
       const picked = await pickFile(await driveAuth.accessToken(), fileId, t('drive.join.pickTitle'))
       if (!picked) return
       // Google may need a moment before the picked file opens for this app: try a few times.
+      // A different file picked (another campaign.json in the shared tab): try that one too.
       for (let attempt = 0; attempt < 5; attempt++) {
-        if (await tryRead()) return
+        if (await tryRead(fileId)) return
+        if (picked.id !== fileId && (await tryRead(picked.id))) return
         await new Promise((resolve) => setTimeout(resolve, 1500))
       }
       wrongAccount = true
@@ -115,7 +120,7 @@
     error = ''
     busy = true
     try {
-      const campaign = await driveSync.join(fileId, text, mine === 'none' ? null : mine)
+      const campaign = await driveSync.join(activeId, text, mine === 'none' ? null : mine)
       step = 'joined'
       go({ screen: mine !== 'none' ? 'character' : 'start', ...(mine !== 'none' ? { characterId: mine } : {}) } as Parameters<typeof go>[0])
       void campaign
