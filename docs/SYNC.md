@@ -48,3 +48,12 @@ Plan, decisions to review and progress: `PHASE12_DRIVE_SYNC.md`. In short:
 - **Signed in for Google's hour:** the token is kept on the device until it runs out; then one tap (**Reconnect**). Nothing is lost meanwhile.
 - **Each device links itself** (device prefs): **☁ Open from Drive** on the other device. **Stop syncing here** and deleting the campaign on a device only unlink that device; the file in Drive stays.
 - Players are not part of it yet (phase 5: invites, sharing, the Picker). Their file exchange works as before.
+
+## 7. As built: Google Drive with players (Phase 13, 2026-12-10, `PHASE13_PLAYERS_SYNC.md`)
+
+- **One players' file per campaign** (the user's answer 1 A): `campaign.json` in the GM's campaign folder, shared with every invited player as **can edit**. It holds what "Send to players" holds (the campaign's name and steading without hidden improvements, every character, the custom entries they use; never boards, the fight, notes or anything GM-only), plus the characters the GM deleted and the GM's device ids.
+- **Invite** (answer 3 A): player card ⋯ → **Invite player**: the GM types the player's Google address; the app makes the players' file on the first invite, shares it (Google emails the player) and shows the link `#/join/<file id>/<character id>` to send by messenger. **Stop sharing with them** takes the sharing away; the character stays.
+- **Join:** the link → sign in with Google → Google's window (the Picker, `drive.file` rules: a file shared with you must be picked once) → **Which character is yours?** (pre-set) → **Join**: merges into the campaign of the same id if it is here, else makes a play campaign; linked from then on.
+- **Rounds:** every device (the GM's and each player's) reads the file when its Drive version changed, merges it in by stamps, and writes back only when it holds something new. A round that finds neither the file nor this device's own part changed reads nothing. At the GM only characters and the steading come in; a player never changes the campaign's name or writes deletions. The GM's changes to a player's own character still show the "GM:" notice, decided by the device that made each change.
+- **No longer shared:** when the player's account loses the file, their chip says **☁ No longer shared**; their copy stays as a normal campaign.
+- **Needs** the app published in Google Cloud and a Picker API key (section 7 of the hand-over doc: the user's steps).
