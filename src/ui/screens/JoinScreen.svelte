@@ -9,7 +9,7 @@
   makes a play campaign; links it, and the first round runs.
 -->
 <script lang="ts">
-  import { onMount } from 'svelte'
+  import { onMount, untrack } from 'svelte'
   import { t } from '../../texts/texts'
   import TopBar from './TopBar.svelte'
   import { driveAuth, ReconnectNeeded } from '../../drive/driveAuth.svelte'
@@ -23,7 +23,7 @@
 
   let { fileId, characterId }: { fileId: string; characterId?: string } = $props()
   // The file to join: the link's, or the one picked in Google's window when that differs and reads as a players' file.
-  let activeId = $state(fileId)
+  let activeId = $state(untrack(() => fileId))
 
   const embedded = inAppBrowser()
   type Step = 'signin' | 'pick' | 'choose' | 'own' | 'joined'
