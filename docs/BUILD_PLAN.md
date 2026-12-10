@@ -314,3 +314,7 @@ The concept and decisions are in `SYNC_CONCEPT.md` (sections 5.2–5.3, 5.10 pha
 ## Phase 12: Sync, part 2: Google Drive for the GM's own devices (started 2026-12-09, the user: "you can start, but document everything well")
 
 Plan, decisions to review, build state and progress log: `PHASE12_DRIVE_SYNC.md`. Builds on the prototype results (`SYNC_CONCEPT.md` 5.10) and on the user's decision for a clear "☁ Tap to reconnect".
+
+## Phase 13: Sync, part 3: Google Drive with the players (planned 2026-12-10, the user: "start")
+
+Plan, questions for the user, build state and progress log: `PHASE13_PLAYERS_SYNC.md`. Builds on Phase 12 (`PHASE12_DRIVE_SYNC.md`) and `SYNC_CONCEPT.md` "Decided": invite from the Overview (share by the player's Google address, an invite link with only ids), join through Google's Picker (`setFileIds`, needs an API key), "which one is yours?", players' changes and the steading merged by stamps, nothing GM-only ever in what players can open, Stop sharing, re-joining from a lost device; players' private notes in their hidden app folder last. Waits for the user's answers (section 4) before building.
