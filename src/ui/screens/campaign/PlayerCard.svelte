@@ -21,6 +21,8 @@
   import { go } from '../../router.svelte'
   import MoreMenu from '../../blocks/MoreMenu.svelte'
   import type { DriveInvite } from '../../../core/model'
+  import { driveSync } from '../../driveSync.svelte'
+  import { seatText } from '../../seatText'
 
   // Phase 13.3: oninvite opens the Invite window for this character; invite: whom it is shared with.
   let { session, compact = false, invite, oninvite }: { session: CharacterSession; compact?: boolean; invite?: DriveInvite; oninvite?: () => void } = $props()
@@ -28,6 +30,7 @@
   /** A compact row unfolded to the full card. */
   let open = $state(false)
   const character = $derived(session.character)
+  const seat = $derived(invite ? driveSync.seatOf(character.campaignId, character.id) : undefined)
   const steadingNow = $derived(steadings.current[character.campaignId])
   const view = $derived(overviewOf(character, getEntry, undefined, steadingNow ? rollValue(steadingNow, 'Prosperity').value : undefined))
   const down = $derived(view.hp ? view.hp.value === 0 : false)
@@ -50,11 +53,10 @@
     <div class="line">
       <button type="button" class="fold compact" aria-expanded="false" aria-label={t('overview.unfold')} title={t('overview.unfold')} onclick={() => (open = true)}><span class="chevron" aria-hidden="true"></span></button>
       <button type="button" class="name" onclick={() => go({ screen: 'character', characterId: character.id })}>{character.name || t('character.unnamed')}</button>
+      {#if invite}<button type="button" class="invited" class:joined={seat?.joinedAt} title="{invite.email} · {seatText(seat)}" onclick={oninvite}>☁{seat?.joinedAt ? ' ✓' : ''}</button>{/if}
       {#if view.hp}{@render hpControl(view.hp)}{/if}
       {#if view.armor !== undefined}<span class="armor" title={t('sheet.armor')}><span class="lab">{t('sheet.armor')}</span> <strong>{view.armor}</strong></span>{/if}
       {#if down}<span class="skull" title={t('deathsDoor.title')}>☠</span>{/if}
-      {#if invite}<button type="button" class="invited" title={invite.email} onclick={oninvite}>☁</button>{/if}
-      {#if actions.length}<span class="more-slot"><MoreMenu compact label={t('boards.cardActions', { name: character.name || t('character.unnamed') })} actions={actions} /></span>{/if}
     </div>
     {#if view.debilities.some((d) => d.marked)}
     <div class="marked">
@@ -68,7 +70,7 @@
   <header>
     <button type="button" class="name" onclick={() => go({ screen: 'character', characterId: character.id })}>{character.name || t('character.unnamed')}</button>
     <span class="sub">{view.playbook ? textIn(view.playbook.name, bookLanguage()) : ''} · {t('character.level')} {view.level}</span>
-    {#if invite}<button type="button" class="invited" title={invite.email} onclick={oninvite}>{t('drive.invite.chip')}</button>{/if}
+    {#if invite}<button type="button" class="invited" class:joined={seat?.joinedAt} title="{invite.email} · {seatText(seat)}" onclick={oninvite}>{seat?.joinedAt ? t('drive.invite.chipJoined') : t('drive.invite.chip')}</button>{/if}
     {#if actions.length}<span class="more-slot"><MoreMenu compact label={t('boards.cardActions', { name: character.name || t('character.unnamed') })} actions={actions} /></span>{/if}
   </header>
 
@@ -118,6 +120,15 @@
     padding: 0 var(--space-2);
     cursor: pointer;
     white-space: nowrap;
+  }
+  .invited.joined {
+    color: var(--color-good);
+    border-color: var(--color-good);
+  }
+  .line .invited {
+    border: none;
+    padding: 0 2px;
+    flex: none;
   }
   .more-slot {
     margin-left: auto;
@@ -281,8 +292,8 @@
   .line .name {
     font-size: var(--font-size-normal);
     flex: 0 1 auto;
-    min-width: 3rem;
-    min-width: 0;
+    /* Never squeezed away by the chips after it (the ☁ invite mark, 13.3). */
+    min-width: 3.5rem;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;

@@ -83,7 +83,7 @@ describe("a round with the players' file", () => {
 })
 
 describe("a player's round", () => {
-  it('after joining: writes nothing until the player changes something, then writes it', async () => {
+  it('after joining: writes its joined mark once, then only when the player changes something', async () => {
     const { campaign, ash, drive, api } = await setUp()
     // This device becomes the player's: the GM's campaign goes, the player joins from the file.
     await database.characters.delete(ash.id)
@@ -92,14 +92,37 @@ describe("a player's round", () => {
     const { applyPlayersFileAtPlayer } = await import('../../src/ui/playersSync')
     await applyPlayersFileAtPlayer(drive.text, undefined, { mine: ash.id })
     let state = await playersRound('t', 'player', campaign.id, 'f', {}, api)
-    expect(drive.writes).toBe(0)
+    expect(drive.writes).toBe(1)
+    expect(readPlayersFile(drive.text).joined.map((m) => m.character)).toEqual([ash.id])
     state = await playersRound('t', 'player', campaign.id, 'f', state, api)
-    expect(drive.writes).toBe(0)
+    expect(drive.writes).toBe(1)
     await saveCharacter(database, { ...(await database.characters.get(ash.id))!, name: 'Ash, played' })
     await playersRound('t', 'player', campaign.id, 'f', state, api)
-    expect(drive.writes).toBe(1)
+    expect(drive.writes).toBe(2)
     expect(readPlayersFile(drive.text).campaign.name).toBe('Round group')
     expect(drive.text).toContain('Ash, played')
     expect(readPlayersFile(drive.text).gmDevices).toEqual([database.clock.device])
+  })
+})
+
+describe('the GM sees who joined', () => {
+  it("reads the joined mark and the player's last change; Stop sharing drops the mark", async () => {
+    const { campaign, ash, drive, api } = await setUp()
+    await database.campaigns.update(campaign.id, { invites: { [ash.id]: { email: 'p@example.com', permissionId: 'p1', at: '2026-12-10T10:00:00.000Z' } } })
+    let state = await playersRound('t', 'gm', campaign.id, 'f', {}, api)
+    expect(state.seats?.[ash.id]).toBeUndefined()
+    // The player joins and changes Ash (their device writes the file).
+    const file = readPlayersFile(drive.text)
+    const changed = new Date(Date.now() + 60_000).toISOString()
+    const records = file.records.map((e) => (e.type === 'character' ? { ...e, record: { ...(e.record as Character), name: 'Ash (player)' }, stamps: { ...e.stamps, '/name': `${changed}@d-player` } } : e))
+    drive.text = makePlayersFile({ ...file, records, joined: [{ character: ash.id, device: 'd-player', at: '2026-12-10T11:00:00.000Z' }] })
+    drive.version++
+    state = await playersRound('t', 'gm', campaign.id, 'f', state, api)
+    expect(state.seats?.[ash.id]).toEqual({ joinedAt: '2026-12-10T11:00:00.000Z', changedAt: changed })
+    // Stop sharing: the invite goes, and the GM's next round writes the file without the mark.
+    await database.campaigns.update(campaign.id, { invites: {} })
+    state = await playersRound('t', 'gm', campaign.id, 'f', state, api)
+    expect(readPlayersFile(drive.text).joined).toEqual([])
+    expect(state.seats?.[ash.id]?.joinedAt).toBeUndefined()
   })
 })

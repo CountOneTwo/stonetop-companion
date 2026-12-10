@@ -9,6 +9,8 @@
   import Dialog from '../../blocks/Dialog.svelte'
   import InviteDialog from '../campaign/InviteDialog.svelte'
   import type { Campaign, Character } from '../../../core/model'
+  import { driveSync } from '../../driveSync.svelte'
+  import { seatText } from '../../seatText'
 
   let { campaign, characters, onchanged }: { campaign: Campaign; characters: Character[]; onchanged: () => void } = $props()
 
@@ -37,6 +39,7 @@
           <button type="button" class="row" onclick={() => choose(c.id)}>
             <strong>{c.name || t('character.unnamed')}</strong>
             <span>{invite ? t('drive.invite.invited', { email: invite.email }) : t('drive.invitePlayers.notYet')}</span>
+            {#if invite}{@const seat = driveSync.seatOf(campaign.id, c.id)}<span class:joined={seat?.joinedAt}>{seatText(seat)}</span>{/if}
           </button>
         </li>
       {/each}
@@ -91,5 +94,8 @@
   .row span {
     color: var(--color-muted);
     font-size: 0.9rem;
+  }
+  .row span.joined {
+    color: var(--color-good);
   }
 </style>

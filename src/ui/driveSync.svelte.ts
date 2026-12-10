@@ -76,6 +76,12 @@ class DriveSync {
     return this.linked.includes(campaignId) ? loadPref<DriveLink | undefined>(linkKey(campaignId), undefined) : undefined
   }
 
+  /** At the GM: whether a player joined with the character, and their last change (Phase 13). */
+  seatOf(campaignId: string, characterId: string): { joinedAt?: string; changedAt?: string } | undefined {
+    void this.status[campaignId] // read again after every round
+    return this.linkOf(campaignId)?.players?.seats?.[characterId]
+  }
+
   statusOf(campaignId: string): DriveStatus | undefined {
     if (!this.linked.includes(campaignId)) return undefined
     const status = this.status[campaignId]

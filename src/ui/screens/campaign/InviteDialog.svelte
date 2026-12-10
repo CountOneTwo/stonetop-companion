@@ -12,6 +12,7 @@
   import { DriveError } from '../../../drive/driveApi'
   import { GoogleAuthError } from '../../../drive/google'
   import type { Campaign, Character } from '../../../core/model'
+  import { seatText } from '../../seatText'
 
   let { open = $bindable(false), campaign, character, onchanged }: { open?: boolean; campaign: Campaign; character: Character; onchanged: () => void } = $props()
 
@@ -78,6 +79,8 @@
 <Dialog title={t('drive.invite.title', { name })} bind:open confirmLabel={invite ? t('common.done') : t('drive.invite.share')} confirmDisabled={!invite && (!valid || busy)} hideCancel={!!invite} onconfirm={() => { if (invite) open = false; else void share() }}>
   {#if invite}
     <p>{t('drive.invite.invited', { email: invite.email })}</p>
+    {@const seat = driveSync.seatOf(campaign.id, character.id)}
+    <p class:joined={seat?.joinedAt}>{seatText(seat)}</p>
     <p class="note">{t('drive.invite.sendLink')}</p>
     <div class="link">
       <input type="text" readonly value={link} aria-label={t('drive.invite.link')} onfocus={(e) => e.currentTarget.select()} />
@@ -99,6 +102,9 @@
   .note {
     color: var(--color-muted);
     font-size: 0.9rem;
+  }
+  .joined {
+    color: var(--color-good);
   }
   .link {
     display: flex;

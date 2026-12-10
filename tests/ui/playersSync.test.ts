@@ -134,7 +134,11 @@ describe("a player's side", () => {
     const { ash, built } = await gmFileForPlayer()
     await applyPlayersFileAtPlayer(built.text, undefined, { mine: ash.id })
     const mine = (await playerPlayersFile(built.file.campaign.id, built.file))!
-    expect(playersFingerprint(mine.file)).toBe(playersFingerprint(built.file))
+    // The first time it adds its joined mark (and nothing else); from then on the same.
+    expect(mine.file.joined.map((m) => m.character)).toEqual([ash.id])
+    expect(playersFingerprint({ ...mine.file, joined: [] })).toBe(playersFingerprint(built.file))
+    const again = (await playerPlayersFile(built.file.campaign.id, mine.file))!
+    expect(playersFingerprint(again.file)).toBe(playersFingerprint(mine.file))
   })
 
   it("puts the player's own change into the file, and keeps characters it doesn't have", async () => {
@@ -153,7 +157,7 @@ describe("a player's side", () => {
   it('a character the GM deleted goes on the player’s device too', async () => {
     const { campaign, ash, wren } = await gmCampaign()
     await deleteCharacter(database, wren.id)
-    const built = (await gmPlayersFile(campaign.id, readPlayersFile(makePlayersFile({ appVersion: '', contentVersion: '', writer: { device: 'x', role: 'gm' }, writtenAt: '', campaign: { id: campaign.id, name: campaign.name }, for: 'players', records: [{ type: 'character', record: wren, stamps: {}, base: makeStamp(0, ''), seen: {} }], deleted: [], gmDevices: [] }))))!
+    const built = (await gmPlayersFile(campaign.id, readPlayersFile(makePlayersFile({ appVersion: '', contentVersion: '', writer: { device: 'x', role: 'gm' }, writtenAt: '', campaign: { id: campaign.id, name: campaign.name }, for: 'players', records: [{ type: 'character', record: wren, stamps: {}, base: makeStamp(0, ''), seen: {} }], deleted: [], gmDevices: [], joined: [] }))))!
     expect(built.file.deleted.map((t) => t.id)).toEqual([wren.id])
     expect(charactersOf(built.file).has(ash.id)).toBe(true)
   })

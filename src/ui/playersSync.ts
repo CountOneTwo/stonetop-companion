@@ -14,7 +14,7 @@ import { campaignPart, campaignPartsFromPlayer, infoOf, SyncFileError, type Sync
 import { syncKey } from '../core/syncState'
 import { nowText } from '../core/ids'
 import { tombstonesToWrite } from '../core/driveCampaign'
-import { byGm, campaignEntryOf, charactersOf, makePlayersFile, readPlayersFile, withGmDevice, type PlayersFile } from '../core/playersFile'
+import { byGm, campaignEntryOf, charactersOf, makePlayersFile, readPlayersFile, withGmDevice, withJoined, type PlayersFile } from '../core/playersFile'
 import { getEntry } from '../content/library'
 import { loadCampaign } from '../storage/campaignStore'
 import { listCharacters } from '../storage/characterStore'
@@ -44,6 +44,8 @@ export async function gmPlayersFile(campaignId: string, remote?: PlayersFile): P
     ...(plan.library.length ? { library: plan.library } : {}),
     deleted,
     gmDevices: withGmDevice(remote?.gmDevices ?? [], database.clock.device),
+    // Joined marks only for characters still shared (Stop sharing drops them).
+    joined: (remote?.joined ?? []).filter((m) => (plan.campaign as Campaign).invites?.[m.character]),
   }
   return { text: makePlayersFile(file), file: { format: 'stonetop-companion/sync', version: 1, ...file } as PlayersFile }
 }
@@ -91,6 +93,8 @@ export async function playerPlayersFile(campaignId: string, remote: PlayersFile)
     ...(library.size ? { library: [...library.values()] } : {}),
     deleted: remote.deleted,
     gmDevices: remote.gmDevices,
+    // This device's mark for each character it plays (its own, editable ones).
+    joined: withJoined(remote.joined, database.clock.device, characters.filter((c) => !c.viewOnly).map((c) => c.id), nowText()),
   }
   return { text: makePlayersFile(file), file: { format: 'stonetop-companion/sync', version: 1, ...file } as PlayersFile }
 }

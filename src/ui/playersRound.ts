@@ -6,13 +6,21 @@
 //      it holds something the file lacks.
 // Last writer wins between two devices writing at the same moment, as in Phase 12: the next round of
 // the one that lost reads the other's file, merges it and writes again.
-import { playersFingerprint, readPlayersFile, type PlayersFile } from '../core/playersFile'
+import { playersFingerprint, readPlayersFile, seatsOf, type PlayersFile } from '../core/playersFile'
 import { fileInfo, readFile, writeFile } from '../drive/driveApi'
 import { reloadEverywhere } from './otherTabs'
+import { loadCampaign } from '../storage/campaignStore'
+import { database } from './database'
 import { applyPlayersFileAtGm, applyPlayersFileAtPlayer, gmPlayersFile, playerPlayersFile } from './playersSync'
 
 /** What a device remembers of the players' file after a round. */
-export type PlayersState = { version?: string; local?: string; syncedAt?: string }
+export type PlayersState = {
+  version?: string
+  local?: string
+  syncedAt?: string
+  /** At the GM: per character, when a player joined and their last change (from the last file read). */
+  seats?: Record<string, { joinedAt?: string; changedAt?: string }>
+}
 
 export type PlayersRole = 'gm' | 'player'
 
@@ -29,12 +37,16 @@ const emptyFile = (campaignId: string): PlayersFile => ({
   records: [],
   deleted: [],
   gmDevices: [],
+  joined: [],
 })
 
 /** The fingerprint of what this device would put into the file, the file aside. */
 export async function localPrint(role: PlayersRole, campaignId: string): Promise<string | undefined> {
   const built = role === 'gm' ? await gmPlayersFile(campaignId) : await playerPlayersFile(campaignId, emptyFile(campaignId))
-  return built && playersFingerprint(built.file)
+  if (!built) return undefined
+  // At the GM, who is invited counts too: Stop sharing drops that character's joined mark from the file.
+  const invited = role === 'gm' ? Object.keys((await loadCampaign(database, campaignId))?.invites ?? {}).sort().join(',') : ''
+  return `${playersFingerprint(built.file)}|${invited}`
 }
 
 export async function playersRound(token: string, role: PlayersRole, campaignId: string, fileId: string, state: PlayersState, drive = { fileInfo, readFile, writeFile }): Promise<PlayersState> {
@@ -52,5 +64,5 @@ export async function playersRound(token: string, role: PlayersRole, campaignId:
   if (!built) throw new Error('campaign-gone')
   let version = info.version
   if (playersFingerprint(built.file) !== playersFingerprint(remote)) version = (await drive.writeFile(token, fileId, built.text)).version
-  return { version, local: await localPrint(role, campaignId), syncedAt: now }
+  return { version, local: await localPrint(role, campaignId), syncedAt: now, ...(role === 'gm' ? { seats: seatsOf(built.file) } : {}) }
 }
