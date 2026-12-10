@@ -38,6 +38,7 @@
   import { restoreKeys, summaryText } from '../merging.svelte'
   import SendDialog from './SendDialog.svelte'
   import DriveChip from './DriveChip.svelte'
+  import InvitePlayers from './start/InvitePlayers.svelte'
   import OpenFromDrive from './OpenFromDrive.svelte'
   import { driveSync } from '../driveSync.svelte'
 
@@ -359,7 +360,7 @@
         {#if campaign.role === 'play' && driveSync.linked.includes(campaign.id)}<div class="drive-line"><DriveChip campaignId={campaign.id} /></div>{/if}
         {#if campaign.role === 'run'}
           <!-- Drive sync (Phase 12): on its own line, so a long state never squeezes the name. -->
-          <div class="drive-line"><DriveChip campaignId={campaign.id} /></div>
+          <div class="drive-line"><DriveChip campaignId={campaign.id} /><InvitePlayers {campaign} {characters} onchanged={() => void reload()} /></div>
           <!-- The way into running the game (decided 2026-12-06, the user: a clearer button than "Players overview"). -->
           <button type="button" class="gm-screen" onclick={() => go({ screen: 'campaign', campaignId: campaign.id })}>
             <span class="gm-title">🎲 {t('campaign.openGmScreen')} ›</span>
