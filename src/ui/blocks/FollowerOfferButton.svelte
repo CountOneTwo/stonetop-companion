@@ -24,7 +24,7 @@
     {#if added}
       <span class="added">✓ {t('follower.offerAdded', { name: offer.name })}</span>
     {:else}
-      <button type="button" onclick={() => sheet.addFollower?.(offer!)}>➕ {t('follower.offer', { name: offer.name })}</button>
+      <button type="button" class="action" onclick={() => sheet.addFollower?.(offer!)}>➕ {t('follower.offer', { name: offer.name })}</button>
     {/if}
   </p>
 {/if}
@@ -33,7 +33,17 @@
   .offer {
     margin: var(--space-2) 0 0;
   }
-  .added {
+  /* The app's button look, as on "+ Follower" (RepeatView): brown outline; quiet ones grey. */
+  .action {
+    font: inherit;
+    padding: var(--space-2) var(--space-3);
+    border: 1px solid var(--color-accent);
+    border-radius: var(--radius-small);
+    background: var(--color-card);
+    color: var(--color-accent);
+    cursor: pointer;
+  }
+    .added {
     color: var(--color-muted);
     font-size: var(--font-size-small);
   }

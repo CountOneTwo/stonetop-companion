@@ -7,6 +7,7 @@
   ("+ Arcanum or artifact", the kinds Artifact and Treasure), and so is an item the GM gave.
 -->
 <script lang="ts">
+  import SearchBox from '../../blocks/SearchBox.svelte'
   import { addInventoryItem } from '../../../core/characters'
   import { arcanaToAdd, isMajorArcanum, shownName, thingsHeld } from '../../../core/arcana'
   import { textIn, type Entry } from '../../../core/model'
@@ -66,13 +67,13 @@
   {:else}
     <p class="empty">{t('arcana.none')}</p>
   {/each}
-  <button type="button" onclick={start}>+ {t('arcana.add')}</button>
+  <button type="button" class="action" onclick={start}>+ {t('arcana.add')}</button>
 </section>
 
 {#if open}
   <Dialog title={t('arcana.addTitle')} bind:open wide confirmLabel={t('arcana.addConfirm')} confirmDisabled={!chosen} onconfirm={add}>
     <div class="picker">
-      <input type="search" bind:value={search} placeholder={t('arcana.search')} aria-label={t('arcana.search')} />
+      <SearchBox bind:value={search} label={t('arcana.search')} />
       <div class="kinds" role="radiogroup" aria-label={t('arcana.kind')}>
         {#each ['all', 'minor', 'major', 'artifact', 'treasure'] as const as k (k)}
           <label><input type="radio" bind:group={kind} value={k} /> {t(`arcana.kind.${k}`)}</label>
@@ -107,14 +108,21 @@
   .empty {
     color: var(--color-muted);
   }
-  .picker {
+  /* The app's button look, as on "+ Follower" (RepeatView): brown outline; quiet ones grey. */
+  .action {
+    font: inherit;
+    padding: var(--space-2) var(--space-3);
+    border: 1px solid var(--color-accent);
+    border-radius: var(--radius-small);
+    background: var(--color-card);
+    color: var(--color-accent);
+    cursor: pointer;
+  }
+    .picker {
     display: flex;
     flex-direction: column;
     gap: var(--space-2);
     min-width: 0;
-  }
-  .picker input[type='search'] {
-    width: 100%;
   }
   .kinds {
     display: flex;
@@ -138,6 +146,7 @@
     border-radius: var(--radius);
   }
   .list button {
+    font: inherit;
     display: flex;
     justify-content: space-between;
     gap: var(--space-2);

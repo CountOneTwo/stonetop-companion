@@ -12,6 +12,7 @@
   import { bookLanguage } from '../../../texts/language.svelte'
   import { t } from '../../../texts/texts'
   import EntryCard from '../../blocks/EntryCard.svelte'
+  import Tick from '../../blocks/Tick.svelte'
   import { provideHidden } from '../../blocks/hiddenContext'
   import type { CharacterSession } from '../../characterSession.svelte'
 
@@ -35,17 +36,17 @@
   {#if secret && !item.revealed}
     <p class="secret">
       <span>🔒 {t('arcana.hiddenNote')}</span>
-      <button type="button" onclick={reveal}>{t('arcana.reveal')}</button>
+      <button type="button" class="action" onclick={reveal}>{t('arcana.reveal')}</button>
     </p>
   {/if}
   <div class="actions">
     {#if portable}
-      <label class="kept"><input type="checkbox" checked={item.equipped} onchange={(event) => update({ equipped: event.currentTarget.checked })} /> {t('arcana.kept')}</label>
+      <span class="kept"><Tick checked={item.equipped} label={t('arcana.kept')} onclick={() => update({ equipped: !item.equipped })} /> {t('arcana.kept')}</span>
     {/if}
     {#if secret && item.revealed}
-      <button type="button" class="quiet" onclick={() => update({ revealed: false })}>{t('arcana.hideAgain')}</button>
+      <button type="button" class="action quiet" onclick={() => update({ revealed: false })}>{t('arcana.hideAgain')}</button>
     {/if}
-    <button type="button" class="quiet" onclick={remove}>{t('arcana.remove')}</button>
+    <button type="button" class="action quiet" onclick={remove}>{t('arcana.remove')}</button>
   </div>
 </div>
 
@@ -80,12 +81,18 @@
     gap: var(--space-1);
     margin-right: auto;
   }
-  .quiet {
-    border: none;
-    background: none;
-    color: var(--color-muted);
-    text-decoration: underline;
+  /* The app's button look, as on "+ Follower" (RepeatView): brown outline; quiet ones grey. */
+  .action {
+    font: inherit;
+    padding: var(--space-2) var(--space-3);
+    border: 1px solid var(--color-accent);
+    border-radius: var(--radius-small);
+    background: var(--color-card);
+    color: var(--color-accent);
     cursor: pointer;
-    padding: 0;
+  }
+  .action.quiet {
+    border-color: var(--color-line);
+    color: var(--color-muted);
   }
 </style>
