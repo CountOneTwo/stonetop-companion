@@ -23,6 +23,8 @@
   import type { DriveInvite } from '../../../core/model'
   import { driveSync } from '../../driveSync.svelte'
   import { seatText } from '../../seatText'
+  import { followersOf } from '../../../core/followers'
+  import FollowerRollButton from '../../blocks/FollowerRollButton.svelte'
 
   // Phase 13.3: oninvite opens the Invite window for this character; invite: whom it is shared with.
   let { session, compact = false, invite, oninvite }: { session: CharacterSession; compact?: boolean; invite?: DriveInvite; oninvite?: () => void } = $props()
@@ -36,6 +38,8 @@
   const down = $derived(view.hp ? view.hp.value === 0 : false)
   // At 0 HP the character is dying: Death's Door to unfold (decided 2026-12-06, the user).
   let door = $state(false)
+  // The character's followers (2026-12-12, the user): name, HP to change, armor, 🎲 damage.
+  const followers = $derived(followersOf(character.insertIds, character.values, getEntry, view.level))
 </script>
 
 {#snippet hpControl(hp: NonNullable<typeof view.hp>)}
@@ -44,6 +48,25 @@
       <span class="value"><span class="lab">HP</span> <strong>{hp.value}</strong>{#if hp.maximum}<span class="of">/{hp.maximum}</span>{/if}</span>
       <button type="button" class="step" aria-label={t('overview.hpUp')} title={t('overview.hpUp')} disabled={hp.maximum !== undefined && hp.value >= hp.maximum} onclick={() => session.set(hp.reference, hpAfter(hp, 1))}>+</button>
     </div>
+{/snippet}
+
+{#snippet followerList()}
+  <div class="followers" role="group" aria-label={t('overview.followers')}>
+    {#each followers as { card, hp } (card.entryId + card.key)}
+      <div class="follower">
+        <span class="fname">↳ {textIn(card.name, bookLanguage())}</span>
+        {#if hp}
+          <span class="hp small">
+            <button type="button" class="step" aria-label={t('overview.followerHpDown', { name: textIn(card.name, bookLanguage()) })} disabled={hp.value <= 0} onclick={() => session.set(hp.reference, hpAfter(hp, -1))}>−</button>
+            <span class="value"><span class="lab">HP</span> <strong>{hp.value}</strong>{#if hp.maximum !== undefined}<span class="of">/{hp.maximum}</span>{/if}</span>
+            <button type="button" class="step" aria-label={t('overview.followerHpUp', { name: textIn(card.name, bookLanguage()) })} disabled={hp.maximum !== undefined && hp.value >= hp.maximum} onclick={() => session.set(hp.reference, hpAfter(hp, 1))}>+</button>
+          </span>
+        {/if}
+        {#if card.armor !== undefined}<span class="farmor"><span class="lab">{t('sheet.armor')}</span> {card.armor}</span>{/if}
+        <FollowerRollButton {card} />
+      </div>
+    {/each}
+  </div>
 {/snippet}
 
 <article class="card" class:down class:row={compact && !open}>
@@ -65,6 +88,7 @@
       {/each}
     </div>
     {/if}
+    {#if followers.length}{@render followerList()}{/if}
   {:else}
   {#if compact}<button type="button" class="fold open compact" aria-expanded="true" aria-label={t('overview.fold')} title={t('overview.fold')} onclick={() => (open = false)}><span class="chevron" aria-hidden="true"></span></button>{/if}
   <header>
@@ -103,6 +127,10 @@
       <p class="muted">{t('overview.noWeapons')}</p>
     {/each}
   </div>
+  {#if followers.length}
+    <p class="flabel">{t('overview.followers')}</p>
+    {@render followerList()}
+  {/if}
   {/if}
   {#if session.saveError}<p class="error" role="alert">{t('overview.saveError')}</p>{/if}
   </div>
@@ -110,6 +138,46 @@
 </article>
 
 <style>
+  .followers {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+  }
+  .flabel {
+    margin: 0;
+    font-size: var(--font-size-small);
+    color: var(--color-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .follower {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-1) var(--space-3);
+    font-size: var(--font-size-small);
+  }
+  .fname {
+    font-weight: 600;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .farmor {
+    white-space: nowrap;
+  }
+  /* A follower's HP: the same − n/max + as the character's, smaller. */
+  .hp.small {
+    display: inline-flex;
+    gap: var(--space-1);
+  }
+  .hp.small .value {
+    font-size: var(--font-size-small);
+  }
+  .hp.small .step {
+    width: 2.25rem;
+    min-height: 2rem;
+    font-size: 1rem;
+  }
   .invited {
     font: inherit;
     font-size: 0.8rem;

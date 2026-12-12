@@ -43,7 +43,8 @@
   // The weapon picked follows the sheet: its piercing changes with the Prosperity; gone when no longer carried.
   $effect(() => {
     const picked = dice.weapon
-    if (!picked) return
+    // A follower's or an opponent's attack (dice.attack) isn't one of this character's weapons.
+    if (!picked || picked.key.startsWith('attack:')) return
     const now = weapons.find((w) => w.key === picked.key)
     if (!now) dice.weapon = undefined
     else if (JSON.stringify(now) !== JSON.stringify(picked)) dice.weapon = now

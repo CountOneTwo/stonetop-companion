@@ -68,10 +68,18 @@ class Dice {
   }
 
   /** An opponent's attack on the GM screen (step 6.4): its own dice and piercing, nothing picked before. */
+  //  The character's own extra damage stays picked for their next roll but doesn't go into this one.
   attack(die: string, name: LocalizedText, piercing?: number): void {
-    this.bonuses = []
+    if (!this.weapon?.key.startsWith('attack:')) this.weaponBefore = this.weapon
     this.weapon = { key: `attack:${die}:${name.en}`, name, ...(piercing ? { piercing } : {}) }
     this.damage(die)
+  }
+
+  /** The weapon the character had picked before an attack was rolled, given back after it. */
+  private weaponBefore: Weapon | undefined
+  private endAttack(): void {
+    this.weapon = this.weaponBefore
+    this.weaponBefore = undefined
   }
 
   /** Rolls what was asked about, with the edge chosen (a debility is added on top: they can cancel). */
@@ -86,18 +94,23 @@ class Dice {
       return
     }
     const weapon = this.weapon
-    const all = [...this.bonuses, ...(weapon?.bonus ? [weapon.bonus] : [])]
+    const attack = weapon?.key.startsWith('attack:') ?? false
+    const own = attack ? [] : this.bonuses
+    const all = [...own, ...(weapon?.bonus ? [weapon.bonus] : [])]
     const sides = all.flatMap((b) => (b.sides ? [b.sides] : []))
     const flat = all.reduce((sum, b) => sum + (b.flat ?? 0), 0)
     const roll = rollDamage(request.die, edge, sides, fairRandom, flat)
     if (!roll) return
-    const sources = this.bonuses.map((b) => b.name)
+    const sources = own.map((b) => b.name)
     const piercing = typeof weapon?.piercing === 'number' && weapon.piercing > 0 ? weapon.piercing : undefined
     this.keep({ ...roll, ...(sources.length ? { sources } : {}), ...(weapon ? { weapon: weapon.name } : {}), ...(piercing ? { piercing } : {}), at: nowText() })
+    // An attack (an opponent's, a follower's) is for this roll only: the character's next roll starts clean.
+    if (attack) this.endAttack()
   }
 
   cancel(): void {
     this.asking = undefined
+    if (this.weapon?.key.startsWith('attack:')) this.endAttack()
   }
 
   isPicked(bonus: DamageBonus): boolean {

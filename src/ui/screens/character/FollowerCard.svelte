@@ -15,8 +15,11 @@
   import { bookLanguage } from '../../../texts/language.svelte'
   import { t } from '../../../texts/texts'
   import TrackView from '../../blocks/TrackView.svelte'
+  import FollowerRollButton from '../../blocks/FollowerRollButton.svelte'
+  import { useSheet } from '../../blocks/sheetContext'
 
   let { card }: { card: FollowerCard } = $props()
+  const sheet = useSheet()
   const words = (list: { en: string; de?: string }[]) => list.map((text) => textIn(text, bookLanguage())).join(', ')
   let whyOpen = $state(false)
   /** "6 + Veteran Crew 2": the printed value bare, the rest named. */
@@ -39,6 +42,7 @@
         {card.damage}{#if card.weapons.length && card.load === undefined}, {words(card.weapons)}{/if}
         {#if card.damageTags.length}<em>({words(card.damageTags)})</em>{/if}
       </span>
+      {#if !sheet.readonly}<FollowerRollButton {card} />{/if}
     {/if}
     {#if card.why}<button type="button" class="why-button compact" aria-expanded={whyOpen} aria-label={t('follower.whyLabel')} title={t('follower.whyLabel')} onclick={() => (whyOpen = !whyOpen)}>ⓘ</button>{/if}
   </p>
@@ -95,7 +99,8 @@
   .numbers {
     display: flex;
     flex-wrap: wrap;
-    gap: 0 var(--space-4);
+    align-items: center;
+    gap: var(--space-1) var(--space-4);
     margin: 0;
   }
   .tags {

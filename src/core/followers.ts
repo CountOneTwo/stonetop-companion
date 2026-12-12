@@ -6,10 +6,10 @@
 //   - ready-made followers with a box each (Initiates of Danu): only the ones marked;
 //   - one group with its own numbers (Crew).
 import { followerStats } from './companion'
-import { followersCarry, totalLoad } from './load'
+import { followersCarry, totalLoad, trackMaximum } from './load'
 import { hintEffects, hintsOn } from './insertHints'
 import type { Block, BlockValue, CheckboxBlock, ChoiceBlock, Entry, LocalizedText, StatsBlock, TextBlock, TrackBlock } from './model'
-import { blankTextReference, pickedOptions, repeatCopyPrefix, timesTicked, valueReference } from './sheet'
+import { blankTextReference, pickedOptions, repeatCopyPrefix, timesTicked, trackValue, valueReference } from './sheet'
 
 export type FollowerCard = {
   key: string
@@ -231,4 +231,39 @@ export function followerCards(entry: Entry, values: Record<string, BlockValue>, 
 /** Whether an insert is a follower sheet (has HP to track): its Sheet card shows follower cards. */
 export function isFollowerSheet(entry: Entry): boolean {
   return entry.blocks.some((b) => b.type === 'track' && (b.id === 'hp' || b.id.endsWith('/hp'))) && entry.blocks.some((b) => b.type === 'track' && /loyalty$/.test(b.id))
+}
+
+/**
+ * A follower's attack, to roll its damage (2026-12-12, the user: "roll damage for followers"): the die as
+ * worked out ("d6+2"), a name for the result ("Wolf: bronze knife"), and the piercing printed in its
+ * damage tags ("1 piercing"). Undefined when the follower has no damage die.
+ */
+export function followerAttack(card: FollowerCard): { die: string; name: LocalizedText; piercing?: number } | undefined {
+  if (!card.damage) return undefined
+  const weapon = card.load === undefined ? card.weapons[0] : undefined
+  const named = (lang: 'en' | 'de') => {
+    const who = lang === 'de' ? (card.name.de ?? card.name.en) : card.name.en
+    const what = weapon ? (lang === 'de' ? (weapon.de ?? weapon.en) : weapon.en) : ''
+    return what ? `${who}: ${what}` : who
+  }
+  const pierce = card.damageTags.map((tag) => /(\d+)\s*(piercing|durchschlagend|panzerbrechend)/i.exec(tag.en)).find((m) => m)
+  return { die: card.damage, name: { en: named('en'), de: named('de') }, ...(pierce ? { piercing: Number(pierce[1]) } : {}) }
+}
+
+/** A follower on the GM's Players overview (2026-12-12, the user): its card and its HP to change there. */
+export type FollowerLine = { card: FollowerCard; hp?: { reference: string; value: number; maximum?: number } }
+
+/** Every follower a character has, from the follower inserts attached (Animal Companion, Initiates, Crew). */
+export function followersOf(insertIds: string[], values: Record<string, BlockValue>, entryOf: (id: string) => Entry | undefined, level = 1): FollowerLine[] {
+  return insertIds
+    .map(entryOf)
+    .filter((entry): entry is Entry => !!entry && isFollowerSheet(entry))
+    .flatMap((entry) => followerCards(entry, values, entryOf))
+    .map((card) => {
+      if (!card.hp) return { card }
+      const reference = valueReference(card.entryId, card.hp.id)
+      const maximum = trackMaximum(card.hp, values, level)
+      const value = Math.min(trackValue(values[reference], card.hp), maximum ?? Infinity)
+      return { card, hp: { reference, value, ...(maximum !== undefined ? { maximum } : {}) } }
+    })
 }
