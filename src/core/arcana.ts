@@ -36,9 +36,23 @@ export function arcanaHeld(inventory: InventoryItem[], entryOf: EntryOf): { item
   })
 }
 
+/** An artifact or treasure found in a Book II chapter (2026-12-12, tools/converter/artifacts.ts). */
+export const isFoundThing = (entry: Entry): boolean => entry.kind === 'item' && (entry.tags.includes('artifact') || entry.tags.includes('treasure'))
+
+/**
+ * Everything carried as an entry of its own: the arcana, and items (an artifact or treasure, an item the
+ * GM gave), each with its card on the Gear tab (2026-12-12).
+ */
+export function thingsHeld(inventory: InventoryItem[], entryOf: EntryOf): { item: InventoryItem; entry: Entry }[] {
+  return inventory.flatMap((item) => {
+    const entry = entryOf(item.entryId)
+    return entry?.kind === 'arcanum' || entry?.kind === 'item' ? [{ item, entry }] : []
+  })
+}
+
 /** The arcana kept on the character (not stored away) that are things to carry: their load, tags, as a weapon. */
 export function arcanaCarried(inventory: InventoryItem[], entryOf: EntryOf): Carried[] {
-  return arcanaHeld(inventory, entryOf).flatMap(({ item, entry }) => {
+  return thingsHeld(inventory, entryOf).flatMap(({ item, entry }) => {
     // The tags of the side known: a minor arcanum's true side has its own ("+1 damage, 1 piercing").
     const box = entry.blocks.filter((b): b is ItemBlock => b.type === 'item' && (!b.hidden || !!item.revealed)).at(-1)
     if (!item.equipped || !box) return []
@@ -55,7 +69,7 @@ export function arcanaToAdd(all: Entry[], inventory: InventoryItem[], language: 
     const n = shownName(e, false)
     return (language === 'de' ? (n.de ?? n.en) : n.en).toLowerCase()
   }
-  return all.filter((e) => e.kind === 'arcanum' && !held.has(e.id)).sort((a, b) => name(a).localeCompare(name(b)))
+  return all.filter((e) => (e.kind === 'arcanum' || isFoundThing(e)) && !held.has(e.id)).sort((a, b) => name(a).localeCompare(name(b)))
 }
 
 /** Minor or major: a major arcanum's hidden side starts at "Mysteries of …". */

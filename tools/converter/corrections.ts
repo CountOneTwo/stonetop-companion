@@ -473,3 +473,22 @@ export const monsterCorrections: Record<string, MonsterCorrections> = {
   // pp. 348–349: the Skittering horror's last move runs on into its description in the source.
   'the-ruined-tower': { splitLinesBefore: ['6 feet long, with segmented bodies'] },
 }
+
+/**
+ * Treasures (artifacts.ts, 2026-12-12) whose name runs past the first comma: the comma stands between
+ * adjectives ("Dried, hallucinogenic mushrooms"). By the start of the line in English: how many commas to
+ * pass, in both languages (the German puts its commas in the same places in these lines).
+ */
+export const treasureCommasInName: Record<string, number> = {
+  'Dried, hallucinogenic': 1,
+  'A large, clear bottle': 1,
+  'A deep, round brass bowl': 1,
+  'A severed, three-fingered': 1,
+  'A codex of thin, metallic': 1,
+  'A pouch of odd, white': 1,
+  'A gem of blue, crystallized': 1,
+  'Oversized, exquisitely knapped': 1,
+}
+
+/** Treasure lines that are a place's feature, not a thing to carry, though not marked immobile. */
+export const notTreasures: string[] = ['A tall, thick, gnarled tree', 'An abandoned quarry of pure white stone', 'A twisted elder tree', 'An acre of forest']

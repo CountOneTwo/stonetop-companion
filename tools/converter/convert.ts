@@ -19,6 +19,7 @@ import { convertInventory } from './inventory'
 import { convertMonsters } from './monsters'
 import { addSites, convertPlace, finishPlace, linkMentions } from './places'
 import { asLore } from './lore'
+import { artifactEntries } from './artifacts'
 import { convertPlaybook } from './playbook'
 import { renderPreview } from './preview'
 import { Translator } from './translate'
@@ -207,6 +208,13 @@ export function convertAll(readSource: (path: string) => string): { outputs: Map
   for (const p of [...places, ...lore]) finishPlace(p)
   addSites(places.map((p) => p.entry))
   for (const p of [...places, ...lore]) linkMentions(p.entry, monsters.flatMap((r) => r.entries), arcana.flatMap((a) => a.entries))
+  // Artifacts and treasures (2026-12-12): items of their own, from the chapters' Artifacts sections, after the German.
+  const artifacts = artifactEntries([
+    ...placeFiles.map((name, i) => ({ name, file: `book2/${name}.txt`, source: readSource(`book2/${name}.txt`), entry: places[i].entry })),
+    ...loreFiles.map((name, i) => ({ name, file: `book2/${name}.txt`, source: readSource(`book2/${name}.txt`), entry: lore[i].entry })),
+  ])
+  allEntries.push(...artifacts.entries)
+  groups.push({ title: 'Artifacts and treasures', entries: artifacts.entries })
   // After the German, as it joins texts (both languages).
   for (const p of playbooks) for (const entry of p.entries) markBorrowing(entry, appFlags)
   for (const p of playbooks) for (const entry of p.entries) stockTracks(entry.blocks)
@@ -226,13 +234,14 @@ export function convertAll(readSource: (path: string) => string): { outputs: Map
   // German names in German capitalisation (decided 2026-12-08, OQ 93 b, 98 a), counted from all of the German.
   // Counted without the lore (9.6), as when the names were accepted (GERMAN_NAMES.md): its German would tip some.
   const germanTexts: string[] = []
-  eachText(allEntries.filter((e) => e.kind !== 'lore'), (text) => {
+  // …and without the artifacts and treasures (2026-12-12) for the same reason ("Leiden" tipped to "leiden").
+  eachText(allEntries.filter((e) => e.kind !== 'lore' && !e.tags.includes('artifact') && !e.tags.includes('treasure')), (text) => {
     if (text.de) germanTexts.push(text.de)
   })
-  germanNameChanges = applyGermanNameCase(allEntries, germanTexts, eachText)
+  germanNameChanges = applyGermanNameCase(allEntries.filter((e) => !e.tags.includes('artifact') && !e.tags.includes('treasure')), germanTexts, eachText)
   translationCoverage = { total: translator.total, translated: translator.translated, missed: translator.missed }
   const rollsAsText = new Set(chapterMoves.flatMap((c) => c.moves.filter((m) => m.rollsAsText).map((m) => `move/${slug(m.name)}`)))
-  const flags: Flag[] = [...basic.flags, ...[...chapters.values()].flatMap((g) => g.flags), ...playbooks.flatMap((p) => p.flags), ...inserts.flatMap((i) => i.flags), ...followerSheets.flatMap((i) => i.flags), ...inventory.flags, ...arcana.flatMap((a) => a.flags), ...gm.flags, ...monsters.flatMap((r) => r.flags), ...places.flatMap((p) => p.flags), ...lore.flatMap((p) => p.flags), ...appFlags, ...rollFlags, ...translationFlags, ...selfCheck(allEntries, rollsAsText)]
+  const flags: Flag[] = [...basic.flags, ...[...chapters.values()].flatMap((g) => g.flags), ...playbooks.flatMap((p) => p.flags), ...inserts.flatMap((i) => i.flags), ...followerSheets.flatMap((i) => i.flags), ...inventory.flags, ...arcana.flatMap((a) => a.flags), ...gm.flags, ...monsters.flatMap((r) => r.flags), ...places.flatMap((p) => p.flags), ...lore.flatMap((p) => p.flags), ...artifacts.flags, ...appFlags, ...rollFlags, ...translationFlags, ...selfCheck(allEntries, rollsAsText)]
 
   const outputs = new Map<string, string>()
   outputs.set('src/content/book1/basic-moves.json', contentFile(basic.entries))
@@ -247,6 +256,7 @@ export function convertAll(readSource: (path: string) => string): { outputs: Map
   outputs.set('src/content/book2/monsters.json', contentFile(monsters.flatMap((r) => r.entries)))
   outputs.set('src/content/book2/places.json', contentFile(places.map((p) => p.entry)))
   outputs.set('src/content/book2/lore.json', contentFile(lore.map((p) => p.entry)))
+  outputs.set('src/content/book2/artifacts.json', contentFile(artifacts.entries))
   outputs.set('public/content-preview.html', renderPreview(groups, flags, `Converted from ${attribution.source}.`))
   outputs.set('public/content-preview-de.html', renderPreview(groups, flags, `Converted from ${attribution.source}.`, 'de', translationCoverage))
   return { outputs, flags }

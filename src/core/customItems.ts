@@ -157,7 +157,9 @@ export function gearCatalog(entries: Entry[]): GearTemplate[] {
     if (entry.kind === 'item') {
       const box = entry.blocks.find((b) => b.type === 'item')
       if (box?.type !== 'item') continue
-      add({ key: entry.id, name: entry.name, from: entry.source.type === 'custom' ? entry.name : { en: 'Inventory', de: 'Inventar' }, load: box.load, small: !!box.small, ...tagsFromDetails(box.details?.en) })
+      // An artifact or treasure (2026-12-12) says the chapter it is found in.
+      const chapter = entry.tags.some((tag) => tag.startsWith('found/')) ? entries.find((e) => e.id === entry.links[0]) : undefined
+      add({ key: entry.id, name: entry.name, from: entry.source.type === 'custom' ? entry.name : (chapter?.name ?? { en: 'Inventory', de: 'Inventar' }), load: box.load, small: !!box.small, ...tagsFromDetails(box.details?.en) })
       continue
     }
     if (entry.kind !== 'playbook' && entry.kind !== 'insert') continue

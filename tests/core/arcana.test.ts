@@ -1,7 +1,7 @@
 // Arcana a character holds, and their hidden side (core/arcana.ts, step 5.3).
 import { describe, expect, it } from 'vitest'
 import type { Entry } from '../../src/core/model'
-import { arcanaCarried, arcanaHeld, arcanaToAdd, arcanumMoves, hasHiddenSide, isMajorArcanum, shownName, unknownName } from '../../src/core/arcana'
+import { arcanaCarried, arcanaHeld, arcanaToAdd, arcanumMoves, hasHiddenSide, isMajorArcanum, shownName, thingsHeld, unknownName } from '../../src/core/arcana'
 import { addInventoryItem, createCharacter, updateInventoryItem } from '../../src/core/characters'
 
 const files = import.meta.glob<{ entries: Entry[] }>('../../src/content/book2/*-arcana.json', { eager: true, import: 'default' })
@@ -136,5 +136,19 @@ describe('consequences printed with several boxes (Book II p. 541–575, checked
       ['arcanum/whispering-rocks', 'consequence-2', 3],
     ]
     for (const [id, block, times] of printed) expect(boxes(id, block), `${id} ${block}`).toBe(times)
+  })
+})
+
+describe('artifacts and treasures carried (2026-12-12)', () => {
+  const files = import.meta.glob<{ entries: Entry[] }>('../../src/content/book2/*.json', { eager: true, import: 'default' })
+  const book = Object.values(files).flatMap((f) => f.entries)
+  const of = (id: string) => book.find((e) => e.id === id)
+  const mask = book.find((e) => e.name.en === 'A wooden mask')!
+  it('are offered with the arcana and counted when kept on you', () => {
+    expect(arcanaToAdd(book, [], 'en').some((e) => e.id === mask.id)).toBe(true)
+    const inventory = [{ id: 'x', entryId: mask.id, equipped: true, usesMarked: 0 }]
+    expect(thingsHeld(inventory, of).map((h) => h.entry.id)).toEqual([mask.id])
+    expect(arcanaCarried(inventory, of)).toHaveLength(1)
+    expect(arcanaHeld(inventory, of)).toHaveLength(0)
   })
 })

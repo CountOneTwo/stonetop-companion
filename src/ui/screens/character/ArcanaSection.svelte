@@ -3,10 +3,12 @@
   each as a card (ArcanumCard), then "+ Arcanum": a search over the Book II arcana not held yet,
   minor and major, by the name of the side you see first. When adding: only its unknown side, or
   already unlocked (the Seeker's mastered one), and kept on you or stored away.
+  2026-12-12 (the user): the artifacts and treasures found in Book II's chapters are carried here too
+  ("+ Arcanum or artifact", the kinds Artifact and Treasure), and so is an item the GM gave.
 -->
 <script lang="ts">
   import { addInventoryItem } from '../../../core/characters'
-  import { arcanaHeld, arcanaToAdd, isMajorArcanum, shownName } from '../../../core/arcana'
+  import { arcanaToAdd, isMajorArcanum, shownName, thingsHeld } from '../../../core/arcana'
   import { textIn, type Entry } from '../../../core/model'
   import { entriesOfKind, getEntry } from '../../../content/library'
   import { bookLanguage } from '../../../texts/language.svelte'
@@ -18,13 +20,16 @@
   import { customLibrary } from '../../customLibrary.svelte'
 
   let { session }: { session: CharacterSession } = $props()
-  const held = $derived(arcanaHeld(session.character.inventory, getEntry))
-  // The books' arcana and your library's (step 5.4), again when the library changes.
-  const all = $derived((customLibrary.version, entriesOfKind('arcanum')))
+  const held = $derived(thingsHeld(session.character.inventory, getEntry))
+  // The books' arcana and your library's (step 5.4), and the artifacts and treasures, again when the library changes.
+  const all = $derived((customLibrary.version, [...entriesOfKind('arcanum'), ...entriesOfKind('item')]))
+  type Kind = 'all' | 'minor' | 'major' | 'artifact' | 'treasure'
+  const kindOf = (e: Entry): Exclude<Kind, 'all'> => (e.kind === 'item' ? (e.tags.includes('artifact') ? 'artifact' : 'treasure') : isMajorArcanum(e) ? 'major' : 'minor')
+  const kindLabel = (k: Exclude<Kind, 'all'>) => t(`arcana.kind.${k}`)
 
   let open = $state(false)
   let search = $state('')
-  let kind: 'all' | 'minor' | 'major' = $state('all')
+  let kind: Kind = $state('all')
   let chosen: Entry | undefined = $state()
   let unlocked = $state(false)
   let kept = $state(true)
@@ -32,7 +37,7 @@
   const name = (e: Entry) => textIn(shownName(e, false), bookLanguage())
   const offered = $derived(
     arcanaToAdd(all, session.character.inventory, bookLanguage()).filter((e) => {
-      if (kind !== 'all' && isMajorArcanum(e) !== (kind === 'major')) return false
+      if (kind !== 'all' && kindOf(e) !== kind) return false
       const words = search.toLowerCase().trim().split(/\s+/).filter(Boolean)
       return words.every((w) => name(e).toLowerCase().includes(w))
     }),
@@ -69,7 +74,7 @@
     <div class="picker">
       <input type="search" bind:value={search} placeholder={t('arcana.search')} aria-label={t('arcana.search')} />
       <div class="kinds" role="radiogroup" aria-label={t('arcana.kind')}>
-        {#each ['all', 'minor', 'major'] as const as k (k)}
+        {#each ['all', 'minor', 'major', 'artifact', 'treasure'] as const as k (k)}
           <label><input type="radio" bind:group={kind} value={k} /> {t(`arcana.kind.${k}`)}</label>
         {/each}
       </div>
@@ -78,7 +83,7 @@
           <li>
             <button type="button" class:picked={chosen?.id === entry.id} onclick={() => (chosen = entry)}>
               <span class="name"><BookText text={shownName(entry, false)} /></span>
-              <span class="meta">{t(isMajorArcanum(entry) ? 'arcana.kind.major' : 'arcana.kind.minor')}</span>
+              <span class="meta">{kindLabel(kindOf(entry))}</span>
             </button>
           </li>
         {:else}
@@ -86,7 +91,7 @@
         {/each}
       </ul>
       {#if chosen}
-        <label class="option"><input type="checkbox" bind:checked={unlocked} /> {t('arcana.startUnlocked')}</label>
+        {#if chosen.kind === 'arcanum'}<label class="option"><input type="checkbox" bind:checked={unlocked} /> {t('arcana.startUnlocked')}</label>{/if}
         {#if chosen.blocks.some((b) => b.type === 'item')}
           <label class="option"><input type="checkbox" bind:checked={kept} /> {t('arcana.kept')}</label>
         {/if}
@@ -113,7 +118,8 @@
   }
   .kinds {
     display: flex;
-    gap: var(--space-3);
+    flex-wrap: wrap;
+    gap: var(--space-1) var(--space-3);
   }
   .kinds label,
   .option {

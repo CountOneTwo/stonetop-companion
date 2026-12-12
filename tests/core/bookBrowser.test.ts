@@ -44,3 +44,15 @@ describe('arcana names for players', () => {
     expect(browserName(minor, false, 'en')).not.toBe(minor.name.en)
   })
 })
+
+describe('artifacts and treasures in the browser', () => {
+  const sections = browserSections(all, true, 'en', entryOf)
+  it('has them by the chapter they are found in', () => {
+    const found = sections.find((s) => s.id === 'found')!
+    expect(found.groups.some((g) => g.title && 'name' in g.title && g.title.name.en === 'Fae')).toBe(true)
+  })
+  it('keeps named artifacts behind the spoiler warning, treasures open', () => {
+    expect(isPlayerSpoiler(all.find((e) => e.tags.includes('artifact'))!)).toBe(true)
+    expect(isPlayerSpoiler(all.find((e) => e.tags.includes('treasure'))!)).toBe(false)
+  })
+})

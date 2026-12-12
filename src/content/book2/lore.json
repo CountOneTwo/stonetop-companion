@@ -2698,7 +2698,13 @@
         "monster/judge-of-aratis",
         "arcanum/rune-laden-scales",
         "monster/tomb-bog-spirit",
-        "monster/base-archon"
+        "monster/base-archon",
+        "item/aratis-the-lawkeeper/a-blanket-woven-in-the-knot-language-of-a-long-dead-sect-of-aratiss",
+        "item/aratis-the-lawkeeper/a-maul-of-black-iron",
+        "item/aratis-the-lawkeeper/a-shield-of-makerglass",
+        "item/aratis-the-lawkeeper/a-helm-set-with-a-jewel-of-dark-ice",
+        "item/aratis-the-lawkeeper/an-old-book",
+        "item/aratis-the-lawkeeper/a-very-large-sapphire"
       ]
     },
     {
@@ -3869,7 +3875,14 @@
         "arcanum/twisted-spear",
         "monster/fen-walker",
         "monster/hdour",
-        "monster/gouzadn"
+        "monster/gouzadn",
+        "item/danu-the-earth-mother/dried-hallucinogenic-mushrooms",
+        "item/danu-the-earth-mother/a-pouch-of-bendis-root",
+        "item/danu-the-earth-mother/a-bezoar",
+        "item/danu-the-earth-mother/a-pouch-of-pink-salt",
+        "item/danu-the-earth-mother/a-sacred-pouch-of-rune-stitched-drakeskin",
+        "item/danu-the-earth-mother/a-silver-alloy-dagger",
+        "item/danu-the-earth-mother/a-scroll"
       ]
     },
     {
@@ -5049,7 +5062,12 @@
         "monster/sorcerer",
         "arcanum/heliors-shining-ring",
         "monster/base-archon",
-        "monster/assassin"
+        "monster/assassin",
+        "item/helior-the-daybringer/a-vial-of-lemon-infused-oil",
+        "item/helior-the-daybringer/a-copper-torc-decorated-with-a-stylized-sun",
+        "item/helior-the-daybringer/a-lit-oil-lamp-that-consumes-no-oil",
+        "item/helior-the-daybringer/holy-relics",
+        "item/helior-the-daybringer/a-crown-of-white-gold"
       ]
     },
     {
@@ -6376,7 +6394,13 @@
         "arcanum/storm-markings",
         "monster/andalau",
         "monster/frythanc",
-        "monster/thunder-drake"
+        "monster/thunder-drake",
+        "item/tor-the-rain-maker/a-fulgurite",
+        "item/tor-the-rain-maker/the-claw-fang-tusk-horn-of-a-great-beast",
+        "item/tor-the-rain-maker/a-pouch-of-runes",
+        "item/tor-the-rain-maker/an-ingot-of-pure-aetherium",
+        "item/tor-the-rain-maker/aetherium-tipped-javelins",
+        "item/tor-the-rain-maker/a-large-clear-bottle"
       ]
     },
     {
@@ -8767,7 +8791,13 @@
           }
         }
       ],
-      "links": []
+      "links": [
+        "item/forest-folk/a-small-wooden-carving-of-some-beast-or-chimera",
+        "item/forest-folk/oversized-exquisitely-knapped-flint-spear-head",
+        "item/forest-folk/big-wooden-bowl-and-lid",
+        "item/forest-folk/a-wooden-mask",
+        "item/forest-folk/crystal-knife"
+      ]
     },
     {
       "id": "lore/fae",
@@ -12887,7 +12917,18 @@
         "monster/the-white-billies",
         "monster/zrajedak",
         "arcanum/old-mothers-wine",
-        "monster/shade"
+        "monster/shade",
+        "item/fae/2d4-vials-of-misty-liquid",
+        "item/fae/a-little-jar-of-honeyed-words",
+        "item/fae/12-beeswax-candles",
+        "item/fae/a-silver-mirror",
+        "item/fae/a-necklace-of-broken-promises",
+        "item/fae/a-glass-orb",
+        "item/fae/a-bronze-ring-with-an-emerald-the-size-of-an-acorn",
+        "item/fae/moonlight-raiment",
+        "item/fae/a-pot-of-gold",
+        "item/fae/the-red-pennant",
+        "item/fae/a-sturdy-banded-box"
       ]
     },
     {
@@ -16545,7 +16586,18 @@
         "monster/antiquarian",
         "monster/sorcerer",
         "monster/adventurer",
-        "monster/necromancer"
+        "monster/necromancer",
+        "item/barrow-builders/a-rusty-y-shaped-pendant",
+        "item/barrow-builders/a-bronze-blade-from-a-metal-constructs-limb",
+        "item/barrow-builders/a-map",
+        "item/barrow-builders/a-maker-era-gold-coin",
+        "item/barrow-builders/a-fine-torc-of-aetherium-around-a-skeletons-neck",
+        "item/barrow-builders/a-spear",
+        "item/barrow-builders/a",
+        "item/barrow-builders/stone-lords-cleft-skull",
+        "item/barrow-builders/an-old-bronze-dagger",
+        "item/barrow-builders/the-three-star-crown",
+        "item/barrow-builders/a-lead-bracelet"
       ]
     },
     {
@@ -18910,7 +18962,16 @@
         "monster/specter",
         "arcanum/norubas-ice-sphere",
         "arcanum/rune-laden-scales",
-        "monster/wraith"
+        "monster/wraith",
+        "item/rime-lords/a-drum",
+        "item/rime-lords/a-1-inch-cube-of-dark-ice",
+        "item/rime-lords/a-2-foot-length-of-chain",
+        "item/rime-lords/a-thumb-sized-topaz",
+        "item/rime-lords/giant-sized-robes-of-strange-silk-thats-almost-impossible-to-cut-tear",
+        "item/rime-lords/a-deep-round-brass-bowl",
+        "item/rime-lords/a-column-of-ice",
+        "item/rime-lords/a-dark-ice-knife",
+        "item/rime-lords/a-small-black-sphere"
       ]
     },
     {
@@ -21326,7 +21387,17 @@
         "monster/specter",
         "arcanum/mindgem",
         "arcanum/whispering-rocks",
-        "arcanum/peacebond"
+        "arcanum/peacebond",
+        "item/stone-lords/a-severed-three-fingered-hand-of-a-stone-construct",
+        "item/stone-lords/a-single-makerglass-arrowhead",
+        "item/stone-lords/a-makerglass-jar-with-a-threaded-lid",
+        "item/stone-lords/a-stack-of-engraved-ceramic-tiles-that-fit-together-like-a-jigsaw-puzzle",
+        "item/stone-lords/a-ring-of-petrified-wood",
+        "item/stone-lords/a-makerglass-sword",
+        "item/stone-lords/a-fist-sized-ruby",
+        "item/stone-lords/a-chalky-potion",
+        "item/stone-lords/power-crystal",
+        "item/stone-lords/a-scarred-slab-of-marble"
       ]
     },
     {
@@ -23651,7 +23722,19 @@
         "monster/thunder-drake",
         "monster/luglfsk",
         "monster/base-archon",
-        "monster/fundamental"
+        "monster/fundamental",
+        "item/tempest-lords/a-small-lump-of-aetherium",
+        "item/tempest-lords/an-oversized-aetherium-spear-head",
+        "item/tempest-lords/a-big-brass-locket",
+        "item/tempest-lords/a-few-bolts-of-canvas",
+        "item/tempest-lords/a-thunderstorm-trapped-in-a-big-makerglass-bottle",
+        "item/tempest-lords/a-few-tarnished-silver-coins-from-the-tempest-lords-empire",
+        "item/tempest-lords/a-codex-of-thin-metallic-sheets",
+        "item/tempest-lords/aetherium-urn",
+        "item/tempest-lords/bronze-ring",
+        "item/tempest-lords/floating-sash",
+        "item/tempest-lords/silvery-tuning-fork",
+        "item/tempest-lords/storm-cloud-potion"
       ]
     },
     {
@@ -25654,7 +25737,16 @@
         "monster/plasmic-horror",
         "monster/specter",
         "monster/wraith",
-        "monster/nemurvojak"
+        "monster/nemurvojak",
+        "item/green-lords/a-mummified-bird-in-a-clay-pot",
+        "item/green-lords/a-number-of-corroded-bronze-hatchets-of-ancient-make",
+        "item/green-lords/a-beautiful-silk-shirt",
+        "item/green-lords/an-oversized-drinking-horn",
+        "item/green-lords/a-large-urn",
+        "item/green-lords/a-vine-in-a-rune-carved-pot",
+        "item/green-lords/a-fang-dagger",
+        "item/green-lords/a-big-stone-coffer",
+        "item/green-lords/small-clay-jars"
       ]
     },
     {
@@ -28205,7 +28297,17 @@
         "arcanum/red-scepter",
         "monster/caralandrao",
         "monster/fire-drake",
-        "monster/magma-worm"
+        "monster/magma-worm",
+        "item/forge-lords/1d6-glass-vials",
+        "item/forge-lords/2d4-lumps-of-anthracite",
+        "item/forge-lords/a-padded-case-with-4-clay-spheres",
+        "item/forge-lords/a-gold-mobius-strip-on-a-chain",
+        "item/forge-lords/an-oversized-orichalcum-spearhead",
+        "item/forge-lords/a-box-holding-a-clockwork-diorama",
+        "item/forge-lords/a-flawless-vase",
+        "item/forge-lords/orichalcum-spear",
+        "item/forge-lords/an-oversized-ring",
+        "item/forge-lords/two-mirrors"
       ]
     },
     {
@@ -31484,7 +31586,17 @@
         "arcanum/opening-the-way",
         "arcanum/ineffable-words",
         "arcanum/storm-markings",
-        "arcanum/norubas-ice-sphere"
+        "arcanum/norubas-ice-sphere",
+        "item/primordial-powers/rocks-with-fossilized-sea-shells",
+        "item/primordial-powers/a-stack-of-tin-plates",
+        "item/primordial-powers/a-pouch-of-odd-white-coins-bearing-odd-symbols",
+        "item/primordial-powers/a-spearhead",
+        "item/primordial-powers/a-silver-chalice",
+        "item/primordial-powers/a-gem-of-blue-crystallized-flame",
+        "item/primordial-powers/a-black-iron-hauberk",
+        "item/primordial-powers/a-bejeweled-helm",
+        "item/primordial-powers/a-sealed-amphora",
+        "item/primordial-powers/a-fossilized-horn"
       ]
     },
     {
@@ -33919,7 +34031,15 @@
         "arcanum/satchel-of-plenty",
         "arcanum/redwood-effigy",
         "arcanum/twisted-spear",
-        "arcanum/shield-of-the-wisent-witch"
+        "arcanum/shield-of-the-wisent-witch",
+        "item/spirits-of-the-wild/length-of-braided-leather",
+        "item/spirits-of-the-wild/a-tightly-woven-net",
+        "item/spirits-of-the-wild/a-fur-lined-bedroll",
+        "item/spirits-of-the-wild/a-stone-cup",
+        "item/spirits-of-the-wild/a-cracked-femur",
+        "item/spirits-of-the-wild/a-crown-of-flowers",
+        "item/spirits-of-the-wild/a-forked-stick-of-redwood",
+        "item/spirits-of-the-wild/a-hunk-of-amber"
       ]
     },
     {
@@ -38179,7 +38299,19 @@
         "monster/fen-walker",
         "monster/bhoka",
         "monster/the-suileach",
-        "monster/hdour"
+        "monster/hdour",
+        "item/the-things-below/a-crude-stone-figurine-of-some-beast",
+        "item/the-things-below/a-pot-full-of-dust",
+        "item/the-things-below/a-lantern",
+        "item/the-things-below/a-chunk-of-red-crystal",
+        "item/the-things-below/a-large-tome-of-supple-vellum",
+        "item/the-things-below/a-human-ish-skull-but-with-six-eye-sockets-and-jutting-lower-tusks",
+        "item/the-things-below/a-black-menhir",
+        "item/the-things-below/a-deep-dark-shaft",
+        "item/the-things-below/an-iron-spider",
+        "item/the-things-below/an-obsidian-pendant",
+        "item/the-things-below/a-serpentine-armband",
+        "item/the-things-below/a-silken-noose"
       ]
     },
     {
@@ -40981,7 +41113,18 @@
         "monster/barrow-wight",
         "monster/iron-hound",
         "monster/hollow-fae",
-        "monster/false-adept"
+        "monster/false-adept",
+        "item/death-and-the-undying/a-clue-as-to-what-keeps-a-ghost-from-moving-on",
+        "item/death-and-the-undying/a-wooden-idol-of-the-lady-of-crows",
+        "item/death-and-the-undying/a-vial-of-lethal-poison",
+        "item/death-and-the-undying/a-felled-dool-tree",
+        "item/death-and-the-undying/a-silver-alloy-dagger",
+        "item/death-and-the-undying/fine-funerary-goods",
+        "item/death-and-the-undying/a-gold-neck-torc",
+        "item/death-and-the-undying/a-blackened-splinter",
+        "item/death-and-the-undying/a-spindle-of-fine-thread",
+        "item/death-and-the-undying/a-pale-wooden-sword",
+        "item/death-and-the-undying/a-tattered-standard"
       ]
     },
     {
@@ -43694,7 +43837,11 @@
         "monster/rhagedn",
         "monster/swyn",
         "monster/zrajedak",
-        "monster/wraith"
+        "monster/wraith",
+        "item/fomoraij/a-pouch-of-shimmering-powder",
+        "item/fomoraij/a-pair-of-what-seem-to-be-rubies",
+        "item/fomoraij/bloodshot-amber",
+        "item/fomoraij/dream-lily-pool"
       ]
     },
     {
