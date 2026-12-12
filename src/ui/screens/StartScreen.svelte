@@ -400,6 +400,17 @@
       <input bind:this={fileInput} type="file" accept=".json,application/json" hidden onchange={(event) => filePicked(event.currentTarget.files?.[0])} />
     </div>
 
+    <section>
+      <h2>{t('start.playbooks')}</h2>
+      <div class="playbooks">
+        {#each playbooks as playbook (playbook.id)}
+          <button type="button" class="playbook" onclick={() => go({ screen: 'playbook', playbookId: playbook.id })}>
+            {textIn(playbook.name, bookLanguage())}
+          </button>
+        {/each}
+      </div>
+    </section>
+
     <!-- The books, browsed by category and A–Z (2026-12-12, the user). -->
     <section class="library">
       <h2>{t('books.title')}</h2>
@@ -415,17 +426,6 @@
         <span>{customLibrary.entries.length ? t('library.count', { count: customLibrary.entries.length }) : t('library.startHint')}</span>
         <button type="button" class="secondary" onclick={() => go({ screen: 'library' })}>{t('library.open')}</button>
       </p>
-    </section>
-
-    <section>
-      <h2>{t('start.playbooks')}</h2>
-      <div class="playbooks">
-        {#each playbooks as playbook (playbook.id)}
-          <button type="button" class="playbook" onclick={() => go({ screen: 'playbook', playbookId: playbook.id })}>
-            {textIn(playbook.name, bookLanguage())}
-          </button>
-        {/each}
-      </div>
     </section>
   </main>
 
