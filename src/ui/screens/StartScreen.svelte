@@ -14,6 +14,7 @@
   import { bookLanguage } from '../../texts/language.svelte'
   import { t } from '../../texts/texts'
   import Dialog from '../blocks/Dialog.svelte'
+  import InlineName from '../blocks/InlineName.svelte'
   import { askToKeepData, database } from '../database'
   import { go } from '../router.svelte'
   import { applyCharacterImport, characterImportAsks, exportCharacters, hasNotes, readCharacterImport, type CharacterImport } from '../characterFiles'
@@ -80,6 +81,11 @@
     const name = campaignName.trim()
     await saveCampaign(database, editedCampaign ? updateCampaign(editedCampaign, { name, role: campaignRole }) : createCampaign(name, campaignRole))
     askToKeepData()
+    await changed()
+  }
+  /** The name changed in place or the role switched on the campaign's header. */
+  async function changeCampaign(campaign: Campaign, change: { name?: string; role?: CampaignRole }) {
+    await saveCampaign(database, updateCampaign(campaign, { name: change.name ?? campaign.name, role: change.role ?? campaign.role }))
     await changed()
   }
   async function removeCampaign(campaign: Campaign, count: number) {
@@ -351,10 +357,13 @@
     {#each campaigns as { campaign, characters } (campaign.id)}
       <section class="campaign">
         <header>
-          <h2>{campaign.name}</h2>
-          <span class="role">{t(`campaign.role.${campaign.role}`)}</span>
-
-          <button type="button" class="icon" title={t('campaign.edit')} aria-label={t('campaign.edit')} onclick={() => openCampaignDialog(campaign)}>✎</button>
+          <h2><InlineName value={campaign.name} label={t('campaign.name')} onsave={(name) => void changeCampaign(campaign, { name })} /></h2>
+          <!-- The role as a switch (2026-12-12, the user: "a simpler button for switching between roles"). -->
+          <span class="role-switch" role="radiogroup" aria-label={t('campaign.role')}>
+            {#each ['play', 'run'] as const as role (role)}
+              <button type="button" role="radio" aria-checked={campaign.role === role} class:on={campaign.role === role} title={t(`campaign.role.${role}.long`)} onclick={() => campaign.role !== role && void changeCampaign(campaign, { role })}>{t(`campaign.role.${role}`)}</button>
+            {/each}
+          </span>
           <button type="button" class="icon" title={t('campaign.delete')} aria-label={t('campaign.delete')} onclick={() => removeCampaign(campaign, characters.length)}>🗑</button>
         </header>
         {#if campaign.role === 'play' && driveSync.linked.includes(campaign.id)}<div class="drive-line"><DriveChip campaignId={campaign.id} /></div>{/if}
@@ -390,6 +399,15 @@
       <OpenFromDrive onopened={(message) => { importMessage = message; void reload() }} />
       <input bind:this={fileInput} type="file" accept=".json,application/json" hidden onchange={(event) => filePicked(event.currentTarget.files?.[0])} />
     </div>
+
+    <!-- The books, browsed by category and A–Z (2026-12-12, the user). -->
+    <section class="library">
+      <h2>{t('books.title')}</h2>
+      <p class="library-line">
+        <span>{t('books.startHint')}</span>
+        <button type="button" class="secondary" onclick={() => go({ screen: 'books' })}>{t('books.open')}</button>
+      </p>
+    </section>
 
     <section class="library">
       <h2>{t('library.title')}</h2>
@@ -604,12 +622,33 @@
     gap: var(--space-2);
     margin: 0 0 var(--space-2);
   }
-  .role {
-    font-size: var(--font-size-small);
-    color: var(--color-muted);
+  .role-switch {
+    display: inline-flex;
+    flex-shrink: 0;
     border: 1px solid var(--color-line);
     border-radius: 999px;
-    padding: 0 var(--space-2);
+    overflow: hidden;
+  }
+  .role-switch button {
+    font: inherit;
+    font-size: var(--font-size-small);
+    padding: var(--space-1) var(--space-3);
+    border: none;
+    background: none;
+    color: var(--color-muted);
+    cursor: pointer;
+    min-height: 2.25rem;
+  }
+  .role-switch button + button {
+    border-left: 1px solid var(--color-line);
+  }
+  .role-switch button.on {
+    background: var(--color-accent);
+    color: var(--color-on-accent);
+    font-weight: 600;
+  }
+  .role-switch button:not(.on):hover {
+    color: var(--color-accent);
   }
   .icon {
     border: none;

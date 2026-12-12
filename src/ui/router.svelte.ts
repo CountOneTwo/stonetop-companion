@@ -18,6 +18,8 @@ export type Route =
   | { screen: 'steading'; campaignId: string }
   | { screen: 'monster'; entryId: string; campaignId?: string }
   | { screen: 'about' }
+  /** The books, browsed by category (2026-12-12). */
+  | { screen: 'books' }
   | { screen: 'drive-test'; fileId?: string }
   | { screen: 'join'; fileId: string; characterId?: string }
 
@@ -31,6 +33,7 @@ function parse(hash: string): Route {
   if (screen === 'campaign' && id) return { screen: 'campaign', campaignId: id }
   if (screen === 'steading' && id) return { screen: 'steading', campaignId: id }
   if (screen === 'about') return { screen: 'about' }
+  if (screen === 'books') return { screen: 'books' }
   if (screen === 'join' && id) return { screen: 'join', fileId: id, ...(rest[1] ? { characterId: decodeURIComponent(rest[1]) } : {}) }
   if (screen === 'drive-test') return id ? { screen: 'drive-test', fileId: id } : { screen: 'drive-test' }
   if (screen === 'library') return id ? { screen: 'entry', entryId: id } : { screen: 'library' }
@@ -51,6 +54,7 @@ function hashOf(route: Route): string {
   if (route.screen === 'playbook') return `#/playbook/${encodeURIComponent(route.playbookId)}`
   if (route.screen === 'library') return '#/library'
   if (route.screen === 'about') return '#/about'
+  if (route.screen === 'books') return '#/books'
   if (route.screen === 'join') return `#/join/${encodeURIComponent(route.fileId)}${route.characterId ? `/${encodeURIComponent(route.characterId)}` : ''}`
   if (route.screen === 'drive-test') return `#/drive-test${route.fileId ? `/${encodeURIComponent(route.fileId)}` : ''}`
   if (route.screen === 'entry') return `#/library/${encodeURIComponent(route.entryId)}`

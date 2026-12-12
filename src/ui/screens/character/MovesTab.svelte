@@ -85,9 +85,14 @@
   const unfoldedKey = $derived(`moves-unfolded/${character.id}`)
   let namesOnlySaved = $state<string[] | boolean>(false)
   let unfolded: string[] = $state([])
+  // Every move folds on its own (2026-12-12, the user: "all moves, no matter the source, should be
+  // collapsible"): where Names only is off, the moves folded by hand are kept here.
+  const collapsedKey = $derived(`moves-collapsed/${character.id}`)
+  let collapsed: string[] = $state([])
   $effect(() => {
     namesOnlySaved = loadPref<string[] | boolean>(namesOnlyKey, false)
     unfolded = loadPref<string[]>(unfoldedKey, [])
+    collapsed = loadPref<string[]>(collapsedKey, [])
   })
   const folded = $derived(namesOnlySaved === true ? order : namesOnlySaved === false ? [] : namesOnlySaved)
   const allFolded = $derived(order.every((id) => folded.includes(id)))
@@ -104,11 +109,16 @@
   }
   function foldOf(id: string): Fold {
     return {
-      on: () => folded.includes(id),
-      open: (entryId) => unfolded.includes(entryId),
+      on: () => true,
+      open: (entryId) => (folded.includes(id) ? unfolded.includes(entryId) : !collapsed.includes(entryId)),
       toggle: (entryId) => {
-        unfolded = unfolded.includes(entryId) ? unfolded.filter((u) => u !== entryId) : [...unfolded, entryId]
-        savePref(unfoldedKey, unfolded)
+        if (folded.includes(id)) {
+          unfolded = unfolded.includes(entryId) ? unfolded.filter((u) => u !== entryId) : [...unfolded, entryId]
+          savePref(unfoldedKey, unfolded)
+        } else {
+          collapsed = collapsed.includes(entryId) ? collapsed.filter((c) => c !== entryId) : [...collapsed, entryId]
+          savePref(collapsedKey, collapsed)
+        }
       },
     }
   }

@@ -15,6 +15,7 @@
   import GiveDialog from './ui/screens/GiveDialog.svelte'
   import NotePopup from './ui/screens/notes/NotePopup.svelte'
   import AboutScreen from './ui/screens/AboutScreen.svelte'
+  import BooksScreen from './ui/screens/BooksScreen.svelte'
   import DriveTestScreen from './ui/screens/DriveTestScreen.svelte'
   import JoinScreen from './ui/screens/JoinScreen.svelte'
   import SteadingScreen from './ui/screens/SteadingScreen.svelte'
@@ -31,6 +32,8 @@
   {#key router.route.characterId}<CharacterScreen characterId={router.route.characterId} />{/key}
 {:else if router.route.screen === 'about'}
   <AboutScreen />
+{:else if router.route.screen === 'books'}
+  <BooksScreen />
 {:else if router.route.screen === 'join'}
   <JoinScreen fileId={router.route.fileId} characterId={router.route.characterId} />
 {:else if router.route.screen === 'drive-test'}
