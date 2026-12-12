@@ -901,6 +901,7 @@
   "notes.note": "Note",
   "notes.linkNote": "Link a note to this",
   "notes.newLinked": "New note",
+  "notes.more": "{count} more notes",
   "notes.linked": "Linked:",
   "notes.linkEntry": "Link entry",
   "notes.link": "Link",

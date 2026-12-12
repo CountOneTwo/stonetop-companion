@@ -68,6 +68,12 @@
     await notes.link(note.id, entryId)
   }
   const shownNote = $derived(notes.get(popup))
+  /** The strip shows at most this many notes; the rest sit behind "🗒 +n" (2026-12-12: many notes overlapped the card). */
+  const railMax = 2
+  const shown = $derived(rail && linked.length > railMax + 1 ? linked.slice(0, railMax) : linked)
+  const hidden = $derived(linked.slice(shown.length))
+  let more = $state(false)
+  let moreButton: HTMLElement | undefined = $state()
 </script>
 
 {#snippet addButton()}
@@ -87,7 +93,7 @@
 {#if notes.scope && (linked.length || add)}
   <div class="links" class:rail class:row>
     {#if rail && add}{@render addButton()}{/if}
-    {#each linked as { note, key } (note.id)}
+    {#each shown as { note, key } (note.id)}
       <span class="holder" role="presentation" onpointerenter={(e) => e.pointerType === 'mouse' && hover(note)} onpointerleave={(e) => e.pointerType === 'mouse' && hover(undefined)}>
         <button type="button" class="icon compact" aria-expanded={popup === note.id} aria-label={noteTitle(note)} title={noteTitle(note)} onclick={(event) => tap(note, event)}>🗒<span class="title">{rail ? short(noteTitle(note)) : noteTitle(note)}</span></button>
         {#if popup === note.id && shownNote}
@@ -103,6 +109,18 @@
         {/if}
       </span>
     {/each}
+    {#if hidden.length}
+      <span class="holder">
+        <button bind:this={moreButton} type="button" class="icon compact more" aria-expanded={more} title={t('notes.more', { count: hidden.length })} aria-label={t('notes.more', { count: hidden.length })} onclick={() => (more = !more)}>🗒 +{hidden.length}</button>
+        {#if more}
+          <div class="popup menu" role="menu">
+            {#each hidden as { note } (note.id)}
+              <button type="button" role="menuitem" onclick={() => { more = false; close(); notes.edit(note.id, moreButton) }}>🗒 {noteTitle(note)}</button>
+            {/each}
+          </div>
+        {/if}
+      </span>
+    {/if}
     {#if !rail && add}{@render addButton()}{/if}
   </div>
 {/if}

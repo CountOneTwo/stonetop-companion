@@ -80,7 +80,9 @@
     min-width: 0;
   }
   .strip {
-    flex: none;
+    flex: 0 1 auto;
+    min-width: 0;
+    max-width: 60%;
     display: flex;
     flex-direction: column;
     align-items: flex-end;

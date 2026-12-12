@@ -901,6 +901,7 @@
   "notes.note": "Notiz",
   "notes.linkNote": "Eine Notiz hiermit verknüpfen",
   "notes.newLinked": "Neue Notiz",
+  "notes.more": "{count} weitere Notizen",
   "notes.linked": "Verknüpft:",
   "notes.linkEntry": "Eintrag verknüpfen",
   "notes.link": "Verknüpfen",

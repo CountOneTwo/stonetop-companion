@@ -194,7 +194,7 @@ It is saved in the campaign record (`campaign.steading`), so the campaign file a
 - **Notes on every card (step 8.5c, decided 2026-12-07, the user):** every card has the same **strip down its right edge** (`RailCard.svelte`):
   - first the ⚑ (book entries), then a faint **🗒+** that is always there (nothing appears on hover any more), then one **🗒** per linked note, stacked downward;
   - where the card is at least 30rem wide, each 🗒 also shows the first two words of the note's title;
-  - with many notes the strip grows and the card gets taller.
+  - with many notes the strip grows and the card gets taller. **Changed 2026-12-12 (the user: many notes overlapped other elements):** the strip shows at most two notes; from three on, the rest sit behind a **🗒 +n** pill that opens their list (a tap opens the note in the pop-up). In a header line the strip takes at most 60% of the width and wraps.
 
   Cards with the strip:
   - moves, arcana and other entry cards; items in item lists;
