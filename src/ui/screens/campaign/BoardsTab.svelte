@@ -391,13 +391,7 @@
     color: var(--color-ink);
   }
   .secondary {
-    font: inherit;
     padding: var(--space-1) var(--space-3);
-    border-radius: var(--radius-small);
-    background: var(--color-card);
-    color: var(--color-accent);
-    border: 1px solid var(--color-accent);
-    cursor: pointer;
   }
   .quiet {
     font: inherit;

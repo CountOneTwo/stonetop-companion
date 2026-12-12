@@ -69,3 +69,4 @@ StonetopCompanion/
 | G7 | **Every rule in `core/` has tests.** |
 | G8 | **Spec first.** A change in behavior is first written into `docs/`, then built. Anything not in the spec goes to the Later list. |
 | G9 | **Small steps.** Each step is small enough to check in the app before the next one starts; one git commit per step. |
+| G10 | **One look for controls** (2026-12-12, the user: "make a unified look"). Buttons take one of four shared classes from `src/theme/theme.css`: `primary` (filled brown: the one thing to do), `secondary` (brown outline: other actions; also a button with no class), `quiet` (grey outline: Cancel, Remove), `link` (underlined text: small actions inside text). Text fields, lists, checkboxes and radio buttons have a shared look there too (boxes shaped like the tick boxes). A component sets only what is its own (spacing, a smaller size), never its own copy of these. Boxes the player ticks on a sheet stay `Tick.svelte`. |

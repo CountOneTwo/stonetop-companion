@@ -207,21 +207,6 @@
     color: var(--color-bad);
   }
   .primary,
-  .secondary {
-    font: inherit;
-    padding: var(--space-2) var(--space-4);
-    border-radius: var(--radius-small);
-    cursor: pointer;
-    border: 1px solid var(--color-accent);
-  }
-  .primary {
-    background: var(--color-accent);
-    color: var(--color-on-accent);
-  }
-  .secondary {
-    background: var(--color-card);
-    color: var(--color-accent);
-  }
   .primary:disabled {
     opacity: 0.5;
     cursor: default;

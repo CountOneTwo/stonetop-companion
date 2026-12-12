@@ -120,6 +120,5 @@
   }
   .link {
     font-size: var(--font-size-small);
-    text-decoration: underline;
   }
 </style>

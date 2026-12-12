@@ -99,10 +99,10 @@
     <div class="top">
       {#if dice.showHistory}
         <strong>{t('dice.history')}</strong>
-        {#if dice.result}<button type="button" class="quiet" onclick={() => (dice.showHistory = false)}>{t('dice.back')}</button>{/if}
+        {#if dice.result}<button type="button" class="link" onclick={() => (dice.showHistory = false)}>{t('dice.back')}</button>{/if}
       {:else if dice.result}
         <strong>{what(dice.result)}</strong>
-        <button type="button" class="quiet" onclick={() => (dice.showHistory = true)}>{t('dice.history')}</button>
+        <button type="button" class="link" onclick={() => (dice.showHistory = true)}>{t('dice.history')}</button>
         <button type="button" class="close" title={t('report.button')} aria-label={t('report.button')} onclick={() => dice.result && reports.open(moveOf(dice.result), dice.result.kind === 'stat' ? `roll result: ${dice.result.band}${dice.result.stat ? ` (${dice.result.stat})` : ''}` : `damage roll ${dice.result.die}`)}>⚑</button>
       {/if}
     </div>
@@ -250,11 +250,7 @@
     font: inherit;
     cursor: pointer;
   }
-  .quiet {
-    border: none;
-    background: none;
-    color: var(--color-accent);
-    text-decoration: underline;
+  .link {
     font-size: var(--font-size-small);
   }
   .close {

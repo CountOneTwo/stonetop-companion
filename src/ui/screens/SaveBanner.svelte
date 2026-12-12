@@ -120,9 +120,6 @@
   }
   .primary {
     flex: none;
-    background: var(--color-accent);
-    color: var(--color-on-accent);
-    border: 1px solid var(--color-accent);
   }
   p {
     margin: 0;

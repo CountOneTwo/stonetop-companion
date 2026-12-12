@@ -107,7 +107,6 @@
     opacity: 0.5;
   }
   .quiet {
-    border-color: var(--color-line);
     color: var(--color-muted);
   }
   .remove {

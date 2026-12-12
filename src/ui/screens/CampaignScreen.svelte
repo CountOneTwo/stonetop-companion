@@ -321,7 +321,7 @@
         <button type="button" class="secondary" onclick={openMonsters}>{t('fight.addMonster')}</button>
         <button type="button" class="secondary" onclick={() => startMonster(campaignId)}>{t('fight.makeMonster')}</button>
         <button type="button" class="secondary" onclick={openQuick}>{t('fight.addOwn')}</button>
-        {#if fight.opponents.length}<button type="button" class="quiet" onclick={clearFight}>{t('fight.clear')}</button>{/if}
+        {#if fight.opponents.length}<button type="button" class="link" onclick={clearFight}>{t('fight.clear')}</button>{/if}
       </span>
     </header>
     {#if opponents.length}
@@ -540,14 +540,9 @@
     flex-wrap: wrap;
     gap: var(--space-2);
   }
-  .quiet {
-    font: inherit;
+  .link {
     padding: var(--space-2) var(--space-3);
-    border: none;
-    background: none;
     color: var(--color-muted);
-    cursor: pointer;
-    text-decoration: underline;
   }
   .picks-hint {
     font-size: var(--font-size-small);
@@ -623,14 +618,5 @@
     border-left: 4px solid var(--color-good);
     padding: var(--space-2) var(--space-3);
     border-radius: var(--radius-small);
-  }
-  .secondary {
-    font: inherit;
-    padding: var(--space-2) var(--space-4);
-    border-radius: var(--radius-small);
-    background: var(--color-card);
-    color: var(--color-accent);
-    border: 1px solid var(--color-accent);
-    cursor: pointer;
   }
 </style>

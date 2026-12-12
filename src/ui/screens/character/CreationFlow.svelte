@@ -108,7 +108,7 @@
     </div>
     <p class="leave">
       {t('creation.later')}
-      <button type="button" class="quiet" onclick={() => go(undefined)}>{t('creation.leave')}</button>
+      <button type="button" class="link" onclick={() => go(undefined)}>{t('creation.leave')}</button>
     </p>
   </div>
 {/if}
@@ -228,14 +228,5 @@
   .leave {
     font-size: var(--font-size-small);
     color: var(--color-muted);
-  }
-  .quiet {
-    border: none;
-    background: none;
-    color: var(--color-accent);
-    text-decoration: underline;
-    font: inherit;
-    cursor: pointer;
-    padding: 0;
   }
 </style>

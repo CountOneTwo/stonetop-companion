@@ -67,7 +67,7 @@
   {:else}
     <p class="empty">{t('arcana.none')}</p>
   {/each}
-  <button type="button" class="action" onclick={start}>+ {t('arcana.add')}</button>
+  <button type="button" class="secondary" onclick={start}>+ {t('arcana.add')}</button>
 </section>
 
 {#if open}
@@ -107,16 +107,6 @@
   }
   .empty {
     color: var(--color-muted);
-  }
-  /* The app's button look, as on "+ Follower" (RepeatView): brown outline; quiet ones grey. */
-  .action {
-    font: inherit;
-    padding: var(--space-2) var(--space-3);
-    border: 1px solid var(--color-accent);
-    border-radius: var(--radius-small);
-    background: var(--color-card);
-    color: var(--color-accent);
-    cursor: pointer;
   }
     .picker {
     display: flex;

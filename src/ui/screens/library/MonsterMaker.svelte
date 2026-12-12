@@ -231,7 +231,7 @@
         <div class="result">
           <ul class="parts">{#each hp.parts as part (part.key)}<li>{partText(part, 'part')}</li>{/each}</ul>
           <label class="number">HP <input type="number" min="1" value={hp.value} oninput={(e) => (a.hp = Math.max(1, Math.round(Number(e.currentTarget.value)) || 1))} /></label>
-          {#if a.hp !== undefined && a.hp !== hp.worked}<button type="button" class="quiet" onclick={() => (a.hp = undefined)}>↺ {t('monster.workedOut', { value: hp.worked })}</button>{/if}
+          {#if a.hp !== undefined && a.hp !== hp.worked}<button type="button" class="link" onclick={() => (a.hp = undefined)}>↺ {t('monster.workedOut', { value: hp.worked })}</button>{/if}
         </div>
       {:else if step === 'armor'}
         <fieldset class="group"><legend>{t('monster.q.armor')}</legend>
@@ -247,7 +247,7 @@
         <div class="result">
           <ul class="parts">{#each armor.parts as part (part.key)}<li>{partText(part, 'part')}</li>{/each}</ul>
           <label class="number">{t('sheet.armor')} <input type="number" min="0" value={armor.value} oninput={(e) => (a.armor = Math.max(0, Math.round(Number(e.currentTarget.value)) || 0))} /></label>
-          {#if a.armor !== undefined && a.armor !== armor.worked}<button type="button" class="quiet" onclick={() => (a.armor = undefined)}>↺ {t('monster.workedOut', { value: armor.worked })}</button>{/if}
+          {#if a.armor !== undefined && a.armor !== armor.worked}<button type="button" class="link" onclick={() => (a.armor = undefined)}>↺ {t('monster.workedOut', { value: armor.worked })}</button>{/if}
         </div>
       {:else if step === 'damage'}
         {#if a.quick}
@@ -263,7 +263,7 @@
               {#each ranges as r (r)}<label class="pick"><input type="checkbox" checked={attack.ranges.includes(r)} onchange={() => (attack.ranges = toggleIn(attack.ranges, r))} /> {t(`monster.range.${r}`)}</label>{/each}
               {#if suggestedRange(a, attack)}
                 {@const suggested = suggestedRange(a, attack) ?? []}
-                <p class="suggest">{t(`monster.rangeHint.${a.size}`)} <button type="button" class="quiet" onclick={() => { attack.ranges = suggested; attack.rangeFor = a.size }}>{t('monster.rangeApply', { ranges: suggested.map((r) => (lang === 'de' ? germanTag(r) : r)).join(', ') })}</button></p>
+                <p class="suggest">{t(`monster.rangeHint.${a.size}`)} <button type="button" class="link" onclick={() => { attack.ranges = suggested; attack.rangeFor = a.size }}>{t('monster.rangeApply', { ranges: suggested.map((r) => (lang === 'de' ? germanTag(r) : r)).join(', ') })}</button></p>
               {/if}
             </fieldset>
             <fieldset class="group"><legend>{t('monster.q.attack')}</legend>
@@ -287,12 +287,12 @@
                   </label>
                   <label class="field wide">{t('monster.tags')} <input type="text" value={tagList(attack.edited)} onchange={(e) => setTags(attack, e.currentTarget.value)} /></label>
                 </div>
-                <button type="button" class="quiet" onclick={() => (attack.edited = undefined)}>↺ {t('monster.workedOut', { value: damageText(damage.worked, lang === 'de').replace(/<[^>]+>/g, '') })}</button>
+                <button type="button" class="link" onclick={() => (attack.edited = undefined)}>↺ {t('monster.workedOut', { value: damageText(damage.worked, lang === 'de').replace(/<[^>]+>/g, '') })}</button>
               {:else}
-                <button type="button" class="quiet" onclick={() => editDamage(attack, damage.worked)}>✎ {t('monster.byHand')}</button>
+                <button type="button" class="link" onclick={() => editDamage(attack, damage.worked)}>✎ {t('monster.byHand')}</button>
               {/if}
             </div>
-            {#if a.attacks.length > 1}<button type="button" class="quiet" onclick={() => a.attacks.splice(i, 1)}>✕ {t('monster.removeAttack')}</button>{/if}
+            {#if a.attacks.length > 1}<button type="button" class="link" onclick={() => a.attacks.splice(i, 1)}>✕ {t('monster.removeAttack')}</button>{/if}
           </section>
         {/each}
         <button type="button" class="secondary" onclick={() => a.attacks.push(newAttack())}>+ {t('monster.addAttack')}</button>
@@ -300,7 +300,7 @@
         {@const list = step === 'qualities' ? 'qualities' : 'moves'}
         <ul class="lines">
           {#each a[list] as line, i (i)}
-            <li><input type="text" value={lineText(line)} oninput={(e) => setLine(list, i, e.currentTarget.value)} aria-label={t(`monster.step.${step}`)} /><button type="button" class="quiet" title={t('library.removeBlock')} onclick={() => a[list].splice(i, 1)}>✕</button></li>
+            <li><input type="text" value={lineText(line)} oninput={(e) => setLine(list, i, e.currentTarget.value)} aria-label={t(`monster.step.${step}`)} /><button type="button" class="link" title={t('library.removeBlock')} onclick={() => a[list].splice(i, 1)}>✕</button></li>
           {/each}
         </ul>
         <button type="button" class="secondary" onclick={() => a[list].push({ en: '' })}>+ {t(step === 'qualities' ? 'monster.addQuality' : 'monster.addMove')}</button>
@@ -333,7 +333,7 @@
 <Dialog title={t('monster.addToFight')} bind:open={fightOpen} confirmLabel={t('fight.add')} onconfirm={addToFight}>
   <p>{t('monster.addToFightText', { name: a.name })}</p>
   <label class="field">{t('fight.count')} <input type="number" min="1" max="20" bind:value={count} /></label>
-  <button type="button" class="quiet" onclick={skipFight}>{t('monster.notNow')}</button>
+  <button type="button" class="link" onclick={skipFight}>{t('monster.notNow')}</button>
 </Dialog>
 
 <style>
@@ -578,15 +578,8 @@
   }
   .secondary {
     align-self: flex-start;
-    font: inherit;
-    padding: var(--space-2) var(--space-4);
-    border-radius: var(--radius-small);
-    border: 1px solid var(--color-accent);
-    background: var(--color-card);
-    color: var(--color-accent);
-    cursor: pointer;
   }
-  .quiet {
+  .link {
     border: none;
     background: none;
     color: var(--color-muted);

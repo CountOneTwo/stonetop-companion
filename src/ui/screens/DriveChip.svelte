@@ -153,13 +153,6 @@
     color: var(--color-accent);
   }
   .link {
-    font: inherit;
     font-size: var(--font-size-small);
-    background: none;
-    border: none;
-    padding: 0;
-    color: var(--color-accent);
-    text-decoration: underline;
-    cursor: pointer;
   }
 </style>

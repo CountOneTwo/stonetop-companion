@@ -62,9 +62,4 @@
     background: var(--color-card);
     cursor: pointer;
   }
-  .primary {
-    background: var(--color-accent);
-    border-color: var(--color-accent);
-    color: var(--color-on-accent);
-  }
 </style>

@@ -172,7 +172,7 @@
       <span class="chip"><button type="button" class="chip-name" onclick={() => openLink(id)}>{linkName(id)}</button><button type="button" class="chip-x" aria-label={t('notes.unlinkEntry', { name: linkName(id) })} title={t('notes.unlinkEntry', { name: linkName(id) })} onclick={() => notes.unlink(note.id, id)}>✕</button></span>
     {/each}
     <span class="link-wrap">
-      <button type="button" class="quiet" aria-expanded={linking === note.id} onclick={() => openLinkMenu(note)}>+ {t('notes.link')}</button>
+      <button type="button" class="link" aria-expanded={linking === note.id} onclick={() => openLinkMenu(note)}>+ {t('notes.link')}</button>
       {#if linking === note.id}
         <div class="link-menu" role="menu">
           {#if !linkKind}
@@ -206,10 +206,10 @@
   <NoteLinks entryId={linkKey({ kind: 'note', id: note.id })} add={false} />
   <div class="tools">
     {#if gm}
-      <button type="button" class="quiet" onclick={() => pin(note)}>📌 {t('notes.pin')}</button>
+      <button type="button" class="link" onclick={() => pin(note)}>📌 {t('notes.pin')}</button>
       {#if pinnedId === note.id}<span class="muted" role="status">{t('boards.pinned')}</span>{/if}
     {/if}
-    <button type="button" class="quiet" onclick={() => remove(note)}>{t('notes.delete')}</button>
+    <button type="button" class="link" onclick={() => remove(note)}>{t('notes.delete')}</button>
   </div>
 </div>
 
@@ -326,14 +326,8 @@
     gap: var(--space-3);
     align-items: center;
   }
-  .quiet {
-    border: none;
-    background: none;
+  .link {
     color: var(--color-muted);
-    text-decoration: underline;
-    cursor: pointer;
-    padding: 0;
-    font: inherit;
     font-size: var(--font-size-small);
   }
 </style>

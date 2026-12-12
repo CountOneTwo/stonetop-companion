@@ -728,29 +728,11 @@
     gap: var(--space-2);
     color: var(--color-muted);
   }
-  .secondary {
-    font: inherit;
-    padding: var(--space-2) var(--space-4);
-    border-radius: var(--radius-small);
-    background: var(--color-card);
-    color: var(--color-accent);
-    border: 1px solid var(--color-accent);
-    cursor: pointer;
-  }
   .message {
     background: var(--color-card);
     border-left: 4px solid var(--color-good);
     padding: var(--space-2) var(--space-3);
     border-radius: var(--radius-small);
-  }
-  .primary {
-    font: inherit;
-    padding: var(--space-2) var(--space-4);
-    border-radius: var(--radius-small);
-    background: var(--color-accent);
-    color: var(--color-on-accent);
-    border: 1px solid var(--color-accent);
-    cursor: pointer;
   }
   .roles {
     border: none;

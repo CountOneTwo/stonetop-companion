@@ -101,9 +101,9 @@
             <p class="head"><strong>{noteTitle(shownNote)}</strong> <span class="muted">{shownNote.sessionDate}</span></p>
             {#if shownNote.text.trim()}<p class="text">{shownNote.text}</p>{/if}
             <p class="tools">
-              <button type="button" class="quiet" onclick={() => { close(); notes.openNote(note.id) }}>{t('notes.open')}</button>
-              <button type="button" class="quiet" onclick={() => { close(); notes.unlink(note.id, key) }}>{t('notes.unlink')}</button>
-              {#if pinned}<button type="button" class="quiet" onclick={close}>✕</button>{/if}
+              <button type="button" class="link" onclick={() => { close(); notes.openNote(note.id) }}>{t('notes.open')}</button>
+              <button type="button" class="link" onclick={() => { close(); notes.unlink(note.id, key) }}>{t('notes.unlink')}</button>
+              {#if pinned}<button type="button" class="link" onclick={close}>✕</button>{/if}
             </p>
           </div>
         {/if}
@@ -259,14 +259,5 @@
   }
   .menu button:hover {
     background: var(--color-line);
-  }
-  .quiet {
-    border: none;
-    background: none;
-    color: var(--color-accent);
-    text-decoration: underline;
-    cursor: pointer;
-    padding: 0;
-    font: inherit;
   }
 </style>

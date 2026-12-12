@@ -62,7 +62,6 @@
     cursor: pointer;
   }
   .quiet {
-    border-color: var(--color-line);
     color: var(--color-muted);
   }
   .empty {

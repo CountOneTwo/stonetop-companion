@@ -129,13 +129,4 @@
     overflow: hidden;
     text-overflow: ellipsis;
   }
-  .primary {
-    font: inherit;
-    padding: var(--space-2) var(--space-4);
-    border-radius: var(--radius-small);
-    border: 1px solid var(--color-accent);
-    background: var(--color-accent);
-    color: var(--color-on-accent);
-    cursor: pointer;
-  }
 </style>

@@ -58,8 +58,8 @@
   {#if picked}
     <span class="from">{t('borrow.from', { playbook: name(playbookOf(picked)) })}</span>
     {#if !sheet.readonly}
-      <button type="button" class="quiet" onclick={begin}>{t('borrow.change')}</button>
-      <button type="button" class="quiet" onclick={() => take(undefined)}>{t('borrow.remove')}</button>
+      <button type="button" class="link" onclick={begin}>{t('borrow.change')}</button>
+      <button type="button" class="link" onclick={() => take(undefined)}>{t('borrow.remove')}</button>
     {/if}
   {:else if !sheet.readonly}
     <button type="button" class="choose" onclick={begin}>{t('borrow.choose')}</button>
@@ -103,13 +103,8 @@
     font: inherit;
     cursor: pointer;
   }
-  .quiet {
-    border: none;
-    background: none;
-    color: var(--color-accent);
-    padding: 0;
+  .link {
     font-size: var(--font-size-small);
-    text-decoration: underline;
   }
   .choose {
     border: 1px solid var(--color-accent);

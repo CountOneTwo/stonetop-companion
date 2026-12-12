@@ -272,15 +272,4 @@
     font-size: var(--font-size-small);
     padding: var(--space-1) var(--space-3);
   }
-  .secondary {
-    font: inherit;
-    padding: var(--space-2) var(--space-4);
-    border-radius: var(--radius-small);
-    border: 1px solid var(--color-accent);
-    cursor: pointer;
-  }
-  .secondary {
-    background: var(--color-card);
-    color: var(--color-accent);
-  }
 </style>

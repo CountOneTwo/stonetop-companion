@@ -72,13 +72,6 @@
 
 <style>
   .secondary {
-    font: inherit;
-    padding: var(--space-2) var(--space-4);
-    border-radius: var(--radius-small);
-    cursor: pointer;
-    background: var(--color-card);
-    color: var(--color-accent);
-    border: 1px solid var(--color-accent);
     min-height: var(--tap-size);
   }
   .error {

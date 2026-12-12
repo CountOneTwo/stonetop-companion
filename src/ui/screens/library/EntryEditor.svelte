@@ -324,25 +324,6 @@
     margin: var(--space-4) 0;
   }
   .primary,
-  .secondary {
-    font: inherit;
-    padding: var(--space-2) var(--space-4);
-    border-radius: var(--radius-small);
-    border: 1px solid var(--color-accent);
-    cursor: pointer;
-  }
-  .primary {
-    background: var(--color-accent);
-    color: var(--color-on-accent);
-  }
-  .primary:disabled {
-    opacity: 0.5;
-    cursor: default;
-  }
-  .secondary {
-    background: var(--color-card);
-    color: var(--color-accent);
-  }
   .adds .secondary {
     padding: var(--space-1) var(--space-2);
   }

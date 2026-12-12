@@ -99,6 +99,85 @@ body {
   -webkit-text-size-adjust: 100%;
 }
 
+/*
+  One look for buttons, fields and boxes (2026-12-12, the user: "the + arcanum button looks different
+  from all other buttons in the app … please make a unified look"). Three kinds of button:
+    .primary   filled brown: the one thing to do (Add, Save, Start)
+    .secondary brown outline: other actions (+ Follower, Reveal, + Arcanum or artifact)
+    .quiet     grey outline: actions to take with care or seldom (Cancel, Remove, Hide again)
+    .link      underlined text, no box: small actions inside running text (Undo, Show all)
+  A button with no class of its own looks like .secondary. Text fields and lists get one plain look,
+  checkboxes and radio buttons the shape of the app's tick boxes (Tick.svelte). All in :where(), so a
+  component that styles its own controls keeps its look.
+*/
+:where(button) {
+  font: inherit;
+}
+:where(button:not([class])),
+:where(button.primary, button.secondary, button.quiet) {
+  padding: var(--space-2) var(--space-4);
+  border: 1px solid var(--color-accent);
+  border-radius: var(--radius-small);
+  background: var(--color-card);
+  color: var(--color-accent);
+  cursor: pointer;
+}
+:where(button.primary) {
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+}
+:where(button.quiet) {
+  border-color: var(--color-line);
+  color: var(--color-ink);
+}
+:where(button.link) {
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--color-accent);
+  text-decoration: underline;
+  cursor: pointer;
+}
+:where(button:disabled) {
+  opacity: 0.5;
+  cursor: default;
+}
+:where(input:not([type='checkbox'], [type='radio'], [type='range'], [type='file'], [type='color']), select, textarea) {
+  font: inherit;
+  color: var(--color-ink);
+  background: var(--color-card);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-small);
+  padding: var(--space-1) var(--space-2);
+}
+:where(input[type='checkbox'], input[type='radio']) {
+  appearance: none;
+  flex: none;
+  width: 1.05rem;
+  height: 1.05rem;
+  margin: 0 0.2em 0 0;
+  border: 2px solid var(--color-accent);
+  border-radius: 3px;
+  background: var(--color-card);
+  vertical-align: middle;
+  cursor: pointer;
+}
+:where(input[type='radio']) {
+  border-radius: 50%;
+}
+:where(input[type='checkbox']:checked, input[type='radio']:checked) {
+  background: var(--color-accent);
+  box-shadow: inset 0 0 0 2px var(--color-card);
+}
+:where(input[type='checkbox']:disabled, input[type='radio']:disabled) {
+  opacity: 0.5;
+  cursor: default;
+}
+:where(button, input, select, textarea, summary):focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
 /* A short word next to an icon button (⧉ Copy), shown on a PC only (step 10.6, decided 2026-12-09). */
 .pc-label {
   display: none;

@@ -169,21 +169,6 @@
     opacity: 0.5;
     cursor: default;
   }
-  .primary {
-    background: var(--color-accent);
-    color: var(--color-on-accent);
-    border: 1px solid var(--color-accent);
-  }
-  .secondary {
-    background: var(--color-card);
-    color: var(--color-accent);
-    border: 1px solid var(--color-accent);
-  }
-  .quiet {
-    background: none;
-    border: 1px solid var(--color-line);
-    color: var(--color-ink);
-  }
   a {
     color: var(--color-accent);
   }
