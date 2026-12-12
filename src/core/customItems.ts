@@ -52,11 +52,11 @@ export const lineReference = (choiceReference: string, optionId: string) => `${c
 /** A write-in line (___) meant for gear: the Inventory's ◇ and small lines, a playbook's own possession, the Crew's. */
 export function isGearLine(block: ChoiceBlock, option: ChoiceOption): boolean {
   if (!option.blank || option.label.en.trim() !== '___') return false
-  return !!option.load || block.id === 'other-small-items' || block.id === 'special-possessions'
+  return !!option.load || block.id === 'other-small-items' || block.id === 'special-possessions' || block.id === 'follower-gear'
 }
 
-/** The line has no load printed: the player says it (a playbook's own special possession). */
-export const loadIsFree = (block: ChoiceBlock, option: ChoiceOption) => !option.load && block.id === 'special-possessions'
+/** The line has no load printed: the player says it (a playbook's own special possession, a follower's gear). */
+export const loadIsFree = (block: ChoiceBlock, option: ChoiceOption) => !option.load && (block.id === 'special-possessions' || block.id === 'follower-gear')
 /** A small item line: no load. */
 export const isSmallLine = (block: ChoiceBlock) => block.id === 'other-small-items'
 

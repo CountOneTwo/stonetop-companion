@@ -6,7 +6,8 @@
 //   - ready-made followers with a box each (Initiates of Danu): only the ones marked;
 //   - one group with its own numbers (Crew).
 import { followerStats } from './companion'
-import { followersCarry, totalLoad, trackMaximum } from './load'
+import { followersCarry, isWeapon, totalLoad, trackMaximum } from './load'
+import { customItemOf, detailsOf, lineReference } from './customItems'
 import { hintEffects, hintsOn } from './insertHints'
 import type { Block, BlockValue, CheckboxBlock, ChoiceBlock, Entry, LocalizedText, StatsBlock, TextBlock, TrackBlock } from './model'
 import { blankTextReference, pickedOptions, repeatCopyPrefix, timesTicked, trackValue, valueReference } from './sheet'
@@ -29,6 +30,8 @@ export type FollowerCard = {
   damageTags: LocalizedText[]
   /** Their tags (traits picked, tags printed, exceptional). */
   tags: LocalizedText[]
+  /** What they carry, the Followers insert's gear lines ("Spear (close, thrown)"). */
+  gear?: LocalizedText[]
   /** The Crew's own load (◇). */
   load?: number
   /** The Crew's individuals: name and tag. */
@@ -229,6 +232,60 @@ function amountIn(label: LocalizedText, unit: RegExp): WhyPart | undefined {
   return { name: { en: name(label.en), ...(label.de ? { de: name(label.de) } : {}) }, amount: Number(match[1].replace('−', '-')) }
 }
 
+/** A follower's Max HP and Armor on the Followers insert, and how they come about. */
+export type RecipeStats = { maxHp?: number; hpWhy: WhyPart[]; armor?: number; armorWhy: WhyPart[]; hpByHand: boolean; armorByHand: boolean }
+
+const asWritten: LocalizedText = { en: 'set by hand', de: 'von Hand gesetzt' }
+
+/**
+ * Max HP and Armor of one follower on the Followers insert (2026-12-12, the user: "why do I need to pick
+ * max health or armor myself"): added up from the picks ("Able-bodied: 6 HP" + "They are large: +4 HP"),
+ * unless a number was set by hand (a follower an arcanum gives comes with its own).
+ */
+export function recipeStats(entry: Entry, repeat: Extract<Block, { type: 'repeat' }>, values: Record<string, BlockValue>, prefix: string): RecipeStats {
+  const value = (id: string) => values[valueReference(entry.id, id, prefix)]
+  const choice = (id: string) => repeat.blocks.find((b): b is ChoiceBlock => b.type === 'choice' && b.id === id)
+  const parts = (ids: string[], unit: RegExp) =>
+    ids.flatMap((id) => {
+      const block = choice(id)
+      return block ? pickedLabels(entry, block, values, prefix).flatMap((label) => amountIn(label, unit) ?? []) : []
+    })
+  const hpParts = parts(['hp-base', 'hp-extra'], /HP/)
+  const armorParts = parts(['armor-base', 'armor-extra'], /(armor|Rüstung)/)
+  const byHand = trackValue(value('max-hp'), { id: 'max-hp', type: 'track', label: same(''), style: 'number' })
+  const armorText = typeof value('armor') === 'string' ? (value('armor') as string).trim() : ''
+  const armorWritten = /^\d+$/.test(armorText) ? Number(armorText) : undefined
+  const total = (list: WhyPart[]) => list.reduce((sum, part) => sum + part.amount, 0)
+  return {
+    maxHp: byHand > 0 ? byHand : hpParts.length ? Math.max(1, total(hpParts)) : undefined,
+    hpWhy: byHand > 0 ? [{ name: asWritten, amount: byHand }] : hpParts,
+    armor: armorWritten ?? (armorParts.length ? total(armorParts) : undefined),
+    armorWhy: armorWritten !== undefined ? [{ name: asWritten, amount: armorWritten }] : armorParts,
+    hpByHand: byHand > 0,
+    armorByHand: armorWritten !== undefined,
+  }
+}
+
+/** The Max HP and Armor of the follower at a prefix, if the entry is the Followers insert. */
+export function recipeStatsAt(entry: Entry | undefined, values: Record<string, BlockValue>, prefix: string): RecipeStats | undefined {
+  const repeat = entry?.blocks.find((b) => b.type === 'repeat' && b.id === 'followers')
+  return entry && prefix && repeat?.type === 'repeat' ? recipeStats(entry, repeat, values, prefix) : undefined
+}
+
+/** A gear item's details without markup or the brackets around them. */
+const bare = (html: string) => plain(html).replace(/^\(\s*|\s*\)$/g, '')
+
+/** The things written on a follower's gear lines, each with its tags ("Spear", "close, thrown"). */
+function followerGear(entry: Entry, values: Record<string, BlockValue>, prefix: string): { name: LocalizedText; tags?: LocalizedText }[] {
+  const reference = valueReference(entry.id, 'follower-gear', prefix)
+  return [1, 2, 3, 4, 5].flatMap((n) => {
+    const item = customItemOf(values, lineReference(reference, `line-${n}`))
+    if (!item?.name.trim()) return []
+    const details = detailsOf(item)
+    return [{ name: same(item.name.trim()), ...(details ? { tags: { en: bare(details.en), ...(details.de ? { de: bare(details.de) } : {}) } } : {}) }]
+  })
+}
+
 /**
  * The Followers insert (2026-12-12, the user): as many followers as written up, each by the book's
  * recipe. Max HP and armor are what the questions give (the parts in `why`), unless written by hand;
@@ -246,17 +303,19 @@ function recipeCards(entry: Entry, repeat: Extract<Block, { type: 'repeat' }>, v
       return choice ? pickedLabels(entry, choice, values, prefix) : []
     }
     const ticked = (id: string) => timesTicked(value(id)) > 0
-    const parts = (ids: string[], unit: RegExp) => ids.flatMap((id) => picked(id).flatMap((label) => amountIn(label, unit) ?? []))
-    const hpParts = parts(['hp-base', 'hp-extra'], /HP/)
-    const armorParts = parts(['armor-base', 'armor-extra'], /(armor|Rüstung)/)
-    const byHand = trackValue(value('max-hp'), { id: 'max-hp', type: 'track', label: same(''), style: 'number' })
-    const armorWritten = /^\d+$/.test(written('armor')) ? Number(written('armor')) : undefined
-    const total = (list: WhyPart[]) => list.reduce((sum, part) => sum + part.amount, 0)
-    const maxHp = byHand > 0 ? byHand : hpParts.length ? Math.max(1, total(hpParts)) : undefined
-    const weaponText = written('damage')
+    const stats = recipeStats(entry, repeat, values, prefix)
+    const maxHp = stats.maxHp
+    const gear = followerGear(entry, values, prefix)
+    // The weapon written, or else the first weapon among their gear, with its tags.
+    const gearWeapon = gear.find((thing) => thing.tags && isWeapon(`(${thing.tags.en})`))
+    const weaponText = written('damage') || (gearWeapon ? `${gearWeapon.name.en} (${gearWeapon.tags?.en ?? ''})` : '')
     const die = /\bd\d+(?:[+-]\d+)?/.exec(plain(picked('damage-die')[0]?.en ?? ''))?.[0] ?? /\b\d*d\d+(?:[+-]\d+)?/i.exec(weaponText)?.[0]
     const weapon = weaponText.replace(/\b\d*d\d+(?:[+-]\d+)?/i, '').replace(/\s*\(.*$/, '').trim()
-    const weaponTags = (/\(([^)]*)\)/.exec(weaponText)?.[1] ?? '').split(',').map((w) => w.trim()).filter(Boolean)
+    const writtenTags = (/\(([^)]*)\)/.exec(weaponText)?.[1] ?? '').split(',').map((w) => w.trim()).filter(Boolean).map(same)
+    const weaponTags = written('damage') || !gearWeapon?.tags ? writtenTags : gearTags(gearWeapon.tags)
+    // Range ticked on the form, before the tags written with the weapon (none twice).
+    const range = picked('range')
+    const damageTags = [...range, ...weaponTags.filter((tag) => !range.some((r) => r.en === tag.en || r.de === tag.en))]
     const tags = [...picked('useful-tags'), ...picked('problematic-tags'), ...picked('mixed-tags')]
     // What was written as tags before the lists (one line, commas).
     for (const word of written('tags').split(',').map((w) => w.trim()).filter(Boolean)) tags.push(same(word))
@@ -266,7 +325,7 @@ function recipeCards(entry: Entry, repeat: Extract<Block, { type: 'repeat' }>, v
     const instinct = picked('instinct')[0] ?? (typeof value('instinct') === 'string' && written('instinct') ? same(written('instinct')) : undefined)
     const cost = picked('cost')[0] ?? (typeof value('cost') === 'string' && written('cost') ? same(written('cost')) : undefined)
     const moves = written('moves').split(/\r?\n/).map((line) => line.replace(/^[•*-]\s*/, '').trim()).filter(Boolean).map(same)
-    if (!name && !tags.length && !maxHp && !die && !instinct && !cost) continue
+    if (!name && !tags.length && !maxHp && !die && !instinct && !cost && !gear.length) continue
     const hp = find(repeat.blocks, 'hp', 'track')
     cards.push({
       key: prefix,
@@ -275,23 +334,31 @@ function recipeCards(entry: Entry, repeat: Extract<Block, { type: 'repeat' }>, v
       name: name ? same(name) : { en: `Follower ${n + 1}`, de: `Gefolgsmann ${n + 1}` },
       hp: hp && { ...hp, ...(maxHp !== undefined ? { maximum: maxHp } : {}) },
       loyalty: find(repeat.blocks, 'loyalty', 'track'),
-      armor: armorWritten ?? (armorParts.length ? total(armorParts) : undefined),
+      armor: stats.armor,
       damage: die,
       weapons: weapon ? [same(weapon)] : [],
-      damageTags: weaponTags.map(same),
+      damageTags,
+      ...(gear.length ? { gear: gear.map((thing) => (thing.tags ? { en: `${thing.name.en} (${thing.tags.en})`, de: `${thing.name.en} (${thing.tags.de ?? thing.tags.en})` } : thing.name)) } : {}),
       tags,
       individuals: [],
       instinct,
       moves,
       cost,
       why: {
-        hp: byHand > 0 ? [{ name: { en: 'as written', de: 'wie eingetragen' }, amount: byHand }] : hpParts,
-        armor: armorWritten !== undefined ? [{ name: { en: 'as written', de: 'wie eingetragen' }, amount: armorWritten }] : armorParts,
+        hp: stats.hpWhy,
+        armor: stats.armorWhy,
         damage: { printed: die, moves: [] },
       },
     })
   }
   return cards
+}
+
+/** A gear item's tags, each on its own ("close, thrown" → "close", "thrown"). */
+function gearTags(tags: LocalizedText): LocalizedText[] {
+  const en = tags.en.split(',').map((w) => w.trim()).filter(Boolean)
+  const de = (tags.de ?? tags.en).split(',').map((w) => w.trim())
+  return en.map((word, i) => ({ en: word, de: de[i] || word }))
 }
 
 /** The follower cards an insert gives, for the Sheet tab; none if it has no followers (or none picked yet). */

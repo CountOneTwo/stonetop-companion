@@ -491,16 +491,16 @@
               "id": "hp-base",
               "type": "choice",
               "label": {
-                "en": "<b>How resilient are they?</b> (pick 1)",
-                "de": "<b>Wie widerstandsfähig ist er?</b> (wähle 1)"
+                "en": "How resilient are they?",
+                "de": "Wie widerstandsfähig ist er?"
               },
               "pick": 1,
               "options": [
                 {
                   "id": "weak-frail-soft",
                   "label": {
-                    "en": "Weak /frail /soft: 3 HP",
-                    "de": "Schwach /gebrechlich /weich: 3 HP"
+                    "en": "Weak/frail/soft: 3 HP",
+                    "de": "Schwach/gebrechlich/weich: 3 HP"
                   }
                 },
                 {
@@ -513,8 +513,8 @@
                 {
                   "id": "tough-strong-hard",
                   "label": {
-                    "en": "Tough /strong /hard: 9 HP",
-                    "de": "Zäh /stark /hart: 9 HP"
+                    "en": "Tough/strong/hard: 9 HP",
+                    "de": "Zäh/stark/hart: 9 HP"
                   }
                 }
               ]
@@ -523,23 +523,23 @@
               "id": "hp-extra",
               "type": "choice",
               "label": {
-                "en": "<b>What else applies?</b> (pick all that do)",
-                "de": "<b>Was trifft sonst noch zu?</b> (wähle alles Zutreffende)"
+                "en": "What else applies?",
+                "de": "Was trifft sonst noch zu?"
               },
               "pick": 3,
               "options": [
                 {
                   "id": "they-are-tiny",
                   "label": {
-                    "en": "They are <i>tiny< /i>: −2 HP",
-                    "de": "Er ist <i>winzig< /i>: −2 HP"
+                    "en": "They are <i>tiny</i>: −2 HP",
+                    "de": "Er ist <i>winzig</i>: −2 HP"
                   }
                 },
                 {
                   "id": "they-are-large",
                   "label": {
-                    "en": "They are <i>large< /i>: +4 HP",
-                    "de": "Er ist <i>groß< /i>: +4 HP"
+                    "en": "They are <i>large</i>: +4 HP",
+                    "de": "Er ist <i>groß</i>: +4 HP"
                   }
                 },
                 {
@@ -555,8 +555,8 @@
               "id": "max-hp",
               "type": "track",
               "label": {
-                "en": "Max. HP, if not as above",
-                "de": "Max. HP, falls nicht wie oben"
+                "en": "Max. HP",
+                "de": "Max. HP"
               },
               "style": "number"
             },
@@ -573,8 +573,8 @@
               "id": "armor-base",
               "type": "choice",
               "label": {
-                "en": "<b>What protects them?</b> (pick 1)",
-                "de": "<b>Was schützt ihn?</b> (wähle 1)"
+                "en": "What protects them?",
+                "de": "Was schützt ihn?"
               },
               "pick": 1,
               "options": [
@@ -619,16 +619,16 @@
               "id": "armor-extra",
               "type": "choice",
               "label": {
-                "en": "<b>What else applies?</b> (pick all that do)",
-                "de": "<b>Was trifft sonst noch zu?</b> (wähle alles Zutreffende)"
+                "en": "What else applies?",
+                "de": "Was trifft sonst noch zu?"
               },
               "pick": 4,
               "options": [
                 {
                   "id": "they-are-tiny",
                   "label": {
-                    "en": "They are <i>tiny< /i>: +1 armor",
-                    "de": "Er ist <i>winzig< /i>: +1 Rüstung"
+                    "en": "They are <i>tiny</i>: +1 armor",
+                    "de": "Er ist <i>winzig</i>: +1 Rüstung"
                   }
                 },
                 {
@@ -658,16 +658,16 @@
               "id": "armor",
               "type": "fill-in",
               "label": {
-                "en": "Armor, if not as above",
-                "de": "Rüstung, falls nicht wie oben"
+                "en": "Armor",
+                "de": "Rüstung"
               }
             },
             {
               "id": "damage-die",
               "type": "choice",
               "label": {
-                "en": "<b>How dangerous are they?</b> (pick 1)",
-                "de": "<b>Wie gefährlich ist er?</b> (wähle 1)"
+                "en": "How dangerous are they?",
+                "de": "Wie gefährlich ist er?"
               },
               "pick": 1,
               "options": [
@@ -698,9 +698,62 @@
               "id": "damage",
               "type": "fill-in",
               "label": {
-                "en": "Weapon (range and tags from their gear)",
-                "de": "Waffe (Reichweite und Eigenschaften aus der Ausrüstung)"
+                "en": "Weapon",
+                "de": "Waffe"
               }
+            },
+            {
+              "id": "range",
+              "type": "choice",
+              "label": {
+                "en": "Range",
+                "de": "Reichweite"
+              },
+              "pick": 6,
+              "options": [
+                {
+                  "id": "hand",
+                  "label": {
+                    "en": "<i>hand</i>",
+                    "de": "<i>Hand</i>"
+                  }
+                },
+                {
+                  "id": "close",
+                  "label": {
+                    "en": "<i>close</i>",
+                    "de": "<i>nah</i>"
+                  }
+                },
+                {
+                  "id": "reach",
+                  "label": {
+                    "en": "<i>reach</i>",
+                    "de": "<i>Reichweite</i>"
+                  }
+                },
+                {
+                  "id": "near",
+                  "label": {
+                    "en": "<i>near</i>",
+                    "de": "<i>kurz</i>"
+                  }
+                },
+                {
+                  "id": "far",
+                  "label": {
+                    "en": "<i>far</i>",
+                    "de": "<i>fern</i>"
+                  }
+                },
+                {
+                  "id": "thrown",
+                  "label": {
+                    "en": "<i>thrown</i>",
+                    "de": "<i>Wurfwaffe</i>"
+                  }
+                }
+              ]
             },
             {
               "id": "instinct",
@@ -860,11 +913,63 @@
               "maximum": 3
             },
             {
-              "id": "gear",
-              "type": "fill-in",
+              "id": "follower-gear",
+              "type": "choice",
               "label": {
                 "en": "Gear",
                 "de": "Ausrüstung"
+              },
+              "pick": 5,
+              "followersOwn": true,
+              "options": [
+                {
+                  "id": "line-1",
+                  "label": {
+                    "en": "___",
+                    "de": "___"
+                  },
+                  "blank": true
+                },
+                {
+                  "id": "line-2",
+                  "label": {
+                    "en": "___",
+                    "de": "___"
+                  },
+                  "blank": true
+                },
+                {
+                  "id": "line-3",
+                  "label": {
+                    "en": "___",
+                    "de": "___"
+                  },
+                  "blank": true
+                },
+                {
+                  "id": "line-4",
+                  "label": {
+                    "en": "___",
+                    "de": "___"
+                  },
+                  "blank": true
+                },
+                {
+                  "id": "line-5",
+                  "label": {
+                    "en": "___",
+                    "de": "___"
+                  },
+                  "blank": true
+                }
+              ]
+            },
+            {
+              "id": "gear",
+              "type": "fill-in",
+              "label": {
+                "en": "Other gear",
+                "de": "Weitere Ausrüstung"
               },
               "multiline": true
             },

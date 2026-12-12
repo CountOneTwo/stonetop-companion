@@ -64,6 +64,7 @@
     </ul>
   {/if}
   {#if card.rites}<p class="tags"><strong>{t('follower.rites')}</strong> {textIn(card.rites, bookLanguage())}</p>{/if}
+  {#if card.gear?.length}<p class="tags"><strong>{t('follower.gear')}</strong> {card.gear.map((thing) => textIn(thing, bookLanguage())).join('; ')}</p>{/if}
   {#if card.loyalty}
     <p class="tags">
       <strong>{t('follower.cost')}</strong>

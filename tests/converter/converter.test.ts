@@ -577,7 +577,16 @@ describe('inserts', () => {
     const repeat = followers.blocks[0] as RepeatBlock
     expect(followers.blocks).toHaveLength(1)
     expect(repeat.type).toBe('repeat')
-    expect(repeat.blocks.map((b) => b.id)).toEqual(['name', 'tags-hint', 'useful-tags', 'problematic-tags', 'mixed-tags', 'tags', 'exceptional', 'group', 'hp-base', 'hp-extra', 'max-hp', 'hp', 'armor-base', 'armor-extra', 'armor', 'damage-die', 'damage', 'instinct', 'moves', 'cost', 'loyalty', 'gear', 'notes'])
+    expect(repeat.blocks.map((b) => b.id)).toEqual(['name', 'tags-hint', 'useful-tags', 'problematic-tags', 'mixed-tags', 'tags', 'exceptional', 'group', 'hp-base', 'hp-extra', 'max-hp', 'hp', 'armor-base', 'armor-extra', 'armor', 'damage-die', 'damage', 'range', 'instinct', 'moves', 'cost', 'loyalty', 'follower-gear', 'gear', 'notes'])
+    // The questions without "(pick 1)" or markup; the answers as printed ("Weak/frail/soft"), tags closed.
+    const hpBase = repeat.blocks.find((b) => b.id === 'hp-base') as ChoiceBlock
+    expect(hpBase.label.en).toBe('How resilient are they?')
+    expect(hpBase.options[0].label.en).toBe('Weak/frail/soft: 3 HP')
+    const hpExtra = repeat.blocks.find((b) => b.id === 'hp-extra') as ChoiceBlock
+    expect(hpExtra.options[1].label.de).toBe('Er ist <i>groß</i>: +4 HP')
+    const range = repeat.blocks.find((b) => b.id === 'range') as ChoiceBlock
+    expect(range.options.map((o) => o.id)).toEqual(['hand', 'close', 'reach', 'near', 'far', 'thrown'])
+    expect(repeat.blocks.find((b) => b.id === 'follower-gear')).toMatchObject({ type: 'choice', followersOwn: true })
   })
 })
 

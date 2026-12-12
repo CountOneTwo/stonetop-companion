@@ -4,6 +4,8 @@
 -->
 <script lang="ts">
   import { followerStats, isFollowerHp } from '../../core/companion'
+  import { recipeStatsAt } from '../../core/followers'
+  import RecipeStatView from './RecipeStatView.svelte'
   import type { Block } from '../../core/model'
   import CheckboxView from './CheckboxView.svelte'
   import ChoiceView from './ChoiceView.svelte'
@@ -23,6 +25,8 @@
   let { block, entryId, prefix = '' }: { block: Block; entryId: string; prefix?: string } = $props()
   const sheet = useSheet()
   const stats = $derived(isFollowerHp(block) && !prefix ? followerStats(sheet.entry(entryId), sheet.values) : undefined)
+  /** A follower on the Followers insert: its Max HP and Armor worked out from the picks. */
+  const recipe = $derived(prefix && ['hp', 'max-hp', 'armor'].includes(block.id) ? recipeStatsAt(sheet.entry(entryId), sheet.values, prefix) : undefined)
 </script>
 
 <!-- One block that can't be drawn (e.g. a value of the wrong kind from an old file) leaves the rest of the sheet as it is (review 2026-12-09, finding 5). -->
@@ -35,6 +39,10 @@
   <ChoiceView {block} {entryId} {prefix} />
 {:else if block.type === 'track' && block.id === 'xp' && !prefix && sheet.entry(entryId)?.kind === 'playbook'}
   <XpTrack playbook={sheet.entry(entryId)!} />
+{:else if recipe && block.type === 'track' && block.id === 'hp'}
+  <TrackView block={{ ...block, ...(recipe.maxHp !== undefined ? { maximum: recipe.maxHp } : {}) }} {entryId} {prefix} />
+{:else if recipe && (block.id === 'max-hp' || block.id === 'armor')}
+  <RecipeStatView {block} {entryId} {prefix} stats={recipe} />
 {:else if block.type === 'track' && stats}
   <FollowerHpView {block} {entryId} {prefix} {stats} />
 {:else if block.type === 'track'}

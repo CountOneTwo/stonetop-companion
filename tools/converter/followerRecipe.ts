@@ -6,12 +6,14 @@
 // src/core/followers.ts adds up. Read from the chapter in both languages, paired by order.
 import type { Block, ChoiceBlock, ChoiceOption, LocalizedText } from '../../src/core/model'
 import { slug } from './inline'
+import { knownTags } from '../../src/core/customItems'
 
 type Language = 'en' | 'de'
 const words = {
   en: { tags: 'H2\tTag examples', instinct: 'H2\t6\tInstinct', cost: 'H2\t8\tCost', groups: ['Useful', 'Problematic', 'Mixed'] },
   de: { tags: 'H2\tBeispiele für Eigenschaften', instinct: 'H2\t6\tInstinkt', cost: 'H2\t8\tPreis', groups: ['Nützliche', 'Problematische', 'Zwiespältige'] },
 }
+const rangeTags = knownTags.filter((tag) => tag.range)
 const plain = (html: string) => html.replace(/<[^>]+>/g, '').trim()
 
 /** The lines after a heading, up to the next heading. */
@@ -75,17 +77,18 @@ export function followerFields(enText: string, deText: string): Block[] {
   const table = (n: number, id: string, pick: number): ChoiceBlock => {
     const e = enTables[n]
     const d = deTables[n]
-    const spaced = (label: string) => label.replace(/\s*\/\s*/g, ' / ')
+    // "Weak/frail/soft" as printed; the question without its "(pick 1)": the count is shown beside it.
+    const question = (text: string) => plain(text).replace(/\s*\([^)]*\)\s*$/, '')
     const amount = (value: string, unit: string) => (unit ? `${value.replace('-', '−')} ${unit}` : value)
     return {
       id,
       type: 'choice',
-      label: { en: e.question.replace('dagerous', 'dangerous'), de: d.question },
+      label: { en: question(e.question).replace('dagerous', 'dangerous'), de: question(d.question) },
       pick,
       // "Pick all that do": as many as apply, so no count to settle on first.
       options: e.rows.map(([label, value], i) => ({
         id: slug(plain(label)),
-        label: { en: `${spaced(label)}: ${amount(value, e.unit === 'damage' ? '' : e.unit === 'hp' ? 'HP' : 'armor')}`, de: `${spaced(d.rows[i]?.[0] ?? label)}: ${amount(d.rows[i]?.[1] ?? value, unitDe[e.unit])}` },
+        label: { en: `${label}: ${amount(value, e.unit === 'damage' ? '' : e.unit === 'hp' ? 'HP' : 'armor')}`, de: `${d.rows[i]?.[0] ?? label}: ${amount(d.rows[i]?.[1] ?? value, unitDe[e.unit])}` },
       })),
     }
   }
@@ -106,18 +109,38 @@ export function followerFields(enText: string, deText: string): Block[] {
     { id: 'group', type: 'checkbox', label: { en: '<i>group</i>', de: '<i>Gruppe</i>' } },
     table(0, 'hp-base', 1),
     table(1, 'hp-extra', 3),
-    { id: 'max-hp', type: 'track', label: { en: 'Max. HP, if not as above', de: 'Max. HP, falls nicht wie oben' }, style: 'number' },
+    // Worked out from the picks above (src/core/followers.ts recipeStats); set by hand only where a
+    // follower comes with its own numbers (an arcanum's), shown as the worked-out line on the sheet.
+    { id: 'max-hp', type: 'track', label: { en: 'Max. HP', de: 'Max. HP' }, style: 'number' },
     { id: 'hp', type: 'track', label: { en: 'HP', de: 'HP' }, style: 'number' },
     table(2, 'armor-base', 1),
     table(3, 'armor-extra', 4),
-    { id: 'armor', type: 'fill-in', label: { en: 'Armor, if not as above', de: 'Rüstung, falls nicht wie oben' } },
+    { id: 'armor', type: 'fill-in', label: { en: 'Armor', de: 'Rüstung' } },
     table(4, 'damage-die', 1),
-    { id: 'damage', type: 'fill-in', label: { en: 'Weapon (range and tags from their gear)', de: 'Waffe (Reichweite und Eigenschaften aus der Ausrüstung)' } },
+    { id: 'damage', type: 'fill-in', label: { en: 'Weapon', de: 'Waffe' } },
+    // The range tags as on the gear (Book I p. 21), to tick (2026-12-12, the user).
+    {
+      id: 'range',
+      type: 'choice',
+      label: { en: 'Range', de: 'Reichweite' },
+      pick: rangeTags.length,
+      options: rangeTags.map((tag) => ({ id: slug(tag.en), label: { en: `<i>${tag.en}</i>`, de: `<i>${tag.de}</i>` } })),
+    },
     exampleChoice('instinct', { en: 'Instinct: what they do that causes trouble', de: 'Instinkt: was er tut, das Ärger macht' }, bullets(en, words.en.instinct), bullets(de, words.de.instinct), 1, blankOption('___', '___')),
     { id: 'moves', type: 'fill-in', label: { en: 'Moves (optional, up to 3): "The follower can/will ___"', de: 'Spielzüge (optional, bis zu 3): „Der Gefolgsmann kann/wird ___“' }, multiline: true },
     exampleChoice('cost', { en: 'Cost: what keeps them following you', de: 'Preis: was ihn dir folgen lässt' }, bullets(en, words.en.cost), bullets(de, words.de.cost), 1, blankOption('___', '___')),
     { id: 'loyalty', type: 'track', label: { en: 'Loyalty', de: 'Loyalität' }, style: 'boxes', maximum: 3 },
-    { id: 'gear', type: 'fill-in', label: { en: 'Gear', de: 'Ausrüstung' }, multiline: true },
+    // Their own gear, on lines written with the item editor like the Inventory's (2026-12-12, the user:
+    // "assign actual gear to them"); theirs, not the character's load (followersOwn).
+    {
+      id: 'follower-gear',
+      type: 'choice',
+      label: { en: 'Gear', de: 'Ausrüstung' },
+      pick: 5,
+      followersOwn: true,
+      options: [1, 2, 3, 4, 5].map((n) => ({ id: `line-${n}`, label: { en: '___', de: '___' }, blank: true })),
+    },
+    { id: 'gear', type: 'fill-in', label: { en: 'Other gear', de: 'Weitere Ausrüstung' }, multiline: true },
     { id: 'notes', type: 'fill-in', label: { en: 'Notes', de: 'Notizen' }, multiline: true },
   ]
 }

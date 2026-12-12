@@ -4,7 +4,7 @@ import type { Entry } from '../../src/core/model'
 import { arcanumMoves } from '../../src/core/arcana'
 import { createCharacter } from '../../src/core/characters'
 import { addFollower, followerOffer, followersInsertId, hasFollowerFrom } from '../../src/core/followerMaking'
-import { followerCards, followersOf, isFollowerSheet } from '../../src/core/followers'
+import { followerCards, followersOf, isFollowerSheet, recipeStatsAt } from '../../src/core/followers'
 
 const files = import.meta.glob<{ entries: Entry[] }>('../../src/content/book*/*.json', { eager: true, import: 'default' })
 const all = Object.values(files).flatMap((f) => f.entries)
@@ -48,6 +48,32 @@ describe('the Followers insert', () => {
     expect(card.damageTags[0].en).toBe('near')
     expect(card.cost?.en).toBe('recognition')
     expect(card.tags.find((t) => t.en === 'archer')?.de).toBe('Bogenschütze')
+  })
+  it('works out Max HP and Armor without a number to type, unless one is set by hand', () => {
+    const values = { 'insert/followers#followers': 1, [`${P}hp-base`]: ['able-bodied'], [`${P}hp-extra`]: ['they-are-large'], [`${P}armor-base`]: ['leathers-or-thick-hide'] }
+    const stats = recipeStatsAt(followers, values, 'followers[0]/')!
+    expect(stats).toMatchObject({ maxHp: 10, armor: 1, hpByHand: false, armorByHand: false })
+    expect(stats.hpWhy.map((p) => [p.name?.en, p.amount])).toEqual([['Able-bodied', 6], ['They are large', 4]])
+    expect(recipeStatsAt(followers, { ...values, [`${P}max-hp`]: 8, [`${P}armor`]: '3' }, 'followers[0]/')).toMatchObject({ maxHp: 8, armor: 3, hpByHand: true, armorByHand: true })
+    expect(recipeStatsAt(followers, values, '')).toBeUndefined()
+  })
+  it('takes range ticked and gear written: the weapon from the gear when none is written', () => {
+    const values = {
+      'insert/followers#followers': 1,
+      [`${P}name`]: 'Bera',
+      [`${P}range`]: ['close'],
+      [`${P}follower-gear/line-1:text`]: 'Spear',
+      [`${P}follower-gear/line-1:tags`]: ['close', 'thrown'],
+      [`${P}follower-gear/line-2:text`]: 'Rope',
+    }
+    const [card] = followerCards(followers, values, entryOf)
+    expect(card.weapons.map((w) => w.en)).toEqual(['Spear'])
+    expect(card.damageTags.map((t) => t.en)).toEqual(['close', 'thrown'])
+    expect(card.damageTags[1].de).toBe('Wurfwaffe')
+    expect(card.gear?.map((g) => g.en)).toEqual(['Spear (close, thrown)', 'Rope'])
+    // Written weapon and range together; the range not twice.
+    const [written] = followerCards(followers, { ...values, [`${P}damage`]: 'bow (near, close)' }, entryOf)
+    expect(written.damageTags.map((t) => t.en)).toEqual(['close', 'near'])
   })
   it('shows its followers on the GM overview, HP stored per follower', () => {
     const values = { 'insert/followers#followers': 2, [`${P}name`]: 'A', 'insert/followers#followers[1]/name': 'B', 'insert/followers#followers[1]/hp-base': ['tough-strong-hard'], 'insert/followers#followers[1]/hp': 4 }
