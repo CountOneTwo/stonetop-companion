@@ -210,15 +210,15 @@
   /** The categories listed: the ones shown, and while searching every one (hidden ones marked). */
   const listed = $derived(categories.filter((c) => !hidden.includes(c.id) || search.trim() !== ''))
   /** A category's moves that match the search; the character's own: taken, then (unless taken only) untaken. */
-  function split(category: MoveCategory): { taken: Entry[]; rest: Entry[]; rules?: Entry } {
+  function split(category: MoveCategory): { taken: Entry[]; rest: Entry[]; rules: Entry[] } {
     const entries = category.entryIds.map(getEntry).filter((e) => e !== undefined).filter((e) => matchesSearch(e, search, bookLanguage()))
-    if (!category.own) return { taken: [], rest: entries }
+    if (!category.own) return { taken: [], rest: entries, rules: [] }
     const held = category.arcanum
-    const rules = held ? arcanumMoves(held.entry, !!held.item.revealed, getEntry).rules : undefined
+    const rules = held ? arcanumMoves(held.entry, !!held.item.revealed, getEntry).rules.filter((r) => matchesSearch(r, search, bookLanguage())) : []
     return {
       taken: entries.filter(isTaken),
       rest: takenOnly ? [] : entries.filter((e) => !isTaken(e)),
-      ...(rules && matchesSearch(rules, search, bookLanguage()) ? { rules } : {}),
+      rules,
     }
   }
 </script>
@@ -279,7 +279,7 @@
 {:else if categoryOf(id) && listed.includes(categoryOf(id)!)}
   {@const category = categoryOf(id)!}
   {@const { taken, rest, rules } = split(category)}
-  {#if taken.length || rest.length || rules || (category.arcanum && !search.trim())}
+  {#if taken.length || rest.length || rules.length || (category.arcanum && !search.trim())}
   <section>
     <h3>
       <span class="title">{titleOf(category)}</span>
@@ -308,7 +308,7 @@
 {/if}
 {/each}
 
-{#if search.trim() && !backgroundShown && listed.every((c) => { const { taken, rest, rules } = split(c); return !taken.length && !rest.length && !rules })}
+{#if search.trim() && !backgroundShown && listed.every((c) => { const { taken, rest, rules } = split(c); return !taken.length && !rest.length && !rules.length })}
   <p class="none">{t('moves.noMatch')}</p>
 {/if}
 

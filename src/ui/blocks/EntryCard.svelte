@@ -19,11 +19,13 @@
 <script lang="ts">
   import type { CheckboxBlock, Entry, RollBlock } from '../../core/model'
   import { timesTicked, valueReference } from '../../core/sheet'
-  import { shownName } from '../../core/arcana'
+  import { ruleOwner, shownName } from '../../core/arcana'
+  import { givesFollower } from '../../core/followerMaking'
   import { t } from '../../texts/texts'
   import { notes } from '../notes.svelte'
   import BlockList from './BlockList.svelte'
   import { useFold } from './foldContext'
+  import FollowerOfferButton from './FollowerOfferButton.svelte'
   import { useHidden } from './hiddenContext'
   import BookText from './BookText.svelte'
   import CheckboxView from './CheckboxView.svelte'
@@ -91,6 +93,10 @@
       {/if}
       <div class="body">
         {#if isTabled(entry)}<PlaceBody entry={{ ...entry, blocks: rest }} {picks} onpicks={keepPicks} />{:else}<BlockList blocks={rest} entryId={valuesId} owner={part?.owner ?? ''} />{/if}
+        {#if sheet.addFollower && taken && (entry.kind === 'move' || entry.kind === 'arcanum') && entry.blocks.some(givesFollower)}
+          {@const giver = entry.tags.includes('arcanum-rule') ? sheet.entry(ruleOwner(entry.id)) : entry}
+          {#if giver}<FollowerOfferButton entry={giver} />{/if}
+        {/if}
         {#if entry.id === 'move/seasons-change' && sheet.campaignId}
           <!-- Seasons Change as a flow (9.8), for the campaign's steading. -->
           <p class="seasons"><button type="button" onclick={() => (seasonsOpen = true)}>🍂 {t('seasons.button')}</button></p>

@@ -109,19 +109,32 @@ describe('an arcanum’s moves for the Moves tab', () => {
     expect(after.moves.map((m) => m.name.en)).toEqual(expect.arrayContaining(['Inflame', 'Burning Hatred', 'Fanning the Flames']))
     expect(after.more).toBe(false)
   })
-  it('a minor arcanum: its rolling rules, under the name it goes by', () => {
+  it('a minor arcanum: each rule a card named by its trigger, the hidden side’s once revealed', () => {
     const sinkhole = entry('arcanum/aalz-galts-sudden-sinkhole')!
-    expect(arcanumMoves(sinkhole, false, entry)).toMatchObject({ moves: [], more: true })
-    expect(arcanumMoves(sinkhole, false, entry).rules).toBeUndefined()
-    const rules = arcanumMoves(sinkhole, true, entry).rules!
-    expect(rules.name.en).toBe(sinkhole.name.en)
-    expect(rules.blocks.some((b) => b.type === 'roll')).toBe(true)
+    const before = arcanumMoves(sinkhole, false, entry)
+    expect(before).toMatchObject({ moves: [], more: true })
+    expect(before.rules.map((r) => r.name.en)).toEqual(['Enter the dormitory'])
+    const rules = arcanumMoves(sinkhole, true, entry).rules
+    expect(rules.map((r) => r.name.en)).toEqual(['Enter the dormitory', 'Sing a rumbling note and focus your will upon a point of earth or stone'])
+    expect(rules[1].blocks.some((b) => b.type === 'roll')).toBe(true)
+    expect(rules[1].id).toBe(`${sinkhole.id}#rule-2`)
   })
   it('keeps a hold’s boxes with its rule (Noruba’s Acumen)', () => {
-    const rules = arcanumMoves(entry('arcanum/norubas-ice-sphere')!, false, entry).rules!
-    expect(rules.blocks.some((b) => b.id === 'acumen')).toBe(true)
+    const rules = arcanumMoves(entry('arcanum/norubas-ice-sphere')!, false, entry).rules
+    const gaze = rules.find((r) => r.blocks.some((b) => b.id === 'acumen'))!
     // its trigger stands before the roll: "When you gaze deeply into the Ice Sphere …"
-    expect(rules.blocks[0].type === 'text' && rules.blocks[0].text.en).toMatch(/^When you <b><i>gaze deeply/)
+    expect(gaze.blocks[0].type === 'text' && gaze.blocks[0].text.en).toMatch(/^When you <b><i>gaze deeply/)
+    expect(gaze.blocks.some((b) => b.id === 'marks')).toBe(true)
+  })
+  it('has the cracked flute’s practice, unlock and dance (2026-12-12, the user)', () => {
+    const flute = entry('arcanum/dancing-wind-spirit')!
+    const before = arcanumMoves(flute, false, entry).rules
+    expect(before).toHaveLength(2)
+    expect(before[0].blocks.map((b) => b.type)).toEqual(expect.arrayContaining(['roll', 'results', 'track']))
+    expect(before[0].name.de).toBeTruthy()
+    const after = arcanumMoves(flute, true, entry).rules
+    expect(after).toHaveLength(3)
+    expect(after[2].blocks.some((b) => b.type === 'stats')).toBe(false)
   })
 })
 

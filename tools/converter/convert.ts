@@ -20,6 +20,7 @@ import { convertMonsters } from './monsters'
 import { addSites, convertPlace, finishPlace, linkMentions } from './places'
 import { asLore } from './lore'
 import { artifactEntries } from './artifacts'
+import { followerFields } from './followerRecipe'
 import { convertPlaybook } from './playbook'
 import { renderPreview } from './preview'
 import { Translator } from './translate'
@@ -93,6 +94,14 @@ export function convertAll(readSource: (path: string) => string): { outputs: Map
   const inserts = insertFiles.map((name) => ({ name, ...convertInsert(readSource(`book1/${name}.txt`), `book1/${name}.txt`, playbookCorrections[name]) }))
   const followerSheets = followerSheetFiles.map((name) => ({ name, ...convertFollowerSheet(readSource(`book1/${name}.txt`), `book1/${name}.txt`, playbookCorrections[name]) }))
   for (const sheet of followerSheets) for (const entry of sheet.entries) if (entry.kind === 'insert') entry.blocks = withCostHints(entry.blocks)
+  // The Followers insert: the book's recipe for a follower, without the play advice on the sheet's back (2026-12-12, the user).
+  const followersInsert = followerSheets.find((sheet) => sheet.name === 'followers')?.entries.find((e) => e.id === 'insert/followers')
+  if (followersInsert) {
+    const repeat = followersInsert.blocks.find((b) => b.type === 'repeat')
+    if (repeat?.type !== 'repeat') throw new Error('Followers insert: no follower form')
+    repeat.blocks = followerFields(readSource('book1/npcs-followers.txt'), readSource('de/book1/npcs-followers.txt'))
+    followersInsert.blocks = [repeat]
+  }
   const inventory = convertInventory(readSource(`book1/${inventoryFile}.txt`), `book1/${inventoryFile}.txt`)
   const arcana = arcanaFiles.map((name) => convertArcanum(readSource(`book2/${name}.txt`), `book2/${name}.txt`))
   const basicGm = convertGm(readSource(`book1/${gmFile}.txt`), `book1/${gmFile}.txt`)

@@ -398,8 +398,9 @@ describe('inserts', () => {
       const at = blocks.findIndex((b) => b.id === 'cost')
       expect(blocks[at - 1], name).toMatchObject({ type: 'text', style: 'hint' })
     }
+    // The Followers form says it in the Cost line itself (2026-12-12): "what keeps them following you".
     const followers = entries('followers')[0].blocks.find((b): b is RepeatBlock => b.type === 'repeat')
-    expect(followers?.blocks.some((b) => b.type === 'text' && b.style === 'hint')).toBe(true)
+    expect(followers?.blocks.find((b) => b.id === 'cost')).toMatchObject({ type: 'choice', label: { en: 'Cost: what keeps them following you' } })
   })
 
   it('makes each insert an entry with its own moves', () => {
@@ -571,11 +572,12 @@ describe('inserts', () => {
     for (const name of playbookFiles) expect(block(entries(name)[0], 'choice', 'instinct').options.at(-1)?.blank, name).toBe(true)
   })
 
-  it('makes the Followers sheet a repeatable form', () => {
+  it('makes the Followers sheet a repeatable form by the book’s recipe (2026-12-12)', () => {
     const [followers] = entries('followers')
     const repeat = followers.blocks[0] as RepeatBlock
+    expect(followers.blocks).toHaveLength(1)
     expect(repeat.type).toBe('repeat')
-    expect(repeat.blocks.map((b) => b.id)).toEqual(['name', 'hp', 'tags', 'exceptional', 'group', 'max-hp', 'armor', 'damage', 'instinct', 'moves', 'cost-hint', 'cost', 'loyalty', 'gear', 'notes'])
+    expect(repeat.blocks.map((b) => b.id)).toEqual(['name', 'tags-hint', 'useful-tags', 'problematic-tags', 'mixed-tags', 'tags', 'exceptional', 'group', 'hp-base', 'hp-extra', 'max-hp', 'hp', 'armor-base', 'armor-extra', 'armor', 'damage-die', 'damage', 'instinct', 'moves', 'cost', 'loyalty', 'gear', 'notes'])
   })
 })
 

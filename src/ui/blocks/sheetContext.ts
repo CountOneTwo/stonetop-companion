@@ -2,6 +2,7 @@
 // and how to change a value. A screen sets it once; the blocks below read it (no passing down by hand).
 import { getContext, setContext } from 'svelte'
 import type { BlockValue, Entry } from '../../core/model'
+import type { FollowerStart } from '../../core/followerMaking'
 
 export type SheetContext = {
   /** Everything ticked, filled in or counted, by reference (core/sheet.ts valueReference). */
@@ -24,6 +25,8 @@ export type SheetContext = {
   readonly campaignId?: string
   /** The Prosperity from the campaign's steading (9.7): the Inventory's row follows it, read-only. */
   readonly prosperityFrom?: { value: number; lacking: boolean }
+  /** Adds a follower to the character's Followers insert (an arcanum's or a move's, core/followerMaking.ts). */
+  readonly addFollower?: (start: FollowerStart) => void
   /** No dice here (the search: its window would hide the result panel). */
   readonly noRolls?: boolean
 }

@@ -19,6 +19,7 @@ A test (`tests/converter/`) fails if the content files are older than the conver
 | `playbook.ts` | A playbook file → the playbook entry + one entry per move |
 | `basicMoves.ts` | The basic moves (cut out of the chapter with the GM advice) |
 | `places.ts` | A Book II place chapter → one place entry: sections, hidden GM-only parts, pick-or-roll tables, linked monsters (step 8.6) |
+| `followerRecipe.ts` | The Followers insert's form from the book's "Creating followers" (tags, HP / armor / damage questions, instincts, costs), both languages (2026-12-12) |
 | `artifacts.ts` | The artifacts and treasures in Book II chapters' Artifacts sections → item entries, linked with their chapter (2026-12-12) |
 | `corrections.ts` | Hand corrections the source doesn't say in a structured way |
 | `selfCheck.ts` | Automatic self-checks on the result (`docs/ACCURACY.md` 2) |

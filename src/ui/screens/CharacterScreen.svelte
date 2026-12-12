@@ -6,6 +6,7 @@
   While the character is being created step by step (step 4.2), the creation flow shows instead.
 -->
 <script lang="ts">
+  import { addFollower } from '../../core/followerMaking'
   import { onMount } from 'svelte'
   import { setLastTab } from '../../core/characters'
   import type { CharacterTab } from '../../core/model'
@@ -64,6 +65,7 @@
       return !session || !!session.character.viewOnly
     },
     set: (reference, value) => session?.set(reference, value),
+    addFollower: (start) => session?.apply(addFollower(session.character, start, t('follower.from'))),
     entry: getEntry,
     get playbookId() {
       return session?.character.playbookId

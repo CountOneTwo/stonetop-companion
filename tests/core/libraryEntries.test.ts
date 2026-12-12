@@ -65,7 +65,7 @@ describe('templates', () => {
   })
   it('a rule added to an arcanum is not a move by itself', () => {
     const entry = newFromTemplate('major-arcanum', 'Crown', words)
-    expect(arcanumMoves(entry, true, () => undefined)).toEqual({ moves: [], more: false })
+    expect(arcanumMoves(entry, true, () => undefined)).toMatchObject({ moves: [], more: false })
   })
 })
 

@@ -83,7 +83,7 @@
       {#each followerCards(insert, sheet.values, getEntry) as card (card.key)}
         <FollowerCard {card} />
       {:else}
-        <p class="muted">{insert.blocks.some((b) => b.id === 'type') ? t('follower.noType') : t('sheet.noFollowersPicked')}</p>
+        <p class="muted">{insert.blocks.some((b) => b.id === 'type') ? t('follower.noType') : insert.blocks.some((b) => b.id === 'followers') ? t('follower.noneWritten') : t('sheet.noFollowersPicked')}</p>
       {/each}
     </details>
   {:else if insertBlocks.length}

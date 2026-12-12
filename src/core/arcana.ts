@@ -77,38 +77,95 @@ export const isMajorArcanum = (entry: Entry): boolean => entry.kind === 'arcanum
 
 
 const ruleId = /^rule-\d+\//
+const plainText = (html: string) => html.replace(/<[^>]+>/g, '').trim()
+type Block = Entry['blocks'][number]
+
+/** A block that starts a rule: "When you …" (or "Whenever"), or the trigger line printed before one. */
+const startsRule = (b: Block) => b.type === 'trigger' || (b.type === 'text' && b.style !== 'heading' && /^(When|Whenever)\b/.test(plainText(b.text.en)))
+
+/**
+ * A block that goes on with the rule before it: the dice and results, a track, the questions or
+ * options listed under it, and text that carries on ("+CHA: on a 10+ …", "On a 6- …", "1d6 today's
+ * food is…", the lines of that table), or text after a line that ends mid-sentence ("…, roll").
+ */
+function carriesOn(b: Block, before: Block | undefined, rule: string | undefined): boolean {
+  if (rule && b.id.startsWith(rule)) return true
+  if (b.type === 'roll' || b.type === 'results' || b.type === 'track') return true
+  if (b.type !== 'text' || b.style === 'heading') return false
+  if (b.style === 'bullet' || b.style === 'question') return true
+  const text = plainText(b.text.en)
+  if (/^([a-z+]|On a\b|\d)/.test(text)) return true
+  const last = before?.type === 'text' ? plainText(before.text.en) : ''
+  return last !== '' && !/[.!?)"”]$/.test(last)
+}
+
+/** The name a rule goes by: what triggers it ("Spend a few days practicing …"), in both languages. */
+function ruleName(first: Block, fallback: LocalizedText): LocalizedText {
+  // "When you …": the words in bold, or up to the first comma. English reads as an order ("Don the
+  // cloak"); German keeps its "Wenn du …", its verb coming last ("Wenn du den Umhang anlegst"). A rule
+  // about something else ("When the spell ends") keeps its opening.
+  const of = (html: string | undefined, you: RegExp, keep: string) => {
+    if (!html) return undefined
+    const text = plainText(html)
+    const clause = (t: string) => t.split(/[,:]/)[0].trim().replace(/[\s,;:.…]+$/, '')
+    if (!you.test(text)) return clause(text) || undefined
+    const bold = /<b>(?:<i>)?([^<]+)(?:<\/i>)?<\/b>/.exec(html)?.[1]
+    const words = (bold ? bold.trim().replace(/[\s,;:.…]+$/, '') : clause(text.replace(you, '')))
+    return words ? keep + words : undefined
+  }
+  const block = first.type === 'trigger' || first.type === 'text' ? first.text : undefined
+  const en = of(block?.en, /^(When(ever)? you)\s+/i, '')
+  if (!en) return fallback
+  const de = of(block?.de, /^(Wenn du|Sobald du|Immer wenn du)\s+/i, 'Wenn du ')
+  return { en: en.charAt(0).toUpperCase() + en.slice(1), ...(de ? { de: de.charAt(0).toUpperCase() + de.slice(1) } : {}) }
+}
 
 /**
  * An arcanum's moves for the Moves tab (decided 2026-12-06, the user: they belong there too, minding
- * the hidden side): its named moves (Inflame, Burning Hatred, …) and its own rolling rules ("When you
- * sing a rumbling note …, roll +INT"), with the boxes that go with a rule (Noruba's Acumen). The
- * hidden side's only once revealed; `more` says the hidden side has moves of its own.
- * `rules` is the arcanum itself cut down to those rules, under the name it goes by.
+ * the hidden side): its named moves (Inflame, Burning Hatred, …) and its own rules. Since 2026-12-12
+ * (the user: the cracked flute's were missing) every "When you …" rule is one, each its own card named
+ * by its trigger, with the dice, results, boxes and lines that go with it (Noruba's Acumen); the
+ * hidden side's only once revealed. `more` says the hidden side has moves of its own.
+ * A rule card's id is the arcanum's plus "#rule-n"; its boxes are the arcanum's (`ruleOwner`).
  */
-export function arcanumMoves(entry: Entry, revealed: boolean, entryOf: EntryOf): { rules?: Entry; moves: Entry[]; more: boolean } {
-  const known = (b: Entry['blocks'][number]) => !b.hidden || revealed
+export function arcanumMoves(entry: Entry, revealed: boolean, entryOf: EntryOf): { rules: Entry[]; moves: Entry[]; more: boolean } {
+  const known = (b: Block) => !b.hidden || revealed
   const blocks = entry.blocks
-  const inRule = new Set<number>()
+  const groups: Block[][] = []
+  let current: Block[] | undefined
+  let rule: string | undefined
   blocks.forEach((b, i) => {
-    if (!ruleId.test(b.id)) return
-    inRule.add(i)
-    // A rule that starts mid-way ("After the GM answers, roll +INT"): back to the "When you …" it goes with.
-    if (i > 0 && !inRule.has(i - 1) && b.type === 'text' && !/^When\b/.test(b.text.en.replace(/<[^>]+>/g, ''))) {
-      for (let j = i - 1; j >= Math.max(0, i - 10); j--) {
-        const before = blocks[j]
-        if (before.type !== 'text' || before.style === 'heading') break
-        inRule.add(j)
-        if (/^When\b/.test(before.text.en.replace(/<[^>]+>/g, ''))) break
-      }
+    const prefix = ruleId.exec(b.id)?.[0]
+    // A rule that starts mid-way ("After the GM answers, roll +INT"): it goes with the "When you …" before it.
+    if (prefix && prefix !== rule && current && !startsRule(b)) {
+      rule = prefix
+      current.push(b)
+      return
+    }
+    const sameTrigger = current && b.type === 'text' && current.at(-1)?.type === 'trigger' && prefix === rule
+    if (startsRule(b) && !sameTrigger && !(prefix && prefix === rule)) {
+      current = [b]
+      rule = prefix
+      groups.push(current)
+      return
+    }
+    if (current && carriesOn(b, blocks[i - 1], rule)) current.push(b)
+    else {
+      current = undefined
+      rule = undefined
     }
   })
-  blocks.forEach((b, i) => b.type === 'track' && inRule.has(i - 1) && inRule.add(i))
-  const ruleBlocks = blocks.filter((b, i) => known(b) && inRule.has(i))
+  const rules = groups
+    .map((group) => group.filter(known))
+    .filter((group) => group.length > 0 && known(group[0]))
+    .map((group, n): Entry => ({ ...entry, id: `${entry.id}#rule-${n + 1}`, kind: 'move', tags: ['arcanum-rule'], name: ruleName(group[0], shownName(entry, revealed)), blocks: group, links: [] }))
   const moves = entry.blocks
     .filter((b): b is EntryListBlock => b.type === 'entry-list' && known(b))
     .flatMap((list) => list.entryIds.map(entryOf))
     .filter((move): move is Entry => move?.kind === 'move')
-  const more = !revealed && entry.blocks.some((b) => b.hidden && (b.type === 'entry-list' || b.type === 'roll'))
-  const rules = ruleBlocks.some((b) => b.type === 'roll') ? { ...entry, name: shownName(entry, revealed), blocks: ruleBlocks } : undefined
-  return { ...(rules ? { rules } : {}), moves, more }
+  const more = !revealed && entry.blocks.some((b) => b.hidden && (b.type === 'entry-list' || b.type === 'roll' || startsRule(b)))
+  return { rules, moves, more }
 }
+
+/** The arcanum a rule card on the Moves tab belongs to ("arcanum/x#rule-2" → "arcanum/x"). */
+export const ruleOwner = (id: string): string => id.replace(/#rule-\d+$/, '')

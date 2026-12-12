@@ -12,9 +12,8 @@ const get = (id: string) => entryOf(id)!
 const en = (list: { en: string }[]) => list.map((t) => t.en)
 
 describe('follower cards', () => {
-  it('knows the three follower sheets, not the plain Followers form', () => {
-    expect(['insert/animal-companion', 'insert/initiates-of-danu', 'insert/crew'].every((id) => isFollowerSheet(get(id)))).toBe(true)
-    expect(isFollowerSheet(get('insert/followers'))).toBe(false)
+  it('knows the follower sheets, the Followers form too since 2026-12-12', () => {
+    expect(['insert/animal-companion', 'insert/initiates-of-danu', 'insert/crew', 'insert/followers'].every((id) => isFollowerSheet(get(id)))).toBe(true)
   })
   it('sums up the Animal Companion: name, numbers, traits that are tags', () => {
     const companion = get('insert/animal-companion')
@@ -69,7 +68,7 @@ describe('follower cards', () => {
     // The ⓘ breakdown (step 10.6): each part adds up to the number shown.
     const why = card.why!
     const sum = (parts: { amount: number }[]) => parts.reduce((total, part) => total + part.amount, 0)
-    expect([sum(why.hp), sum(why.armor), sum(why.load)]).toEqual([card.hp?.maximum, card.armor, card.load])
+    expect([sum(why.hp), sum(why.armor), sum(why.load ?? [])]).toEqual([card.hp?.maximum, card.armor, card.load])
     expect(why.hp).toEqual([{ amount: 6 }])
     expect(why.armor.map((part) => part.name?.en ?? 'printed')).toEqual(['printed', 'Shield', 'Thick hides'])
     expect(why.damage).toEqual({ printed: 'd6', moves: [] })

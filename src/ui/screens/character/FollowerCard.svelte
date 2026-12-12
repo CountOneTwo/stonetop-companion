@@ -31,8 +31,8 @@
   <RailCard noteKey={card.key === card.entryId ? card.entryId : `${card.entryId}#${card.key}`}>
   <h5>{textIn(card.name, bookLanguage())}</h5>
   <div class="tracks">
-    {#if card.hp}<TrackView block={card.hp} entryId={card.entryId} />{/if}
-    {#if card.loyalty}<TrackView block={card.loyalty} entryId={card.entryId} />{/if}
+    {#if card.hp}<TrackView block={card.hp} entryId={card.entryId} prefix={card.prefix} />{/if}
+    {#if card.loyalty}<TrackView block={card.loyalty} entryId={card.entryId} prefix={card.prefix} />{/if}
   </div>
   <p class="numbers">
     {#if card.armor !== undefined}<span><strong>{t('follower.armor')}</strong> {card.armor}</span>{/if}
@@ -49,10 +49,10 @@
   {#if card.why && whyOpen}
     {@const why = card.why}
     <div class="why-panel" role="note">
-      <p>{t('follower.whyHp', { value: String(sum(why.hp)), line: line(why.hp) })}</p>
-      <p>{t('follower.whyArmor', { value: String(sum(why.armor)), line: line(why.armor) })}</p>
-      {#if card.damage}<p>{why.damage.moves.length ? t('follower.whyDamage', { value: card.damage, printed: why.damage.printed ?? '–', moves: words(why.damage.moves) }) : t('follower.whyDamagePrinted', { value: card.damage })}</p>{/if}
-      <p>{why.load.length ? t('follower.whyLoad', { value: String(sum(why.load)), line: line(why.load) }) : t('follower.whyLoadNone')}</p>
+      {#if why.hp.length}<p>{t('follower.whyHp', { value: String(card.hp?.maximum ?? sum(why.hp)), line: line(why.hp) })}</p>{/if}
+      {#if why.armor.length}<p>{t('follower.whyArmor', { value: String(sum(why.armor)), line: line(why.armor) })}</p>{/if}
+      {#if card.damage && card.prefix}<p>{t('follower.whyDamagePicked', { value: card.damage })}</p>{:else if card.damage}<p>{why.damage.moves.length ? t('follower.whyDamage', { value: card.damage, printed: why.damage.printed ?? '–', moves: words(why.damage.moves) }) : t('follower.whyDamagePrinted', { value: card.damage })}</p>{/if}
+      {#if why.load}<p>{why.load.length ? t('follower.whyLoad', { value: String(sum(why.load)), line: line(why.load) }) : t('follower.whyLoadNone')}</p>{/if}
     </div>
   {/if}
   {#if card.tags.length}<p class="tags"><strong>{t('follower.tags')}</strong> <em>{words(card.tags)}</em></p>{/if}

@@ -30,7 +30,7 @@ export function moveCategories(character: Character): MoveCategory[] {
   })
   const arcana: MoveCategory[] = arcanaHeld(character.inventory, getEntry).flatMap(({ item, entry }) => {
     const { rules, moves, more } = arcanumMoves(entry, !!item.revealed, getEntry)
-    return rules || moves.length || more ? [{ id: `arcanum:${entry.id}`, title: shownName(entry, !!item.revealed), entryIds: moves.map((m) => m.id), own: true, arcanum: { item, entry } }] : []
+    return rules.length || moves.length || more ? [{ id: `arcanum:${entry.id}`, title: shownName(entry, !!item.revealed), entryIds: moves.map((m) => m.id), own: true, arcanum: { item, entry } }] : []
   })
   const shared = sharedGroups.map((tag) => ({ id: tag, title: { textKey: `moves.group.${tag}` }, entryIds: entriesTagged(tag).map((e) => e.id), own: false }))
   return playbook ? [...own, ...arcana, ...shared] : shared

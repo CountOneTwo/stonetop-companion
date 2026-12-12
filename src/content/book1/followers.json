@@ -41,32 +41,442 @@
               "label": {
                 "en": "Name",
                 "de": "Name"
-              },
-              "multiline": false
+              }
             },
             {
-              "id": "hp",
-              "type": "track",
+              "id": "tags-hint",
+              "type": "text",
+              "style": "paragraph",
+              "text": {
+                "en": "Give them 2–4 tags, a mix of useful, problematic and mixed blessings: \"This follower is/is a ___.\"",
+                "de": "Gib ihm 2–4 Eigenschaften, eine Mischung aus nützlichen, problematischen und zwiespältigen: „Dieser Gefolgsmann ist (ein) ___.“"
+              }
+            },
+            {
+              "id": "useful-tags",
+              "type": "choice",
               "label": {
-                "en": "HP",
-                "de": "HP"
+                "en": "Useful tags",
+                "de": "Nützliche Eigenschaften"
               },
-              "style": "number"
+              "pick": 4,
+              "minimumPick": 0,
+              "options": [
+                {
+                  "id": "agile",
+                  "label": {
+                    "en": "agile",
+                    "de": "gewandt"
+                  }
+                },
+                {
+                  "id": "archer",
+                  "label": {
+                    "en": "archer",
+                    "de": "Bogenschütze"
+                  }
+                },
+                {
+                  "id": "athletic",
+                  "label": {
+                    "en": "athletic",
+                    "de": "athletisch"
+                  }
+                },
+                {
+                  "id": "beautiful",
+                  "label": {
+                    "en": "beautiful",
+                    "de": "schön"
+                  }
+                },
+                {
+                  "id": "brave",
+                  "label": {
+                    "en": "brave",
+                    "de": "tapfer"
+                  }
+                },
+                {
+                  "id": "cunning",
+                  "label": {
+                    "en": "cunning",
+                    "de": "gerissen"
+                  }
+                },
+                {
+                  "id": "fast",
+                  "label": {
+                    "en": "fast",
+                    "de": "schnell"
+                  }
+                },
+                {
+                  "id": "fierce",
+                  "label": {
+                    "en": "fierce",
+                    "de": "grimmig"
+                  }
+                },
+                {
+                  "id": "hardy",
+                  "label": {
+                    "en": "hardy",
+                    "de": "widerstandsfähig"
+                  }
+                },
+                {
+                  "id": "healer",
+                  "label": {
+                    "en": "healer",
+                    "de": "Heiler"
+                  }
+                },
+                {
+                  "id": "intimidating",
+                  "label": {
+                    "en": "intimidating",
+                    "de": "einschüchternd"
+                  }
+                },
+                {
+                  "id": "magical",
+                  "label": {
+                    "en": "magical",
+                    "de": "magisch"
+                  }
+                },
+                {
+                  "id": "observant",
+                  "label": {
+                    "en": "observant",
+                    "de": "aufmerksam"
+                  }
+                },
+                {
+                  "id": "organized",
+                  "label": {
+                    "en": "organized",
+                    "de": "organisiert"
+                  }
+                },
+                {
+                  "id": "patient",
+                  "label": {
+                    "en": "patient",
+                    "de": "geduldig"
+                  }
+                },
+                {
+                  "id": "respected",
+                  "label": {
+                    "en": "respected",
+                    "de": "angesehen"
+                  }
+                },
+                {
+                  "id": "self-sufficient",
+                  "label": {
+                    "en": "self-sufficient",
+                    "de": "selbstständig"
+                  }
+                },
+                {
+                  "id": "sharp-eyed",
+                  "label": {
+                    "en": "sharp-eyed",
+                    "de": "scharfäugig"
+                  }
+                },
+                {
+                  "id": "stealthy",
+                  "label": {
+                    "en": "stealthy",
+                    "de": "verstohlen"
+                  }
+                },
+                {
+                  "id": "tireless",
+                  "label": {
+                    "en": "tireless",
+                    "de": "unermüdlich"
+                  }
+                },
+                {
+                  "id": "tracker",
+                  "label": {
+                    "en": "tracker",
+                    "de": "Fährtenleser"
+                  }
+                },
+                {
+                  "id": "warrior",
+                  "label": {
+                    "en": "warrior",
+                    "de": "Krieger"
+                  }
+                },
+                {
+                  "id": "blank-wise",
+                  "label": {
+                    "en": "___-wise",
+                    "de": "___kundig"
+                  },
+                  "blank": true
+                },
+                {
+                  "id": "other",
+                  "label": {
+                    "en": "___",
+                    "de": "___"
+                  },
+                  "blank": true
+                }
+              ]
+            },
+            {
+              "id": "problematic-tags",
+              "type": "choice",
+              "label": {
+                "en": "Problematic tags",
+                "de": "Problematische Eigenschaften"
+              },
+              "pick": 4,
+              "minimumPick": 0,
+              "options": [
+                {
+                  "id": "bigoted",
+                  "label": {
+                    "en": "bigoted",
+                    "de": "engstirnig"
+                  }
+                },
+                {
+                  "id": "drunk",
+                  "label": {
+                    "en": "drunk",
+                    "de": "Trinker"
+                  }
+                },
+                {
+                  "id": "greedy",
+                  "label": {
+                    "en": "greedy",
+                    "de": "gierig"
+                  }
+                },
+                {
+                  "id": "gullible",
+                  "label": {
+                    "en": "gullible",
+                    "de": "leichtgläubig"
+                  }
+                },
+                {
+                  "id": "lecherous",
+                  "label": {
+                    "en": "lecherous",
+                    "de": "lüstern"
+                  }
+                },
+                {
+                  "id": "naive",
+                  "label": {
+                    "en": "naive",
+                    "de": "naiv"
+                  }
+                },
+                {
+                  "id": "proud",
+                  "label": {
+                    "en": "proud",
+                    "de": "stolz"
+                  }
+                },
+                {
+                  "id": "rookie",
+                  "label": {
+                    "en": "rookie",
+                    "de": "Neuling"
+                  }
+                },
+                {
+                  "id": "reckless",
+                  "label": {
+                    "en": "reckless",
+                    "de": "leichtsinnig"
+                  }
+                },
+                {
+                  "id": "short-fused",
+                  "label": {
+                    "en": "short-fused",
+                    "de": "jähzornig"
+                  }
+                },
+                {
+                  "id": "stubborn",
+                  "label": {
+                    "en": "stubborn",
+                    "de": "stur"
+                  }
+                },
+                {
+                  "id": "frail",
+                  "label": {
+                    "en": "frail",
+                    "de": "gebrechlich"
+                  }
+                },
+                {
+                  "id": "other",
+                  "label": {
+                    "en": "___",
+                    "de": "___"
+                  },
+                  "blank": true
+                }
+              ]
+            },
+            {
+              "id": "mixed-tags",
+              "type": "choice",
+              "label": {
+                "en": "Mixed blessing tags",
+                "de": "Zwiespältige Eigenschaften"
+              },
+              "pick": 4,
+              "minimumPick": 0,
+              "options": [
+                {
+                  "id": "animal-lover",
+                  "label": {
+                    "en": "animal-lover",
+                    "de": "Tierfreund"
+                  }
+                },
+                {
+                  "id": "annoying",
+                  "label": {
+                    "en": "annoying",
+                    "de": "nervig"
+                  }
+                },
+                {
+                  "id": "big",
+                  "label": {
+                    "en": "big",
+                    "de": "groß"
+                  }
+                },
+                {
+                  "id": "bully",
+                  "label": {
+                    "en": "bully",
+                    "de": "Rüpel"
+                  }
+                },
+                {
+                  "id": "callous",
+                  "label": {
+                    "en": "callous",
+                    "de": "gefühllos"
+                  }
+                },
+                {
+                  "id": "cautious",
+                  "label": {
+                    "en": "cautious",
+                    "de": "vorsichtig"
+                  }
+                },
+                {
+                  "id": "devious",
+                  "label": {
+                    "en": "devious",
+                    "de": "hinterlistig"
+                  }
+                },
+                {
+                  "id": "eager",
+                  "label": {
+                    "en": "eager",
+                    "de": "eifrig"
+                  }
+                },
+                {
+                  "id": "thieving",
+                  "label": {
+                    "en": "thieving",
+                    "de": "diebisch"
+                  }
+                },
+                {
+                  "id": "gossipy",
+                  "label": {
+                    "en": "gossipy",
+                    "de": "klatschsüchtig"
+                  }
+                },
+                {
+                  "id": "honest",
+                  "label": {
+                    "en": "honest",
+                    "de": "ehrlich"
+                  }
+                },
+                {
+                  "id": "kind",
+                  "label": {
+                    "en": "kind",
+                    "de": "gütig"
+                  }
+                },
+                {
+                  "id": "little",
+                  "label": {
+                    "en": "little",
+                    "de": "klein"
+                  }
+                },
+                {
+                  "id": "shameless",
+                  "label": {
+                    "en": "shameless",
+                    "de": "schamlos"
+                  }
+                },
+                {
+                  "id": "terrifying",
+                  "label": {
+                    "en": "terrifying",
+                    "de": "furchterregend"
+                  }
+                },
+                {
+                  "id": "other",
+                  "label": {
+                    "en": "___",
+                    "de": "___"
+                  },
+                  "blank": true
+                }
+              ]
             },
             {
               "id": "tags",
               "type": "fill-in",
               "label": {
-                "en": "Tags",
-                "de": "Eigenschaften"
+                "en": "Other tags (separated by commas)",
+                "de": "Weitere Eigenschaften (durch Kommas getrennt)"
               }
             },
             {
               "id": "exceptional",
               "type": "checkbox",
               "label": {
-                "en": "<i>exceptional</i>",
-                "de": "<i>außergewöhnlich</i>"
+                "en": "<i>exceptional</i> (the best of the best)",
+                "de": "<i>außergewöhnlich</i> (die Besten der Besten)"
               }
             },
             {
@@ -78,67 +488,366 @@
               }
             },
             {
+              "id": "hp-base",
+              "type": "choice",
+              "label": {
+                "en": "<b>How resilient are they?</b> (pick 1)",
+                "de": "<b>Wie widerstandsfähig ist er?</b> (wähle 1)"
+              },
+              "pick": 1,
+              "options": [
+                {
+                  "id": "weak-frail-soft",
+                  "label": {
+                    "en": "Weak /frail /soft: 3 HP",
+                    "de": "Schwach /gebrechlich /weich: 3 HP"
+                  }
+                },
+                {
+                  "id": "able-bodied",
+                  "label": {
+                    "en": "Able-bodied: 6 HP",
+                    "de": "Gesund und kräftig: 6 HP"
+                  }
+                },
+                {
+                  "id": "tough-strong-hard",
+                  "label": {
+                    "en": "Tough /strong /hard: 9 HP",
+                    "de": "Zäh /stark /hart: 9 HP"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "hp-extra",
+              "type": "choice",
+              "label": {
+                "en": "<b>What else applies?</b> (pick all that do)",
+                "de": "<b>Was trifft sonst noch zu?</b> (wähle alles Zutreffende)"
+              },
+              "pick": 3,
+              "options": [
+                {
+                  "id": "they-are-tiny",
+                  "label": {
+                    "en": "They are <i>tiny< /i>: −2 HP",
+                    "de": "Er ist <i>winzig< /i>: −2 HP"
+                  }
+                },
+                {
+                  "id": "they-are-large",
+                  "label": {
+                    "en": "They are <i>large< /i>: +4 HP",
+                    "de": "Er ist <i>groß< /i>: +4 HP"
+                  }
+                },
+                {
+                  "id": "the-fates-smile-on-them",
+                  "label": {
+                    "en": "The fates smile on them: +2 HP",
+                    "de": "Das Schicksal ist ihm hold: +2 HP"
+                  }
+                }
+              ]
+            },
+            {
               "id": "max-hp",
               "type": "track",
               "label": {
-                "en": "Max. HP",
-                "de": "Max. HP"
+                "en": "Max. HP, if not as above",
+                "de": "Max. HP, falls nicht wie oben"
               },
               "style": "number"
+            },
+            {
+              "id": "hp",
+              "type": "track",
+              "label": {
+                "en": "HP",
+                "de": "HP"
+              },
+              "style": "number"
+            },
+            {
+              "id": "armor-base",
+              "type": "choice",
+              "label": {
+                "en": "<b>What protects them?</b> (pick 1)",
+                "de": "<b>Was schützt ihn?</b> (wähle 1)"
+              },
+              "pick": 1,
+              "options": [
+                {
+                  "id": "naught-but-cloth-and-flesh",
+                  "label": {
+                    "en": "Naught but cloth and flesh: 0 armor",
+                    "de": "Nichts als Stoff und Fleisch: 0 Rüstung"
+                  }
+                },
+                {
+                  "id": "leathers-or-thick-hide",
+                  "label": {
+                    "en": "Leathers or thick hide: 1 armor",
+                    "de": "Leder oder dicke Häute: 1 Rüstung"
+                  }
+                },
+                {
+                  "id": "mail-scale-or-similar",
+                  "label": {
+                    "en": "Mail, scale, or similar: 2 armor",
+                    "de": "Kettenhemd, Schuppenpanzer oder Ähnliches: 2 Rüstung"
+                  }
+                },
+                {
+                  "id": "steel-boney-plates-carapace",
+                  "label": {
+                    "en": "Steel, boney plates, carapace: 3 armor",
+                    "de": "Stahl, knöcherne Platten, Panzer: 3 Rüstung"
+                  }
+                },
+                {
+                  "id": "potent-magical-wards-or-supernatural-resilience",
+                  "label": {
+                    "en": "Potent magical wards or supernatural resilience: 4 armor",
+                    "de": "Mächtige magische Schutzzauber oder übernatürliche Widerstandskraft: 4 Rüstung"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "armor-extra",
+              "type": "choice",
+              "label": {
+                "en": "<b>What else applies?</b> (pick all that do)",
+                "de": "<b>Was trifft sonst noch zu?</b> (wähle alles Zutreffende)"
+              },
+              "pick": 4,
+              "options": [
+                {
+                  "id": "they-are-tiny",
+                  "label": {
+                    "en": "They are <i>tiny< /i>: +1 armor",
+                    "de": "Er ist <i>winzig< /i>: +1 Rüstung"
+                  }
+                },
+                {
+                  "id": "they-bear-a-shield-or-similar",
+                  "label": {
+                    "en": "They bear a shield or similar: +1 armor",
+                    "de": "Er trägt einen Schild oder Ähnliches: +1 Rüstung"
+                  }
+                },
+                {
+                  "id": "they-are-skilled-in-defense",
+                  "label": {
+                    "en": "They are skilled in defense: +1 armor",
+                    "de": "Er ist in der Verteidigung geübt: +1 Rüstung"
+                  }
+                },
+                {
+                  "id": "they-lack-vital-organs",
+                  "label": {
+                    "en": "They lack vital organs: +1 armor",
+                    "de": "Ihm fehlen lebenswichtige Organe: +1 Rüstung"
+                  }
+                }
+              ]
             },
             {
               "id": "armor",
               "type": "fill-in",
               "label": {
-                "en": "Armor",
-                "de": "Armor"
+                "en": "Armor, if not as above",
+                "de": "Rüstung, falls nicht wie oben"
+              }
+            },
+            {
+              "id": "damage-die",
+              "type": "choice",
+              "label": {
+                "en": "<b>How dangerous are they?</b> (pick 1)",
+                "de": "<b>Wie gefährlich ist er?</b> (wähle 1)"
               },
-              "multiline": false
+              "pick": 1,
+              "options": [
+                {
+                  "id": "not-very",
+                  "label": {
+                    "en": "Not very: d4",
+                    "de": "Nicht sehr: d4"
+                  }
+                },
+                {
+                  "id": "can-defend-themselves",
+                  "label": {
+                    "en": "Can defend themselves: d6",
+                    "de": "Kann sich verteidigen: d6"
+                  }
+                },
+                {
+                  "id": "veteran-fighter-or-predator",
+                  "label": {
+                    "en": "Veteran fighter or predator: d8",
+                    "de": "Erfahrener Kämpfer oder Raubtier: d8"
+                  }
+                }
+              ]
             },
             {
               "id": "damage",
               "type": "fill-in",
               "label": {
-                "en": "Damage",
-                "de": "Damage"
-              },
-              "multiline": false
+                "en": "Weapon (range and tags from their gear)",
+                "de": "Waffe (Reichweite und Eigenschaften aus der Ausrüstung)"
+              }
             },
             {
               "id": "instinct",
-              "type": "fill-in",
+              "type": "choice",
               "label": {
-                "en": "Instinct",
-                "de": "Instinkt"
+                "en": "Instinct: what they do that causes trouble",
+                "de": "Instinkt: was er tut, das Ärger macht"
               },
-              "multiline": false
+              "pick": 1,
+              "minimumPick": 0,
+              "options": [
+                {
+                  "id": "to-take-things-too-far",
+                  "label": {
+                    "en": "To take things too far",
+                    "de": "Es zu weit zu treiben"
+                  }
+                },
+                {
+                  "id": "to-question-leadership-and-authority",
+                  "label": {
+                    "en": "To question leadership and authority",
+                    "de": "Führung und Autorität infrage zu stellen"
+                  }
+                },
+                {
+                  "id": "to-cling-tightly-to-tradition",
+                  "label": {
+                    "en": "To cling tightly to tradition",
+                    "de": "Fest an der Tradition zu hängen"
+                  }
+                },
+                {
+                  "id": "to-act-impulsively",
+                  "label": {
+                    "en": "To act impulsively",
+                    "de": "Impulsiv zu handeln"
+                  }
+                },
+                {
+                  "id": "to-give-in-to-temptation",
+                  "label": {
+                    "en": "To give in to temptation",
+                    "de": "Der Versuchung nachzugeben"
+                  }
+                },
+                {
+                  "id": "to-not-take-things-seriously",
+                  "label": {
+                    "en": "To not take things seriously",
+                    "de": "Die Dinge nicht ernst zu nehmen"
+                  }
+                },
+                {
+                  "id": "to-freeze-up-in-the-face-of-danger",
+                  "label": {
+                    "en": "To freeze up in the face of danger",
+                    "de": "Angesichts von Gefahr zu erstarren"
+                  }
+                },
+                {
+                  "id": "other",
+                  "label": {
+                    "en": "___",
+                    "de": "___"
+                  },
+                  "blank": true
+                }
+              ]
             },
             {
               "id": "moves",
               "type": "fill-in",
               "label": {
-                "en": "Moves",
-                "de": "Spielzüge"
+                "en": "Moves (optional, up to 3): \"The follower can/will ___\"",
+                "de": "Spielzüge (optional, bis zu 3): „Der Gefolgsmann kann/wird ___“"
               },
               "multiline": true
             },
             {
-              "id": "cost-hint",
-              "type": "text",
-              "style": "hint",
-              "text": {
-                "en": "The cost is what they need from you to stay loyal. When you <b><i>pay their cost</i></b> and haven’t done so recently, they hold +1 Loyalty (max 3); spend it to make them obey against their fear, instinct or will (Strengthen Your Bond).",
-                "de": "Der Preis ist, was sie von dir brauchen, um loyal zu bleiben. Wenn du <b><i>ihren Preis zahlst</i></b> und das nicht kürzlich getan hast, halten sie +1 Loyalität (max. 3); gib sie aus, damit sie gegen ihre Angst, ihren Instinkt oder Willen gehorchen (Die Bindung stärken)."
-              }
-            },
-            {
               "id": "cost",
-              "type": "fill-in",
+              "type": "choice",
               "label": {
-                "en": "Cost",
-                "de": "Preis"
+                "en": "Cost: what keeps them following you",
+                "de": "Preis: was ihn dir folgen lässt"
               },
-              "multiline": false
+              "pick": 1,
+              "minimumPick": 0,
+              "options": [
+                {
+                  "id": "coin-payment-treasure",
+                  "label": {
+                    "en": "Coin, payment, treasure",
+                    "de": "Münzen, Bezahlung, Schätze"
+                  }
+                },
+                {
+                  "id": "renown-public-recognition",
+                  "label": {
+                    "en": "Renown, public recognition",
+                    "de": "Ruhm, öffentliche Anerkennung"
+                  }
+                },
+                {
+                  "id": "affection-respect-from-you",
+                  "label": {
+                    "en": "Affection, respect (from you)",
+                    "de": "Zuneigung, Respekt (von dir)"
+                  }
+                },
+                {
+                  "id": "knowledge-about-what",
+                  "label": {
+                    "en": "Knowledge (about what?)",
+                    "de": "Wissen (worüber?)"
+                  }
+                },
+                {
+                  "id": "wrongs-righted-good-deeds-done",
+                  "label": {
+                    "en": "Wrongs righted, good deeds done",
+                    "de": "Unrecht gesühnt, gute Taten vollbracht"
+                  }
+                },
+                {
+                  "id": "amusement-entertainment",
+                  "label": {
+                    "en": "Amusement, entertainment",
+                    "de": "Belustigung, Unterhaltung"
+                  }
+                },
+                {
+                  "id": "progress-towards-a-particular-goal",
+                  "label": {
+                    "en": "Progress (towards a particular goal)",
+                    "de": "Fortschritt (hin zu einem bestimmten Ziel)"
+                  }
+                },
+                {
+                  "id": "other",
+                  "label": {
+                    "en": "___",
+                    "de": "___"
+                  },
+                  "blank": true
+                }
+              ]
             },
             {
               "id": "loyalty",
@@ -169,276 +878,6 @@
               "multiline": true
             }
           ]
-        },
-        {
-          "id": "heading/players-agenda",
-          "type": "text",
-          "style": "heading",
-          "text": {
-            "en": "Player's Agenda",
-            "de": "Agenda der Spieler"
-          }
-        },
-        {
-          "id": "text-1",
-          "type": "text",
-          "style": "bullet",
-          "text": {
-            "en": "Portray a compelling character",
-            "de": "Stelle einen fesselnden Charakter dar"
-          }
-        },
-        {
-          "id": "text-2",
-          "type": "text",
-          "style": "bullet",
-          "text": {
-            "en": "Engage with the fictional world",
-            "de": "Lass dich auf die fiktive Welt ein"
-          }
-        },
-        {
-          "id": "text-3",
-          "type": "text",
-          "style": "bullet",
-          "text": {
-            "en": "Play to find out what happens",
-            "de": "Spielt, um herauszufinden, was passiert"
-          }
-        },
-        {
-          "id": "heading/players-principles",
-          "type": "text",
-          "style": "heading",
-          "text": {
-            "en": "Player's Principles",
-            "de": "Prinzipien der Spieler"
-          }
-        },
-        {
-          "id": "text-4",
-          "type": "text",
-          "style": "bullet",
-          "text": {
-            "en": "Begin and end with the fiction",
-            "de": "Beginne und ende mit der Fiktion"
-          }
-        },
-        {
-          "id": "text-5",
-          "type": "text",
-          "style": "bullet",
-          "text": {
-            "en": "Connect with the other PCs",
-            "de": "Knüpfe Verbindungen zu den anderen SC"
-          }
-        },
-        {
-          "id": "text-6",
-          "type": "text",
-          "style": "bullet",
-          "text": {
-            "en": "Show us what's important to you",
-            "de": "Zeig uns, was dir wichtig ist"
-          }
-        },
-        {
-          "id": "text-7",
-          "type": "text",
-          "style": "bullet",
-          "text": {
-            "en": "Have goals and pursue them",
-            "de": "Hab Ziele und verfolge sie"
-          }
-        },
-        {
-          "id": "text-8",
-          "type": "text",
-          "style": "bullet",
-          "text": {
-            "en": "Be bold, take risks",
-            "de": "Sei kühn, geh Risiken ein"
-          }
-        },
-        {
-          "id": "text-9",
-          "type": "text",
-          "style": "bullet",
-          "text": {
-            "en": "Embrace difficulty, setback, and failure",
-            "de": "Nimm Schwierigkeiten, Rückschläge und Scheitern an"
-          }
-        },
-        {
-          "id": "text-10",
-          "type": "text",
-          "style": "bullet",
-          "text": {
-            "en": "Participate in worldbuilding",
-            "de": "Gestalte die Welt mit"
-          }
-        },
-        {
-          "id": "text-11",
-          "type": "text",
-          "style": "bullet",
-          "text": {
-            "en": "Build on what others have said",
-            "de": "Baue auf dem auf, was andere gesagt haben"
-          }
-        },
-        {
-          "id": "text-12",
-          "type": "text",
-          "style": "bullet",
-          "text": {
-            "en": "Give others a chance to shine",
-            "de": "Gib anderen die Gelegenheit zu glänzen"
-          }
-        },
-        {
-          "id": "text-13",
-          "type": "text",
-          "style": "bullet",
-          "text": {
-            "en": "Participate in the conversation",
-            "de": "Beteilige dich am Gespräch"
-          }
-        },
-        {
-          "id": "heading/when-in-doubt",
-          "type": "text",
-          "style": "heading",
-          "text": {
-            "en": "When in doubt...",
-            "de": "Im Zweifel …"
-          }
-        },
-        {
-          "id": "text-14",
-          "type": "text",
-          "style": "bullet",
-          "text": {
-            "en": "Visualize the situation",
-            "de": "Stell dir die Lage bildlich vor"
-          }
-        },
-        {
-          "id": "text-15",
-          "type": "text",
-          "style": "bullet",
-          "text": {
-            "en": "Ask the GM for clarification",
-            "de": "Bitte die SL um Klärung"
-          }
-        },
-        {
-          "id": "text-16",
-          "type": "text",
-          "style": "bullet",
-          "text": {
-            "en": "What do you want? What's your goal?",
-            "de": "Was willst du? Was ist dein Ziel?"
-          }
-        },
-        {
-          "id": "text-17",
-          "type": "text",
-          "style": "bullet",
-          "text": {
-            "en": "Consider your strengths and weaknesses",
-            "de": "Bedenke deine Stärken und Schwächen"
-          }
-        },
-        {
-          "id": "text-18",
-          "type": "text",
-          "style": "bullet",
-          "text": {
-            "en": "Look to others for ideas",
-            "de": "Hol dir Ideen von den anderen"
-          }
-        },
-        {
-          "id": "text-19",
-          "type": "text",
-          "style": "bullet",
-          "text": {
-            "en": "Go with the obvious choice, the interesting choice, the meaningful choice... not always the \"right\" choice (remember, you get XP on a miss!)",
-            "de": "Triff die naheliegende Wahl, die interessante Wahl, die bedeutsame Wahl … nicht immer die „richtige“ Wahl (denk dran: Bei einem Fehlschlag bekommst du XP!)"
-          }
-        },
-        {
-          "id": "heading/triggering-moves",
-          "type": "text",
-          "style": "heading",
-          "text": {
-            "en": "Triggering moves",
-            "de": "Spielzüge auslösen"
-          }
-        },
-        {
-          "id": "text-20",
-          "type": "text",
-          "style": "paragraph",
-          "text": {
-            "en": "If you want to do it, then do it in the fiction.",
-            "de": "Wenn du es tun willst, dann tu es in der Fiktion."
-          }
-        },
-        {
-          "id": "text-21",
-          "type": "text",
-          "style": "paragraph",
-          "text": {
-            "en": "Tell us how you do it, what it looks like.",
-            "de": "Erzähl uns, wie du es tust, wie es aussieht."
-          }
-        },
-        {
-          "id": "text-22",
-          "type": "text",
-          "style": "paragraph",
-          "text": {
-            "en": "Be specific.",
-            "de": "Sei konkret."
-          }
-        },
-        {
-          "id": "text-23",
-          "type": "text",
-          "style": "paragraph",
-          "text": {
-            "en": "But remember: if you do it in the fiction, then you have to do it. \"I rush past the hagr to grab the glowing sword\" and the GM says that's Defy Danger with DEX. It's okay to say, \"Oh, really? I guess I don't do that.\" But if you want to rush past the hagr, make with the dice.",
-            "de": "Aber denk dran: Wenn du es in der Fiktion tust, dann musst du es auch tun. „Ich stürme am Hagr vorbei, um das glühende Schwert zu packen“ – und die SL sagt, das ist Gefahr trotzen mit DEX. Es ist in Ordnung zu sagen: „Oh, wirklich? Dann lasse ich das wohl lieber.“ Aber wenn du am Hagr vorbeistürmen willst, dann her mit den Würfeln."
-          }
-        },
-        {
-          "id": "heading/hold-and-spend",
-          "type": "text",
-          "style": "heading",
-          "text": {
-            "en": "Hold and spend",
-            "de": "Vorrat halten und ausgeben"
-          }
-        },
-        {
-          "id": "text-24",
-          "type": "text",
-          "style": "paragraph",
-          "text": {
-            "en": "When a move says, \"hold X Currency (until/while/so long as __),\" then note the Currency you hold and spend it as described by the move. Spending held Currency usually means you just do it, no roll required.",
-            "de": "Wenn ein Spielzug sagt: „halte X [Ressource] (bis/während/solange __)“, dann notiere die Ressource, die du hältst, und gib sie so aus, wie der Spielzug es beschreibt. Gehaltene Ressourcen auszugeben heißt meist, dass du es einfach tust, ganz ohne Wurf."
-          }
-        },
-        {
-          "id": "text-25",
-          "type": "text",
-          "style": "paragraph",
-          "text": {
-            "en": "Sometimes, though, spending held Currency will allow you to trigger a move (and thus roll) when otherwise you just couldn't have done it.",
-            "de": "Manchmal aber erlaubt es dir das Ausgeben einer gehaltenen Ressource, einen Spielzug auszulösen (und damit zu würfeln), wo du es sonst schlicht nicht gekonnt hättest."
-          }
         }
       ],
       "links": []

@@ -19,6 +19,8 @@ export type FollowerCard = {
   loyalty?: TrackBlock
   /** Where the tracks' values are stored. */
   entryId: string
+  /** One follower of several on the same insert (the Followers insert): where its values sit. */
+  prefix?: string
   armor?: number
   /** "d6+2" */
   damage?: string
@@ -44,7 +46,7 @@ export type FollowerCard = {
    * name), then each move or piece of gear that adds to it; the damage die as printed and the moves that
    * change it; each ◇ thing they carry.
    */
-  why?: { hp: WhyPart[]; armor: WhyPart[]; damage: { printed?: string; moves: LocalizedText[] }; load: WhyPart[] }
+  why?: { hp: WhyPart[]; armor: WhyPart[]; damage: { printed?: string; moves: LocalizedText[] }; load?: WhyPart[] }
 }
 
 /** One part of a worked-out number: the printed value (no name), or what adds to it. */
@@ -219,8 +221,83 @@ function groupCard(entry: Entry, values: Record<string, BlockValue>, entryOf: (i
   }
 }
 
+/** "Able-bodied: 6 HP" → its name and 6; "They are <i>tiny</i>: −2 HP" → −2. */
+function amountIn(label: LocalizedText, unit: RegExp): WhyPart | undefined {
+  const match = new RegExp(`([−+-]?\\d+)\\s*${unit.source}`).exec(plain(label.en))
+  if (!match) return undefined
+  const name = (text = '') => plain(text).replace(/:[^:]*$/, '')
+  return { name: { en: name(label.en), ...(label.de ? { de: name(label.de) } : {}) }, amount: Number(match[1].replace('−', '-')) }
+}
+
+/**
+ * The Followers insert (2026-12-12, the user): as many followers as written up, each by the book's
+ * recipe. Max HP and armor are what the questions give (the parts in `why`), unless written by hand;
+ * the damage die is the one picked (or written with the weapon, as the sheet had it before).
+ */
+function recipeCards(entry: Entry, repeat: Extract<Block, { type: 'repeat' }>, values: Record<string, BlockValue>): FollowerCard[] {
+  const copies = values[valueReference(entry.id, repeat.id)]
+  const cards: FollowerCard[] = []
+  for (let n = 0; n < (typeof copies === 'number' ? copies : 0); n++) {
+    const prefix = repeatCopyPrefix(repeat.id, n)
+    const value = (id: string) => values[valueReference(entry.id, id, prefix)]
+    const written = (id: string) => (typeof value(id) === 'string' ? (value(id) as string).trim() : '')
+    const picked = (id: string) => {
+      const choice = repeat.blocks.find((b): b is ChoiceBlock => b.type === 'choice' && b.id === id)
+      return choice ? pickedLabels(entry, choice, values, prefix) : []
+    }
+    const ticked = (id: string) => timesTicked(value(id)) > 0
+    const parts = (ids: string[], unit: RegExp) => ids.flatMap((id) => picked(id).flatMap((label) => amountIn(label, unit) ?? []))
+    const hpParts = parts(['hp-base', 'hp-extra'], /HP/)
+    const armorParts = parts(['armor-base', 'armor-extra'], /(armor|Rüstung)/)
+    const byHand = trackValue(value('max-hp'), { id: 'max-hp', type: 'track', label: same(''), style: 'number' })
+    const armorWritten = /^\d+$/.test(written('armor')) ? Number(written('armor')) : undefined
+    const total = (list: WhyPart[]) => list.reduce((sum, part) => sum + part.amount, 0)
+    const maxHp = byHand > 0 ? byHand : hpParts.length ? Math.max(1, total(hpParts)) : undefined
+    const weaponText = written('damage')
+    const die = /\bd\d+(?:[+-]\d+)?/.exec(plain(picked('damage-die')[0]?.en ?? ''))?.[0] ?? /\b\d*d\d+(?:[+-]\d+)?/i.exec(weaponText)?.[0]
+    const weapon = weaponText.replace(/\b\d*d\d+(?:[+-]\d+)?/i, '').replace(/\s*\(.*$/, '').trim()
+    const weaponTags = (/\(([^)]*)\)/.exec(weaponText)?.[1] ?? '').split(',').map((w) => w.trim()).filter(Boolean)
+    const tags = [...picked('useful-tags'), ...picked('problematic-tags'), ...picked('mixed-tags')]
+    // What was written as tags before the lists (one line, commas).
+    for (const word of written('tags').split(',').map((w) => w.trim()).filter(Boolean)) tags.push(same(word))
+    if (ticked('exceptional')) tags.push({ en: 'exceptional', de: 'außergewöhnlich' })
+    if (ticked('group')) tags.push({ en: 'group', de: 'Gruppe' })
+    const name = written('name')
+    const instinct = picked('instinct')[0] ?? (typeof value('instinct') === 'string' && written('instinct') ? same(written('instinct')) : undefined)
+    const cost = picked('cost')[0] ?? (typeof value('cost') === 'string' && written('cost') ? same(written('cost')) : undefined)
+    const moves = written('moves').split(/\r?\n/).map((line) => line.replace(/^[•*-]\s*/, '').trim()).filter(Boolean).map(same)
+    if (!name && !tags.length && !maxHp && !die && !instinct && !cost) continue
+    const hp = find(repeat.blocks, 'hp', 'track')
+    cards.push({
+      key: prefix,
+      entryId: entry.id,
+      prefix,
+      name: name ? same(name) : { en: `Follower ${n + 1}`, de: `Gefolgsmann ${n + 1}` },
+      hp: hp && { ...hp, ...(maxHp !== undefined ? { maximum: maxHp } : {}) },
+      loyalty: find(repeat.blocks, 'loyalty', 'track'),
+      armor: armorWritten ?? (armorParts.length ? total(armorParts) : undefined),
+      damage: die,
+      weapons: weapon ? [same(weapon)] : [],
+      damageTags: weaponTags.map(same),
+      tags,
+      individuals: [],
+      instinct,
+      moves,
+      cost,
+      why: {
+        hp: byHand > 0 ? [{ name: { en: 'as written', de: 'wie eingetragen' }, amount: byHand }] : hpParts,
+        armor: armorWritten !== undefined ? [{ name: { en: 'as written', de: 'wie eingetragen' }, amount: armorWritten }] : armorParts,
+        damage: { printed: die, moves: [] },
+      },
+    })
+  }
+  return cards
+}
+
 /** The follower cards an insert gives, for the Sheet tab; none if it has no followers (or none picked yet). */
 export function followerCards(entry: Entry, values: Record<string, BlockValue>, entryOf: (id: string) => Entry | undefined): FollowerCard[] {
+  const repeat = entry.blocks.find((b) => b.type === 'repeat' && b.id === 'followers')
+  if (repeat?.type === 'repeat') return recipeCards(entry, repeat, values)
   if (entry.blocks.some((b) => b.type === 'checkbox' && b.id.endsWith('/picked'))) return readyMadeCards(entry, values)
   const companion = companionCard(entry, values)
   if (companion) return [companion]
@@ -230,6 +307,7 @@ export function followerCards(entry: Entry, values: Record<string, BlockValue>, 
 
 /** Whether an insert is a follower sheet (has HP to track): its Sheet card shows follower cards. */
 export function isFollowerSheet(entry: Entry): boolean {
+  if (entry.blocks.some((b) => b.type === 'repeat' && b.id === 'followers')) return true
   return entry.blocks.some((b) => b.type === 'track' && (b.id === 'hp' || b.id.endsWith('/hp'))) && entry.blocks.some((b) => b.type === 'track' && /loyalty$/.test(b.id))
 }
 
@@ -261,7 +339,7 @@ export function followersOf(insertIds: string[], values: Record<string, BlockVal
     .flatMap((entry) => followerCards(entry, values, entryOf))
     .map((card) => {
       if (!card.hp) return { card }
-      const reference = valueReference(card.entryId, card.hp.id)
+      const reference = valueReference(card.entryId, card.hp.id, card.prefix)
       const maximum = trackMaximum(card.hp, values, level)
       const value = Math.min(trackValue(values[reference], card.hp), maximum ?? Infinity)
       return { card, hp: { reference, value, ...(maximum !== undefined ? { maximum } : {}) } }
